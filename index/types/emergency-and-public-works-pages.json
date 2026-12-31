@@ -3,7 +3,7 @@
  "name": "Emergency and public works pages",
  "section": "marketing",
  "job": "Find out what is happening where you live, what to do now and when it will be over.",
- "summary": "Emergency page, warnings by address, text-only, recovery help, project stages, updates, closure map.",
+ "summary": "Emergency page, warnings by address, text-only, recovery help, project stages, updates, closure and power cut maps.",
  "usefulness": 31,
  "aka": [
   "crisis page",
@@ -21,7 +21,14 @@
   "construction project page",
   "road works",
   "road closures",
-  "text-only website"
+  "text-only website",
+  "outage map",
+  "power cut map",
+  "power outage",
+  "water outage",
+  "utilities response",
+  "estimated restoration time",
+  "report an outage"
  ],
  "tags": [
   "government",
@@ -31,7 +38,10 @@
   "construction",
   "roads",
   "map",
-  "residents"
+  "residents",
+  "power",
+  "water",
+  "outage"
  ],
  "decide": [
   {
@@ -68,6 +78,11 @@
    "if": "Several roads are closed for different reasons",
    "use": "road-closure-map",
    "because": "One press on a day answers whether you can drive there."
+  },
+  {
+   "if": "Homes are without power, water or internet, and people ask until when",
+   "use": "power-cut-map",
+   "because": "The time it comes back stands on the map and for each address, with the cause."
   }
  ],
  "compare": {
@@ -127,6 +142,13 @@
     "Check for news",
     "One text, two versions",
     "Made for it"
+   ],
+   "power-cut-map": [
+    "Homes without power",
+    "When is it back?",
+    "Your address",
+    "Live network data, honest times",
+    "Answer, map, then list"
    ]
   }
  },
@@ -149,7 +171,8 @@
   "The project page that leads with the mayor and the budget, not with the closed road.",
   "Moving a date silently. Show the old one struck through and the reason.",
   "Works numbers and contractor words: \"Stage 2B, lot 4\". Name the streets.",
-  "Two versions with different content, because the text-only one is written by hand."
+  "Two versions with different content, because the text-only one is written by hand.",
+  "A time that everybody knows is a guess. Say \"News by 4:00 pm\" until a crew has seen it, and show the old time when it moves."
  ],
  "usedIn": [
   "council-websites"
@@ -242,6 +265,14 @@
    "url": "https://www.data.qld.gov.au/dataset/131940-traffic-and-travel-information-geojson-api",
    "publisher": "Queensland Government",
    "howUsed": "One feed for hazards, flooding, roadworks and events. Basis for one map for all closures.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "About the outage map",
+   "url": "https://www.pacificpower.net/outages-safety/about-outage-map.html",
+   "publisher": "Pacific Power",
+   "howUsed": "Marks grow with the number of customers, times start as an estimate and get better when a crew is there, \"Assessing\" in storms, new every 15 minutes, report or check your own address. Basis for power-cut-map.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -479,6 +510,130 @@
    "previewPhone": "web/marketing/emergency-and-public-works-pages/previews/public-works-project-page-phone.jpg"
   },
   {
+   "origin": "sourced",
+   "width": "full",
+   "id": "power-cut-map",
+   "name": "Power cut map with time back",
+   "usefulness": 41,
+   "idea": "Areas without power or water, each with the time it comes back. Type your address or report a cut.",
+   "bestFor": "Power, water, heating and internet networks, and towns that run their own",
+   "avoidWhen": "One building or one customer. Send a message instead",
+   "tradeoffs": {
+    "gains": [
+     "Answers \"only me or everybody?\" and \"until when?\" together",
+     "Fewer calls when the lines are busiest",
+     "Reports from homes show cuts the network does not see"
+    ],
+    "costs": [
+     "Needs live data and somebody who dares to name a time",
+     "It must run on a weak connection, when half the town looks"
+    ]
+   },
+   "seenIn": [
+    "Pacific Power: pins by size, time estimates, report and check status"
+   ],
+   "spec": {
+    "anatomy": [
+     "Title that counts: \"412 homes without power\", with the time of the last and the next check",
+     "Switch: power or water",
+     "Address field. Under it the answer for that home: on or off, the time in large type, cause, what the crew does, \"Text me when it changes\", \"It is back here\"",
+     "List: number, streets, homes, cause, time back. Opened: what happens now, since when, the time said before",
+     "Map with the same numbers. Each area has its time and its homes. Dashed outline is planned work",
+     "The number for a wire on the ground, always in the header"
+    ],
+    "flow": [
+     "Read the title and look for your street on the map.",
+     "Or type the address: the answer comes above the list, the area is marked and a pin shows the home.",
+     "Press \"Text me when it changes\" and give a mobile number.",
+     "No cut known there: look at the fuse box, then \"Report no power\": what you see, a mobile number, sent."
+    ],
+    "behaviour": [
+     "Most homes first, planned work last.",
+     "No time yet shows \"News by 4:00 pm\", never an empty field or a made-up time.",
+     "When a time moves the old one stays, struck through, with the reason.",
+     "The map shows areas, never single homes that reported.",
+     "A press on an area or on its row opens the same one; pressing again closes it.",
+     "The address stays when you change from power to water, and is answered for that network.",
+     "After a report the page says when you will hear something. Two reports from one street put it on the map.",
+     "When data fails, say so. An empty map looks like good news."
+    ],
+    "states": [
+     "default: three areas",
+     "my-address-is-out: a time that has moved",
+     "no-time-yet: only when there will be news",
+     "not-on-the-map: no cut known, report it",
+     "reported",
+     "water",
+     "all-on: \"Everybody has power\""
+    ],
+    "keyboard": [
+     "Arrows and Enter pick the address",
+     "Enter opens a row in the list"
+    ],
+    "phone": "Title, switch, address and its answer, then the map, then the list. Marks on the map get larger letters.",
+    "a11y": [
+     "The map has a name and points to the list, which has everything",
+     "Planned work differs by outline, number and words",
+     "The answer for an address is read out"
+    ],
+    "copy": [
+     "\"Back about 6:30 pm\"",
+     "\"News by 4:00 pm\"",
+     "\"Dark anyway? Look at the switches in your fuse box first\"",
+     "\"A tree on the line\", never a fault code"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "A lock screen card with the time back, which changes by itself."
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "\"Power back about 6:30 pm\", and a tap when it is."
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "The phone line knows the address by the number and says the time."
+    },
+    {
+     "formFactor": "tv",
+     "ref": "",
+     "how": "In the operations room: all areas, largest first."
+    }
+   ],
+   "alternatives": [
+    "road-closure-map",
+    "warnings-by-address",
+    "status-pages/incident-timeline-page",
+    "status-pages/personal-service-status"
+   ],
+   "states": [
+    "default",
+    "my-address-is-out",
+    "no-time-yet",
+    "not-on-the-map",
+    "reported",
+    "water",
+    "all-on"
+   ],
+   "height": 800,
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/marketing/emergency-and-public-works-pages/power-cut-map.html",
+   "preview": "web/marketing/emergency-and-public-works-pages/previews/power-cut-map.jpg",
+   "previewSize": [
+    1200,
+    800
+   ],
+   "previewPhone": "web/marketing/emergency-and-public-works-pages/previews/power-cut-map-phone.jpg"
+  },
+  {
    "id": "road-closure-map",
    "name": "Road closure map by day",
    "usefulness": 40,
@@ -577,7 +732,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "emergency-and-public-works-pages/power-cut-map",
+     "as": "alternative"
+    }
+   ],
    "path": "web/marketing/emergency-and-public-works-pages/road-closure-map.html",
    "preview": "web/marketing/emergency-and-public-works-pages/previews/road-closure-map.jpg",
    "previewSize": [
@@ -792,6 +952,10 @@
     "any"
    ],
    "linkedFrom": [
+    {
+     "ref": "emergency-and-public-works-pages/power-cut-map",
+     "as": "alternative"
+    },
     {
      "ref": "public-consultations/planning-alerts-for-my-area",
      "as": "alternative"

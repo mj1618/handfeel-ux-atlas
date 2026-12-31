@@ -3,7 +3,7 @@
 
 One row per automation: last result, next run and an on switch, broken ones on top.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-runs.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-runs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The first page of any product with automations, for the person who looks once a day whether all is well.
@@ -94,3 +94,4 @@ Each row is a card: name and what it does, the switch at the right, last run wit
 - [Anomaly insight card](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights/speaks-when-it-shifts.md) in To-do cards and insights: Silent while figures are normal. When one shifts, a card shows how much, since when and why.
 - Alternative to [Scheduled AI tasks](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries/scheduled-ai-tasks.md) in Prompt libraries and playgrounds: A list of what the AI does by itself, with the next run, the last result and a switch.
 - Alternative to [Less urgent work waits](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits/less-urgent-work-waits.md) in Usage and limits: Mark each job as Urgent, Normal or Can wait. When runs get short, the last kind pauses until the reset.
+- Alternative to [Time saved by automations](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-runs/time-saved.md): Enter once what one run saves. Every run adds to a total by automation and by month.

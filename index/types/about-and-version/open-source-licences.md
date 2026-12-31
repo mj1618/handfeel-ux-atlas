@@ -3,7 +3,7 @@
 
 A list of every package you can search; open one to read its licence.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/about-and-version.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/about-and-version.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any product that ships open source code. Most licences ask you to pass their notice on.

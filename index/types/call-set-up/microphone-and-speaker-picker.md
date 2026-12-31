@@ -3,7 +3,7 @@
 
 Choose what you talk into and listen with, with a live meter and a test sound.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-set-up.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-set-up.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any product with calls, voice notes or dictation on a computer.

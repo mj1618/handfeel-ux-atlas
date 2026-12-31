@@ -3,7 +3,7 @@
 
 Say where you need to be and how fast. The map shows every place that works.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Homes, jobs, schools and care chosen by the daily trip, above all for two people with two trips
@@ -91,7 +91,7 @@ The trips are two lines in words: "Central Station, 20 min by train", each with 
 - [Split map and list](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages/split-map-and-list.md): List on the left, map on the right. Point at a home and its pin lights up.
 - [Browse by area page](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages/browse-by-area-page.md): Choose an area first: each has a sentence, usual rent and travel time to the centre.
 - Alternative to [Job search with filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages/job-search-with-filters.md) in Job board and careers pages: Search by word and town, then tick pay, hours and team to shorten the list.
-- Alternative to [Travel time filter](https://mj1618.github.io/handfeel-ux-atlas/index/types/store-finders/travel-time-filter.md) in Store finders: Say how you travel and how long. Each shop has a bar for its minutes; pull the limit across.
+- Alternative to [Homes in the area of a school](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages/homes-near-a-school.md): Pick a school. The map draws its area, and the list has only homes inside it.
 
 ## Tested by agents, not by people
 

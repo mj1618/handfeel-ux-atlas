@@ -3,7 +3,7 @@
 
 Report in the post’s menu: choose a reason, send, and hide or block at once.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every product where people see what others wrote, sold or uploaded.
@@ -86,3 +86,4 @@ The dialog is a sheet from the bottom, with the button across its full width. Th
 - [Chronological thread](https://mj1618.github.io/handfeel-ux-atlas/index/types/discussion-pages/chronological-thread.md) in Discussion and question pages: All replies in the order they came, with a bar at the side that jumps in time.
 - Alternative to [Not interested, with Why am I seeing this](https://mj1618.github.io/handfeel-ux-atlas/index/types/feed-controls/not-interested-menu.md) in Feed controls: In the menu of a post: hide it, say why, and see the reason it was shown.
 - Alternative to [Dispute a review](https://mj1618.github.io/handfeel-ux-atlas/index/types/review-management/dispute-a-review.md) in Answering the reviews you receive: Choose the rule the review breaks, add proof, and follow the decision.
+- Alternative to [Fact check under a post (community notes)](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-posts/readers-add-context.md) in Social posts and likes: A short note with a source stands under the post once readers of different views found it helpful.

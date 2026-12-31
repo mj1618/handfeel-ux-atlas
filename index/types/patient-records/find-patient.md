@@ -3,7 +3,7 @@
 
 One box takes a name, birth date, phone or number and warns about namesakes.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Reception, phone calls and any staff who open many records a day
@@ -83,4 +83,5 @@ Name and birth date on the first line, the rest below. The key hints go. The sca
 - [Advanced search form](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes/advanced-search-form.md) in Search and results: A form with one field per fact: words, number, customer, date, amount.
 - [Global search in the top bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
 - Alternative to [Patient banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records/patient-banner.md): A strip that stays on top with name, birth date, number and allergies.
+- Alternative to [Public register with status of each entry](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages/public-register.md) in Search results pages: Type a name or number. Exact entries come first with valid, limited or ended, and similar names stand apart.
 - Alternative to [Patient list](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists/patient-table.md) in Patient lists: One row per patient: last visit, next visit and what is due. The latest due one is first.

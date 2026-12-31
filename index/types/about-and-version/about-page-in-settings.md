@@ -3,7 +3,7 @@
 
 A page in the settings: version on top, facts for support, then legal documents.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/about-and-version.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/about-and-version.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products with a settings area, several legal documents, or an app and a server with their own versions.

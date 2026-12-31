@@ -3,8 +3,8 @@
 
 Follow one lesson, try it out, and move on once I have got it.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-5 options, most useful first. Usefulness 40 of 100, which is how likely a normal product needs this. Also called: lesson player, course player, video lesson, learning page, tutorial player, training module page, LMS lesson page, e-learning lesson, microlearning, virtual classroom, course content page.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: lesson-pages/video-that-asks.
+6 options, most useful first. Usefulness 40 of 100, which is how likely a normal product needs this. Also called: lesson player, course player, video lesson, learning page, tutorial player, training module page, LMS lesson page, e-learning lesson, microlearning, virtual classroom, course content page, interactive video, branching video, video quiz, video with questions, branching scenario.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people have five minutes between two jobs, mostly on a phone: **Card-by-card lesson** (`card-by-card-lesson`). One small step fills the screen, leaving keeps the card, and missed questions come back. It takes the most presses, 18 for a whole lesson, so keep it to about 13 cards.
 - If a group can meet at one time and will have questions you cannot foresee: **Live class page** (`live-class-page`). A question reaches the teacher in two presses and is answered while it matters. Give latecomers the written words and a practice that checks itself.
 - If you want video and practice: **Video lesson with outline** (`video-lesson-with-outline`). Keep the video under about six minutes and end it on the exercise. Use the split screen when the exercise is longer than the video.
+- If people watch to the end and still cannot do it: **Video that stops and asks** (`video-that-asks`). The film stops at the point that matters, and a wrong answer is played out to show what it does.
 
 ## Compare
 
@@ -24,6 +25,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Reading lesson page | Title and the first part | Reads, answers two short checks | Best: headings, search, print | Next lesson at the very end | Good: one long column | Lowest: edit the text |
 | Split-screen lesson with exercise | Task left, working sheet right | Works from the first minute | Fair: one press on the step | Continue appears when solved | Fair: switch between two sides | Highest: every mistake needs an answer |
 | Card-by-card lesson | One step and one button | Taps on, answers, practises once | Fair: a list of parts jumps | One button, each time | Best: made for the thumb | Medium: many short texts |
+| Video that stops and asks | Video, stopped at a question | Watches, predicts, chooses the way | Good: stops, transcript, marks | Go on after each answer | Good: question below the picture | Highest: film, questions, extra scenes |
 | Live class page | Teacher’s screen and the questions | Listens, asks, practises alongside | Fair: read what was said | When the practice is right | Fair: questions below the stage | A teacher’s hour, each time |
 
 ## Options
@@ -48,7 +50,12 @@ Explanation and task on the left, the place to do it on the right, answers at on
 One small step fills the screen; press Continue, and answer a question now and then. Best for: Short staff training and daily practice, mostly on phones, in five free minutes. Avoid when: The subject needs long arguments, comparisons across several steps, or looking up later. In the test: Never a doubt about what to do next, and good in the hand. Many presses, and the thread is cut into pieces.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages/card-by-card-lesson.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/lesson-pages/previews/card-by-card-lesson.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/lesson-pages/previews/card-by-card-lesson-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/lesson-pages/card-by-card-lesson.html)
 
-### 5. Live class page (`live-class-page`)
+### 5. Video that stops and asks (`video-that-asks`)
+
+The film stops at a question. A wrong answer is played out, then you try again. Best for: Short how-to films about one typical mistake, and training that must stick. Avoid when: People come back to look something up, or nobody has time to make the extra scenes.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages/video-that-asks.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/lesson-pages/previews/video-that-asks.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/lesson-pages/previews/video-that-asks-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/lesson-pages/video-that-asks.html)
+
+### 6. Live class page (`live-class-page`)
 
 The teacher’s screen large, questions and people beside it, the recording there later. Best for: Groups with a fixed date, hard subjects that raise questions, and the first run of a new course. Avoid when: Learners live in distant time zones, or the same talk is held every week. In the test: The best place to ask. Coming late is fine now, because the words are written down. The pace is still not yours.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages/live-class-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/lesson-pages/previews/live-class-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/lesson-pages/previews/live-class-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/lesson-pages/live-class-page.html)
@@ -69,6 +76,7 @@ The teacher’s screen large, questions and people beside it, the recording ther
 - The lesson teaches a key or a gesture that does nothing in its own exercise. Whatever the text tells people to press has to work there.
 - A late arrival in a live class sees only the end of the talk. Write down what was said, on the same page.
 - The video goes on talking while people practise. Pause it when they open the exercise.
+- The film stops where nothing is at stake. Two or three stops in three minutes are enough, each before the answer is shown.
 
 ## Test results
 

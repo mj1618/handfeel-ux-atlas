@@ -85,7 +85,6 @@ This is a phone tool first. The camera fills the width, pages stand under it in 
 - kiosk: A camera above a marked area; the page is taken as soon as the hand is gone.
 - Equivalent to [Document tray to file later](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers/tray-to-file-later.md) in File managers: Files land unsorted in a tray; look at each one, give it a name and folder, and the next opens.
 - Equivalent to [Corner handles with a magnifier](https://mj1618.github.io/handfeel-ux-atlas/index/types/scan-clean-up/adjust-corners.md) in Scan clean-up: Drag the four corners onto the paper. A magnifier shows the spot under your finger.
-- Equivalent to [Old photo repair](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/old-photo-repair.md) in Image editors: One press mends scratches and adds colour; compare with the original and refuse any repair.
 
 ## Also consider
 
@@ -93,3 +92,4 @@ This is a phone tool first. The camera fills the width, pages stand under it in 
 - [Upload from phone by QR code](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/upload-from-phone-by-qr-code.md): Scan a code with your phone, take a photo there, and it appears in the form on your computer.
 - [ID photo capture](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks/id-photo-capture.md) in Identity verification (ID and selfie): Hold your ID in the frame. It says what is wrong, and takes the photo when it is good.
 - [Bulk upload sorted into a checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/bulk-upload-sorted-into-checklist.md): Drop all papers at once; each goes to its place on the list, and a doubtful one asks.
+- Alternative to [Send in your prescription](https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions/send-in-your-prescription.md) in Prescriptions and treatment: You have a prescription already: photograph it, type the values, let us ask for it, or send it later.

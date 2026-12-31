@@ -3,7 +3,7 @@
 
 The candidate opens a link, presses a time that suits, and it is booked for everybody.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: First calls and interviews with one or two people, and jobs with many candidates.
@@ -80,4 +80,5 @@ Times stand three in a row under each day. The bar with the button stays at the 
 - [Interview panel scheduler](https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages/interview-panel-scheduler.md): It offers the best times for all, shows everybody’s day, and invites them together.
 - [Next available slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/first-free.md) in Booking pages and time slots: The next few free times as large buttons, with no calendar to search.
 - [Week availability grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/week-in-columns.md) in Booking pages and time slots: Seven days side by side with all free times, so the whole week is seen at once.
+- Alternative to [My job applications](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages/my-applications.md) in Job board and careers pages: Everything you applied for: what you must do now, where each stands, and by when you hear.
 - Alternative to [Invitation to a user interview](https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-forms/invitation-to-an-interview.md) in Feedback widgets and forms: A card asks for half an hour, says what you get, asks two questions and lets you book a time.

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One thread for email and chat</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by every conversation option ---- */
+  .talk { display: flex; flex-direction: column; height: 100dvh; min-width: 0; background: var(--surface); overflow: hidden; }
+  .talk__head { display: flex; align-items: center; gap: 10px; flex: none; min-height: 60px; padding: 8px var(--sp-5); border-bottom: 1px solid var(--line); }
+  .talk__head h1, .talk__head h2 { margin: 0; font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .talk__name { flex: 1; min-width: 0; } .talk__name p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .grow { flex: 1; min-width: 0; }
+  .plain { margin: 0; padding: 0; list-style: none; }
+  .linky { min-height: 24px; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-size: var(--fs-13); font-weight: var(--fw-medium); text-align: left; cursor: pointer; } .linky:hover { text-decoration: underline; }
+  .filecard { display: inline-flex; align-items: center; gap: 10px; max-width: 100%; min-height: 44px; margin-top: 6px; padding: 6px 12px 6px 10px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; } .filecard:hover { background: var(--wash-1); } .filecard > .ui-icon { color: var(--text-muted); flex: none; } .filecard .ui-two > span { white-space: normal; overflow-wrap: anywhere; }
+  @media (max-width: 860px) { .talk__head { padding: 8px var(--sp-4); } .linky { min-height: 36px; } }
+  .ui-toasts { inset: 68px var(--sp-5) auto auto; } @media (max-width: 860px) { .ui-toasts { inset: 68px var(--sp-4) auto; } } /* never over the box people write in */
+  /* ---- this option ---- */
+  .bar { display: flex; flex: none; align-items: center; gap: 12px; padding: 8px var(--sp-5); border-bottom: 1px solid var(--line); } .bar .ui-segment { max-width: 100%; }
+  .feed { flex: 1; min-height: 0; overflow-y: auto; outline-offset: -2px; } .feed__in { display: grid; gap: 14px; max-width: 860px; margin: 0 auto; padding: var(--sp-5); }
+  .day { display: flex; align-items: center; gap: 12px; color: var(--text-muted); font-size: var(--fs-13); } .day::before, .day::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .m { display: grid; justify-items: start; gap: 4px; max-width: min(620px, 88%); min-width: 0; } .m.is-me { justify-self: end; justify-items: end; }
+  .m__h { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .way { display: inline-flex; align-items: center; gap: 5px; color: var(--text); font-weight: var(--fw-medium); } .way .ui-icon { width: 16px; height: 16px; }
+  .b { max-width: 100%; padding: 9px 14px; border-radius: 16px; background: var(--surface-2); overflow-wrap: anywhere; line-height: 21px; } .is-me .b { background: color-mix(in oklab, var(--accent) 14%, var(--surface)); } .b p { margin: 0; white-space: pre-line; }
+  .b.is-mail { padding: 0; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); } .is-mail h3 { margin: 0; padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: var(--fs-14); line-height: 20px; } .is-mail > div { padding: 10px 14px 12px; } .is-me .is-mail { border-color: color-mix(in oklab, var(--accent) 45%, var(--surface)); } .cut { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .bad { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; color: var(--bad); font-size: var(--fs-13); }
+  .reply { flex: none; border-top: 1px solid var(--line); } .reply__in { display: grid; gap: 10px; max-width: 860px; margin: 0 auto; padding: 12px var(--sp-5) 16px; } .by { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; } .by .ui-segment svg { flex: none; } .by p { flex: 1 1 220px; margin: 0; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); overflow-wrap: anywhere; }
+  .in { display: flex; align-items: flex-end; gap: 8px; } .in .ui-textarea { flex: 1; min-width: 0; width: 0; min-height: var(--h-lg); height: auto; max-height: 200px; padding-block: 7px; resize: none; field-sizing: content; } .is-email .in .ui-textarea { min-height: 88px; } .in .ui-btn { flex: none; }
+  .subj { display: flex; align-items: center; gap: 10px; } .subj .ui-label { margin: 0; } .subj .ui-input { flex: 1; min-width: 0; }
+  @media (max-width: 860px) { .bar { padding: 8px var(--sp-4); } .feed__in { padding: var(--sp-4); } .reply__in { padding: 10px var(--sp-4) 14px; } .m { max-width: 94%; } .is-email .in { flex-wrap: wrap; justify-content: space-between; } .is-email .in .ui-textarea { flex: 1 0 100%; order: -1; } .by .ui-segment { width: 100%; } .by .ui-segment button { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="talk">
+  <header class="talk__head"><span class="ui-avatar ui-avatar--4" aria-hidden="true">CM</span><div class="talk__name"><h1>Colleen Marchetti</h1><p>Bellbird Primary School. Order 4182</p></div><button class="ui-btn ui-btn--ghost" data-ui-popover="ways" data-ui-align="end"><i data-ui-icon="user"></i>Details</button></header>
+  <div class="bar"><span class="ui-segment" role="group" aria-label="Show" id="only"><button aria-pressed="true" data-value="all">All</button><button aria-pressed="false" data-value="email">Email</button><button aria-pressed="false" data-value="chat">Chat</button><button aria-pressed="false" data-value="text">Text</button></span></div>
+  <div class="feed" id="feed" tabindex="0" role="region" aria-label="Everything with Colleen Marchetti"><div class="feed__in" id="list"></div></div>
+  <form class="reply" id="reply" data-ui-foot><div class="reply__in">
+    <div class="by"><span class="ui-segment" role="group" aria-label="Answer by" id="by"></span><p id="to" role="status"></p></div>
+    <div class="subj" id="subj"><label class="ui-label" for="s">Subject</label><input class="ui-input" id="s" value="Re: Order 4182: 120 chairs for the new hall"></div>
+    <div class="in"><button class="ui-btn ui-btn--lg ui-btn--icon" type="button" id="clip" aria-label="Attach a file"><i data-ui-icon="paperclip"></i></button><textarea class="ui-textarea" id="t" rows="1" aria-label="Your answer to Colleen"></textarea><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button></div></div></form>
+</main>
+<div class="ui-popover" id="ways" popover aria-label="Ways to reach Colleen"><dl class="ui-dl ui-dl--start" id="dl"></dl></div>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), esc = ui.escape, I = ui.icon;
+  const W = { email: ['Email', 'mail'], chat: ['Chat', 'chat'], text: ['Text', 'mobile'] };
+  let mobile = '0491 570 156', way = 'text', only = 'all', here = false, n = 0, answered = false, own = false;
+  const M = (w, me, day, t, x, more = {}) => ({ id: ++n, w, me, day, t, x, ...more });
+  let list = [
+    M('email', 0, 'Monday 21 December', '9:14 am', 'Hello Imogen,\nWe are opening a new hall and need 120 stacking chairs, dark blue if you have them. The hall is on the ground floor and the gate is 2.6 m high. Could you send a price with delivery, and tell me how long the chairs can be sent back?\nKind regards, Colleen', { s: 'Order 4182: 120 chairs for the new hall' }),
+    M('email', 1, 'Monday 21 December', '11:40 am', 'Hello Colleen,\nThe quote is attached: 120 chairs in dark blue and 6 trolleys, $9,360 including GST.', { s: 'Re: Order 4182: 120 chairs for the new hall', f: 'quote-4182.pdf' }),
+    M('chat', 0, 'Wednesday 23 December', '2:05 pm', 'Hi, I am on your website. Do the trolleys fit through a normal door?'),
+    M('chat', 1, 'Wednesday 23 December', '2:06 pm', 'Yes, they are 72 cm wide.'),
+    M('text', 1, 'Today', '7:32 am', 'Good morning Colleen, the truck with your chairs comes on Monday 11 January, 7:30 am. Imogen, Fernhill'),
+    M('text', 0, 'Today', '7:58 am', 'Great! The caretaker is Des, he opens the gate at 7:30. Can the driver ring him?')];
+  function rows() { let day = ''; const s = list.filter((m) => only === 'all' || m.w === only);
+    $('list').innerHTML = s.map((m) => { const d = m.day !== day ? `<div class="day">${m.day}</div>` : ''; day = m.day; const long = m.x.length > 230 && !m.open;
+      return `${d}<article class="m ${m.me ? 'is-me' : ''}"><div class="m__h"><span class="way">${I(W[m.w][1])}${W[m.w][0]}</span><span>${m.me ? 'You' : 'Colleen'}, ${m.t}</span></div><div class="b ${m.w === 'email' ? 'is-mail' : ''}">${m.w === 'email' ? `<h3>${esc(m.s)}</h3><div>` : ''}<p class="${long ? 'cut' : ''}">${esc(m.x)}</p>${long ? `<button class="linky" data-open="${m.id}">Show whole email</button>` : ''}${m.f ? `<button class="filecard" type="button" data-f>${I('file')}<span>${esc(m.f)}</span></button>` : ''}${m.w === 'email' ? '</div>' : ''}</div>${m.bad ? `<div class="bad" role="alert"><span>Did not arrive: the phone could not be reached</span><button class="ui-btn ui-btn--sm" data-mail="${m.id}">Send by email</button><button class="ui-btn ui-btn--sm" data-again="${m.id}">Try again</button></div>` : m.note ? `<span class="ui-small ui-muted">${m.note}</span>` : ''}</article>`; }).join('') || `<p class="ui-muted">No messages by ${W[only][0].toLowerCase()} yet.</p>`; }
+  const end = () => { $('feed').scrollTop = $('feed').scrollHeight; };
+  const last = () => list.filter((m) => !m.me).at(-1).w;
+  function box() { const at = document.activeElement?.dataset?.value;
+    $('by').innerHTML = Object.entries(W).map(([k, [t, i]]) => `<button type="button" aria-pressed="${k === way}" data-value="${k}" ${k === 'text' && !mobile ? 'aria-describedby="to"' : ''}>${I(i, 'sm')}${t}</button>`).join('');
+    const none = way === 'text' && !mobile;
+    $('to').textContent = none ? 'There is no mobile number for Colleen. Ask for it, or choose another way.' : way === 'email' ? 'To colleen.marchetti@bellbird.example' : way === 'text' ? `To ${mobile}. ${last() === 'text' ? 'She wrote by text last. ' : ''}No files by text.` : here ? 'Colleen is in the chat now.' : 'Colleen left the chat. If she does not come back within 10 minutes, she gets this by email.';
+    $('subj').hidden = way !== 'email'; $('reply').classList.toggle('is-email', way === 'email'); $('clip').hidden = way === 'text'; $('go').textContent = { email: 'Send email', chat: 'Send in chat', text: 'Send text' }[way]; none ? $('go').setAttribute('aria-disabled', 'true') : $('go').removeAttribute('aria-disabled');
+    $('dl').innerHTML = `<dt>Email</dt><dd>colleen.marchetti@bellbird.example</dd><dt>Mobile</dt><dd>${mobile || 'Not known'}</dd><dt>Chat</dt><dd>${here ? 'Here now' : 'Last here on 23 December'}</dd>`; if (at) $('by').querySelector(`[data-value="${at}"]`)?.focus(); }
+  function send(w, x, more = {}) { list.push(M(w, 1, 'Today', '8:04 am', x, { s: $('s').value, note: w === 'chat' && !here ? 'Goes by email in 10 minutes if she does not come back' : '', ...more })); only = 'all'; press('only', 'all'); rows(); end(); ui.say(`Sent by ${W[w][0].toLowerCase()}`); }
+  const press = (id, v) => $(id).querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v));
+  $('reply').addEventListener('submit', (e) => { e.preventDefault(); if ($('go').getAttribute('aria-disabled') === 'true') return; const x = $('t').value.trim(); if (!x) return $('t').focus(); send(way, x); ui.write($('t'), ''); own = false; $('t').focus();
+    if (!answered) { answered = true; setTimeout(() => { here = true; list.push(M('chat', 0, 'Today', '8:06 am', 'Thank you! I am at my desk now, the chat is easier for me.')); rows(); end(); if (!$('t').value.trim() && !own) way = 'chat'; box(); ui.say('Colleen answered in the chat'); }, 3500); } });
+  $('t').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && way !== 'email' && matchMedia('(pointer: fine)').matches || e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); $('reply').requestSubmit(); } });
+  $('by').addEventListener('ui:change', (e) => { way = e.detail.value; own = true; queueMicrotask(() => { box(); end(); }); });
+  $('only').addEventListener('ui:change', (e) => { only = e.detail.value; rows(); end(); });
+  $('list').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.open) { list.find((m) => m.id === +b.dataset.open).open = true; rows(); $('feed').focus({ preventScroll: true }); } if ('f' in b.dataset) ui.toast('Opening the file: not part of this demo'); const m = list.find((x) => x.id === +(b.dataset.mail || b.dataset.again)); if (!m) return; m.bad = false; if (b.dataset.mail) { m.note = 'Did not arrive. Sent by email instead'; send('email', m.x); } else { m.note = 'Delivered'; rows(); } $('t').focus(); });
+  $('clip').onclick = () => ui.toast('Choosing a file: not part of this demo');
+  rows(); box(); requestAnimationFrame(end);
+  document.addEventListener('ui:state', () => queueMicrotask(() => { const s = ui.state; if (s === 'default') return;
+    if (s === 'answer-by-email') { way = 'email'; $('t').value = 'Hello Colleen,\nthe driver has the number of Des and rings him at 7:30. The delivery note is attached.'; }
+    if (s === 'answer-in-chat') way = 'chat'; if (s === 'only-emails') { only = 'email'; press('only', 'email'); }
+    if (s === 'did-not-arrive') { list.push(M('text', 1, 'Today', '8:04 am', 'Yes, he rings Des at 7:30.', { bad: true })); }
+    if (s === 'no-mobile-number') { mobile = ''; list = list.filter((m) => m.w !== 'text'); }
+    rows(); box(); requestAnimationFrame(end); }));
+})();
+</script>
+</body>
+</html>

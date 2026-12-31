@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What others are doing now: a line by the price</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  h2, h3 { font-family: var(--font-display); font-weight: var(--fw-strong); text-wrap: balance; } p, blockquote { text-wrap: pretty; overflow-wrap: break-word; }
+  [hidden] { display: none !important; }
+  .wrap { width: min(1120px, 100% - 64px); margin-inline: auto; padding-block: 64px; }
+  .head { max-width: 680px; } .head h2 { font-size: var(--fs-32); line-height: 40px; letter-spacing: -.022em; }
+  .lead { margin-top: var(--sp-3); font-size: 18px; line-height: 28px; color: var(--text-muted); }
+  .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  @media (max-width: 860px) { .wrap { width: calc(100% - 32px); padding-block: 40px; } .head h2 { font-size: 26px; line-height: 32px; } .lead { font-size: var(--fs-16); line-height: 24px; } }
+
+  h1 { margin: 0; font: var(--fw-strong) 32px/40px var(--font-display); letter-spacing: -.022em; }
+  .wrap { padding-block: 24px 132px; } .back { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin-bottom: 8px; }
+  .item { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 64px; align-items: center; } .shot { border-radius: var(--r-lg); overflow: clip; background: var(--surface-2); } .shot svg { display: block; width: 100%; height: 100%; } .item .shot { aspect-ratio: 10 / 7; }
+  .buy { display: grid; justify-items: start; gap: 6px; } .buy .lead { margin: 0; } .price { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin: 18px 0 14px; } .price > b { font-size: 32px; line-height: 40px; letter-spacing: -.02em; } .buy > .ui-btn { min-width: 240px; } .buy > .fine { margin-top: 6px; }
+  .now { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; border: 1px solid var(--line-press); border-radius: 99px; background: none; color: var(--text); font: var(--fw-medium) 16px/24px var(--font-ui); text-align: start; cursor: pointer; } .now:hover, .now[aria-expanded="true"] { background: var(--wash-1); } .now:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .now .ui-icon { color: var(--text-muted); } .now b { font-variant-numeric: tabular-nums; }
+  .note { position: fixed; inset: auto auto 24px 24px; z-index: 9; display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 12px; align-items: center; width: 372px; max-width: calc(100vw - 48px); box-sizing: border-box; padding: 10px; border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); } .note .shot { width: 56px; height: 56px; border-radius: var(--r-md); } .note p { line-height: 20px; } .note small { display: block; margin-top: 2px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  @media (prefers-reduced-motion: no-preference) { .note.is-new { animation: up var(--dur-3) var(--ease-out); } @keyframes up { from { transform: translateY(16px); opacity: 0; } } }
+  .rules { margin-top: 64px; } .rules h2 { font-size: 24px; line-height: 32px; letter-spacing: -.018em; } .rows { margin-top: 16px; border-top: 1px solid var(--line-press); } .row { display: grid; grid-template-columns: 20px minmax(0, 1.1fr) minmax(0, 1.2fr) minmax(0, 1.2fr); gap: 4px 20px; padding: 14px 10px; border-bottom: 1px solid var(--line); cursor: pointer; line-height: 21px; } .row:hover { background: var(--wash-1); } .row:has(:checked) { background: var(--wash-accent); } .row b { font-weight: var(--fw-strong); } .row b, .row small { display: block; } .row small { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .cols { display: grid; grid-template-columns: 20px minmax(0, 1.1fr) minmax(0, 1.2fr) minmax(0, 1.2fr); gap: 20px; padding: 0 10px; margin-top: 20px; font-weight: var(--fw-strong); } .cols + .rows { margin-top: 8px; } .row .k { display: none; }
+  .shop { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: 24px; } .shop a { display: block; color: inherit; text-decoration: none; } .shop .shot { aspect-ratio: 1; margin-bottom: 12px; } .shop b { display: block; font-size: 16px; line-height: 24px; } .shop a:hover b { text-decoration: underline; text-underline-offset: 3px; } .shop span { display: block; line-height: 22px; } .shop .on { display: flex; gap: 6px; align-items: center; margin-top: 6px; font-weight: var(--fw-medium); } .shop .on .ui-icon { color: var(--text-muted); }
+  .pop p + p { margin-top: 8px; } .pop { width: 320px; max-width: calc(100vw - 32px); }
+  @media (max-width: 860px) { .wrap { padding-block: 8px 40px; } h1 { font-size: 26px; line-height: 32px; } .item { grid-template-columns: minmax(0, 1fr); gap: 18px; } .item .shot { aspect-ratio: 16 / 9; } .buy, .price { width: 100%; } .price { margin: 8px 0; } .price > b { font-size: 28px; line-height: 34px; } .buy > .ui-btn { width: 100%; } .rules { margin-top: 40px; } .cols { display: none; } .row { grid-template-columns: 20px minmax(0, 1fr); gap: 6px 12px; padding: 14px 4px; } .row > :not(input) { grid-column: 2; } .row .k { display: inline; font-weight: var(--fw-medium); } .shop { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 14px; }
+    .spot { width: 100%; min-height: 78px; margin-top: 8px; } .note { position: static; width: 100%; max-width: none; box-shadow: none; border: 1px solid var(--line); } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div id="one"><a class="back ui-link ui-link--quiet" href="#x" data-list><i data-ui-icon="chevron-left sm"></i>Marlowbook hardware</a>
+    <section class="item" aria-labelledby="h"><div class="shot" id="pic"></div>
+      <div class="buy"><h1 id="h"></h1><p class="lead" id="sub"></p>
+        <div class="price"><b class="ui-num" id="cost"></b><button type="button" class="now" id="now" data-ui-popover="how"></button></div>
+        <button type="button" class="ui-btn ui-btn--primary ui-btn--xl" id="add">Add to cart</button><p class="fine" id="stock"></p><div class="spot" id="spot"></div></div></section>
+    <section class="rules" id="rules"><h2>What the line may say</h2><div class="cols" aria-hidden="true"><span></span><span>Press to show it by the price</span><span>Honest when</span><span>Pushy when</span></div><div class="rows" role="radiogroup" aria-label="What the line by the price says" id="rows"></div></section></div>
+  <div id="all" hidden><h1 tabindex="-1" id="ah" style="outline:0">Hardware</h1><ul class="shop" id="shop"></ul></div>
+</main>
+<div class="ui-popover pop" id="how" popover></div>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const R = (x, y, w, h, f, r = 0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`, bg = (f) => R(-200, 0, 800, 280, f), svg = (b) => `<svg viewBox="0 0 400 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${b}</svg>`;
+const ART = {
+  reader: bg('#dce7e4') + '<ellipse cx="206" cy="244" rx="120" ry="12" fill="#c3d3cf"/>' + R(136, 34, 132, 204, '#25323a', 20) + R(148, 48, 108, 84, '#f3f7f5', 8) + '<text x="202" y="84" text-anchor="middle" font-family="system-ui" font-size="13" fill="#4c5a60">Hair cut</text><text x="202" y="110" text-anchor="middle" font-family="system-ui" font-size="22" font-weight="700" fill="#25323a">$95.00</text>' + [0, 1, 2].map((r) => [0, 1, 2].map((c) => R(152 + c * 35, 146 + r * 22, 28, 15, '#52636c', 4)).join('')).join('') + R(152, 214, 98, 14, '#5fae84', 5) + '<g transform="rotate(-9 300 176)">' + R(244, 148, 116, 72, '#d98a5b', 8) + R(244, 162, 116, 13, '#a9623a') + R(256, 188, 40, 8, '#f6dcc6', 3) + '</g>',
+  stand: bg('#e9e2d6') + '<ellipse cx="200" cy="240" rx="110" ry="12" fill="#d3c9b8"/>' + '<path d="M150 236l34-90h32l34 90z" fill="#b98f64"/>' + '<g transform="rotate(-8 200 110)">' + R(112, 48, 176, 118, '#25323a', 12) + R(122, 58, 156, 98, '#f3f7f5', 5) + R(134, 70, 60, 10, '#9fb1b0', 3) + [0, 1, 2].map((i) => R(134, 90 + i * 20, 132, 13, i ? '#d5e0dd' : '#5fae84', 3)).join('') + '</g>',
+  printer: bg('#dbe2ec') + '<ellipse cx="200" cy="244" rx="120" ry="12" fill="#c2ccda"/>' + R(154, 28, 92, 110, '#ffffff', 2) + [0, 1, 2, 3].map((i) => R(166, 42 + i * 16, i % 2 ? 44 : 68, 6, '#9aa6b5', 3)).join('') + R(110, 118, 180, 120, '#3a4757', 18) + R(140, 126, 120, 10, '#1f2933', 5) + '<circle cx="266" cy="206" r="8" fill="#5fae84"/>',
+  drawer: bg('#eadfe0') + '<ellipse cx="200" cy="244" rx="150" ry="12" fill="#d5c5c7"/>' + R(80, 92, 240, 90, '#4a4048', 10) + R(66, 172, 268, 66, '#5d515b', 8) + R(178, 200, 44, 10, '#d8ccd2', 5) + [0, 1, 2, 3].map((i) => R(82 + i * 60, 152, 52, 26, ['#7fae8c', '#d9a05f', '#7d9cc0', '#c98079'][i], 3)).join(''),
+};
+/* sold: today, this week. The line goes to a longer span when today is small, and says nothing when that is small too. */
+const ITEM = { reader: { n: 'Card reader', s: 'Tap, chip and phone payments, paid out the next day.', p: 79, today: 38, week: 214, carts: 14, look: 9, stock: 22, usual: 31, more: 'Mon 11 January' }, stand: { n: 'Tablet stand', s: 'Turns to your customer to sign or tip.', p: 59, today: 11, week: 66, carts: 3, look: 2, stock: 80, usual: 9 }, printer: { n: 'Receipt printer', s: 'Prints and cuts in two seconds, without ink.', p: 189, today: 2, week: 12, carts: 1, look: 1, stock: 31, usual: 2 }, drawer: { n: 'Cash drawer', s: 'Opens by itself when a sale is paid in cash.', p: 99, today: 0, week: 2, carts: 0, look: 1, stock: 17, usual: 0 } };
+const KIND = {
+  sold: ['Sold today', 'cart', 'You count paid orders of this one item since midnight', 'It adds up all models, or yesterday as well'],
+  carts: ['In carts now', 'gift', 'Few are left, so a full cart can really take the last one', 'There is plenty, and nobody would miss out'],
+  look: ['Looking now', 'eye', 'The page was open in the last five minutes', '“Now” means the last hour, or a made-up number'],
+  joined: ['Just bought', 'user', 'A real order, by somebody who agreed to be named', 'Names are invented, or a new note comes every few seconds'],
+};
+const BUY = [['Jess', 'Brunswick', 4], ['Marco', 'Geelong', 11], ['Amara', 'Fitzroy', 26]];
+let cur = 'reader', kind = 'sold', mine = false, quiet = false, off = false, shown = 0, timer = 0;
+const span = (i) => i.today >= 5 ? ['today', i.today] : i.week >= 5 ? ['this week', i.week] : null;
+const line = (id, k) => { const i = ITEM[id], s = span(i), c = i.carts + (mine && id === cur ? 1 : 0); if (k === 'sold') return s && `<b>${s[1]}</b> sold ${s[0]}`; if (k === 'carts') return c >= 5 && `In <b>${c}</b> carts now${mine ? ', yours too' : ''}`; if (k === 'look') return i.look >= 5 && `<b>${i.look}</b> looking at it now`; return id === 'reader' && `<b>Jess</b> bought one 4 min ago`; };
+const why = () => { const i = ITEM[cur], s = span(i); return { sold: s && [`${s[1]} sold ${s[0]}`, `Paid orders of the ${i.n.toLowerCase()} ${s[0] === 'today' ? 'since midnight' : 'in the last seven days'}, without returns. Counted at 2:40 pm.`, s[0] === 'today' ? `On a usual Monday it is ${i.usual} by now.` : 'Too few today to say much, so we show the week.'], carts: [`In ${i.carts + (mine ? 1 : 0)} carts now`, 'Carts that were touched in the last hour. A cart does not keep an item for anybody.', ''], look: [`${i.look} looking at it now`, 'Pages open and in view in the last five minutes, without you.', ''], joined: ['Jess bought one 4 min ago', 'A real order. Jess ticked “You may say that I bought this”.', ''] }[kind]; };
+function draw() {
+  const i = ITEM[cur]; $('pic').innerHTML = svg(ART[cur]); $('h').textContent = i.n; $('sub').textContent = i.s; $('cost').textContent = '$' + i.p; const t = line(cur, kind); $('now').hidden = !t; if (t) $('now').innerHTML = `${ui.icon(KIND[kind][1], 'sm')}<span>${t}</span>`;
+  $('stock').textContent = `${i.stock} in stock${i.more ? `, more on ${i.more}` : ''}. Order by 4 pm, it leaves today.`; const w = why(); if (w && t) $('how').innerHTML = `<h3 style="font-size:16px;line-height:24px">${w[0]}</h3><p style="margin-top:6px">${w[1]}</p>${w[2] ? `<p>${w[2]}</p>` : ''}<p class="fine">${i.stock} in stock${i.more ? `. More arrive on ${i.more}` : ', so there is no hurry'}.</p>`;
+  $('add').innerHTML = mine ? ui.icon('check') + 'In your cart' : 'Add to cart'; $('add').className = `ui-btn ui-btn--xl ${mine ? 'ui-btn--done' : 'ui-btn--primary'}`;
+}
+$('rows').innerHTML = Object.entries(KIND).map(([k, [n, , ok, bad]]) => `<label class="row"><input class="ui-radio" type="radio" name="k" value="${k}"><span><b>${n}</b><small>${line('reader', k).replace(/<\/?b>/g, '')}</small></span><span><span class="k">Honest when: </span>${ok}</span><span><span class="k">Pushy when: </span>${bad}</span></label>`).join('');
+$('rows').addEventListener('change', (e) => { kind = e.target.value; draw(); ui.say($('now').textContent); });
+$('add').onclick = () => { if (mine) return; mine = true; draw(); ui.toast(`${ITEM[cur].n} is in your cart`, { action: 'Undo', at: 'right', onAction() { mine = false; draw(); } }); };
+function shop() { $('shop').innerHTML = Object.entries(ITEM).map(([id, i]) => { const t = line(id, 'sold'); return `<li><a href="#x" data-item="${id}"><div class="shot">${svg(ART[id])}</div><b>${i.n}</b><span class="ui-num">$${i.p}</span>${t ? `<span class="on">${ui.icon('cart', 'sm')}<span>${t.replace(/<\/?b>/g, '')}</span></span>` : ''}</a></li>`; }).join(''); }
+const view = (list, focus) => { $('one').hidden = list; $('all').hidden = !list; if (list) { shop(); hush(); } if (focus) { scrollTo(0, 0); (list ? $('ah') : $('add')).focus(); } };
+document.addEventListener('click', (e) => { const l = e.target.closest('[data-list]'), i = e.target.closest('[data-item]'); if (l) { e.preventDefault(); view(true, true); } if (i) { e.preventDefault(); mine = false; cur = i.dataset.item; draw(); view(false, true); } });
+/* The corner note: three in a visit, eight seconds each, waits under the pointer, and closing one ends them all */
+const hush = () => { clearTimeout(timer); $('spot').innerHTML = ''; };
+function note() {
+  if (off || shown >= BUY.length || $('one').hidden) return; const [n, place, min] = BUY[shown++];
+  $('spot').innerHTML = `<div class="note is-new" role="group" aria-label="Recent order"><div class="shot">${svg(ART.reader)}</div><p><b>${n}</b> in ${place} bought a card reader<small>${min} min ago</small></p><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Close, and show no more of these"><i data-ui-icon="x sm"></i></button></div>`;
+  const el = $('spot').firstElementChild; const go = () => { clearTimeout(timer); timer = setTimeout(() => { hush(); timer = setTimeout(note, 20000); }, 8000); };
+  el.onpointerenter = () => clearTimeout(timer); el.onpointerleave = go; el.onfocusin = () => clearTimeout(timer); el.onfocusout = go; go();
+  el.querySelector('button').onclick = () => { off = true; hush(); $('add').focus(); ui.say('No more of these in this visit'); };
+}
+if (ui.state === 'in-carts') { kind = 'carts'; mine = true; } if (ui.state === 'too-few') cur = 'printer'; if (ui.state === 'nothing-to-say') cur = 'drawer'; if (['in-carts', 'too-few', 'nothing-to-say'].includes(ui.state)) off = true;
+document.querySelector(`[value="${kind}"]`).checked = true; draw(); view(ui.state === 'on-the-cards');
+if (ui.state === 'how-we-count') addEventListener('load', () => setTimeout(() => $('now').click(), 60)); timer = setTimeout(note, 500);
+</script>
+</body>
+</html>

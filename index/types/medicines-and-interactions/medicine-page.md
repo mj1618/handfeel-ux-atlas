@@ -3,7 +3,7 @@
 
 One page per medicine: how much to take is on top, who must not take it comes next.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Health sites, pharmacies and clinic portals where people arrive from a search with one question.

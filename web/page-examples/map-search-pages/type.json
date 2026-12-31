@@ -3,7 +3,7 @@
   "name": "Map and list search pages",
   "section": "page-examples",
   "job": "Choose a place to rent, visit or collect from, by where it is and what it offers.",
-  "summary": "Six layouts for results with a location: split, list first, bottom sheet, full map, areas, travel time.",
+  "summary": "Seven layouts for results with a location: split, list first, bottom sheet, full map, areas, travel time, school.",
   "usefulness": 57,
   "aka": [
     "map with list",
@@ -15,7 +15,14 @@
     "map view",
     "nearby search",
     "listing map",
-    "results on a map"
+    "results on a map",
+    "school search",
+    "homes by school",
+    "school filter",
+    "school district search",
+    "school catchment search",
+    "attendance zone",
+    "school zone map"
   ],
   "tags": [
     "page layout",
@@ -26,7 +33,8 @@
     "search",
     "real estate",
     "stores",
-    "travel time"
+    "travel time",
+    "schools"
   ],
   "decide": [
     {
@@ -58,6 +66,11 @@
       "if": "People look around a neighbourhood without comparing prices, and the location is the main attraction",
       "use": "full-screen-map-with-floating-cards",
       "because": "The whole screen is place, and \"Next nearby\" walks from one to the next. The list is an extra press, so not for finding the cheapest."
+    },
+    {
+      "if": "Families choose the school first and the home second",
+      "use": "homes-near-a-school",
+      "because": "It draws the area of the school and shows only homes inside, with minutes on foot."
     }
   ],
   "compare": {
@@ -117,6 +130,14 @@
         "List, map behind a button",
         "Minutes are in the list",
         "Highest: travel times per home"
+      ],
+      "homes-near-a-school": [
+        "Yes, with minutes to school",
+        "3 homes, school and map",
+        "Good: a school is enough",
+        "List, map behind a button",
+        "Minutes are in the list",
+        "High: needs school areas"
       ]
     }
   },
@@ -144,7 +165,8 @@
     "Losing the home somebody has just read when the map opens or zooms. Keep its price on the map and open the map there; otherwise they search for it among hundreds of dots.",
     "Straight-line distances shown as if they were a walk. Name what they are, or give minutes.",
     "Describing who lives in an area. Write about streets, transport, prices and noise; in housing the rest may be against the law.",
-    "A card that jumps while people step through results. The next press lands on something else: keep the card still and move the map."
+    "A card that jumps while people step through results. The next press lands on something else: keep the card still and move the map.",
+    "The area of a school shown as a promise. It can change every year: name the year, mark homes near the edge, and send people to the school."
   ],
   "usedIn": [
     "booking-screen"
@@ -158,7 +180,8 @@
     "card-grids",
     "drawers",
     "empty-states",
-    "search-results-pages"
+    "search-results-pages",
+    "comboboxes"
   ],
   "sources": [
     {
@@ -263,6 +286,38 @@
       "publisher": "TravelTime",
       "howUsed": "A commute for two people at once, and why train areas come out as islands instead of a circle.",
       "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Search by school on Zillow",
+      "url": "https://zillow.mediaroom.com/2023-10-11-Search-by-school-on-Zillow-makes-house-hunting-as-easy-as-ABC",
+      "publisher": "Zillow",
+      "howUsed": "Type a school and see homes inside its attendance zone, in homes-near-a-school.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Redfin introduces search by schools",
+      "url": "https://www.redfin.com/news/redfin-introduces-search-by-school/",
+      "publisher": "Redfin",
+      "howUsed": "Homes by school, district and rating, in homes-near-a-school.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "GreatSchools ratings",
+      "url": "https://www.greatschools.org/gk/ratings/",
+      "publisher": "GreatSchools",
+      "howUsed": "A rating from 1 to 10 for every school, in homes-near-a-school.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "School Checker",
+      "url": "https://www.rightmove.co.uk/schools.html",
+      "publisher": "Rightmove",
+      "howUsed": "Schools near a home, by kind, in homes-near-a-school.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -1008,6 +1063,108 @@
         "hr",
         "education",
         "health"
+      ]
+    },
+    {
+      "id": "homes-near-a-school",
+      "name": "Homes in the area of a school",
+      "usefulness": 40,
+      "idea": "Pick a school. The map draws its area, and the list has only homes inside it.",
+      "bestFor": "Home search in places where the address decides about the school.",
+      "avoidWhen": "Schools take children from anywhere, or nobody publishes the areas.",
+      "tradeoffs": {
+        "gains": [
+          "Answers the real question: which homes count for this school",
+          "Works with one school, or with a kind and a rating",
+          "The edge is marked, so nobody relies on a street corner"
+        ],
+        "costs": [
+          "Areas have to be bought or collected, and renewed every year",
+          "A rating says little about a school"
+        ]
+      },
+      "seenIn": [
+        "Zillow",
+        "Redfin",
+        "Rightmove"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Bar: Primary or Secondary, school by name, rating",
+          "Map: the area as a line, all else pale, schools as marks with their rating",
+          "Card of the school: kind, years, students, rating, and the year of its area",
+          "Homes with minutes on foot to the school"
+        ],
+        "flow": [
+          "Type a school, or press one on the map",
+          "The area is drawn and the list follows",
+          "Press a home or its price",
+          "Or leave the school open and set a rating"
+        ],
+        "behaviour": [
+          "Sorted by minutes on foot, not by straight line",
+          "A home near the edge says \"ask the school\"",
+          "Private schools have no area: homes within 20 minutes on foot are shown and the page says so",
+          "Several schools: every area has a thin line, and rows name their school",
+          "Nothing inside: a higher rent, fewer rooms or a school next to it, each with its number"
+        ],
+        "states": [
+          "Default: one primary school",
+          "Any school rated 7 or more",
+          "Nothing inside",
+          "School without an area",
+          "A home is chosen"
+        ],
+        "keyboard": [
+          "Tab to the school box: type, arrows, Enter",
+          "Schools on the map are buttons, a second press lets go",
+          "Escape closes the card of a home"
+        ],
+        "phone": "The three choices stand above the list, and a button swaps list and map.",
+        "a11y": [
+          "Marks read name and rating",
+          "The count is announced with the name of the school",
+          "Near the edge is said in words, not only on the map"
+        ],
+        "copy": [
+          "\"Area for 2027. It can change.\"",
+          "Say what the rating measures"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Map with the card of the school at the side"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "\"Homes for Westbank Primary\" reads the count and the nearest"
+        },
+        {
+          "formFactor": "print",
+          "ref": "",
+          "how": "List with the map of the area"
+        }
+      ],
+      "alternatives": [
+        "travel-time-search",
+        "browse-by-area-page",
+        "table-filters"
+      ],
+      "states": [
+        "default",
+        "by-rating",
+        "nothing-inside",
+        "no-area",
+        "home-chosen"
+      ],
+      "height": 800,
+      "width": "full",
+      "apps": [
+        "property"
       ]
     }
   ],

@@ -3,7 +3,7 @@
 
 One box with an output per rule; drag a line from each output to the step it leads to.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-steps.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-steps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products with a canvas, and flows where several ways share later steps or more than one rule applies.

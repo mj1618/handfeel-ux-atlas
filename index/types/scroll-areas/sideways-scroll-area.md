@@ -3,7 +3,7 @@
 
 Wide content moves left and right inside its frame, the page stays still.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tables by week or month, rows of cards or pictures, code, wide charts

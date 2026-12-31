@@ -3,7 +3,7 @@
 
 Hold one key and speak: the screen as it is now and your words are kept together.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-snippets.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-snippets.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Hands busy or no time to type: calls, stocktakes, checking many records

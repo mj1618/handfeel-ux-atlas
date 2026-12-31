@@ -4,7 +4,7 @@
 See who is here, who is late, and how much each person got done.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-5 options, most useful first. Usefulness 36 of 100, which is how likely a normal product needs this. Also called: attendance dashboard, who's in today, who is in, attendance report, attendance register, absence report, late arrivals, leave report, monthly attendance sheet, muster roll, sales activity report, rep activity report, team activity counts, activity tab, activity goals, staff activity report.
+6 options, most useful first. Usefulness 36 of 100, which is how likely a normal product needs this. Also called: attendance dashboard, who's in today, who is in, attendance report, attendance register, absence report, late arrivals, leave report, monthly attendance sheet, muster roll, sales activity report, rep activity report, team activity counts, activity tab, activity goals, staff activity report, who's working now, live view of who is working, live tracking, who is working on what, live timers, team status board.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -14,6 +14,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you prepare a talk with one person, or look for a pattern: **Attendance by person** (`attendance-by-person`). "7 of 8 on a Monday" is written out. A table for the whole team hides it.
 - If you want to see how the work is spread over a sales team: **Activity table by person** (`activity-table-by-person`). Each kind of work is one column, and every number opens the calls or visits behind it.
 - If the team has agreed how many calls or visits a month should have: **Activity against a goal** (`activity-against-goal`). It says who is behind for this day of the month, with leave already taken off.
+- If people are in, and you hand out the next piece of work: **Who is working on what right now** (`who-does-what-now`). Whoever is free or stuck stands on top, with the button that helps.
 
 ## Compare
 
@@ -22,6 +23,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Today's attendance list | Who is missing right now? | Today | People who are late | Call, or note the reason | Very good, list with Call | Nobody clocks in reliably |
 | Monthly attendance grid | Is the month complete? | A month, everybody | Days without a record | Correct a day | One week at a time | Over 60 people without filters |
 | Activity table by person | Who did what last week? | A week, whole team | The numbers, side by side | Open the list behind it | Fair, six numbers per person | Counts are read as quality |
+| Who is working on what right now | Who is free, who is stuck? | This minute, whole team | Free people, work that drags | Give work, or ask | Good, list with buttons | Nobody starts their timers |
 | Attendance by person | Is there a pattern? | Three months, one person | A sentence with the pattern | Look at a day | Good, short words in days | Used to compare people |
 | Activity against a goal | Who needs help to get there? | A month, one kind | Who is furthest behind | Open the list, change goals | Good, one bar each | Goals are unfair or old |
 
@@ -42,12 +44,17 @@ People down the side, days across; only late, sick, leave and missing days carry
 One row per person, one column per kind of work; press a number to see the calls behind it. Best for: Sales or service teams that log calls, texts, emails, visits and meetings, looked at once a week. Avoid when: Only results matter, or logging is patchy: then a deal or ticket report is fairer.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/attendance/activity-table-by-person.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/attendance/previews/activity-table-by-person.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/attendance/previews/activity-table-by-person-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/attendance/activity-table-by-person.html)
 
-### 4. Attendance by person (`attendance-by-person`)
+### 4. Who is working on what right now (`who-does-what-now`)
+
+What each person is doing at this moment and since when; free or stuck people are on top. Best for: Team leads who hand out work during the day: warehouse, workshop, support, field teams. Avoid when: Work without timers or tickets, where people would have to report every step.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/attendance/who-does-what-now.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/attendance/previews/who-does-what-now.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/attendance/previews/who-does-what-now-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/attendance/who-does-what-now.html)
+
+### 5. Attendance by person (`attendance-by-person`)
 
 One person: a sentence with the pattern, three months to pick, and a calendar with times. Best for: A talk about lateness, a trial period, a reference, or a person checking their own record. Avoid when: You want to compare people or find who to look at: start from the list or the grid.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/attendance/attendance-by-person.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/attendance/previews/attendance-by-person.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/attendance/previews/attendance-by-person-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/attendance/attendance-by-person.html)
 
-### 5. Activity against a goal (`activity-against-goal`)
+### 6. Activity against a goal (`activity-against-goal`)
 
 A bar per person with a line where it should be today; whoever is furthest behind is on top. Best for: Teams with an agreed number of calls, visits or meetings per month and a lead who coaches. Avoid when: No goals are agreed, or the work differs so much that one number is unfair.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/attendance/activity-against-goal.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/attendance/previews/activity-against-goal.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/attendance/previews/activity-against-goal-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/attendance/activity-against-goal.html)
@@ -63,6 +70,8 @@ A bar per person with a line where it should be today; whoever is furthest behin
 - Counts that cannot be opened. The first question is always "which ones?"
 - Showing why somebody is away to people who only need to know that they are. Sick and leave are private in many countries.
 - Changing a day after pay has gone out. Lock the month and say so.
+- A live view that feels like being watched. Show only what people started themselves: no screenshots, no mouse activity, no order by speed.
+- Old times shown as live after the connection drops. Say since when nothing came in.
 
 ## Often used with it
 

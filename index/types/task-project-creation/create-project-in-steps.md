@@ -3,7 +3,7 @@
 
 Four short steps: name, people, dates, first tasks. The finished project builds up beside them.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/task-project-creation.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/task-project-creation.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Agencies and larger teams, where people and dates are known and somebody checks them.

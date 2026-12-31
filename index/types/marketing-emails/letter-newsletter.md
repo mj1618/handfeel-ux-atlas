@@ -3,7 +3,7 @@
 
 Plain text from one person, without logo or pictures. One link, and you can reply.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Consultants, small firms, founders and experts, whose readers want one voice and one thought.

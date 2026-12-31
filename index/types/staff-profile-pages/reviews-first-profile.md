@@ -3,7 +3,7 @@
 
 Score, how it was made and what clients wrote; filter to cases like yours, then book.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-profile-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-profile-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Estate agents, lawyers, trades, tutors and advisers with many past clients
@@ -76,4 +76,4 @@ Score and text side by side, the bars 44 px high, the single scores under them. 
 - [Outside review score and awards](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections/review-score-from-outside.md) in Testimonials and social proof: Your stars on other review sites, side by side; press one to read reviews. Awards below.
 - [Testimonial wall with topic filter](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections/many-voices.md) in Testimonials and social proof: Many short quotes in columns; press a topic to read only those, problems included.
 - [Profile with next free times](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-profile-pages/profile-with-free-times.md): Who she is on the left, her next free times on the right; book without leaving the page.
-- Alternative to [Compare agents by homes sold](https://mj1618.github.io/handfeel-ux-atlas/index/types/estate-agent-websites/compare-local-agents.md) in Estate agent websites: Say where and what your home is. Agents are listed by what they sold there, at what price.
+- Alternative to [Compare agents by homes sold](https://mj1618.github.io/handfeel-ux-atlas/index/types/estate-agent-websites/compare-local-agents.md) in Estate agent, new building and rental manager websites: Say where and what your home is. Agents are listed by what they sold there, at what price.

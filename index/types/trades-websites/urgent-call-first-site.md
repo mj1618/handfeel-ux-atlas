@@ -3,7 +3,7 @@
 
 The first screen says when somebody can be there and shows the number as one large button.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Plumbers, electricians, locksmiths, roofers: anybody who is called in an emergency
@@ -83,4 +83,4 @@ Question, time, number and Book a time on the first screen, then the picture. A 
 - [Emergency call bar with waiting time](https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites/emergency-call-bar.md): A dark bar with the number, how fast they answer and when somebody can be there.
 - Alternative to [Heating and electrician website: repair or new](https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites/repair-or-new-one.md): Two doors. A fault gets one thing to try and a visit today, a new system gets a price range.
 - Alternative to [What to do until we come](https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites/first-steps-until-we-come.md): Three large pictures with one step each, and the number always above them.
-- Alternative to [Taxi website with the phone number first](https://mj1618.github.io/handfeel-ux-atlas/index/types/car-hire-and-taxi-websites/taxi-call-first.md) in Car hire and taxi websites: One huge phone number and how soon a taxi comes. Below it, a price list for usual trips.
+- Alternative to [Pest control website: what did you see?](https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites/what-did-you-see.md): Press the picture that looks like it. Read how dangerous it is, what to do now and the price.

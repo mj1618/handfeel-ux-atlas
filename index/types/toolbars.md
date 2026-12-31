@@ -3,8 +3,8 @@
 
 Reach the tools for what is on screen, with the most used closest.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: toolbars/status-bar-at-the-bottom, toolbars/tools-that-share-a-button.
-9 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: toolbar, command bar, action bar, menu bar, menubar, ribbon, floating toolbar, bubble menu, formatting bar, contextual toolbar, tool palette, toolbox, overflow menu, responsive toolbar, selection toolbar, tabbed toolbar, icon bar, app menu, status bar, bottom status strip, info bar, footer bar, app status footer, phone status bar, editor status bar, bottom strip, status bar message, hint line, tool group flyout, nested tools, long-press tool menu.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: toolbars/status-bar-at-the-bottom, toolbars/choose-your-buttons, toolbars/tools-that-share-a-button.
+10 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: toolbar, command bar, action bar, menu bar, menubar, ribbon, floating toolbar, bubble menu, formatting bar, contextual toolbar, tool palette, toolbox, overflow menu, responsive toolbar, selection toolbar, tabbed toolbar, icon bar, app menu, status bar, bottom status strip, info bar, footer bar, app status footer, phone status bar, editor status bar, bottom strip, status bar message, hint line, tool group flyout, nested tools, long-press tool menu, customise toolbar, customize toolbar, quick access toolbar, toolbar editor, toolbar customiser, edit toolbar, pin tools.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people place marks or shapes on a page, plan or picture: **Tool palette** (`tool-palette`). They choose what the pointer does first, then point at the place.
 - If people ask “is it saved?”, “how many?” or “how large is this?” while they work: **Status bar** (`status-bar-at-the-bottom`). It answers without a press and stays out of the way. Put nothing there that somebody must see.
 - If the palette has more tools than fit, and several are kin, such as box, circle and arrow: **Tool group flyout** (`tools-that-share-a-button`). Five buttons hold eleven tools, and the last one used is on top. Keep a second way in besides holding.
+- If people use it for hours every day, and each of them needs other tools: **Customisable toolbar** (`choose-your-buttons`). Everybody puts their own five in reach. Start with a good usual set: most people never change it.
 
 ## Compare
 
@@ -31,6 +32,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Status bar | 3 to 7 facts, few tools | 1, for zoom or page | No, easy to overlook | One slim row below | Three parts, rest under “…” |
 | Tool palette | 5 to 12 | 2, tool then page | Yes, but icons only | Narrow column at the side | Row at the bottom |
 | Ribbon (tabbed toolbar) | 30 to 100 | 1, or 2 on another tab | Yes, large with words | About 140 px high | Strip that scrolls sideways |
+| Customisable toolbar | 5 to 20, chosen by each | 1, once it is set up | Yes: you put it there | One row, a panel while choosing | Tick a list, no dragging |
 | Tool group flyout | 10 to 40, in groups | 2, or 3 inside a group | Only the last one used | Narrow column at the side | Row at the bottom, opens upwards |
 
 ## Options
@@ -75,7 +77,12 @@ Pick a tool from a strip at the side, then press or drag on the page to use it. 
 Tabs such as Home and Insert, each showing large named tools in labelled groups. Best for: Document, report and planning tools with thirty to a hundred commands, used on large screens. Avoid when: The page needs its height, most work is on phones, or there are fewer than about twenty tools. In the test: On a computer almost everything is in sight and named. On a phone it is a long strip you have to swipe.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars/ribbon.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/toolbars/previews/ribbon.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/toolbars/previews/ribbon-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/toolbars/ribbon.html)
 
-### 9. Tool group flyout (`tools-that-share-a-button`)
+### 9. Customisable toolbar (`choose-your-buttons`)
+
+Drag tools into the bar or out of it, or tick them in a list. One press brings the usual set back. Best for: Editors, trading, design, medical and office software that people use for hours a day. Avoid when: Occasional use, or a team that helps each other by “press the third button”.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars/choose-your-buttons.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/toolbars/previews/choose-your-buttons.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/toolbars/previews/choose-your-buttons-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/toolbars/choose-your-buttons.html)
+
+### 10. Tool group flyout (`tools-that-share-a-button`)
 
 Similar tools share one button. It shows the last one used; hold it to see the others. Best for: Drawing, marking and design tools with 10 to 40 tools and little room. Avoid when: There is room for every tool, or people come once a month: use a plain tool palette.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars/tools-that-share-a-button.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/toolbars/previews/tools-that-share-a-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/toolbars/previews/tools-that-share-a-button-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-headers/toolbars/tools-that-share-a-button.html)
@@ -97,6 +104,8 @@ Similar tools share one button. It shows the last one used; hold it to see the o
 - A menu bar used for the pages of a website. That is a navbar, with links.
 - On a phone the bar at the bottom ends up behind the keyboard.
 - An error that shows only in the status bar. People look at their work, not at the edge.
+- A toolbar people can empty without a way back. Keep the button that opens the choices fixed, and offer the usual set.
+- Choosing tools as a cure for a bad usual set. Few people ever open it.
 
 ## Test results
 

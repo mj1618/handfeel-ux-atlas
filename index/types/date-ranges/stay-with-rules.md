@@ -95,7 +95,7 @@ Check in and Check out stand on top, then one month with 44 px days, then the an
 - [Travel and availability results pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-results-pages.md): Choose a flight, train or room by time, price and what is included.
 - Alternative to [Where, when, who search bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-search-forms/where-when-who-bar.md) in Travel search forms: Three parts in one bar. Finish one and the next opens. It shrinks to one line above the results.
 - Alternative to [Guest and passenger picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/guest-picker.md) in Number, money and slider fields: One field reads "2 adults, 1 child"; press it for a plus and minus per kind.
-- Alternative to [Holiday rental website with calendar first](https://mj1618.github.io/handfeel-ux-atlas/index/types/holiday-rental-websites/availability-calendar-first.md) in Holiday rental websites: Two months with a price in every free night. Press the day you arrive and the day you leave.
+- Alternative to [Holiday rental website with calendar first](https://mj1618.github.io/handfeel-ux-atlas/index/types/holiday-rental-websites/availability-calendar-first.md) in Holiday rental and campsite websites: Two months with a price in every free night. Press the day you arrive and the day you leave.
 
 ## Tested by agents, not by people
 

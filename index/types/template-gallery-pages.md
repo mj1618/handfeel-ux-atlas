@@ -3,8 +3,8 @@
 
 Pick a good starting point instead of an empty page.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-7 options, most useful first. Usefulness 50 of 100, which is how likely a normal product needs this. Also called: templates page, template library, template picker, template center, theme store, starter gallery, use a template, new from template, start from template, preset gallery, duplicate a project, copy last project, clone project.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: template-gallery-pages/add-to-something-that-exists.
+8 options, most useful first. Usefulness 50 of 100, which is how likely a normal product needs this. Also called: templates page, template library, template picker, template center, theme store, starter gallery, use a template, new from template, start from template, preset gallery, duplicate a project, copy last project, clone project, apply template later, apply template to existing project, add template to existing task, merge template.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people copy their last project or quote, and it goes to a customer: **Duplicate with leftover check** (`duplicate-with-leftover-check`). The copy lists every old name, date, link and price it finds, and says so again before it is sent.
 - If hundreds of templates by many makers, and visitors without a plan: **Editorial template collections** (`editorial-template-collections`). Sets give ideas and names give trust. Only with an editor who keeps it fresh.
 - If every case is different, or searches often find nothing: **Describe it to start** (`describe-it-to-start`). A sentence always gives a start. Keep the templates under it for when drafts miss.
+- If the project or task has already begun, and people want the template’s tasks in it: **Apply a template to an existing project** (`add-to-something-that-exists`). They tick the parts they want and see what is new and what stays before anything changes.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Template strip above recent files | Your last five, your projects | Five often, others behind | Name first; tasks behind a link | Open all, look through groups | Strip scrolls sideways | Small |
 | Editorial template collections | One picked set | Hundreds and more | Editor's sentence, or open it | Read the collections | One long column | Medium, plus an editor |
 | Describe it to start | An empty field | Any, even none | Read three drafts, day by day | Say it in your words | Drafts folded, stacked | Large, plus an AI service |
+| Apply a template to an existing project | Your own project, new tasks marked | Any; a short list to pick from | It is shown inside your project | Not for browsing: link the gallery | Choices first, result below | Medium, needs merge rules |
 
 ## Options
 
@@ -66,6 +68,11 @@ A magazine front: picked sets, new ones and the people who made them. Best for: 
 Say what you need in a sentence, get three drafts, with close templates under them. Best for: Work that differs every time, and people who know their goal but not what the product calls it. Avoid when: People come to copy a known form, or a wrong step does harm, such as in tax, safety or law. In the test: Like asking a colleague. It is quick to agree with, and has to be checked every time.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/template-gallery-pages/describe-it-to-start.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/template-gallery-pages/previews/describe-it-to-start.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/template-gallery-pages/previews/describe-it-to-start-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/template-gallery-pages/describe-it-to-start.html)
 
+### 8. Apply a template to an existing project (`add-to-something-that-exists`)
+
+Tick the parts of a template you want and see them appear among the tasks you already have. Best for: Projects, tasks, checklists and pages that began empty and need the usual steps later. Avoid when: Nothing exists yet: start from the template itself.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/template-gallery-pages/add-to-something-that-exists.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/template-gallery-pages/previews/add-to-something-that-exists.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/template-gallery-pages/previews/add-to-something-that-exists-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/template-gallery-pages/add-to-something-that-exists.html)
+
 ## Pitfalls
 
 - Icons or stock pictures in place of the filled-in result. Draw the preview from the template itself.
@@ -81,6 +88,8 @@ Say what you need in a sentence, get three drafts, with close templates under th
 - Nothing said when no template fits. Offer blank, or a way to describe it.
 - A suggested name that is not selected. People type into it and make "Client onboardVale Dentaling".
 - Offering Duplicate and nothing more. The old customer's name, dates typed in a text, links and prices come along, and nobody is told.
+- Applying a template twice and getting every task twice. Skip tasks with the same name and say how many are here already.
+- Replacing without saying what goes. Keep everything that somebody has worked on, and mark the rest before the press.
 
 ## Test results
 

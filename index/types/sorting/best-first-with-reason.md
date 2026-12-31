@@ -81,3 +81,4 @@ The same order of parts. The reason wraps under the row, the sort menu is a shee
 - [Search results pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages.md): Find the right thing among everything a search brought back.
 - [Sort tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/sorting/sort-tabs.md): Two to four orders stand above the list as tabs or chips. One press changes the order.
 - Alternative to [Cells coloured by value (conditional formatting)](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/shaded-by-value.md) in Data tables: Colour marks high, low and odd values: shades along a scale, a limit, an icon or a whole row.
+- Alternative to [Strength of each match](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages/strength-of-each-match.md) in Search results pages: Each result says strong, partly or weak, and which words it has. Weak ones stand apart below.

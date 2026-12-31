@@ -4,7 +4,7 @@
 Read how to take a medicine, add it to a list, and find out if it clashes with another one.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 35 of 100, which is how likely a normal product needs this. Also called: medicine leaflet, drug information page, medication page, add a medication, add medication, scan medicine label, scan pack, pill identifier, pill shape and colour, build pill look, drug interaction alert, drug interaction warning, drug interaction checker, interaction warning, allergy alert, safety alert, prescribing alert, drug-drug interaction, DDI alert, hard stop alert, severity levels.
+8 options, most useful first. Usefulness 35 of 100, which is how likely a normal product needs this. Also called: medicine leaflet, drug information page, medication page, add a medication, add medication, scan medicine label, scan pack, pill identifier, pill shape and colour, build pill look, drug interaction alert, drug interaction warning, drug interaction checker, interaction warning, allergy alert, safety alert, prescribing alert, drug-drug interaction, DDI alert, hard stop alert, severity levels, dose schedule, dosing schedule, medication schedule, medication reminder, pill reminder, reminder times, every 8 hours, as needed medicine, PRN, days on days off, taken or skipped.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a clash could kill, or the patient had a severe allergic reaction: **Blocking interaction alert** (`interaction-stop-dialog`). The order cannot go out before somebody answers. Use it for the worst level only.
 - If professionals prescribe all day and see many smaller warnings: **Inline warnings by severity** (`inline-interaction-warning`). Each level is as loud as it deserves, and the warning comes before signing.
 - If somebody wants to check everything they take at once: **Drug interaction checker** (`interaction-checker`). All pairs are in one list, the worst first, each with what to do.
+- If reminders must follow the label: every 8 hours, a break, or only when needed: **Set the times for a medicine** (`set-the-times`). Each kind of plan has its own few fields, and the next doses show whether it is right. Not tested yet.
 
 ## Compare
 
@@ -27,6 +28,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Scan the label or the pack | Patients with boxes at home | Hold the box to the camera | Not here, after adding | Not shown here | High: reading print, checking it |
 | Inline warnings by severity | Doctors, pharmacists | Read beside the field, go on | As soon as it is chosen | The worst no, others yes | Medium: levels must be right |
 | Drug interaction checker | Patients, pharmacists | List everything you take | At once, for all pairs | Hardly: the worst is first | Medium |
+| Set the times for a medicine | Patients and carers | Pick a kind, check the doses | Not here | Not shown here | Medium: dates, nights, limits |
 | Pill shape and colour picker | Patients, after adding | Press shape and colour | Not here | Warns of lookalike pills only | Low |
 
 ## Options
@@ -61,7 +63,12 @@ Warnings stand under the medicine field: a red box, a plain line or a folded not
 List everything you take. Every pair that clashes shows with a level and what to do. Best for: Patients with several medicines, pharmacists at the counter, health sites. Avoid when: There is one new medicine and the rest is known. Warn at that field.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions/interaction-checker.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/medicines-and-interactions/previews/interaction-checker.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/medicines-and-interactions/previews/interaction-checker-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/medicines-and-interactions/interaction-checker.html)
 
-### 7. Pill shape and colour picker (`pill-look-builder`)
+### 7. Set the times for a medicine (`set-the-times`)
+
+Pick one of four kinds of plan. The next doses stand beside it with day and hour. Best for: Medicine lists with reminders: courses of antibiotics, pills with breaks, painkillers with a daily limit. Avoid when: Staff give the medicine and sign for it, or the pharmacy label is only read, not followed by a reminder.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions/set-the-times.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/medicines-and-interactions/previews/set-the-times.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/medicines-and-interactions/previews/set-the-times-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/medicines-and-interactions/set-the-times.html)
+
+### 8. Pill shape and colour picker (`pill-look-builder`)
 
 Choose shape, colours and letters, and see the pill as it will look in your reminder. Best for: People with several pills at the same time, and carers who prepare them. Avoid when: The medicine database already has a picture of each pack. Show that.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions/pill-look-builder.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/medicines-and-interactions/previews/pill-look-builder.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/medicines-and-interactions/previews/pill-look-builder-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/medicines-and-interactions/pill-look-builder.html)
@@ -81,6 +88,6 @@ Choose shape, colours and letters, and see the pill as it will look in your remi
 
 ## Often used with it
 
-[Health app screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md), [Health record and test result pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages.md), [Patient records and visit notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md), [Clinic, hospital, vet and pharmacy websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinic-websites.md), [Prescriptions and treatment](https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions.md), [Vaccinations and allergies](https://mj1618.github.io/handfeel-ux-atlas/index/types/vaccinations-allergies.md), [Dialogs](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs.md), [Search and pick fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md), [Health topic pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-topic-pages.md), [Health readings taken at home](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-health-readings.md)
+[Health app screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md), [Health record and test result pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages.md), [Patient records and visit notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md), [Clinic, hospital, vet and pharmacy websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinic-websites.md), [Prescriptions and treatment](https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions.md), [Vaccinations and allergies](https://mj1618.github.io/handfeel-ux-atlas/index/types/vaccinations-allergies.md), [Dialogs](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs.md), [Search and pick fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md), [Health topic pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-topic-pages.md), [Repeat and weekday pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-rules.md), [Reminders and appointment reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders.md), [Health readings taken at home](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-health-readings.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=medicines-and-interactions. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions.json

@@ -3,7 +3,7 @@
 
 Suburb, type, rent and bedrooms in a bar; every home is a card with picture, price and rooms.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The page before the listing on any site for homes, rooms, holiday stays, offices or vehicles, with twenty to many thousands of them
@@ -91,4 +91,4 @@ The bar becomes one line that says what is chosen. It opens a sheet with the sam
 - [Photo gallery with booking box](https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages/photo-gallery-with-booking-box.md): Pictures on top, text below, and a box beside it with your dates and the total.
 - [Search results pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages.md): Find the right thing among everything a search brought back.
 - Alternative to [Car cards with filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/vehicle-listings/car-cards-with-filters.md) in Vehicle listings: Cars as a grid of pictures and prices. Tick filters at the side and the grid narrows at once.
-- Alternative to [Property search first](https://mj1618.github.io/handfeel-ux-atlas/index/types/estate-agent-websites/property-search-first.md) in Estate agent websites: A search box on a street picture, homes right below, then selling, areas and agents.
+- Alternative to [Property search first](https://mj1618.github.io/handfeel-ux-atlas/index/types/estate-agent-websites/property-search-first.md) in Estate agent, new building and rental manager websites: A search box on a street picture, homes right below, then selling, areas and agents.

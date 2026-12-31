@@ -3,7 +3,7 @@
 
 The bell in the chat: every message, only mentions, mute for a time, or leave.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/conversation-tools.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/conversation-tools.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any product where people are in more than about five conversations.
@@ -83,3 +83,4 @@ The panel is a sheet from the bottom. In the list, a long press on a chat may of
 
 - [Notification centres](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md): Show people what is new, and take them to it.
 - [Mute and block list](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation/mute-and-block.md) in Reporting and moderating content: Hide words, people or threads for yourself, and see all of it in one list.
+- Alternative to [Chat theme and background](https://mj1618.github.io/handfeel-ux-atlas/index/types/conversation-tools/own-look-for-a-chat.md): Give one chat its own colour, pattern or picture, for you alone or for everybody in it.

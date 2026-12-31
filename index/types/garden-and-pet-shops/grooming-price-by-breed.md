@@ -78,5 +78,5 @@ After a breed is chosen the picture of the salon goes away and the page moves to
 ## Also consider
 
 - [Dog groomer price list by size](https://mj1618.github.io/handfeel-ux-atlas/index/types/garden-and-pet-shops/grooming-prices-by-size.md): All prices in one table under four dogs. Press a price and the next free times appear.
-- [Garage website with number plate first](https://mj1618.github.io/handfeel-ux-atlas/index/types/garage-and-car-dealer-websites/number-plate-first.md) in Garage and car dealer websites: Type your number plate and see fixed prices for your own car. Tick jobs and book a day.
+- [Garage website with number plate first](https://mj1618.github.io/handfeel-ux-atlas/index/types/garage-and-car-dealer-websites/number-plate-first.md) in Garage, car dealer and car maker websites: Type your number plate and see fixed prices for your own car. Tick jobs and book a day.
 - [Next available slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/first-free.md) in Booking pages and time slots: The next few free times as large buttons, with no calendar to search.

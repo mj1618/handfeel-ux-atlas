@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-AU" data-ui-toasts="left" style="--toast-bottom: 150px" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Floating reactions</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { min-width: 0; background: var(--surface); } h1, p { margin: 0; }
+  .call { position: relative; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 16px; height: 100vh; min-height: 560px; padding: 16px; overflow: hidden; }
+  .see { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+  .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: 1fr 1fr; gap: 12px; min-height: 0; }
+  .tile { position: relative; display: grid; place-content: center; justify-items: center; gap: 8px; min-width: 0; min-height: 0; padding: 12px; border: 3px solid transparent; border-radius: var(--r-lg); background: var(--surface-2); text-align: center; } .tile b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .tile.is-on { border-color: var(--accent); }
+  .tile .r { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--surface-float); box-shadow: var(--shadow); font-size: 26px; line-height: 1; } .tile small { color: var(--text-muted); font-size: var(--fs-13); }
+  .sum { position: absolute; left: 12px; top: 12px; display: flex; flex-wrap: wrap; gap: 6px; } .sum span { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px 4px 8px; border-radius: 99px; background: var(--strong); color: var(--on-strong); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .sum i { font-style: normal; font-size: 18px; line-height: 22px; }
+  .bar { display: grid; justify-items: center; gap: 10px; }
+  .react { display: flex; gap: 2px; padding: 4px; border: 1px solid var(--line-press); border-radius: 99px; background: var(--surface-float); } .react[hidden] { display: none; } .react button { display: grid; place-items: center; width: 48px; height: 44px; border: 0; border-radius: 99px; background: none; font-size: 26px; line-height: 1; cursor: pointer; transition: transform var(--dur-1); } .react button:hover { background: var(--wash-1); transform: translateY(-2px); } .react button:active { transform: scale(.9); } .react button[aria-disabled="true"] { cursor: default; filter: grayscale(1); transform: none; }
+  .ctl { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .air { position: absolute; left: 24px; bottom: 132px; width: min(300px, 60vw); height: min(420px, 62vh); pointer-events: none; }
+  .fly { position: absolute; bottom: 0; left: var(--x); display: grid; justify-items: center; gap: 2px; animation: up 4.2s linear forwards; } .fly i { font-style: normal; font-size: 40px; line-height: 1; } .fly b { padding: 1px 8px; border-radius: 99px; background: var(--strong); color: var(--on-strong); font-size: var(--fs-12); line-height: 18px; font-weight: var(--fw-medium); white-space: nowrap; }
+  @keyframes up { 0% { transform: translate(0, 24px) scale(.5); opacity: 0; } 8% { transform: translate(0, 0) scale(1.08); opacity: 1; } 14% { transform: translate(2px, -20px) scale(1); } 50% { transform: translate(calc(var(--s) * 14px), -170px); } 82% { opacity: 1; } 100% { transform: translate(calc(var(--s) * -8px), min(-330px, -48vh)); opacity: 0; } }
+  .is-still .fly { animation: none; bottom: var(--y); }
+  .note { color: var(--text-muted); font-size: var(--fs-13); text-align: center; }
+  @media (prefers-reduced-motion: reduce) { .air { display: none; } }
+  @media (max-width: 860px) { .air { left: 10px; width: 36vw; } .call { height: 100vh; min-height: 600px; padding: 12px; gap: 12px; } .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, 1fr); gap: 8px; } .tile { padding: 6px; font-size: var(--fs-13); } .tile .r { top: 4px; right: 4px; width: 36px; height: 36px; font-size: 21px; } .react { width: 100%; justify-content: space-between; } .react button { flex: 1; width: auto; min-width: 0; } .sum { left: 6px; top: 6px; } .sum span { padding: 2px 9px 2px 6px; } }
+</style>
+</head>
+<body>
+<main class="call" id="call">
+  <h1 class="ui-sr">Quarterly review with Okafor and Daughters</h1>
+  <div class="see"><span class="ui-small ui-muted" id="see-l">See it as</span><span class="ui-segment" role="group" aria-labelledby="see-l" id="see"><button aria-pressed="true" data-value="guest">Samuel, listening</button><button aria-pressed="false" data-value="host">Nora, speaking</button></span></div>
+  <div class="tiles" id="tiles"></div>
+  <div class="bar"><p class="note" id="note" hidden></p><div class="react" id="react" role="toolbar" aria-label="Send a reaction"></div>
+    <div class="ctl"><button class="ui-btn ui-btn--lg ui-btn--icon" data-ui-press aria-pressed="false" aria-label="Mute"><i data-ui-icon="mic"></i></button><button class="ui-btn ui-btn--lg ui-btn--icon" data-ui-press aria-pressed="false" aria-label="Turn camera off"><i data-ui-icon="video"></i></button><button class="ui-btn ui-btn--lg ui-btn--fold" id="tog" aria-expanded="true" aria-controls="react"><i data-ui-icon="smile"></i>React</button><button class="ui-btn ui-btn--lg ui-btn--icon" id="set" data-ui-menu="opts" data-ui-align="end" aria-label="Reaction settings"><i data-ui-icon="more"></i></button><button class="ui-btn ui-btn--lg ui-btn--danger" id="leave">Leave</button></div></div>
+  <div class="air" id="air" aria-hidden="true"></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="opts" popover aria-label="Reaction settings"></div>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), esc = ui.escape, quick = hf.preview;
+  const R = [['👏', 'Clap', 'clapped'], ['👍', 'Thumbs up', 'agreed'], ['❤️', 'Heart', 'sent a heart'], ['😂', 'Laugh', 'laughed'], ['😮', 'Surprised', 'were surprised'], ['🎉', 'Celebrate', 'celebrated']];
+  const P = [['Nora Whitfield', 3], ['Chidi Okafor', 5], ['Adaeze Okafor', 2], ['Imogen Karras', 1], ['Samuel Brightwater-Nakagawa', 6], ['Tomasz Wieczorek', 4]].map(([name, c]) => ({ name, c, id: name.split(' ')[0] }));
+  let view = 'guest', on = true, calm = false; const held = {}, count = new Map(); let lane = 0, last = 0, sayT;
+  const face = (p) => `<span class="ui-avatar ui-avatar--xl ui-avatar--${p.c}" aria-hidden="true">${p.name.split(' ').map((w) => w[0]).slice(0, 2).join('')}</span>`;
+  $('tiles').innerHTML = P.map((p) => `<div class="tile ${p.id === 'Nora' ? 'is-on' : ''}" data-id="${p.id}">${face(p)}<b data-n></b>${p.id === 'Nora' ? '<small>Speaking</small><div class="sum" id="sum"></div>' : ''}<span class="r" hidden></span></div>`).join('');
+  const tile = (id) => document.querySelector(`[data-id="${id}"]`), me = () => view === 'guest' ? 'Samuel' : 'Nora';
+  function draw() {
+    P.forEach((p) => { tile(p.id).querySelector('[data-n]').textContent = p.id === me() ? 'You' : p.name; });
+    $('react').innerHTML = R.map(([e, n], i) => `<button type="button" data-i="${i}" tabindex="${i ? -1 : 0}" aria-label="${n}" data-ui-tip="${n}" ${on ? '' : 'aria-disabled="true"'}>${e}</button>`).join('');
+    $('note').hidden = on; $('note').textContent = view === 'host' ? 'You have turned reactions off for this call' : 'Nora has turned reactions off for this call';
+    $('opts').innerHTML = `<button class="ui-menu__item" role="menuitemcheckbox" aria-checked="${!calm}" data-o="calm">${ui.icon('check')}<span>Let reactions float over the call</span></button>${view === 'host' ? `<button class="ui-menu__item" role="menuitemcheckbox" aria-checked="${on}" data-o="on">${ui.icon('check')}<span>Allow reactions for everybody</span></button>` : ''}`;
+    sum();
+  }
+  /* The speaker's figure: one person counts once per kind, and it goes 6 s after the last one. */
+  function sum() { $('sum').innerHTML = [...count].map(([i, who]) => `<span><i aria-hidden="true">${R[i][0]}</i>${who.size}<span class="ui-sr" style="padding:0"> ${R[i][2]}</span></span>`).join(''); }
+  const gone = {};
+  function send(i, id, still) {
+    if (!on) return; const [e] = R[i];
+    if (!count.has(i)) count.set(i, new Set()); count.get(i).add(id); sum(); clearTimeout(gone[i]); if (!still) gone[i] = setTimeout(() => { count.delete(i); sum(); }, 6000);
+    if (P.some((p) => p.id === id)) { const b = tile(id).querySelector('.r'); b.textContent = e; b.hidden = false; clearTimeout(held[id]); if (!still) held[id] = setTimeout(() => { b.hidden = true; }, 5000); }
+    if (!calm && $('air').childElementCount < 24) { const f = document.createElement('span'); f.className = 'fly'; f.style.cssText = `--x:${lane % 4 * 22 + 2}%;--s:${lane % 2 ? 1 : -1};--y:${[8, 34, 60, 82, 20, 48][lane % 6]}%`; f.innerHTML = `<i>${e}</i><b>${id === me() ? 'You' : esc(id)}</b>`; lane++; $('air').append(f); if (!still) f.addEventListener('animationend', () => f.remove()); }
+    clearTimeout(sayT); sayT = setTimeout(() => ui.say([...count].map(([k, w]) => `${w.size} ${R[k][2]}`).join(', ')), 1500);
+  }
+  const press = (i) => { if (!on) return ui.say('Reactions are off'); const now = Date.now(); if (now - last < 250) return; last = now; send(i, me()); };
+  $('react').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) press(+b.dataset.i); });
+  $('react').addEventListener('keydown', (e) => { const a = [...$('react').children], i = a.indexOf(document.activeElement), to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: a.length - 1 }[e.key]; if (to === undefined || i < 0) return; e.preventDefault(); const n = a[(to + a.length) % a.length]; a.forEach((b) => { b.tabIndex = b === n ? 0 : -1; }); n.focus(); });
+  const fold = (o) => { $('react').hidden = !o; $('tog').setAttribute('aria-expanded', o); };
+  $('tog').onclick = () => { const o = $('react').hidden; fold(o); if (o) $('react').querySelector('[tabindex="0"]').focus(); };
+  $('opts').addEventListener('click', (e) => { const o = e.target.closest('[data-o]')?.dataset.o; if (!o) return; ui.hide($('opts')); if (o === 'calm') { calm = !calm; if (calm) $('air').replaceChildren(); ui.toast(calm ? 'Reactions stay on the pictures' : 'Reactions float over the call'); } else { on = !on; count.clear(); ui.toast(on ? 'Everybody can react' : 'Reactions are off for everybody'); } draw(); });
+  $('leave').onclick = () => ui.toast('Leaving the call: not part of this demo');
+  const as = (v) => { view = v; document.querySelectorAll('#see button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v)); draw(); };
+  $('see').addEventListener('ui:change', (e) => as(e.detail.value));
+  draw();
+  const wave = (list, still) => list.forEach(([i, id], k) => still ? send(i, id, true) : setTimeout(() => send(i, id), k * 260));
+  const CLAPS = [[0, 'Chidi'], [0, 'Adaeze'], [2, 'Imogen'], [0, 'Tomasz'], [5, 'Chidi']];
+  document.addEventListener('ui:state', () => queueMicrotask(() => { const s = ui.state;
+    if (quick) $('call').classList.add('is-still');
+    if (s === 'as-speaker') { as('host'); $('call').classList.add('is-still'); wave([[0, 'Chidi'], [0, 'Adaeze'], [0, 'Samuel'], [2, 'Imogen'], [0, 'Tomasz'], [1, 'Chidi']], true); }
+    else if (s === 'turned-off') { on = false; draw(); }
+    else if (s === 'without-floating') { calm = true; draw(); wave([[0, 'Chidi'], [0, 'Adaeze'], [2, 'Imogen']], true); }
+    else if (s === 'strip-closed') fold(false);
+    else if (quick) wave(CLAPS, true); else setTimeout(() => wave(CLAPS), 700);
+  }));
+  /* Somebody reacts now and then, so there is something to look at. */
+  if (!quick) setInterval(() => { if (hf.paused || ui.state !== 'default' || Date.now() - last < 4000) return; wave([[[0, 'Tomasz'], [0, 'Imogen']], [[1, 'Adaeze']], [[3, 'Chidi'], [3, 'Adaeze'], [3, 'Tomasz']]][Math.floor(Math.random() * 3)]); }, 9000);
+})();
+</script>
+</body>
+</html>

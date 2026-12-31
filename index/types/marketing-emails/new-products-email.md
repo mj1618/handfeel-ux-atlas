@@ -3,7 +3,7 @@
 
 Six products in two columns, each with a picture, one line and its price.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops with new things every few weeks: arrivals, a season, a theme, or what goes with an earlier order.

@@ -79,5 +79,5 @@ Tiles in two rows of three, the phone number always in the top bar. All later st
 
 - [Repair request with prices](https://mj1618.github.io/handfeel-ux-atlas/index/types/repair-bookings/repair-request.md): Tick what is broken, see the price of each fault, then bring it, post it or have us come.
 - [Heating and electrician website: repair or new](https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites/repair-or-new-one.md) in Websites for local trades: Two doors. A fault gets one thing to try and a visit today, a new system gets a price range.
-- [Garage price list by job](https://mj1618.github.io/handfeel-ux-atlas/index/types/garage-and-car-dealer-websites/repair-price-list.md) in Garage and car dealer websites: Every job with its price in one list. Choose small, medium or large car, add jobs, book.
+- [Garage price list by job](https://mj1618.github.io/handfeel-ux-atlas/index/types/garage-and-car-dealer-websites/repair-price-list.md) in Garage, car dealer and car maker websites: Every job with its price in one list. Choose small, medium or large car, add jobs, book.
 - Alternative to [Video call before a visit](https://mj1618.github.io/handfeel-ux-atlas/index/types/repair-bookings/video-call-before-visit.md): Show the fault to a technician on a call. It is fixed there, or the right part comes along.

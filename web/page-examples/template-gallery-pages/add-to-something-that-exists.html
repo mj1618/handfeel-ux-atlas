@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apply a template to an existing project</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* the page around it: the same in every option of this type */
+body { background: var(--surface); font-size: var(--fs-14); line-height: 20px; }
+[tabindex="-1"]:focus { outline: 0; }
+.hd { display: flex; align-items: center; gap: var(--sp-6); height: 52px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); }
+.hd__brand { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); white-space: nowrap; } .hd nav { display: flex; gap: var(--sp-5); height: 100%; } .hd nav .ui-tab { height: 100%; font-weight: var(--fw-regular); } .hd nav .ui-tab[aria-current] { font-weight: var(--fw-medium); } .hd__end { margin-left: auto; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; overflow-wrap: anywhere; }
+/* this option */
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 348px; } .two.is-shut { grid-template-columns: minmax(0, 1fr); }
+.proj { padding: var(--sp-6) var(--sp-8) 64px; min-width: 0; max-width: 860px; }
+.proj__head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--sp-3); } .proj__head p { margin: 4px 0 0; color: var(--text-muted); }
+.g { margin-top: var(--sp-6); } .g h2 { display: flex; align-items: baseline; gap: 8px; margin: 0; padding-bottom: 6px; border-bottom: 1px solid var(--line-press); font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .g h2 span { font-weight: var(--fw-regular); color: var(--text-muted); }
+.g ul { margin: 0; padding: 0; list-style: none; }
+.t { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto 84px; gap: 4px 12px; align-items: center; min-height: 40px; padding: 6px 8px; border-bottom: 1px solid var(--line); } .t > * { min-width: 0; }
+.t .box { width: 16px; height: 16px; border: 1.5px solid var(--line-field); border-radius: 4px; display: grid; place-items: center; } .t .box .ui-icon { width: 12px; height: 12px; } .t .when { text-align: right; color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; } .t .more { color: var(--text-muted); font-size: var(--fs-13); }
+.t.is-done .name { color: var(--text-muted); text-decoration: line-through; }
+.t.is-new { background: var(--wash-accent); } .t.is-new .more { color: var(--accent); font-weight: var(--fw-medium); } .t.is-new > .ui-icon { color: var(--accent); width: 18px; height: 18px; }
+.t.is-gone .name { text-decoration: line-through; } .t.is-gone .more { color: var(--bad); font-weight: var(--fw-medium); }
+.set { border-left: 1px solid var(--line); min-width: 0; } .set__in { position: sticky; top: 0; display: grid; gap: var(--sp-5); padding: var(--sp-6) var(--sp-6) var(--sp-5); }
+.set__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; } .set__head h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .set__head small { display: none; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+.parts { border: 0; margin: 0; padding: 0; min-width: 0; } .parts legend, .set .lab { padding: 0; margin: 0 0 4px; font-weight: var(--fw-medium); }
+.part { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; align-items: start; padding: 7px 0; cursor: pointer; } .part small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .part input { margin-top: 1px; }
+.stay { margin: 0; padding: var(--sp-3) 0 0; border-top: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); } .stay b { color: var(--text); font-weight: var(--fw-medium); }
+.go { display: grid; gap: 8px; } .go p { margin: 0; font-size: var(--fs-13); color: var(--text-muted); }
+@media (max-width: 860px) {
+  html { --bar-bottom: 76px; } .hd { padding: 0 var(--sp-4); } .hd nav { display: none; }
+  .two { grid-template-columns: minmax(0, 1fr); } .set { order: -1; border: 0; border-bottom: 8px solid var(--surface-2); } .set__head small { display: block; } .set__in { position: static; padding: var(--sp-4); } .proj { padding: var(--sp-5) var(--sp-4) 120px; }
+  .go { position: fixed; z-index: 5; inset: auto 0 0; padding: 12px var(--sp-4); background: var(--surface); border-top: 1px solid var(--line); } .go p:empty { display: none; }
+  .t { grid-template-columns: 20px minmax(0, 1fr) auto; padding-inline: 4px; } .t .more { grid-column: 2; grid-row: 2; } .t .when { grid-column: 3; grid-row: 1; } .t .more:empty { display: none; } .part { padding: 11px 0; }
+}
+</style>
+</head>
+<body>
+<header class="hd"><span class="hd__brand"><span class="ui-avatar ui-avatar--square ui-avatar--mark">F</span>Fernhill Studio</span><nav aria-label="Main"><a class="ui-tab" href="#x">Home</a><a class="ui-tab" href="#x" aria-current="page">Projects</a><a class="ui-tab" href="#x">Templates</a><a class="ui-tab" href="#x">Team</a></nav><span class="hd__end"><span class="ui-avatar ui-avatar--2" title="Imogen Kaye">IK</span></span></header>
+<main class="two" id="two">
+  <div class="proj"><div class="proj__head"><div><h1 class="h1" id="h" tabindex="-1">Marlow Dental, new brand</h1><p id="sum" aria-live="polite"></p></div><button class="ui-btn" id="open" type="button" hidden><i data-ui-icon="layers"></i>Add a template</button></div><div id="list"></div></div>
+  <aside class="set" id="set" aria-labelledby="set-t"><div class="set__in">
+    <div class="set__head"><h2 id="set-t">Add a template<small>to Marlow Dental, new brand</small></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" id="shut" type="button" aria-label="Close without adding"><i data-ui-icon="x"></i></button></div>
+    <div class="ui-field"><label class="ui-label" for="tpl">Template</label><span class="ui-select"><select id="tpl"><option value="onb">Client onboarding</option><option value="web">Website project</option><option value="bid">Proposal or tender</option></select></span></div>
+    <div><p class="lab" id="how-l">Tasks already here</p><span class="ui-segment" role="group" aria-labelledby="how-l" id="how"><button type="button" aria-pressed="true" data-value="add">Keep all</button><button type="button" aria-pressed="false" data-value="replace">Replace open ones</button></span></div>
+    <fieldset class="parts"><legend>What to add</legend><div id="parts"></div></fieldset>
+    <div class="ui-field"><label class="ui-label" for="from">Count dates from</label><div class="ui-control" data-ui-date id="from-box"><input class="ui-input" id="from" data-value="2027-01-04" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+    <p class="stay" id="stay"></p>
+    <div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="button" id="go"></button><p id="why" role="status"></p></div>
+  </div></aside>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), D = ui.date, esc = ui.escape, S = ui.state, plural = (n, a) => n + ' ' + a + (n === 1 ? '' : 's');
+/* the templates of this type; the number is the working day after the start */
+const TPL = {
+  onb: [['Before we start', [['Send welcome email', 1], ['Collect logos and logins', 3], ['Set up shared folder', 4], ['Send first invoice', 6]]], ['Kick-off', [['Book kick-off call', 7], ['Agree goals and dates', 9], ['Name one contact on each side', 10], ['Send meeting notes', 11]]], ['First work', [['Share first draft', 13], ['Collect feedback', 14], ['Agree on changes', 16], ['Deliver version one', 17]]], ['After a month', [['Ask how it is going', 19], ['Plan next month', 19]]]],
+  web: [['Brief', [['Agree goals and budget', 1], ['List all pages', 3], ['Sign off the brief', 5]]], ['Design', [['Sketch home page', 8], ['Design page types', 14], ['Client review', 18], ['Final designs', 22]]], ['Build', [['Set up test site', 24], ['Build page types', 34], ['Move the text across', 38], ['Test on phones', 41]]], ['Go live', [['Final check', 44], ['Switch over', 45], ['Fix first week issues', 50]]]],
+  bid: [['Decide', [['Read the request', 0], ['Check we can meet the date', 0], ['Agree to bid or not', 1]]], ['Write', [['Draft our approach', 3], ['Pick two past projects', 4], ['Work out the price', 5], ['Write the team page', 6]]], ['Send', [['Second pair of eyes', 7], ['Final proofread', 8], ['Send a day early', 8]]]]
+};
+const START = [['Before we start', [{ n: 'Send welcome email', done: 1, m: 'Done by Imogen', d: '2026-12-21' }, { n: 'Collect logos and logins', m: '3 comments', worked: 1, d: '2026-12-30' }]], ['Design', [{ n: 'Sketch two directions', m: '2 h booked', worked: 1, d: '2027-01-12' }, { n: 'Choose typefaces', d: '2027-01-14' }, { n: 'Business cards and letterheads', d: '2027-01-20' }]]];
+let now = JSON.parse(JSON.stringify(START)), kind = 'onb', how = 'add', off = new Set(['After a month']), from = '2027-01-04', open = true, fresh = new Set();
+const key = (s) => s.toLowerCase(), day = (iso) => { const d = D.fromIso(iso); return D.DAYS[d.getDay()].slice(0, 3) + ' ' + d.getDate() + ' ' + D.MONTHS[d.getMonth()].slice(0, 3); };
+const work = (iso, n) => { let d = D.fromIso(iso); while (n > 0 || d.getDay() % 6 === 0) { d = D.addDays(d, 1); if (d.getDay() % 6) n--; } return D.iso(d); };
+const leaves = (t) => how === 'replace' && !t.done && !t.worked;
+const has = (n) => now.some(([, l]) => l.some((t) => key(t.n) === key(n) && !leaves(t)));
+const adds = () => TPL[kind].filter(([g]) => !off.has(g)).map(([g, l]) => [g, l.filter(([n]) => !has(n)).map(([n, w]) => ({ n, d: from ? work(from, w) : '', isNew: 1 }))]);
+/* what the project will be: old groups first, a group of the same name takes the new tasks */
+function after() { const out = now.map(([g, l]) => [g, l.map((t) => ({ ...t, gone: open && leaves(t) }))]); if (open) for (const [g, l] of adds()) { if (!l.length) continue; const same = out.find(([x]) => key(x) === key(g)); same ? same[1].push(...l) : out.push([g, l]); } return out; }
+const row = (t) => '<li class="t ' + (t.isNew ? 'is-new' : t.gone ? 'is-gone' : t.done ? 'is-done' : '') + '">' + (t.isNew ? ui.icon('plus') : '<span class="box" role="img" aria-label="' + (t.done ? 'Done' : 'Open') + '">' + (t.done ? ui.icon('check') : '') + '</span>') + '<span class="name">' + esc(t.n) + '</span><span class="more">' + (t.isNew ? 'New' : t.gone ? 'Goes' : t.m || '') + '</span><span class="when">' + (t.d ? day(t.d) : 'No date') + '</span></li>';
+function draw() {
+  const list = after(), n = adds().flatMap(([, l]) => l).length, all = now.flatMap(([, l]) => l), gone = all.filter(leaves).length, keep = all.length - gone;
+  $('list').innerHTML = list.map(([g, l]) => '<section class="g"><h2>' + esc(g) + ' <span>' + l.filter((t) => !t.gone).length + '</span></h2><ul>' + l.map(row).join('') + '</ul></section>').join('');
+  $('sum').textContent = open ? plural(all.length, 'task') + ' now, ' + (keep + n) + ' after' : plural(all.length, 'task') + ', ' + all.filter((t) => t.done).length + ' done';
+  $('two').classList.toggle('is-shut', !open); $('set').hidden = !open; $('open').hidden = open; if (!open) return;
+  for (const p of $('parts').children) { const [g, l] = TPL[kind][p.dataset.i], here = l.filter(([x]) => has(x)).length; p.querySelector('small').textContent = here === l.length ? 'All ' + l.length + ' are here already' : plural(l.length, 'task') + (here ? ', ' + here + ' here already' : ''); p.querySelector('input').disabled = here === l.length; }
+  $('stay').innerHTML = how === 'add' ? '<b>Nothing is lost.</b> All ' + plural(all.length, 'task') + ', comments and hours stay as they are.' : '<b>' + plural(gone, 'untouched task') + (gone === 1 ? ' goes.' : ' go.') + '</b> ' + keep + ' with work in them stay: done, commented or with hours.';
+  const why = !from ? 'Write the day to count from, such as 4 Jan.' : !n ? ($('parts').querySelector('input:not(:disabled)') ? 'Tick a part to add.' : 'Every task of this template is here already.') : '';
+  $('why').textContent = why; $('go').textContent = n && from ? (how === 'add' ? 'Add ' + plural(n, 'task') : 'Replace ' + gone + ' with ' + n) : 'Add tasks'; why ? $('go').setAttribute('aria-disabled', 'true') : $('go').removeAttribute('aria-disabled');
+}
+const parts = () => { $('parts').innerHTML = TPL[kind].map(([g], i) => '<label class="part" data-i="' + i + '"><input class="ui-check" type="checkbox" ' + (off.has(g) ? '' : 'checked') + '><span>' + g + '<small></small></span></label>').join(''); };
+const pressHow = (v) => { how = v; for (const b of $('how').children) b.setAttribute('aria-pressed', b.dataset.value === v); };
+$('parts').addEventListener('change', (e) => { const g = TPL[kind][e.target.closest('.part').dataset.i][0]; e.target.checked ? off.delete(g) : off.add(g); draw(); });
+$('tpl').onchange = (e) => { kind = e.target.value; off = new Set(); parts(); draw(); };
+$('how').addEventListener('ui:change', (e) => { how = e.detail.value; draw(); });
+$('from-box').addEventListener('ui:change', (e) => { from = e.detail.bad ? '' : e.detail.value; draw(); });
+$('shut').onclick = () => { open = false; draw(); $('open').focus(); };
+$('open').onclick = () => { open = true; draw(); $('tpl').focus(); scrollTo(0, 0); };
+$('go').onclick = () => { if ($('go').getAttribute('aria-disabled')) return; const was = now, n = adds().flatMap(([, l]) => l).length; now = after().map(([g, l]) => [g, l.filter((t) => !t.gone).map(({ gone, isNew, ...t }) => t)]).filter(([, l]) => l.length); open = false; draw(); $('h').focus({ preventScroll: true }); scrollTo(0, 0);
+  ui.toast(plural(n, 'task') + ' added', { action: 'Undo', ms: 10000, onAction() { now = was; open = true; draw(); $('go').focus(); } }); };
+if (S === 'replace') pressHow('replace'); if (S === 'nothing-ticked') off = new Set(TPL.onb.map(([g]) => g));
+if (S === 'all-here') { now = [...now, ...TPL.onb.slice(1).map(([g, l]) => [g, l.map(([n, w]) => ({ n, d: work(from, w) }))])]; now[0] = [now[0][0], [...now[0][1], ...TPL.onb[0][1].slice(2).map(([n, w]) => ({ n, d: work(from, w) }))]]; }
+if (S === 'added') { now = after().map(([g, l]) => [g, l.map(({ gone, isNew, ...t }) => t)]); open = false; }
+parts(); draw();
+</script>
+</body>
+</html>

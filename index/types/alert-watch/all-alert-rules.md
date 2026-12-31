@@ -86,6 +86,6 @@ Each row becomes a card: switch, name and condition, then last alert and who is 
 - [Alert list with severity](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch/alert-list.md): A table of open problems, worst first. Acknowledge one, solve it, then resolve it.
 - [Alert threshold with history preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch/threshold-with-history.md): Drag the limit over the last 14 days and see how often it would have alerted you.
 - [Notification preferences](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences.md): Let someone choose which notifications they get, where, and when.
-- [Automation overviews and runs](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-runs.md): See that automations work, find out why one did not, and put it right.
+- [Automation overviews and runs](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-runs.md): See that automations work, find out why one did not, put it right, and know what they save.
 - Alternative to [Who gets which alert (routing and test)](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch/who-hears-what.md): Rules send each alert to the right team. Try one to see where it lands, and test every place.
 - Alternative to [Which alarms come most often (alarm history)](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch/which-alarm-comes-most.md): Past alarms counted by cause, most first, with how long they lasted and who answered.

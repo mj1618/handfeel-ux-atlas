@@ -4,7 +4,7 @@
 Let others see where you are, only as exactly and as long as you want.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 31 of 100, which is how likely a normal product needs this. Also called: live location, live location sharing, share arrival time, share ETA, live caller location, text a link to locate, check in when home, safe arrival, privacy zone, hide home on map, approximate location, fuzzy location, location bubble, find my friends, request location.
+8 options, most useful first. Usefulness 31 of 100, which is how likely a normal product needs this. Also called: live location, live location sharing, share arrival time, share ETA, live caller location, text a link to locate, check in when home, safe arrival, privacy zone, hide home on map, approximate location, fuzzy location, location bubble, find my friends, request location, friends on a map, friends map, location sharing with friends, share my location with friends, who is nearby, family locator, find my family, family map, family location sharing, place alerts, where is everybody.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If sharing is always on, with family, friends and colleagues: **Exact or approximate location per person** (`exact-or-approximate-per-person`). Each person gets their own level, and you see what they see.
 - If routes, runs or photos with a place are published: **Privacy zone around home** (`privacy-zone-around-home`). The start and the end give a home away. The zone cuts them for every route.
 - If you need the place of somebody without your app: **Ask for a location by text link** (`ask-by-text-link`). A link in a text works on any phone and needs no account.
+- If a group of friends wants to see who is close: **Friends on one map** (`friends-on-one-map`). All faces are on one map, the nearest comes first, and everybody can pause.
+- If a family wants one standing page for everybody: **Family locator: list and map** (`family-on-one-map`). The list says place, time and battery at once, and arrivals come as messages.
 
 ## Compare
 
@@ -22,7 +24,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|---|
 | Live location for a set time | A moving dot on a map | To a few metres | When the time is up | The person sharing | Yes | Both sides |
 | Share arrival time (ETA) | A time, then the way | To the minute | On arrival | The driver, or by itself | Yes, on this trip | Driver only, others get text |
+| Friends on one map | A face on the map | Exact, with its age | Always, until each one stops | Everybody who said yes | Yes, while the app shares | All of them |
 | Ask for a location by text link | One place, once | To a few metres | At once | The person who asks | No | Nobody |
+| Family locator: list and map | Place, last seen, battery | To a named place | Always, until each one stops | Everybody in the family | Yes, all day | All of them |
 | Exact or approximate location per person | A dot, a circle or a city | You choose for each person | When you change it | The person sharing | As much as you allow | Both sides |
 | Arrival check-in | "Arrived", or an alert | Nothing until something is wrong | On arrival | The person on the way | No | Both sides |
 | Privacy zone around home | A route with its ends missing | Exact outside the zone | Never, until removed | Set once by the owner | No, shown afterwards | Owner only |
@@ -39,22 +43,32 @@ Choose 15 minutes, 1 hour or 8 hours. The other person sees you move until then.
 Friends see when you arrive, in large figures, and where you are on the way. Best for: Drives to a meeting, a pick-up, a customer or home. Avoid when: There is no destination.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/location-sharing/share-arrival-time.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/location-sharing/previews/share-arrival-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/location-sharing/previews/share-arrival-time-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/location-sharing/share-arrival-time.html)
 
-### 3. Ask for a location by text link (`ask-by-text-link`)
+### 3. Friends on one map (`friends-on-one-map`)
+
+A full map with a face for each friend, the closest first below, and Pause for yourself. Best for: Friends who like to meet by chance, a group in one city, a festival or a ski trip. Avoid when: Somebody has to be found or looked after: use the family page. Meeting once: share for a set time.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/location-sharing/friends-on-one-map.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/location-sharing/previews/friends-on-one-map.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/location-sharing/previews/friends-on-one-map-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/location-sharing/friends-on-one-map.html)
+
+### 4. Ask for a location by text link (`ask-by-text-link`)
 
 Text a link to a caller. One press on their phone shows you where they are, once. Best for: Breakdowns, repairs, deliveries and help lines. Avoid when: You need to follow somebody over time.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/location-sharing/ask-by-text-link.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/location-sharing/previews/ask-by-text-link.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/location-sharing/previews/ask-by-text-link-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/location-sharing/ask-by-text-link.html)
 
-### 4. Exact or approximate location per person (`exact-or-approximate-per-person`)
+### 5. Family locator: list and map (`family-on-one-map`)
+
+Everybody in a list with place, last seen and battery; press one and the map goes there. Best for: Families with children on their own, and relatives somebody looks after. Avoid when: Adults who have not agreed to be seen all day. Staff: the law and trust ask for much less.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/location-sharing/family-on-one-map.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/location-sharing/previews/family-on-one-map.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/location-sharing/previews/family-on-one-map-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/location-sharing/family-on-one-map.html)
+
+### 6. Exact or approximate location per person (`exact-or-approximate-per-person`)
 
 Choose for each person: exact place, an area, only the city, or nothing. Best for: Family and friend apps where sharing is always on. Avoid when: People share only now and then.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/location-sharing/exact-or-approximate-per-person.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/location-sharing/previews/exact-or-approximate-per-person.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/location-sharing/previews/exact-or-approximate-per-person-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/location-sharing/exact-or-approximate-per-person.html)
 
-### 5. Arrival check-in (`arrival-check-in`)
+### 7. Arrival check-in (`arrival-check-in`)
 
 Your contact hears when you arrive, and gets your place only if you do not answer. Best for: The way home at night, people who work alone, young people on the way. Avoid when: Somebody needs to plan around your arrival.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/location-sharing/arrival-check-in.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/location-sharing/previews/arrival-check-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/location-sharing/previews/arrival-check-in-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/location-sharing/arrival-check-in.html)
 
-### 6. Privacy zone around home (`privacy-zone-around-home`)
+### 8. Privacy zone around home (`privacy-zone-around-home`)
 
 Pull a circle around your home. Every route is cut where it enters the circle. Best for: Running, cycling and driving apps that publish routes. Avoid when: Only people you trust ever see the map.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/location-sharing/privacy-zone-around-home.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/location-sharing/previews/privacy-zone-around-home.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/location-sharing/previews/privacy-zone-around-home-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/location-sharing/privacy-zone-around-home.html)
@@ -73,6 +87,6 @@ Pull a circle around your home. Every route is cut where it enters the circle. B
 
 ## Often used with it
 
-[Team chat home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-home-pages.md), [Habit and fitness trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.md), [Ride booking](https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking.md), [Call centre tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre.md), [Job sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets.md), [Journey and trip planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners.md), [Device permission prompts](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [Map layers and map styles](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-layers.md), [Who can see and reach you](https://mj1618.github.io/handfeel-ux-atlas/index/types/visibility-settings.md), [Message composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md), [Finding and adding friends](https://mj1618.github.io/handfeel-ux-atlas/index/types/add-friends.md), [Flight and ride status](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status.md), [Special messages in a chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-kinds.md)
+[Team chat home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-home-pages.md), [Habit and fitness trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.md), [Ride booking](https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking.md), [Call centre tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre.md), [Job sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets.md), [Journey and trip planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners.md), [Device permission prompts](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [Map layers and map styles](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-layers.md), [Who can see and reach you](https://mj1618.github.io/handfeel-ux-atlas/index/types/visibility-settings.md), [Message composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md), [Finding and adding friends](https://mj1618.github.io/handfeel-ux-atlas/index/types/add-friends.md), [Flight and ride status](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status.md), [Map and list search pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages.md), [Time tracking and timesheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md), [Special messages in a chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-kinds.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=location-sharing. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/location-sharing.json

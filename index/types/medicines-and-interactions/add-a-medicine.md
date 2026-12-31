@@ -3,7 +3,7 @@
 
 Type three letters, pick the name, press the strength. Time and amount are already filled in.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Medicine lists and reminder apps for patients and the people who care for them.
@@ -81,3 +81,4 @@ One column, time and amount side by side, Add medicine over the full width.
 - [Pill shape and colour picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions/pill-look-builder.md): Choose shape, colours and letters, and see the pill as it will look in your reminder.
 - [Medicines by time of day](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records/medicines-by-time.md) in Patient records and visit notes: Today in order: morning, evening, bedtime. Press Taken for each.
 - [Prescription form](https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions/prescription-form.md) in Prescriptions and treatment: Choose the medicine, strength, dose and days; the label beside it shows what the patient reads.
+- Alternative to [Set the times for a medicine](https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions/set-the-times.md): Pick one of four kinds of plan. The next doses stand beside it with day and hour.

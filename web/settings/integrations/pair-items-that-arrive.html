@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pair items that arrive from another system</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.ui-page { max-width: 1080px; margin-inline: auto; }
+.grp { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2); min-height: 44px; } .grp h2 { margin: 0; font-size: var(--fs-16); } .grp h2 span { font-weight: var(--fw-regular); font-size: var(--fs-13); color: var(--text-muted); margin-left: 6px; }
+.cols, .pair { display: grid; grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr) 250px; gap: var(--sp-2) var(--sp-4); align-items: center; } .cols { font-size: var(--fs-13); color: var(--text-muted); padding-bottom: var(--sp-2); }
+.pairs { list-style: none; margin: 0 0 var(--sp-6); padding: 0; border-top: 1px solid var(--line); } .pair { padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); }
+.it { min-width: 0; overflow-wrap: anywhere; } .it b { display: block; font-weight: var(--fw-medium); } .it small { display: block; font-size: var(--fs-13); color: var(--text-muted); } .it mark { font-weight: inherit; }
+.it--none { color: var(--text-muted); } .pair > .ui-icon { color: var(--text-muted); } .why { margin-top: 4px; }
+.pack { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin-top: var(--sp-2); font-size: var(--fs-13); } .pack input { width: 64px; }
+.act { display: flex; gap: var(--sp-2); justify-content: flex-end; }
+.pair--done { padding: var(--sp-3) 0; }
+.lab { display: none; }
+@media (max-width: 860px) { .cols { display: none; } .pair { grid-template-columns: 24px minmax(0, 1fr); } .pair > .it:first-child { grid-column: 1 / -1; } .act { grid-column: 1 / -1; justify-content: stretch; } .act > .ui-btn:not(.ui-btn--icon) { flex: 1; } .lab { display: block; font-size: var(--fs-12); color: var(--text-muted); } .grp .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="t" tabindex="-1" style="outline:none"></h1></div><p class="ui-pagehead__lead" id="lead" role="status"></p></header>
+  <div class="ui-empty" id="none" hidden><i data-ui-art="done"></i><h3>Everything from Shelfright has its product</h3><p id="none-t"></p></div>
+  <div id="list"></div>
+  <div id="skip"></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="more" popover><button class="ui-menu__item" data-m="pick"><i data-ui-icon="search"></i><span>Choose another product</span></button><button class="ui-menu__item" data-m="new"><i data-ui-icon="plus"></i><span>Make a new product</span></button><button class="ui-menu__item" data-m="skip"><i data-ui-icon="x"></i><span>Skip, it is not ours</span></button></div>
+<dialog class="ui-dialog" id="pick"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Which product is it?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><p id="pick-t" style="margin:0"></p><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" role="combobox" aria-expanded="true" aria-controls="found" aria-label="Find a product" placeholder="Name or code" autocomplete="off" autofocus></div><div class="ui-listbox" id="found" role="listbox" aria-label="Products" style="max-height:280px;overflow:auto"></div></div></dialog>
+<dialog class="ui-dialog" id="make"><form id="mf" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title">New product</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-fields"><p class="ui-small ui-muted" style="margin:0;grid-column:1/-1">Filled in from Shelfright. Change what you call it here.</p><div class="ui-field"><label class="ui-label" for="m-n">Name</label><input class="ui-input" id="m-n" autofocus><p class="ui-error" id="m-e" hidden>Give it a name</p></div><div class="ui-field is-half is-keep"><label class="ui-label" for="m-c">Code</label><input class="ui-input" id="m-c"></div><div class="ui-field is-half is-keep"><label class="ui-label" for="m-p">Price</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="m-p" inputmode="decimal"></div></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Make and link</button></div></form></dialog>
+<script>
+/* Larkfield Supplies, the office supplier of the other options. Its online shop Shelfright sends products and orders. Monday 28 December, 2:40 pm. */
+const $ = (id) => document.getElementById(id), esc = ui.escape, many = (n, one) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : `${one}s`}`;
+const OURS = [['Desk lamp with clamp, black', 'LMP-104', 38], ['Desk lamp with clamp, white', 'LMP-105', 12], ['Whiteboard marker, blue', 'MRK-201', 640], ['Whiteboard marker, set of 4', 'MRK-210', 85], ['Copy paper A4, box of 5 reams', 'PAP-005', 212], ['Lever arch file, A4, grey', 'FIL-031', 156], ['Lever arch file, A4, black', 'FIL-030', 90], ['Monitor arm, single', 'ARM-011', 24], ['Monitor arm, double', 'ARM-012', 9], ['Sticky notes 76 mm, yellow', 'NOT-076', 430], ['Cable tray under the desk', 'CAB-020', 31], ['Footrest, tilting', 'FTR-002', 17]].map(([n, c, s]) => ({ n, c, s }));
+const own = (c) => OURS.find((p) => p.c === c);
+const START = () => [
+  { id: 1, n: 'Clamp desk lamp - black', c: 'SR-8812', o: 3, pr: 64, to: 'LMP-104', why: 'Same barcode', g: 'sure' }, { id: 2, n: 'Monitor Arm Single', c: 'SR-8840', o: 2, pr: 129, to: 'ARM-011', why: 'Same barcode', g: 'sure' }, { id: 3, n: 'A4 copy paper 5 ream carton', c: 'SR-8851', o: 4, pr: 41.5, to: 'PAP-005', why: 'Same barcode', g: 'sure' },
+  { id: 4, n: 'Whiteboard marker blue, pack of 10', c: 'SR-8860', o: 1, pr: 22, to: 'MRK-201', why: 'Nearly the same name', diff: ['pack of 10', ''], pack: 10, g: 'maybe' }, { id: 5, n: 'Lever arch file A4 light grey', c: 'SR-8863', o: 0, pr: 6.9, to: 'FIL-031', why: 'Nearly the same name', diff: ['light grey', 'grey'], g: 'maybe' },
+  { id: 6, n: 'Standing desk converter, 80 cm', c: 'SR-8871', o: 1, pr: 249, to: '', g: 'none' }, { id: 7, n: 'Gift card $50', c: 'SR-8899', o: 0, pr: 50, to: '', g: 'none' }];
+const G = { sure: ['Same barcode', 'Surely the same product'], maybe: ['Probably the same', 'Look at what is marked'], none: ['Nothing like it here', ''] };
+let items, cur, made = 0;
+const waits = () => items.filter((i) => !i.st), hit = (t, w) => (w ? esc(t).replace(esc(w), `<mark>${esc(w)}</mark>`) : esc(t));
+function pair(i) {
+  const p = own(i.to), x = `<div class="it"><span class="lab">From Shelfright</span><b>${hit(i.n, i.diff?.[0])}</b><small>${i.c}, $${i.pr.toFixed(2)}${i.o && !i.st ? `. ${many(i.o, 'order')} ${i.o === 1 ? 'waits' : 'wait'}` : ''}</small></div>`;
+  if (i.st === 'linked') return `<li class="pair pair--done">${x}${ui.icon('link')}<div class="it"><b>${esc(p.n)}</b><small>${i.o ? `${many(i.o, 'order')} came in. ` : ''}Shelfright now shows ${i.pack > 1 ? Math.floor(p.s / i.pack) : p.s} in stock</small></div><div class="act"><button class="ui-btn ui-btn--ghost" data-undo="${i.id}">Undo</button></div></li>`;
+  return `<li class="pair">${x}${ui.icon(p ? 'arrow-right' : 'help')}${p ? `<div class="it"><span class="lab">Your product</span><b>${hit(p.n, i.diff?.[1])}</b><small>${p.c}, ${p.s} in stock${i.g === 'sure' ? '' : `. ${i.why}`}</small>${i.pack ? `<label class="pack">1 there takes <input class="ui-input ui-input--sm ui-input--num" type="number" min="1" max="999" value="${i.pack}" data-pack="${i.id}"> of these from stock</label>` : ''}</div>` : '<div class="it it--none">No product with this code or a name like it</div>'}<div class="act">${p ? `<button class="ui-btn" data-link="${i.id}" aria-label="Link ${esc(i.n)}">Link</button>` : `<button class="ui-btn" data-new="${i.id}" aria-label="Make a product from ${esc(i.n)}">Make a product</button>`}<button class="ui-btn ui-btn--icon ui-btn--ghost" data-ui-menu="more" data-ui-align="end" data-more="${i.id}" aria-label="More for ${esc(i.n)}">${ui.icon('more')}</button></div></li>`;
+}
+function draw() {
+  const w = waits(), o = w.reduce((a, i) => a + i.o, 0), sk = items.filter((i) => i.st === 'skipped'), sure = w.filter((i) => i.g === 'sure');
+  $('t').textContent = w.length ? `${many(w.length, 'product')} from Shelfright ${w.length === 1 ? 'needs' : 'need'} a link` : 'Products from Shelfright';
+  $('lead').textContent = w.length ? `${o ? `${many(o, 'order')} ${o === 1 ? 'waits' : 'wait'} for them. ` : 'No order waits for them. '}Once linked, stock and orders follow by themselves.` : 'New ones turn up here when Shelfright sends them.';
+  $('list').innerHTML = `${items.some((i) => i.st !== 'skipped') && w.length ? '<div class="cols" aria-hidden="true"><span>Arrived from Shelfright</span><span></span><span>Your product</span><span></span></div>' : ''}${Object.keys(G).map((g) => { const a = items.filter((i) => i.g === g && i.st !== 'skipped'), n = a.filter((i) => !i.st).length; return a.length && (w.length || a.some((i) => i.st)) ? `<div class="grp"><h2>${G[g][0]}<span>${n ? G[g][1] : 'All linked'}</span></h2>${g === 'sure' && n > 1 ? `<button class="ui-btn ui-btn--primary" id="all">Link all ${sure.length}</button>` : ''}</div><ul class="pairs">${a.map(pair).join('')}</ul>` : ''; }).join('')}`;
+  $('none').hidden = !!w.length; $('none-t').textContent = `${many(items.filter((i) => i.st === 'linked').length, 'product')} linked today. ${many(items.filter((i) => i.st === 'linked').reduce((a, i) => a + i.o, 0), 'order')} came in.`;
+  $('skip').innerHTML = sk.length ? `<div class="grp"><h2>Skipped<span>Orders for them stay in Shelfright</span></h2></div><ul class="pairs">${sk.map((i) => `<li class="pair pair--done"><div class="it"><b>${esc(i.n)}</b><small>${i.c}</small></div><span></span><span></span><div class="act"><button class="ui-btn ui-btn--ghost" data-undo="${i.id}">Bring it back</button></div></li>`).join('')}</ul>` : '';
+}
+const get = (id) => items.find((i) => i.id === +id);
+/* After an answer the focus goes to the next item that still waits. */
+function onward(id) { const all = [...$('list').querySelectorAll('[data-link], [data-new]')], next = all.find((b) => +(b.dataset.link || b.dataset.new) > id) || all[0]; (next || $('t')).focus(); }
+function link(a, words) { a.forEach((i) => { i.st = 'linked'; }); draw(); onward(a.at(-1).id); ui.toast(words, { action: 'Undo', onAction() { a.forEach((i) => { i.st = ''; }); draw(); } }); }
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.more) cur = get(d.more);
+  if (d.link) { const i = get(d.link); link([i], `Linked${i.o ? `. ${many(i.o, 'order')} came in` : ''}`); }
+  if (b.id === 'all') { const a = waits().filter((i) => i.g === 'sure'); link(a, `${many(a.length, 'product')} linked, ${many(a.reduce((s, i) => s + i.o, 0), 'order')} came in`); }
+  if (d.new) { cur = get(d.new); make(); }
+  if (d.undo) { const i = get(d.undo); i.st = ''; draw(); document.querySelector(`[data-link="${i.id}"], [data-new="${i.id}"]`)?.focus(); }
+  if (d.m === 'pick') { ui.hide($('more')); choose(); } if (d.m === 'new') { ui.hide($('more')); make(); }
+  if (d.m === 'skip') { ui.hide($('more')); const i = cur; i.st = 'skipped'; draw(); onward(i.id); ui.toast(`${i.n} is skipped`, { action: 'Undo', onAction() { i.st = ''; draw(); } }); }
+});
+$('list').addEventListener('change', (e) => { const p = e.target.dataset.pack; if (p) { const n = Math.max(1, Math.round(+e.target.value) || 1); get(p).pack = n; e.target.value = n; } });
+const taken = (c) => items.find((i) => i.to === c && i.st === 'linked' && i !== cur);
+function found() { const q = $('find').value.trim(), a = OURS.filter((p) => ui.matches(`${p.n} ${p.c}`, q)); $('found').innerHTML = a.length ? a.map((p) => `<div class="ui-option" role="option" data-value="${p.c}"><span class="ui-two ui-two--wrap"><span>${ui.mark(p.n, q)}</span><small>${p.c}, ${p.s} in stock${taken(p.c) ? `. Already linked to ${esc(taken(p.c).n)}` : ''}</small></span></div>`).join('') : `<p class="ui-muted" style="margin:var(--sp-3)">No product with “${esc(q)}”. Try its code, or close this and make a new one.</p>`; nav.refresh(); }
+const nav = ui.listbox($('find'), $('found'), { first: true, pick(o) { const i = cur; Object.assign(i, { to: o.dataset.value, why: 'Chosen by you', diff: null, g: i.g === 'none' ? 'maybe' : i.g }); if (i.g === 'sure') i.g = 'maybe'; ui.close('pick'); link([i], 'Linked, and remembered for later orders'); } });
+$('find').oninput = found;
+function choose() { $('pick-t').innerHTML = `<b>${esc(cur.n)}</b> from Shelfright, ${cur.c}`; $('find').value = ''; ui.open('pick'); found(); }
+function make() { $('m-n').value = cur.n; $('m-c').value = cur.c.replace('SR-', 'NEW-'); $('m-p').value = cur.pr.toFixed(2); $('m-e').hidden = true; $('m-n').removeAttribute('aria-invalid'); ui.open('make'); }
+$('mf').onsubmit = (e) => { e.preventDefault(); const n = $('m-n').value.trim(); if (!n) { $('m-e').hidden = false; $('m-n').setAttribute('aria-invalid', 'true'); return $('m-n').focus(); } const c = $('m-c').value.trim() || `NEW-${++made}`; OURS.push({ n, c, s: 0 }); cur.to = c; cur.diff = null; cur.pack = 0; cur.why = 'New'; const i = cur; ui.close('make'); link([i], 'Product made and linked'); };
+document.addEventListener('ui:state', () => { const s = ui.state; items = START(); cur = items[5];
+  if (s === 'some-linked') items.slice(0, 3).forEach((i) => { i.st = 'linked'; }); if (s === 'skipped') items[6].st = 'skipped';
+  if (s === 'all-linked') { items = items.slice(0, 5); items.forEach((i) => { i.st = 'linked'; }); }
+  draw(); if (s === 'another-product') queueMicrotask(() => { cur = items[4]; choose(); }); if (s === 'new-product') queueMicrotask(make); });
+</script>
+</body>
+</html>

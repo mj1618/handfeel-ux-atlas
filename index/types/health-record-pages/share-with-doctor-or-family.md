@@ -3,7 +3,7 @@
 
 Choose who, which parts and until when; beside it you see exactly what they will see.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Records and health apps where patients see other clinics or have family who help.
@@ -86,4 +86,6 @@ One column: who, parts, end, the button, then the preview.
 - [Health summary by topic](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages/record-by-topic.md): Allergies on top, then a block each for medicines, conditions, results and more.
 - [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md): Let the right people see or change something, and be sure nobody else can.
 - [Privacy settings and data requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md): See what is kept about me, change what it is used for, and get a copy or have it deleted.
+- Alternative to [Care team of a patient](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records/care-team.md) in Patient records and visit notes: Who decides, who is on duty, and who else treats or helps this patient, each with a way to call.
 - Alternative to [Share a pet record](https://mj1618.github.io/handfeel-ux-atlas/index/types/pet-records/share-pet-record.md) in Pet profiles and vet records: Say who it is for; the right parts are ticked and you see exactly what they get.
+- Alternative to [Bring in records from another clinic](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages/bring-records-from-elsewhere.md): Find the clinic, agree, then check each item beside what your record already says.

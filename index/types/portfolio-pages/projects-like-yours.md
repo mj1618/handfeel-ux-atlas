@@ -3,7 +3,7 @@
 
 Say what you plan and the budget; the closest projects come first, with the reason.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-pages.md
 Rebuild it with the product's own components. 
 
 A new idea of this atlas, not seen in a product yet. Visitors ask “have you done one like mine, and what did it cost?”. Grids leave them to work it out, and a filter without a match shows nothing. Here three answers put all projects in order, the closest stands beside the visitor’s own plan, a missing match is said openly, and the answers go into the enquiry. Closest existing: filters, and tools that find similar projects for the studio after an enquiry. It fails if costs are hidden, reasons are vague or old prices are read as an offer.

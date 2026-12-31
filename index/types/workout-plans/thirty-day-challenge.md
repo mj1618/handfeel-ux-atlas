@@ -3,7 +3,7 @@
 
 One small task a day and one button. Thirty circles fill, and three days may be missed.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Starting a habit alone

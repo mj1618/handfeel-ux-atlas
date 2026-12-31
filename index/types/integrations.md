@@ -3,8 +3,8 @@
 
 Connect other systems, see that they work, and repair them when they do not.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: integrations/connection-settings, integrations/ways-to-be-paid, integrations/connect-an-ai-assistant, integrations/connection-expired, integrations/connect-a-sales-channel, integrations/address-that-makes-records, integrations/connect-a-database, integrations/whose-sign-in-it-uses, integrations/ask-for-a-missing-one, integrations/where-the-data-goes.
-17 options, most useful first. Usefulness 67 of 100, which is how likely a normal product needs this. Also called: app directory, connected apps, connections, connectors, app marketplace, API keys, webhooks, developer settings, data sync, sync errors, field mapping, sync status, connection settings, sync settings, two-way sync, connect social media, sales channels, channel setup, payment methods settings, payment provider setup, accept payments, reconnect, re-authorise, connection expired, token expired, sign in again, reauthentication, MCP connection, MCP server settings, AI connector, assistant access, connect AI client, Model Context Protocol, inbound email, email to ticket, email-in, email to task, forwarding address, database connection, database connection form, connection string, Postgres connection, MySQL connection, new connection wizard, shared connection, connection owner, connection sharing, credential owner, service connection, request an integration, suggest an app, integration waitlist, vote for an integration, data lineage, data pipeline, ETL builder, data flow designer, impact analysis.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: integrations/connection-settings, integrations/ways-to-be-paid, integrations/connect-an-ai-assistant, integrations/pair-items-that-arrive, integrations/connection-expired, integrations/connect-a-sales-channel, integrations/address-that-makes-records, integrations/connect-a-database, integrations/whose-sign-in-it-uses, integrations/ask-for-a-missing-one, integrations/where-the-data-goes.
+18 options, most useful first. Usefulness 67 of 100, which is how likely a normal product needs this. Also called: app directory, connected apps, connections, connectors, app marketplace, API keys, webhooks, developer settings, data sync, sync errors, field mapping, sync status, connection settings, sync settings, two-way sync, connect social media, sales channels, channel setup, payment methods settings, payment provider setup, accept payments, reconnect, re-authorise, connection expired, token expired, sign in again, reauthentication, MCP connection, MCP server settings, AI connector, assistant access, connect AI client, Model Context Protocol, inbound email, email to ticket, email-in, email to task, forwarding address, database connection, database connection form, connection string, Postgres connection, MySQL connection, new connection wizard, shared connection, connection owner, connection sharing, credential owner, service connection, request an integration, suggest an app, integration waitlist, vote for an integration, data lineage, data pipeline, ETL builder, data flow designer, impact analysis, link products, product mapping, item mapping, listing linking, unlinked items, unlinked listings, SKU matching, match products, package import, item matching.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -26,6 +26,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If several people use a connection that one of them made: **Personal or shared connection** (`whose-sign-in-it-uses`). It says in whose name it acts, and it can be handed over before that person leaves.
 - If people search your directory for apps you do not have: **Request an integration** (`ask-for-a-missing-one`). The empty result is the moment when they can say what they need.
 - If one source feeds several steps and reports, and somebody wants to change it: **Data lineage map** (`where-the-data-goes`). It names the results and the people before anything breaks.
+- If products arrive from another system and you have to say which of yours they are: **Link incoming items to your products** (`pair-items-that-arrive`). Sure matches go in one press, and only the doubtful ones need a look.
 
 ## Compare
 
@@ -37,6 +38,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Payment methods for customers | How can customers pay us? | A way to pay | Owners | No | By adding what is missing | Medium: checks take days |
 | Sync errors grouped by cause | Why did these not arrive? | A cause with its records | Office staff | No, only refused ones | Here, once per cause | High: a repair per cause |
 | Connect an AI assistant (MCP) | What may my assistant do? | An assistant | Everybody who uses one | No | By connecting it again | Medium: tools need plain names |
+| Link incoming items to your products | Which of ours is this? | An item and your product | Shop and warehouse staff | No, only unlinked items | Here, per item | Medium: matching and pack sizes |
 | API key manager | Who has access by code? | A key | Developers | No | By replacing the key | Medium |
 | Field mapping | What goes where? | A field | Whoever knows both systems | No | Before sending, for later records | High: kinds, rules, test |
 | Reconnect prompt | Why is this not there? | One connection and what waits | Everybody, repair by one | No | On the page itself, or by email | Low |
@@ -81,57 +83,62 @@ Records that did not arrive, grouped by cause. Fix the cause once and send them 
 Copy an address into your AI assistant; choose here what it may look up and change. Best for: Products whose customers already use an AI assistant and want to ask it about their orders, projects or books. Avoid when: The assistant is your own and lives in the product: that is a set-up of its own. Or a fixed script does the work: give it a key.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/connect-an-ai-assistant.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/integrations/previews/connect-an-ai-assistant.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/integrations/previews/connect-an-ai-assistant-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/integrations/connect-an-ai-assistant.html)
 
-### 7. API key manager (`keys-shown-once`)
+### 7. Link incoming items to your products (`pair-items-that-arrive`)
+
+Products from another system wait in a list. Link the likely match, make a new one, or skip it. Best for: Shops, wholesalers and warehouses whose products also exist in a marketplace, a shop or a supplier’s system. Avoid when: Both systems use the same codes everywhere: link by code and show only what is left over.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/pair-items-that-arrive.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/integrations/previews/pair-items-that-arrive.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/integrations/previews/pair-items-that-arrive-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/integrations/pair-items-that-arrive.html)
+
+### 8. API key manager (`keys-shown-once`)
 
 Create a named key with limits, copy it once, and replace it without a gap. Best for: Products that developers and scripts talk to. Avoid when: Nobody who uses the product writes code: offer ready connections instead. In the test: Careful in the right places: small rights at first, a warning before the key is gone, and a last use for each.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/keys-shown-once.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/integrations/previews/keys-shown-once.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/integrations/previews/keys-shown-once-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/integrations/keys-shown-once.html)
 
-### 8. Field mapping (`match-the-fields`)
+### 9. Field mapping (`match-the-fields`)
 
 Say which field goes where, and see a real record change as you choose. Best for: Connections where every company uses its fields differently, such as orders to invoices. Avoid when: Both sides are fixed: match them yourself and show nothing. For one file, use an import. In the test: Like filling in the invoice once, with a real order looking back at you.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/match-the-fields.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/integrations/previews/match-the-fields.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/integrations/previews/match-the-fields-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/integrations/match-the-fields.html)
 
-### 9. Reconnect prompt (`connection-expired`)
+### 10. Reconnect prompt (`connection-expired`)
 
 A notice where the data is missing: sign in again, the set-up stays, and what waited is sent. Best for: Every product with connections that end by themselves: accounting, banks, mail, calendars, shops. Avoid when: The other side is only down for a while. Then try again by yourself, and tell nobody to sign in.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/connection-expired.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/integrations/previews/connection-expired.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/integrations/previews/connection-expired-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/integrations/connection-expired.html)
 
-### 10. Connect a social or store channel (`connect-a-sales-channel`)
+### 11. Connect a social or store channel (`connect-a-sales-channel`)
 
 Four steps on one page: sign in there, choose the page, choose the products, publish. Best for: Shops that also sell on a social network or a marketplace, and tools that post to pages. Avoid when: Nothing becomes public and there is no page to choose. A Connect button is enough then.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/connect-a-sales-channel.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/integrations/previews/connect-a-sales-channel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/integrations/previews/connect-a-sales-channel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/integrations/connect-a-sales-channel.html)
 
-### 11. Forwarding address (email to record) (`address-that-makes-records`)
+### 12. Forwarding address (email to record) (`address-that-makes-records`)
 
 Copy an address and forward a mail to it. You see the email beside the record it became. Best for: Bills, receipts, support requests, job applications and tasks that already arrive by email. Avoid when: The other side has a proper connection. That brings changes and cancellations too, an email only the first message.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/address-that-makes-records.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/integrations/previews/address-that-makes-records.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/integrations/previews/address-that-makes-records-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/integrations/address-that-makes-records.html)
 
-### 12. Connect a database (`connect-a-database`)
+### 13. Connect a database (`connect-a-database`)
 
 Paste one connection address or fill in the fields. The test names the part that fails. Best for: Reporting, internal tools, automation and imports that read a customer’s own database. Avoid when: The data sits in a service with its own sign-in. Let people sign in there instead.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/connect-a-database.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/integrations/previews/connect-a-database.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/integrations/previews/connect-a-database-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/integrations/connect-a-database.html)
 
-### 13. Compare both systems (`compare-both-sides`)
+### 14. Compare both systems (`compare-both-sides`)
 
 Put both systems side by side and see which records are missing or different. Best for: Money, stock and orders kept in two systems that must agree, above all before closing a month. Avoid when: One side is only a copy that can be made again, or the other system cannot be read back. In the test: Like checking two lists with a ruler. The gaps show themselves.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/compare-both-sides.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/integrations/previews/compare-both-sides.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/integrations/previews/compare-both-sides-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/integrations/compare-both-sides.html)
 
-### 14. Personal or shared connection (`whose-sign-in-it-uses`)
+### 15. Personal or shared connection (`whose-sign-in-it-uses`)
 
 Choose the company’s sign-in or your own while connecting, and hand it over when someone leaves. Best for: Teams where several people use the same connected mail, files, courier or accounting. Avoid when: Only one person ever uses the product, or every connection belongs to the company by its nature.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/whose-sign-in-it-uses.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/integrations/previews/whose-sign-in-it-uses.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/integrations/previews/whose-sign-in-it-uses-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/integrations/whose-sign-in-it-uses.html)
 
-### 15. Request an integration (`ask-for-a-missing-one`)
+### 16. Request an integration (`ask-for-a-missing-one`)
 
 Nothing found turns into a request: say what it should do, or join others who asked. Best for: Directories that grow, where you decide what to build next by what customers need. Avoid when: You will not build more connections. Then point to the API or to a spreadsheet, and ask nothing.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/ask-for-a-missing-one.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/integrations/previews/ask-for-a-missing-one.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/integrations/previews/ask-for-a-missing-one-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/integrations/ask-for-a-missing-one.html)
 
-### 16. Webhook delivery log (`what-was-sent`)
+### 17. Webhook delivery log (`what-was-sent`)
 
 Every message sent to another system: open it, read the answer, send it again. Best for: Developers and support staff who have to find out why something did not arrive. Avoid when: Readers are not technical. Show them the records that failed and why. In the test: Everything a developer asks for in one place, and still a title in plain words.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/what-was-sent.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/integrations/previews/what-was-sent.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/integrations/previews/what-was-sent-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/integrations/what-was-sent.html)
 
-### 17. Data lineage map (`where-the-data-goes`)
+### 18. Data lineage map (`where-the-data-goes`)
 
 Sources, steps and reports as boxes and lines. Press one to see all that depends on it. Best for: Reporting and automation where one source feeds several steps and results. Avoid when: Each connection goes straight to one place. A list of connections says it all.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/where-the-data-goes.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/integrations/previews/where-the-data-goes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/integrations/previews/where-the-data-goes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/integrations/where-the-data-goes.html)
@@ -159,6 +166,7 @@ Sources, steps and reports as boxes and lines. Press one to see all that depends
 - A connection that quietly runs on one person’s sign-in, and stops on their last day.
 - Collecting wishes for apps without ever answering. Say planned, or not planned and why.
 - Pausing or renaming a source without saying which reports live on it.
+- Linking by a similar name without asking. A pack of 10 is not a single one, and the stock is wrong the same day.
 
 ## Test results
 

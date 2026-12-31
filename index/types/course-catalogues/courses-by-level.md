@@ -3,7 +3,7 @@
 
 The levels of one subject as steps. Each says what you can do before it and after it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/course-catalogues.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/course-catalogues.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Languages, music, software, sport and exams, where one course needs the one before

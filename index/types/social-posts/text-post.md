@@ -3,7 +3,7 @@
 
 Person, time and text, cut after six lines, with like, comment and share below.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/social-posts.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/social-posts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Team news, communities, questions and tips: anything where the words are the content.

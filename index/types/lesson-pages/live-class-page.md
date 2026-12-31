@@ -3,7 +3,7 @@
 
 The teacher’s screen large, questions and people beside it, the recording there later.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Groups with a fixed date, hard subjects that raise questions, and the first run of a new course

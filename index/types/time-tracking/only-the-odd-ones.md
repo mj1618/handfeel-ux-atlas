@@ -3,7 +3,7 @@
 
 For the approver: one press for all weeks that match the plan, a closer look at the rest.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md
 Rebuild it with the product's own components. 
 
 - Best for: Team leads and payroll with ten or more timesheets a week and a plan to compare with.
@@ -90,7 +90,7 @@ One column. The two bars stand under the reason, and the answers are full-width 
 - [Timesheet filled from the plan](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking/confirm-planned-hours.md): The planned shifts are filled in already. Change only the day that was different.
 - Alternative to [Clock-in kiosk](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking/clock-in-here.md): Tap your name on a shared tablet, enter a PIN, and press one large button.
 - Alternative to [Join or cut entries](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking/join-or-cut-entries.md): Tick two entries to join them; press a bar to cut it there, or cut out a quiet gap.
-- Alternative to [Monthly attendance grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/attendance/monthly-attendance-grid.md) in Attendance and staff activity: People down the side, days across; only late, sick, leave and missing days carry a letter.
+- Alternative to [Contractors paid by invoice](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs/contractors-by-invoice.md) in Pay runs and payslips: The invoice is written from approved hours. The contractor confirms it, and it is paid once all papers are there.
 
 ## Tested by agents, not by people
 

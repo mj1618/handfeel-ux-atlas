@@ -4,7 +4,7 @@
 Tell someone about a thing again when they can act on it.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 55 of 100, which is how likely a normal product needs this. Also called: reminder, remind me, remind me later, snooze, follow-up reminder, appointment reminder, SMS reminder, booking reminder, no-show reminder, confirmation text, before your visit, notification before an event, nudge.
+7 options, most useful first. Usefulness 55 of 100, which is how likely a normal product needs this. Also called: reminder, remind me, remind me later, snooze, follow-up reminder, appointment reminder, SMS reminder, booking reminder, no-show reminder, confirmation text, before your visit, notification before an event, nudge, break reminder, take a break, take a break reminder, screen time reminder, play time notice, parental play time notice, movement reminder, hydration reminder, eye break, time limit, daily limit, are you still watching, are you still there, end of new posts, screen that dims, idle prompt.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a business reminds all its customers before a date: **Reminder schedule** (`several-before-a-date`). It is set once, and the preview shows the real day, hour and words.
 - If you need to know who will come, and customers do not have your app: **Appointment reminder text** (`appointment-reminder-with-reply`). A text can be answered in one word, and the calendar changes with it.
 - If people must prepare, find the place or choose another time: **Appointment page before a visit** (`before-your-visit-page`). A page has room for what a text cannot hold, without a sign-in.
+- If people sit in your product for hours, or a parent sets a limit: **Break reminder** (`time-for-a-break`). It waits for a good moment, says how long it was, and can be put off once.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Reminder schedule | Your customers | A set time before a date | Set by the business | Email, text, push | High: sending, time zones |
 | Appointment page before a visit | Your customer | The link in the reminder | Yes, move, cancel | Yes, any browser | Medium |
 | Remind me if no reply | You, only if needed | No reply or payment by then | Write again, wait, stop | In the inbox | Medium: must notice answers |
+| Break reminder | You, or your child | Time spent, then a pause | Take it, later once, skip | As a push message | Low to medium |
 
 ## Options
 
@@ -59,6 +61,11 @@ The link in a reminder opens one page: confirm, move or cancel, what to bring, h
 Send a message or invoice; it only comes back to you if no reply or payment arrives. Best for: Sales, support, quotes, unpaid invoices, job applicants: work where the other side has to move. Avoid when: You cannot see the answer, because it comes by phone or in another system.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders/only-if-nobody-answered.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/reminders/previews/only-if-nobody-answered.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/reminders/previews/only-if-nobody-answered-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/reminders/only-if-nobody-answered.html)
 
+### 7. Break reminder (`time-for-a-break`)
+
+After a time you set, it waits until you stop typing, dims the page and offers a short break. Best for: Products people sit in for hours: work tools, players, games, feeds, and accounts for children. Avoid when: The work must not be interrupted: calls, checkout, driving, anything live.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders/time-for-a-break.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/reminders/previews/time-for-a-break.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/reminders/previews/time-for-a-break-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/reminders/time-for-a-break.html)
+
 ## Pitfalls
 
 - Quick times without the real day and hour. "Next week" can be Monday or in seven days: write "Mon 4 Jan, 9:00 am" beside it.
@@ -72,9 +79,10 @@ Send a message or invoice; it only comes back to you if no reply or payment arri
 - An automatic reply counted as an answer, so the follow-up never comes.
 - Putting the reason for a medical or private appointment in a text that shows on a locked phone.
 - No way to move or cancel, so people simply do not come.
+- A break that covers the page in the middle of a word. Wait until the typing stops, and say that the work is saved.
 
 ## Often used with it
 
-[Task lists and task pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md), [Inbox pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md), [Appointment booking pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen.md), [My bookings and trips pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages.md), [Payments in and reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md), [Notification centres](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md), [Event forms and repeats](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors.md), [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md), [Message actions, replies and read receipts](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-actions.md), [Work queues and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Subscribe, offer, bid, name a price and ask on a product](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices.md), [Purchase requests and suppliers](https://mj1618.github.io/handfeel-ux-atlas/index/types/purchase-requests.md), [Performance reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews.md), [Staff news](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-news.md), [Food, mood and health diaries](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries.md), [Prescriptions and treatment](https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions.md)
+[Task lists and task pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md), [Inbox pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md), [Appointment booking pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen.md), [My bookings and trips pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages.md), [Payments in and reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md), [Notification centres](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md), [Event forms and repeats](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors.md), [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md), [Message actions, replies and read receipts](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-actions.md), [Work queues and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Parental controls and child accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls.md), [Feed controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/feed-controls.md), [Audio and video players](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md), [Subscribe, offer, bid, name a price and ask on a product](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices.md), [Purchase requests and suppliers](https://mj1618.github.io/handfeel-ux-atlas/index/types/purchase-requests.md), [Subscriber lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscriber-lists.md), [Performance reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews.md), [Staff news](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-news.md), [Food, mood and health diaries](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=reminders. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders.json

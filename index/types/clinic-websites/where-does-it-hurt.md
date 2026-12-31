@@ -3,7 +3,7 @@
 
 Press the place on a body: complaints, how treatment goes and who treats it, with free times.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/clinic-websites.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/clinic-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Physiotherapists, chiropractors, sports and pain clinics

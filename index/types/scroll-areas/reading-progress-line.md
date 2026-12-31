@@ -3,7 +3,7 @@
 
 A thin line on top fills up as you read, with the minutes that are left.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Articles, guides, policies and courses of three minutes or more, read from start to end
@@ -81,3 +81,4 @@ The same line under a lower bar. By section the names are left out, the bar show
 - [Guide split into pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding/guide-in-pages.md) in Breadcrumbs and page contents: One part per page, with a list of parts on top and the next part named at the end.
 - [Article with sticky table of contents](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages/article-with-sticky-contents.md) in Article and blog post pages: A list of the headings stays beside the text and marks the part you are reading.
 - [Back to top button](https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas/back-to-top-button.md): After two screens a button appears that jumps to the top, and back again.
+- Alternative to [Next article loads by itself](https://mj1618.github.io/handfeel-ux-atlas/index/types/pagination/next-article-follows.md) in Pagination and loading more: At the end of one article the next one follows: below it, after a countdown, or when you pull.

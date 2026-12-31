@@ -3,7 +3,7 @@
 
 The plan has ended, but everything can still be read and downloaded. Only changes are locked.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/coming-back.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/coming-back.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Records people must be able to look up later: invoices, bookings, projects, customers
@@ -76,3 +76,4 @@ The bar stands on top of the page with a full-width button. It scrolls away.
 - [Reactivate a subscription](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscription-changes/reactivate-subscription.md) in Subscription changes: pause, renew, restore, refund: Shows what is still there from last time, then what it costs to start again.
 - [Trial ended page](https://mj1618.github.io/handfeel-ux-atlas/index/types/trial-status/trial-ended-page.md) in Trial status and trial end: Everything stays readable; choose a plan, move to the free one or download your data.
 - [Restore at sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/coming-back/restore-at-sign-in.md): Sign in while deletion is still waiting, and one press keeps the account.
+- Alternative to [Account closing for inactivity notice](https://mj1618.github.io/handfeel-ux-atlas/index/types/coming-back/closing-soon-for-lack-of-use.md): An email says which unused account is deleted, on which day and what is lost. One button keeps it.

@@ -3,7 +3,7 @@
 
 It offers the best times for all, shows everybody’s day, and invites them together.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Interviews with two or more colleagues, when the team decides the time.

@@ -3,7 +3,7 @@
 
 Shows the people, a working day and the hard parts first, then the open jobs.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Employers people do not know, and work that many leave in the first months.
@@ -95,6 +95,7 @@ One column. The four people stay as two by two under the button. The good and th
 - [Team page](https://mj1618.github.io/handfeel-ux-atlas/index/types/about-pages/team-page.md) in About pages: Photos, names and job titles fill the page, grouped by department.
 - [Long scrolling landing page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages/long-scrolling-landing-page.md) in Landing pages: Scroll through one page: promise, how it works, features, proof, price, questions.
 - Alternative to [Employer profile page](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages/employer-with-score-and-pay.md): What staff say about one employer: score, pay by role, reviews with good and hard, then its jobs.
+- Alternative to [Career guide](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages/what-the-job-is-like.md): One occupation explained: a normal day, the pay, how many are needed, and the courses there.
 
 ## Tested by agents, not by people
 

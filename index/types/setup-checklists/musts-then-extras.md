@@ -3,7 +3,7 @@
 
 Three required steps, then “You can start now”, with the optional ones kept quiet below.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md
 Rebuild it with the product's own components. 
 
 - Best for: Products with a clear minimum: sending an invoice, opening a shop, taking a booking.

@@ -3,7 +3,7 @@
 
 Closed cases with their results first, then training; press “Mine is similar” to ask about one.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-profile-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-profile-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Lawyers, surgeons, architects, tax advisers and consultants with rare or costly work
@@ -82,4 +82,5 @@ Name first, then a small portrait beside phone and email, “Ask Helen” over t
 - [Services with proof](https://mj1618.github.io/handfeel-ux-atlas/index/types/services-pages/services-with-proof.md) in Services sections and pages: Beside each service stands one finished job with the figure before and after.
 - [Profile with next free times](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-profile-pages/profile-with-free-times.md): Who she is on the left, her next free times on the right; book without leaving the page.
 - Alternative to [Law firm website](https://mj1618.github.io/handfeel-ux-atlas/index/types/adviser-websites/law-firm-website.md) in Websites for lawyers, accountants and advisers: Six areas in plain words, each with its fee; lawyers, costs and the first talk follow.
-- Alternative to [Compare agents by homes sold](https://mj1618.github.io/handfeel-ux-atlas/index/types/estate-agent-websites/compare-local-agents.md) in Estate agent websites: Say where and what your home is. Agents are listed by what they sold there, at what price.
+- Alternative to [Compare agents by homes sold](https://mj1618.github.io/handfeel-ux-atlas/index/types/estate-agent-websites/compare-local-agents.md) in Estate agent, new building and rental manager websites: Say where and what your home is. Agents are listed by what they sold there, at what price.
+- Alternative to [Research group website, papers by question](https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-pages/papers-by-question.md) in Portfolio pages: Pick a question. Under it stand the answer so far, its papers, the data, the people and open places.

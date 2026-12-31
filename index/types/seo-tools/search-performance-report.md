@@ -3,7 +3,7 @@
 
 Clicks, times shown, click rate and place. Press a figure to see it over time, or a search to look closer.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/seo-tools.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/seo-tools.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any site connected to a search engine’s own figures. Usually the first report to build.
@@ -78,3 +78,5 @@ Figures two by two. Each row has the name and clicks on top, times shown and pla
 - [Rank tracker](https://mj1618.github.io/handfeel-ux-atlas/index/types/seo-tools/rank-tracker.md): Your place in search for each word you follow, as a line over 12 weeks, also against a rival.
 - [Period comparison line chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/this-and-last.md) in Line charts and trends: This year as a strong line, last year in grey; pointing gives both and the difference.
 - [Cross-filter dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/press-to-narrow.md) in Dashboards: Press a bar in one chart and all the other charts show only that.
+- Alternative to [AI answer visibility: are you named?](https://mj1618.github.io/handfeel-ux-atlas/index/types/seo-tools/named-in-ai-answers.md): Asks AI assistants your customers’ questions and shows if you are named, beside whom, and from which pages.
+- Alternative to [Backlinks: websites that link to you](https://mj1618.github.io/handfeel-ux-atlas/index/types/seo-tools/who-links-to-you.md): Other sites that link to you, strongest first, with new and lost links and broken ones to mend.

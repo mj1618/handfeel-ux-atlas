@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secrets for programs</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.app { display: grid; grid-template-columns: 330px minmax(0, 1fr); min-height: 100vh; }
+.side { border-right: 1px solid var(--line); padding: var(--sp-5) var(--sp-3); min-width: 0; } .side__h { display: flex; justify-content: space-between; align-items: center; padding: 0 var(--sp-2) var(--sp-3); } .side h1 { margin: 0; font-size: var(--fs-20); }
+.side h2 { display: flex; align-items: center; gap: 6px; margin: var(--sp-4) 0 var(--sp-1); padding: 0 var(--sp-2); font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); } .side ul { list-style: none; margin: 0; padding: 0; }
+.key { display: block; width: 100%; padding: 8px var(--sp-2); border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .key:hover { background: var(--wash-1); } .key[aria-current] { background: var(--wash-accent); } .key b { display: block; font-family: var(--font-mono); font-size: var(--fs-13); font-weight: var(--fw-medium); overflow-wrap: anywhere; } .key small { font-size: var(--fs-13); color: var(--text-muted); } .key small.late { color: var(--bad); }
+.main { padding: var(--sp-6) var(--sp-8); display: grid; gap: var(--sp-6); align-content: start; max-width: 860px; min-width: 0; }
+.main h2 { margin: 0; font-family: var(--font-mono); font-size: var(--fs-20); overflow-wrap: anywhere; outline: none; } .main h3 { margin: 0; font-size: var(--fs-16); } .main p { margin: 0; }
+.val { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); padding: var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-lg); } .val > div { flex: 1 1 260px; min-width: 0; } .val code { font-family: var(--font-mono); overflow-wrap: anywhere; } .val__b { flex: 0 1 auto !important; }
+.sec { display: grid; gap: var(--sp-2); } .sec__h { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sp-2); min-height: 36px; }
+.rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .rows li { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 0 var(--sp-3); align-items: center; padding: 9px 0; border-bottom: 1px solid var(--line); } .rows .ui-icon { color: var(--text-muted); } .rows time, .rows em { font-style: normal; font-size: var(--fs-13); color: var(--text-muted); text-align: right; }
+.vs li { grid-template-columns: 28px minmax(0, 1fr) auto; } .vs b { font-variant-numeric: tabular-nums; }
+.back { display: none; }
+@media (max-width: 860px) { .app { grid-template-columns: minmax(0, 1fr); } .side { border: 0; padding: var(--sp-4) var(--sp-2); } .main { padding: var(--sp-3) var(--sp-4) var(--sp-8); } .app[data-at="list"] .main, .app[data-at="one"] .side { display: none; } .back { display: inline-flex; justify-self: start; margin-left: -8px; } .val__b, .val__b .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<div class="app" id="app" data-at="list">
+  <nav class="side" aria-label="Secrets"><div class="side__h"><h1>Secrets</h1></div><div id="nav"></div></nav>
+  <main class="main" id="main"></main>
+</div>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="ask"><button class="ui-sheet__grip" type="button"></button><form id="af" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title">See it for a set time</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack ui-stack--lg"><div class="ui-field"><span class="ui-label" id="len">For how long</span><span class="ui-segment" role="group" aria-labelledby="len" id="time" style="justify-self:start"><button type="button" aria-pressed="false" data-value="15">15 min</button><button type="button" aria-pressed="true" data-value="60">1 hour</button><button type="button" aria-pressed="false" data-value="480">8 hours</button></span></div><div class="ui-field"><label class="ui-label" for="why">What for</label><input class="ui-input" id="why" maxlength="90" placeholder="Card payments fail since 2 pm" autofocus><p class="ui-error" id="why-e" hidden>Write a few words. They stand in the list of who read it</p></div><p class="ui-small ui-muted" id="after"></p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Show it to me</button></div></form></dialog>
+<script>
+/* Harrow Street, as in the other options. You are Imogen Kerr. Monday 28 December, 2:40 pm. All values are invented. */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, day = (n) => { const d = D.addDays(D.today(), n); return `${d.getDate()} ${D.MONTHS[d.getMonth()]}`; };
+const clock = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m % 1440 < 720 ? 'am' : 'pm'}`;
+const K = () => [
+  { id: 'pay', f: 'Online shop', n: 'CARD_PAYMENTS_KEY', what: 'Takes card payments at the checkout', due: 11, every: 30, v: 7, by: ['Online shop server', 'Refund job'], val: 'example-pay-7Hq2vT9sLm4Xw8Rb', reads: [['p', 'Online shop server', '1,204 times this week', '4 min ago'], ['p', 'Refund job', 'Once a night', 'Today, 2:00 am'], ['u', 'Malik Osei', 'For 1 hour: “Refund stuck for order 4182”', '22 December']] },
+  { id: 'mail', f: 'Online shop', n: 'NEWSLETTER_TOKEN', what: 'Sends the newsletter and order mails', due: 52, every: 90, v: 3, by: ['Online shop server'], val: 'example-mail-3cK8pZ1nYt6Qe5Ud', reads: [['p', 'Online shop server', '388 times this week', '12 min ago']] },
+  { id: 'db', f: 'Online shop', n: 'SHOP_DATABASE_PASSWORD', what: 'Opens the database of the shop', due: -9, every: 0, since: '18 December 2025', v: 2, by: ['Online shop server', 'Nightly report', 'Backup job'], val: 'example-db-2fN7wJ4gAx9Vk3Hs', reads: [['p', 'Online shop server', '9,310 times this week', 'Just now'], ['p', 'Backup job', 'Once a night', 'Today, 3:00 am'], ['u', 'Jonah Price', 'For 8 hours: “Moving the shop to a new server”', '4 November']] },
+  { id: 'books', f: 'Accounting', n: 'BOOKS_API_KEY', what: 'Sends orders to the accounting', due: 24, every: 60, v: 5, by: ['Order export'], val: 'example-books-5rB1mC8dSy2Gz6Pf', reads: [['p', 'Order export', 'Every 15 minutes', '10 min ago']] },
+  { id: 'old', f: 'Accounting', n: 'PAYROLL_EXPORT_KEY', what: 'Made for the old payroll export', due: 40, every: 90, v: 1, by: [], val: 'example-payroll-1xE6uW3hOi7Ln4Tc', reads: [['p', 'Payroll export', 'Switched off since', '14 August']] },
+  { id: 'store', f: 'Backups', n: 'BACKUP_STORAGE_KEY', what: 'Writes the nightly copy', due: 66, every: 90, v: 4, by: ['Backup job'], val: 'example-backup-4sG9kD5aMq8Fj2Wb', reads: [['p', 'Backup job', 'Once a night', 'Today, 3:00 am']] }];
+let keys, cur, lent, turn, timers = [], mins, why;
+const k = () => keys.find((x) => x.id === cur), late = (x) => x.due < 0;
+const small = (x) => (late(x) ? `Change overdue by ${-x.due} days` : !x.by.length ? 'Not read since 14 August' : `Changes in ${x.due} days`);
+function nav() { const c = document.activeElement?.dataset?.key; $('nav').innerHTML = [...new Set(keys.map((x) => x.f))].map((f) => `<h2>${ui.icon('folder', 'sm')}${f}</h2><ul>${keys.filter((x) => x.f === f).map((x) => `<li><button class="key" data-key="${x.id}"${x.id === cur ? ' aria-current="true"' : ''}><b>${x.n}</b><small class="${late(x) ? 'late' : ''}">${small(x)}</small></button></li>`).join('')}</ul>`).join(''); if (c) $('nav').querySelector(`[data-key="${c}"]`)?.focus(); }
+const until = () => clock(880 + mins);
+function one() {
+  const x = k(), t = turn && turn.id === x.id ? turn : null, mine = lent && lent === x.id, auto = x.every;
+  const vs = t ? [[x.v + 1, 'New', t.done === x.by.length ? 'Read by all programs' : `Read by ${t.done} of ${x.by.length} programs`], [x.v, 'Still works', 'Until every program has the new one']] : [[x.v, 'In use', `Since ${x.since || day(x.due - auto)}`], ...(x.v > 1 ? [[x.v - 1, x.fresh ? 'Works until tomorrow, 2:40 pm' : 'Ended', x.fresh ? 'For anything we do not know about' : 'Kept for 30 days, then deleted']] : [])];
+  $('main').innerHTML = `<button class="ui-btn ui-btn--ghost back" data-do="list">${ui.icon('chevron-left')}Secrets</button><div><h2 tabindex="-1">${x.n}</h2><p class="ui-muted">${x.what}</p></div>
+  <div class="val">${mine ? `<div><code id="v">${x.val}</code><p class="ui-small ui-muted">Yours until ${until()}. Then it is changed, so your copy stops working.</p></div><div class="val__b ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" data-ui-copy="#v">Copy</button><button class="ui-btn" data-do="give">Give it back</button></div>` : `<div><code aria-label="Hidden">${'•'.repeat(18)}</code><p class="ui-small ui-muted">Programs read it. People see it only for a set time.</p></div><div class="val__b"><button class="ui-btn${late(x) || t ? '' : ' ui-btn--primary'}" data-do="ask">See it for a set time</button></div>`}</div>
+  ${!x.by.length ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">No program has read it since 14 August</p><p>Switch it off. If nothing breaks in 14 days, it is deleted.</p></div><button class="ui-btn ui-btn--sm" data-do="off">${x.off ? 'Switch on again' : 'Switch it off'}</button></div>` : ''}
+  <section class="sec"><div class="sec__h"><h3>${t ? 'Changing now' : late(x) ? `Should have been changed on ${day(x.due)}` : `Next change on ${day(x.due)}`}</h3>${t ? '' : `<button class="ui-btn${late(x) ? ' ui-btn--primary' : ''}" data-do="turn">Change it now</button>`}</div><p class="ui-muted">${t ? 'Nothing stops: the old one works until all have the new one.' : auto ? `By itself, every ${auto} days.` : 'Nobody set it to change by itself. '}${!t && !auto ? '<button class="ui-link" data-do="auto">Change every 30 days</button>' : ''}</p>
+  <ol class="rows vs">${vs.map(([v, s, w], i) => `<li>${ui.icon(i ? 'history' : 'key')}<span class="ui-two ui-two--wrap"><span><b>Version ${v}</b></span><small>${w}</small></span><em>${s}</em></li>`).join('')}</ol></section>
+  <section class="sec"><div class="sec__h"><h3>Who read it</h3></div><ul class="rows">${x.reads.map(([kind, n, w, at]) => `<li>${ui.icon(kind === 'p' ? 'command' : 'user')}<span class="ui-two ui-two--wrap"><span>${n}</span><small>${esc(w)}</small></span><time>${at}</time></li>`).join('')}</ul></section>`;
+}
+const draw = () => { nav(); one(); };
+function start(done = 0) { const x = k(), need = x.by.length; turn = { id: x.id, done }; draw(); if (!done) $('main').querySelector('h2').focus({ preventScroll: true }); const step = () => { const see = () => { if (cur === turn.id) one(); }; if (++turn.done < need) { see(); timers.push(setTimeout(step, 1300)); } else { see(); timers.push(setTimeout(() => { turn = null; Object.assign(x, { v: x.v + 1, due: x.every || 30, since: 'today, 2:40 pm', fresh: true, val: x.val.replace(/-\d/, `-${x.v + 1}`) }); if (!x.every) x.due = 90; draw(); ui.toast(`${x.n} is changed. Nothing stopped`, { kind: 'good' }); }, 1100)); } }; timers.push(setTimeout(need ? step : () => { turn.done = -1; step(); }, done ? 8000 : 1300)); }
+document.addEventListener('click', (e) => {
+  const c = e.target.closest('[data-key]'), d = e.target.closest('[data-do]')?.dataset.do;
+  if (c) { cur = c.dataset.key; $('app').dataset.at = 'one'; draw(); if (innerWidth <= 860) { scrollTo(0, 0); $('main').querySelector('h2').focus(); } }
+  if (d === 'list') { $('app').dataset.at = 'list'; $('nav').querySelector(`[data-key="${cur}"]`).focus(); }
+  if (d === 'ask') { $('why').value = ''; bad(false); after(); ui.open('ask'); }
+  if (d === 'give') { lent = null; one(); start(); ui.toast('Given back. It is changed now'); }
+  if (d === 'turn' && !turn) start(); else if (d === 'turn') ui.toast('Another secret is changing. Wait a moment');
+  if (d === 'auto') { if (turn) return ui.toast('Another secret is changing. Wait a moment'); k().every = 30; start(); ui.toast('It changes now, and then every 30 days'); }
+  if (d === 'off') { k().off = !k().off; one(); $('main').querySelector('[data-do="off"]').focus(); ui.toast(k().off ? `Switched off. Deleted on ${day(14)} if nothing asks for it` : 'It works again'); }
+});
+const bad = (b) => { $('why-e').hidden = !b; $('why').setAttribute('aria-invalid', String(b)); }, after = () => { $('after').textContent = `You see it until ${clock(880 + mins)}. Then it is changed, and the programs get the new one.`; };
+$('time').addEventListener('ui:change', (e) => { mins = +e.detail.value; after(); }); $('why').oninput = () => bad(false);
+$('af').onsubmit = (e) => { e.preventDefault(); why = $('why').value.trim(); if (!why) { bad(true); return $('why').focus(); } lent = cur; k().reads.unshift(['u', 'You', `For ${mins === 15 ? '15 minutes' : mins === 60 ? '1 hour' : '8 hours'}: “${why}”`, 'Just now']); ui.close('ask'); one(); $('main').querySelector('[data-ui-copy]').focus(); };
+document.addEventListener('ui:state', () => { const s = ui.state; timers.forEach(clearTimeout); keys = K(); lent = turn = null; mins = 60; cur = 'pay'; $('app').dataset.at = s === 'default' ? 'list' : 'one';
+  if (s === 'lent') { lent = 'pay'; k().reads.unshift(['u', 'You', 'For 1 hour: “Card payments fail since 2 pm”', 'Just now']); } if (s === 'overdue') cur = 'db'; if (s === 'changing') { cur = 'db'; start(1); } if (s === 'nobody-reads-it') cur = 'old';
+  draw(); if (s === 'asking') queueMicrotask(() => { after(); ui.open('ask'); }); });
+</script>
+</body>
+</html>

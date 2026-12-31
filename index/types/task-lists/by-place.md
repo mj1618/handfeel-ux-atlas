@@ -3,7 +3,7 @@
 
 Tasks grouped by where they can be done, nearest place first, as a list or on a map.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Errands and field work: post office, shop, bank, sites. “I am in town anyway, what else can I do here?”
@@ -83,3 +83,4 @@ The same list, with the head of the place on two lines. On the map, the chosen p
 - [Events on a map](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/events-on-a-map.md) in Calendars: Every event with an address is a pin that says its next date; press one to see what is on there.
 - [Quick-add to-do list](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/type-and-tick.md): Type a task with its date in one line, press Enter, tick it when done.
 - [Map and list search pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages.md): Choose a place to rent, visit or collect from, by where it is and what it offers.
+- Alternative to [Packing list made from the trip](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/packing-list.md): Say where, when and with whom. The list is made from the days and the weather, sorted by bag or person.

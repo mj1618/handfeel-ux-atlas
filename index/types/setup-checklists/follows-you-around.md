@@ -3,7 +3,7 @@
 
 A small guide in the corner of every page that leads you to each step.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md
 Rebuild it with the product's own components. 
 
 - Best for: Steps that are done in different parts of the product, on a computer.

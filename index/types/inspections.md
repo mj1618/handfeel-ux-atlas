@@ -4,7 +4,7 @@
 Go through the same checks on the spot, record what is wrong with proof, and get it put right.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-9 options, most useful first. Usefulness 44 of 100, which is how likely a normal product needs this. Also called: inspection checklist, safety inspection, audit form, site inspection, pass fail checklist, digital checklist, room by room inspection, property inspection, vehicle check, DVIR, corrective action, CAPA, non-conformance, inspection report, inspection schedule, rounds, walkthrough, punch list, snag list, checklist template, process template, repeat procedure, recurring checklist, standard operating procedure, SOP checklist, reusable checklist, move-in checklist, onboarding checklist template, photo report, photo documentation, progress photos, site photo log, before and after photos.
+11 options, most useful first. Usefulness 44 of 100, which is how likely a normal product needs this. Also called: inspection checklist, safety inspection, audit form, site inspection, pass fail checklist, digital checklist, room by room inspection, property inspection, vehicle check, DVIR, corrective action, CAPA, non-conformance, inspection report, inspection schedule, rounds, walkthrough, punch list, snag list, checklist template, process template, repeat procedure, recurring checklist, standard operating procedure, SOP checklist, reusable checklist, move-in checklist, onboarding checklist template, photo report, photo documentation, progress photos, site photo log, before and after photos, snag list on a plan, punch list on a plan, defects on drawing, plan markup, pins on a floor plan, permit inspection, inspection request, schedule a building inspection, council inspection.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -12,12 +12,14 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people tick off a known list, on a phone, a tablet or at a desk: **Pass or fail checklist** (`pass-fail-checklist`). The whole list is in view and can be done in any order. Build it first.
 - If a failed check has to be repaired by somebody else: **Corrective action from a failed check** (`corrective-action`). Without a name, a day and a photo of the repair, the same thing fails next month.
 - If the same steps come back for every tenant, starter or job: **Checklist template** (`reusable-checklist`). The list is written once. Each start gets its own dates and people.
+- If faults lie anywhere in a building and others repair them: **Faults pinned on a plan** (`pins-on-the-plan`). The pin shows the spot, and is closed one by one.
 - If hands are full, light is bad, or people are new to it: **One check at a time** (`one-check-at-a-time`). One question and three large buttons. Nothing can be overlooked.
 - If a customer, owner or authority gets the result: **Inspection report with problems first** (`inspection-report`). They read the problems first. The full list is there as proof.
 - If the same checks repeat at many places: **Inspection schedule with done, due and missed** (`inspection-schedule`). One look shows what is due, what was missed, and where it keeps going wrong.
 - If you compare the state of rooms or machines with last time: **Room by room, compared with last time** (`room-by-room`). The last answer and photo stand beside the new one.
 - If rounds are long and nearly everything is fine every time: **Problems only, confirmed by area** (`problems-only`). People write only what is wrong, but still confirm each area.
 - If there is no list of checks, only things to show: **Photo report from site** (`photo-report`). People photograph while they walk and sort and write afterwards.
+- If somebody from an office has to come and look: **Book an official inspection** (`book-an-official-inspection`). It says which check is next, what must be ready and which days are free.
 
 ## Compare
 
@@ -28,10 +30,12 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Checklist template | Does not apply | No, late steps turn red | By day, from a start day | Poor: for a desk | Whoever runs the process | Medium: dates, roles, updates |
 | One check at a time | About 22, all large | No | Fixed, with come back later | Very good | The inspector | Low |
 | Inspection report with problems first | Does not apply | Shows what was left out | Problems first | Poor: for reading | Owner, manager, authority | Medium: PDF, signature |
+| Faults pinned on a plan | Does not apply | Yes, nothing is asked | Any spot on the plan | Fair, zoom helps | Inspector and trades | High: plans, pins, zoom |
 | Photo report from site | Does not apply | Yes, nothing is asked | As you walk, sorted later | Good while taking | Whoever was there | High: camera, drawing, PDF |
 | Inspection schedule with done, due and missed | Does not apply | Shows missed inspections | By place and week | Poor: for a desk | The manager | Medium: rules for late |
 | Room by room, compared with last time | About 14 with copying | No | By room, any order | Fair | The inspector | High: plan, history |
 | Problems only, confirmed by area | 7 | Yes, within an area | By area, any order | Good | Drivers, cleaners, guards | Medium |
+| Book an official inspection | Does not apply | No, all ticks are needed | Set by the permit | Fair | Builder or owner | High: rules, free days |
 
 ## Options
 
@@ -60,25 +64,35 @@ One question fills the screen with three large buttons; Pass moves on by itself.
 A page to send or print: the result and each problem with its photo first, then every check. Best for: Owners, tenants, customers and authorities who were not there. Avoid when: Nobody outside the team reads it: a list of open problems is more use.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/inspection-report.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/inspections/previews/inspection-report.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/inspections/previews/inspection-report-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/inspections/inspection-report.html)
 
-### 6. Photo report from site (`photo-report`)
+### 6. Faults pinned on a plan (`pins-on-the-plan`)
+
+Press the exact spot on the floor plan. Each pin is a fault with photo, trade, day and state. Best for: Handover of a building or a flat, repairs in large places, anything where “the third door on the left” is not enough. Avoid when: There is no plan, or the same checks come back each month: use the checklist or room by room.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/pins-on-the-plan.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/inspections/previews/pins-on-the-plan.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/inspections/previews/pins-on-the-plan-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/inspections/pins-on-the-plan.html)
+
+### 7. Photo report from site (`photo-report`)
 
 Take many photos first, then sort them by area, draw on them, add a note. The report is ready. Best for: Site visits, progress, damage and handovers, where nobody has a list of checks. Avoid when: The same checks have to be made every time: nobody sees what was not photographed.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/photo-report.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/inspections/previews/photo-report.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/inspections/previews/photo-report-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/inspections/photo-report.html)
 
-### 7. Inspection schedule with done, due and missed (`inspection-schedule`)
+### 8. Inspection schedule with done, due and missed (`inspection-schedule`)
 
 Places down, weeks across: each mark says done, due or missed, and opens to act on it. Best for: A manager with 5 to 100 places and checks that repeat. Avoid when: One place, or one checklist: a reminder and a list will do.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/inspection-schedule.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/inspections/previews/inspection-schedule.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/inspections/previews/inspection-schedule-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/inspections/inspection-schedule.html)
 
-### 8. Room by room, compared with last time (`room-by-room`)
+### 9. Room by room, compared with last time (`room-by-room`)
 
 Pick a room on the plan; each check shows last time's answer and photo beside today's. Best for: Rentals, hotels, offices and machines that are looked at again and again. Avoid when: The first inspection of a place that is seen only once.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/room-by-room.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/inspections/previews/room-by-room.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/inspections/previews/room-by-room-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/inspections/room-by-room.html)
 
-### 9. Problems only, confirmed by area (`problems-only`)
+### 10. Problems only, confirmed by area (`problems-only`)
 
 Everything counts as fine until you report a problem; then confirm each area with one press. Best for: Daily rounds, vehicle checks and cleaning, where 19 of 20 things are fine every day. Avoid when: The law asks for an answer to each check, or people are new.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/problems-only.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/inspections/previews/problems-only.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/inspections/previews/problems-only-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/inspections/problems-only.html)
+
+### 11. Book an official inspection (`book-an-official-inspection`)
+
+Start from the permit, see which check comes next and what must be ready, pick a day, read the result there. Best for: Builders and owners who wait for a council, a fire service or a grid company, and the portals of these. Avoid when: You inspect yourself: then you need the checklist and the schedule.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/book-an-official-inspection.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/inspections/previews/book-an-official-inspection.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/inspections/previews/book-an-official-inspection-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/inspections/book-an-official-inspection.html)
 
 ## Pitfalls
 
@@ -96,9 +110,10 @@ Everything counts as fine until you report a problem; then confirm each area wit
 - A report that starts with 18 pages of passed checks
 - Changing a template and saying nothing about the copies that are running. Ask, and never touch ticked steps
 - Asking for a note and an area before the next photo can be taken. Take first, sort later
+- Booking an inspector before asking whether the work is ready. The visit is wasted and the next free day is weeks away.
 
 ## Often used with it
 
-[Property: homes, rents and repairs](https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen.md), [Logistics and delivery pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen.md), [Project management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen.md), [Health app screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Signature fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields.md), [Offline, sync and live presence](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md), [Printed documents and PDFs](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Form and field builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders.md), [Address and place fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Image editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md), [Job sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets.md), [Quiz builders and training lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-builders.md), [Risk registers and compliance checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance.md)
+[Property: homes, rents and repairs](https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen.md), [Logistics and delivery pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen.md), [Project management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen.md), [Health app screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Signature fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields.md), [Offline, sync and live presence](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md), [Printed documents and PDFs](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Form and field builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders.md), [3D models and floor plans](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-and-plan-viewers.md), [Documents made from answers](https://mj1618.github.io/handfeel-ux-atlas/index/types/document-makers.md), [Date and time fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md), [Address and place fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Image editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md), [Job sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets.md), [Quiz builders and training lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-builders.md), [Risk registers and compliance checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=inspections. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections.json

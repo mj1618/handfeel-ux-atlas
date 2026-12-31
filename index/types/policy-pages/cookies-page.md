@@ -3,7 +3,7 @@
 
 Names every cookie by kind, with a Yes or No beside each kind and one Save button.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every public website that uses more than the cookies it needs. It is where the footer and the cookie banner lead.

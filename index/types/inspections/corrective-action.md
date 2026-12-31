@@ -3,7 +3,7 @@
 
 Beside the failed check: who repairs it and by when; it closes only after a photo and your yes.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams where one person finds the fault and another repairs it.
@@ -80,6 +80,6 @@ Finding first, the panel below it. In a checklist the panel is a sheet from the 
 - [Task detail page](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/a-page-for-a-task.md) in Task lists and task pages: One page for one task: description, subtasks, files, comments and history.
 - [Maintenance request board](https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen/maintenance-request-board.md) in Property: homes, rents and repairs: Repair requests as cards in four columns, from new to done. Moving one asks who comes.
 - [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
+- Alternative to [Faults pinned on a plan](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/pins-on-the-plan.md): Press the exact spot on the floor plan. Each pin is a fault with photo, trade, day and state.
 - Alternative to [Follow-up job after an unfinished visit](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets/follow-up-job.md) in Job sheets: What is left, what to bring and when: the next visit is booked before the van leaves.
 - Alternative to [Repair job card for the workshop](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets/repair-job-card.md) in Job sheets: The item has the card: its photo with marked damage, its shelf, and the one next step.
-- Alternative to [QR code on the thing](https://mj1618.github.io/handfeel-ux-atlas/index/types/problem-reports/scan-code-report.md) in Reporting a problem and putting it right: Scan the label on a broken lift or printer. The page already knows which one it is.

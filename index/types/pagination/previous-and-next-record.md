@@ -3,7 +3,7 @@
 
 From an open record, go straight to the next one, with "14 of 48" beside it.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pagination.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pagination.md
 Rebuild it with the product's own components. 
 
 - Best for: Reading results one after another: orders, applicants, tickets, articles, photos

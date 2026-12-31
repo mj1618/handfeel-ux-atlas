@@ -3,7 +3,7 @@
 
 One small step fills the screen; press Continue, and answer a question now and then.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Short staff training and daily practice, mostly on phones, in five free minutes

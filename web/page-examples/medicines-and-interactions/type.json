@@ -3,7 +3,7 @@
   "name": "Medicines and interaction warnings",
   "section": "page-examples",
   "job": "Read how to take a medicine, add it to a list, and find out if it clashes with another one.",
-  "summary": "Medicine page, add by name or by scanning, pill look, and four ways to warn that two medicines clash.",
+  "summary": "Medicine page, add by name or by scanning, dose times, pill look, and four ways to warn that two medicines clash.",
   "usefulness": 35,
   "aka": [
     "medicine leaflet",
@@ -26,7 +26,18 @@
     "drug-drug interaction",
     "DDI alert",
     "hard stop alert",
-    "severity levels"
+    "severity levels",
+    "dose schedule",
+    "dosing schedule",
+    "medication schedule",
+    "medication reminder",
+    "pill reminder",
+    "reminder times",
+    "every 8 hours",
+    "as needed medicine",
+    "PRN",
+    "days on days off",
+    "taken or skipped"
   ],
   "tags": [
     "health",
@@ -71,6 +82,11 @@
       "if": "Somebody wants to check everything they take at once",
       "use": "interaction-checker",
       "because": "All pairs are in one list, the worst first, each with what to do."
+    },
+    {
+      "if": "Reminders must follow the label: every 8 hours, a break, or only when needed",
+      "use": "set-the-times",
+      "because": "Each kind of plan has its own few fields, and the next doses show whether it is right. Not tested yet."
     }
   ],
   "compare": {
@@ -130,6 +146,13 @@
         "At once, for all pairs",
         "Hardly: the worst is first",
         "Medium"
+      ],
+      "set-the-times": [
+        "Patients and carers",
+        "Pick a kind, check the doses",
+        "Not here",
+        "Not shown here",
+        "Medium: dates, nights, limits"
       ]
     }
   },
@@ -165,7 +188,9 @@
     "vaccinations-allergies",
     "dialogs",
     "comboboxes",
-    "health-topic-pages"
+    "health-topic-pages",
+    "repeat-rules",
+    "reminders"
   ],
   "sources": [
     {
@@ -197,6 +222,38 @@
       "url": "https://psnet.ahrq.gov/primer/alert-fatigue",
       "publisher": "AHRQ Patient Safety Network",
       "howUsed": "Levels must look different, only severe warnings may interrupt, small ones step back.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Paracetamol for adults",
+      "url": "https://www.nhs.uk/medicines/paracetamol-for-adults/",
+      "publisher": "NHS",
+      "howUsed": "The figures for “only when needed”: 1 or 2 tablets of 500 mg, 4 hours apart, at most 8 in 24 hours.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "How and when to take amoxicillin",
+      "url": "https://www.nhs.uk/medicines/amoxicillin/how-and-when-to-take-amoxicillin/",
+      "publisher": "NHS",
+      "howUsed": "Three times a day, spread evenly: the example for every so many hours.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "How and when to take metformin",
+      "url": "https://www.nhs.uk/medicines/metformin/how-and-when-to-take-metformin/",
+      "publisher": "NHS",
+      "howUsed": "With meals, one to three times a day: the example for times of day.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "How to take the combined pill",
+      "url": "https://www.nhs.uk/contraception/methods-of-contraception/combined-pill/how-to-take-it/",
+      "publisher": "NHS",
+      "howUsed": "21 days and a 7-day break: the example for days on and days off.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -908,6 +965,117 @@
         "many"
       ],
       "height": 820,
+      "width": "full",
+      "apps": [
+        "health"
+      ]
+    },
+    {
+      "id": "set-the-times",
+      "name": "Set the times for a medicine",
+      "usefulness": 29,
+      "idea": "Pick one of four kinds of plan. The next doses stand beside it with day and hour.",
+      "bestFor": "Medicine lists with reminders: courses of antibiotics, pills with breaks, painkillers with a daily limit.",
+      "avoidWhen": "Staff give the medicine and sign for it, or the pharmacy label is only read, not followed by a reminder.",
+      "tradeoffs": {
+        "gains": [
+          "The next doses in plain dates show a wrong plan at once",
+          "Every few hours, breaks and “only when needed” have their own fields",
+          "A dose in the night is noticed before saving"
+        ],
+        "costs": [
+          "Four kinds mean one more choice than a plain time field",
+          "Limits must come from the label or a pharmacist, never from the app"
+        ]
+      },
+      "seenIn": [
+        "Apple Health (medication schedule)",
+        "Medisafe (reminders)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Medicine with its picture and the words of the label",
+          "Four large choices: Times of day, Every so many hours, Days on and days off, Only when needed",
+          "Fields of the chosen kind only",
+          "“Your next doses”: today, tomorrow, the day after, last dose, how many in all",
+          "Save the plan"
+        ],
+        "flow": [
+          "Choose the kind; the one that fits the label is already chosen",
+          "Change hours, first dose or days. The next doses change with each step",
+          "A dose at night: keep it or press the offered start",
+          "Save. Today opens with Taken and Skip for each dose"
+        ],
+        "behaviour": [
+          "Every so many hours runs through the night and counts from the first dose",
+          "Days on and off draws the whole cycle, one square a day",
+          "Only when needed has no reminders. It has a shortest gap and a most per day, and says when the next one is possible",
+          "“I took one now” counts towards the limit",
+          "Taken and Skip can be undone. A dose not answered is asked again once after 30 minutes"
+        ],
+        "states": [
+          "Default: every 8 hours",
+          "Times of day",
+          "Certain weekdays",
+          "Days on and days off",
+          "Only when needed",
+          "Just took one: next possible time",
+          "A dose falls in the night",
+          "Saved: today with Taken and Skip"
+        ],
+        "keyboard": [
+          "Arrow keys change the kind of plan",
+          "Up and Down change hours and amounts",
+          "Enter saves; the focus goes to today"
+        ],
+        "phone": "The four kinds stand two by two. Fields, then the next doses, then Save, so the check comes before the button.",
+        "a11y": [
+          "The four kinds are one radio group",
+          "The sum of the plan is announced when it changes",
+          "Squares of the cycle also have words: “21 days on, 7 days off”"
+        ],
+        "copy": [
+          "“1 capsule every 8 hours”",
+          "“Last dose Mon 4 Jan, 7:00 am”",
+          "“Next one possible from 6:40 pm”",
+          "“Skip”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Same order; the reminder has Taken and Skip on it"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "A tap on the wrist, Taken and Skip as two buttons"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "“I took my tablet” marks the dose that is due"
+        }
+      ],
+      "alternatives": [
+        "add-a-medicine",
+        "repeat-rules/common-then-custom",
+        "patient-records/medicines-by-time",
+        "patient-records/sign-each-dose"
+      ],
+      "states": [
+        "default",
+        "times-of-day",
+        "certain-days",
+        "days-on-and-off",
+        "when-needed",
+        "just-took-one",
+        "night-dose",
+        "saved"
+      ],
+      "height": 860,
       "width": "full",
       "apps": [
         "health"

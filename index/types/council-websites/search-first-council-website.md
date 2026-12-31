@@ -3,7 +3,7 @@
 
 One large search field. The answer shows under it while you type, with one button.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Bodies with many services whose visitors know what they want

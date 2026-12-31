@@ -3,7 +3,7 @@
 
 One job on its own page: pay, hours and place on top, the text below, Apply always in reach.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every open job: it is the page that search engines, adverts, emails and friends link to
@@ -94,3 +94,4 @@ One column. Facts stand two by two, the week becomes a list of days. The Apply b
 - [Open roles by department](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages/open-roles-by-department.md): One page with every open job, in rows under the name of its team.
 - [Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md): See whether this is the right thing, choose the version, and buy it.
 - Alternative to [Job post form with live advert](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-posting/job-post-form.md) in Posting a job: Fill in one page on the left; the advert builds itself on the right.
+- Alternative to [Career guide](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages/what-the-job-is-like.md): One occupation explained: a normal day, the pay, how many are needed, and the courses there.

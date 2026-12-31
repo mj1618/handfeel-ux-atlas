@@ -4,7 +4,7 @@
 See who gets the mails, who may, and whether they arrived.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: mailing list, email subscribers, audience, subscriber management, audience list, mailing list contacts, contact group, distribution list, mail group, segments, email log, message log, bounce list, suppression list, close friends, email address checker, email verification, verify list, clean a mailing list, email validation.
+9 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: mailing list, email subscribers, audience, subscriber management, audience list, mailing list contacts, contact group, distribution list, mail group, segments, email log, message log, bounce list, suppression list, close friends, email address checker, email verification, verify list, clean a mailing list, email validation, sms opt-out, text message opt-out, STOP and START keywords, re-subscribe to SMS, opt back in to texts, unsubscribe by reply, sms consent.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If customers say: I never got the invoice: **Sent mail log** (`sent-mail-log`). It shows what happened to that mail, and sends it again.
 - If mail to some people stopped, and nobody knows why: **Blocked addresses** (`blocked-addresses`). Type the address and get a yes or no with the reason.
 - If a list comes from a fair, an old system or a spreadsheet: **Check addresses before sending (email verifier)** (`check-addresses-first`). It finds typing errors and dead mailboxes before your first mail comes back.
+- If you send texts: reminders, pick-ups, offers: **Text messages: stop and start by reply** (`stop-and-start-by-text`). People end and restart them with one word, and the office sees why it may not.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Segments by rule | Who fits this mail? | Subscribers who meet rules | The rule, by itself | Thousands | Good for reading, slow to build |
 | Sent mail log | Did this mail arrive? | One row per mail sent | The mail service, within seconds | Any, with search | Good, rows become cards |
 | Contact group in the address book | Who belongs to this name? | People picked by hand | Somebody who tends it | 2 to about 100 | Good, list then group |
+| Text messages: stop and start by reply | Who still wants our texts? | Everybody with a mobile number | People themselves, by one word | Any | Made for it: a reply |
 | Save recipients as a group | Can I skip typing these again? | Whoever is in To now | Small fixes while writing | 3 to about 30 | Good, part of the mail |
 | Blocked addresses | Can we mail this address? | Addresses that get nothing | Blocks itself after failures | Dozens to thousands | Good, one question on top |
 | Check addresses before sending (email verifier) | Will mail arrive here? | A list you just pasted | Nobody, it is checked once | Up to some 100,000 a time | Good, correct with one press |
@@ -53,22 +55,27 @@ One row per mail with arrived, opened or failed. Open it to see why and send it 
 Give a name to a set of people, add them by typing, and write to all of them at once. Best for: Teams, schools, clubs and suppliers: the same people get the same mails. Avoid when: Who belongs depends on a fact such as last order: use a segment.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscriber-lists/contact-groups.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/subscriber-lists/previews/contact-groups.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/subscriber-lists/previews/contact-groups-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/subscriber-lists/contact-groups.html)
 
-### 5. Save recipients as a group (`save-recipients-as-group`)
+### 5. Text messages: stop and start by reply (`stop-and-start-by-text`)
+
+Reply STOP and the texts end, START and they come back. The office sees why its switch is locked. Best for: Anybody who sends texts to customers: shops, clinics, workshops, schools. Avoid when: You send only email: a link in the mail does it.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscriber-lists/stop-and-start-by-text.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/subscriber-lists/previews/stop-and-start-by-text.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/subscriber-lists/previews/stop-and-start-by-text-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/subscriber-lists/stop-and-start-by-text.html)
+
+### 6. Save recipients as a group (`save-recipients-as-group`)
 
 Type the addresses once, press Save these 5 as a group, and next time type its name. Best for: Any place with a To field: mail, chats, invitations, sharing a file. Avoid when: Groups are looked after by one person for a whole company: use the address book.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscriber-lists/save-recipients-as-group.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/subscriber-lists/previews/save-recipients-as-group.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/subscriber-lists/previews/save-recipients-as-group-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/subscriber-lists/save-recipients-as-group.html)
 
-### 6. Blocked addresses (`blocked-addresses`)
+### 7. Blocked addresses (`blocked-addresses`)
 
 Type an address to hear whether mail reaches it, and unblock it if not. Best for: Support teams and shops that send many order mails by themselves. Avoid when: You send a few mails by hand: the bounced mail in the inbox is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscriber-lists/blocked-addresses.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/subscriber-lists/previews/blocked-addresses.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/subscriber-lists/previews/blocked-addresses-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/subscriber-lists/blocked-addresses.html)
 
-### 7. Check addresses before sending (email verifier) (`check-addresses-first`)
+### 8. Check addresses before sending (email verifier) (`check-addresses-first`)
 
 Paste a list and see which addresses are good, doubtful or bad, and why. Typing errors are corrected. Best for: Lists that were typed by hand, collected at a fair or taken over from an old system. Avoid when: People sign up by themselves. A confirmation mail proves more: the address works and the person wants it.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscriber-lists/check-addresses-first.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/subscriber-lists/previews/check-addresses-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/subscriber-lists/previews/check-addresses-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/subscriber-lists/check-addresses-first.html)
 
-### 8. Close friends list (`close-friends-list`)
+### 9. Close friends list (`close-friends-list`)
 
 Keep one private list of people, and choose it as the audience while you post. Best for: Social apps and communities where people post to all followers but sometimes want a few. Avoid when: Business groups with many different audiences: use contact groups.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscriber-lists/close-friends-list.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/subscriber-lists/previews/close-friends-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/subscriber-lists/previews/close-friends-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/subscriber-lists/close-friends-list.html)
@@ -83,9 +90,10 @@ Keep one private list of people, and choose it as the audience while you post. B
 - Sending again and again to an address that fails. It harms all your other mail, so stop by yourself and show that you did.
 - Putting a group in To so that everybody sees everybody. Hide the addresses when people do not know each other.
 - A list nobody can find from the writing window. Groups and segments have to turn up in To.
+- Stopping only at the word STOP in capitals. Take it in any case, and look at sentences that mean the same.
 
 ## Often used with it
 
-[Email campaigns and sequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md), [Inbox pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox.md), [Post and broadcast composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md), [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md), [Message composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md), [Rule and condition builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md), [Customer, company and lead lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists.md), [Empty states](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md), [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md), [Push messages and announcements](https://mj1618.github.io/handfeel-ux-atlas/index/types/push-campaigns.md)
+[Email campaigns and sequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md), [Inbox pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox.md), [Post and broadcast composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md), [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md), [Message composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md), [Rule and condition builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md), [Customer, company and lead lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists.md), [Empty states](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md), [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md), [Reminders and appointment reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders.md), [Push messages and announcements](https://mj1618.github.io/handfeel-ux-atlas/index/types/push-campaigns.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=subscriber-lists. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/subscriber-lists.json

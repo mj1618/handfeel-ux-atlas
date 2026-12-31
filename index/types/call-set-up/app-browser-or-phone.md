@@ -3,7 +3,7 @@
 
 Three ways in, one below the other: this browser, the app, or a phone call.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-set-up.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-set-up.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products with an app of their own, and calls that people join from the road.
@@ -79,3 +79,4 @@ Same rows at full width. Dial in starts with "Call and enter the PIN".
 ## Also consider
 
 - [Join page with name and preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-set-up/join-page-with-preview.md): See yourself, write your name, press Join. No account needed.
+- Alternative to [Video meeting embedded in your own page](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-set-up/meeting-inside-your-page.md): The call runs in a frame on your page: write your name, and Join opens when the host is there.

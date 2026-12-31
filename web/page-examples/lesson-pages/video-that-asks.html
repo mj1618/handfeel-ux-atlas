@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video that stops and asks</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option: bar, course contents, the sheet, checks, practice, notes ---- */
+html { scroll-padding-top: 76px; } body { background: var(--surface); }
+.skip { position: absolute; left: 8px; top: 8px; z-index: 40; padding: 8px 12px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); transform: translateY(-80px); } .skip:focus { transform: none; }
+.top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: var(--sp-4); height: 56px; padding: 0 var(--sp-6) 0 var(--sp-4); border-bottom: 1px solid var(--line); background: var(--surface); }
+.top__course { display: flex; align-items: center; gap: 6px; min-width: 0; min-height: 40px; color: var(--text); font-weight: var(--fw-strong); text-decoration: none; } .top__course:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.top__far { display: flex; align-items: center; gap: 10px; margin-left: auto; color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; } .top__far progress { width: 120px; }
+.top__end { display: flex; align-items: center; gap: var(--sp-2); }
+h1 { margin: 0; font-family: var(--font-display); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; }
+:is(h1, h2, h3, section, .card)[tabindex="-1"]:focus { outline: 0; }
+code { font-family: var(--font-mono); font-size: .93em; } p code, li code, .cap code { padding: 1px 5px; border-radius: 4px; background: var(--surface-2); white-space: nowrap; }
+.wide-only { display: revert; } .phone-only { display: none !important; }
+
+/* course contents */
+.ol { font-size: var(--fs-14); line-height: 20px; } .ol details { border-bottom: 1px solid var(--line); } .ol summary { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 var(--sp-5); font-weight: var(--fw-strong); cursor: pointer; list-style: none; } .ol summary::-webkit-details-marker { display: none; } .ol summary:hover { background: var(--wash-1); } .ol summary .ui-icon { transition: transform var(--dur-1); } .ol details[open] summary .ui-icon { transform: rotate(90deg); } .ol summary small { margin-left: auto; color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); font-variant-numeric: tabular-nums; }
+.ol ul { margin: 0; padding: 0 0 var(--sp-2); list-style: none; } .ol a { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 8px var(--sp-5); color: var(--text); text-decoration: none; } .ol a:hover { background: var(--wash-1); } .ol a[aria-current] { background: var(--wash-2); font-weight: var(--fw-strong); } .ol a small { color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); font-variant-numeric: tabular-nums; }
+.dot { display: grid; place-items: center; width: 20px; height: 20px; color: var(--text-muted); } .dot::before { content: ""; width: 14px; height: 14px; border: 1.5px solid var(--line-field); border-radius: 50%; } .dot.is-done::before, .dot.is-now::before { display: none; } .dot.is-now { color: var(--accent); }
+
+/* the sheet, drawn at the size of the text around it */
+.sh { overflow: hidden; border: 1px solid var(--line); border-radius: .5em; background: var(--surface); color: var(--text); font-size: var(--fs-14); line-height: 1.4; } .sh__bar { display: grid; grid-template-columns: 6% 1fr; align-items: center; min-height: 2.5em; border-bottom: 1px solid var(--line); } .sh__bar > b { color: var(--text-muted); font-size: .88em; font-weight: var(--fw-medium); text-align: center; } .sh code { padding: 0; border-radius: 0; background: none; } .sh__bar > code { min-height: 1.4em; padding-left: .7em; border-left: 1px solid var(--line); font-size: 1em; white-space: pre; }
+.sh table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; font-variant-numeric: tabular-nums; } .sh :is(th, td) { height: 2.35em; padding: 0 .6em; overflow: hidden; border: 0 solid var(--line); border-width: 0 1px 1px 0; font-weight: var(--fw-regular); text-align: left; text-overflow: ellipsis; white-space: nowrap; } .sh tr > :last-child { border-right: 0; } .sh tr:last-child > * { border-bottom: 0; } .sh th { background: var(--surface-2); color: var(--text-muted); font-size: .88em; text-align: center; } .sh th { padding: 0 !important; } .sh td.n { text-align: right; } .sh tr.h td { font-weight: var(--fw-strong); }
+.sh td.r1 { box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--accent) 70%, var(--surface)); background: color-mix(in oklab, var(--accent) 10%, var(--surface)); } .sh td.r2 { box-shadow: inset 0 0 0 2px var(--warn); background: color-mix(in oklab, var(--warn) 12%, var(--surface)); } .sh td.bad { background: color-mix(in oklab, var(--bad) 11%, var(--surface)); } .sh td.ok { background: color-mix(in oklab, var(--good) 11%, var(--surface)); } .sh td.sel { box-shadow: inset 0 0 0 2px var(--text); } .k1 { color: var(--accent); } .k2 { color: color-mix(in oklab, var(--warn) 86%, var(--text)); } .caret { display: inline-block; width: 1px; height: 1.1em; margin-left: 1px; background: var(--text); vertical-align: -.18em; }
+.forms { display: grid; align-content: center; gap: .55em; padding: 1em 1.4em; } .forms > div { display: grid; grid-template-columns: 5.2em 1fr; align-items: baseline; gap: 1em; padding: .35em .6em; border-radius: .3em; } .forms code { font-size: 1.25em; } .forms .on { background: var(--wash-2); }
+figure.fig { margin: var(--sp-5) 0; } figure.fig figcaption { margin-top: var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+
+/* a question with its answers */
+.q { border: 0; margin: 0; padding: 0; min-width: 0; } .q legend, .q h3 { margin: 0 0 var(--sp-3); padding: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); text-wrap: pretty; }
+.q__list { display: grid; gap: var(--sp-2); } .q__a { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; gap: 10px; min-height: 48px; padding: 8px 14px 8px 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-16); text-align: left; cursor: pointer; } .q__a:hover:not([aria-disabled="true"]) { background: var(--wash-1); } .q__a code { justify-self: start; padding: 0; background: none; font-size: 1em; } .q__a > i { line-height: 1; display: grid; place-items: center; width: 24px; height: 24px; border: 1px solid var(--line-press); border-radius: var(--r-sm); font-style: normal; font-size: var(--fs-13); color: var(--text-muted); } .q__a[aria-disabled="true"] { cursor: default; border-color: var(--line); } .q__a > span:last-child { font-size: var(--fs-13); color: var(--text-muted); }
+.q__a.is-right { border-color: var(--good); background: color-mix(in oklab, var(--good) 8%, var(--surface)); } .q__a.is-right > i { border-color: transparent; color: var(--good); } .q__a.is-wrong { border-color: var(--bad); background: color-mix(in oklab, var(--bad) 7%, var(--surface)); } .q__a.is-wrong > i { border-color: transparent; color: var(--bad); }
+.q__say { min-height: 0; margin: var(--sp-3) 0 0; font-size: var(--fs-14); line-height: 22px; text-wrap: pretty; } .q__say:empty { display: none; }
+
+.next { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3); } .next__do { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+@media (max-width: 860px) { .top { gap: var(--sp-1); padding: 0 var(--sp-2); } .top__course { margin-right: auto; } .top__far { display: none; } .top__end { gap: 0; } .top__end .ui-btn { width: 44px; padding: 0; border-color: transparent; background: none; } .top__end .ui-btn > span, .top__end > .ui-avatar { display: none; } h1 { font-size: 22px; line-height: 28px; } .ol summary, .ol a { min-height: 44px; } .ol a { padding-block: 12px; } .at { min-height: 44px; } .wide-only { display: none !important; } .phone-only { display: revert !important; } }
+@media (max-width: 640px) { .next__do { width: 100%; } .next__do .ui-btn { flex: 1 1 auto; } }
+
+/* ---- the film: a shared screen drawn from the time, its words, its controls ---- */
+.player { min-width: 0; background: var(--surface); } .film { position: relative; container-type: inline-size; overflow: hidden; border-radius: var(--r-lg); background: color-mix(in oklab, var(--text) 9%, var(--bg)); }
+.film__pic { display: grid; align-content: start; height: 56.25cqw; padding: 2.2cqw 4.6cqw 0; font-size: 2.05cqw; } .film__pic .sh { font-size: inherit; } .film__pic .forms { min-height: 42cqw; font-size: 2.5cqw; } .film__pic .sh :is(th, td) { height: 2.66em; }
+.film__words { position: absolute; left: 50%; bottom: 1.4cqw; width: max-content; max-width: 88%; margin: 0; padding: 6px 14px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); font-size: clamp(14px, 1.95cqw, 22px); line-height: 1.4; text-align: center; text-wrap: balance; transform: translateX(-50%); }
+.film__big { position: absolute; left: 50%; top: 44%; display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 24px 0 18px; border: 0; border-radius: 28px; background: var(--primary); color: var(--on-primary); font: inherit; font-size: var(--fs-16); font-weight: var(--fw-medium); white-space: nowrap; cursor: pointer; transform: translate(-50%, -50%); box-shadow: var(--shadow); } .film__big[hidden] { display: none; }
+.film__over { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: var(--sp-3); padding: var(--sp-5); background: var(--surface-2); text-align: center; } .film__over[hidden] { display: none; } .film__over h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; } .film__over p { margin: 0; max-width: 44ch; color: var(--text-muted); text-wrap: pretty; } .film__over > div { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-2); }
+.film__bar { display: flex; align-items: center; gap: var(--sp-1); min-height: 48px; } .film__bar .ui-btn { flex: none; } .film__time { margin: 0 var(--sp-2); font-size: var(--fs-13); font-variant-numeric: tabular-nums; white-space: nowrap; } .film__time span { color: var(--text-muted); } .film__part { flex: none; width: 116px; font-size: var(--fs-13); } .film__line { position: relative; flex: 1; min-width: 60px; margin-right: var(--sp-2); } .film__line .ui-range { display: block; width: 100%; } .film__line > i { position: absolute; top: 50%; width: 2px; height: 10px; margin-top: -5px; background: var(--text-muted); pointer-events: none; }
+.player:fullscreen { display: grid; align-content: center; padding: 0 var(--sp-6); } .player:fullscreen .film { width: min(100%, calc((100dvh - 72px) * 16 / 9)); margin: 0 auto; }
+@media (max-width: 640px) { .film { border-radius: 0; } .film__pic { height: auto; min-height: 77cqw; padding: 2.4cqw 2.4cqw; font-size: 3.4cqw; } .film__pic .forms { min-height: 68cqw; font-size: 3.9cqw; } .film__pic .sh :is(th, td) { height: 2.45em; padding-inline: .45em; } .film__words { position: static; display: grid; place-content: center; width: auto; max-width: none; min-height: 60px; border-radius: 0; font-size: 16px; line-height: 22px; transform: none; } .film__big { top: 38%; } .film__bar { flex-wrap: wrap; padding: 0 var(--sp-2); } .film__line { order: -1; flex: 1 0 calc(100% - 16px); margin: 0 var(--sp-2); } .film__time { margin-right: auto; } }
+/* ---- this option ---- */
+.page { display: grid; grid-template-columns: minmax(0, 1fr) 340px; align-items: start; } .page > main { min-width: 0; max-width: 960px; width: 100%; margin: 0 auto; padding: var(--sp-5) var(--sp-6) var(--sp-16); }
+.head { margin: var(--sp-3) 0 var(--sp-5); display: grid; gap: var(--sp-1); } .head > p { margin: 0; color: var(--text-muted); text-wrap: pretty; } .head .next { margin-top: var(--sp-3); padding: var(--sp-3) 0; border-block: 1px solid var(--line); }
+/* the question lies on the lower part of the picture, so the sheet it asks about stays in view */
+.stop { position: absolute; inset: auto 0 0; z-index: 3; padding: var(--sp-4) 4.6cqw var(--sp-5); border-top: 1px solid var(--line-press); background: var(--surface); box-shadow: var(--shadow); } .stop[hidden] { display: none; } .stop :is(h2, h3) { outline: 0; } .stop h2 { margin: 0 0 var(--sp-3); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .stop .q__list { grid-template-columns: repeat(3, minmax(0, 1fr)); } .stop .q__a > span:last-child:empty { display: none; } .stop .q__a { grid-template-columns: 24px minmax(0, 1fr); } .stop .q__a > span:last-child { grid-column: 2; } .stop .q__say { min-height: 22px; }
+.stop__do { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin-top: var(--sp-3); } .stop__do [data-skip] { margin-left: auto; } .ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-2); } .ways button { display: grid; gap: 2px; align-content: start; min-height: 64px; padding: 10px 14px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; } .ways button:hover { background: var(--wash-1); } .ways b { font-size: var(--fs-16); font-weight: var(--fw-strong); } .ways span { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+.film__line > i { display: none; } .film__line > b { position: absolute; top: 50%; z-index: 1; width: 12px; height: 12px; margin: -6px 0 0 -6px; border: 2px solid var(--text); border-radius: 3px; rotate: 45deg; background: var(--surface); pointer-events: none; } .film__line > b.is-done { background: var(--text); } .film.is-clip::after { content: "A second look"; position: absolute; right: 1.4cqw; top: 1.4cqw; padding: 4px 10px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); font-size: var(--fs-13); line-height: 18px; }
+.side { position: sticky; top: 56px; height: calc(100dvh - 56px); overflow: auto; padding: var(--sp-4) 0; border-left: 1px solid var(--line); } .side h2, .words h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .side h2, .side > p { padding: 0 var(--sp-5); } .side > p { margin: 2px 0 var(--sp-3); color: var(--text-muted); font-size: var(--fs-14); line-height: 20px; }
+.stops { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .stops button { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 2px 10px; width: 100%; padding: 12px var(--sp-5); border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--text); font: inherit; font-size: var(--fs-14); line-height: 20px; text-align: left; cursor: pointer; } .stops button:hover { background: var(--wash-1); } .stops [aria-current] button { background: var(--wash-2); } .stops i { width: 11px; height: 11px; margin: 5px 0 0 4px; border: 2px solid var(--text); border-radius: 3px; rotate: 45deg; } .stops .is-done i { background: var(--text); } .stops b { font-weight: var(--fw-strong); } .stops small { font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .stops span { grid-column: 2 / 4; color: var(--text-muted); }
+.tr { max-width: 70ch; margin-top: var(--sp-3); } .tr section + section { margin-top: var(--sp-5); } .tr h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 4px; font-size: var(--fs-14); line-height: 24px; } .tr p { margin: 0; font-size: var(--fs-16); line-height: 28px; } .tr button { padding: 2px 3px; margin-left: -3px; border: 0; border-radius: 4px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .tr p button { display: inline; } .tr p button:hover { background: var(--wash-1); } .tr p button[aria-current] { background: var(--wash-accent); } .tr .tr__at { min-height: 24px; color: var(--accent); font-size: var(--fs-13); font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; }
+@media (max-width: 1060px) { .page { grid-template-columns: minmax(0, 1fr); } .side { position: static; height: auto; max-width: 960px; width: 100%; margin: 0 auto; padding: 0 var(--sp-6) var(--sp-12); border: 0; } .side h2, .side > p, .stops button { padding-inline: 0; } }
+@media (max-width: 860px) { .stop .q__list, .ways { gap: 6px; } .page > main { padding-inline: var(--sp-6); } }
+@media (max-width: 640px) { .page > main { padding: 0 0 var(--sp-8); } .head, .words { padding-inline: var(--sp-4); } .side { padding-inline: var(--sp-4); } .stop { position: static; padding: var(--sp-4); box-shadow: none; } .stop .q__list, .ways { grid-template-columns: minmax(0, 1fr); } .stop .q__a { grid-template-columns: 24px minmax(0, 1fr) auto; } .stop .q__a > span:last-child { grid-column: auto; } .ways button { min-height: 56px; } .film.is-asking .film__pic { min-height: 0; padding-bottom: 2.4cqw; } .film.is-asking .film__pic tbody tr:nth-child(n + 5) { display: none; } .stop__do .ui-btn { min-height: 44px; } .tr p button { padding-block: 3px; } .tr p { line-height: 32px; } .tr .tr__at { min-height: 44px; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top">
+  <a class="top__course" href="#course" data-course><i data-ui-icon="chevron-left"></i><span class="ui-truncate">Spreadsheets for work</span></a>
+  <div class="top__far" data-far></div>
+  <div class="top__end"><button class="ui-btn" type="button" data-ui-dialog="contents" aria-label="Contents"><i data-ui-icon="list"></i><span>Contents</span></button><span class="ui-avatar ui-avatar--3" role="img" aria-label="Signed in as Robin Ellery">RE</span></div>
+</header>
+<dialog class="ui-dialog ui-dialog--drawer" id="contents" aria-labelledby="contents-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="contents-t">Course contents</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" style="padding-inline:0"><nav class="ol" data-contents aria-label="Lessons"></nav></div></dialog>
+<div class="page">
+  <main id="main">
+    <div id="film"></div>
+    <div class="head"><h1>Keep one cell fixed when you copy a formula</h1><p id="can"></p><div id="next"></div></div>
+    <section class="words"><h2>Transcript</h2><div class="tr" id="words"></div></section>
+  </main>
+  <aside class="side" aria-labelledby="side-t"><h2 id="side-t">Where the film stops</h2><p>Press one to go there, also a second time.</p><ol class="stops" id="stops"></ol></aside>
+</div>
+<script>
+/* ---- lesson 9 of a course on spreadsheets: the same lesson, questions, practice and notes in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, clamp = (n, a, b) => Math.min(b, Math.max(a, n));
+const make = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
+const TITLE = 'Keep one cell fixed when you copy a formula', CAN = 'After this lesson you can copy one formula down a whole column without it losing the rate it needs.';
+const COURSE = [
+  ['Getting around', [['Rows, columns and cells', 3], ['Type, change and undo', 3], ['Numbers, dates and money', 4], ['Sort a list', 3]]],
+  ['Formulas', [['Add up a column', 3], ['Write your own formula', 4], ['Copy a formula', 3], ['Work with percentages', 5], [TITLE, 6], ['Averages, highest and lowest', 4]]],
+  ['Questions a sheet can answer', [['Show one thing or another with IF', 6], ['Count only what matches', 5], ['Look up a price in another list', 7], ['What the error signs mean', 4]]],
+  ['Tables that stay tidy', [['Turn a list into a table', 4], ['Filter without losing rows', 4], ['Allow only certain answers', 5], ['Remove duplicates', 3]]],
+  ['Show it', [['Pick the right chart', 5], ['A chart that keeps up', 4], ['Colour the exceptions', 4], ['Print on one page', 3]]],
+  ['Share it', [['Protect what must not change', 4], ['Work in one sheet together', 5]]],
+];
+const NOW = 9, NEXT = ['Averages, highest and lowest', 4], PREV = 'Work with percentages';
+const PARTS = ['What goes wrong', 'Why it happens', 'The dollar sign', 'The quick key', 'Locking one half'];
+const QUESTIONS = [
+  { ask: 'C2 holds <code>=B2*E2</code>. You copy it one row down. What does C3 hold?', right: 1, answers: [
+    ['=B2*E2', 'That is what you would get if both cells were fixed. A plain copy moves them.'],
+    ['=B3*E3', 'Both cells moved one row down. E3 is empty, so the answer is 0.00.'],
+    ['=B3*E2', 'That is what we want to have. But a plain copy moves E2 as well.']] },
+  { ask: 'Which formula can you copy down so that every row finds the rate in E2?', right: 0, answers: [
+    ['=B2*$E$2', 'The rate stays in E2, and B2 still moves on to the next person.'],
+    ['=$B$2*E2', 'This is the wrong way round: it fixes the sales and lets the rate move.'],
+    ['=B2*$E2', 'This fixes only the column. Copied down, the 2 still becomes a 3.']] },
+];
+/* the sheets. col B holds amounts, E2 the rate */
+const SHEETS = {
+  sales: { head: ['Name', 'Sales', 'Commission', 'Rate'], names: ['Priya', 'Malik', 'Imogen', 'Tomasz', 'Ana'], b: [42500, 38200, 51900, 27400, 33750], rate: .08, whole: true },
+  trade: { head: ['Item', 'Price', 'Discount', 'Rate'], names: ['Office chair', 'Standing desk', 'Monitor arm', 'Desk lamp', 'Filing cabinet'], b: [289, 640, 119, 74, 215], rate: .15 },
+};
+const num = (n, d = 2) => n.toLocaleString('en-AU', { minimumFractionDigits: d, maximumFractionDigits: d }), pct = (n) => `${Math.round(n * 1000) / 10}%`;
+
+/* a small, safe reader of formulas: cells, numbers, %, + - * / and brackets */
+const REF = /(\$?)([A-Z])(\$?)(\d{1,3})/g;
+const shift = (f, rows) => f.replace(REF, (m, a, c, b, r) => `${a}${c}${b}${b ? r : +r + rows}`);
+const clean = (f) => f.trim().toUpperCase().replace(/\s+/g, '').replace(/[×X](?=[$A-E\d(])/g, '*').replace(/,(?=\d{3})/g, '');
+function cellValue(sheet, ref) { const c = ref[0], r = +ref.slice(1); if (c === 'E' && r === 2) return sheet.rate; if (r < 2 || r > 6 || !'AB'.includes(c)) return r === 1 && 'ABCE'.includes(c) ? NaN : 0; return c === 'B' ? sheet.b[r - 2] : NaN; }
+function work(f, sheet) {
+  const t = f.replace(/^=/, '').match(/\$?[A-Z]\$?\d+|\d*\.?\d+%?|[-+*/()]/g) || []; if (t.join('') !== f.replace(/^=/, '') || !t.length) return null; let i = 0;
+  const atom = () => { const x = t[i++]; if (x === undefined) throw 0; if (x === '(') { const v = sum(); if (t[i++] !== ')') throw 0; return v; } if (x === '-') return -atom(); if (/^[$A-Z]/.test(x)) return cellValue(sheet, x.replace(/\$/g, '')); if (/^[\d.]/.test(x)) return x.endsWith('%') ? parseFloat(x) / 100 : +x; throw 0; };
+  const times = () => { let v = atom(); while (t[i] === '*' || t[i] === '/') v = t[i++] === '*' ? v * atom() : v / atom(); return v; };
+  const sum = () => { let v = times(); while (t[i] === '+' || t[i] === '-') v = t[i++] === '+' ? v + times() : v - times(); return v; };
+  try { const v = sum(); return i === t.length ? v : null; } catch { return null; }
+}
+const colour = (f) => esc(f).replace(/\$?B\$?\d/g, (m) => `<span class="k1">${m}</span>`).replace(/\$?E\$?\d/g, (m) => `<span class="k2">${m}</span>`);
+/* s: { key, name, bar, caret, c: [up to 5 values], rate, cls: { C3: 'bad' }, live } */
+function sheetHTML(s) {
+  const d = SHEETS[s.key || 'sales'], cls = s.cls || {}, rate = s.rate ?? d.rate, cell = (ref, text, n) => { const k = `${n ? 'n ' : ''}${cls[ref] || ''}`.trim(); return `<td${k ? ` class="${k}"` : ''}${s.live ? ` aria-selected="${s.name === ref}"` : ''}>${s.live ? `<button type="button" data-cell="${ref}" tabindex="${s.name === ref ? 0 : -1}" aria-label="${ref}: ${esc(text) || 'empty'}">${esc(text)}</button>` : esc(text)}</td>`; };
+  const rows = [`<tr class="h"><th scope="row">1</th>${cell('A1', d.head[0])}${cell('B1', d.head[1], 1)}${cell('C1', d.head[2], 1)}${cell('D1', '')}${cell('E1', d.head[3], 1)}</tr>`];
+  for (let i = 0; i < 5; i++) { const r = i + 2, v = s.c?.[i]; rows.push(`<tr><th scope="row">${r}</th>${cell('A' + r, d.names[i])}${cell('B' + r, num(d.b[i], d.whole ? 0 : 2), 1)}${cell('C' + r, v === undefined || v === null ? '' : typeof v === 'string' ? v : Number.isNaN(v) ? '#VALUE!' : num(v), 1)}${cell('D' + r, '')}${cell('E' + r, i ? '' : pct(rate), 1)}</tr>`); }
+  return `<div class="sh">${s.bar === undefined ? '' : `<div class="sh__bar"><b>${s.name || ''}</b><code>${colour(s.bar)}${s.caret ? '<span class="caret"></span>' : ''}</code></div>`}<table${s.live ? ' role="grid" aria-label="Practice sheet"' : ''}><colgroup><col style="width:6%"><col style="width:30%"><col style="width:20%"><col style="width:25%"><col style="width:4%"><col style="width:15%"></colgroup><thead><tr><th scope="col"><span class="ui-sr">Row</span></th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
+}
+const FORMS = [['$E$2', 'Nothing moves'], ['E$2', 'The row stays, the column moves'], ['$E2', 'The column stays, the row moves'], ['E2', 'Both move']];
+const formsHTML = (on) => `<div class="sh forms">${FORMS.map(([f, t]) => `<div${f === on ? ' class="on"' : ''}><code class="k2">${f}</code><span>${t}</span></div>`).join('')}</div>`;
+
+/* the film: 2:52 of a shared screen, drawn from the time, with its words */
+const LENGTH = 172, CHAPTERS = [0, 38, 75, 118, 141];
+const WORDS = [[0, 'Five people, their sales, and one commission rate of 8%, in E2.'], [6, 'In C2 we multiply the first person’s sales by that rate.'], [11, 'Equals B2, times E2.'], [15, 'Press Enter: 3,400. That is right.'], [20, 'Now copy it down, so nobody has to type it five times.'], [26, 'And every other row says zero.'], [31, 'Nothing is wrong with the sales. Something happened to the formula on the way down.'],
+  [38, 'Click C3 and look at its formula.'], [43, 'B2 has become B3. Good: that is the next person’s sales.'], [49, 'But E2 has become E3, and E3 is empty.'], [55, 'An empty cell counts as zero, and anything times zero is zero.'], [61, 'A copied formula moves every cell in it by the same step.'], [68, 'You want that for the sales. You do not want it for the rate.'],
+  [75, 'So tell the spreadsheet which cell has to stay.'], [80, 'Go back to C2, and put a dollar sign before the E and one before the 2.'], [87, 'It has nothing to do with money. It means: do not move.'], [94, 'B2 has no dollar signs, so B2 still moves.'], [99, 'Press Enter, and copy it down again.'], [104, 'Now every row uses the 8% in E2.'], [111, 'Change the rate to 10%, and all five rows follow.'],
+  [118, 'You do not have to type the dollar signs.'], [122, 'Put the cursor on E2 in the formula and press F4.'], [126, 'Both dollar signs are there. On a Mac it is Command T or Fn F4.'], [133, 'Press it again and only one is left. Again, and it is the other one.'],
+  [141, 'One dollar sign locks one half of the address.'], [146, 'E dollar 2 keeps the row. Dollar E 2 keeps the column.'], [153, 'You need that for a table with a different rate above every column.'], [160, 'For one rate in one cell, use both and move on.'], [165, 'Your turn. The practice sheet has five prices and one discount.']];
+const clock = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`, partAt = (t) => CHAPTERS.filter((c) => c <= t + .01).length - 1, wordsAt = (t) => WORDS.filter((w) => w[0] <= t + .01).at(-1);
+function sceneHTML(t) {
+  const d = SHEETS.sales, vals = d.b.map((v) => v * d.rate), zeros = vals.map((v, i) => i ? 0 : v), F = '=B2*E2', G = '=B2*$E$2', typed = (s, a, b) => s.slice(0, Math.ceil(s.length * clamp((t - a) / (b - a), 0, 1))), upTo = (a, b) => 1 + Math.floor(4 * clamp((t - a) / (b - a), 0, 1)), some = (list, n) => list.slice(0, n);
+  const marks = (n, k, from = 1) => Object.fromEntries([...Array(n)].map((_, i) => [`C${i + 2}`, i >= from ? k : '']));
+  if (t >= 141 && t < 165) return formsHTML(t < 146 ? '' : t < 149.5 ? 'E$2' : t < 160 ? '$E2' : '$E$2');
+  if (t >= 165) return sheetHTML({ key: 'trade', name: 'C2', bar: '', cls: { C2: 'sel' } });
+  if (t < 11) return sheetHTML({ name: 'C2', bar: '', cls: { C2: 'sel', ...(t < 6 ? { E2: 'r2' } : {}) } });
+  if (t < 15) return sheetHTML({ name: 'C2', bar: typed(F, 11, 14), caret: true, c: [typed(F, 11, 14)], cls: { C2: 'sel', ...(t > 12 ? { B2: 'r1' } : {}), ...(t > 13.4 ? { E2: 'r2' } : {}) } });
+  if (t < 38) { const n = upTo(21, 25); return sheetHTML({ name: 'C2', bar: F, c: some(zeros, t < 20 ? 1 : n), cls: { ...(t >= 26 ? marks(5, 'bad') : {}), C2: 'sel' } }); }
+  if (t < 75) { const r = t < 61 ? 3 : 2 + Math.min(4, Math.floor((t - 61) / 1.75)); return sheetHTML({ name: `C${r}`, bar: shift(F, r - 2), c: zeros, cls: { ...marks(5, 'bad'), [`C${r}`]: `sel${r > 2 ? ' bad' : ''}`, ...(t >= 43 ? { [`B${r}`]: 'r1' } : {}), ...(t >= 49 ? { [`E${r}`]: 'r2' } : {}) } }); }
+  if (t < 99) { const f = t < 80 ? F : t < 82 ? '=B2*$E2' : G; return sheetHTML({ name: 'C2', bar: f, caret: true, c: [f, ...zeros.slice(1)], cls: { C2: 'sel', E2: 'r2', B2: t >= 94 ? 'r1' : '' } }); }
+  if (t < 118) { const n = upTo(100, 103), rate = t >= 112 ? .1 : .08; return sheetHTML({ name: t >= 111 ? 'E2' : 'C2', bar: t >= 112 ? '10%' : t >= 111 ? '8%' : G, rate, c: d.b.map((v, i) => i < n ? v * rate : 0), cls: { ...(t >= 103 ? marks(5, 'ok', 0) : {}), E2: t >= 111 ? 'sel r2' : '', ...(t < 103 ? { C2: 'sel' } : {}) } }); }
+  const at = t < 124 ? 'E2' : t < 133 ? '$E$2' : t < 136 ? 'E$2' : t < 139 ? '$E2' : 'E2'; return sheetHTML({ name: 'C2', bar: `=B2*${at}`, caret: true, c: [`=B2*${at}`], cls: { C2: 'sel', E2: 'r2' } });
+}
+/* a question: an answer is one press, it is explained at once, and the second wrong one shows the right one */
+function question(host, i, { onAnswer = () => {}, heading = 'h3', picked = [] } = {}) {
+  const q = QUESTIONS[i]; let wrong = 0, over = false;
+  host.innerHTML = `<div class="q" role="group" aria-labelledby="q${i}-t"><${heading} id="q${i}-t">${q.ask}</${heading}><div class="q__list">${q.answers.map(([f], n) => `<button class="q__a" type="button" data-n="${n}"><i>${'ABC'[n]}</i><code>${f}</code><span></span></button>`).join('')}</div><p class="q__say" role="status"></p></div>`;
+  const tell = (n, quiet) => {
+    if (over) return; const right = n === q.right, b = $$('.q__a', host), mark = (k, ok, word) => { b[k].classList.add(ok ? 'is-right' : 'is-wrong'); $('i', b[k]).innerHTML = ui.icon(ok ? 'check' : 'x', 'sm'); $('span:last-child', b[k]).textContent = word; b[k].setAttribute('aria-disabled', 'true'); };
+    if (b[n].getAttribute('aria-disabled')) return; if (!right) wrong++; mark(n, right, right ? 'Right' : 'Not this one');
+    over = right || wrong > 1; let say = `<b>${right ? 'Right.' : 'Not quite.'}</b> ${q.answers[n][1]}`;
+    if (over && !right) { mark(q.right, true, 'The answer'); say += ` The answer is ${'ABC'[q.right]}: ${q.answers[q.right][1]}`; } else if (!right) say += ' Try another one.';
+    if (over) b.forEach((x) => x.setAttribute('aria-disabled', 'true')); $('.q__say', host).innerHTML = say; if (!quiet) onAnswer({ right, wrong, over });
+  };
+  host.onclick = (e) => { const b = e.target.closest('.q__a'); if (b) tell(+b.dataset.n); }; picked.forEach((n) => tell(n, true)); return { tell, get over() { return over; } };
+}
+/* what is kept: only for this visit, so that a reload comes back to the same place */
+const OPTION = location.pathname.split('/').pop().replace('.html', ''), kept = { get: (k) => { if (ui.state !== 'default') return null; try { return JSON.parse(sessionStorage.getItem(`${OPTION}-${k}`)); } catch { return null; } }, set: (k, v) => { if (ui.state !== 'default') return; try { sessionStorage.setItem(`${OPTION}-${k}`, JSON.stringify(v)); } catch { /* private window: it is simply not kept */ } } };
+
+/* course contents, and "done" */
+let done = false;
+function drawContents() {
+  let n = 0; const icon = (k) => k < NOW || (k === NOW && done) ? `<span class="dot is-done">${ui.icon('check', 'sm')}</span>` : k === NOW ? `<span class="dot is-now">${ui.icon('play', 'sm')}</span>` : '<span class="dot"></span>';
+  const html = COURSE.map(([name, list]) => { const from = n + 1, here = from <= NOW && NOW < from + list.length, items = list.map(([title, min]) => { n++; return `<li><a href="#lesson-${n}" data-lesson="${n}"${n === NOW ? ' aria-current="page"' : ''}>${icon(n)}<span>${n}. ${title}<span class="ui-sr">${n < NOW || (n === NOW && done) ? ', done' : ''}</span></span><small>${min} min</small></a></li>`; }).join(''), full = Math.min(list.length, Math.max(0, NOW - from + (done ? 1 : 0))); return `<details${here ? ' open' : ''}><summary>${ui.icon('chevron-right', 'sm')}${name}<small>${full} of ${list.length}</small></summary><ul>${items}</ul></details>`; }).join('');
+  $$('[data-contents]').forEach((el) => { el.innerHTML = html; }); const all = NOW - 1 + (done ? 1 : 0); $$('[data-far]').forEach((el) => { el.innerHTML = `<progress class="ui-progress" max="24" value="${all}" aria-label="Lessons done"></progress><span>${all} of 24 lessons done</span>`; });
+}
+function setDone(v = true, quiet) { if (done === v) return; done = v; drawContents(); $$('[data-done]').forEach((b) => { b.innerHTML = done ? `${ui.icon('check')}<span>Done</span>` : '<span>Mark as done</span>'; b.setAttribute('aria-pressed', done); }); if (!quiet) kept.set('done', done); ui.emit(document, 'lesson:done', { done }); if (done && !quiet) ui.say('Lesson 9 is done. 9 of 24.'); }
+document.addEventListener('click', (e) => {
+  if (e.target.closest('[data-done]')) { const v = !done; setDone(v); if (v) ui.toast('Lesson 9 is marked as done', { action: 'Undo', onAction: () => setDone(false) }); }
+  const l = e.target.closest('[data-lesson], [data-next], [data-course]'); if (l) { e.preventDefault(); if (+l.dataset.lesson === NOW) return $$('dialog[open]').forEach((d) => d.close()); const n = l.hasAttribute('data-next') ? 10 : +l.dataset.lesson; ui.toast(n ? `Lesson ${n} opens from here. This demo holds lesson 9.` : 'The course page opens from here. This demo holds lesson 9.', { kind: 'info' }); }
+  if (e.target.closest('[data-file]')) { const s = SHEETS.trade, csv = [['Item', 'Price', 'Discount', '', 'Rate'], ...s.names.map((x, i) => [x, s.b[i], '', '', i ? '' : '15%'])].map((r) => r.join(',')).join('\n'), a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'practice-fixed-cell.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); ui.toast('practice-fixed-cell.csv is downloading'); }
+});
+const nextHTML = (primary = true) => `<div class="next"><span class="ui-two ui-two--wrap"><span class="ui-small ui-muted">Next, ${NEXT[1]} min</span><span class="ui-strong">${NEXT[0]}</span></span><div class="next__do"><button class="ui-btn" type="button" data-done aria-pressed="${done}">${done ? `${ui.icon('check')}<span>Done</span>` : '<span>Mark as done</span>'}</button><button class="ui-btn${primary ? ' ui-btn--primary' : ''}" type="button" data-next>Next lesson<i data-ui-icon="arrow-right sm"></i></button></div></div>`;
+/* the player. clip() shows a short extra scene and returns to the same place. Never starts by itself, words are on, and the end offers what is next and waits */
+function player(host, { t = 0, onTime = () => {}, onEnd = () => {}, big = 'Play', length = LENGTH } = {}) {
+  let playing = false, clip = null, ct = 0, rate = kept.get('rate') || 1, words = kept.get('words') ?? true, last = 0, key = '', started = false;
+  host.classList.add('player'); host.setAttribute('role', 'group'); host.setAttribute('aria-label', 'Video'); host.innerHTML = `<div class="film"><div class="film__pic" role="img" aria-label="Shared screen with the sheet. Everything that matters is said in the words."></div><p class="film__words"></p><button class="film__big" type="button" data-play><i data-ui-icon="play"></i><span>${big}</span></button><div class="film__over" hidden></div></div>
+    <div class="film__bar"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-play data-main aria-label="Play"></button><button class="ui-btn ui-btn--ghost" type="button" data-back aria-label="Back 10 seconds">${ui.icon('undo', 'sm')}10</button><span class="film__time"></span><span class="film__part wide-only"></span><div class="film__line"><input class="ui-range" type="range" min="0" max="${length}" step="1" aria-label="Place in the video">${CHAPTERS.slice(1).map((c) => `<i style="left:${c / length * 100}%"></i>`).join('')}</div><button class="ui-btn ui-btn--ghost" type="button" data-words aria-pressed="${words}" aria-label="Captions" data-ui-tip="Captions" data-ui-tip-key="c">CC</button><button class="ui-btn ui-btn--ghost" type="button" data-ui-menu="speed" aria-label="Speed"><span data-ui-label>${rate}×</span></button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-full aria-label="Full screen" data-ui-tip="Full screen" data-ui-tip-key="f"><i data-ui-icon="maximize"></i></button></div>
+    <div class="ui-menu" id="speed" popover>${[0.75, 1, 1.25, 1.5, 2].map((r) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${r === rate}" data-rate="${r}"><i data-ui-icon="check"></i><span>${r}×</span></button>`).join('')}</div>`;
+  const pic = $('.film__pic', host), line = $('.ui-range', host), over = $('.film__over', host), bigB = $('.film__big', host), main = $('[data-main]', host);
+  const draw = () => {
+    const html = clip ? clip.scene(ct) : on?.scene || sceneHTML(t); if (html !== key) { key = html; pic.innerHTML = html; } const w = $('.film__words', host); w.textContent = clip ? clip.words.filter((x) => x[0] <= ct + .01).at(-1)[1] : wordsAt(t)[1]; $('.film', host).classList.toggle('is-clip', !!clip); w.hidden = !words;
+    if (document.activeElement !== line || playing) line.value = t; line.style.setProperty('--v', `${t / length * 100}%`); line.setAttribute('aria-valuetext', `${clock(t)}, ${PARTS[partAt(t)]}`); $('.film__time', host).innerHTML = clip ? `${clock(ct)} <span>/ ${clock(clip.length)}</span>` : `${clock(t)} <span>/ ${clock(length)}</span>`; $('.film__part', host).textContent = clip ? 'A second look' : PARTS[partAt(t)];
+    const icon = playing ? 'pause' : t >= length ? 'refresh' : 'play', name = playing ? 'Pause' : t >= length ? 'Play again' : 'Play'; if (main.dataset.k !== icon) { main.dataset.k = icon; main.innerHTML = ui.icon(icon); main.setAttribute('aria-label', name); } bigB.hidden = playing || started; onTime(t, playing);
+  };
+  const tick = (now) => { if (!playing) return; if (clip) { if (!window.hf?.paused) ct += Math.min(.25, (now - last) / 1000) * rate; last = now; if (ct >= clip.length) { const back = clip.back; clip = null; playing = false; draw(); back(); return; } draw(); requestAnimationFrame(tick); return; }
+    if (!window.hf?.paused) t = Math.min(length, t + Math.min(.25, (now - last) / 1000) * rate); last = now; if (t >= length) { playing = false; draw(); onEnd(); return; } draw(); requestAnimationFrame(tick); };
+  const api = { get t() { return t; }, get playing() { return playing; }, play() { if (t >= length && !clip) t = 0; over.hidden = true; started = true; playing = true; last = performance.now(); draw(); requestAnimationFrame(tick); }, pause() { playing = false; draw(); }, clip(c, at = 0, go = true) { clip = c; ct = at; over.hidden = true; started = true; go ? api.play() : api.pause(); }, get inClip() { return !!clip; }, seek(n) { clip = null; t = clamp(n, 0, length); over.hidden = true; started = true; draw(); }, over(html) { over.innerHTML = html; over.hidden = false; bigB.hidden = true; started = true; ui.enhance(over); }, draw };
+  host.addEventListener('click', (e) => { if (e.target.closest('[data-play]') || e.target.closest('.film__pic')) { const from = e.target.closest('.film__big'); playing ? api.pause() : api.play(); if (from) main.focus({ preventScroll: true }); } if (e.target.closest('[data-back]')) { if (clip) { ct = Math.max(0, ct - 10); draw(); } else api.seek(t - 10); } const w = e.target.closest('[data-words]'); if (w) { words = !words; kept.set('words', words); w.setAttribute('aria-pressed', words); draw(); } const r = e.target.closest('[data-rate]'); if (r) { rate = +r.dataset.rate; kept.set('rate', rate); $('[data-ui-menu="speed"]', host).setAttribute('aria-label', `Speed ${rate}×`); } if (e.target.closest('[data-full]')) document.fullscreenElement ? document.exitFullscreen() : host.requestFullscreen?.().catch(() => ui.toast('This window cannot fill the screen')); });
+  line.oninput = () => api.seek(+line.value);
+  document.addEventListener('keydown', (e) => { if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input:not([type=range]), textarea, select, dialog, [role=tab], [popover], [data-cell]')) return; const b = e.target.closest('button, a, summary'); if (e.key === ' ' && !b && e.target !== line || e.key.toLowerCase() === 'k') { e.preventDefault(); playing ? api.pause() : api.play(); } else if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && e.target !== line) { e.preventDefault(); api.seek(t + (e.key === 'ArrowLeft' ? -5 : 5)); } else if (e.key.toLowerCase() === 'c') $('[data-words]', host).click(); else if (e.key.toLowerCase() === 'f') $('[data-full]', host).click(); });
+  ui.enhance(host); draw(); return api;
+}
+/* what is said, as text. A press goes to that place in the film */
+function transcript(host, go) {
+  host.innerHTML = CHAPTERS.map((c, i) => `<section><h3><button type="button" class="tr__at" data-t="${c}">${clock(c)}</button>${PARTS[i]}</h3><p>${WORDS.filter((w) => partAt(w[0]) === i).map(([s, x]) => `<button type="button" data-t="${s}">${x}</button>`).join(' ')}</p></section>`).join('');
+  host.onclick = (e) => { const b = e.target.closest('[data-t]'); if (b) go(+b.dataset.t); }; const all = $$('p [data-t]', host); return (t) => { const w = wordsAt(t)[0]; all.forEach((b) => { if (+b.dataset.t === w) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }); };
+}
+
+/* ---- this option ---- */
+/* the words about the quick key follow the keyboard that was chosen */
+let keys = ''; WORDS.forEach((w) => { if (w[0] === 122) w[2] = { win: 'Put the cursor on E2 in the formula and press F4.', mac: 'Put the cursor on E2 in the formula and press Command T.' }; if (w[0] === 126) w[2] = { win: 'Both dollar signs are there, with one press.', mac: 'Both dollar signs are there. Fn F4 does the same.' }; });
+const setKeys = (k) => { keys = k; WORDS.forEach((w) => { if (w[2] && w[2][k]) w[1] = w[2][k]; }); };
+/* the extra scenes: the answer that was given is carried out, so its result can be seen */
+const vals = (f, n) => SHEETS.sales.b.map((v, i) => { const x = i < n ? work(shift(f, i), SHEETS.sales) : undefined; return typeof x === 'object' && x ? x.value : x; });
+const SLOW = { length: 16, words: [[0, 'Slowly. In C2 the formula takes B2, the cell to its left.'], [4.5, 'One row down, it again takes the cell to its left. That is B3 now.'], [10, 'It moves the rate by the same step: E2 becomes E3, and E3 is empty.']], scene: (t) => { const r = t < 4.5 ? 2 : 3; return sheetHTML({ name: `C${r}`, bar: shift('=B2*E2', r - 2), c: [3400, ...(r > 2 ? [0] : [])], cls: { [`C${r}`]: 'sel', [`B${r}`]: 'r1', ...(t < 4.5 || t >= 10 ? { [`E${r}`]: 'r2' } : {}) } }); } };
+const TRYOUT = (f, two, three) => ({ length: 15, words: [[0, 'This is your answer in C2. The first row is right.'], [4, 'Now it is copied down.'], [8.5, two], [12, three]], scene: (t) => { const n = t < 4 ? 1 : 1 + Math.floor(4 * clamp((t - 4) / 3, 0, 1)), r = t < 8.5 ? 2 : 3, bad = Object.fromEntries([3, 4, 5, 6].filter((x) => x <= n + 1 && t >= 7).map((x) => [`C${x}`, 'bad'])), refs = shift(f, r - 2).match(/\d/g); return sheetHTML({ name: `C${r}`, bar: shift(f, r - 2), c: vals(f, n), cls: { ...bad, [`C${r}`]: `sel${r > 2 ? ' bad' : ''}`, [`B${refs[0]}`]: 'r1', [`E${refs[1]}`]: 'r2' } }); } });
+const STOPS = [
+  { at: 37.4, name: 'What does C3 hold?', q: 0, look: [SLOW, null, SLOW] },
+  { at: 110.6, name: 'Which one can you copy?', q: 1, scene: sheetHTML({ name: 'C2', bar: '', cls: { C2: 'sel' } }), look: [null, TRYOUT('=$B$2*E2', 'C3 still takes Priya’s sales, and the rate has moved to E3.', 'So the dollar signs are on the wrong cell.'), TRYOUT('=B2*$E2', 'The E has stayed, but the 2 has become a 3.', 'The row needs a dollar sign too.')] },
+  { at: 118, name: 'Your keyboard', ways: [['win', 'Windows', 'The key is F4'], ['mac', 'Mac', 'The key is Command T'], ['type', 'I type them myself', 'Leaves out 23 seconds']] },
+];
+STOPS.forEach((s) => { s.wrong = []; s.got = ''; }); let on = null, before = 0;
+const SAID = { right: 'Right the first time', second: 'Right after a second look', shown: 'You saw the answer', skipped: 'Skipped', win: 'You chose Windows', mac: 'You chose Mac', type: 'You left out the quick key' };
+function side() { $('#stops').innerHTML = STOPS.map((s, i) => `<li class="${s.got && s.got !== 'skipped' ? 'is-done' : ''}"${on === s ? ' aria-current="step"' : ''}><button type="button" data-stop="${i}"><i aria-hidden="true"></i><b>${s.name}</b><small>${clock(s.at)}</small><span>${on === s ? 'You are here' : SAID[s.got] || (s.ways ? 'You choose the way' : 'A question')}</span></button></li>`).join(''); $$('.film__line > b').forEach((b, i) => b.classList.toggle('is-done', !!STOPS[i].got && STOPS[i].got !== 'skipped')); }
+const place0 = { default: STOPS[0].at, start: 0, 'wrong-answer': STOPS[1].at, 'second-look': STOPS[1].at, 'choose-a-way': STOPS[2].at, finished: LENGTH }[ui.state] ?? STOPS[0].at;
+const box = make('<div class="stop" role="group" hidden></div>'); let mark = () => {};
+/* it only stops when the film runs into the place. Dragging past it is allowed and asks nothing */
+const film = player($('#film'), { t: place0, big: `Play, ${clock(LENGTH)}. It stops three times`, onEnd: ending, onTime(t, playing) {
+  mark(t); if (on && (playing || Math.abs(t - on.at) > .6) && !film?.inClip) shut(on.got || 'skipped');
+  if (playing && !on && film && !film.inClip) { const s = STOPS.find((x) => !x.got && before < x.at && t >= x.at && t - x.at < 1); if (s) queueMicrotask(() => { film.pause(); film.seek(s.at); open(s); }); } before = t; } });
+$('.film').append(box); $('.film__line').insertAdjacentHTML('beforeend', STOPS.map((s) => `<b style="left:${s.at / LENGTH * 100}%"></b>`).join(''));
+function shut(got) { if (!on) return; on.got = got; on = null; box.hidden = true; $('.film').classList.remove('is-asking'); side(); film.draw(); }
+function open(s, focus = true) {
+  on = s; box.hidden = false; $('.film').classList.add('is-asking'); film.draw(); $('.film__words').hidden = true; side();
+  if (s.ways) { box.setAttribute('aria-label', 'Choose how it goes on'); box.innerHTML = `<h2 tabindex="-1">Next: the quick key for the dollar signs. What do you work on?</h2><div class="ways">${s.ways.map(([k, a, b]) => `<button type="button" data-way="${k}"><b>${a}</b><span>${b}</span></button>`).join('')}</div>`; }
+  else { box.setAttribute('aria-label', 'Question'); box.innerHTML = '<div data-q></div><div class="stop__do"></div>'; const q = question($('[data-q]', box), s.q, { heading: 'h2', picked: s.wrong, onAnswer({ right, over }) { if (!right) s.wrong.push(+$$('.q__a.is-wrong', box).map((b) => b.dataset.n).find((n) => !s.wrong.includes(+n))); after(s, right, over); } }); $('h2', box).tabIndex = -1; if (s.wrong.length) $('.q__say', box).textContent = 'Now try again.'; after(s, false, q.over, true); }
+  if (focus) $('h2', box).focus({ preventScroll: true });
+}
+function after(s, right, over, first) {
+  const n = s.wrong.at(-1), again = !over && !first && s.look[n], b = $('.stop__do', box);
+  b.innerHTML = over ? '<button class="ui-btn ui-btn--primary" type="button" data-on>Go on</button>' : `${again ? '<button class="ui-btn ui-btn--primary" type="button" data-look>Show me what happens</button>' : ''}<button class="ui-btn ui-btn--ghost" type="button" data-skip>Skip the question</button>`;
+  if (over) s.result = right ? (s.wrong.length ? 'second' : 'right') : 'shown'; const f = $('[data-on], [data-look]', b); if (f) f.focus({ preventScroll: true });
+}
+const goOn = (got, to) => { shut(got); if (to) film.seek(to); before = film.t; film.play(); $('[data-main]').focus({ preventScroll: true }); };
+document.addEventListener('click', (e) => { const h = (s) => e.target.closest(s); let b;
+  if (h('[data-on]')) goOn(on.result); else if (h('[data-skip]')) goOn('skipped');
+  else if (h('[data-look]')) { const s = on; look(s, s.wrong.at(-1)); }
+  else if ((b = h('[data-way]'))) { const k = b.dataset.way; if (k !== 'type') setKeys(k); goOn(k, k === 'type' ? 141 : 0); }
+  else if ((b = h('[data-stop]'))) { const s = STOPS[b.dataset.stop]; if (on && on !== s) shut(on.got || ''); film.pause(); film.seek(s.at); s.wrong = []; s.got = ''; $('#film').scrollIntoView({ block: 'nearest' }); open(s); } });
+function look(s, n, at = 0, go = true) { on = null; box.hidden = true; $('.film').classList.remove('is-asking'); film.clip({ ...s.look[n], back: () => open(s) }, at, go); side(); if (go) $('[data-main]').focus({ preventScroll: true }); }
+document.addEventListener('keydown', (e) => { if (!on || e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input, dialog')) return; const n = 'abc'.indexOf(e.key.toLowerCase()); if (n < 0) return; const b = $$('.q__a, [data-way]', box)[n]; if (b) { e.stopImmediatePropagation(); e.preventDefault(); b.click(); } }, true);
+function ending() { const Q = STOPS.filter((s) => s.look), ok = Q.filter((s) => ['right', 'second'].includes(s.got)), miss = Q.find((s) => !ok.includes(s)); film.over(`<h2>${miss ? (ok.length ? 'One question is still open' : 'The questions are still open') : 'You answered both questions'}</h2><p>${miss ? 'You can go back to it, it takes less than a minute.' : Q.map((s) => `${s.name} ${SAID[s.got]}.`).join(' ')}</p><div>${miss ? `<button class="ui-btn ui-btn--primary" type="button" data-stop="${STOPS.indexOf(miss)}">Go to ${clock(miss.at)}</button>` : '<button class="ui-btn" type="button" data-again>Start again</button>'}<button class="ui-btn${miss ? '' : ' ui-btn--primary'}" type="button" data-next>Next lesson</button></div>`); if (!miss) setDone(true); }
+$('.film__over').addEventListener('click', (e) => { if (e.target.closest('[data-again]')) { STOPS.forEach((s) => { s.got = ''; s.wrong = []; }); side(); before = 0; film.seek(0); film.play(); } });
+$('#can').textContent = CAN; $('#next').innerHTML = nextHTML(false); ui.enhance($('#next')); drawContents(); mark = transcript($('#words'), (t) => { film.seek(t); before = t; film.play(); }); mark(film.t); side();
+const answered = (i, got) => { STOPS[i].got = got; };
+if (ui.state === 'default' || !ui.state) { film.seek(place0); open(STOPS[0], false); }
+if (ui.state === 'wrong-answer' || ui.state === 'second-look') { answered(0, 'right'); film.seek(place0); open(STOPS[1], false); if (ui.state === 'wrong-answer') $$('.q__a', box)[2].click(); else { STOPS[1].wrong = [2]; look(STOPS[1], 2, 9.4, false); } document.activeElement.blur(); }
+if (ui.state === 'choose-a-way') { answered(0, 'right'); answered(1, 'second'); film.seek(place0); open(STOPS[2], false); }
+if (ui.state === 'finished') { answered(0, 'right'); answered(1, 'second'); answered(2, 'mac'); side(); setDone(true, true); ending(); }
+</script>
+</body>
+</html>

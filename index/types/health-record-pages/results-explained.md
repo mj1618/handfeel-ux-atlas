@@ -3,7 +3,7 @@
 
 Each result says what it means and what to do. The number and its range come after.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Patients who open a message about new results: clinics, labs, check-ups, home test kits.

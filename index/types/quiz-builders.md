@@ -4,7 +4,7 @@
 Make questions with right answers and a pass mark, and see who still has to do the training.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-5 options, most useful first. Usefulness 38 of 100, which is how likely a normal product needs this. Also called: quiz builder, quiz maker, quiz editor, test editor, exam builder, question editor, question bank, item bank, random questions, answer key, AI quiz generator, quiz from PDF, course quiz, compulsory training, mandatory training, compliance training, training assignments, training matrix, skills matrix, training tracker, LMS.
+6 options, most useful first. Usefulness 38 of 100, which is how likely a normal product needs this. Also called: quiz builder, quiz maker, quiz editor, test editor, exam builder, question editor, question bank, item bank, random questions, answer key, AI quiz generator, quiz from PDF, course quiz, compulsory training, mandatory training, compliance training, training assignments, training matrix, skills matrix, training tracker, LMS, flashcard maker, flashcard deck maker, make a card deck, flashcards, study cards, cloze cards, card set editor, import flashcards.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the same subject is tested again and again, or people sit next to each other: **Question bank with random draw** (`question-bank`). Everyone gets other questions of the same kind, and you write each one only once.
 - If the knowledge is already written down in a policy or a manual: **Quiz from a document** (`quiz-from-a-document`). Choosing and correcting is faster than writing, and the source stands beside each question.
 - If an inspector or a manager asks if a whole team is covered: **Training matrix** (`training-matrix`). People down the side and trainings across the top show every gap at once.
+- If people have to know words, terms or facts by heart: **Flashcards from your notes** (`cards-from-notes`). A front and a back are enough, and a list or text you already have becomes the deck.
 
 ## Compare
 
@@ -22,6 +23,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|---|
 | Quiz builder with question cards | An empty question | One open question | 5 to 30 questions | High: you write everything | Good, one card at a time | Medium |
 | Compulsory training list | People and a date | Who is late | 10 to 1,000 people | Low: reminders run alone | Good, rows become cards | Medium |
+| Flashcards from your notes | Notes, a list or a text | The cards, and one to turn | 10 to 200 cards | Low: paste or mark | Good, one column | Low to medium |
 | Question bank with random draw | A stock of questions | How many are drawn | 40 to 2,000 questions | High once, then low | Good for changing numbers | Medium |
 | Quiz from a document | A text | One suggestion to judge | 5 to 20 questions | Low: keep, edit or skip | Good, source under the question | High: good suggestions |
 | Training matrix | People and trainings | The coloured gaps | Up to 60 people | Low: mostly for reading | Fair: becomes a gap list | Medium |
@@ -38,17 +40,22 @@ One card per question. Open a card, write the answers and mark the right one. Be
 Who must do which training until when, the late ones first, with a Remind button. Best for: Whoever has to make sure that everybody does their training: HR, safety, team leaders. Avoid when: You want to see one team across all trainings: the matrix shows that at once.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-builders/compulsory-training-list.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/quiz-builders/previews/compulsory-training-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/quiz-builders/previews/compulsory-training-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/quiz-builders/compulsory-training-list.html)
 
-### 3. Question bank with random draw (`question-bank`)
+### 3. Flashcards from your notes (`cards-from-notes`)
+
+Cards with a front and a back: type them in rows, paste a list, or mark the answers in a text. Best for: Words, terms, rules and facts that people have to know by heart, made from notes that exist already. Avoid when: You need a pass mark or proof that somebody knows it. Then build a quiz.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-builders/cards-from-notes.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/quiz-builders/previews/cards-from-notes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/quiz-builders/previews/cards-from-notes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/quiz-builders/cards-from-notes.html)
+
+### 4. Question bank with random draw (`question-bank`)
 
 All questions by topic. Say how many each person gets from each topic. Best for: Tests that are repeated or taken side by side: yearly checks, driving theory, exams, certificates. Avoid when: You have fewer than about twice as many questions as you ask.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-builders/question-bank.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/quiz-builders/previews/question-bank.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/quiz-builders/previews/question-bank-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/quiz-builders/question-bank.html)
 
-### 4. Quiz from a document (`quiz-from-a-document`)
+### 5. Quiz from a document (`quiz-from-a-document`)
 
 Paste a text. Keep, edit or skip each suggested question, with its source marked beside it. Best for: Policies, manuals and lessons that are already written, and people who seldom write quizzes. Avoid when: There is no text, or every question must be worded by an expert.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-builders/quiz-from-a-document.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/quiz-builders/previews/quiz-from-a-document.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/quiz-builders/previews/quiz-from-a-document-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/quiz-builders/quiz-from-a-document.html)
 
-### 5. Training matrix (`training-matrix`)
+### 6. Training matrix (`training-matrix`)
 
 People down the side, trainings across the top. Colour and words show late, soon and passed. Best for: Audits, shift planning and team leaders who ask if everybody is covered. Avoid when: Hundreds of people, or you only want to chase the late ones: use the list.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-builders/training-matrix.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/quiz-builders/previews/training-matrix.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/quiz-builders/previews/training-matrix-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/quiz-builders/training-matrix.html)
@@ -65,6 +72,7 @@ People down the side, trainings across the top. Colour and words show late, soon
 - Lists that show who is done and hide who is late. Late people come first.
 - Forgetting that a pass runs out. A training from 13 months ago is not done.
 - Reminding the same person five times in one day. Show that a reminder has gone out.
+- Importing a pasted list without showing how it was split. Show the table first and mark lines without a back.
 
 ## Often used with it
 

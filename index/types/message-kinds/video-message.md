@@ -3,7 +3,7 @@
 
 Record yourself or the screen in the chat, look at it, send it; it plays in place.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-kinds.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-kinds.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Small teams, coaching, sales and families: showing how, or a personal answer.

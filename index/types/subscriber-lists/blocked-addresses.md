@@ -3,7 +3,7 @@
 
 Type an address to hear whether mail reaches it, and unblock it if not.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/subscriber-lists.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/subscriber-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Support teams and shops that send many order mails by themselves.
@@ -79,4 +79,5 @@ The question stays on top with the field and Check in one line. The button in th
 
 - [Sent mail log](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscriber-lists/sent-mail-log.md): One row per mail with arrived, opened or failed. Open it to see why and send it again.
 - [Subscriber list](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscriber-lists/subscriber-table.md): Everybody on the mailing list in a table, with who gets mail and who does not as tabs.
+- Alternative to [Text messages: stop and start by reply](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscriber-lists/stop-and-start-by-text.md): Reply STOP and the texts end, START and they come back. The office sees why its switch is locked.
 - Alternative to [Check addresses before sending (email verifier)](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscriber-lists/check-addresses-first.md): Paste a list and see which addresses are good, doubtful or bad, and why. Typing errors are corrected.

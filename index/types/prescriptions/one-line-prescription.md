@@ -3,7 +3,7 @@
 
 Type “cefalexin 500 1 bd 7d”; it shows what it understood, and Enter adds it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Hospital doctors and busy clinics, where people write many prescriptions and know the short forms.

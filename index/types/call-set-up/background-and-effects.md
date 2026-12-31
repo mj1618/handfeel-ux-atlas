@@ -3,7 +3,7 @@
 
 Blur your room or put a picture behind you, and see it yourself before anybody else does.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-set-up.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-set-up.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Video calls from home or a busy office, with customers or people you do not know

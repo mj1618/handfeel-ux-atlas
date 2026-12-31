@@ -3,7 +3,7 @@
 
 A list of reported posts, each with the reason, the writer’s past, Keep and Remove.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams with daily reports, most of them clear: spam, insults, wrong place.

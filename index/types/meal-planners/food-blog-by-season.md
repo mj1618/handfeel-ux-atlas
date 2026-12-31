@@ -3,7 +3,7 @@
 
 A recipe site that opens with what is ripe now. Every card can jump to the recipe.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/meal-planners.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/meal-planners.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Food blogs, magazines, farm shops and grocers that publish recipes all year.

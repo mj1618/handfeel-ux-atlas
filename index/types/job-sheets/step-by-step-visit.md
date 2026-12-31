@@ -3,7 +3,7 @@
 
 The visit one step at a time: drive, before, work, parts, sign, each with one large button.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Many similar visits, new people, subcontractors, gloves and bad light.

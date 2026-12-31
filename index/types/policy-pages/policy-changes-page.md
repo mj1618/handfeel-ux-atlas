@@ -3,7 +3,7 @@
 
 Shows only what changed, old wording beside new, and asks you to agree.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Existing customers when terms change, above all when a change needs a new yes
@@ -95,7 +95,7 @@ Old wording above new in one box. The switch takes the full width; one marked te
 - [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md): See what changed or which way is better, say yes or no, and go back if needed.
 - Alternative to [Updated terms prompt](https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent/terms-have-changed.md) in Terms and consent checkboxes: At your next visit it shows what changed, old beside new, and until when you can wait.
 - Alternative to [Upcoming changes by deadline](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages/upcoming-changes-by-deadline.md) in Changelog and release pages: Only changes you must act on, sorted by the day they stop working, with a checklist.
-- Alternative to [Price change email](https://mj1618.github.io/handfeel-ux-atlas/index/types/costs-and-fees/price-change-email.md) in Costs, fees and price changes: An email with the reader’s own sums, now and then, the date, and one button to the choices.
+- Alternative to [Companies that handle our data](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages/companies-that-handle-data.md): A table of every company that gets data: what it does, what it gets and where. New ones are named first.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 A short list of checks, each with its proof; when all are passed, you go live yourself.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/test-and-live-mode.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/test-and-live-mode.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products where mistakes reach customers or money, and a machine can check what matters.
@@ -85,3 +85,4 @@ Buttons stand below the words of their check, and Go live fills the width.
 - [Request to go live](https://mj1618.github.io/handfeel-ux-atlas/index/types/test-and-live-mode/request-to-go-live.md): Fill in a short form, then see who is checking it and when you get an answer.
 - [Required steps, then optional ones](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists/musts-then-extras.md) in Setup checklists: Three required steps, then “You can start now”, with the optional ones kept quiet below.
 - [Setup page grouped by area](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists/setup-page-by-area.md) in Setup checklists: Areas on the left with their progress, the tasks of one area on the right.
+- Alternative to [Parallel run of old and new system](https://mj1618.github.io/handfeel-ux-atlas/index/types/test-and-live-mode/old-and-new-side-by-side.md): One real month runs in both systems. Each difference is fixed or explained before the old one stops.

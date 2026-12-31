@@ -3,7 +3,7 @@
 
 Words with the same answer are grouped into one topic. Topics without a page come first.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/seo-tools.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/seo-tools.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Turning a list of 50 to 5,000 words into pages to write.

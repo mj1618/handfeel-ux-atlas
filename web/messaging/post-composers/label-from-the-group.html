@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topic label on a post</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { min-width: 0; background: var(--surface); } h1, h2, h3, p { margin: 0; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 24px 64px; } .head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-bottom: 20px; } .head > div { flex: 1 1 240px; min-width: 0; } h1 { font-size: var(--fs-20); line-height: 28px; letter-spacing: -.012em; } .crumb { font-size: var(--fs-13); } .crumb .ui-link { display: inline-block; padding: 4px 0; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 24px 48px; align-items: start; } .two > * { min-width: 0; } h2 { font-size: var(--fs-16); line-height: 24px; }
+  .form { display: grid; gap: 18px; padding: 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .form fieldset { min-width: 0; margin: 0; padding: 0; border: 0; } .form legend { padding: 0; margin-bottom: 8px; font-weight: var(--fw-medium); } .form legend span { color: var(--text-muted); font-weight: var(--fw-regular); } #pick-e { margin: 8px 0 0; } #body { min-height: 92px; field-sizing: content; } .form .end { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+  .labels { display: flex; flex-wrap: wrap; gap: 8px; } .lb { position: relative; display: inline-flex; } .lb input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .tag { --k: var(--c1); display: inline-flex; align-items: center; gap: 7px; min-height: 28px; padding: 3px 12px 3px 10px; border: 1px solid transparent; border-radius: 99px; background: color-mix(in oklab, var(--k) 14%, var(--surface)); color: var(--text); font: inherit; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-medium); overflow-wrap: anywhere; text-align: left; } .tag::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--k); } button.tag { cursor: pointer; } button.tag:hover { border-color: var(--k); }
+  .lb .tag { min-height: 36px; padding: 6px 14px 6px 12px; font-size: var(--fs-14); } .lb input:hover + .tag { border-color: var(--k); } .lb input:checked + .tag { border-color: var(--k); box-shadow: inset 0 0 0 1px var(--k); font-weight: var(--fw-strong); } .lb input:focus-visible + .tag { outline: 2px solid var(--accent); outline-offset: 2px; } .tag[aria-pressed="true"] { border-color: var(--k); box-shadow: inset 0 0 0 1px var(--k); }
+  .tag.is-all { background: var(--surface-2); } .tag.is-all::before { display: none; } .tag small { font-size: var(--fs-13); font-weight: var(--fw-regular); font-variant-numeric: tabular-nums; }
+  .filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 8px; } .posts { margin: 0; padding: 0; list-style: none; } .posts li { padding: 14px 0; border-top: 1px solid var(--line); } .posts li.is-new { animation: new 3s var(--ease-out); } @keyframes new { from { background: var(--wash-accent); } }
+  .posts h3 { margin: 6px 0 2px; font-size: 15px; line-height: 22px; overflow-wrap: anywhere; } .posts p { color: var(--text-muted); overflow-wrap: anywhere; } .meta { font-size: var(--fs-13); margin-top: 4px; }
+  .row { display: flex; align-items: center; gap: 8px; padding: 6px 0; } .row .dot { flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--k); } .row .ui-input { flex: 1; min-width: 0; } .row small { color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; }
+  @media (max-width: 860px) { .wrap { padding: 16px 16px 48px; } .two { grid-template-columns: minmax(0, 1fr); gap: 28px; } .form { padding: 16px; } .lb .tag, button.tag { min-height: 44px; } .row { flex-wrap: wrap; } .row small { order: 3; flex: 1 0 100%; margin: -4px 0 4px 20px; } .form .end .ui-btn { flex: 1 0 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="crumb"><a class="ui-link" href="#community">Fernhill customer community</a></p>
+  <div class="head"><div><h1>Home and care</h1></div><button class="ui-btn" data-ui-dialog="team"><i data-ui-icon="tag"></i>Labels of this board</button></div>
+  <div class="two">
+    <form class="form" id="form" novalidate><h2>New post</h2>
+      <fieldset id="pick" aria-describedby="pick-e"><legend id="leg"></legend><div class="labels" id="labels"></div><p class="ui-error" id="pick-e" hidden><i data-ui-icon="alert sm"></i><span>Choose a label, so the right people see your post</span></p></fieldset>
+      <div class="ui-field"><label class="ui-label" for="title">Title</label><input class="ui-input" id="title" maxlength="120" autocomplete="off" aria-describedby="title-e"><p class="ui-error" id="title-e" hidden><i data-ui-icon="alert sm"></i><span>Write a title</span></p></div>
+      <div class="ui-field"><label class="ui-label" for="body">Text <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="body"></textarea></div>
+      <div class="end"><button class="ui-btn ui-btn--primary ui-btn--lg">Post</button></div></form>
+    <section aria-labelledby="b-h"><h2 id="b-h" tabindex="-1" style="outline:0"></h2><div class="filter" id="filter" role="group" aria-label="Show posts with a label"></div><ul class="posts" id="posts"></ul><div class="ui-empty" id="none" hidden></div></section>
+  </div>
+</main>
+<dialog class="ui-dialog" id="team" aria-labelledby="team-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="team-t">Labels of this board</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><p class="ui-muted" style="margin-bottom:12px">You see this because you are in the Fernhill team. A new name changes on all posts too.</p><div id="rows"></div><button class="ui-btn" id="add" style="margin:8px 0 20px"><i data-ui-icon="plus"></i>Add a label</button><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="must"><span class="ui-choice__text"><span>Every post needs a label</span><span class="ui-small ui-muted">Off: people may post without one</span></span></label></div>
+  <div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" data-ui-close>Done</button></div></dialog>
+<div class="ui-menu ui-menu--sheet" id="change" popover aria-label="Change the label"></div>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), esc = ui.escape, I = ui.icon; let uid = 0;
+  const L = (n, c, team) => ({ id: `l${++uid}`, n, c, team });
+  let LB = [L('Lamps', 4), L('Stoneware', 1), L('Chairs and tables', 3), L('Care tip', 6), L('Show us your home', 5), L('News from Fernhill', 2, 1)], must = true, only = '', cur = null, fresh = null;
+  const [la, st, ch, ca, sh, ne] = LB.map((l) => l.id), by = (id) => LB.find((l) => l.id === id);
+  let POSTS = [
+    ['Which bulb fits the table lamp?', 'The old one says E27. Is an LED bright enough to read by?', 'Ruth P.', '20 min ago', 6, la], ['Tea stains in the mugs: this worked', 'Baking soda and a damp cloth, then rinse. No steel wool.', 'Hana M.', '1 h ago', 21, ca], ['Late Thursdays from 7 January', 'We stay open until 8 pm every Thursday.', 'Fernhill team', '3 h ago', 4, ne],
+    ['Reading chair: one leg is shorter', 'It wobbles on a flat floor. Can the foot be turned?', 'Tomasz W.', 'Yesterday', 9, ch], ['Can the stoneware vase stand outside in frost?', 'We have about ten cold nights a year.', 'Ines D.', 'Yesterday', 8, st], ['Our hallway with two table lamps', 'Thank you for the help with the cables.', 'Oscar B.', 'Sat 26 Dec', 17, sh], ['Lamp hums when it is dimmed', 'Only below half brightness.', 'Ines D.', 'Fri 25 Dec', 3, la], ['Where is the shop in Hobart?', 'I cannot find it on the map.', 'Leilani K.', 'Fri 25 Dec', 2, '']
+  ].map(([t, x, w, d, n, l]) => ({ id: ++uid, t, x, w, d, n, l }));
+  const chosen = () => document.querySelector('[name=lab]:checked')?.value || '';
+  function pick() { const c = chosen(); $('leg').innerHTML = `What is it about? <span>${must ? 'Choose one' : 'Optional'}</span>`; $('labels').innerHTML = LB.filter((l) => !l.team).map((l) => `<label class="lb"><input type="radio" name="lab" value="${l.id}" ${l.id === c ? 'checked' : ''}><span class="tag" style="--k:var(--c${l.c})">${esc(l.n)}</span></label>`).join('') + (must ? '' : `<label class="lb"><input type="radio" name="lab" value="" ${c ? '' : 'checked'}><span class="tag is-all">No label</span></label>`); }
+  function board() {
+    if (only && !by(only)) only = ''; const s = POSTS.filter((p) => !only || p.l === only), l = by(only); $('b-h').textContent = l ? `${l.n}: ${s.length} ${s.length === 1 ? 'post' : 'posts'}` : 'All posts';
+    $('filter').innerHTML = `<button class="tag is-all" type="button" aria-pressed="${!only}" data-f="">All</button>` + LB.map((x) => `<button class="tag" type="button" style="--k:var(--c${x.c})" aria-pressed="${x.id === only}" data-f="${x.id}">${esc(x.n)}<small>${POSTS.filter((p) => p.l === x.id).length}</small></button>`).join('');
+    $('posts').innerHTML = s.map((p) => { const x = by(p.l); return `<li class="${p.id === fresh ? 'is-new' : ''}">${x ? `<button class="tag" type="button" data-f="${x.id}" data-in="${p.id}" style="--k:var(--c${x.c})" aria-label="${esc(x.n)}, show only these">${esc(x.n)}</button>` : ''}<h3>${esc(p.t)}</h3>${p.x ? `<p>${esc(p.x)}</p>` : ''}<p class="meta">${esc(p.w)}, ${p.d}, ${p.n} ${p.n === 1 ? 'reply' : 'replies'}${p.me ? ` <button class="ui-btn ui-btn--ghost ui-btn--sm" data-ch="${p.id}" data-ui-menu="change">Change label</button>` : ''}</p></li>`; }).join('');
+    $('none').hidden = s.length > 0; if (l) $('none').innerHTML = `<h3>Nothing under ${esc(l.n)} yet</h3><p>Write the first post with this label.</p>`;
+  }
+  const show = (f, say) => { only = f; board(); if (say) ui.say($('b-h').textContent); };
+  document.addEventListener('click', (e) => { const f = e.target.closest('[data-f]'); if (f) { const inList = f.dataset.in, id = f.dataset.f; show(!inList && id === only ? '' : id, true); (inList ? $('b-h') : $('filter').querySelector(`[data-f="${only}"]`)).focus({ preventScroll: !inList }); if (inList) $('b-h').scrollIntoView({ block: 'nearest' }); } });
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-ch]'); if (!b) return; cur = POSTS.find((p) => p.id === +b.dataset.ch); $('change').innerHTML = LB.filter((l) => !l.team).map((l) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${l.id === cur.l}" data-to="${l.id}">${I('check')}<span>${esc(l.n)}</span></button>`).join(''); }, true);
+  $('change').addEventListener('click', (e) => { const b = e.target.closest('[data-to]'); if (!b) return; ui.hide($('change')); cur.l = b.dataset.to; if (only) only = cur.l; board(); ui.toast(`Label changed to ${by(cur.l).n}`); });
+  $('labels').addEventListener('change', () => { $('pick-e').hidden = true; $('pick').removeAttribute('aria-invalid'); });
+  $('title').addEventListener('input', () => { $('title-e').hidden = true; $('title').removeAttribute('aria-invalid'); });
+  $('form').addEventListener('submit', (e) => { e.preventDefault(); const l = chosen(), t = $('title').value.trim(), no = must && !l; $('pick-e').hidden = !no; $('title-e').hidden = !!t; if (!t) $('title').setAttribute('aria-invalid', 'true');
+    if (no) return $('labels').querySelector('input').focus(); if (!t) return $('title').focus();
+    const p = { id: ++uid, t, x: $('body').value.trim(), w: 'You', d: 'just now', n: 0, l, me: true }; POSTS.unshift(p); fresh = p.id; $('form').reset(); pick(); if (only && only !== l) only = ''; board(); fresh = null; $('b-h').focus({ preventScroll: true }); if (innerWidth < 861) $('b-h').scrollIntoView(); ui.toast(l ? `Posted under ${by(l).n}` : 'Posted without a label', { action: 'Undo', onAction() { POSTS = POSTS.filter((x) => x !== p); board(); } }); });
+  /* For the team: names, team-only labels, and whether one is needed. */
+  function rows() { $('rows').innerHTML = LB.map((l) => `<div class="row" style="--k:var(--c${l.c})"><span class="dot"></span><input class="ui-input" value="${esc(l.n)}" data-n="${l.id}" maxlength="30" aria-label="Name of the label">${l.team ? '<small>Only the team</small>' : ''}<button class="ui-btn ui-btn--ghost ui-btn--icon" data-rm="${l.id}" aria-label="Remove ${esc(l.n)}">${I('trash')}</button></div>`).join(''); $('add').hidden = LB.length >= 10; $('must').checked = must; }
+  $('team').addEventListener('ui:open', rows);
+  $('rows').addEventListener('change', (e) => { const l = by(e.target.dataset.n), v = e.target.value.trim(); if (!v) { e.target.value = l.n; return; } l.n = v; pick(); board(); });
+  $('rows').addEventListener('click', (e) => { const b = e.target.closest('[data-rm]'); if (!b) return; const i = LB.findIndex((l) => l.id === b.dataset.rm), [l] = LB.splice(i, 1), had = POSTS.filter((p) => p.l === l.id); had.forEach((p) => { p.l = ''; }); rows(); pick(); board(); ($('rows').querySelectorAll('[data-rm]')[i] || $('add')).focus(); ui.toast(`${l.n} removed. ${had.length} ${had.length === 1 ? 'post has' : 'posts have'} no label now.`, { action: 'Undo', ms: 10000, onAction() { LB.splice(i, 0, l); had.forEach((p) => { p.l = l.id; }); rows(); pick(); board(); } }); });
+  $('add').onclick = () => { LB.push(L('New label', LB.length % 6 + 1)); rows(); pick(); board(); const i = $('rows').querySelectorAll('input'); i[i.length - 1].focus(); i[i.length - 1].select(); };
+  $('must').onchange = (e) => { must = e.target.checked; pick(); $('pick-e').hidden = true; };
+  const text = () => { $('title').value = 'How do I clean the linen shade?'; $('body').value = 'There is a coffee stain on the lower edge. I do not want to make it worse with water.'; };
+  pick(); board(); text();
+  document.addEventListener('ui:state', () => queueMicrotask(() => { const s = ui.state; if (s === 'default') return;
+    if (s === 'label-chosen') document.querySelector(`[value="${ca}"]`).checked = true; if (s === 'label-missing') { $('pick-e').hidden = false; }
+    if (s === 'filtered') show(la); if (s === 'optional') { must = false; pick(); } if (s === 'nothing-there') { POSTS = POSTS.filter((p) => p.l !== sh); show(sh); }
+    if (s === 'posted') { POSTS.unshift({ id: fresh = ++uid, t: $('title').value, x: $('body').value, w: 'You', d: 'just now', n: 0, l: la, me: true }); $('form').reset(); board(); fresh = null; } if (innerWidth < 861 && ['filtered', 'posted', 'nothing-there'].includes(s)) $('b-h').scrollIntoView(); if (s === 'team-editing') ui.open('team'); }));
+})();
+</script>
+</body>
+</html>

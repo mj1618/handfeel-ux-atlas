@@ -3,7 +3,7 @@
 
 Purposes at the left; the chosen one lists its templates with a line on when to use each.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/template-gallery-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/template-gallery-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Work tools with 20 to some hundreds of templates, where people arrive with a task and need to know which template fits it
@@ -88,6 +88,7 @@ The purposes become one row of round buttons that scrolls sideways, with the cho
 - [Template preview and use](https://mj1618.github.io/handfeel-ux-atlas/index/types/template-gallery-pages/template-preview-and-use.md): Names at the left, a large live preview at the right that takes your name and dates.
 - [Category directory](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages/category-directory.md) in Directory pages: Shows every category with its count. Pick one to see the entries.
 - Alternative to [Choose the type, then its own form](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/pick-the-kind-first.md) in Form layouts: First choose a type from a short page. The next page asks only what that type needs.
+- Alternative to [Apply a template to an existing project](https://mj1618.github.io/handfeel-ux-atlas/index/types/template-gallery-pages/add-to-something-that-exists.md): Tick the parts of a template you want and see them appear among the tasks you already have.
 
 ## Tested by agents, not by people
 

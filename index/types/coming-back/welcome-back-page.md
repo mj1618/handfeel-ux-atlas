@@ -3,7 +3,7 @@
 
 After a long break, one page shows what is waiting for you and what changed.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/coming-back.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/coming-back.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tools people leave for weeks or months and where work goes on without them: invoicing, projects, shops

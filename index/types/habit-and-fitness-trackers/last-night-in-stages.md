@@ -3,7 +3,7 @@
 
 One sentence says what was unusual; a graph shows when you were awake, in REM, light or deep sleep.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Apps with a watch, ring or mattress sensor that measures sleep.
@@ -79,3 +79,4 @@ Same order in one column. The graph keeps its full height, with an hour mark eve
 - [Health summary with cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/health-summary.md): One sentence says what is unusual today; below are the figures you picked.
 - [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md): See how a number changes over time, and read any point exactly.
 - [Stat with comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles/figure-against-usual.md) in Figures and stat tiles: A number with one line that says better or worse than before, and by how much.
+- Alternative to [Ready to train, or rest today](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/ready-to-train.md): One piece of advice for today, a score on a dial, and the reasons for it below.

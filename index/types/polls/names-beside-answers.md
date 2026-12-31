@@ -79,4 +79,4 @@ Unchanged. The names wrap below each answer, and the Add button stays beside its
 - [Date poll](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls/date-poll.md): Each time is a row: say yes, if needed or no. The time that suits most is marked.
 - Alternative to [Poll where voters add answers](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls/voters-add-answers.md): Bars as usual, and a voter can add the answer that is missing while the poll runs.
 - Alternative to [Group vote on places](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners/group-vote-on-places.md) in Journey and trip planners: Everybody says yes or no to each place. What most people want goes in.
-- Alternative to [Dot voting](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls/dot-voting.md): You get five votes to spread. Put more than one on what you want most.
+- Alternative to [Mini app inside a message](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-kinds/mini-app-in-the-chat.md) in Special messages in a chat: One message in which everybody orders, votes or plays. It always shows the newest state to all.

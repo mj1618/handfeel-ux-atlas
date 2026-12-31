@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Account standing with strikes and limits</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every option of this type */
+h1, h2, h3, p, ul, blockquote { margin: 0; } h1:focus, h2:focus, h3:focus { outline: 0; }
+  .wrap { width: 100%; max-width: 760px; margin-inline: auto; padding: var(--sp-6) var(--sp-8) var(--sp-16); display: grid; gap: var(--sp-5); align-content: start; }
+  .wrap--wide { max-width: 1180px; }
+  .top { display: grid; gap: 4px; } .top h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.01em; text-wrap: balance; } .top p { color: var(--text-muted); text-wrap: pretty; }
+  .post { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 0 12px; padding: var(--sp-4) 0; border-top: 1px solid var(--line); }
+  .post > .ui-avatar { margin-top: 2px; }
+  .post__body { min-width: 0; display: grid; gap: 6px; }
+  .post__head { display: flex; align-items: center; gap: 2px 8px; min-height: 28px; } .post__who { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; gap: 0 8px; align-items: baseline; } .post__who span { color: var(--text-muted); font-size: var(--fs-13); }
+  .post__text { font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; overflow-wrap: anywhere; max-width: 65ch; }
+  .hid { display: flex; align-items: center; gap: 4px 12px; flex-wrap: wrap; min-height: 48px; padding: var(--sp-3) 0; border-top: 1px solid var(--line); color: var(--text-muted); } .hid > span { flex: 1 1 200px; min-width: 0; } .hid > .ui-icon { flex: none; }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-4) var(--sp-4) 88px; } .top h1 { font-size: 22px; line-height: 28px; } .ui-btn:not(.ui-control *) { min-height: 44px; } }
+
+/* This option */
+.wrap { max-width: 1040px; } .top h1 { font-size: 28px; line-height: 36px; }
+  .scale { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; } .scale li { display: grid; gap: 8px; align-content: start; color: var(--text-muted); overflow-wrap: anywhere; } .scale li::before { content: ""; height: 12px; border-radius: 6px; background: color-mix(in oklab, var(--text) 13%, var(--surface)); } .scale .is-now { color: var(--text); font-weight: 600; } .scale .is-now::before { background: var(--k); } .scale .is-past::before { background: color-mix(in oklab, var(--k) 36%, var(--surface)); } .scale small { display: block; font-size: var(--fs-13); font-weight: 400; color: var(--text-muted); }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 304px; gap: var(--sp-12); align-items: start; margin-top: var(--sp-4); } .two > * { display: grid; gap: var(--sp-4); } .two h2 { font-size: var(--fs-16); line-height: 24px; font-weight: 600; } aside h2:not(:first-child) { margin-top: var(--sp-5); }
+  .strike { padding: var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); display: grid; gap: 12px; } .strike header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; } .strike h3 { font-size: var(--fs-16); line-height: 24px; font-weight: 600; } .strike h3:focus { outline: 0; } .strike blockquote { padding: 10px 14px; border-radius: var(--r-md); background: var(--surface-2); overflow-wrap: anywhere; } .strike .ui-row { justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; } .left { display: grid; gap: 6px; } .left .ui-spread { font-size: var(--fs-13); gap: 0 12px; } .strike form { display: grid; gap: 12px; border-top: 1px solid var(--line); padding-top: 16px; }
+  .can { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; } .can li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; } .can small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .can .no svg { color: var(--bad); } .can .yes svg { color: var(--good); }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } .two aside { grid-row: 1; } #better, #better-h { display: none; } }
+  @media (max-width: 640px) { .top h1 { font-size: 24px; line-height: 31px; } .scale { gap: 4px; } .scale li { font-size: var(--fs-13); line-height: 18px; } .scale small { display: none; } .strike { padding: var(--sp-4); } .strike .ui-btn { flex: 1 1 auto; } }
+  @media (min-width: 861px) { #better-s { display: none; } }
+</style>
+</head>
+<body>
+<main class="wrap"><header class="top"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Your account</a></li></ol></nav><h1 id="h" tabindex="-1"></h1><p id="lead"></p></header>
+  <ol class="scale" id="scale" aria-label="Your standing"></ol>
+  <div class="two"><section id="strikes" aria-label="Strikes"></section><aside><h2>What you can do now</h2><ul class="can" id="can"></ul><h2 id="better-h">How it gets better</h2><ol class="ui-timeline" id="better"></ol></aside><section id="better-s"><h2>How it gets better</h2><ol class="ui-timeline" id="better2"></ol></section></div></main>
+<script>
+/* Marcus looks at his own account. Monday 28 December, 10:25 am. A strike counts for 90 days. */
+const $ = (s, r = document) => r.querySelector(s), esc = ui.escape, icon = ui.icon;
+const ALL = [{ id: 'dec', what: 'Insult', day: 'Today', rule: 'Rule 2. Talk about the question, not the person', text: 'Are you really this stupid? It is on the first page of the manual. Stop wasting everybody’s time.', by: 'Removed by Tess Vandermeer after 2 reports', until: '28 March', left: 90, object: '11 January' },
+  { id: 'nov', what: 'Insult', day: '14 November', rule: 'Rule 2. Talk about the question, not the person', text: 'Learn to read before you ask.', by: 'Removed by Tess Vandermeer after 1 report', until: '12 February', left: 46 }];
+const STEPS = [['Good standing', 'No strikes'], ['Warned', '1 strike'], ['Suspended', '2 or 3 strikes'], ['Banned', '4 strikes']], TINT = ['var(--good)', 'var(--warn)', 'var(--bad)', 'var(--bad)'];
+let S = ALL, level = 2, open = '', asked = '', why = '', undone = false;
+const HEAD = () => [['You are in good standing', undone ? 'No strikes count against you.' : 'No strikes, no limits. There is nothing to do here.'], ['You can post again', 'One strike still counts, until 12 February. The other one was a mistake and is gone.'], ['You cannot post until Thursday', '2 strikes count against you. Both go away by themselves. A third one before 12 February means 30 days without posting.'], ['Your account is banned', 'You had 4 strikes within 90 days. You can still read, and take your posts with you.']][level];
+const CAN = () => [['Read and search', 1], ['Post and answer', level < 2, level === 3 ? 'Not any more' : 'Again on Thursday 31 December, 10:25 am'], ['Send messages', level < 2, level === 3 ? 'Not any more' : 'Again on Thursday 31 December, 10:25 am'], [level === 3 ? 'Download your posts' : 'Edit your old posts', 1]];
+const WAY = () => (level === 0 ? [['now', 'Good standing', 'Since you joined in May 2025']] : level === 3 ? [['now', 'Banned', 'Today'], ['next', 'You can ask to come back', 'From 28 June 2027, once']] : [level === 2 ? ['now', 'Suspended', 'Today'] : ['now', 'Warned', 'Today'], ...(level === 2 ? [['next', 'You can post again', 'Thursday 31 December, 10:25 am'], ['next', 'One strike left', '12 February']] : []), ['next', 'Good standing', level === 2 ? '28 March' : '12 February']]);
+const strike = (s) => `<article class="strike" data-id="${s.id}"><header><h3 tabindex="-1">${s.what}</h3><span class="ui-muted">${s.day}</span></header><blockquote>${esc(s.text)}</blockquote><p class="ui-small ui-muted">${s.rule}. ${s.by}.</p>
+  <div class="left"><div class="ui-spread"><b>Counts until ${s.until}</b><span class="ui-muted">${s.left} of 90 days left</span></div><progress class="ui-progress" max="90" value="${s.left}" aria-label="Days left"></progress></div>
+  ${asked === s.id ? `<div class="ui-alert ui-alert--info">${icon('clock')}<div class="ui-alert__body"><p class="ui-alert__title">Somebody else is looking at it</p><p>You have an answer by Wednesday 30 December. Until then the strike counts.</p><p>You wrote: “${esc(why)}”</p></div><button class="ui-btn ui-btn--sm" data-take>Withdraw</button></div>`
+    : open === s.id ? `<form><div class="ui-field"><label class="ui-label" for="why">What did we miss?</label><textarea class="ui-textarea" id="why" rows="3" maxlength="500" aria-describedby="why-h">${esc(why)}</textarea><p class="ui-help" id="why-h">Somebody else than Tess decides. You can ask once for each strike.</p><p class="ui-error" id="why-e" hidden>${icon('alert', 'sm')}<span>Write what we missed</span></p></div><div class="ui-row" style="justify-content:flex-start"><button class="ui-btn ui-btn--primary">Send</button><button class="ui-btn" type="button" data-no>Cancel</button></div></form>`
+    : s.object ? `<div class="ui-row"><span class="ui-small ui-muted">You can object until ${s.object}</span><button class="ui-btn" data-ask>Ask for a second look</button></div>` : '<p class="ui-small ui-muted">The time to object ended on 28 November.</p>'}</article>`;
+function draw() { const [h, l] = HEAD(); $('#h').textContent = h; $('#lead').textContent = l; $('#scale').innerHTML = STEPS.map(([a, b], i) => `<li class="${i === level ? 'is-now' : i < level ? 'is-past' : ''}" style="--k:${TINT[level]}" ${i === level ? 'aria-current="step"' : ''}><span>${a}<small>${b}</small></span></li>`).join('');
+  $('#strikes').innerHTML = S.length ? `<h2>${S.length === 1 ? '1 strike counts' : `${S.length} strikes count`}</h2>${S.map(strike).join('')}${undone ? '<p class="ui-muted">Taken back on 29 December: “Insult”, 28 December.</p>' : ''}` : '<h2>No strikes</h2><p class="ui-muted">If a post of yours is removed for breaking a rule, it stands here with the rule, the day it stops counting, and a way to object.</p><p><a class="ui-link" href="#x">Read the 6 rules</a></p>';
+  $('#can').innerHTML = CAN().map(([t, y, d]) => `<li class="${y ? 'yes' : 'no'}">${icon(y ? 'check' : 'x')}<span>${y ? '' : '<span class="ui-sr">Not now: </span>'}${t}${!y && d ? `<small>${d}</small>` : ''}</span></li>`).join('');
+  $('#better-h').hidden = $('#better').hidden = $('#better-s').hidden = !level; $('#better').innerHTML = $('#better2').innerHTML = WAY().map(([c, t, d]) => `<li class="is-${c}"><b>${t}</b><time>${d}</time></li>`).join(''); }
+$('#strikes').addEventListener('click', (e) => { const b = e.target.closest('button'), id = e.target.closest('.strike')?.dataset.id; if (!b) return; if ('ask' in b.dataset) { open = id; draw(); const t = $('#why'); t.focus(); t.setSelectionRange(t.value.length, t.value.length); } if ('no' in b.dataset) { why = $('#why').value; open = ''; draw(); $(`[data-id="${id}"] [data-ask]`).focus(); } if ('take' in b.dataset) { asked = ''; draw(); $(`[data-id="${id}"] [data-ask]`).focus(); ui.toast('Withdrawn. You can ask again until 11 January.'); } });
+$('#strikes').addEventListener('submit', (e) => { e.preventDefault(); const t = $('#why'); if (!t.value.trim()) { $('#why-e').hidden = false; t.setAttribute('aria-invalid', 'true'); return t.focus(); } why = t.value.trim(); asked = open; open = ''; draw(); $(`[data-id="${asked}"] h3`).focus(); ui.say('Sent. You have an answer by Wednesday 30 December.'); });
+$('#strikes').addEventListener('input', () => { $('#why-e').hidden = true; $('#why').removeAttribute('aria-invalid'); });
+document.addEventListener('ui:state', () => { const s = ui.state; S = ALL; level = 2; open = asked = why = ''; undone = false; if (s === 'objecting') open = 'dec'; if (s === 'second-look') { asked = 'dec'; why = 'I answered an insult in a private message. It is not in the thread.'; } if (s === 'strike-taken-back') { S = [ALL[1]]; level = 1; undone = true; } if (s === 'good-standing') { S = []; level = 0; }
+  if (s === 'banned') { level = 3; S = [{ ...ALL[0], what: 'Threat', rule: 'Rule 1. No threats', text: 'Post that again and you will regret it.', by: 'Removed by Malik Osei after 4 reports' }, { ...ALL[0], id: 'd2', object: '', day: '19 December', until: '19 March', left: 81 }, { ...ALL[1], id: 'd1', day: '2 December', until: '2 March', left: 64, text: 'Nobody asked you.' }, ALL[1]].map((x) => (x.id === 'd2' ? { ...x, object: '2 January' } : x.id === 'd1' ? { ...x, object: '' } : x)); } draw(); });
+draw();
+</script>
+</body>
+</html>

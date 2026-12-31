@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Certificates by days left</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.ui-page { max-width: 900px; margin-inline: auto; }
+.list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.list > li { border-bottom: 1px solid var(--line); padding: var(--sp-3) 0; }
+.row { display: grid; grid-template-columns: 104px minmax(0, 1fr) auto; gap: var(--sp-1) var(--sp-5); align-items: center; }
+.days { display: grid; gap: 4px; } .days b { font-size: var(--fs-20); line-height: 1.2; font-variant-numeric: tabular-nums; } .days span { font-size: var(--fs-13); color: var(--text-muted); white-space: nowrap; }
+.days i { display: block; height: 4px; border-radius: 2px; background: linear-gradient(var(--text-muted) 0 0) 0 / var(--v) 100% no-repeat var(--surface-2); } .is-bad .days i { background-image: linear-gradient(var(--bad) 0 0); } .is-bad .days b { color: var(--bad); }
+.name { min-width: 0; } .name button { display: inline; padding: 4px 0; border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-medium); text-align: left; cursor: pointer; overflow-wrap: anywhere; } .name button:hover { text-decoration: underline; } .name p { margin: 0; font-size: var(--fs-13); color: var(--text-muted); } .name .why { color: var(--text); font-size: var(--fs-14); margin-top: 2px; }
+.more { margin: var(--sp-3) 0 var(--sp-2) 124px; }
+.g { display: flex; gap: var(--sp-2); align-items: baseline; margin: 0 0 var(--sp-2); font-size: var(--fs-16); } .g span { font-weight: var(--fw-regular); color: var(--text-muted); font-size: var(--fs-13); }
+.auto { font-size: var(--fs-13); color: var(--text-muted); white-space: nowrap; }
+@media (max-width: 640px) { .row { grid-template-columns: 72px minmax(0, 1fr); gap: var(--sp-2) var(--sp-4); } .row .end { grid-column: 2; } .row .end .ui-btn { width: 100%; } .more { margin-left: 0; } .name button { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="t" tabindex="-1" style="outline:none"></h1></div><p class="ui-pagehead__lead" id="lead" role="status"></p></header>
+  <section aria-labelledby="g1" id="s1"><h2 class="g" id="g1">Need you</h2><ul class="list" id="bad"></ul></section>
+  <section aria-labelledby="g2"><h2 class="g" id="g2">Renew by themselves <span>30 days before the end</span></h2><ul class="list" id="ok"></ul></section>
+  <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" checked><span class="ui-choice__text"><span>Email me when a renewal fails</span><span class="ui-small ui-muted">At once, and again 14, 7 and 1 day before the end. To admin@harrow.example</span></span></label>
+</main>
+<dialog class="ui-dialog" id="up"><form id="uf" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title">Renew staging.harrowstreet.example</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="How"><label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="auto" checked autofocus><span class="ui-choice__text"><span>Let us renew it from now on</span><span class="ui-small ui-muted">A free certificate from Certs replaces the uploaded one. Nothing to do again.</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="file"><span class="ui-choice__text"><span>Upload a new one</span><span class="ui-small ui-muted">You bought it elsewhere, and do this again before it ends.</span></span></label></div>
+  <div class="ui-field" id="file-f" hidden><label class="ui-drop ui-drop--sm" id="drop"><i data-ui-icon="upload"></i><b>Choose the certificate and its key</b><input type="file" multiple aria-label="Choose the certificate and its key" id="file"></label><p class="ui-help" id="file-t">Two files, often ending in .crt and .key</p><p class="ui-error" id="file-e" hidden>Choose both files first</p></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="ub">Renew now</button></div></form></dialog>
+<script>
+/* The domain of the other options, harrowstreet.example. It is Monday 28 December 2026. Lengths are examples: 90 days each. */
+const $ = (id) => document.getElementById(id), D = ui.date, today = D.today(), DOM = 'harrowstreet.example';
+const day = (n) => { const d = D.addDays(today, n); return `${d.getDate()} ${D.MONTHS[d.getMonth()]}${d.getFullYear() === 2026 ? '' : ` ${d.getFullYear()}`}`; }, many = (n) => `${n} ${Math.abs(n) === 1 ? 'day' : 'days'}`;
+const START = () => [
+  { id: 'help', left: 4, by: 'Certs', bad: 'The address does not answer', why: 'help points to Tidedesk, which has nothing there any more. Tried 9 times since 2 December, last today at 3:10 am.', do: 'Remove the address', alt: 'Try again', tries: '9, all failed' },
+  { id: 'shop', left: 11, by: 'Opentrust, through Cartwell', bad: 'A CAA record forbids it', why: 'Your DNS allows only certs.example to make certificates. Cartwell uses opentrust.example.', do: 'Allow it and renew', tries: '3, all refused' },
+  { id: 'staging', left: 23, by: 'Uploaded by Malik Osei', hand: true, bad: 'Does not renew by itself', why: 'It was uploaded by hand on 30 September.', do: 'Renew', tries: 'None' },
+  { id: '', left: 47, by: 'Certs' }, { id: 'www', left: 47, by: 'Certs' }, { id: 'mail', left: 68, by: 'Certs' }, { id: '*.preview', left: 81, by: 'Certs' }];
+let list, open, busy, timers = [];
+const full = (c) => (c.id ? `${c.id}.${DOM}` : DOM);
+function item(c) {
+  const b = busy === c.id && c.bad, gone = c.left < 0;
+  return `<li class="${c.bad && !c.hand ? 'is-bad' : ''}"><div class="row"><div class="days"><b>${gone ? 'Ended' : c.left}</b><i style="--v:${Math.max(0, c.left / 90 * 100)}%"></i><span>${gone ? `${many(-c.left)} ago` : `${c.left === 1 ? 'day' : 'days'} left`}</span></div><div class="name"><button data-open="${c.id}" aria-expanded="${open === c.id}">${full(c)}</button>${c.bad ? `<p class="why"><b>${c.bad}.</b> ${gone ? 'Visitors see a warning in place of the page. ' : ''}${c.why}</p>` : `<p>${c.fresh ? 'Renewed just now' : `Renews on ${day(c.left - 30)}`}</p>`}</div><div class="end ui-row ui-row--wrap">${c.bad ? `${c.alt ? `<button class="ui-btn" data-try="${c.id}"${b ? ' aria-busy="true"' : ''}>${c.alt}</button>` : ''}<button class="ui-btn" data-fix="${c.id}"${b && !c.alt ? ' aria-busy="true"' : ''}>${c.do}</button>` : ''}</div></div>${open === c.id ? `<dl class="ui-dl ui-dl--rows more"><div><dt>Made by</dt><dd>${c.by}</dd></div><div><dt>Valid</dt><dd>${day(c.left - 90)} to ${day(c.left)}</dd></div><div><dt>Covers</dt><dd>${full(c)}</dd></div><div><dt>Tries to renew</dt><dd>${c.tries || 'None needed yet'}</dd></div></dl>` : ''}</li>`;
+}
+function draw() {
+  const f = document.activeElement, k = ['open', 'try', 'fix'].find((x) => f?.dataset?.[x] != null), v = k && f.dataset[k];
+  list.sort((a, b) => a.left - b.left || a.id.length - b.id.length); const bad = list.filter((c) => c.bad).sort((a, b) => !!a.hand - !!b.hand || a.left - b.left), ok = list.filter((c) => !c.bad), fail = bad.filter((c) => !c.hand);
+  $('t').textContent = fail.length ? `${fail.length} ${fail.length === 1 ? 'certificate' : 'certificates'} could not be renewed` : bad.length ? '1 certificate has to be renewed by hand' : 'All certificates renew by themselves';
+  const end = list.filter((c) => c.left < 0).length; $('lead').textContent = end ? `${full(list[0])} is not safe to open since ${day(list[0].left)}.` : `The next one ends on ${day(list[0].left)}. ${list.length} addresses of ${DOM}.`;
+  $('s1').hidden = !bad.length; $('bad').innerHTML = bad.map(item).join(''); $('ok').innerHTML = ok.map(item).join('');
+  if (k) document.querySelector(`[data-${k}="${v}"]`)?.focus();
+}
+const get = (id) => list.find((c) => c.id === id);
+function renewed(c, words) { Object.assign(c, { left: 90, bad: '', fresh: true, hand: false, tries: 'Worked today' }); busy = null; draw(); document.querySelector(`[data-open="${c.id}"]`).focus(); ui.toast(words || `${full(c)} is good until ${day(90)}`, { kind: 'good' }); }
+document.addEventListener('click', (e) => {
+  const o = e.target.closest('[data-open]'), t = e.target.closest('[data-try]'), f = e.target.closest('[data-fix]');
+  if (o) { open = open === o.dataset.open ? null : o.dataset.open; draw(); }
+  if (busy != null) return;
+  if (t) { const c = get(t.dataset.try); busy = c.id; draw(); timers.push(setTimeout(() => { busy = null; c.why = 'help points to Tidedesk, which has nothing there any more. Tried 10 times since 2 December, last just now.'; c.tries = '10, all failed'; draw(); ui.toast('Still no answer from Tidedesk', { kind: 'bad' }); }, 1600)); }
+  if (f) { const c = get(f.dataset.fix);
+    if (c.id === 'staging') { ui.open('up', f); return; }
+    if (c.id === 'help') { const was = list.slice(); list = list.filter((x) => x !== c); draw(); $('t').focus(); ui.toast('help.harrowstreet.example and its DNS record are removed', { action: 'Undo', ms: 10000, onAction() { list = was; draw(); document.querySelector('[data-fix="help"]')?.focus(); } }); return; }
+    busy = c.id; draw(); timers.push(setTimeout(() => renewed(c, 'CAA record added. shop is good for 90 days'), 1800)); }
+});
+$('uf').onchange = (e) => { if (e.target.name === 'w') { const file = e.target.value === 'file'; $('file-f').hidden = !file; $('ub').textContent = file ? 'Upload' : 'Renew now'; } $('file-e').hidden = true; if (e.target.id === 'file' && $('file').files.length) $('file-t').textContent = [...$('file').files].map((x) => x.name).join(', '); };
+$('uf').onsubmit = (e) => { e.preventDefault(); const file = $('uf').elements.w.value === 'file'; if (file && $('file').files.length < 2) { $('file-e').hidden = false; $('file').focus(); return; } const c = get('staging'); ui.close('up'); if (file) { Object.assign(c, { left: 90, tries: 'None', why: 'It was uploaded by hand today.' }); draw(); ui.toast('Uploaded. It ends in 90 days'); } else { c.by = 'Certs'; renewed(c); } };
+document.addEventListener('ui:state', () => { const s = ui.state; timers.forEach(clearTimeout); busy = null; open = null; list = START();
+  if (s === 'all-renew') list = list.filter((c) => c.id !== 'help').map((c) => (c.bad ? { id: c.id, left: c.left + 60, by: c.hand ? 'Certs' : c.by } : c));
+  if (s === 'ended') list[0].left = -2; if (s === 'details') open = 'shop';
+  if (s === 'trying') { busy = 'shop'; timers.push(setTimeout(() => renewed(get('shop'), 'CAA record added. shop is good for 90 days'), 9000)); }
+  draw(); if (s === 'by-hand') queueMicrotask(() => ui.open('up')); });
+</script>
+</body>
+</html>

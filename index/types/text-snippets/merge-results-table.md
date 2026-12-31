@@ -3,7 +3,7 @@
 
 Every person is a row: fix gaps in the cell, untick who not to send to, watch each result.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-snippets.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-snippets.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Lists from a file, many rows, and anybody who has to know who got it

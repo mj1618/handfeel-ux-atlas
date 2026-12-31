@@ -86,5 +86,5 @@ The names under the scale go; the line below it says the same in words. Next and
 
 - [Full test with question navigator](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes/test-with-question-navigator.md): One question, beside it a numbered map of all: answered, open, marked. Hand in once.
 - [Results with targeted practice](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes/results-with-targeted-practice.md): The result lists topics, weakest first. One button starts a short round on that topic.
-- [Course home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages.md): Open my course, carry on where I stopped, and see what is due and how far I am.
+- [Course home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages.md): Open my course, carry on where I stopped, see what is due and how far I am, and finish it well.
 - Alternative to [Risk questionnaire, one question at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/start-investing/risk-questionnaire-steps.md) in Starting to invest: Six questions, one per screen. The answers give a mix, and say what decided it.

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add a step: step list, search and pulled line</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  [hidden] { display: none !important; }
+  html, body { height: 100%; } .page { display: grid; grid-template-columns: 272px minmax(0, 1fr); height: 100dvh; min-height: 560px; }
+  .lib { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--line); background: var(--surface); } .lib__h { display: grid; gap: 10px; padding: 16px 16px 12px; } h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .lib__l { flex: 1; min-height: 0; overflow: auto; padding: 0 8px 16px; scrollbar-width: thin; }
+  .grp { margin: 0; padding: 12px 8px 4px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); font-weight: var(--fw-medium); } .it { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 36px; padding: 6px 8px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; line-height: 20px; text-align: left; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; } .it:hover { background: var(--wash-1); } .it .ui-icon { flex: none; color: var(--text-muted); } .none { margin: 8px; color: var(--text-muted); }
+  .canvas { position: relative; overflow: auto; background: radial-gradient(circle, var(--line) 1px, transparent 1px) 0 0 / 24px 24px var(--bg); } .field { position: relative; min-width: 100%; min-height: 100%; }
+  .hint { position: sticky; left: 24px; top: 16px; z-index: 3; display: inline-block; margin: 16px 0 0 24px; padding: 2px 6px; background: var(--bg); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; } .wires path { fill: none; stroke: var(--line-field); stroke-width: 1.5; } .wires path.is-new { stroke: var(--accent); stroke-width: 2; stroke-dasharray: 5 5; } .wires path.is-over { stroke: var(--accent); stroke-width: 3; }
+  .node { position: absolute; display: flex; align-items: center; gap: 8px; width: 176px; min-height: 60px; padding: 8px 10px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); line-height: 20px; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; } .node > .ui-icon { flex: none; color: var(--text-muted); } .node span { min-width: 0; } .node small { display: block; color: var(--warn); font-size: var(--fs-13); line-height: 18px; } .node.is-sel { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .port { position: absolute; right: -9px; top: calc(50% - 9px); width: 18px; height: 18px; padding: 0; border: 2px solid var(--text-muted); border-radius: 50%; background: var(--surface); cursor: crosshair; touch-action: none; z-index: 2; } .port::after { content: ""; position: absolute; inset: -13px; } .port:hover, .port.is-from { border-color: var(--accent); background: var(--wash-accent); }
+  .ins { position: absolute; z-index: 1; width: 24px; height: 24px; margin: -12px; padding: 0; display: grid; place-items: center; border: 1px solid var(--line-press); border-radius: 50%; background: var(--surface); color: var(--text-muted); cursor: pointer; } .ins:hover, .ins.is-over { border-color: var(--accent); color: var(--on-primary); background: var(--primary); }
+  .ph { position: absolute; display: flex; align-items: center; justify-content: center; gap: 8px; width: 176px; min-height: 60px; border: 1.5px dashed var(--line-field); border-radius: var(--r-lg); background: var(--bg); color: inherit; font: var(--fw-medium) var(--fs-14)/20px var(--font-ui); cursor: pointer; } .ph:hover, .ph.is-over { border-color: var(--accent); background: var(--wash-accent); }
+  .ghost { position: fixed; z-index: 90; pointer-events: none; box-shadow: var(--shadow); translate: -50% -50%; }
+  .find { width: 320px; max-width: calc(100vw - 16px); padding: 0; } .find .ui-command__input { min-width: 0; } .find .ui-listbox { max-height: 336px; overflow: auto; } .fit { margin: 0; padding: 8px 14px; border-top: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .fit:empty { display: none; }
+  .list { display: none; }
+  @media (max-width: 760px) { html, body { height: auto; } .page { display: block; height: auto; } .lib, .canvas { display: none; } .find { width: 100vw; max-width: none; } .find .ui-listbox { max-height: 50dvh; } .list { display: grid; justify-items: center; padding: 20px 16px 64px; } .list h1 { justify-self: start; margin-bottom: 16px; } .list .node, .list .ph { position: static; width: 100%; cursor: default; } .list i { width: 1px; height: 12px; background: var(--line-field); } .list .ins { position: static; margin: 0; width: 44px; height: 44px; } .list .node small { color: var(--text-muted); } }
+</style>
+</head>
+<body>
+<main class="page">
+  <aside class="lib" aria-label="Steps to add"><div class="lib__h"><h1>Add a step</h1><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" placeholder="Find a step" aria-label="Find a step" autocomplete="off" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></div><div class="lib__l" id="lib"></div></aside>
+  <section class="canvas" id="canvas" aria-label="Canvas" tabindex="0"><p class="hint" id="hint">Drag a step here, double-click for a search, or pull a line from a dot</p><div class="field" id="field"><svg class="wires" id="wires" aria-hidden="true"></svg></div></section>
+  <section class="list" id="list" aria-label="Steps"></section>
+</main>
+<div class="ui-popover ui-popover--flush ui-popover--sheet find" id="find" popover aria-label="Find a step"><div class="ui-command__head"><i data-ui-icon="search"></i><input class="ui-command__input" id="fq" type="search" role="combobox" aria-expanded="true" aria-controls="fl" aria-label="Find a step" placeholder="Find a step" autocomplete="off" autofocus></div><div class="ui-listbox" id="fl" role="listbox" aria-label="Steps"></div><p class="fit" id="fit"></p></div>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui, W = 176, H = 60, GAP = 56;
+  /* what a step needs to be of use, and what it hands on */
+  const KINDS = [
+    { id: 'mail', name: 'Email the customer', icon: 'mail', g: 'Messages', words: 'send message' }, { id: 'text', name: 'Text the customer', icon: 'chat', g: 'Messages', words: 'sms send mobile' }, { id: 'team', name: 'Tell the team in chat', icon: 'users', g: 'Messages', words: 'message notify' },
+    { id: 'invoice', name: 'Create an invoice', icon: 'receipt', g: 'Orders and tasks', words: 'bill', makes: 'file' }, { id: 'task', name: 'Create a task', icon: 'check-circle', g: 'Orders and tasks', words: 'to do' }, { id: 'tag', name: 'Add a tag', icon: 'tag', g: 'Orders and tasks', words: 'label' }, { id: 'pack', name: 'Pack the order', icon: 'box', g: 'Orders and tasks', words: 'ship' },
+    { id: 'save', name: 'Save the file in a folder', icon: 'folder', g: 'Files', words: 'store pdf', needs: 'file' }, { id: 'print', name: 'Print the file', icon: 'printer', g: 'Files', words: 'pdf paper', needs: 'file' },
+    { id: 'if', name: 'If / otherwise', icon: 'arrow-right', g: 'Flow', words: 'branch condition switch path' }, { id: 'wait', name: 'Wait', icon: 'clock', g: 'Flow', words: 'delay days' }, { id: 'ask', name: 'Ask for approval', icon: 'shield', g: 'Flow', words: 'yes no person' }];
+  const STARTS = [{ id: 's-order', name: 'An order is placed', icon: 'cart', g: 'Start when', words: 'new sale' }, { id: 's-form', name: 'A form is sent in', icon: 'file', g: 'Start when', words: 'contact' }, { id: 's-time', name: 'At a set time', icon: 'clock', g: 'Start when', words: 'every day schedule clock' }];
+  const kind = (id) => [...KINDS, ...STARTS].find((k) => k.id === id);
+  let N, sel, seq, where = null;
+  const node = (id) => N.find((n) => n.id === id), next = (n) => N.find((x) => x.from === n.id), start = () => N.find((n) => n.kind.startsWith('s-')), chain = () => { const l = []; for (let n = start(); n; n = next(n)) l.push(n); return l; };
+  const hasFile = (n) => { for (let x = n; x; x = node(x.from)) if (kind(x.kind).makes === 'file') return true; return false; };
+  const phone = () => matchMedia('(max-width: 760px)').matches;
+  const it = (k, q) => `<button class="it" data-kind="${k.id}">${icon(k.icon)}<span>${ui.mark(k.name, q)}</span></button>`;
+  function lib() { const q = $('#q').value.trim(), l = (start() ? KINDS : STARTS).filter((k) => ui.matches(`${k.name} ${k.words}`, q)); let g = ''; $('#lib').innerHTML = l.map((k) => (k.g !== g ? `<h2 class="grp">${g = k.g}</h2>` : '') + it(k, q)).join('') || `<p class="none">No step matches “${esc(q)}”.</p>`; }
+  const curve = (a, b, c, d) => { const k = Math.max(28, Math.abs(c - a) / 2); return `M${a} ${b}C${a + k} ${b} ${c - k} ${d} ${c} ${d}`; };
+  const tail = () => { const l = chain(); return l[l.length - 1]; };
+  function wires(extra = '', over) { const last = tail(); $('#wires').innerHTML = N.filter((n) => n.from).map((n) => { const p = node(n.from); return `<path class="${over === n.id ? 'is-over' : ''}" d="${curve(p.x + W, p.y + H / 2, n.x, n.y + H / 2)}"/>`; }).join('') + (last && !extra ? `<path stroke-dasharray="4 4" d="${curve(last.x + W, last.y + H / 2, last.x + W + GAP, last.y + H / 2)}"/>` : '') + extra; }
+  function size() { $('#field').style.width = `${Math.max(...N.map((n) => n.x), 0) + W * 2 + GAP + 48}px`; $('#field').style.height = `${Math.max(...N.map((n) => n.y), 0) + 160}px`; }
+  function draw(focus) {
+    $$('.canvas .node, .canvas .port, .canvas .ph, .canvas .ins').forEach((x) => x.remove()); size(); const last = tail();
+    $('#field').insertAdjacentHTML('beforeend', N.map((n) => { const k = kind(n.kind), loose = !n.from && n !== start(); return `<div class="node${n.id === sel ? ' is-sel' : ''}" data-id="${n.id}" tabindex="0" role="button" aria-pressed="${n.id === sel}" aria-label="${esc(k.name)}${loose ? ', not joined yet' : ''}" style="left:${n.x}px;top:${n.y}px">${icon(k.icon)}<span>${esc(k.name)}${loose ? '<small>Not joined yet</small>' : ''}</span></div><button class="port" data-port="${n.id}" style="left:${n.x + W - 9}px;top:${n.y + H / 2 - 9}px;right:auto" aria-label="After ${esc(k.name)}: add or join a step"></button>`; }).join('')
+      + N.filter((n) => n.from).map((n) => { const p = node(n.from); return `<button class="ins" data-ins="${n.id}" style="left:${(p.x + W + n.x) / 2}px;top:${(p.y + n.y) / 2 + H / 2}px" aria-label="Add a step between ${esc(kind(p.kind).name)} and ${esc(kind(n.kind).name)}">${icon('plus', 'sm')}</button>`; }).join('')
+      + (last ? `<button class="ph" data-ph style="left:${last.x + W + GAP}px;top:${last.y}px">${icon('plus', 'sm')}Add a step</button>` : `<button class="ph" data-ph style="left:48px;top:220px;width:260px">${icon('plus', 'sm')}Choose what starts it</button>`));
+    wires(); $('#hint').hidden = !N.length;
+    const l = chain(); $('#list').innerHTML = `<h1>Steps</h1>${l.map((n, i) => `${i ? `<i></i><button class="ins" data-ins="${n.id}" aria-label="Add a step before ${esc(kind(n.kind).name)}">${icon('plus', 'sm')}</button><i></i>` : ''}<div class="node">${icon(kind(n.kind).icon)}<span>${kind(n.kind).name}</span></div>`).join('')}${l.length ? '<i></i>' : ''}<button class="ph" data-ph>${icon('plus', 'sm')}${l.length ? 'Add a step' : 'Choose what starts it'}</button>`;
+    lib(); if (focus) $$(focus).find((x) => x.checkVisibility())?.focus();
+  }
+  const undo = (text, was) => ui.toast(text, { action: 'Undo', onAction() { [N, sel] = JSON.parse(was); draw(); } });
+  /* w: { before } on a line, { from } after a step, { x, y } in empty space, or a mix of the last two */
+  function put(id, w) {
+    const was = JSON.stringify([N, sel]), n = { id: `n${seq++}`, kind: id }, k = kind(id); let said = `${k.name} added`;
+    if (!start()) { Object.assign(n, { x: 48, y: 220 }); N.push(n); }
+    else if (w.before) { const b = node(w.before), a = node(b.from); Object.assign(n, { from: a.id, x: a.x + W + GAP, y: a.y }); b.from = n.id; const need = n.x + W + GAP - b.x; if (need > 0) for (let x = b; x; x = next(x)) x.x += need; N.push(n); said = `${k.name} added after ${kind(a.kind).name}`; }
+    else if (w.from) { const a = node(w.from), b = next(a); if (b && w.x == null) return put(id, { before: b.id }); Object.assign(n, { from: a.id, x: w.x ?? a.x + W + GAP, y: w.y ?? a.y }); if (b) { b.from = n.id; b.x = Math.max(b.x, n.x + W + GAP); } N.push(n); said = `${k.name} added after ${kind(a.kind).name}`; }
+    else { Object.assign(n, { x: w.x, y: w.y }); N.push(n); said = `${k.name} added, not joined yet`; }
+    sel = n.id; draw(phone() ? `[data-ph]` : `.node[data-id="${n.id}"]`); undo(said, was); if (!phone()) { const c = $('#canvas'), r = n.x + W + GAP * 2 - c.clientWidth; if (r > c.scrollLeft) c.scrollTo({ left: r, behavior: 'smooth' }); }
+  }
+  /* the search: beside a button, or where the pointer is */
+  const nav = ui.listbox($('#fq'), $('#fl'), { first: true, pick(o) { const w = where; done = true; ui.hide($('#find')); put(o.dataset.value, w); } }); let done = false;
+  function hits() {
+    const q = $('#fq').value.trim(), all = (start() ? KINDS : STARTS), from = where.before ? node(node(where.before).from) : where.from && node(where.from), fits = (k) => !k.needs || !from || hasFile(from);
+    const l = all.filter((k) => ui.matches(`${k.name} ${k.words}`, q)), yes = l.filter(fits), no = l.length - yes.length;
+    $('#fl').innerHTML = yes.map((k) => `<div class="ui-option" role="option" data-value="${k.id}">${icon(k.icon)}<span class="ui-option__text">${ui.mark(k.name, q)}</span></div>`).join(''); $('#fit').textContent = no ? `${no} more ${no === 1 ? 'needs' : 'need'} a file. No step before this one makes one.` : yes.length ? '' : `No step matches “${q}”.`; nav.refresh();
+  }
+  function ask(w, by, at) { where = w; done = false; $('#fq').value = ''; hits(); ui.show($('#find'), by, at ? { at } : {}); $('#fq').focus(); }
+  $('#fq').oninput = hits; $('#find').addEventListener('beforetoggle', (e) => { if (e.newState === 'closed') wires(); });
+  const best = () => (sel && node(sel) ? sel : tail()?.id);
+  $('#q').oninput = lib; $('#q').addEventListener('keydown', (e) => { if (e.key === 'Enter') { const b = $('#lib .it'); if (b) put(b.dataset.kind, { from: best() }); } if (e.key === 'ArrowDown') { e.preventDefault(); $('#lib .it')?.focus(); } });
+  $('#lib').addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); const l = $$('.it'), i = l.indexOf(e.target) + d; (l[i] || $('#q')).focus(); });
+  const spot = (e) => { const f = $('#field').getBoundingClientRect(); return [e.clientX - f.left, e.clientY - f.top]; };
+  const near = (x, y) => { const b = N.filter((n) => n.from).map((n) => { const p = node(n.from); return [n.id, Math.hypot((p.x + W + n.x) / 2 - x, (p.y + n.y) / 2 + H / 2 - y)]; }).sort((a, c) => a[1] - c[1])[0]; return b && b[1] < 70 ? b[0] : null; };
+  let pull = null, moved = false;
+  document.addEventListener('pointerdown', (e) => { const i = e.target.closest('.it'), p = e.target.closest('.canvas .port'), n = e.target.closest('.canvas .node'); moved = false; if (e.button || !(i || p || n)) return; pull = { x: e.clientX, y: e.clientY, kind: i?.dataset.kind, port: p?.dataset.port, el: p || n, n: n && node(n.dataset.id) }; if (n) Object.assign(pull, { x0: pull.n.x, y0: pull.n.y }); });
+  addEventListener('pointermove', (e) => {
+    if (!pull) return; const dx = e.clientX - pull.x, dy = e.clientY - pull.y; if (!moved && Math.hypot(dx, dy) < 5) return; moved = true; const [x, y] = spot(e);
+    if (pull.n) { pull.n.x = Math.max(0, pull.x0 + dx); pull.n.y = Math.max(0, pull.y0 + dy); if (!pull.gone) { pull.gone = true; $$('.canvas .ins, .canvas .ph').forEach((b) => { b.hidden = true; }); } pull.el.style.left = `${pull.n.x}px`; pull.el.style.top = `${pull.n.y}px`; const pt = $(`[data-port="${pull.n.id}"]`); pt.style.left = `${pull.n.x + W - 9}px`; pt.style.top = `${pull.n.y + H / 2 - 9}px`; return wires(' '); }
+    if (pull.kind) { if (!pull.g) { pull.g = document.createElement('div'); pull.g.className = 'node ghost'; pull.g.innerHTML = `${icon(kind(pull.kind).icon)}<span>${kind(pull.kind).name}</span>`; document.body.append(pull.g); } pull.g.style.left = `${e.clientX}px`; pull.g.style.top = `${e.clientY}px`; pull.line = near(x, y); const ph = $('.canvas .ph'), r = ph.getBoundingClientRect(); pull.ph = e.clientX > r.left - 20 && e.clientX < r.right + 20 && e.clientY > r.top - 20 && e.clientY < r.bottom + 20; ph.classList.toggle('is-over', pull.ph); $$('.canvas .ins').forEach((b) => b.classList.toggle('is-over', b.dataset.ins === pull.line)); return wires('', pull.line); }
+    const p = node(pull.port); pull.el.classList.add('is-from'); wires(`<path class="is-new" d="${curve(p.x + W, p.y + H / 2, x, y)}"/>`);
+  });
+  addEventListener('pointerup', (e) => {
+    if (!pull) return; const q = pull; pull = null; q.g?.remove(); if (!moved) return; setTimeout(() => { moved = false; }); const [x, y] = spot(e), c = $('#canvas').getBoundingClientRect(), inside = e.clientX > c.left && e.clientX < c.right && e.clientY > c.top && e.clientY < c.bottom;
+    if (q.n) return draw(); if (q.kind) { draw(); if (inside) put(q.kind, q.line ? { before: q.line } : q.ph ? { from: tail()?.id } : { x: Math.max(0, x - W / 2), y: Math.max(0, y - H / 2) }); return; }
+    q.el.classList.remove('is-from'); const over = document.elementFromPoint(e.clientX, e.clientY)?.closest('.canvas .node'), t = over && node(over.dataset.id);
+    if (t) { if (!t.from && t !== start() && t.id !== q.port) { const was = JSON.stringify([N, sel]), b = next(node(q.port)); if (b) { let z = t; while (next(z)) z = next(z); b.from = z.id; } t.from = q.port; const p = node(q.port), by = p.x + W + GAP - t.x; if (by > 0) for (let z = t; z; z = next(z)) z.x += by; draw(); undo(`Joined to ${kind(node(q.port).kind).name}`, was); } else draw(); return; }
+    if (inside) { const p = node(q.port); setTimeout(() => { ask({ from: q.port, x: Math.max(p.x + 40, x), y: Math.max(0, y - H / 2) }, $('#canvas'), { x: e.clientX, y: e.clientY }); wires(`<path class="is-new" d="${curve(p.x + W, p.y + H / 2, x, y)}"/>`); }); } else draw();
+  });
+  addEventListener('pointercancel', () => { pull?.g?.remove(); pull = null; draw(); });
+  document.addEventListener('click', (e) => {
+    if (moved) return; const i = e.target.closest('.it'), p = e.target.closest('.port'), n = e.target.closest('.canvas .node'), b = e.target.closest('[data-ins]'), h = e.target.closest('[data-ph]');
+    if (i) put(i.dataset.kind, { from: best() }); if (p) ask({ from: p.dataset.port }, p); if (b) ask({ before: b.dataset.ins }, b); if (h) ask({ from: tail()?.id }, h);
+    if (n) { sel = sel === n.dataset.id ? null : n.dataset.id; draw(`.node[data-id="${n.dataset.id}"]`); }
+  });
+  $('#canvas').addEventListener('dblclick', (e) => { if (e.target.closest('.node, button')) return; const [x, y] = spot(e); ask({ x: Math.max(0, x), y: Math.max(0, y - H / 2) }, $('#canvas'), { x: e.clientX, y: e.clientY }); });
+  $('#canvas').addEventListener('keydown', (e) => {
+    const n = e.target.closest('.node'); if (n && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); n.click(); }
+    if (n && (e.key === 'Delete' || e.key === 'Backspace')) { const x = node(n.dataset.id); if (x === start()) return ui.toast('The start stays. Everything hangs on it', { replace: true }); const was = JSON.stringify([N, sel]), b = next(x); if (b) b.from = x.from; N = N.filter((y) => y !== x); sel = null; draw('[data-ph]'); undo(`${kind(x.kind).name} removed`, was); }
+    if (e.key === 'Enter' && e.target.id === 'canvas') { e.preventDefault(); const h = $('.canvas .ph'); ask({ from: best() }, h); }
+  });
+  document.addEventListener('ui:state', () => {
+    const s = ui.state; sel = null; seq = 10; N = s === 'empty' ? [] : [['a', 's-order', null], ['b', 'ask', 'a'], ['c', 'mail', 'b']].map(([id, k, from], i) => ({ id, kind: k, from, x: 32 + i * (W + GAP), y: 200 }));
+    if (s === 'nothing-found') $('#q').value = 'fax'; draw();
+    if (s === 'line-pulled' || s === 'search-at-pointer') addEventListener('load', () => requestAnimationFrame(() => { if (phone()) return ask({ before: 'c' }, $('.list [data-ins="c"]')); const c = $('#canvas').getBoundingClientRect(), at = { x: c.left + (s === 'line-pulled' ? 560 : 300), y: c.top + 330 }; if (s === 'line-pulled') { ask({ from: 'b', x: 560, y: 340 }, $('#canvas'), at); wires(`<path class="is-new" d="${curve(node('b').x + W, 200 + H / 2, 560, 330)}"/>`); } else ask({ x: 300, y: 330 }, $('#canvas'), at); }));
+  });
+})();
+</script>
+</body>
+</html>

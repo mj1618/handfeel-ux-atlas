@@ -3,7 +3,7 @@
 
 Close the last two weeks: what was done, what was added, and where each unfinished task goes.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams that work in sprints or fixed weeks and look back together at the end.

@@ -3,7 +3,7 @@
 
 Cards with the faces of members, size and activity. Press Join on the card.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/community-groups.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/community-groups.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Communities, schools and customer forums with six to several hundred groups

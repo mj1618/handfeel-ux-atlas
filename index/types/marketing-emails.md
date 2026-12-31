@@ -4,7 +4,7 @@
 Send news or an offer that can be read in the inbox and leads to one page.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-10 options, most useful first. Usefulness 63 of 100, which is how likely a normal product needs this. Also called: marketing email, newsletter, email newsletter, newsletter template, promotional email, promo email, sale email, discount email, coupon email, abandoned cart email, abandoned checkout email, cart recovery email, cart reminder, product update email, feature announcement email, release email, what’s new email, new arrivals email, product launch email, back in stock email, product recommendation email, plain text newsletter, founder letter, email blast, email marketing template, unsubscribe page, win-back email, win-back message, winback email, re-engagement email, we miss you email, goodbye email, sunset email, event invitation email, event email, RSVP email, webinar invitation email, save the date email, event reminder email, interactive email, email accordion, email carousel, AMP email, kinetic email, HTML email blocks, email layout parts, bulletproof button, email columns that stack, email header and footer, view in browser link, dark mode email, referral invitation email, refer a friend email, invite email, invitation from a friend, referral message, invite friends email, give and get email, email with parts that open.
+11 options, most useful first. Usefulness 63 of 100, which is how likely a normal product needs this. Also called: marketing email, newsletter, email newsletter, newsletter template, promotional email, promo email, sale email, discount email, coupon email, abandoned cart email, abandoned checkout email, cart recovery email, cart reminder, product update email, feature announcement email, release email, what’s new email, new arrivals email, product launch email, back in stock email, product recommendation email, plain text newsletter, founder letter, email blast, email marketing template, unsubscribe page, win-back email, win-back message, winback email, re-engagement email, we miss you email, goodbye email, sunset email, event invitation email, event email, RSVP email, webinar invitation email, save the date email, event reminder email, interactive email, email accordion, email carousel, AMP email, kinetic email, HTML email blocks, email layout parts, bulletproof button, email columns that stack, email header and footer, view in browser link, dark mode email, referral invitation email, refer a friend email, invite email, invitation from a friend, referral message, invite friends email, give and get email, email with parts that open, birthday email, birthday message, anniversary email, customer anniversary email, greeting email, birthday offer email.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -19,6 +19,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If one person writes well, and answers are welcome: **Letter-style newsletter** (`letter-newsletter`). People read and answer a person. It needs no design at all.
 - If happy customers bring others, and both get something: **Referral invitation email** (`invitation-from-a-friend`). A name the reader knows and that person’s own words count for more than any offer of yours.
 - If one product raises many questions, or comes in several pictures: **Interactive email with accordion and carousel** (`parts-that-open-in-the-mail`). Short to look at, with every answer inside. Where parts cannot open, all of it is simply shown.
+- If you know somebody’s day because they told you: **Birthday or anniversary email** (`birthday-greeting`). A wish with a small gift is welcome that day, and it asks for nothing.
 
 ## Compare
 
@@ -33,6 +34,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Event invitation email | Day, place, programme | Yes, maybe or no | Still complete | 5 weeks before, then once | Medium: answers and places |
 | Letter-style newsletter | One thought in plain text | Read, and perhaps reply | There are none | Monthly, same weekday | Medium: one good letter |
 | Referral invitation email | A friend’s words, a gift each | Join with the gift | Still complete | When a customer invites, one reminder | None: customers write it |
+| Birthday or anniversary email | A wish and one gift | Nothing, or use the gift | Still complete | On the person’s own day | None: sent by itself |
 | Interactive email with accordion and carousel | One product, all its answers | Open what matters, then look | Still complete | With a launch or a guide | High: test in every mailbox |
 
 ## Options
@@ -82,7 +84,12 @@ Plain text from one person, without logo or pictures. One link, and you can repl
 A friend’s name and own words come first, then what you both get and one button. Best for: Shops, subscriptions and tools where happy customers know others with the same need. Avoid when: The customer did not write or press Send for this one person, or the gift is only for the one who invites.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails/invitation-from-a-friend.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/marketing-emails/previews/invitation-from-a-friend.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/marketing-emails/previews/invitation-from-a-friend-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/marketing-emails/invitation-from-a-friend.html)
 
-### 10. Interactive email with accordion and carousel (`parts-that-open-in-the-mail`)
+### 10. Birthday or anniversary email (`birthday-greeting`)
+
+A wish on the person’s own day, signed by people, with a small gift and nothing else to sell. Best for: Shops, clubs, studios and services that people know by name and that have asked for the day. Avoid when: You only guess the day, or people wonder how you know it. Banks and health: a card there feels wrong.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails/birthday-greeting.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/marketing-emails/previews/birthday-greeting.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/marketing-emails/previews/birthday-greeting-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/marketing-emails/birthday-greeting.html)
+
+### 11. Interactive email with accordion and carousel (`parts-that-open-in-the-mail`)
 
 Turn through pictures and open sections inside the email, without leaving it. Best for: One product or guide with several pictures and many small questions, sent to people who mostly read on phones or in Apple Mail. Avoid when: The email says one thing, or you cannot test it in the mailboxes your readers use.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails/parts-that-open-in-the-mail.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/marketing-emails/previews/parts-that-open-in-the-mail.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/marketing-emails/previews/parts-that-open-in-the-mail-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/marketing-emails/parts-that-open-in-the-mail.html)
@@ -105,6 +112,7 @@ Turn through pictures and open sections inside the email, without leaving it. Be
 - An invitation without the weekday, or with the day only in the picture.
 - Hiding parts by default. Hide them only where the mail program can open them again, or the text is lost for good.
 - An invitation that seems to come from a friend who never wrote a word of it, or a list of friends you go on writing to.
+- A birthday or an anniversary that was used as a pretext: the wish in the subject, and twelve products below it.
 
 ## Often used with it
 

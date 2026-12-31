@@ -3,7 +3,7 @@
 
 Today in order: morning, evening, bedtime. Press Taken for each.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Patients with several medicines, their carers, and nurses who hand them out
@@ -80,4 +80,4 @@ Made for it. The seven days fit the width; buttons are at the right, near the th
 - [Repeat prescription request](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/repeat-prescription.md) in Patient registration and requests: Shows how many days each medicine lasts, ticks what runs out, and orders it.
 - Alternative to [Medicine chart: sign for each dose (MAR)](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records/sign-each-dose.md): A grid of medicines and due times over seven days. Scan patient and pack, then sign each dose.
 - Alternative to [Add a medicine by name](https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions/add-a-medicine.md) in Medicines and interaction warnings: Type three letters, pick the name, press the strength. Time and amount are already filled in.
-- Alternative to [Pill shape and colour picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions/pill-look-builder.md) in Medicines and interaction warnings: Choose shape, colours and letters, and see the pill as it will look in your reminder.
+- Alternative to [Set the times for a medicine](https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions/set-the-times.md) in Medicines and interaction warnings: Pick one of four kinds of plan. The next doses stand beside it with day and hour.

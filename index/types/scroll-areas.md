@@ -4,7 +4,7 @@
 Move through more than fits on the screen without losing your place.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 66 of 100, which is how likely a normal product needs this. Also called: scroll area, scrollable container, scroll container, overflow, custom scrollbar, scrollbar, scroll shadow, scroll fade, horizontal scroll, sideways scroll, scroll arrows, auto-scroll, stick to bottom, follow log, jump to latest, new messages button, sticky, sticky sidebar, sticky header, sticky element, affix, pinned, fixed on scroll, sticky footer, back to top, scroll to top, jump to top, reading progress, scroll indicator, scroll progress bar, reading time left, virtual scrolling, virtual list, virtualized list, virtualised table, windowing, windowed list, big data table, virtual grid, very long list, scroll hint, scroll cue, scroll down arrow, scroll down button, scroll indicator arrow, mouse scroll icon, more below, false bottom, illusion of completeness, above the fold, peek.
+9 options, most useful first. Usefulness 66 of 100, which is how likely a normal product needs this. Also called: scroll area, scrollable container, scroll container, overflow, custom scrollbar, scrollbar, scroll shadow, scroll fade, horizontal scroll, sideways scroll, scroll arrows, auto-scroll, stick to bottom, follow log, jump to latest, new messages button, sticky, sticky sidebar, sticky header, sticky element, affix, pinned, fixed on scroll, sticky footer, back to top, scroll to top, jump to top, reading progress, scroll indicator, scroll progress bar, reading time left, virtual scrolling, virtual list, virtualized list, virtualised table, windowing, windowed list, big data table, virtual grid, very long list, scroll hint, scroll cue, scroll down arrow, scroll down button, scroll indicator arrow, mouse scroll icon, more below, false bottom, illusion of completeness, above the fold, peek, scrollbar markers, annotated scrollbar, overview ruler, minimap, minimap scrollbar, page map, date scrubber, fast scroller, scroll thumb label, topic timeline, jump to post, find in page marks, search hits on scrollbar.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people read a long text from start to end: **Reading progress bar** (`reading-progress-line`). They see how much is left and can stop at a good place.
 - If one list has thousands of rows and people jump around in it: **Virtual scrolling (very long list)** (`virtual-list`). Only the rows in view are drawn, so 50,000 rows move like 50.
 - If the first screen looks finished, but more waits below it: **Scroll hint (more below)** (`more-below-hint`). One arrow with words, or a next part that peeks in, tells people before they leave.
+- If people look for certain places in something long: matches, changes, comments, a date: **Scroll bar with marks** (`marks-along-the-bar`). The marks show where they are before anybody scrolls, and one press goes there.
 
 ## Compare
 
@@ -30,6 +31,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Virtual scrolling (very long list) | Rows, drawn as they come | Bar with years, row count | Place in the list, search | Good, with a wide bar | Browser search finds nothing |
 | Scroll hint (more below) | Nothing: it points down | Arrow with words, or a peek | Nothing extra | Good: peeking in works best | A patch for a closed-off screen |
 | Reading progress bar | The page | How full the line is | Time left, sections | Good, as a thin line | Counts footer as text |
+| Scroll bar with marks | Content, by pressing marks | Marks, map or post number | Matches, changes, first unread | Fair: 44 px wide bar | Too many kinds of marks |
 
 ## Options
 
@@ -72,6 +74,11 @@ An arrow, or the next part peeking in, says that the page goes on. It leaves onc
 
 A thin line on top fills up as you read, with the minutes that are left. Best for: Articles, guides, policies and courses of three minutes or more, read from start to end. Avoid when: People look for one answer in the page: a table of contents serves them better.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas/reading-progress-line.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/scroll-areas/previews/reading-progress-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/scroll-areas/previews/reading-progress-line-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/scroll-areas/reading-progress-line.html)
+
+### 9. Scroll bar with marks (`marks-along-the-bar`)
+
+Marks on the bar show where matches, changes or comments are. Drag it, and a bubble names the date. Best for: Long lists, documents, logs and conversations that people search, check or come back to. Avoid when: Everything fits in three or four screens, or there is nothing to mark. Then the plain bar is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas/marks-along-the-bar.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/scroll-areas/previews/marks-along-the-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/scroll-areas/previews/marks-along-the-bar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/scroll-areas/marks-along-the-bar.html)
 
 ## Pitfalls
 

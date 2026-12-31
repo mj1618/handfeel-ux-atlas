@@ -3,7 +3,7 @@
 
 Explanation and task on the left, the place to do it on the right, answers at once.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Skills that can be done and checked on a screen: code, queries, spreadsheets, sums, languages, your own software
@@ -96,8 +96,8 @@ A switch under the bar, "Read" and "Work", shows one side at a time. Each step o
 - [Quizzes and tests](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md): Answer questions, find out what I know, and get better at the rest.
 - [Product tours, hints and what’s new](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours.md): Show someone how to do something in the product, at the moment it helps them.
 - Alternative to [Free first lesson](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-sales-pages/free-first-lesson.md) in Course sales pages: The first lesson runs on the page, without an account. Joining is offered when you finish it.
+- Alternative to [Video that stops and asks](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages/video-that-asks.md): The film stops at a question. A wrong answer is played out, then you try again.
 - Alternative to [Hint, then solution](https://mj1618.github.io/handfeel-ux-atlas/index/types/practice-exercises/hint-then-solution.md) in Practice exercises: Stuck? A first hint, a second hint, then the answer. Each step costs a point.
-- Alternative to [Text beside its questions](https://mj1618.github.io/handfeel-ux-atlas/index/types/practice-exercises/text-beside-questions.md) in Practice exercises: A long text stays on one side while its questions change on the other.
 
 ## Tested by agents, not by people
 

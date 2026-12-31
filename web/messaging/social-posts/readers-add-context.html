@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Context added by readers</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); min-height: 100dvh; }
+  .stage { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 28px 36px; align-items: start; max-width: 1180px; margin: 0 auto; padding: 28px 32px 48px; }
+  .stage > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; min-width: 0; }
+  .form { margin: 0; min-width: 0; } .form > figcaption { margin: 0 0 8px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .post { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 16px 20px 8px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); overflow-wrap: anywhere; }
+  .post__by { display: flex; align-items: center; gap: 10px; min-width: 0; } .post__by > .ui-two { flex: 1; min-width: 0; } .post__by > .ui-btn { margin: -4px -8px -4px 0; color: var(--text-muted); }
+  .post__by a { display: inline-block; padding: 3px 0; margin: -3px 0; color: inherit; text-decoration: none; } .post__by a:hover { text-decoration: underline; }
+  .post__text { margin: 0; font-size: 15px; line-height: 23px; white-space: pre-line; text-wrap: pretty; } .post__text.is-cut { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; overflow: hidden; }
+  .post__text--big { font-size: var(--fs-16); line-height: 25px; }
+  .stage { grid-template-columns: repeat(2, minmax(0, 1fr)); } .post p { margin: 0; } h2, h3 { margin: 0; }
+  .post { padding-bottom: 16px; }
+  .ctx { display: grid; gap: 8px; padding: 14px 16px; border: 1px solid var(--line-press); border-radius: var(--r-md); } .ctx__h { display: flex; align-items: center; gap: 8px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .ctx__h .ui-icon { flex: none; } .ctx p { line-height: 22px; } .ctx .src { font-size: var(--fs-13); line-height: 19px; } .ctx .src .ui-link { display: inline-block; padding: 4px 0; margin: -4px 0; overflow-wrap: anywhere; }
+  .rate { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 10px; border-top: 1px solid var(--line); } .rate > span { flex: 1 1 130px; } .rate .ui-btn { flex: none; }
+  .why { display: grid; gap: 6px; flex: 1 0 100%; } .why b { font-weight: var(--fw-medium); } .why > div { display: flex; flex-wrap: wrap; gap: 6px; } .why .ui-btn { white-space: normal; height: auto; min-height: var(--h-sm); }
+  .ctx.is-wait { border-style: dashed; } .views { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 16px; padding: 4px 0; } .views div { display: grid; gap: 4px; font-size: var(--fs-13); } .views b { font-weight: var(--fw-medium); } .views i { display: flex; gap: 3px; } .views i span { flex: 1; height: 8px; border-radius: 4px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); } .views i span.on { background: var(--accent); box-shadow: none; }
+  .ver { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 14px; margin: 0; } .ver dt { color: var(--text-muted); } .ver dd { margin: 0; overflow-wrap: anywhere; } .verdict { font-size: var(--fs-16); font-weight: var(--fw-strong); }
+  .acts { display: flex; flex-wrap: wrap; gap: 8px; } .none { color: var(--text-muted); }
+  @media (max-width: 859px) { .stage { grid-template-columns: minmax(0, 1fr); } .stage > div { display: contents; } .stage figure:has(#c) { order: 3; } }
+  @media (max-width: 639px) { .rate > span { flex: 1 0 100%; } .rate > .ui-btn { flex: 1; } .rate .ui-btn, .why .ui-btn { min-height: 44px; } .post__by > .ui-btn { min-width: 44px; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <div><figure class="form"><figcaption>Everybody sees this: a note under the post, with its source</figcaption><article class="post" id="a"></article></figure>
+    <figure class="form"><figcaption>The other way: an editor checks the claim and gives a verdict</figcaption><article class="post" id="c"></article></figure></div>
+  <div><figure class="form"><figcaption id="cap-b"></figcaption><article class="post" id="b"></article></figure></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="write" aria-labelledby="w-t" data-ui-strict><button class="ui-sheet__grip" type="button"></button><form id="wf" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="w-t">Add context for other readers</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="wx">What should readers know?</label><textarea class="ui-textarea" id="wx" rows="4" maxlength="280" autofocus aria-describedby="wx-h wx-e"></textarea><p class="ui-help" id="wx-h">Facts only, no opinion about the person. Up to 280 letters.</p><p class="ui-error" id="wx-e" hidden><i data-ui-icon="alert sm"></i><span>Write what is missing or not right</span></p></div>
+    <div class="ui-field"><label class="ui-label" for="ws">Link to a source</label><input class="ui-input" id="ws" type="url" inputmode="url" autocomplete="off" placeholder="https://" aria-describedby="ws-e"><p class="ui-error" id="ws-e" hidden><i data-ui-icon="alert sm"></i><span>A note needs a page where readers can check it, starting with https://</span></p></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Send for rating</button></div></form></dialog>
+<div class="ui-menu ui-menu--sheet" id="more" popover aria-label="More about this post"><button class="ui-menu__item" data-m="add"><i data-ui-icon="edit"></i><span>Add context</span></button><button class="ui-menu__item" data-m="how"><i data-ui-icon="info"></i><span>How notes work</span></button></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="how" aria-labelledby="how-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="how-t">How a note gets under a post</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><p>Any member who has been here for six months can write a note. It needs a source.</p><p>Other members rate it. It is shown only when people who often disagree with each other both find it helpful. Many votes from one side are not enough.</p><p>When ratings change, the note can go away again. Nobody at the network writes or removes notes.</p></div></dialog>
+<script>
+const el = (id) => document.getElementById(id), esc = ui.escape, ic = ui.icon;
+const P = { jonah: ['Jonah Featherstonehaugh-Whitcombe', 'JF', 4, 'Regional purchasing coordinator, Whitcombe and Daughters', '3 h ago'], mei: ['Mei Tanaka', 'MT', 6, 'Online shop, Bellbird Office', '40 min ago'], malik: ['Malik Osei', 'MO', 2, 'Warehouse manager, Brightside Trading', 'Yesterday'] };
+const by = (k, menu) => { const p = P[k]; return `<header class="post__by"><span class="ui-avatar ui-avatar--${p[2]}" aria-hidden="true">${p[1]}</span><span class="ui-two"><span><b>${p[0]}</b></span><small>${p[4]} · ${p[3]}</small></span>${menu ? `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="more" data-ui-align="end" aria-label="More about this post by ${p[0]}">${ic('more')}</button>` : ''}</header>`; };
+const link = (u) => `Source: <a class="ui-link" href="#source">${esc(u.replace(/^https?:\/\//, ''))}</a>`;
+/* Two notes: one is shown to everybody, one waits. "a" and "z" are readers who seldom agree with each other. */
+const N = { a: { x: 'Only boxes over 22 kg cost twice as much. Boxes under 5 kg go up from $9.20 to $9.85.', s: 'https://parcels.example/prices-2027', mine: '', why: new Set(), n: 212 },
+  b: { x: 'The scanner reads labels up to the edge. The help page asks only for a flat side without tape over the code.', s: 'https://parcels.example/help/labels', mine: '', why: new Set(), a: 4, z: 2, st: 'wait', own: false } }, NEED = 5, HALF = 3;
+const WHY = { yes: ['Good source', 'Easy to understand', 'Important to know'], no: ['Source does not say this', 'Opinion, not fact', 'Not needed here'] };
+const ask = (k) => { const n = N[k], v = n.mine; return `<div class="rate"><span>${v ? 'Thank you. You can change it.' : 'Is this note helpful?'}</span>${[['yes', 'Yes'], ['part', 'Partly'], ['no', 'No']].map(([id, t]) => `<button class="ui-btn ui-btn--sm" aria-pressed="${v === id}" data-r="${id}" data-n="${k}">${v === id ? ic('check', 'sm') : ''}${t}</button>`).join('')}${v && v !== 'part' ? `<div class="why"><b>Why? <span class="ui-muted">Optional</span></b><div>${WHY[v].map((w) => `<button class="ui-btn ui-btn--sm ui-btn--toggle" aria-pressed="${n.why.has(w)}" data-w="${w}" data-n="${k}">${w}</button>`).join('')}</div></div>` : ''}</div>`; };
+const note = (k) => `<section class="ctx" aria-label="Context added by readers"><h2 class="ctx__h">${ic('users', 'sm')}Readers added context</h2><p>${esc(N[k].x)}</p><p class="src">${link(N[k].s)}</p>${N[k].own ? '<p class="ui-small ui-muted">You wrote this note.</p>' : ask(k)}</section>`;
+const bar = (n, t) => `<div><b>${t}</b><i role="img" aria-label="${n} found it helpful, ${n >= HALF ? 'enough' : `${HALF - n} more needed`}">${Array.from({ length: Math.max(NEED, HALF) }, (_, i) => `<span class="${i < n ? 'on' : ''}"></span>`).join('')}</i><span>${n >= HALF ? 'Enough' : `${HALF - n} more needed`}</span></div>`;
+function draw() {
+  const act = document.activeElement, key = act?.dataset?.r ? `[data-r="${act.dataset.r}"][data-n="${act.dataset.n}"]` : act?.dataset?.w ? `[data-w="${act.dataset.w}"][data-n="${act.dataset.n}"]` : act?.closest?.('#a, #b') && act.dataset.uiMenu ? `#${act.closest('article').id} [data-ui-menu]` : '';
+  el('a').innerHTML = `${by('jonah', true)}<p class="post__text">Careful with your prices: from January the parcel office charges double for every box. We will have to raise our shipping fee for everybody.</p>${note('a')}`;
+  const b = N.b, post = `${by('mei', true)}<p class="post__text">You have to leave 10 cm around the label from now on, or the courier sends the box back.</p>`;
+  el('cap-b').textContent = b.st === 'wait' ? 'Only members who rate notes see this: it waits for the other side' : b.st === 'on' ? 'Both sides found it helpful: now everybody sees it' : b.st === 'off' ? 'Not helpful enough: nobody else sees it' : 'No note yet: anybody can write one';
+  el('b').innerHTML = post + (b.st === 'on' ? note('b') : b.st === 'none' ? `<div class="acts"><button class="ui-btn" id="add">${ic('edit')}Add context</button></div>` : b.st === 'off' ? `<section class="ctx is-wait"><h2 class="ctx__h">Note not shown</h2><p class="none">${esc(b.x)}</p><p class="ui-small ui-muted">Too few readers found it helpful.</p><div class="acts"><button class="ui-btn ui-btn--sm" id="add">Write a better one</button></div></section>`
+    : `<section class="ctx is-wait" aria-label="Note that waits for ratings"><h2 class="ctx__h">${ic('clock', 'sm')}${b.own ? 'Your note is being rated' : 'This note needs more ratings'}</h2><p>${esc(b.x)}</p><p class="src">${link(b.s)}</p><div class="views">${bar(b.a, 'Readers like Jonah')}${bar(b.z, b.own ? 'Readers like Mei' : 'Readers like you')}</div><p class="ui-small ui-muted">It is shown when both groups find it helpful.</p>${b.own ? '' : ask('b')}</section>`);
+  if (key) document.querySelector(key)?.focus({ preventScroll: true });
+}
+el('c').innerHTML = `${by('malik')}<p class="post__text">Tape on a box means that it cannot be recycled.</p><section class="ctx" aria-label="Fact check"><h2 class="ctx__h">${ic('search', 'sm')}Fact check</h2><p class="verdict">Mostly wrong</p><dl class="ver"><dt>Claim</dt><dd>Boxes with tape cannot be recycled</dd><dt>Finding</dt><dd>The Fernhill depot takes them. Only boxes with food or oil are refused.</dd><dt>Checked by</dt><dd>Ruth Adeyemi, Trade News, 27 December</dd></dl><p class="src"><a class="ui-link" href="#source">Read the whole check</a></p></section>`;
+let t; document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) { if (e.target.closest('a[href="#source"]')) { e.preventDefault(); ui.toast('Opens the source in a new tab: not part of this demo'); } return; }
+  if (b.id === 'add') ui.open('write', b);
+  if (b.dataset.w) { const s = N[b.dataset.n].why; s.has(b.dataset.w) ? s.delete(b.dataset.w) : s.add(b.dataset.w); draw(); }
+  if (b.dataset.r) { const k = b.dataset.n, n = N[k], was = n.mine; n.mine = was === b.dataset.r ? '' : b.dataset.r; n.why.clear(); if (k === 'b' && n.st === 'wait') { n.z += (n.mine === 'yes') - (was === 'yes'); }
+    draw(); ui.say(n.mine ? 'Your rating is saved' : 'Your rating is taken back'); clearTimeout(t);
+    if (N.b.st === 'wait' && N.b.a >= HALF && N.b.z >= HALF) t = setTimeout(() => { N.b.st = 'on'; draw(); ui.toast('Both sides found the note helpful. Everybody sees it now.'); }, 1500); } });
+el('more').addEventListener('click', (e) => { const m = e.target.closest('[data-m]')?.dataset.m; if (!m) return; ui.hide(el('more')); ui.open(m === 'add' ? 'write' : 'how'); });
+el('wf').addEventListener('submit', (e) => { e.preventDefault(); const x = el('wx').value.trim(), s = el('ws').value.trim(), ok = /^https?:\/\/[^\s.]+\.[^\s]{2,}$/i.test(s); el('wx-e').hidden = !!x; el('ws-e').hidden = ok; el('wx').toggleAttribute('aria-invalid', !x); if (ok) el('ws').removeAttribute('aria-invalid'); else el('ws').setAttribute('aria-invalid', 'true'); if (!x) return el('wx').focus(); if (!ok) return el('ws').focus();
+  Object.assign(N.b, { x, s, own: true, a: 0, z: 0, st: 'wait', mine: '' }); el('wf').reset(); ui.close('write'); draw(); ui.toast('Your note goes to other members for rating');
+  let k = 0; const go = setInterval(() => { if (hf.paused || N.b.st !== 'wait' || !N.b.own) { if (N.b.st !== 'wait') clearInterval(go); return; } k++ % 2 ? N.b.z++ : N.b.a++; draw(); if (N.b.a >= HALF && N.b.z >= HALF) { clearInterval(go); N.b.st = 'on'; draw(); ui.toast('Both sides found your note helpful. Everybody sees it now.'); } }, 1400); });
+draw();
+document.addEventListener('ui:state', () => queueMicrotask(() => { const s = ui.state; if (s === 'default') return;
+  if (s === 'rated') { N.a.mine = 'yes'; N.a.why.add('Good source'); } if (s === 'shown-to-all') { N.b.st = 'on'; N.b.mine = 'yes'; } if (s === 'not-helpful') N.b.st = 'off'; if (s === 'no-note') N.b.st = 'none'; draw(); if (innerWidth < 860 && s !== 'rated') el('cap-b').scrollIntoView();
+  if (s === 'writing' || s === 'source-missing') { N.b.st = 'none'; draw(); ui.open('write'); el('wx').value = 'The help page asks only for a flat side without tape over the code.'; if (s === 'source-missing') el('wf').requestSubmit(); } }));
+</script>
+</body>
+</html>

@@ -4,7 +4,7 @@
 Judge one applicant, meet them and make the offer
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: applicant profile, candidate page, resume listing, resume viewer, CV viewer, CV database, talent pool, interview scheduling, interview panel scheduler, panel booking, self-scheduling link, job offer, offer letter, employment offer, offer acceptance.
+8 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: applicant profile, candidate page, resume listing, resume viewer, CV viewer, CV database, talent pool, interview scheduling, interview panel scheduler, panel booking, self-scheduling link, job offer, offer letter, employment offer, offer acceptance, candidate comparison, compare candidates, debrief grid, background check, background check status, background check request, screening report, public records.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If one or two people interview many candidates: **Interview self-scheduling page** (`interview-self-scheduling`). The candidate chooses and moves the time without an email.
 - If you write the offer: **Job offer letter editor** (`job-offer-letter-editor`). Terms on the left, letter on the right, and approval when the pay is too high.
 - If the candidate reads and answers the offer: **Job offer page to accept and sign** (`job-offer-to-sign`). Pay and first day first, then sign, ask or say no.
+- If two to four people are left and you can hire one: **Candidates side by side** (`candidates-side-by-side`). The same points in one line, with proof under each score and what is still unknown.
+- If references, papers or records have to be checked before the first day: **Background checks of a candidate** (`background-checks`). It shows each check on its own and lets the candidate explain before you decide.
 
 ## Compare
 
@@ -25,7 +27,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Interview panel scheduler | Meet | Who organises | The best time | Invitations to all | Everybody’s calendar | Good, day scrolls |
 | Interview self-scheduling page | Meet | The candidate | Free times by day | A booked time | Interviewers’ calendars | Best place for it |
 | Job offer letter editor | Offer | HR, hiring lead | Pay beside the letter | A sent letter | Pay range and approver | Form and letter in turn |
+| Candidates side by side | Decide | Hiring team | Who is strong at what | One offer, one second | Same points for all | Point by point, stacked |
 | Candidate search with CV preview | Find | Recruiters | Names and one CV | An invitation | CVs as text | List, then CV |
+| Background checks of a candidate | After the yes | HR | 1 to look at, 2 clear | All clear, or a reason | The candidate’s agreement | Good, one list |
 
 ## Options
 
@@ -54,10 +58,20 @@ The candidate opens a link, presses a time that suits, and it is booked for ever
 Fill in pay and first day on the left; the letter on the right changes as you type. Best for: The hiring lead or HR who writes one offer at a time and needs it right. Avoid when: Every offer has other clauses: use a contract with changes tracked.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages/job-offer-letter-editor.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/candidate-pages/previews/job-offer-letter-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/candidate-pages/previews/job-offer-letter-editor-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/candidate-pages/job-offer-letter-editor.html)
 
-### 6. Candidate search with CV preview (`candidate-search-with-cv`)
+### 6. Candidates side by side (`candidates-side-by-side`)
+
+The last few candidates in columns, the same points in rows, with proof under each score. Best for: The meeting after the last interviews, with two to four people left. Avoid when: More than five people, or interviews that asked different questions.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages/candidates-side-by-side.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/candidate-pages/previews/candidates-side-by-side.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/candidate-pages/previews/candidates-side-by-side-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/candidate-pages/candidates-side-by-side.html)
+
+### 7. Candidate search with CV preview (`candidate-search-with-cv`)
 
 Type a skill; matching people are listed on the left, with the words marked in the CV beside it. Best for: Filling a new job from earlier applicants, and any list of CVs somebody has to skim. Avoid when: One job with fresh applications: sort those by stage or in a queue.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages/candidate-search-with-cv.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/candidate-pages/previews/candidate-search-with-cv.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/candidate-pages/previews/candidate-search-with-cv-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/candidate-pages/candidate-search-with-cv.html)
+
+### 8. Background checks of a candidate (`background-checks`)
+
+Each check in a list: agreed, running, clear or to look at. The candidate can answer first. Best for: Jobs with money, children, driving or licences, between the yes and the first day. Avoid when: Jobs that need no check. Do not collect what you will not use.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages/background-checks.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/candidate-pages/previews/background-checks.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/candidate-pages/previews/background-checks-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/candidate-pages/background-checks.html)
 
 ## Pitfalls
 
@@ -73,6 +87,10 @@ Type a skill; matching people are listed on the left, with the words marked in t
 - A no that weighs as much as the yes on the offer page.
 - CVs kept for ever. Set a date and delete them.
 - Photos, age or family on the profile: leave them out where the law asks for it, and usually elsewhere too.
+- Candidates ranked by a total. Two people with the same total are good at different things.
+- An empty cell in a comparison read as a bad one. Write “Not known” and offer to ask.
+- A check result shown as passed or failed. It is clear, or somebody has to look at it.
+- Taking an offer back after a check without letting the person answer. Many countries have rules for this: look them up.
 
 ## Often used with it
 

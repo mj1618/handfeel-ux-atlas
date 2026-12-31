@@ -3,7 +3,7 @@
 
 The date stays. Tick planned work that can wait until the new wish fits in.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/work-requests.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/work-requests.md
 Rebuild it with the product's own components. Not tested yet.
 
 A new idea of this atlas, not seen in a product yet. Change requests in the usual tools add cost and days, so the plan only grows and the date slips quietly. Guides on scope tell teams to trade one piece of work for another, but in talk, not on a screen. Here the trade is the screen: the wish has a size, and planned work of that size has to be named. It fails where work has no sizes, or where the lead ticks things others need; so work that something depends on cannot be ticked.

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time saved by automations</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  [hidden] { display: none !important; }
+  body { background: var(--surface); }
+  .big { display: grid; grid-template-columns: minmax(240px, 1fr) minmax(0, 2fr); gap: 24px 48px; align-items: end; }
+  .big h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-regular); color: var(--text-muted); } .big__n { margin: 4px 0 8px; font-size: 40px; line-height: 48px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .big p { margin: 0; text-wrap: pretty; }
+  .months { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; } .mon { display: grid; grid-template-rows: 132px auto auto; gap: 4px; justify-items: center; padding: 8px 2px 6px; border: 0; border-radius: var(--r-md); background: none; color: var(--text-muted); font: inherit; font-size: var(--fs-13); line-height: 18px; cursor: pointer; } .mon:hover { background: var(--wash-1); }
+  .mon__c { display: flex; align-items: flex-end; width: 100%; max-width: 56px; height: 100%; border-bottom: 1px solid var(--line-field); } .mon__c i { display: block; width: 100%; border-radius: 3px 3px 0 0; background: color-mix(in oklab, var(--c1) 45%, var(--surface)); transition: height var(--dur-3) var(--ease-out); } .mon[aria-pressed="true"] { color: var(--text); background: var(--wash-accent); } .mon[aria-pressed="true"] i { background: var(--c1); } .mon b { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; color: var(--text); }
+  .t td { vertical-align: middle; } .t .ui-two small { white-space: normal; } .t .col-v { width: 236px; } .t .col-s { width: 26%; }
+  .val { display: flex; align-items: center; gap: 8px; } .val .ui-input { width: 92px; flex: none; } .val span { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .val__e { margin: 4px 0 0; color: var(--bad); font-size: var(--fs-13); line-height: 18px; }
+  .sum { display: grid; gap: 6px; justify-items: end; } .sum b { font-weight: var(--fw-medium); } .share { width: 100%; height: 4px; border-radius: 2px; background: var(--surface-2); } .share i { display: block; height: 100%; border-radius: 2px; background: var(--c1); transition: width var(--dur-3) var(--ease-out); }
+  .foot { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  @container ui-table (max-width: 640px) { .t.ui-table--reflow tbody tr { grid-template-columns: minmax(0, 1fr) auto; padding: 14px 2px; } .t.ui-table--reflow [data-m="title"] { grid-column: 1; } .t.ui-table--reflow [data-m="end"] { grid-column: 2; grid-row: 1; width: 96px; } .t.ui-table--reflow [data-m="meta"] { grid-column: 1 / -1; grid-row: 2; margin-top: 8px; } }
+  @media (max-width: 860px) { .big { grid-template-columns: minmax(0, 1fr); } .months { gap: 4px; } .mon { grid-template-rows: 96px auto auto; } .big__n { font-size: 32px; line-height: 40px; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead">
+    <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#automations">Automations</a></li></ol></nav>
+    <div class="ui-pagehead__title"><h1>What automations save</h1></div>
+    <div class="ui-pagehead__actions"><button class="ui-btn" id="add" data-ui-dialog="new"><i data-ui-icon="plus"></i>Add a measure</button></div>
+  </header>
+  <div class="ui-tabs" role="tablist" aria-label="Measure" id="tabs"></div>
+  <div id="all"><div id="panel" class="ui-stack ui-stack--lg">
+    <section class="big" aria-label="Total"><div><h2 id="big-t"></h2><p class="big__n" id="big-n" role="status"></p><p class="ui-muted" id="big-c"></p></div><div class="months" id="months" role="group" aria-label="Month"></div></section>
+    <div class="ui-tablewrap"><table class="ui-table ui-table--reflow t"><thead><tr><th scope="col">Automation</th><th scope="col" class="col-v" id="th-v">One run saves</th><th scope="col" class="is-num">Runs</th><th scope="col" class="is-num col-s">Saved</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <p class="foot">An estimate from you, times the runs that did their work. Failed runs do not count. A new number counts for all months.</p>
+  </div></div>
+  <div id="none" hidden><div class="ui-empty"><i data-ui-art="calendar"></i><h3>No runs to count yet</h3><p>Once an automation has run, say here what one run saves. The total then grows by itself.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="go">See automations</button></div></div></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="new" aria-labelledby="new-t"><button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="new-t">Add a measure</h2></div>
+  <form class="ui-dialog__body ui-stack" id="form">
+    <div class="ui-field"><label class="ui-label" for="m-name">What is saved</label><input class="ui-input" id="m-name" placeholder="Paper" autocomplete="off" autofocus><p class="ui-error" id="m-e" hidden><i data-ui-icon="alert sm"></i><span>Give it a name</span></p></div>
+    <div class="ui-field"><span class="ui-label" id="m-k">Counted in</span><span class="ui-segment" role="group" aria-labelledby="m-k" id="m-kind" style="justify-self:start"><button type="button" aria-pressed="true" data-value="unit">A number</button><button type="button" aria-pressed="false" data-value="money">Money</button><button type="button" aria-pressed="false" data-value="time">Time</button></span></div>
+    <div class="ui-field" id="m-unit-f"><label class="ui-label" for="m-unit">Unit</label><input class="ui-input" id="m-unit" placeholder="sheets" autocomplete="off"></div>
+  </form>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" form="form">Add measure</button></div>
+</dialog>
+<script>
+/* Larkfield Supplies, an invented office supplier with an online shop, as in the other options. Monday 28 December. */
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { escape: esc } = ui, n = (x) => Math.round(x).toLocaleString('en-AU');
+  const MON = ['July', 'August', 'September', 'October', 'November', 'December'];
+  /* runs that did their work, by month; what one of them is */
+  const AUTO = [
+    { id: 'invoice', name: 'Invoice for new orders', when: 'Makes an invoice and emails it', one: 'order', runs: [262, 281, 298, 334, 371, 366], failed: 12 },
+    { id: 'ship', name: 'Shipping text', when: 'Texts the tracking link', one: 'order', runs: [255, 276, 291, 329, 362, 377], failed: 1 },
+    { id: 'remind', name: 'Payment reminder', when: 'Emails invoices that are 7 days late', one: 'email', runs: [84, 91, 77, 102, 118, 131], failed: 0 },
+    { id: 'review', name: 'Review request', when: 'Asks for a review 10 days after delivery', one: 'email', runs: [188, 196, 203, 219, 236, 231], failed: 0 },
+    { id: 'stock', name: 'Low stock list', when: 'Sends Marcus what to reorder', one: 'list', runs: [23, 21, 22, 22, 21, 19], failed: 0 },
+    { id: 'sales', name: 'Weekly sales summary', when: 'Emails the team every Monday', one: 'summary', runs: [4, 5, 4, 4, 5, 4], failed: 0 },
+    { id: 'quote', name: 'Quote follow-up', when: 'Asks if there are questions after 3 days', one: 'email', runs: [71, 80, 88, 93, 104, 97], failed: 0 },
+  ];
+  let list, at, now, M;
+  const kinds = {
+    time: { show: (m) => { const h = Math.floor(m / 60), r = Math.round(m % 60); return h ? `${n(h)} h${r ? ` ${r} min` : ''}` : `${r} min`; }, short: (m) => (m >= 60 ? `${n(m / 60)} h` : `${Math.round(m)} min`), field: (v) => { const h = Math.floor(v / 60); return v < 1 ? `${Math.round(v * 60)} s` : v >= 60 ? `${+(v / 60).toFixed(2)} h` : `${+v.toFixed(1)} min`; }, hint: 'Write it like 5 min or 1.5 h', ph: '5 min',
+      read(t) { t = t.toLowerCase().trim(); let m = t.match(/^(\d+(?:[.,]\d+)?)\s*(s|sec|seconds?|m|min|mins|minutes?|h|hrs?|hours?)?$/); if (m) return parseFloat(m[1].replace(',', '.')) * (/^h/.test(m[2] || '') ? 60 : /^s/.test(m[2] || '') ? 1 / 60 : 1); m = t.match(/^(\d+)\s*(?:h|:)\s*(\d{1,2})\s*(?:m|min)?$/); return m ? +m[1] * 60 + +m[2] : NaN; } },
+    money: { show: (v) => ui.money(v), short: (v) => `$${n(v)}`, field: (v) => ui.money(v), hint: 'Write an amount, like 1.50', ph: '$1.50', read: (t) => { t = t.replace(/[$,\s]/g, ''); return /^\d*\.?\d+$/.test(t) ? +t : NaN; } },
+    unit: { show: (v, u) => `${n(v)} ${u}`, short: (v) => n(v), field: (v, u) => `${+v.toFixed(2)}`, hint: 'Write a number, like 2', ph: '2', read: (t) => { t = t.replace(/[,\s]/g, ''); return /^\d*\.?\d+$/.test(t) ? +t : NaN; } },
+  };
+  const K = () => kinds[M().kind], total = (m) => AUTO.reduce((s, a) => s + (M().v[a.id] || 0) * a.runs[m], 0);
+  function top() {
+    const t = total(now), before = now ? total(now - 1) : 0, set = AUTO.filter((a) => M().v[a.id] != null).length, m = M();
+    $('#big-t').textContent = `${m.name} saved in ${MON[now]}${now === 5 ? ' so far' : ''}`; $('#big-n').textContent = set ? K().show(t, m.unit) : 'Nothing entered yet';
+    $('#big-c').textContent = !set ? `${n(AUTO.reduce((s, a) => s + a.runs[now], 0))} runs are counted already. Say below what one of them saves.` : `${m.kind === 'time' && t >= 480 ? `About ${n(t / 480)} working days of 8 hours. ` : ''}${now ? `${K().show(before, m.unit)} in ${MON[now - 1]}.` : 'Counting began in July.'}`;
+    const max = Math.max(...MON.map((_, i) => total(i)), 1);
+    if (!$('.mon')) $('#months').innerHTML = MON.map((x, i) => `<button class="mon" data-m="${i}"><span class="mon__c"><i style="height:0"></i></span><b></b><span>${x.slice(0, 3)}</span></button>`).join('');
+    $$('.mon').forEach((b, i) => { const v = total(i); b.setAttribute('aria-pressed', i === now); b.setAttribute('aria-label', `${MON[i]}, ${set ? K().show(v, m.unit) : 'nothing entered'}`); $('i', b).style.height = `${v / max * 100}%`; $('b', b).textContent = set ? K().short(v) : ''; });
+  }
+  const sums = () => { const m = M(), big = Math.max(...AUTO.map((a) => (m.v[a.id] || 0) * a.runs[now]), 1); AUTO.forEach((a) => { const tr = $(`tr[data-id="${a.id}"]`), v = m.v[a.id], s = v * a.runs[now]; $('[data-sum]', tr).innerHTML = v == null ? '<span class="ui-muted">Not counted</span>' : `<span class="sum"><b class="ui-num">${K().show(s, m.unit)}</b><span class="share"><i style="width:${s / big * 100}%"></i></span></span>`; $('[data-runs]', tr).textContent = n(a.runs[now]); $('[data-fail]', tr).hidden = now !== 5 || !a.failed; }); };
+  function rows() {
+    const m = M(), l = [...AUTO].sort((a, b) => (m.v[b.id] || 0) * b.runs[now] - (m.v[a.id] || 0) * a.runs[now] || b.runs[now] - a.runs[now]); $('#th-v').textContent = m.kind === 'unit' ? `One run saves, in ${m.unit}` : 'One run saves';
+    $('#rows').innerHTML = l.map((a) => `<tr data-id="${a.id}"><td data-m="title"><span class="ui-two ui-two--wrap"><span>${a.name}</span><small>${a.when}</small></span></td><td class="col-v" data-m="meta"><span class="val"><input class="ui-input" data-v="${a.id}" aria-label="${esc(a.name)}: one ${a.one} saves" autocomplete="off" placeholder="${K().ph}" value="${m.v[a.id] == null ? '' : K().field(m.v[a.id])}"><span>for each ${a.one}</span></span><p class="val__e" hidden></p></td><td class="is-num"><span class="ui-two" style="justify-items:end"><span data-runs></span><small data-fail>${a.failed} failed, left out</small></span></td><td class="is-num col-s" data-m="end" data-sum></td></tr>`).join(''); sums();
+  }
+  function tabs() { $('#tabs').innerHTML = list.map((m, i) => `<button class="ui-tab" role="tab" aria-controls="panel" data-value="${i}" aria-selected="${i === at}">${esc(m.name)}</button>`).join(''); }
+  const draw = () => { top(); rows(); };
+  /* counts at every key as far as it can be read; the wording is tidied and faults are named on leaving the field */
+  function take(el, end) {
+    const id = el.dataset.v, m = M(), t = el.value.trim(), v = t ? K().read(t) : null, bad = Number.isNaN(v), e = el.closest('td').querySelector('.val__e');
+    if (!bad) { m.v[id] = v ?? undefined; el.removeAttribute('aria-invalid'); e.hidden = true; top(); sums(); }
+    if (end && bad) { el.setAttribute('aria-invalid', 'true'); e.textContent = K().hint; e.hidden = false; } if (end && !bad && v != null && el.value !== K().field(v, m.unit)) ui.write(el, K().field(v, m.unit));
+  }
+  $('#rows').addEventListener('input', (e) => { if (e.target.dataset.v) take(e.target); });
+  $('#rows').addEventListener('change', (e) => { if (e.target.dataset.v) take(e.target, true); });
+  $('#rows').addEventListener('keydown', (e) => { if (e.key !== 'Enter' || !e.target.dataset.v) return; const l = $$('[data-v]'); take(e.target, true); if (e.target.getAttribute('aria-invalid') !== 'true') l[l.indexOf(e.target) + 1]?.focus(); });
+  $('#months').onclick = (e) => { const b = e.target.closest('[data-m]'); if (b) { now = +b.dataset.m; top(); sums(); } };
+  $('#tabs').addEventListener('ui:change', (e) => { const i = +e.detail.value; if (i !== at) { at = i; draw(); } });
+  $('#m-kind').addEventListener('ui:change', (e) => { $('#m-unit-f').hidden = e.detail.value !== 'unit'; });
+  $('#new').addEventListener('ui:open', () => { $('#m-name').value = $('#m-unit').value = ''; $('#m-e').hidden = true; $('#m-name').removeAttribute('aria-invalid'); });
+  $('#form').onsubmit = (e) => { e.preventDefault(); const name = $('#m-name').value.trim(); if (!name) { $('#m-e').hidden = false; $('#m-name').setAttribute('aria-invalid', 'true'); return $('#m-name').focus(); } list.push({ name, kind: $('#m-kind [aria-pressed="true"]').dataset.value, unit: $('#m-unit').value.trim() || 'pieces', v: {} }); at = list.length - 1; ui.close('new'); tabs(); draw(); setTimeout(() => $('[data-v]').focus(), 60); };
+  $('#go').onclick = () => ui.toast('Opens the list of automations', { kind: 'info' });
+  document.addEventListener('ui:state', () => {
+    const s = ui.state; now = 5; at = s === 'own-measure' ? 1 : 0; M = () => list[at];
+    list = [{ name: 'Time', kind: 'time', v: s === 'nothing-entered' ? {} : { invoice: 6, ship: 2, remind: 4, review: 1.5, stock: 15, sales: 45 } }, { name: 'Postage', kind: 'money', v: s === 'nothing-entered' ? {} : { invoice: 1.7, remind: 1.7 } }];
+    if (s === 'one-month') now = 2;
+    $('#all').hidden = $('#tabs').hidden = $('#add').hidden = s === 'no-runs'; $('#none').hidden = s !== 'no-runs'; tabs(); draw();
+    if (s === 'cannot-read') queueMicrotask(() => { const i = $('[data-v="ship"]'); i.value = 'a while'; take(i, true); });
+  });
+})();
+</script>
+</body>
+</html>

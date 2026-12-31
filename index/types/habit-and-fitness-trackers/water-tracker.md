@@ -3,7 +3,7 @@
 
 Press the glass, mug or bottle you drank and the big glass fills to your goal.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One daily amount made of a few usual portions: water, steps by hand, cigarettes less.

@@ -3,7 +3,7 @@
 
 Everybody on the mailing list in a table, with who gets mail and who does not as tabs.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/subscriber-lists.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/subscriber-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Newsletters and offers of any business: who gets them, and may they?

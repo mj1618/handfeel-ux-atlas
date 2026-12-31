@@ -460,21 +460,21 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Shareable result sticker `result-sticker` | element | 28 | built | `year-in-review` | 1 of 1 | Cut-out figures to lay over your own photo |
 | Transcription settings and speaker names `transcription-settings-and-speaker-names` | component | 28 | built | `transcription` | 3 of 3 | Language spoken, and who said what, to correct |
 | Online event venue `virtual-event-lobby` | screen | 28 | built | `online-events` | 5 of 6 | Find sessions, stands and people of an online event |
-| Apology message `apology-email` | page | 27 | mapped |  | 0 of 0 | Own a mistake and say what happens now |
+| Apology message `apology-email` | page | 27 | built | `transactional-emails` | 1 of 1 | Own a mistake and say what happens now |
 | Look and contents of a book `book-reader-controls` | component | 27 | reviewed | `settings-pages-on-eink` | 0 of 2 | Letters, colours, chapters and time left |
 | Bookshelf `bookshelf` | screen | 27 | built | `book-and-film-lists` | 3 of 7 | Your books by cover or list |
-| Breakout rooms `breakout-rooms` | component | 27 | mapped |  | 0 of 3 | Split a call into small groups and bring them back |
+| Breakout rooms `breakout-rooms` | component | 27 | built | `meeting-controls` | 1 of 3 | Split a call into small groups and bring them back |
 | Clipboard history `clipboard-history` | component | 27 | built | `copy-and-paste` | 4 of 4 | Paste something copied earlier |
 | Code exercise with tests `code-exercise` | screen | 27 | reviewed | `lesson-pages` | 1 of 2 | Write code and see which checks pass |
-| Fact check under a post `community-notes` | component | 27 | mapped |  | 0 of 2 | Add context or a check to a claim |
+| Fact check under a post `community-notes` | component | 27 | built | `social-posts` | 1 of 2 | Add context or a check to a claim |
 | Credits and thanks `contributor-credits` | section | 27 | built | `article-parts` | 1 of 2 | Name everyone who had a part |
 | Cooking mode `cooking-mode` | screen | 27 | built | `recipe-pages` | 1 of 4 | One step at a time with timers, for messy hands |
-| Course finished screen `course-complete-screen` | screen | 27 | mapped |  | 0 of 2 | Close the course: result, certificate, what next |
+| Course finished screen `course-complete-screen` | screen | 27 | built | `course-home-pages` | 1 of 2 | Close the course: result, certificate, what next |
 | Bundle of documents `document-pack` | flow | 27 | built | `data-rooms` | 1 of 1 | Put several papers in one numbered file |
 | Hint, then solution `hint-and-solution` | component | 27 | built | `practice-exercises` | 1 of 2 | Help in small steps before giving it away |
-| Teacher page `instructor-page` | page | 27 | mapped |  | 0 of 0 | Who teaches, what and how well |
+| Teacher page `instructor-page` | page | 27 | built | `staff-profile-pages` | 1 of 1 | Who teaches, what and how well |
 | Email you can act in `interactive-email` | component | 27 | reviewed | `transactional-emails` `ratings` | 2 of 3 | Answer, rate or pick without leaving the mail |
-| Video with questions or choices `interactive-video` | component | 27 | mapped |  | 0 of 2 | Stop, answer or choose the way |
+| Video with questions or choices `interactive-video` | component | 27 | built | `lesson-pages` | 1 of 2 | Stop, answer or choose the way |
 | Journal `journal` | screen | 27 | built | `journals` | 5 of 5 | Write a dated entry, helped by a question |
 | Let someone else handle your mail `mail-delegation` | screen | 27 | built | `connected-app-access` | 1 of 3 | An assistant reads and answers in your name |
 | Match the pairs `matching-question` | component | 27 | built | `practice-exercises` | 1 of 3 | Join things that belong together |
@@ -492,31 +492,31 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | WordArt `word-art` | component | 27 | built | `text-on-photos` | 1 of 3 | Ready shaped and styled lettering for a title in a document or slide |
 | Artwork or exhibition page `artwork-page` | page | 26 | built | `encyclopedia-pages` | 4 of 4 | Look closely at a work and read about it |
 | Audiobook player `audiobook-player` | screen | 26 | built | `music-podcast-players` | 1 of 1 | Long listening with chapters and places kept |
-| Message by email and chat in one thread `bridge-chat-email` | component | 26 | mapped |  | 0 of 2 | One talk, whatever channel each person uses |
-| End of call screen `call-end-feedback` | screen | 26 | mapped |  | 0 of 2 | Rate the call, rejoin, or open the notes |
+| Message by email and chat in one thread `bridge-chat-email` | component | 26 | built | `message-threads` | 1 of 2 | One talk, whatever channel each person uses |
+| End of call screen `call-end-feedback` | screen | 26 | built | `call-screens` | 1 of 2 | Rate the call, rejoin, or open the notes |
 | Call with hidden numbers `call-with-hidden-numbers` | component | 26 | built | `private-messaging` | 2 of 4 | Two strangers in one order can ring each other without either seeing the real number |
-| Mini app inside a message `chat-apps-in-message` | component | 26 | mapped |  | 0 of 2 | Play, vote or order together inside the conversation |
-| Chat theme and background `chat-theme` | component | 26 | mapped |  | 0 of 3 | Give one talk or room its own colours and picture behind the messages |
+| Mini app inside a message `chat-apps-in-message` | component | 26 | built | `message-kinds` | 1 of 2 | Play, vote or order together inside the conversation |
+| Chat theme and background `chat-theme` | component | 26 | built | `conversation-tools` | 1 of 4 | Give one talk or room its own colours and picture behind the messages |
 | Cite this page `cite-this` | component | 26 | built | `article-parts` | 1 of 2 | Give the source in the form people need |
 | Clause or text block library `clause-library` | screen | 26 | built | `contracts` | 1 of 4 | Take approved passages into a document |
-| Community page and sidebar editor `community-page-editor` | screen | 26 | mapped |  | 0 of 2 | Lets the people who run a community choose its picture, colours, rules box and side blocks |
+| Community page and sidebar editor `community-page-editor` | screen | 26 | built | `community-groups` | 1 of 3 | Lets the people who run a community choose its picture, colours, rules box and side blocks |
 | Contact key check `contact-key-check` | flow | 26 | built | `private-messaging` | 2 of 2 | Compare codes to be sure who you talk to |
 | Convert text to table `convert-text-to-table` | component | 26 | built | `copy-and-paste` | 1 of 1 | Turn separated lines into a table, or a table back into text |
 | Data room `data-room` | screen | 26 | built | `data-rooms` | 5 of 6 | Many confidential papers for a deal, with rights and log |
 | Date mention in text `date-mention` | component | 26 | built | `live-values-in-documents` | 2 of 3 | Type a date in a note and it becomes a chip that reads as today or tomorrow when the day is near |
 | Digital magazine or newspaper `digital-magazine` | screen | 26 | built | `magazine-and-member-websites` | 1 of 2 | An issue with pages, as printed |
-| Make a card deck `flashcard-maker` | flow | 26 | mapped |  | 0 of 3 | Turn notes into cards |
+| Make a card deck `flashcard-maker` | flow | 26 | built | `quiz-builders` | 1 of 4 | Turn notes into cards |
 | Lesson planner `lesson-planner` | screen | 26 | built | `course-builders` | 1 of 3 | Plan a lesson with goals, steps and material |
-| Friends on a map `live-location-friends` | screen | 26 | mapped |  | 0 of 4 | See where people who agreed are now |
+| Friends on a map `live-location-friends` | screen | 26 | built | `location-sharing` | 3 of 4 | See where people who agreed are now |
 | Notes with live values `living-document` | component | 26 | built | `live-values-in-documents` | 2 of 3 | Sums, places and times inside a text stay up to date |
-| Floating reactions `meeting-reactions` | component | 26 | mapped |  | 0 of 0 | React in a call without interrupting |
+| Floating reactions `meeting-reactions` | component | 26 | built | `meeting-controls` | 1 of 1 | React in a call without interrupting |
 | Memories `memories` | component | 26 | built | `journals` | 2 of 2 | Bring back what happened on this day years ago |
 | Message the moderators `message-the-moderators` | component | 26 | built | `moderator-tools` | 2 of 3 | One shared inbox between a member and the whole team of a community |
 | Moderator action log `moderator-action-log` | screen | 26 | built | `moderator-tools` | 2 of 2 | Lists who of the team removed, closed or blocked what, and when |
 | Text beside its questions `passage-beside-questions` | layout | 26 | built | `practice-exercises` | 1 of 3 | A long text stays on one side while its questions change on the other |
-| Birthday or anniversary message `personal-greeting-email` | page | 26 | mapped |  | 0 of 0 | A friendly mark of a date |
+| Birthday or anniversary message `personal-greeting-email` | page | 26 | built | `marketing-emails` | 1 of 1 | A friendly mark of a date |
 | Photo essay `photo-essay` | page | 26 | reviewed | `article-pages` | 1 of 2 | Tell a story mainly in pictures |
-| Topic label on a post `post-topic-label` | component | 26 | mapped |  | 0 of 2 | Marks a post with a label from the list of the community, to sort and filter by |
+| Topic label on a post `post-topic-label` | component | 26 | built | `post-composers` | 1 of 2 | Marks a post with a label from the list of the community, to sort and filter by |
 | Highlights on a profile `profile-highlights` | component | 26 | built | `stories` | 1 of 4 | Keep chosen posts or stories at the top of your page |
 | Highlight to share or keep `quote-share` | component | 26 | built | `article-parts` | 1 of 3 | Mark words and save, quote or post them |
 | Radio `radio-player` | component | 26 | built | `music-podcast-players` | 1 of 3 | Play a live station |
@@ -528,7 +528,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | League table by week `weekly-league` | component | 26 | built | `stacked-lists` | 1 of 1 | Compare with a small group |
 | Written answer with feedback `written-answer-feedback` | component | 26 | built | `quizzes` | 1 of 3 | Long answers get comments on content and language |
 | Open and make archives `zip-archive` | screen | 26 | built | `file-managers` | 1 of 1 | Look into a packed file and take parts out |
-| Course registration `course-registration` | flow | 25 | mapped |  | 0 of 2 | Choose classes that fit together |
+| Course registration `course-registration` | flow | 25 | built | `course-catalogues` | 1 of 2 | Choose classes that fit together |
 | Custom slide show `custom-slide-show` | component | 25 | built | `presentation-editors` | 2 of 2 | Choose and order some slides of a deck for one audience |
 | Present a document as slides `document-as-slides` | screen | 25 | built | `presentation-editors` | 1 of 3 | Shows a written page full screen in parts, one after another, without making a deck |
 | Equation editor `equation-editor` | component | 25 | built | `text-editors` | 1 of 5 | Write formulas properly |
@@ -538,9 +538,9 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | School report `report-card` | page | 25 | built | `parent-portals` | 3 of 3 | Marks and comments of a term |
 | Subpages block `subpages-list-block` | component | 25 | built | `live-values-in-documents` | 1 of 3 | A block in a page that lists the pages under it and stays up to date by itself |
 | Term base beside the text `term-base` | component | 25 | built | `translation-memory` | 3 of 3 | Shows agreed, untranslatable and forbidden terms found in the text at hand |
-| Account standing `account-standing-page` | page | 24 | mapped |  | 0 of 2 | Shows a member their strikes, limits now in force, when they end and how to object |
+| Account standing `account-standing-page` | page | 24 | built | `content-moderation` | 1 of 3 | Shows a member their strikes, limits now in force, when they end and how to object |
 | Calls outside opening hours `calls-outside-hours` | component | 24 | built | `call-centre` | 1 of 2 | Says where calls go when closed: a message, voicemail, another number or the person on duty |
-| Introduce yourself `community-introductions` | flow | 24 | mapped |  | 0 of 0 | Help new members say hello and meet others |
+| Introduce yourself `community-introductions` | flow | 24 | built | `community-groups` | 1 of 1 | Help new members say hello and meet others |
 | Cross-reference `cross-reference-picker` | component | 24 | built | `live-values-in-documents` | 1 of 4 | Point to a heading, figure or note by number, kept right when things move |
 | Hidden email address maker `hidden-email-address` | component | 24 | built | `private-messaging` | 2 of 2 | Give a site a throw-away address that forwards to you |
 | Interview `interview-page` | page | 24 | reviewed | `case-study-pages` | 1 of 3 | Questions and answers of one talk |
@@ -554,7 +554,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Parental rating and content warnings `parental-rating-and-content-warnings` | component | 24 | built | `video-pages` | 1 of 2 | What a title contains |
 | Personal spelling dictionary `personal-spelling-dictionary` | component | 24 | built | `writing-help` | 1 of 7 | Look after your own list of words that spelling should accept or always flag |
 | Remote control request `remote-control-request` | component | 24 | built | `support-access` | 1 of 1 | Let another person use your mouse and keys |
-| Text messages: stop and start by reply `sms-opt-back-in` | flow | 24 | mapped |  | 0 of 1 | Someone who stopped texts gets them again by replying with a set word such as START |
+| Text messages: stop and start by reply `sms-opt-back-in` | flow | 24 | built | `subscriber-lists` | 1 of 1 | Someone who stopped texts gets them again by replying with a set word such as START |
 | Sort into groups `sort-into-groups` | component | 24 | built | `practice-exercises` | 1 of 3 | Put each item in the right box |
 | SOS button `sos-button` | screen | 24 | built | `buttons` | 1 of 7 | Call for help and tell trusted people where you are |
 | Speech bubble `speech-bubble` | component | 24 | mapped |  | 0 of 0 | Text in a balloon with a face beside it |

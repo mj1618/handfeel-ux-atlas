@@ -3,7 +3,7 @@
 
 Text a link to a caller. One press on their phone shows you where they are, once.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/location-sharing.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/location-sharing.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Breakdowns, repairs, deliveries and help lines
@@ -80,5 +80,5 @@ One side at a time, with a switch between you and the phone of the caller.
 - [Live location for a set time](https://mj1618.github.io/handfeel-ux-atlas/index/types/location-sharing/live-location-for-a-set-time.md): Choose 15 minutes, 1 hour or 8 hours. The other person sees you move until then.
 - [Address and place fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md): Let someone give a correct address with little typing.
 - [Call centre tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre.md): Take one call after another: say when you are ready, get help, pass a call on, and send calls somewhere when closed.
-- [Job sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets.md): Do a job on site or in the workshop, write down what was done, and have it signed off.
+- [Job sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets.md): Take a job on site or in the workshop, do it, write down what was done, and have it signed off.
 - Alternative to [Location in a message](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-kinds/location-in-a-message.md) in Special messages in a chat: Send a map with one place, or let the other person see you move for a set time.

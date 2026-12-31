@@ -4,7 +4,7 @@
 Register, ask for a time or medicine, and be ready before the visit.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-10 options, most useful first. Usefulness 45 of 100, which is how likely a normal product needs this. Also called: new patient form, patient intake, admission form, demographics form, patient registration form, book an appointment, appointment request, refill request, prescription refill, repeat prescription order, refill reminder and pharmacy order, renewal, telehealth visit, telehealth call, telemedicine, telemed, video consultation, online consultation page, virtual waiting room, consent form, waiver, release form, research consent, informed consent, e-consent, consent for research study, online consultation, contact your surgery, ask a doctor online, e-consult.
+11 options, most useful first. Usefulness 45 of 100, which is how likely a normal product needs this. Also called: new patient form, patient intake, admission form, demographics form, patient registration form, book an appointment, appointment request, refill request, prescription refill, repeat prescription order, refill reminder and pharmacy order, renewal, telehealth visit, telehealth call, telemedicine, telemed, video consultation, online consultation page, virtual waiting room, consent form, waiver, release form, research consent, informed consent, e-consent, consent for research study, online consultation, contact your surgery, ask a doctor online, e-consult, online pharmacy questionnaire, medical questionnaire checkout, online treatment, online prescription, telehealth checkout, eligibility quiz, suitability quiz, prescriber review, treatment consultation form.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -19,6 +19,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a clinician answers many repeat requests a day: **Approve repeat prescriptions in a batch** (`approve-repeats`). The ones within limits go in one press, the others say why they need a look.
 - If a clinician sees patients by video and writes notes: **Video visit with notes beside** (`video-visit-with-notes`). Patient, record and note are in one window.
 - If the decision is serious or hard to understand: **Consent with questions to check** (`consent-with-questions`). Short pages with a question each show what was not clear before anybody signs.
+- If you sell a treatment that needs a prescription, without a visit: **Order a treatment by questionnaire** (`treatment-by-questionnaire`). A prescriber decides on the answers, and people pay only after a yes. Not tested yet.
 
 ## Compare
 
@@ -33,6 +34,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Video visit: device check and waiting room | Patient | Check, wait, call | 1 minute, then waiting | Call opens by itself | Made for it | High: video |
 | Approve repeat prescriptions in a batch | Doctor | Two piles: look, within limits | Very fast | Sent to the pharmacy | Fair, rows stack | High: rules |
 | Video visit with notes beside | Clinician | Call left, note right | As long as the visit | Note signed, advice sent | Fair, call above note | High: video |
+| Order a treatment by questionnaire | Patients, at home | Quick check, questions, delivery | About five minutes | A prescriber decides the same day | Good, one column | High: prescribers and rules |
 | Consent with questions to check | Patient | One idea per page | 4 to 8 minutes | Gaps go to the doctor | Made for it | Medium |
 
 ## Options
@@ -82,7 +84,12 @@ Requests within your limits go in one press. The others say why they need a look
 The patient on the left, your note, the record and messages on the right. Best for: Clinicians who see patients by video and write during the call. Avoid when: Group sessions, or visits where nothing is written down.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/video-visit-with-notes.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-forms/previews/video-visit-with-notes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-forms/previews/video-visit-with-notes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-forms/video-visit-with-notes.html)
 
-### 10. Consent with questions to check (`consent-with-questions`)
+### 10. Order a treatment by questionnaire (`treatment-by-questionnaire`)
+
+Health questions, delivery, then a prescriber says yes, asks more, or refuses with a reason. Best for: Online pharmacies and clinics that treat a few well-known problems without a visit. Avoid when: The medicine needs an examination or a blood test first, or people already have the prescription.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/treatment-by-questionnaire.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-forms/previews/treatment-by-questionnaire.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-forms/previews/treatment-by-questionnaire-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-forms/treatment-by-questionnaire.html)
+
+### 11. Consent with questions to check (`consent-with-questions`)
 
 One idea per page, then a question. What was not clear goes to the doctor. Best for: Research studies, operations and decisions with serious risks. Avoid when: Small, usual treatments: one page with a signature is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/consent-with-questions.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-forms/previews/consent-with-questions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-forms/previews/consent-with-questions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-forms/consent-with-questions.html)

@@ -3,7 +3,7 @@
 
 Your contact hears when you arrive, and gets your place only if you do not answer.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/location-sharing.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/location-sharing.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The way home at night, people who work alone, young people on the way
@@ -79,3 +79,4 @@ The form first, what the contact sees below it. While it runs the buttons are as
 - [Share arrival time (ETA)](https://mj1618.github.io/handfeel-ux-atlas/index/types/location-sharing/share-arrival-time.md): Friends see when you arrive, in large figures, and where you are on the way.
 - [Live location for a set time](https://mj1618.github.io/handfeel-ux-atlas/index/types/location-sharing/live-location-for-a-set-time.md): Choose 15 minutes, 1 hour or 8 hours. The other person sees you move until then.
 - [Team check-ins](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-check-ins.md): Everybody says what is done, next and stuck, and on which days they are in the office.
+- Alternative to [Family locator: list and map](https://mj1618.github.io/handfeel-ux-atlas/index/types/location-sharing/family-on-one-map.md): Everybody in a list with place, last seen and battery; press one and the map goes there.

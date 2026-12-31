@@ -3,7 +3,7 @@
 
 Type your suburb and read yes or no, what coming out costs and the next free times.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Firms with a fixed area and planned small jobs
@@ -76,4 +76,4 @@ Field, answer and times first, the map after them.
 - [Tradesperson website with urgent call first](https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites/urgent-call-first-site.md): The first screen says when somebody can be there and shows the number as one large button.
 - [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md): Show where things are, and let someone choose, plan or compare by place.
 - [Request a quote page](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/request-a-quote-page.md) in Small business website pages: Two questions and a photo. It says the usual cost and by when you get a price.
-- Alternative to [Garage website with number plate first](https://mj1618.github.io/handfeel-ux-atlas/index/types/garage-and-car-dealer-websites/number-plate-first.md) in Garage and car dealer websites: Type your number plate and see fixed prices for your own car. Tick jobs and book a day.
+- Alternative to [Garage website with number plate first](https://mj1618.github.io/handfeel-ux-atlas/index/types/garage-and-car-dealer-websites/number-plate-first.md) in Garage, car dealer and car maker websites: Type your number plate and see fixed prices for your own car. Tick jobs and book a day.

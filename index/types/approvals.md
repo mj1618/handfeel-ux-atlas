@@ -3,8 +3,8 @@
 
 Let someone say yes, no or ask a question, and know what happens next.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: approvals/in-a-set-order, approvals/waiting-for-approval-banner, approvals/any-order-together, approvals/hand-it-on.
-12 options, most useful first. Usefulness 62 of 100, which is how likely a normal product needs this. Also called: approval workflow, request approval, sign-off, approval inbox, review request, approve or reject, approval chain, approval matrix, proofing, deemed approval, delegation of authority, recurring approvals, approve by exception, variance review, access review, pending approval banner, waiting for sign-off, awaiting approval, pending approval, remind approver, withdraw request, sequential approval, serial approval, multi-step approval, approval order, approval sequence, parallel approval, approve in any order, all must approve, any one can approve, approval quorum, approval step, reassign approval, forward approval, pass on approval, delegate approval, add an approver, change approver, ask for a second opinion.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: approvals/in-a-set-order, approvals/waiting-for-approval-banner, approvals/any-order-together, approvals/hand-it-on, approvals/set-up-the-rounds.
+13 options, most useful first. Usefulness 62 of 100, which is how likely a normal product needs this. Also called: approval workflow, request approval, sign-off, approval inbox, review request, approve or reject, approval chain, approval matrix, proofing, deemed approval, delegation of authority, recurring approvals, approve by exception, variance review, access review, pending approval banner, waiting for sign-off, awaiting approval, pending approval, remind approver, withdraw request, sequential approval, serial approval, multi-step approval, approval order, approval sequence, parallel approval, approve in any order, all must approve, any one can approve, approval quorum, approval step, reassign approval, forward approval, pass on approval, delegate approval, add an approver, change approver, ask for a second opinion, multi-stage review, review workflow, review rounds, review stages, judging rounds, score form, grant review, submission review.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -21,6 +21,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If work must go on when nobody answers: **Default on no response** (`silence-means`). Everybody knows beforehand what happens and when. Only for things that can be changed.
 - If many small steps belong together: **Approve a whole plan** (`yes-to-the-whole-plan`). One yes replaces seven, and the final steps can still ask again.
 - If the person who was asked is not the right one, or wants to hear somebody first: **Pass on an approval** (`hand-it-on`). Handing over, asking first and adding one more are three different things, and it shows who acts next.
+- If many offers or applications pass several rounds, and each round asks something else: **Set up the rounds of review** (`set-up-the-rounds`). You build the rounds: people, vote or score form, and what it takes to go on.
 
 ## Compare
 
@@ -35,6 +36,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Pass on an approval | A request with the wrong person | The approver, then somebody else | Half a minute to pass on | Passed round and nobody decides | Very good, choices stacked | Medium: rights, returns, record |
 | Changes since last approval | Repeats: bills, subscriptions, access | The approver | Seconds; longer if something changed | Slow rise over many months | Good, one card at a time | High: keeps and compares every yes |
 | Approval thresholds | Rules by amount | An administrator, rarely | None below the limit | Purchases split to stay under | Works, example below the fold | Medium |
+| Set up the rounds of review | Many offers, fewer each round | The organiser, then each reviewer | Seconds to vote, minutes to score | Rounds changed after answers | Answering good, building long | High: form builder and preview |
 | Approve with conditions | Open price or date | The approver, once | A minute, no second round | Conditions nobody can check | Good, button below the fold | High: checks facts by itself |
 | Default on no response | Small, reversible choices | The asker sets the default | None if the default is right | Something unwanted happens quietly | Very good | Medium: deadlines and reminders |
 | Approve a whole plan | Many linked steps | One approver | A minute for all | A final step slips through | Good, long list | High: running, stopping, undoing |
@@ -86,17 +88,22 @@ A repeat request shows only what differs from the last yes. If nothing does, it 
 Set who must approve up to which amount, and try the limits on an example. Best for: Companies where purchases, bills, discounts or refunds need different people at different amounts. Avoid when: You need the page where somebody answers: this one only sets the rules. Also not if the approver depends on department and supplier: use a decision table. In the test: Clear for a page of rules: an example shows at once who would be asked. It needs an answer page beside it.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/limits-decide-who.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/approvals/previews/limits-decide-who.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/approvals/previews/limits-decide-who-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/approvals/limits-decide-who.html)
 
-### 10. Approve with conditions (`approve-with-conditions`)
+### 10. Set up the rounds of review (`set-up-the-rounds`)
+
+Build the rounds yourself: each has its own people, and a yes or no, a score form, or no review at all. Best for: Offers, applications, entries or articles: many come in, and each round lets fewer through. Avoid when: Every request takes the same way, or two people simply say yes one after the other.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/set-up-the-rounds.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/approvals/previews/set-up-the-rounds.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/approvals/previews/set-up-the-rounds-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/approvals/set-up-the-rounds.html)
+
+### 11. Approve with conditions (`approve-with-conditions`)
 
 New idea, not seen in a product yet. Say “Yes, if”: tick what must be true, and the order goes out by itself once it is. Best for: Requests where the price, a date or a second yes is still open when the approver looks at them. Avoid when: All facts are known, so a plain yes will do, or nothing can be checked by the product. In the test: It says what people mean by "fine, as long as". Afterwards each condition shows whether it is true.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/approve-with-conditions.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/approvals/previews/approve-with-conditions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/approvals/previews/approve-with-conditions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/approvals/approve-with-conditions.html)
 
-### 11. Default on no response (`silence-means`)
+### 12. Default on no response (`silence-means`)
 
 The question says what happens, and when, if nobody answers in time. Best for: Small choices that must not hold up work and can still be changed afterwards: dates, rooms, versions, wording. Avoid when: Money above a small limit, anything final, access rights, or where law wants a person’s yes. In the test: Relaxed for small choices: doing nothing is fine, and the page says exactly what that means.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/silence-means.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/approvals/previews/silence-means.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/approvals/previews/silence-means-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/approvals/silence-means.html)
 
-### 12. Approve a whole plan (`yes-to-the-whole-plan`)
+### 13. Approve a whole plan (`yes-to-the-whole-plan`)
 
 A list of steps gets one yes. Untick what you do not want; final steps are marked. Best for: Work of many linked steps that a person or an assistant prepares: moves, onboarding, campaigns, clean-ups, AI agents. Avoid when: Later steps depend on what earlier ones find out, or a single step needs real thought. In the test: One look, one yes, and the two steps that are final still ask again. Long on a phone, but easy to follow.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/yes-to-the-whole-plan.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/approvals/previews/yes-to-the-whole-plan.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/approvals/previews/yes-to-the-whole-plan-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/approvals/yes-to-the-whole-plan.html)

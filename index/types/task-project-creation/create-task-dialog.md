@@ -3,7 +3,7 @@
 
 A small dialog with a title and a description; person, date and priority are chips below.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/task-project-creation.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/task-project-creation.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Task tools used all day, where a task comes to mind in the middle of other work.
@@ -87,3 +87,4 @@ A sheet from the bottom. The chips wrap. The button fills the rest of the line n
 - [Quick add in plain words](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-create/quick-add-in-plain-words.md) in New button and create menu: Type name, date and person in one line. What was understood is marked.
 - [Quick-add to-do list](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/type-and-tick.md) in Task lists and task pages: Type a task with its date in one line, press Enter, tick it when done.
 - Alternative to [Create task from a message](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-project-creation/create-task-from-a-message.md): Press Make a task on an email or chat message; title and date are filled in from its words.
+- Alternative to [Create in several projects at once](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-project-creation/copy-to-several-places.md): Tick the other projects while you create a task. Each gets its own copy, with its own date if needed.

@@ -3,7 +3,7 @@
 
 Each document lists the places where your words stand. Press one to open it there.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Long texts: contracts, policies, manuals, help pages, reports and transcripts
@@ -97,6 +97,7 @@ Places are full-width rows under the title: heading at the left, page at the rig
 - [Results with preview pane](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages/results-with-preview-pane.md): The list stays at the left; the chosen result is open beside it.
 - [PDF viewer with thumbnails](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/paper-with-pages.md) in File viewers, galleries and players: Pages scroll one under another; small pages, contents and search results sit at the side.
 - Alternative to [Highlighted text](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles/highlighted-text.md) in Text styles and lists: Marks the words that match a search, or what a reader selected to keep.
+- Alternative to [Strength of each match](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages/strength-of-each-match.md): Each result says strong, partly or weak, and which words it has. Weak ones stand apart below.
 
 ## Tested by agents, not by people
 

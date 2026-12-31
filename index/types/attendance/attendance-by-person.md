@@ -3,7 +3,7 @@
 
 One person: a sentence with the pattern, three months to pick, and a calendar with times.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/attendance.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/attendance.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A talk about lateness, a trial period, a reference, or a person checking their own record.

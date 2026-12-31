@@ -3,7 +3,7 @@
   "name": "Pagination and loading more",
   "section": "navigation",
   "job": "Let someone move through a long list and find their place again.",
-  "summary": "Numbered pages, load more, previous and next, infinite scroll, and stepping from record to record.",
+  "summary": "Numbered pages, load more, previous and next, infinite scroll, next record, and the next article that follows.",
   "usefulness": 83,
   "aka": [
     "pager",
@@ -17,7 +17,17 @@
     "keyset pagination",
     "virtual scroll",
     "record navigation",
-    "rows per page"
+    "rows per page",
+    "next article",
+    "infinite articles",
+    "autoload next article",
+    "continuous reading",
+    "up next",
+    "next page recommendations",
+    "overscroll to next",
+    "pull to next",
+    "autoplay next",
+    "read next"
   ],
   "tags": [
     "long lists",
@@ -55,6 +65,11 @@
       "if": "You are unsure",
       "use": "numbered-pages",
       "because": "It works for 30 rows and for 30,000, and is the easiest to get right."
+    },
+    {
+      "if": "People read articles, guides or lessons one after another",
+      "use": "next-article-follows",
+      "because": "The next one is there when this one ends, and a band between them keeps the end clear."
     }
   ],
   "compare": {
@@ -106,6 +121,14 @@
         "All in one list",
         "Nothing moves",
         "Large"
+      ],
+      "next-article-follows": [
+        "No, only the next one",
+        "Address follows the article",
+        "Three at most, then a list",
+        "No, one after another",
+        "Not affected",
+        "Medium: address, Back, end"
       ]
     }
   },
@@ -119,7 +142,8 @@
     "The number of items per batch, always a multiple of the columns",
     "Position in words, as a bar, or both",
     "A row of small pictures between the previous and next record",
-    "Letters A to Z on the rail instead of months, for names"
+    "Letters A to Z on the rail instead of months, for names",
+    "After an article: one next piece, or a choice of three"
   ],
   "pitfalls": [
     "Back from a detail page lands at the top of the list. This is the most common complaint about load more and infinite scroll.",
@@ -132,7 +156,8 @@
     "Select all, when only this page is selected and nobody says so.",
     "A total that is a guess. Write \"More than 10,000\" when you stopped counting.",
     "A failed load that empties the list, or that looks like the end of it.",
-    "Cutting a list into pages that would load quickly as a whole. Up to about 100 plain rows, show them all."
+    "Cutting a list into pages that would load quickly as a whole. Up to about 100 plain rows, show them all.",
+    "A next article that starts without a clear end of the last one. People think it is the same text."
   ],
   "usedIn": [
     "data-tables",
@@ -148,7 +173,8 @@
     "bulk-actions",
     "loading",
     "empty-states",
-    "small-screen-tables"
+    "small-screen-tables",
+    "article-pages"
   ],
   "sources": [
     {
@@ -221,6 +247,30 @@
       "publisher": "Tremor Labs",
       "howUsed": "Seen in the survey: page x of y, range text, and previous and next forms under tables.",
       "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "amp-next-page",
+      "url": "https://amp.dev/documentation/components/amp-next-page/",
+      "publisher": "AMP",
+      "howUsed": "Pages loaded one after another, a separator between documents, a limit on their number and a box with the remaining links. Basis for next-article-follows.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Pull up to next channel interaction",
+      "url": "https://60fps.design/snippets/pull-up-to-next-channel-interaction",
+      "publisher": "60fps.design",
+      "howUsed": "Pulling past the last message with resistance opens the next channel, after a cue that names it.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Infinite scroll search-friendly recommendations",
+      "url": "https://developers.google.com/search/blog/2014/02/infinite-scroll-search-friendly",
+      "publisher": "Google Search Central",
+      "howUsed": "Every piece needs its own address that works alone.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -823,6 +873,121 @@
       "apps": [
         "content",
         "any"
+      ]
+    },
+    {
+      "id": "next-article-follows",
+      "name": "Next article loads by itself",
+      "usefulness": 41,
+      "idea": "At the end of one article the next one follows: below it, after a countdown, or when you pull.",
+      "bestFor": "News, guides, lessons and stories in a clear order, where people came to read and not to look something up.",
+      "avoidWhen": "People come for one answer, compare things, or need the footer. Also for forms and records: nobody wants to land in the next customer by scrolling.",
+      "tradeoffs": {
+        "gains": [
+          "Reading goes on without a trip back to the list",
+          "The address is always that of the text in view, so a link sent to somebody is the right one",
+          "The end of each piece stays visible, and one press stops the chain"
+        ],
+        "costs": [
+          "The footer moves away until the chain ends",
+          "Harder to count: which of the three was read?",
+          "People can feel pushed. The countdown is the strongest and the least liked",
+          "Address, title, Back and statistics all need care"
+        ]
+      },
+      "seenIn": [
+        "AMP pages with amp-next-page",
+        "Telegram, where pulling past the end opens the next channel"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "A bar that stays: the way back to the list, the address or title of the article in view, and a 2 px line for how far you are in this one",
+          "The article. It ends with a hairline and “End of “How to word a payment reminder””, with Save beside it",
+          "Follows below: a grey band over the full width with “Next guide, 2 minutes”, its title and “Stop here”, then the next article with its own heading",
+          "Countdown: the same band as the last thing on the page, with a ring and the seconds, the title, “Stay here” and “Read it now”",
+          "Pull up: a round arrow, “Pull up for the next guide”, the title, and a button “Open it”",
+          "After three articles, or after Stop: a short list to choose from, then the footer"
+        ],
+        "flow": [
+          "Read to the end. The band says that this one is over and what comes",
+          "Follows below: go on scrolling. When the next heading has passed 40% of the window, address, title and line change to it",
+          "Countdown: it starts at 8 seconds when the band is in full view. At 0 the next article opens at its top",
+          "Pull up: go on past the end. The page gives way with resistance, the arrow turns after 90 px, “Let go to open it”. Letting go earlier springs back",
+          "Stop here takes away what follows and shows the list"
+        ],
+        "behaviour": [
+          "Fetch the next one when a single window is left to scroll. Grey lines until it is there",
+          "Never more than three in a row. Then people choose",
+          "Replace the address, do not add to the history: one press on Back leaves for the list, however many were read",
+          "The countdown waits while the pointer or the focus is on it, and in a hidden tab. Scrolling up by 40 px or Stay here ends it for good on this page",
+          "With reduced motion there is no countdown, only the buttons",
+          "The next one is the next of the series or the list people came from, not an advertisement. Mark anything paid",
+          "Count a view when the article becomes the one in view, not when it is fetched",
+          "Each article has its own plain address and works alone, so that search engines and links find it"
+        ],
+        "states": [
+          "The seam between two articles (default)",
+          "Countdown",
+          "Pull up",
+          "Loading: heading and lines in grey",
+          "Failed: “The next guide did not load. The one above is complete.” with Try again",
+          "Stopped: the list of more guides, then the footer",
+          "Last: nothing follows, the list comes at once"
+        ],
+        "keyboard": [
+          "Space, Page Down and the arrows scroll and load as a mouse does",
+          "Tab reaches Stop here, or Stay here and Read it now, right after the end of the article",
+          "After Read it now or Open it the focus is on the new heading"
+        ],
+        "phone": "The same. The buttons in the band take the full width. Pulling is at its best here, because the thumb is already moving that way; the button stays for everybody else.",
+        "a11y": [
+          "Each article is an article element named by its heading, so a screen reader jumps from one to the next",
+          "The countdown is announced once with the way to stop it, and can always be stopped",
+          "Pulling is never the only way",
+          "The focus does not move while people scroll"
+        ],
+        "copy": [
+          "“Next guide, 2 minutes” and the title. Not “You may also like”",
+          "“Stop here” and “Stay here” say what happens. Not “Cancel”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same page. Pulling past the end feels natural under a thumb"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "“Next episode in 8 seconds” with the focus on Stay"
+        },
+        {
+          "formFactor": "car",
+          "ref": "",
+          "how": "Read aloud: the next article starts after a short sound and its title"
+        }
+      ],
+      "alternatives": [
+        "pagination/infinite-scroll",
+        "pagination/previous-and-next-record",
+        "article-pages",
+        "scroll-areas/reading-progress-line"
+      ],
+      "states": [
+        "default",
+        "countdown",
+        "pull-up",
+        "loading",
+        "failed",
+        "stopped",
+        "last"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "content"
       ]
     }
   ],

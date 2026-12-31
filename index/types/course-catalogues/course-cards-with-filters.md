@@ -3,7 +3,7 @@
 
 Cards with the next class and the price. Tick subject, level and time to narrow them.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/course-catalogues.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/course-catalogues.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Colleges, course platforms and company training with a dozen to thousands of courses
@@ -79,3 +79,4 @@ Cards become rows with a 96 px picture. The filters move into a sheet behind one
 - [Filterable directory list](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages/filterable-directory-list.md) in Directory pages: Every entry in one table, with filters at the side to make it short.
 - Alternative to [Times by class](https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables/times-by-class.md) in Public timetables: One row per class, days across, times in the cells. Good for "when is yoga?"
 - Alternative to [Classes and courses section](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-catalogues/class-cards-section.md): Six kinds of classes as cards on a home page: for whom, level, length and teacher.
+- Alternative to [Compare courses side by side](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-catalogues/courses-side-by-side.md): Up to three courses in columns: fee, length, grades you need, jobs. Hide what is the same.

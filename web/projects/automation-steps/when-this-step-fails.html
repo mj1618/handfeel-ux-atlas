@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What to do when a step fails: try again, go on, own path</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  [hidden] { display: none !important; }
+  .page { display: grid; grid-template-columns: minmax(0, 1fr) 372px; min-height: 100dvh; } h1, h2, p { margin: 0; }
+  .flow { padding: 32px 32px 64px; } .side { padding: 24px; border-left: 1px solid var(--line); background: var(--surface); } h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .side > p { margin: 2px 0 20px; color: var(--text-muted); }
+  .grid { display: grid; grid-template-columns: minmax(0, 280px) 56px minmax(0, 300px); justify-content: center; }
+  .step { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 12px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); line-height: 20px; } .step > .ui-icon { flex: none; color: var(--text-muted); } .step > span { flex: 1; min-width: 0; } .step.is-sel { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); } .step small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .step small.is-warn { color: var(--warn); }
+  .v { justify-self: center; width: 1px; height: 28px; background: var(--line-field); } .v.is-off { background: none; border-left: 2px dashed var(--line-field); width: 0; } .works { display: flex; justify-content: center; } .works span { padding: 2px 8px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .left { display: grid; grid-template-rows: auto auto 1fr; } .h { margin-top: 30px; height: 0; border-top: 2px dashed var(--bad); } .bad { position: relative; display: grid; align-content: start; }
+  .fails { min-width: 0; border: 1px solid var(--bad); border-radius: var(--r-lg); background: var(--surface); padding: 14px 16px; } .fails h2 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); color: var(--bad); } .fails p { line-height: 20px; }
+  .tries { margin: 8px 0 0; padding: 0; list-style: none; } .tries li { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 8px; padding: 3px 0; line-height: 20px; color: var(--text-muted); font-variant-numeric: tabular-nums; } .tries .is-now { color: var(--text); font-weight: var(--fw-medium); } .tries .is-bad { color: var(--bad); } .tries .is-good { color: var(--good); }
+  .own { display: grid; } .own .step { padding-right: 6px; } .own .ui-btn--sm.plus { justify-self: center; background: var(--surface); } .end { margin-top: 0; justify-self: center; padding: 4px 12px; border: 1px solid var(--line-press); border-radius: 14px; background: var(--surface); font-size: var(--fs-13); line-height: 20px; } .end.is-back { border-style: dashed; }
+  .set { display: grid; gap: 24px; } .line { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .line .ui-stepper { flex: none; } .line .ui-select { width: auto; } .set .ui-help { margin: 0; } .more { display: grid; gap: 8px; margin: 8px 12px 8px 40px; } .ui-choices--list .more { padding-bottom: 8px; }
+  .tryit { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; justify-content: center; }
+  @media (max-width: 1040px) { .grid { grid-template-columns: minmax(0, 240px) 32px minmax(0, 260px); } .page { grid-template-columns: minmax(0, 1fr) 340px; } .flow { padding-inline: 16px; } }
+  @media (max-width: 860px) { .page { grid-template-columns: minmax(0, 1fr); } .side { border-left: 0; border-bottom: 1px solid var(--line); padding: 20px 16px; } .flow { padding: 20px 16px 64px; order: 2; } .grid { grid-template-columns: minmax(0, 1fr); } .h { display: none; } .left { display: contents; } .bad { order: 1; } .left .works, .left .v { order: 2; } .left ~ .step, .left ~ .v, .left ~ span { order: 3; } .bad { margin: 0 0 12px 20px; padding-left: 16px; border-left: 2px dashed var(--bad); } }
+</style>
+</head>
+<body>
+<main class="page">
+  <section class="flow" aria-label="What happens"><div class="grid" id="flow"></div><div class="tryit"><button class="ui-btn" id="play"><i data-ui-icon="play sm"></i>Try it: let it fail</button><button class="ui-btn ui-btn--ghost" id="clear" hidden>Clear</button></div></section>
+  <aside class="side" aria-labelledby="t"><h1 id="t">If this step fails</h1><p>Create an invoice in Bramble Books</p>
+    <div class="set">
+      <div class="ui-field"><span class="ui-label" id="re-l">Try again first</span>
+        <div class="line"><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="times" type="number" min="0" max="5" value="3" aria-label="Times to try again"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more"><i data-ui-icon="plus sm"></i></button></div><span id="times-t">times</span>
+          <span class="ui-select" id="gap-b"><select id="gap" aria-label="Time between tries"><option value="same">every 5 minutes</option><option value="grow">after 1, 5 and 30 minutes</option><option value="hour">every hour</option></select></span></div>
+        <p class="ui-help" id="re-h"></p></div>
+      <div class="ui-field"><span class="ui-label" id="then-l">If it still fails</span><div class="ui-choices ui-choices--list" id="then" role="radiogroup" aria-labelledby="then-l">
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="then" value="stop"><span class="ui-choice__text"><span>Stop here</span><span class="ui-small ui-muted">Nothing after it runs. You can replay it later</span></span></label>
+        <div class="more" data-for="stop"><label class="ui-label" for="tell">Tell</label><span class="ui-select"><select id="tell"><option>Malik Osei, Finance</option><option>Priya Nair, Head of sales</option><option>Sam Okoro, Shop manager</option><option>Nobody, only the log</option></select></span></div>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="then" value="go"><span class="ui-choice__text"><span>Go on without it</span><span class="ui-small ui-muted">The next steps run all the same</span></span></label>
+        <div class="more" data-for="go"><label class="ui-label" for="sub">Invoice number is then</label><input class="ui-input" id="sub" placeholder="empty" autocomplete="off"><p class="ui-help">Used by Email the customer</p></div>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="then" value="own"><span class="ui-choice__text"><span>Take another path</span><span class="ui-small ui-muted">Steps that run only when it fails</span></span></label>
+        <div class="more" data-for="own"><label class="ui-label" for="after">After that path</label><span class="ui-select"><select id="after"><option value="stop">Stop</option><option value="back">Go on with the next step</option></select></span></div>
+      </div></div>
+    </div>
+  </aside>
+</main>
+<div class="ui-menu ui-menu--sheet" id="kinds" popover aria-label="Add a step"></div>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui;
+  const KINDS = [['check-circle', 'Create a task for Malik'], ['users', 'Tell the team in chat'], ['file', 'Add it to a list'], ['mail', 'Email the customer that it is on its way'], ['tag', 'Tag the order “No invoice”']];
+  const GAPS = { same: [5, 5, 5, 5, 5], grow: [1, 5, 30, 120, 720], hour: [60, 60, 60, 60, 60] };
+  let then, own, tried, timer, wins;
+  const times = () => Math.max(0, Math.min(5, Math.round(+$('#times').value) || 0)), gaps = () => GAPS[$('#gap').value].slice(0, times());
+  const clock = (min) => { const t = 10 * 60 + 31 + min, h = Math.floor(t / 60) % 24; return `${h % 12 || 12}:${String(t % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+  const long = (m) => (m < 60 ? `${m} minute${m === 1 ? '' : 's'}` : `${Math.floor(m / 60)} hour${m < 120 ? '' : 's'}${m % 60 ? ` ${m % 60} min` : ''}`);
+  const list = (l) => (l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} and ${l.at(-1)}`);
+  const step = (ic, t, extra = '', cls = '') => `<div class="step${cls}">${icon(ic)}<span>${t}</span>${extra}</div>`;
+  function triesList() {
+    let at = 0; const g = [0, ...gaps()], all = g.map((x) => (at += x)), won = wins && tried === 2;
+    return `<ol class="tries">${all.map((m, i) => { const done = tried != null && i < tried, last = done && won && i === tried - 1; return tried != null && !done ? '' : `<li class="${last ? 'is-good' : done ? 'is-bad' : ''}"><span>${tried == null ? (i ? `+ ${m < 60 ? `${m} min` : `${+(m / 60).toFixed(1)} h`}` : 'At once') : clock(m)}</span><span>${last ? 'Worked' : done ? `No answer from Bramble Books` : i ? `Try ${i + 1}` : 'First try'}</span></li>`; }).join('')}</ol>`;
+  }
+  function draw() {
+    const n = times(), over = tried === n + 1, end = tried == null || (over && !(wins && tried === 2)), tell = $('#tell').value, gone = then === 'go', back = then === 'own' && $('#after').value === 'back', runs = gone || back, sub = $('#sub').value.trim();
+    const path = then === 'stop' ? `<p class="end">Stops here</p>${/^Nobody/.test(tell) ? '' : `<div class="v"></div>${step('bell', `Tell ${esc(tell.split(',')[0])}`)}`}` : then === 'go' ? '<p class="end is-back">Goes on with the next step</p>'
+      : `<div class="own">${own.map((k, i) => `${i ? '<div class="v"></div>' : ''}${step(KINDS[k][0], KINDS[k][1], `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-off="${i}" aria-label="Remove ${esc(KINDS[k][1])}">${icon('x', 'sm')}</button>`)}`).join('')}${own.length ? '<div class="v"></div>' : ''}<button class="ui-btn ui-btn--sm plus" id="plus" data-ui-menu="kinds">${icon('plus', 'sm')}Add a step</button><div class="v"></div><p class="end${back ? ' is-back' : ''}">${back ? 'Goes on with the next step' : 'Stops here'}</p></div>`;
+    $('#flow').innerHTML = `${step('cart', 'An order is placed')}<span></span><span></span><div class="v"></div><span></span><span></span>
+      <div class="left">${step('receipt', 'Create an invoice<small>Bramble Books</small>', '', ' is-sel')}<div class="works"><span>Works</span></div><div class="v" style="height:100%;min-height:28px"></div></div><div class="h"></div><div class="bad"><div class="fails"><h2>${tried == null ? (n ? `Fails: ${n} more ${n === 1 ? 'try' : 'tries'}` : 'Fails: no more tries') : wins && tried === 2 ? 'It failed once, then worked' : over ? `Failed ${n + 1} time${n ? 's' : ''}` : 'Trying again'}</h2>${n || tried != null ? triesList() : ''}</div>
+${end ? `<div class="v"></div>${path}` : ''}<div style="height:24px"></div></div>
+      ${step('mail', `Email the customer${gone ? `<small class="${sub ? '' : 'is-warn'}">${sub ? `Invoice number: ${esc(sub)}` : 'Invoice number is empty if it failed'}</small>` : ''}`)}<span></span><span></span><div class="v"></div><span></span><span></span>${step('box', 'Pack the order')}`;
+    $('#times-t').textContent = n === 1 ? 'time' : 'times'; $('#gap-b').hidden = !n; const o = $('#gap').options; o[1].textContent = `after ${list(GAPS.grow.slice(0, Math.max(n, 1)).map((m) => (m < 60 ? m : `${m / 60} h`)))}${n < 2 ? ' minute' : n < 4 ? ' minutes' : ''}`;
+    $('#re-h').textContent = n ? `The last try is ${long(gaps().reduce((a, b) => a + b, 0))} after the first. Only when Bramble Books does not answer: a refused invoice is not sent again.` : 'One failed connection then counts as failed.';
+    $('#then-l').textContent = n ? 'If it still fails' : 'Then'; $$('[data-for]').forEach((x) => { x.hidden = x.dataset.for !== then; }); $$('[name=then]').forEach((r) => { r.checked = r.value === then; }); $('#clear').hidden = tried == null; $('#play').hidden = false;
+  }
+  const stop = () => { clearTimeout(timer); tried = null; wins = false; };
+  function play() { stop(); tried = 1; draw(); const go = () => { if (tried > times()) { const t = then === 'stop' ? 'Stopped' : then === 'go' ? 'Goes on without the invoice' : 'Takes the other path'; return ui.say(`Failed ${tried} times. ${t}`); } tried++; draw(); timer = setTimeout(go, 700); }; timer = setTimeout(go, 700); }
+  $('.side').addEventListener('input', (e) => { if (e.target.name === 'then') then = e.target.value; stop(); draw(); });
+  $('#times').addEventListener('change', () => { $('#times').value = times(); draw(); });
+  $('#play').onclick = play; $('#clear').onclick = () => { stop(); draw(); $('#play').focus(); };
+  $('#kinds').innerHTML = `<div class="ui-menu__label">When it fails</div>${KINDS.map(([ic, t], i) => `<button class="ui-menu__item" data-kind="${i}">${icon(ic)}<span>${t}</span></button>`).join('')}`;
+  $('#kinds').onclick = (e) => { const b = e.target.closest('[data-kind]'); if (!b) return; ui.hide($('#kinds')); stop(); own.push(+b.dataset.kind); draw(); $('#plus').focus(); };
+  $('#flow').addEventListener('click', (e) => { const b = e.target.closest('[data-off]'); if (!b) return; const was = [...own], [k] = own.splice(+b.dataset.off, 1); stop(); draw(); $('#plus').focus(); ui.toast(`${KINDS[k][1]} removed`, { action: 'Undo', onAction() { own = was; draw(); } }); });
+  document.addEventListener('ui:state', () => {
+    const s = ui.state; stop(); then = s === 'go-on-without-it' ? 'go' : s === 'stop-and-tell' ? 'stop' : 'own'; own = [0, 1]; $('#times').value = s === 'no-more-tries' ? 0 : 3; $('#gap').value = 'grow'; $('#after').value = 'stop'; $('#sub').value = '';
+    if (s === 'it-failed') tried = 4; if (s === 'worked-second-time') { tried = 2; wins = true; } draw();
+  });
+})();
+</script>
+</body>
+</html>

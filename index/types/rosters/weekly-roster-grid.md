@@ -3,7 +3,7 @@
 
 A row per person, a column per day. Type 7-3 in a field to give somebody a shift.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A planner with 5 to 40 people whose weeks look alike and differ in details.
@@ -101,6 +101,6 @@ No grid. Seven day buttons, with “1 open” under a day that has open shifts. 
 - [Team shifts table](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours/shifts-by-person.md) in Opening hours and booking rules: People down, days across: press a cell to change a shift, for one day or every week.
 - [Week capacity grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/week-capacity.md) in Team and resource planners: People by days, and each cell says how many hours are left. No start times, only what still fits.
 - [Team absence calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave/team-absence-calendar.md) in Leave and absence: A row per person across four weeks, with a bar when they are away. Or a list by day.
+- Alternative to [Warnings for breaks, rest and overtime](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters/work-rule-warnings.md): Each shift says at once which work rule it breaks and what that costs, with a change that puts it right.
 - Alternative to [On-call schedule with layers](https://mj1618.github.io/handfeel-ux-atlas/index/types/on-call-schedules/on-call-schedule-with-layers.md) in On-call schedules and escalation: Two weeks as bars: on top what counts, below the cover and turns it is made from.
 - Alternative to [Inspection schedule with done, due and missed](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/inspection-schedule.md) in Inspections and safety checklists: Places down, weeks across: each mark says done, due or missed, and opens to act on it.
-- Alternative to [Roster with staffing demand](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters/roster-with-staffing-demand.md): One day by the hour: a line of how many you need, and the shifts that fill it.

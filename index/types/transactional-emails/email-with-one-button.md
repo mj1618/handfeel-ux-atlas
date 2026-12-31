@@ -3,7 +3,7 @@
 
 One sentence says what happened, and one button does the next step.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md
 Rebuild it with the product's own components. 
 
 - Best for: Password resets, invitations, address confirmations, shared files, a report that is ready: one thing to do, on a page.

@@ -3,7 +3,7 @@
 
 Type your address or press your street on the map, and get the instruction for that one place.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/emergency-and-public-works-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/emergency-and-public-works-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Emergencies where one street must leave and the next one stays: floods, bushfires, gas leaks.
@@ -79,4 +79,5 @@ Field, answer, facts, then the map at full width. The answer fits the first scre
 - [Emergency information page](https://mj1618.github.io/handfeel-ux-atlas/index/types/emergency-and-public-works-pages/emergency-information-page.md): The instruction is the title, then four numbered steps, the numbers to call and dated updates.
 - [Address autocomplete](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields/search-then-check.md) in Address and place fields: Start typing the street, pick a suggestion, and all the fields fill in.
 - [Map and list search pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages.md): Choose a place to rent, visit or collect from, by where it is and what it offers.
+- Alternative to [Power cut map with time back](https://mj1618.github.io/handfeel-ux-atlas/index/types/emergency-and-public-works-pages/power-cut-map.md): Areas without power or water, each with the time it comes back. Type your address or report a cut.
 - Alternative to [Planning alerts for my area](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-consultations/planning-alerts-for-my-area.md) in Public consultations and planning notices: Give an address and a distance, or draw the area, and get an email about each new plan in it.

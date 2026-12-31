@@ -3,7 +3,7 @@
 
 One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md
 Rebuild it with the product's own components. 
 
 - Best for: Most requests: purchases, leave, discounts, access. Also as the page an email or chat message links to.

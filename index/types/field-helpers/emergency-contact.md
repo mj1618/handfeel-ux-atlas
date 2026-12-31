@@ -77,5 +77,5 @@ One column, phone and relationship under each other. The number opens the phone 
 ## Also consider
 
 - [Contact details section](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-helpers/contact-details.md): Name, email, phone and how to be reached, in one group. Signed in, it is already filled.
-- [Staff profile pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-profile-pages.md): Decide for one doctor, lawyer or agent and get a time with them.
+- [Staff profile pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-profile-pages.md): Decide for one doctor, lawyer, agent or teacher, and get a time or a place with them.
 - [Patient registration and requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms.md): Register, ask for a time or medicine, and be ready before the visit.

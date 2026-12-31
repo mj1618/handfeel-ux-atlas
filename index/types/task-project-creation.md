@@ -4,7 +4,7 @@
 Start a task or a project with as little as is needed, and fill in the rest later.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 57 of 100, which is how likely a normal product needs this. Also called: create task, new task form, add task modal, create issue, new issue form, new ticket form, issue template, bug report form, create project, new project form, new project wizard, project template, project setup, task from email, convert message to task.
+7 options, most useful first. Usefulness 57 of 100, which is how likely a normal product needs this. Also called: create task, new task form, add task modal, create issue, new issue form, new ticket form, issue template, bug report form, create project, new project form, new project wizard, project template, project setup, task from email, convert message to task, copy to several places, create in several places, add a copy to other classes, create in multiple projects, duplicate to projects, assign to several classes, post to multiple classes, cross-post task.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If small teams start projects before they know the details: **Create project, name first** (`create-project-name-first`). One field, and they are in the project adding tasks.
 - If a project cannot begin without people and dates: **Create project in steps** (`create-project-in-steps`). Each step asks one thing, and the result is in view all the time.
 - If the same kind of project comes again and again: **Create project from a template** (`create-project-from-a-template`). One date fills in every task, and it warns when the time is too short.
+- If the same task is needed in several projects, classes or shops: **Create in several projects at once** (`copy-to-several-places`). It is written once, and each copy keeps its own date and person.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Create task from a message | Nothing, the message has it | One, already filled | A few seconds | One task with its source | Form under the message | High: reading the text |
 | Full page with a template | What happened, or the new text | Two, up to nine | One to three minutes | A task ready to work on | One long page | Medium, more with own templates |
 | Create project in steps | Name, people, dates | One to eight | One to two minutes | A project with a start | One step per screen | Medium |
+| Create in several projects at once | A title and the places | One, plus a tick per place | Half a minute | A separate task in each place | Good, dates below names | Medium: rights, partial failure |
 
 ## Options
 
@@ -59,6 +61,11 @@ A whole page; choose bug report, change request or blank, and it asks the right 
 Four short steps: name, people, dates, first tasks. The finished project builds up beside them. Best for: Agencies and larger teams, where people and dates are known and somebody checks them. Avoid when: People start several projects a week: the third time, four steps are three too many.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-project-creation/create-project-in-steps.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-project-creation/previews/create-project-in-steps.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-project-creation/previews/create-project-in-steps-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-project-creation/create-project-in-steps.html)
 
+### 7. Create in several projects at once (`copy-to-several-places`)
+
+Tick the other projects while you create a task. Each gets its own copy, with its own date if needed. Best for: The same task for many customers, classes, shops or sites. Avoid when: It is one piece of work that several projects only want to see. Show one task in several places.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-project-creation/copy-to-several-places.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-project-creation/previews/copy-to-several-places.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-project-creation/previews/copy-to-several-places-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-project-creation/copy-to-several-places.html)
+
 ## Pitfalls
 
 - Asking for ten fields before the task exists. People then keep it in their head or in a chat.
@@ -72,9 +79,10 @@ Four short steps: name, people, dates, first tasks. The finished project builds 
 - An empty project without a next step. Put the cursor in the first task.
 - Making a task from a message without a link back, so nobody finds the context again.
 - A double press on Create that makes two tasks.
+- Copies that look linked but are not. Say before creating that each one is a task of its own.
 
 ## Often used with it
 
-[Task lists and task pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md), [Kanban boards](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban.md), [Project home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages.md), [Project management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md), [Conversations and threads](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md), [New button and create menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-create.md), [Task cards, due dates and priority](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-cards.md), [Dialogs](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md), [Validation and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md), [Empty states](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Template gallery pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/template-gallery-pages.md), [Project settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-settings.md), [Linked, parent and duplicate tasks](https://mj1618.github.io/handfeel-ux-atlas/index/types/linked-tasks.md)
+[Task lists and task pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md), [Kanban boards](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban.md), [Project home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages.md), [Project management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md), [Conversations and threads](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md), [New button and create menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-create.md), [Task cards, due dates and priority](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-cards.md), [Dialogs](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md), [Validation and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md), [Empty states](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Template gallery pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/template-gallery-pages.md), [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md), [Project settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-settings.md), [Linked, parent and duplicate tasks](https://mj1618.github.io/handfeel-ux-atlas/index/types/linked-tasks.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=task-project-creation. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/task-project-creation.json

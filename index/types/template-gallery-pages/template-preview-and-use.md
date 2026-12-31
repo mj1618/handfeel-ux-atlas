@@ -3,7 +3,7 @@
 
 Names at the left, a large live preview at the right that takes your name and dates.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/template-gallery-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/template-gallery-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Up to about 60 templates with a lot inside, such as projects, websites, forms, reports and contracts

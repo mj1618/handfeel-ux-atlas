@@ -3,7 +3,7 @@
 
 A floating plus that opens three to six named actions above it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-main-actions.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-main-actions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Home screens and lists where people create several kinds of things about equally often.
@@ -81,3 +81,4 @@ This is the phone form. On its side, with little height, the actions open to the
 - [Bottom action sheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus/sheet-from-below.md) in Menus: On a phone the actions slide up from the bottom, as large rows near the thumb.
 - [Floating action button (FAB)](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-main-actions/floating-action-button.md): One round or rounded button that floats over the bottom right corner of the list.
 - [Center button in the tab bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-main-actions/action-in-tab-bar.md): A filled plus in the middle of the tab bar, the same on every screen.
+- Alternative to [Draggable floating bubble](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-main-actions/bubble-you-can-drag.md): A round button you drag to either side. It stays there on every screen, or you put it away.

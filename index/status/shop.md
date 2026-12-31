@@ -352,7 +352,7 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Where can I go map `explore-map` | screen | 27 | built | `travel-search-forms` | 2 of 3 | Prices to many places from here |
 | Holiday package builder `package-builder` | flow | 27 | built | `availability-results-pages` | 1 of 3 | Flight, stay and car put together for one price |
 | Saved package sizes `package-presets` | component | 27 | built | `shipments` | 1 of 4 | Keeps the boxes a shop uses, with size and empty weight, to pick when shipping |
-| Prescription upload `prescription-upload` | flow | 27 | mapped |  | 0 of 4 | Send a prescription for medicine, glasses or lenses |
+| Prescription upload `prescription-upload` | flow | 27 | built | `prescriptions` | 1 of 4 | Send a prescription for medicine, glasses or lenses |
 | Product data completeness `product-data-quality` | screen | 27 | built | `product-editors` | 1 of 3 | What is missing before a product can go live per channel |
 | Repair request `repair-booking` | flow | 27 | built | `repair-bookings` | 4 of 4 | Say what is broken, get a price and send or bring it |
 | Safety tips for meeting a stranger `safe-meeting-tips` | component | 27 | built | `seller-offers` | 1 of 2 | Short advice before a buyer and seller or two members meet in person |
@@ -386,7 +386,7 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Trip boards with votes `trip-wishlist-boards` | screen | 26 | reviewed | `saved-items-pages` | 1 of 2 | Save places to stay with friends and choose together |
 | Weighed item amount `weighed-amount` | component | 26 | built | `cart-pay-buttons` | 1 of 4 | Order by weight or by piece, with a price that settles later |
 | Deals and coupon codes page `coupon-site` | page | 25 | built | `campaign-pages` | 2 of 5 | Codes and deals of many shops, sorted by how well they work |
-| Offer for a driver to accept `driver-offer` | component | 25 | mapped |  | 0 of 6 | A job with pay, distance and a few seconds to decide |
+| Offer for a driver to accept `driver-offer` | component | 25 | built | `job-sheets` | 1 of 7 | A job with pay, distance and a few seconds to decide |
 | Delayed or damaged bag report `lost-baggage-report` | flow | 25 | built | `travel-claims` | 4 of 4 | Report a bag that did not come or is broken, describe it and follow the search |
 | Video call with a shop adviser `video-call-with-shop-adviser` | flow | 25 | built | `chat-widgets` | 1 of 2 | One shopper sees goods shown live by an adviser, who puts them in the cart during the call |
 | Airport or station map `airport-map` | screen | 24 | built | `airline-train-and-bus-websites` | 2 of 2 | Find the gate, food and the time to walk |
@@ -396,7 +396,7 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Combine orders into one parcel `combine-orders` | component | 24 | built | `order-handling` | 1 of 4 | Same buyer, same address, several orders: send and charge as one |
 | Time between two flights `connection-details` | component | 24 | built | `availability-results-pages` | 1 of 3 | Shows how long a change takes, whether the terminal changes and what to do with bags |
 | Delay claim `delay-claim` | flow | 24 | built | `travel-claims` | 2 of 2 | Find out if a late trip pays back and ask for it |
-| Demand note `demand-note` | element | 24 | mapped |  | 0 of 2 | People looking now, sold today or in carts |
+| Demand note `demand-note` | element | 24 | built | `proof-sections` | 1 of 2 | People looking now, sold today or in carts |
 | I am here for my order `drive-through-arrival` | flow | 24 | built | `queues-check-in` | 1 of 4 | Tell the shop you arrived and where you stand |
 | Fare rules `fare-rules` | component | 24 | built | `fare-choices` | 2 of 6 | Can I change or cancel, what it costs and by when, in plain words with the full rules behind |
 | Accept a gift sent as a link `gift-link-claim` | flow | 24 | built | `gift-vouchers` | 1 of 4 | The receiver opens it, picks size or something else, and gives address and day |
@@ -404,7 +404,7 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Member perks to claim `member-perks-claim` | page | 24 | built | `member-perks` | 3 of 3 | Extras that come with a paid plan, each to be claimed with a code or button in time |
 | Member perks delivery tracker `member-perks-tracker` | screen | 24 | built | `member-perks` | 3 of 3 | Shows which paying members are owed which perk, to tick off when sent |
 | Mobile key `mobile-key` | screen | 24 | built | `phone-keys` | 4 of 5 | Open a room or car with the phone |
-| What is at home `pantry-list` | screen | 24 | mapped |  | 0 of 6 | Food in the house, with dates |
+| What is at home `pantry-list` | screen | 24 | built | `meal-planners` | 1 of 6 | Food in the house, with dates |
 | Presale code and fan sign-up `presale-access` | flow | 24 | built | `drops-and-presales` | 3 of 3 | Early tickets for those with a code or who signed up |
 | Print artwork upload and check `print-artwork-upload` | flow | 24 | built | `print-orders` | 3 of 3 | Send print files and hear if size, bleed or resolution is wrong |
 | Find it for the customer `seller-assist` | screen | 24 | built | `point-of-sale` | 1 of 2 | Staff look up stock, other shops and past buys on the floor |

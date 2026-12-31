@@ -3,7 +3,7 @@
 
 Cook for more than one meal, and the rest takes the next free ones until its last day.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/meal-planners.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/meal-planners.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One or two people, busy weeks, and everybody who wants to throw away less.
@@ -80,3 +80,4 @@ Days below each other; cooked dishes keep a picture, leftovers are flat rows. Th
 
 - [Weekly meal planner](https://mj1618.github.io/handfeel-ux-atlas/index/types/meal-planners/weekly-meal-planner.md): Seven days with lunch and dinner. Drag dishes in, and the shopping list writes itself.
 - [Recipe finder by ingredients](https://mj1618.github.io/handfeel-ux-atlas/index/types/meal-planners/recipe-finder-by-ingredients.md): Say what is in the fridge. Dishes you can cook now come first, then those missing one thing.
+- Alternative to [What is at home](https://mj1618.github.io/handfeel-ux-atlas/index/types/meal-planners/what-is-at-home.md): A list of the food in fridge, freezer and cupboard. What goes off first is on top, with dishes for it.

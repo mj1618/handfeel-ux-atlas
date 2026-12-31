@@ -4,7 +4,7 @@
 Get something done with a public body, or see what it says for your address, your case or your loans.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-9 options, most useful first. Usefulness 33 of 100, which is how likely a normal product needs this. Also called: council website, town website, municipal website, city website, local government site, town office site, government website, government office site, ministry website, ministry homepage, department website, public body site, portal site, citizen portal, service portal, bin day checker, find my area, emergency banner, my government, citizen account, personal account overview, my cases, citizen profile, mijn omgeving, mijn zaken, my applications, library website, public library website, library catalogue, online public access catalogue.
+10 options, most useful first. Usefulness 33 of 100, which is how likely a normal product needs this. Also called: council website, town website, municipal website, city website, local government site, town office site, government website, government office site, ministry website, ministry homepage, department website, public body site, portal site, citizen portal, service portal, bin day checker, find my area, emergency banner, my government, citizen account, personal account overview, my cases, citizen profile, mijn omgeving, mijn zaken, my applications, library website, public library website, library catalogue, online public access catalogue, bin collection days, bin calendar, waste collection calendar, garbage schedule, recycling calendar, which bin this week.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a department has to explain what it decides and who is responsible: **Ministry or department website** (`ministry-website`). News, minister and open plans lead, and services are one line away.
 - If people sign in to follow their own applications, letters and payments: **My account with a public body** (`my-letters-and-payments`). What they must do stands first, sorted by the last day, and all offices share one place.
 - If you run a library, and people come to borrow: **Library website with catalogue and loans** (`library-search-and-loans`). It says which branch has the book now, and their own due dates stand beside the search.
+- If bin days are what most people look up, week after week: **Bin collection days: which bin goes out next** (`next-bin-in-its-colour`). The next bins stand there in their colours, with moved days and a reminder.
 
 ## Compare
 
@@ -25,6 +26,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|
 | Council website with top tasks | Search and eight tasks | A task | Almost everybody | Knowing the top tasks | Tasks two in a row |
 | My account with a public body | Your to-do list with dates | Answer or Pay | Residents with something open | Sign-in, and offices that share | To do, then the rest |
+| Bin collection days: which bin goes out next | The bins for tomorrow | Nothing, or Remind me | Every household, every week | Days by address, moved days | Bins, reminder, then calendar |
 | My address: services at your home | Your next bin day | Nothing, or your address | Residents | Data for every address | Bins, map, then facts |
 | Government services by topic | Nine topics | A topic | Rare, varied errands | One order across all offices | One level per screen |
 | Search-first government website | One search field | Typing | People who know the word | Written answers and synonyms | Field and answer fit |
@@ -45,37 +47,42 @@ Search and the eight things people come for, then news and the next meetings. Be
 After sign-in: what you must do and by when, your applications, letters, payments and details. Best for: Councils, tax and benefit offices, licensing bodies: anywhere people have something open for weeks. Avoid when: People come once and never again. Then a reference number and a status page are enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites/my-letters-and-payments.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/council-websites/previews/my-letters-and-payments.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/council-websites/previews/my-letters-and-payments-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/council-websites/my-letters-and-payments.html)
 
-### 3. My address: services at your home (`services-at-my-address`)
+### 3. Bin collection days: which bin goes out next (`next-bin-in-its-colour`)
+
+The next bins stand large in their colours, with a calendar of bin days and a reminder. Best for: Councils and waste firms: the page people open the evening before. Avoid when: Every home has the same bins on the same day. One sentence does it.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites/next-bin-in-its-colour.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/council-websites/previews/next-bin-in-its-colour.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/council-websites/previews/next-bin-in-its-colour-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/council-websites/next-bin-in-its-colour.html)
+
+### 4. My address: services at your home (`services-at-my-address`)
 
 Type your address once and see bin day, road works, plans nearby, rates and your councillor. Best for: Residents who come back for the same few facts. Avoid when: Visitors, firms, or places without data by address.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites/services-at-my-address.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/council-websites/previews/services-at-my-address.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/council-websites/previews/services-at-my-address-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/council-websites/services-at-my-address.html)
 
-### 4. Government services by topic (`government-services-by-topic`)
+### 5. Government services by topic (`government-services-by-topic`)
 
 Nine topics, then what it is about, then the services. No office names on the way. Best for: States and countries with hundreds of services. Avoid when: Fewer than about 40 services: top tasks are enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites/government-services-by-topic.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/council-websites/previews/government-services-by-topic.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/council-websites/previews/government-services-by-topic-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/council-websites/government-services-by-topic.html)
 
-### 5. Search-first government website (`search-first-council-website`)
+### 6. Search-first government website (`search-first-council-website`)
 
 One large search field. The answer shows under it while you type, with one button. Best for: Bodies with many services whose visitors know what they want. Avoid when: People do not know what it is called, or answers are not written yet.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites/search-first-council-website.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/council-websites/previews/search-first-council-website.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/council-websites/previews/search-first-council-website-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/council-websites/search-first-council-website.html)
 
-### 6. Life event guide, step by step (`life-event-guide`)
+### 7. Life event guide, step by step (`life-event-guide`)
 
 Say what happened and when. You get the steps in order, each with its last day. Best for: Moving, birth, death, losing a job: many offices, one person. Avoid when: One office and one form.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites/life-event-guide.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/council-websites/previews/life-event-guide.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/council-websites/previews/life-event-guide-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/council-websites/life-event-guide.html)
 
-### 7. Today in town (`today-in-town`)
+### 8. Today in town (`today-in-town`)
 
 What is open, moved or closed today, what is on, and any other day of the week. Best for: Towns with daily news: beaches, markets, road works, storms. Avoid when: Nobody can keep it right every morning.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites/today-in-town.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/council-websites/previews/today-in-town.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/council-websites/previews/today-in-town-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/council-websites/today-in-town.html)
 
-### 8. Ministry or department website (`ministry-website`)
+### 9. Ministry or department website (`ministry-website`)
 
 The latest decision first, then news, the minister, open plans and contacts. Best for: Departments, agencies and mayors' offices that explain decisions. Avoid when: Visitors come to do something: lead with services.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites/ministry-website.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/council-websites/previews/ministry-website.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/council-websites/previews/ministry-website-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/council-websites/ministry-website.html)
 
-### 9. Library website with catalogue and loans (`library-search-and-loans`)
+### 10. Library website with catalogue and loans (`library-search-and-loans`)
 
 Search the catalogue, see which branch has it now and reserve it. Your loans stand beside it. Best for: Public, school and company libraries, and tool or toy libraries with several branches. Avoid when: Most visits are for hours, events or courses. Then lead with today and put the search second.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites/library-search-and-loans.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/council-websites/previews/library-search-and-loans.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/council-websites/previews/library-search-and-loans-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/council-websites/library-search-and-loans.html)
@@ -96,6 +103,6 @@ Search the catalogue, see which branch has it now and reserve it. Your loans sta
 
 ## Often used with it
 
-[Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [Address and place fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Directory pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md), [Press pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/press-pages.md), [Event listing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-discovery-pages.md), [Opening hours and booking rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours.md), [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md), [Contact pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages.md), [My account pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md), [Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md), [Search results pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [Emergency and public works pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/emergency-and-public-works-pages.md), [Library catalogue, card and wishes](https://mj1618.github.io/handfeel-ux-atlas/index/types/library-catalogues.md), [Public consultations and planning notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-consultations.md)
+[Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [Address and place fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Directory pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md), [Press pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/press-pages.md), [Event listing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-discovery-pages.md), [Opening hours and booking rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours.md), [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md), [Contact pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages.md), [My account pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md), [Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md), [Search results pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [Calendar toolbar, mini calendar, events and search](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts.md), [Emergency and public works pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/emergency-and-public-works-pages.md), [Library catalogue, card and wishes](https://mj1618.github.io/handfeel-ux-atlas/index/types/library-catalogues.md), [Public consultations and planning notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-consultations.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=council-websites. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites.json

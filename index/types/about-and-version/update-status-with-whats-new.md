@@ -3,7 +3,7 @@
 
 A headline says whether you are up to date, with one button and what the update brings.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/about-and-version.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/about-and-version.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Installed apps, own servers and web apps that stay open for days, where an old version causes faults.
@@ -77,3 +77,4 @@ One column, buttons across the full width, the filled one on top.
 - [About page in settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/about-and-version/about-page-in-settings.md): A page in the settings: version on top, facts for support, then legal documents.
 - [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md): Tell everyone about something that concerns the whole product or account.
 - Alternative to [Move to a new version](https://mj1618.github.io/handfeel-ux-atlas/index/types/about-and-version/move-to-a-new-version.md): Checks what will break, tries it on a copy, then moves, with a way back for 14 days.
+- Alternative to [Release channel picker (stable, early, daily)](https://mj1618.github.io/handfeel-ux-atlas/index/types/about-and-version/how-early-you-get-updates.md): Choose stable, early or daily updates. Each says how often, how risky and what happens on the way back.

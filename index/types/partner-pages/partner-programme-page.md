@@ -3,7 +3,7 @@
 
 Pick your kind of partner, see what each side gives, and which level your clients would bring.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Software and service firms with resellers, advisers or app makers
@@ -76,4 +76,5 @@ The lists stand under each other. In the table the label goes above its three va
 - [Filterable directory list](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages/filterable-directory-list.md) in Directory pages: Every entry in one table, with filters at the side to make it short.
 - [Ledger pricing](https://mj1618.github.io/handfeel-ux-atlas/index/types/pricing-page-designs/ledger-pricing.md) in Pricing page designs: Every price on one ruled account sheet; write how many beside a line and it adds up your bill.
 - Alternative to [What you would earn (affiliate programme)](https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages/what-you-would-earn.md): A slider for the people you send, the monthly sum it brings, when it is paid, and your link.
+- Alternative to [Advertise with us page (media kit)](https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages/advertise-with-us.md): Who reads it and how many, each kind of advert at real size with its price, then an enquiry.
 - Alternative to [Affiliate dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/tracked-links/affiliate-dashboard.md) in Tracked links and affiliate earnings: What a partner earned, the link to share, and the clicks and orders behind it.

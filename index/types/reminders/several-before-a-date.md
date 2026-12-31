@@ -3,7 +3,7 @@
 
 Set once: a week before by email, a day before by text, an hour before in the app.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clinics, salons, garages, tutors, events and rentals that remind every customer the same way.

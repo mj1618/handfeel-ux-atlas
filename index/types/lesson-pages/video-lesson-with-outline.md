@@ -3,7 +3,7 @@
 
 The video on top, its transcript, practice and notes in tabs, all lessons beside it.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Courses of many short lessons where people have to see how it is done: software, tools, hand skills, sales talks

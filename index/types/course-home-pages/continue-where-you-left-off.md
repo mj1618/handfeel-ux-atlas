@@ -3,7 +3,7 @@
 
 The next lesson fills the top with one large button. Everything else is short below it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: People who learn alone, in short sittings and on a phone, and staff training with one clear next step.

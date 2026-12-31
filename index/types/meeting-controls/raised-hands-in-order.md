@@ -3,7 +3,7 @@
 
 Raised hands stand in a numbered line. The host gives the floor to the next, and all see their place.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-controls.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-controls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Team meetings, classes, committees and customer calls with more than about six people.
@@ -88,3 +88,5 @@ Small pictures with their numbers on top, the line below. The own place stands a
 - [Webinar with backstage and stage](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-controls/webinar-backstage-and-stage.md): Speakers wait backstage. Bring them on, show a question, start a poll, go live.
 - [Video call with control bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens/video-call-with-control-bar.md) in Voice and video calls: Faces above, and one row of labelled buttons at the foot that never moves.
 - [My place in the queue](https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in/queue-status-page.md) in Check-in and waiting: A page with your place, the minutes left and when to be back. A text comes when you are next.
+- Alternative to [Floating reactions](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-controls/reactions-that-float-up.md): One press sends a clap or a heart. It floats over the call for some seconds, and the speaker sees how many.
+- Alternative to [Breakout rooms](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-controls/breakout-rooms.md): Split the call into small groups by chance, by hand or by choice, and bring them back with a countdown.

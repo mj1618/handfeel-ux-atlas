@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How often you were found and called</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.ui-page { max-width: 1040px; margin-inline: auto; }
+.ui-figs { width: 100%; } .ui-fig small { display: block; font-size: var(--fs-13); color: var(--text-muted); font-weight: var(--fw-regular); margin-top: 2px; }
+.two { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: var(--sp-10); align-items: start; }
+.sec__h { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2); margin-bottom: var(--sp-3); min-height: 36px; } .sec__h h2 { margin: 0; font-size: var(--fs-16); }
+.tip { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); margin: var(--sp-4) 0 0; padding: var(--sp-3) var(--sp-4); background: var(--surface-2); border-radius: var(--r-lg); } .tip p { flex: 1 1 240px; margin: 0; }
+.words { list-style: none; margin: 0; padding: 0; } .words li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px var(--sp-3); padding: 9px 0; border-bottom: 1px solid var(--line); } .words span { overflow-wrap: anywhere; } .words i { grid-column: 1 / -1; height: 4px; border-radius: 2px; background: linear-gradient(var(--c1) 0 0) 0 / var(--v) 100% no-repeat var(--surface-2); }
+.foot { margin: 0; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } }
+@media (max-width: 640px) { .ui-pagehead__actions, .ui-pagehead__actions .ui-select { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>How people found you</h1></div><div class="ui-pagehead__actions"><span class="ui-select"><select id="when" aria-label="Period"><option value="28">Last 28 days</option><option value="90">Last 3 months</option><option value="365">Last 12 months</option></select></span></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <div id="full" class="ui-stack ui-stack--lg">
+    <div class="ui-figs" role="tablist" aria-label="What people did" id="figs"></div>
+    <div class="two">
+      <section aria-labelledby="ch"><div class="sec__h"><h2 id="ch"></h2><span class="ui-segment" role="group" aria-label="Show by" id="by"><button aria-pressed="true" data-value="day">By weekday</button><button aria-pressed="false" data-value="time">Over time</button></span></div><div id="panel"><figure class="ui-chart" id="chart"></figure></div><div class="tip" id="tip"></div></section>
+      <section aria-labelledby="wh"><div class="sec__h"><h2 id="wh">What they searched for</h2><span class="ui-segment" role="group" aria-label="Kind of search" id="kind"><button aria-pressed="true" data-value="what">A plumber</button><button aria-pressed="false" data-value="name">Your name</button></span></div><ol class="words" id="words"></ol><p class="ui-small ui-muted" id="words-t"></p></section>
+    </div>
+    <p class="foot ui-small ui-muted">Counted on Wayline Maps and Cityfinder, two days behind. A person counts once a day. A call counts when somebody presses Call, a visit when a phone stays in the shop.</p>
+  </div>
+  <div class="ui-empty" id="none" hidden><i data-ui-art="calendar"></i><h3>The first figures come on Saturday 2 January</h3><p>Your profile has been public since 26 December. A week is the least that says something.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="see">See the profile</button></div></div>
+</main>
+<script>
+/* Kerr & Daughters Plumbing, as in the other options. Open Monday to Friday 7:30 am to 5 pm, Saturday 8 am to 12 pm. */
+const $ = (id) => document.getElementById(id), n = (x) => x.toLocaleString('en-AU'), DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], LONG = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const M = [['seen', 'Seen', 'times seen'], ['calls', 'Calls', 'calls'], ['route', 'Routes asked for', 'routes'], ['visit', 'Visits', 'visits'], ['web', 'Website opened', 'website visits']];
+const DAY = { seen: [560, 470, 455, 430, 452, 514, 403], calls: [31, 16, 14, 12, 13, 19, 7], route: [5, 6, 7, 8, 7, 14, 2], visit: [4, 5, 5, 7, 6, 11, 0], web: [22, 17, 18, 15, 16, 21, 14] };
+const PER = { 28: { k: 1, was: { seen: .84, calls: .79, route: 1.09, visit: .97, web: .92 }, text: '28 days before', labels: ['30 Nov', '7 Dec', '14 Dec', '21 Dec'], shape: [.27, .28, .27, .18], lead: '29 November to 26 December, beside the 28 days before.' },
+  90: { k: 3.05, was: { seen: .9, calls: .88, route: .97, visit: .95, web: 1.03 }, text: '3 months before', labels: ['Oct', 'Nov', 'Dec'], shape: [.31, .34, .35], lead: '27 September to 26 December, beside the 3 months before.' },
+  365: { k: 11.4, was: { seen: .72, calls: .81, route: .9, visit: .88, web: .7 }, text: 'the year before', labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], shape: [.07, .065, .07, .075, .085, .105, .11, .1, .08, .08, .08, .08], lead: '27 December 2025 to 26 December 2026, beside the year before.' } };
+const WORDS = { what: [['plumber near me', 612], ['blocked drain brunswick', 341], ['hot water repair', 288], ['emergency plumber open now', 204], ['bathroom renovation coburg', 97], ['gas fitter northcote', 41], ['how to fix a leaking tap washer myself', 18]], name: [['kerr plumbing', 386], ['kerr and daughters', 214], ['kerr plumbing phone number', 72], ['plumber tanner lane', 23]] };
+const TIP = { calls: ['<b>Monday is your busiest day.</b> 11 of the 31 calls came before you open at 7:30 am.', 'Change opening hours'], seen: ['<b>204 people looked for “open now”.</b> You only show up while you are open.', 'Change opening hours'], route: ['<b>14 of 49 routes were asked for on a Saturday.</b> You close at 12 pm.', 'Change opening hours'], visit: ['<b>Most visits are on a Saturday.</b> Nobody came on a Sunday, when you are closed.', ''], web: ['<b>1 in 27 people who see you open the website.</b> Most call straight away.', ''] };
+let cur, by, kind, per, few;
+const low = (x) => few && x < 10, sum = (a) => a.reduce((x, y) => x + y, 0), days = (k) => DAY[k].map((x) => Math.round(x * PER[per].k * (few ? .12 : 1))), total = (k) => sum(days(k));
+function figs() { const p = PER[per]; $('figs').innerHTML = M.map(([k, name]) => { const t = total(k); return `<button class="ui-fig" role="tab" data-value="${k}" aria-controls="panel" aria-selected="${k === cur}"><b>${low(t) ? 'Under 10' : n(t)}</b><span>${name}</span><small>${low(t) ? 'Too few to compare' : `${n(Math.round(t * p.was[k]))} the ${p.text.replace(/^the /, '')}`}</small></button>`; }).join(''); }
+function chart() {
+  const p = PER[per], m = M.find((x) => x[0] === cur), t = total(cur), hide = low(t); $('ch').textContent = by === 'day' ? `${m[1]} by weekday` : `${m[1]} over time`;
+  $('chart').hidden = hide; const raw = p.shape.map((s) => Math.round(t * s)); raw[raw.length - 1] += t - sum(raw);
+  const old = $('chart'), fig = document.createElement('figure'); fig.className = 'ui-chart'; fig.id = 'chart'; fig.hidden = hide; old.replaceWith(fig);
+  if (!hide) ui.chart(fig, { type: by === 'day' || p.labels.length < 6 ? 'bar' : 'line', height: 230, labels: by === 'day' ? DAYS : p.labels, series: [{ name: m[1], values: by === 'day' ? days(cur) : raw }] });
+  const tip = TIP[cur]; $('tip').hidden = !hide && (few || per !== '28' || by !== 'day'); $('tip').innerHTML = hide ? '<p>Under 10 we show no days, so that nobody can be recognised. Try a longer period.</p>' : `<p>${tip[0]}</p>${tip[1] ? `<button class="ui-btn ui-btn--sm" data-hours>${tip[1]}</button>` : ''}`;
+}
+function words() { const w = WORDS[kind].map(([a, b]) => [a, Math.round(b * PER[per].k * (few ? .12 : 1))]), top = w[0][1], shown = w.filter((x) => x[1] >= 10), s = sum(w.map((x) => x[1])), all = sum(Object.values(WORDS).flat().map((x) => Math.round(x[1] * PER[per].k * (few ? .12 : 1)))); $('words').innerHTML = shown.map(([a, b]) => `<li><span>${a}</span><b class="ui-num">${n(b)}</b><i style="--v:${Math.round(b / top * 100)}%"></i></li>`).join(''); $('words-t').textContent = `${Math.round(s / all * 100)}% of all searches. ${kind === 'what' ? 'These people did not know you yet.' : 'These people already knew you.'}${shown.length < w.length ? ` ${w.length - shown.length} searches with under 10 are left out.` : ''}`; }
+function draw() { $('lead').textContent = PER[per].lead; figs(); chart(); words(); }
+$('figs').addEventListener('ui:change', (e) => { if (e.detail.value && e.detail.value !== cur) { cur = e.detail.value; chart(); } });
+$('by').addEventListener('ui:change', (e) => { by = e.detail.value; chart(); }); $('kind').addEventListener('ui:change', (e) => { kind = e.detail.value; words(); });
+$('when').onchange = () => { per = $('when').value; draw(); };
+$('tip').onclick = (e) => { if (e.target.closest('[data-hours]')) ui.toast('Opens the hours of the profile'); }; $('see').onclick = () => ui.toast('Opens the public profile');
+document.addEventListener('ui:state', () => { const s = ui.state; per = s === 'twelve-months' ? '365' : '28'; $('when').value = per; few = s === 'too-few'; cur = s === 'seen' || s === 'twelve-months' ? 'seen' : s === 'too-few' ? 'visit' : 'calls'; by = s === 'twelve-months' ? 'time' : 'day'; kind = s === 'by-name' ? 'name' : 'what';
+  [['by', by], ['kind', kind]].forEach(([i, v]) => $(i).querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === v))));
+  $('full').hidden = s === 'new'; $('none').hidden = s !== 'new'; $('when').closest('.ui-pagehead__actions').hidden = s === 'new'; if (s === 'new') $('lead').textContent = 'Kerr & Daughters Plumbing'; else draw(); });
+</script>
+</body>
+</html>

@@ -4,7 +4,7 @@
 Read one post, see how others took it, and answer with one press.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 56 of 100, which is how likely a normal product needs this. Also called: post card, social post, feed post, status update, tweet, post component, like button, heart button, thumbs up, upvote, downvote, vote arrows, quote post, repost, link preview, link card, open graph card, photo post, carousel post, video post, reactions, post analytics, post insights, impressions, view count.
+8 options, most useful first. Usefulness 56 of 100, which is how likely a normal product needs this. Also called: post card, social post, feed post, status update, tweet, post component, like button, heart button, thumbs up, upvote, downvote, vote arrows, quote post, repost, link preview, link card, open graph card, photo post, carousel post, video post, reactions, post analytics, post insights, impressions, view count, community notes, fact check, fact check box, claim review, readers added context, crowd-sourced fact check, misinformation label.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you want a light answer that needs no words: **Like button with a count** (`like-button`). One press, one number, and nobody can answer against anybody.
 - If the best answer must come to the top and poor ones must sink: **Up and down votes** (`up-and-down-votes`). The score decides the order, so the readers do the sorting.
 - If people post for work and want to know whether anybody saw it: **Figures under my own post (post insights)** (`figures-under-my-post`). The answer stands under the post itself, and nobody else sees it.
+- If posts make claims, and wrong ones spread faster than you can check them: **Fact check under a post (community notes)** (`readers-add-context`). A short note with a source stands right under the claim, and no post has to be removed.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Video post | A moving picture | Yes, with captions | High | Likes, comments, shares | High: player, captions, limits |
 | Up and down votes | A score between arrows | Not a post | Two lines, or one | Yes or no, changes order | Medium: order, abuse |
 | Figures under my own post (post insights) | Your views, saves, shares | Three figures | One line, or a panel | Nothing, only the writer reads | Medium: counting, privacy |
+| Fact check under a post (community notes) | The post, then a framed note | All, the note is short | Medium: post and note | Ratings and notes | High: ratings, abuse, sources |
 
 ## Options
 
@@ -66,6 +68,11 @@ Two arrows and one score. The score decides the order of the answers. Best for: 
 Only the writer sees a line with views, saves and shares. A press shows where readers came from. Best for: Networks and communities where people post for their business and ask: did anybody see this?. Avoid when: Somebody looks after many posts or several networks. Then a dashboard compares them side by side.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-posts/figures-under-my-post.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/social-posts/previews/figures-under-my-post.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/social-posts/previews/figures-under-my-post-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/social-posts/figures-under-my-post.html)
 
+### 8. Fact check under a post (community notes) (`readers-add-context`)
+
+A short note with a source stands under the post once readers of different views found it helpful. Best for: Large open networks and communities, where nobody can check every claim. Avoid when: A closed team or a small group: a comment does it. Or something is dangerous or illegal: remove it.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-posts/readers-add-context.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/social-posts/previews/readers-add-context.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/social-posts/previews/readers-add-context-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/social-posts/readers-add-context.html)
+
 ## Pitfalls
 
 - A like that waits for the server. It must change under the finger and go back only when saving failed.
@@ -75,9 +82,10 @@ Only the writer sees a line with views, saves and shares. A press shows where re
 - Pictures and videos without a description. The person who posts must be asked for one.
 - Links whose preview shows a different page than the one that opens. Always show the site name.
 - Sorting again right after a vote. The row jumps away from the pointer, and the next press lands on another answer.
+- Counting helpful votes alone. The larger group then decides what is true: ask for both sides.
 
 ## Often used with it
 
-[Public profile pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages.md), [Feed pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Message actions, replies and read receipts](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-actions.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Polls and date polls](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls.md), [People and avatars](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars.md), [Social media dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-dashboards.md), [Post and broadcast composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers.md), [Stories](https://mj1618.github.io/handfeel-ux-atlas/index/types/stories.md), [Author pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/author-pages.md), [Feed controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/feed-controls.md), [Embedded content and consent](https://mj1618.github.io/handfeel-ux-atlas/index/types/embeds.md), [Text, captions and watermarks on photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-on-photos.md)
+[Public profile pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages.md), [Feed pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Message actions, replies and read receipts](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-actions.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Polls and date polls](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls.md), [People and avatars](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars.md), [Social media dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-dashboards.md), [Reporting and moderating content](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation.md), [Post and broadcast composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers.md), [Stories](https://mj1618.github.io/handfeel-ux-atlas/index/types/stories.md), [Author pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/author-pages.md), [Feed controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/feed-controls.md), [Embedded content and consent](https://mj1618.github.io/handfeel-ux-atlas/index/types/embeds.md), [Text, captions and watermarks on photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-on-photos.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=social-posts. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/social-posts.json

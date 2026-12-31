@@ -3,7 +3,7 @@
 
 Pick an approved text, fill in the blanks, see the message, send it to the customer.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-kinds.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-kinds.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: WhatsApp and text messages that a business starts: deliveries, reminders, call-backs.

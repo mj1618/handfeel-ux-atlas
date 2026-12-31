@@ -3,7 +3,7 @@
 
 Sign in while deletion is still waiting, and one press keeps the account.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/coming-back.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/coming-back.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every product where people can close or pause their own account
@@ -77,3 +77,4 @@ The same page, buttons over the full width.
 - [Joining and moving accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-changes.md): Make two accounts one, or take your account or settings along to another number or place.
 - [Password reset and session timeout](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery.md): Get back in after forgetting your password or being signed out.
 - Alternative to [Read-only account](https://mj1618.github.io/handfeel-ux-atlas/index/types/coming-back/read-only-account.md): The plan has ended, but everything can still be read and downloaded. Only changes are locked.
+- Alternative to [Account closing for inactivity notice](https://mj1618.github.io/handfeel-ux-atlas/index/types/coming-back/closing-soon-for-lack-of-use.md): An email says which unused account is deleted, on which day and what is lost. One button keeps it.

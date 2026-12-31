@@ -3,7 +3,7 @@
 
 The request drawn on the team's calendar, with how many people are in each day.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md
 Rebuild it with the product's own components. 
 
 - Best for: Managers of teams that need a minimum number of people: support, shops, care, warehouses.
@@ -88,6 +88,7 @@ One request fills the screen, with "All requests" on top. The calendar drops wee
 - [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
 - [Approvals inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/approvals-inbox.md) in Approvals: All requests in a list, the open one beside it. Answer, and the next one opens.
 - [Team absence calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave/team-absence-calendar.md): A row per person across four weeks, with a bar when they are away. Or a list by day.
+- Alternative to [Change or cancel approved leave](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave/change-or-cancel-approved-leave.md): Open leave that was already agreed, press the days you give back, and see what returns to you.
 - Alternative to [Manager team dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/hr-screen/manager-team-dashboard.md) in HR screens: What a team lead must settle, most urgent first and answered in place; beside it, who is in today.
 - Alternative to [Request with day calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-booking-lists/request-beside-the-calendar.md) in Bookings list for staff: The wanted time is drawn into that day, with what is in the way and who else is free.
 

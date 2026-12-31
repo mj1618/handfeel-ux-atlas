@@ -3,7 +3,7 @@
 
 An arrow, or the next part peeking in, says that the page goes on. It leaves once you scroll.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: First screens that look finished: a full-height opening, a confirmation, a large picture

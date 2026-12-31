@@ -3,7 +3,7 @@
 
 Say which field goes where, and see a real record change as you choose.
 
-One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md
+One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md
 Rebuild it with the product's own components. 
 
 - Best for: Connections where every company uses its fields differently, such as orders to invoices.
@@ -89,8 +89,8 @@ The receiving field comes first as a label, with the select and the value below 
 - [Import preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/see-the-result-first.md) in Imports and exports: See the finished list before saving, with new, changed and troubled rows marked.
 - [Conflicting record comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/which-one-is-right.md) in Comparisons: Two sources disagree: pick the right value for each fact that differs.
 - Alternative to [Settings of one connection](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/connection-settings.md): One page per connection: what is synced, which way, how often, and how the last run went.
+- Alternative to [Link incoming items to your products](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/pair-items-that-arrive.md): Products from another system wait in a list. Link the likely match, make a new one, or skip it.
 - Alternative to [Connect a social or store channel](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/connect-a-sales-channel.md): Four steps on one page: sign in there, choose the page, choose the products, publish.
-- Alternative to [Conflict rule per field](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-setup/rule-per-field.md) in Setting up a sync: For each field choose which system wins, between its two real values.
 
 ## Tested by agents, not by people
 

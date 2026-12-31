@@ -4,7 +4,7 @@
 See the right patient, what is dangerous for them, and write down the visit.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-10 options, most useful first. Usefulness 49 of 100, which is how likely a normal product needs this. Also called: clinical note, consultation notes, SOAP note, progress note, encounter note, encounter form, clinical form entry, patient header, patient chart header, identity bar, patient details header, medication list and prescribing, current medicines, drug orders, find patient, master patient index lookup, duplicate patient, PHQ-9, outcome measure, outcome questionnaire, screening questionnaire, screening score, self-assessment test, mental health questionnaire, depression and anxiety assessment, electronic medical record, EHR, EMR, medication administration record, MAR, eMAR, MAR chart, drug chart.
+12 options, most useful first. Usefulness 49 of 100, which is how likely a normal product needs this. Also called: clinical note, consultation notes, SOAP note, progress note, encounter note, encounter form, clinical form entry, patient header, patient chart header, identity bar, patient details header, medication list and prescribing, current medicines, drug orders, find patient, master patient index lookup, duplicate patient, PHQ-9, outcome measure, outcome questionnaire, screening questionnaire, screening score, self-assessment test, mental health questionnaire, depression and anxiety assessment, electronic medical record, EHR, EMR, medication administration record, MAR, eMAR, MAR chart, drug chart, care team, care team list, providers list, treatment team, who treats this patient, responsible doctor, on duty now, clinical decision support, CDS card, care gaps, care due, screening reminder, health maintenance, standards of care prompt, clinical reminder, preventive care due.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -19,6 +19,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a clinician asks the questions and enters the answers: **Questionnaire as a table with a live score** (`questionnaire-score-table`). All questions are in one grid, number keys fill it, and the score is beside it.
 - If patients or carers need to know what to take now: **Medicines by time of day** (`medicines-by-time`). It follows the day, not the alphabet, and shows what was missed.
 - If nurses give medicines and must prove each dose: **Medicine chart: sign for each dose (MAR)** (`sign-each-dose`). Every due time has its box with initials and time, or the reason why not, after wristband and pack are scanned.
+- If several people treat one patient, and somebody must reach the right one: **Care team of a patient** (`care-team`). Who decides and who is on duty stand on top, with numbers. Not tested yet.
+- If screening, vaccines or yearly checks get forgotten in the visit: **Checks and treatments due for this patient** (`screening-due-now`). It says what is due and why, and takes a no with a reason. Not tested yet.
 
 ## Compare
 
@@ -30,7 +32,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Patient search box | Reception, all staff | Which record is it? | Very fast | Opening a namesake | Good | Medium: good matching |
 | Free text note with shortcuts | Fast typists | What happened in this visit? | Very fast once learned | Retyping | Fair: insert bar above | High: works at cursor |
 | Questionnaire, one question per screen | Patients | How bad is it? | Slow: one at a time | Skipped questions | Made for it | Low |
+| Care team of a patient | Everybody on the ward or clinic | Who do I call? | Fast: two people on top | Results that reach nobody | Good, Call in every row | Medium: hours, stand-ins |
 | Match check before adding a patient | Reception | Is this person already here? | Slower, on purpose | Double records | Good, results below | High: match rules |
+| Checks and treatments due for this patient | Doctor, practice nurse | What is due for this patient? | Fast: one press for all | Missed checks | Good, buttons under each line | High: rules need an owner |
 | Questionnaire as a table with a live score | Clinicians | How bad is it? | Very fast: number keys | Adding up wrongly | Fair: four small buttons | Low |
 | Medicine chart: sign for each dose (MAR) | Ward and care home nurses | Was this dose given, by whom? | Fast: scan, scan, sign | Wrong patient, dose given twice | Due list first, chart scrolls | High: scanners, order data |
 | Medicines by time of day | Patients, carers, ward nurses | What do I take now? | Fast: one press each | Missed or double doses | Made for it | Medium |
@@ -67,22 +71,32 @@ Type .back and a paragraph appears. Tab jumps from blank to blank. Best for: Cli
 One question, four large answers, then the score and what it means. Best for: Patients at home or in the waiting room, on a phone, before a visit. Avoid when: A clinician enters answers from paper: the table is many times faster.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records/questionnaire-one-by-one.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-records/previews/questionnaire-one-by-one.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-records/previews/questionnaire-one-by-one-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-records/questionnaire-one-by-one.html)
 
-### 7. Match check before adding a patient (`match-before-adding`)
+### 7. Care team of a patient (`care-team`)
+
+Who decides, who is on duty, and who else treats or helps this patient, each with a way to call. Best for: Patients with several doctors, nurses and helpers, and anybody who must reach the right one quickly. Avoid when: One person treats every patient alone, or only a referral list is needed.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records/care-team.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-records/previews/care-team.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-records/previews/care-team-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-records/care-team.html)
+
+### 8. Match check before adding a patient (`match-before-adding`)
 
 As you type a new patient, records of the same person show side by side. Best for: Reception that registers people by phone or at the desk, and imports from other clinics. Avoid when: Somebody only wants to open a known record: use the search box.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records/match-before-adding.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-records/previews/match-before-adding.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-records/previews/match-before-adding-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-records/match-before-adding.html)
 
-### 8. Questionnaire as a table with a live score (`questionnaire-score-table`)
+### 9. Checks and treatments due for this patient (`screening-due-now`)
+
+A card lists what is due for this patient and why. Order it, put it off, or say why not. Best for: Family doctors and clinics that must not miss screening, vaccines and yearly checks. Avoid when: The problem is urgent and must stop an order, or the rules are not kept up to date.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records/screening-due-now.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-records/previews/screening-due-now.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-records/previews/screening-due-now-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-records/screening-due-now.html)
+
+### 10. Questionnaire as a table with a live score (`questionnaire-score-table`)
 
 All questions in one grid, number keys to answer, score and meaning beside it. Best for: A clinician asking the questions, or typing in a paper form. Avoid when: Patients on a phone: one question per screen is easier.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records/questionnaire-score-table.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-records/previews/questionnaire-score-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-records/previews/questionnaire-score-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-records/questionnaire-score-table.html)
 
-### 9. Medicine chart: sign for each dose (MAR) (`sign-each-dose`)
+### 11. Medicine chart: sign for each dose (MAR) (`sign-each-dose`)
 
 A grid of medicines and due times over seven days. Scan patient and pack, then sign each dose. Best for: Hospital wards, care homes and home nursing, where several people give medicines to one person. Avoid when: People take their medicines themselves: a list by time of day is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records/sign-each-dose.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-records/previews/sign-each-dose.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-records/previews/sign-each-dose-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-records/sign-each-dose.html)
 
-### 10. Medicines by time of day (`medicines-by-time`)
+### 12. Medicines by time of day (`medicines-by-time`)
 
 Today in order: morning, evening, bedtime. Press Taken for each. Best for: Patients with several medicines, their carers, and nurses who hand them out. Avoid when: The question is what somebody was prescribed and why: use the list.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records/medicines-by-time.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-records/previews/medicines-by-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-records/previews/medicines-by-time-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/patient-records/medicines-by-time.html)
@@ -102,6 +116,6 @@ Today in order: morning, evening, bedtime. Press Taken for each. Best for: Patie
 
 ## Often used with it
 
-[Health app screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md), [Patient registration and requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms.md), [Health record and test result pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Speaking instead of typing](https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-input-fields.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages.md), [Details and inline editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Prescriptions and treatment](https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions.md), [Vaccinations and allergies](https://mj1618.github.io/handfeel-ux-atlas/index/types/vaccinations-allergies.md), [Patient lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists.md), [Medicines and interaction warnings](https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions.md), [Vital signs and shift handover](https://mj1618.github.io/handfeel-ux-atlas/index/types/vital-signs.md)
+[Health app screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md), [Patient registration and requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms.md), [Health record and test result pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Speaking instead of typing](https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-input-fields.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages.md), [Details and inline editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists.md), [On-call schedules and escalation](https://mj1618.github.io/handfeel-ux-atlas/index/types/on-call-schedules.md), [Vaccinations and allergies](https://mj1618.github.io/handfeel-ux-atlas/index/types/vaccinations-allergies.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Prescriptions and treatment](https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions.md), [Patient lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists.md), [Medicines and interaction warnings](https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions.md), [Vital signs and shift handover](https://mj1618.github.io/handfeel-ux-atlas/index/types/vital-signs.md), [Diagnoses and medical codes](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagnosis-lists.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=patient-records. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.json

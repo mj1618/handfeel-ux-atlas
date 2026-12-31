@@ -3,8 +3,8 @@
 
 Let people follow what was said, see what is new, and answer.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: message-threads/private-notes-between-mails, message-threads/who-really-sent-it, message-threads/likely-abuse-kept-apart.
-11 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: chat, message list, chat window, conversation view, thread, direct messages, DM, group chat, team chat, channel, email thread, email chain, reply in thread, video call, video meeting, message request, chat UI, chat messages, conversation thread, direct message, thread notes, email notes, note to self, private notes, sticky notes on email, hidden requests, hidden messages, harassment filter, filtered folder, abusive messages, offensive message filter, email sender details, external sender warning, verified sender, BIMI logo, phishing warning, spoofed sender, sender authentication, SPF DKIM DMARC.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: message-threads/one-thread-any-channel, message-threads/private-notes-between-mails, message-threads/who-really-sent-it, message-threads/likely-abuse-kept-apart.
+12 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: chat, message list, chat window, conversation view, thread, direct messages, DM, group chat, team chat, channel, email thread, email chain, reply in thread, video call, video meeting, message request, chat UI, chat messages, conversation thread, direct message, thread notes, email notes, note to self, private notes, sticky notes on email, hidden requests, hidden messages, harassment filter, filtered folder, abusive messages, offensive message filter, email sender details, external sender warning, verified sender, BIMI logo, phishing warning, spoofed sender, sender authentication, SPF DKIM DMARC, omnichannel thread, omnichannel conversation, unified inbox thread, email and chat in one thread, SMS and email in one conversation, channel switcher.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -20,6 +20,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If one person handles a matter by email and phone over weeks: **Private notes between the emails** (`private-notes-between-mails`). What was said on the phone stands between the emails it belongs to. Add it to the email thread.
 - If people who answer the public get insults or threats among real questions: **Likely abuse in its own folder** (`likely-abuse-kept-apart`). They choose when to read it, and a rude message with a real question is still found.
 - If emails from outside ask for money, papers or passwords: **Who really sent it** (`who-really-sent-it`). A false address behind a known name is seen before anybody answers. Add it to the email thread.
+- If the same customer writes by email today and by text tomorrow: **One thread for email and chat** (`one-thread-any-channel`). Everything stands in one line, and you choose how the answer goes.
 
 ## Compare
 
@@ -29,6 +30,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Channel message list | Mixed, each reply quotes | Starts at the first new one | Look for your name | Good, wide lines | Same list, tools behind dots | Talks cross each other |
 | Collapsed email thread | One subject only | New ones are open | Read the newest | Best: full page | Good, two lines each | Reply goes to the wrong people |
 | Thread side panel | Main list stays short | Slow: open thread after thread | Look in each thread | Panel is narrow | Thread covers the channel | Decisions hidden in a thread |
+| One thread for email and chat | One person, all ways together | One line in order of time | Read the last message | Emails cut to three lines | Good, way above the box | Answer goes out the wrong way |
 | Video call | One at a time | Nothing left to read | Asked on the spot | Show it on the screen | Works, small pictures | Nothing is written down |
 | Private notes between the emails | One subject only | Your notes tell what happened | Read the newest | Full page, files in notes | Good, note button at the end | Taken for something that is sent |
 | Channel with topics | Best: one place for each | Best: Next, topic by topic | Last lines show your name | Good, wide lines | Topic list, then topic | Messages in the wrong topic |
@@ -59,37 +61,42 @@ Older emails fold to one line each; the newest is open to read. Best for: Email 
 Replies to one message open beside the channel, not in it. Best for: Busy channels, where one message can start a long talk that most people do not need. Avoid when: Groups under about 8 people, where a second place to look costs more than it saves. In the test: The channel stays short, but catching up is opening thread after thread.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads/thread-side-panel.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/previews/thread-side-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/previews/thread-side-panel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/thread-side-panel.html)
 
-### 5. Video call (`video-call`)
+### 5. One thread for email and chat (`one-thread-any-channel`)
+
+Email, chat and text of one person in one line, each marked. You choose which way the answer goes. Best for: Shops, clinics, schools and agencies whose customers write whichever way is at hand. Avoid when: Everybody writes the same way, or several people at the customer take part in one email.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads/one-thread-any-channel.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/previews/one-thread-any-channel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/previews/one-thread-any-channel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/one-thread-any-channel.html)
+
+### 6. Video call (`video-call`)
 
 Check sound and picture, join, then keep the call in a small window. Best for: Appointments, lessons, interviews and support, where people have to see or show something. Avoid when: A written answer is enough, or people need to find it again later. In the test: Joining is safe: you see yourself, hear nothing by surprise, and the button says the microphone is off.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads/video-call.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/previews/video-call.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/previews/video-call-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/video-call.html)
 
-### 6. Private notes between the emails (`private-notes-between-mails`)
+### 7. Private notes between the emails (`private-notes-between-mails`)
 
 Write a note to yourself between two emails: a phone call, a number, a photo. Only you see it. Best for: One person deals with long matters by email and by phone, and comes back after days. Avoid when: Colleagues need the note too: use a team note in a support inbox.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads/private-notes-between-mails.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/previews/private-notes-between-mails.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/previews/private-notes-between-mails-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/private-notes-between-mails.html)
 
-### 7. Channel with topics (`topics-in-a-channel`)
+### 8. Channel with topics (`topics-in-a-channel`)
 
 Every message belongs to a named topic; read one topic at a time. Best for: Rooms where messages are about orders, cases or jobs, and people come back after hours or days. Avoid when: Small talk, or people who will not give things a name. In the test: Next, Next, Next: 21 messages in six short talks instead of one long mix.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads/topics-in-a-channel.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/previews/topics-in-a-channel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/previews/topics-in-a-channel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/topics-in-a-channel.html)
 
-### 8. Message requests (`message-requests`)
+### 9. Message requests (`message-requests`)
 
 A new person waits until you accept, decline or block them. Best for: Public profiles, marketplaces and work addresses that strangers can write to. Avoid when: Every message is a customer who must get an answer, as on a support line. In the test: One clear question for each new person, with the facts above it.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads/message-requests.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/previews/message-requests.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/previews/message-requests-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/message-requests.html)
 
-### 9. Who really sent it (`who-really-sent-it`)
+### 10. Who really sent it (`who-really-sent-it`)
 
 The real address under the name, the checks behind it, and a warning when something is off. Best for: Mail to people who pay invoices, change bank details or hold customer data. Any inbox that takes mail from outside. Avoid when: Everybody in it is signed in, as in a team chat. There the profile is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads/who-really-sent-it.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/previews/who-really-sent-it.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/previews/who-really-sent-it-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/who-really-sent-it.html)
 
-### 10. Chat with open questions on top (`open-questions`)
+### 11. Chat with open questions on top (`open-questions`)
 
 New idea, not seen in a product yet. Questions to you stay on top of the chat until you answer them. Best for: Teams who ask each other for things in chat all day, and people who are often away for hours. Avoid when: The chat is mostly news and small talk, or a task list already holds what people ask for. In the test: The only one that tells you who waits. For everything else it is a channel with less room.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads/open-questions.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/previews/open-questions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/previews/open-questions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/open-questions.html)
 
-### 11. Likely abuse in its own folder (`likely-abuse-kept-apart`)
+### 12. Likely abuse in its own folder (`likely-abuse-kept-apart`)
 
 Hurtful messages skip your chats. They wait covered in a folder until you choose to read them. Best for: Shops, public people, councils and support teams who get insults or threats among real questions. Avoid when: A small team that knows everybody who writes. Muting or blocking one person is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads/likely-abuse-kept-apart.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/previews/likely-abuse-kept-apart.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/previews/likely-abuse-kept-apart-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/likely-abuse-kept-apart.html)
@@ -111,6 +118,7 @@ Hurtful messages skip your chats. They wait covered in a folder until you choose
 - Showing the first words of a hurtful message in a list or in an alert. Show the kind and the number instead.
 - Hiding likely abuse without saying where. A real customer with strong words then waits for ever.
 - A name without its address. Anybody can write any name.
+- An answer that goes out by another way than people think. Name the way in the button: Send text.
 
 ## Test results
 
@@ -152,6 +160,6 @@ Goals:
 
 ## Often used with it
 
-[Inbox pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md), [Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md), [CRM screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md), [Message composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md), [Notification centres](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md), [People and avatars](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Empty states](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md), [Reporting and moderating content](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation.md), [Count badges, unread and new marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/count-badges.md), [Dates and times as text](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-text.md), [File and document lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-lists.md), [Dividers and grouping](https://mj1618.github.io/handfeel-ux-atlas/index/types/dividers.md), [Scroll areas, sticky parts and back to top](https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas.md), [Device permission prompts](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts.md)
+[Inbox pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md), [Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md), [CRM screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md), [Message composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md), [Notification centres](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md), [People and avatars](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Empty states](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md), [Reporting and moderating content](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md), [Count badges, unread and new marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/count-badges.md), [Dates and times as text](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-text.md), [File and document lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-lists.md), [Dividers and grouping](https://mj1618.github.io/handfeel-ux-atlas/index/types/dividers.md), [Scroll areas, sticky parts and back to top](https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas.md), [Device permission prompts](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=message-threads. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.json

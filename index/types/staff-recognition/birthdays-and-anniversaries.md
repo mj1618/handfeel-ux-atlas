@@ -80,3 +80,4 @@ The same order. Field and button stand under each other, the button in a row mov
 
 - [Group card to sign](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-recognition/group-card.md): One card, everybody adds a few lines, and it reaches the person on the day.
 - [Staff directories and org charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories.md): Find out who somebody is, what they do, who they report to and how to reach them.
+- Alternative to [Birthday or anniversary email](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails/birthday-greeting.md) in Newsletters and promotion emails: A wish on the person’s own day, signed by people, with a small gift and nothing else to sell.

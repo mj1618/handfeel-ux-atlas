@@ -78,7 +78,7 @@ The graph becomes a list from top to bottom. Steps that run side by side stand c
 ## Also consider
 
 - [Job log with folding steps](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers/step-log.md) in Logs, errors and traces: The output of one run, folded into its steps. The step that failed is already open.
-- [Automation overviews and runs](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-runs.md): See that automations work, find out why one did not, and put it right.
+- [Automation overviews and runs](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-runs.md): See that automations work, find out why one did not, put it right, and know what they save.
 - [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
 - [Deployment list with the live version on top](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-tracking/deployment-list.md): What is live now stands large on top with Roll back; every earlier version is below.
 - Alternative to [Data lineage map](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/where-the-data-goes.md) in Integrations, API keys and webhooks: Sources, steps and reports as boxes and lines. Press one to see all that depends on it.

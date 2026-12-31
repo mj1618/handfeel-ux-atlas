@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check in at the place</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.page { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--sp-10); max-width: 1000px; margin: 0 auto; padding: var(--sp-8); align-items: start; }
+.place { display: grid; gap: var(--sp-5); min-width: 0; }
+.map { position: relative; border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--line); }
+.map svg { display: block; width: 100%; height: 240px; }
+.m-land { fill: var(--surface-2); } .m-road { stroke: var(--surface); stroke-width: 20; fill: none; } .m-small { stroke-width: 10; } .m-park { fill: color-mix(in oklab, var(--good) 14%, var(--surface-2)); } .m-house { fill: color-mix(in oklab, var(--text) 9%, var(--surface-2)); }
+.m-ring { fill: color-mix(in oklab, var(--accent) 12%, transparent); stroke: var(--accent); stroke-width: 1.5; } .m-pin { fill: var(--text); } .m-hole { fill: var(--surface); } .m-you { fill: var(--accent); stroke: var(--surface); stroke-width: 3; }
+.map p { position: absolute; inset: auto var(--sp-3) var(--sp-3) auto; margin: 0; padding: 4px 10px; border-radius: var(--r-md); background: var(--surface); font-size: var(--fs-13); font-weight: var(--fw-medium); }
+h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); outline: none; text-wrap: balance; }
+.what p { margin: var(--sp-1) 0 0; }
+.big { font-size: 40px; line-height: 1.1; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; margin: 0; }
+.acts { display: grid; gap: var(--sp-2); max-width: 440px; } .acts .ui-btn--primary { min-height: 60px; font-size: var(--fs-16); }
+.day h2 { margin: 0 0 var(--sp-2); font-size: var(--fs-16); } .day ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.day button { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 2px var(--sp-3); width: 100%; padding: var(--sp-3) var(--sp-2); border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.day button:hover { background: var(--wash-1); } .day button[aria-current] { background: var(--wash-accent); } .day b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .day small { grid-column: 2; font-size: var(--fs-13); color: var(--text-muted); } .day time { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.priv { margin: var(--sp-4) 0 0; }
+.cam { position: relative; display: grid; place-items: center; height: 260px; border-radius: var(--r-lg); background: color-mix(in oklab, var(--text) 82%, var(--surface)); overflow: hidden; }
+.cam svg { width: 170px; height: 200px; transform: scale(.82) rotate(-5deg); transition: transform 1.1s var(--ease-out); } .cam.is-close svg { transform: none; }
+.cam::after { content: ""; position: absolute; width: 150px; height: 150px; border: 3px solid var(--surface); border-radius: 18px; } .cam.is-found::after { border-color: var(--accent); }
+.s-card { fill: var(--surface); } .s-ink { fill: var(--text); }
+@media (max-width: 860px) { .page { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); padding: var(--sp-4); max-width: 560px; } .map svg { height: 190px; } .acts { max-width: none; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <section class="place" id="place" aria-label="Place"></section>
+  <section class="day" aria-labelledby="day-h"><h2 id="day-h">Your visits today</h2><ol id="day"></ol><p class="priv ui-small ui-muted">The phone notices when you come to a place on this list and when you leave it. Nobody sees where you go in between.</p></section>
+</main>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="scan">
+  <button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title">Scan the code at the door</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack">
+    <div class="cam" id="cam" role="img" aria-label="Camera"><svg viewBox="0 0 170 200" aria-hidden="true"><rect class="s-card" width="170" height="200" rx="10"/><g class="s-ink" id="qr"></g><rect class="s-ink" x="50" y="176" width="70" height="8" rx="2"/></svg></div>
+    <p class="ui-small ui-muted" id="scan-t" role="status" style="margin:0"></p>
+    <form id="hand" novalidate class="ui-field"><label class="ui-label" for="code">Or type the code under it</label><div class="ui-row"><input class="ui-input" id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="DS-4821" aria-describedby="code-e"><button class="ui-btn ui-btn--lg">Check in</button></div><p class="ui-error" id="code-e" hidden></p></form>
+  </div>
+</dialog>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="why">
+  <button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title">Check in without proof</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><p style="margin:0">Say why, and you are checked in. Imogen sees the reason with the visit.</p><div class="ui-stack ui-stack--sm" id="reasons"></div></div>
+</dialog>
+<script>
+/* The fit-out crew of the other options. It is Monday 28 December, 6:58 am, and this is Ansel’s own phone. */
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const clock = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`;
+const long = (m) => (m < 1 ? 'less than a minute' : `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')} hours`);
+const VISITS = () => [
+  { id: 'ds', name: 'Dental surgery fit-out', at: '12 Mercer Lane, Carlton', plan: 420, m: 40, code: 'DS-4821' },
+  { id: 'l3', name: 'Level 3 office and meeting rooms', at: '250 Queens Parade, Fitzroy North', plan: 780, m: 3400, code: 'QP-3307' },
+  { id: 'kc', name: 'Kitchen measure-up, Papadopoulos-Winter family', at: '7 Wattle Grove, Northcote', plan: 930, m: 6200, code: '' }];
+const REASONS = ['The location is wrong', 'The code is missing or torn', 'I am meeting them somewhere else'];
+let visits, cur, start, base, off, timer;
+const now = () => base + Math.floor((Date.now() - start) / 60000);
+const v = () => visits.find((x) => x.id === cur), far = (x) => (x.m < 1000 ? `${x.m} m` : `${(x.m / 1000).toFixed(1)} km`);
+const NEAR = 100;
+const proof = (x) => (x.how === 'code' ? 'Code scanned' : x.how === 'gps' ? `${far(x)} from the door` : `No proof: ${x.how.toLowerCase()}`);
+
+function map(x) {
+  const close = x.m <= NEAR, you = off ? '' : close ? '<circle class="m-you" cx="338" cy="142" r="9"/>' : '<circle class="m-you" cx="70" cy="204" r="9"/>';
+  return `<div class="map"><svg viewBox="0 0 600 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect class="m-land" width="600" height="240"/><rect class="m-park" x="430" y="20" width="150" height="80" rx="8"/><path class="m-road" d="M0 168H600M210 0V240M400 0V240"/><path class="m-road m-small" d="M0 60H400M110 60V168M500 168V240"/>${[[232, 78, 60, 34], [304, 78, 74, 66], [232, 122, 60, 26], [20, 80, 70, 66], [130, 80, 60, 60], [24, 190, 160, 34], [232, 192, 150, 34], [422, 116, 70, 34]].map((r) => `<rect class="m-house" x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}" rx="3"/>`).join('')}<circle class="m-ring" cx="308" cy="118" r="58"/>${you}<path class="m-pin" d="M308 122c-9-11-14-17-14-25a14 14 0 0 1 28 0c0 8-5 14-14 25z"/><circle class="m-hole" cx="308" cy="97" r="5"/></svg><p>${off ? 'Location is off' : `You are ${far(x)} away`}</p></div>`;
+}
+const btn = (k, words, main, icon) => `<button class="ui-btn ui-btn--${main ? 'primary ui-btn--xl' : 'lg'} ui-btn--block" data-do="${k}">${icon ? ui.icon(icon) : ''}${words}</button>`;
+function draw(focus) {
+  const x = v(), other = visits.find((o) => o.from != null && o.to == null && o !== x);
+  let h, close = x.m <= NEAR && !off;
+  if (x.to != null) h = `<div class="what"><h1 tabindex="-1">Checked out at ${clock(x.to)}</h1><p class="ui-muted">${esc(x.name)}, ${esc(x.at)}</p></div><dl class="ui-dl ui-dl--rows"><div><dt>Here</dt><dd class="ui-num">${clock(x.from)} to ${clock(x.to)}</dd></div><div><dt>Time</dt><dd>${long(x.to - x.from)}</dd></div><div><dt>Proof</dt><dd>${esc(proof(x))}</dd></div></dl><div class="acts">${btn('back', 'I am still here')}</div>`;
+  else if (x.from != null && x.gone) h = `<div class="what"><h1 tabindex="-1">Did you leave at ${clock(x.gone)}?</h1><p class="ui-muted">You are ${far(x)} away and still checked in at ${esc(x.name)}.</p></div><div class="acts">${btn('left', `Yes, check out at ${clock(x.gone)}`, 1)}${btn('stay', 'No, I am still working here')}</div>`;
+  else if (x.from != null) h = `<div class="what"><h1 tabindex="-1">You are at ${esc(x.name)}</h1><p class="ui-muted">Checked in at ${clock(x.from)}. ${esc(proof(x))}.</p></div><p class="big" id="run"></p><div class="acts">${btn('out', 'Check out', 1)}</div>`;
+  else h = `${map(x)}<div class="what"><h1 tabindex="-1">${esc(x.name)}</h1><p class="ui-muted">${esc(x.at)}</p></div>${other ? `<p style="margin:0">You are checked in at ${esc(other.name)}. Checking in here checks you out there.</p>` : ''}<div class="acts">${close ? btn('gps', 'Check in here', 1, 'map-pin') + (x.code ? btn('scan', 'Scan the code at the door') : '') : x.code ? btn('scan', 'Scan the code at the door', 1) + btn('why', 'Check in without the code') : btn('why', 'Check in without proof')}</div>${close ? '' : `<p class="ui-small ui-muted" style="margin:0">${off ? 'Location is switched off for this app, so the code at the door proves the place.' : `Within ${NEAR} m one press is enough.${x.code ? ' From here you need the code at the door.' : ' There is no code at this door.'}`}</p>`}`;
+  $('place').innerHTML = h; tick();
+  $('day').innerHTML = visits.map((o) => `<li><button data-v="${o.id}"${o === x ? ' aria-current="true"' : ''}><time>${clock(o.from ?? o.plan)}</time><b>${esc(o.name)}</b><small>${o.to != null ? `Left at ${clock(o.to)}, ${long(o.to - o.from)}` : o.from != null ? 'You are here now' : off ? 'Planned' : `Planned, ${far(o)} away`}</small></button></li>`).join('');
+  if (focus) $('place').querySelector('h1').focus({ preventScroll: innerWidth > 860 });
+}
+function tick() { const r = $('run'), x = v(); if (r) { const t = long(now() - x.from).replace(' hours', ''); r.textContent = now() === x.from ? 'Just now' : t; } }
+function into(how) {
+  const x = v(), before = JSON.stringify(visits);
+  visits.forEach((o) => { if (o !== x && o.from != null && o.to == null) o.to = now(); });
+  Object.assign(x, { from: now(), to: null, how, gone: null }); draw(true); ui.settle($('place'));
+  ui.toast(`Checked in at ${clock(x.from)}`, { action: 'Undo', onAction() { visits = JSON.parse(before); draw(true); } });
+}
+let look;
+function scan() {
+  const x = v(), cam = $('cam'); clearTimeout(look); cam.className = 'cam'; $('scan-t').textContent = 'Hold the phone in front of the sign.'; $('code').value = ''; $('code').placeholder = x.code; bad('');
+  ui.open('scan');
+  const slow = ui.state === 'scan' && !scan.again;
+  look = setTimeout(() => { cam.classList.add('is-close'); look = setTimeout(() => { cam.classList.add('is-found'); $('scan-t').textContent = `${x.name}. Found.`; look = setTimeout(() => { ui.close('scan'); into('code'); }, 700); }, 1900); }, slow ? 9000 : 500);
+  scan.again = true;
+}
+function bad(t) { $('code-e').hidden = !t; $('code-e').textContent = t; $('code').toggleAttribute('aria-invalid', !!t); if (t) $('code').setAttribute('aria-invalid', 'true'); }
+$('scan').addEventListener('close', () => clearTimeout(look));
+$('code').onfocus = () => { clearTimeout(look); };
+$('code').oninput = () => bad('');
+$('hand').onsubmit = (e) => { e.preventDefault(); const t = $('code').value.trim().toUpperCase().replace(/[\s-]/g, ''), hit = visits.find((o) => o.code && o.code.replace('-', '') === t);
+  if (!t) bad('Type the letters and numbers under the code'); else if (!hit) bad('No place has this code. Look at it once more'); else if (hit !== v()) bad(`This code belongs to ${hit.name}`); else { ui.close('scan'); return into('code'); } $('code').focus(); };
+$('reasons').innerHTML = REASONS.map((r) => `<button class="ui-btn ui-btn--lg ui-btn--block" data-why="${r}">${r}</button>`).join('');
+$('qr').innerHTML = (() => { let s = '', n = 7; const eye = (x, y) => `<path fill-rule="evenodd" d="M${x} ${y}h42v42h-42zM${x + 6} ${y + 6}v30h30v-30z"/><rect x="${x + 12}" y="${y + 12}" width="18" height="18"/>`;
+  for (let y = 0; y < 21; y++) for (let x = 0; x < 21; x++) { n = (n * 73 + 41) % 1009; if ((x < 8 && y < 8) || (x > 12 && y < 8) || (x < 8 && y > 12)) continue; if (n % 2) s += `<rect x="${22 + x * 6}" y="${26 + y * 6}" width="6" height="6"/>`; } return s + eye(22, 26) + eye(106, 26) + eye(22, 110); })();
+document.addEventListener('click', (e) => {
+  const d = e.target.closest('[data-do]')?.dataset.do, w = e.target.closest('[data-why]'), o = e.target.closest('[data-v]'), x = v();
+  if (o) { cur = o.dataset.v; draw(true); }
+  else if (w) { ui.close('why'); into(w.dataset.why); }
+  else if (d === 'gps') into('gps'); else if (d === 'scan') scan(); else if (d === 'why') ui.open('why');
+  else if (d === 'out') { x.to = now(); draw(true); ui.settle($('place')); } else if (d === 'left') { x.to = x.gone; x.gone = null; draw(true); }
+  else if (d === 'stay') { x.gone = null; draw(true); } else if (d === 'back') { x.to = null; draw(true); }
+});
+document.addEventListener('ui:state', () => { const s = ui.state; visits = VISITS(); cur = 'ds'; off = s === 'location-off'; start = Date.now(); base = 418; scan.again = false; clearInterval(timer); timer = setInterval(tick, 5000);
+  if (s === 'too-far') cur = 'l3';
+  if (s === 'here' || s === 'left') { Object.assign(visits[0], { from: 418, how: 'gps' }); base = 702; }
+  if (s === 'left') { Object.assign(visits[0], { from: 418, gone: 691, m: 2100 }); visits[1].m = 1300; }
+  if (s === 'checked-out') { Object.assign(visits[0], { from: 418, to: 691, how: 'gps' }); base = 702; }
+  draw(); if (s === 'scan') queueMicrotask(scan); });
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 Type what it should have been next to what was paid. The rest is worked out.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One person was paid too little or too much, and the pay run has left.
@@ -90,4 +90,5 @@ Each line takes two rows: name and field, then “Paid 2 h” and the difference
 - [Returns and refunds](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md): Take something back, send a new one, or return the right amount of money.
 - [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md): Find out who changed what and when, see the old value, and go back if needed.
 - [Before and after comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/before-and-after.md) in Comparisons: One place at two moments; drag the divider or read the list of changes.
+- Alternative to [Change or cancel approved leave](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave/change-or-cancel-approved-leave.md) in Leave and absence: Open leave that was already agreed, press the days you give back, and see what returns to you.
 - Alternative to [Final pay calculation](https://mj1618.github.io/handfeel-ux-atlas/index/types/offboarding/final-pay-calculation.md) in Offboarding: Set the last day, leave and notice, and see the last payment add up line by line.

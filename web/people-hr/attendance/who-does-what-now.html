@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who is working on what right now</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.head { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-6); align-items: flex-end; justify-content: space-between; }
+.head h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); margin: 0 0 var(--sp-1); } .head p { margin: 0; } .head .ui-row { flex-wrap: wrap; }
+.live { display: inline-flex; align-items: center; gap: 8px; } .live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--good); } .live.is-off::before { background: var(--warn); }
+.group { margin: 0; } .group > h2 { font-size: var(--fs-16); font-weight: var(--fw-strong); margin: 0 0 var(--sp-1); display: flex; gap: var(--sp-2); align-items: baseline; } .group > h2 span { font-weight: var(--fw-regular); color: var(--text-muted); font-size: var(--fs-14); }
+.group ul { list-style: none; margin: 0; padding: 0; }
+.row { display: grid; grid-template-columns: 32px minmax(0, 1fr) minmax(0, 1.5fr) 92px 148px; gap: var(--sp-1) var(--sp-3); align-items: center; padding: var(--sp-2) 0; border-top: 1px solid var(--line); min-height: 53px; }
+.row .say { min-width: 0; overflow-wrap: anywhere; } .row .say small { display: block; font-size: var(--fs-13); color: var(--text-muted); } .row .time { text-align: right; font-variant-numeric: tabular-nums; } .row .time.is-long { color: var(--bad); font-weight: var(--fw-strong); } .row .do { display: flex; justify-content: flex-end; }
+.row.is-fresh { animation: fresh 2.4s var(--ease-out); } @keyframes fresh { from { background: var(--wash-accent); } }
+.work { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-1) var(--sp-5); padding: var(--sp-3) 0; border-top: 1px solid var(--line); align-items: center; } .work .who { display: flex; flex-wrap: wrap; gap: 6px var(--sp-5); } .work .who > span { display: inline-flex; align-items: center; gap: 8px; } .work small { color: var(--text-muted); font-size: var(--fs-13); }
+@media (max-width: 640px) { .row { grid-template-columns: 32px minmax(0, 1fr) auto; } .row .say { grid-column: 2 / -1; grid-row: 2; } .row .time { grid-column: 3; grid-row: 1; } .row .do { grid-column: 2 / -1; justify-content: flex-start; } .row .do:empty { display: none; } .work { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="ui-page" style="max-width:960px;margin-inline:auto">
+  <header class="head"><div><h1 id="sum" tabindex="-1" style="outline:none"></h1><p class="ui-muted"><span class="live" id="live"></span></p></div>
+    <div class="ui-row"><span class="ui-segment" role="group" aria-label="Sort by" id="by"><button type="button" aria-pressed="true" data-value="people">People</button><button type="button" aria-pressed="false" data-value="work">Work</button></span><span class="ui-select"><select id="team" aria-label="Team"><option value="">All teams</option><option>Warehouse</option><option>Office</option><option>Sales</option></select></span></div></header>
+  <div id="out" class="ui-stack ui-stack--lg"></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="give" popover></div>
+<form class="ui-popover ui-popover--sheet" id="ask" popover aria-label="Ask"><div class="ui-field"><label class="ui-label" for="msg" id="ask-l">Message</label><textarea class="ui-textarea" id="msg" rows="3"></textarea></div><button class="ui-btn ui-btn--primary" style="margin-top:12px">Send</button></form>
+<script>
+/* The same fifteen people in every option of this type, two hours later than in the list of today. */
+const PEOPLE = [['Aisha Rahman', 'Warehouse'], ['Ben Kowalczyk', 'Warehouse'], ['Chloe Tran', 'Warehouse'], ["Daniel O'Rourke", 'Warehouse'], ['Emeka Obi', 'Warehouse'], ['Grace Lindqvist', 'Office'], ['Hannah Weiss', 'Office'], ['Isabel Montgomery-Castellanos', 'Office'], ['Kofi Mensah', 'Office'], ['Jonah Reid', 'Sales'], ['Lena Fischer', 'Sales'], ['Marcus Adeyemi', 'Sales'], ['Priya Nair', 'Sales'], ['Sofia Marchetti', 'Sales'], ['Tom Whitfield', 'Sales']].map(([name, team], i) => ({ i, name, first: name.split(' ')[0], team }));
+const hash = (text) => { let h = 2166136261; for (const c of text) h = Math.imul(h ^ c.charCodeAt(0), 16777619); h ^= h >>> 15; return ((Math.imul(h, 2246822519) ^ h >>> 13) >>> 0) / 4294967296; };
+const face = (p, size = '') => '<span class="ui-avatar ' + size + ' ui-avatar--' + (Math.floor(hash(p.name) * 6) + 1) + '" aria-hidden="true">' + p.name.split(/[ -]/).map((w) => w[0]).slice(0, 2).join('') + '</span>';
+const $ = (id) => document.getElementById(id), S = ui.state, esc = ui.escape;
+const span = (m) => m < 60 ? m + ' min' : Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + m % 60 + ' min' : ''), clock = (m) => ((Math.floor(m / 60) + 11) % 12 + 1) + ':' + String(m % 60).padStart(2, '0') + (m < 720 ? ' am' : ' pm');
+let NOW = 11 * 60 + 40, by = 'people', team = '', who = null;
+/* what they started themselves: [work, where, minutes so far, usual minutes] */
+const DOING = { Aisha: ['Packing orders', 'Table 2', 34, 60], Ben: ['Unloading the truck', 'Dock 1', 22, 45], Daniel: ['Packing order 4182', 'Table 1', 112, 25], Grace: ['Supplier invoices', 'Desk', 48, 90], Isabel: ['January roster', 'From home', 27, 60], Kofi: null, Jonah: ['Quote for Bellbird Primary School', 'Desk', 16, 40], Lena: ['Customer calls', 'Desk', 41, 60], Marcus: ['Visit to Riverbend Physiotherapy', 'On the road', 55, 90], Priya: ['Customer calls', 'Desk', 8, 60], Sofia: 'break', Tom: ['Customer calls', 'Desk', 19, 60] };
+const FREE = { Kofi: 18 }, WAIT = [['Count shelf C4', 'Warehouse, 30 min'], ['Answer 6 return requests', 'Office, 45 min'], ['Check the new price list', 'Sales, 20 min']];
+let list = PEOPLE.map((p) => { const d = DOING[p.first]; if (p.first === 'Chloe') return { p, is: 'out', why: 'Starts at 12:00 pm' }; if (p.first === 'Emeka') return { p, is: 'out', why: 'Sick today' }; if (p.first === 'Hannah') return { p, is: 'out', why: 'On leave until Monday' };
+  return d === 'break' ? { p, is: 'break', work: 'On a break', at: 'Usually back after 30 min', from: NOW - 12 } : d ? { p, is: 'work', work: d[0], at: d[1], from: NOW - d[2], usual: d[3] } : { p, is: 'free', work: 'Nothing started', at: 'Finished “Post and parcels” at ' + clock(NOW - FREE[p.first]), from: NOW - FREE[p.first] }; });
+if (S === 'all-busy') for (const x of list) { if (x.is === 'free') Object.assign(x, { is: 'work', work: 'Answer 6 return requests', at: 'Desk', from: NOW - 5, usual: 45 }); if (x.p.first === 'Daniel') x.from = NOW - 14; }
+if (S === 'before-work') { NOW = 7 * 60 + 40; list = PEOPLE.map((p) => ({ p, is: 'out', why: 'Not started yet' })); }
+const long = (x) => x.is === 'work' && NOW - x.from > x.usual * 2, look = (x) => x.is === 'free' || long(x);
+const act = (x) => S === 'connection-lost' ? '' : x.asked ? '<span class="ui-small ui-muted">Asked at ' + clock(x.asked) + '</span>' : x.is === 'free' ? '<button class="ui-btn" data-give="' + x.p.i + '" data-ui-menu="give" data-ui-align="end">Give work' + ui.icon('chevron-down', 'sm') + '</button>' : long(x) ? '<button class="ui-btn" data-ask="' + x.p.i + '" data-ui-popover="ask" data-ui-align="end">' + ui.icon('chat', 'sm') + 'Ask ' + x.p.first + '</button>' : '';
+const row = (x) => '<li class="row ' + (x.fresh ? 'is-fresh' : '') + '" data-i="' + x.p.i + '">' + face(x.p) + '<span class="ui-two"><span class="ui-strong">' + esc(x.p.name) + '</span><small>' + x.p.team + '</small></span><div class="say"><span>' + esc(x.work) + '</span><small>' + (long(x) ? 'Usually ' + x.usual + ' min. ' : '') + x.at + '</small></div><span class="time ' + (long(x) ? 'is-long' : '') + '" title="Since ' + clock(x.from) + '">' + span(NOW - x.from) + '</span><div class="do">' + act(x) + '</div></li>';
+const group = (name, l, n = l.length) => l.length ? '<section class="group"><h2>' + name + ' <span>' + n + '</span></h2><ul>' + l.join('') + '</ul></section>' : '';
+function draw() {
+  const l = list.filter((x) => !team || x.p.team === team), of = (f) => l.filter(f).sort((a, b) => a.from - b.from), top = of(look), busy = of((x) => x.is === 'work' && !long(x)), rest = of((x) => x.is === 'break'), out = l.filter((x) => x.is === 'out'), free = top.filter((x) => x.is === 'free').length, stuck = top.length - free;
+  $('sum').textContent = S === 'before-work' ? 'Nobody has started yet' : (S === 'connection-lost' ? 'Last known: ' : '') + (free ? free + ' free' + (stuck ? ', ' : '') : '') + (stuck ? stuck + ' on one thing too long' : '') + (top.length ? ', ' : '') + busy.length + ' busy';
+  const gone = out.length ? '<section class="group"><h2>Not here <span>' + out.length + '</span></h2><ul>' + out.map((x) => '<li class="row" style="grid-template-columns:32px minmax(0,1fr) minmax(0,1.5fr)">' + face(x.p) + '<span class="ui-two"><span>' + esc(x.p.name) + '</span><small>' + x.p.team + '</small></span><div class="say ui-muted">' + x.why + '</div></li>').join('') + '</ul></section>' : '';
+  if (by === 'people') $('out').innerHTML = group('Have a look', top.map(row)) + group('Working', busy.map(row)) + group('On a break', rest.map(row)) + gone;
+  else { const jobs = Map.groupBy(of((x) => x.is === 'work'), (x) => x.work); $('out').innerHTML = group('Being done now', [...jobs].sort((a, b) => b[1].length - a[1].length).map(([w, xs]) => '<li class="work"><span class="ui-strong">' + esc(w) + '</span><div class="who">' + xs.map((x) => '<span>' + face(x.p, 'ui-avatar--sm') + esc(x.p.name) + ' <small class="' + (long(x) ? 'ui-strong' : '') + '">' + span(NOW - x.from) + '</small></span>').join('') + '</div></li>')) + group('Nobody on it', WAIT.map(([w, m]) => '<li class="work"><span>' + w + '</span><small>' + m + '</small></li>')); }
+  $('live').textContent = S === 'connection-lost' ? 'No connection since 11:31 am. These are the last times we know.' : 'Live, ' + clock(NOW); $('live').classList.toggle('is-off', S === 'connection-lost');
+  list.forEach((x) => { x.fresh = false; });
+}
+$('team').onchange = (e) => { team = e.target.value; draw(); }; $('by').addEventListener('ui:change', (e) => { by = e.detail.value; draw(); });
+document.addEventListener('click', (e) => {
+  const g = e.target.closest('[data-give]'), a = e.target.closest('[data-ask]'), w = e.target.closest('[data-w]');
+  if (g) { who = list[g.dataset.give]; $('give').innerHTML = '<div class="ui-menu__label">Waiting work for ' + who.p.first + '</div>' + WAIT.map(([n, m], i) => '<button class="ui-menu__item" type="button" data-w="' + i + '"><span class="ui-two"><span>' + n + '</span><small>' + m + '</small></span></button>').join(''); }
+  if (a) { who = list[a.dataset.ask]; $('ask-l').textContent = 'Message to ' + who.p.first; $('msg').value = 'Hi ' + who.p.first + ', do you need a hand with “' + who.work + '”?'; }
+  if (w && who) { const x = who, was = { ...x }, [job] = WAIT.splice(w.dataset.w, 1); ui.hide($('give')); Object.assign(x, { is: 'work', work: job[0], at: 'Given by you just now', from: NOW, usual: 45, fresh: true }); draw(); $('sum').focus({ preventScroll: true }); ui.toast(x.p.first + ' gets “' + job[0] + '”', { action: 'Undo', onAction() { WAIT.push(job); Object.assign(x, was); draw(); document.querySelector('[data-give]')?.focus(); } }); }
+});
+$('ask').addEventListener('submit', (e) => { e.preventDefault(); if (!$('msg').value.trim()) return $('msg').focus(); who.asked = NOW; ui.hide($('ask')); draw(); $('sum').focus({ preventScroll: true }); ui.toast('Sent to ' + who.p.first, { kind: 'good' }); });
+/* the page keeps itself up to date: a minute passes, somebody starts something else */
+const busyUi = () => document.querySelector('.ui-menu:popover-open, .ui-popover:popover-open') || $('out').contains(document.activeElement);
+const NEXT = [['Tom', 'Quote for Northgate Dental Clinic', 'Desk'], ['Ben', 'Packing orders', 'Table 3'], ['Sofia', 'Customer calls', 'Desk']];
+if (S !== 'connection-lost' && S !== 'before-work' && !hf.preview) setInterval(() => { if (hf.paused || busyUi()) return; NOW++; const n = NOW % 2 === 0 && NEXT.shift(); if (n) { const x = list.find((y) => y.p.first === n[0]); Object.assign(x, { is: 'work', work: n[1], at: n[2], from: NOW, usual: 60, fresh: true }); } draw(); }, 8000);
+if (S === 'by-work') { by = 'work'; for (const b of $('by').children) b.setAttribute('aria-pressed', b.dataset.value === by); }
+draw();
+</script>
+</body>
+</html>

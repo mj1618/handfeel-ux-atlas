@@ -88,6 +88,7 @@ The bar stands under the name and the button takes the full width. Exceptions ha
 - [Automation builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders.md): Let someone set up work that then happens by itself, and be sure it does the right thing.
 - [Autonomy level per task](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/autonomy-per-task.md) in Roles and permissions: Choose per task whether the assistant acts alone, tells you, asks first or never does it.
 - Alternative to [Planned actions you can stop](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights/runs-unless-stopped.md): Today’s routine actions run at 5 pm by themselves. You only stop the wrong ones.
+- Alternative to [Time saved by automations](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-runs/time-saved.md) in Automation overviews and runs: Enter once what one run saves. Every run adds to a total by automation and by month.
 
 ## Tested by agents, not by people
 

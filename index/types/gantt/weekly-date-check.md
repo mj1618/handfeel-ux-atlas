@@ -3,7 +3,7 @@
 
 Every Monday each person says yes or later to their next dates. The plan stays true without a meeting.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt.md
 Rebuild it with the product's own components. Not tested yet.
 
 A new idea of this atlas, not seen in a product yet. In every plan we looked at a wrong date looks as sure as a right one, and somebody has to chase people for news. Here the plan asks: at most five questions, one press each, and only dates that are near. Who says "later" sees the effect on others first, and the lead decides. Closest things: reminders by automation, stand-up bots that ask for text, and status updates on goals. It could fail when people press yes without thinking, or when a later date is punished.
@@ -90,3 +90,4 @@ This is where most people answer. Questions fill the width with buttons of 44 px
 - [Tasks grouped by due date](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/by-when.md) in Task lists and task pages: My tasks under Overdue, Today, This week and Later, moved with one key.
 - Alternative to [Progress against time](https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages/progress-against-time.md) in Goals and project progress: A mark for today on every bar shows which projects have less work done than time gone.
 - Alternative to [Portfolio timeline with moved dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-portfolios/portfolio-timeline.md) in Project portfolios: A bar per project up to its finish; the part past the promised date is hatched in red.
+- Alternative to [Gantt baseline: first plan behind the present one](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt/first-plan-behind-the-new-one.md): A thin old bar lies under each new one, and a list names the dates that moved and by how many days.

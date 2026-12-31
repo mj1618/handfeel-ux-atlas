@@ -3,7 +3,7 @@
 
 All modules in order; the current one is open and every lesson shows done, next or locked.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Most courses, and the default when lessons, live classes and tasks are mixed.
@@ -88,7 +88,7 @@ Up to 860 px one line stands under the course name on every tab: "13 of 29 lesso
 - [Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md): Find the exact piece I need, copy it, and get back to work.
 - Alternative to [Course outline with sections and lessons](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-builders/course-outline.md) in Course builders: Sections and lessons in one list. Type to add, drag to move, publish what is ready.
 - Alternative to [Course player with outline](https://mj1618.github.io/handfeel-ux-atlas/index/types/education-screen/course-player-with-outline.md) in Education screens: The course at the left, one step in the middle, and one button that finishes it and opens the next.
-- Alternative to [Series page with episodes](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages/show-page-with-episodes.md) in Video and audio pages: The series is the page. Press play on any episode and it plays in a bar at the foot.
+- Alternative to [Course finished, what next](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages/course-finished.md): Your result and certificate, two weak spots to practise, and one next course.
 
 ## Tested by agents, not by people
 

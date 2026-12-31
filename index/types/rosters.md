@@ -4,7 +4,7 @@
 Plan who works when, fill the gaps, and tell people their shifts.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 50 of 100, which is how likely a normal product needs this. Also called: staff rota, rota, shift schedule, shift planner, employee scheduling, work schedule, duty roster, shift swap, shift cover, roster by role, labour demand.
+8 options, most useful first. Usefulness 50 of 100, which is how likely a normal product needs this. Also called: staff rota, rota, shift schedule, shift planner, employee scheduling, work schedule, duty roster, shift swap, shift cover, roster by role, labour demand, auto scheduling, auto roster, timetable generator, school timetable, AI timetable maker, shift generator, rest rule alert, overtime warning, break compliance, award interpretation, fatigue rules, working time rules.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If need changes by the hour, with peaks and quiet times: **Roster with staffing demand** (`roster-with-staffing-demand`). It shows two people short from noon, which a week grid hides.
 - If the roster is already out and you changed it: **Publish roster changes** (`publish-roster-changes`). Only people with a change get a message, and you see each message first.
 - If the team is larger than 40, or spread over several places: **Roster by role** (`roster-by-role`). The number of rows follows the posts, not the people.
+- If rest, breaks or overtime are often wrong, and it shows on the payslip: **Warnings for breaks, rest and overtime** (`work-rule-warnings`). Each shift names the rule and the extra cost while you plan, with a change that puts it right.
+- If many people, many rules, and the first draft takes hours: **Timetable made from rules** (`draft-from-rules`). You weigh the wishes and choose between three complete plans.
 
 ## Compare
 
@@ -23,10 +25,12 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|---|
 | Weekly roster grid | People | Planner | As an open row on top | Hours, rest and fairness per person | One day at a time | High: grid, typing, undo |
 | Open shifts and swaps | Shifts for me | Staff | Only those I can take | Trading without the planner | Made for it | Medium: rules and requests |
+| Warnings for breaks, rest and overtime | People | Planner | No, shows broken rules | Rest, breaks, overtime and cost | Good: warnings, then the day | Medium: rules and trying changes |
 | Roster by role | Posts with a time | Planner | Best: each post, each day | Filling every post | Good: posts per day | Medium: ranked people list |
 | Find cover for a shift | People for one shift | Planner or shift lead | One hole at a time | Sick calls | Good: call or ask | Medium: ranking and replies |
 | Roster with staffing demand | Shifts of one day | Planner with sales data | By the half hour | Peaks and labour cost | Chart, then lists | High: forecast, chart, dragging |
 | Publish roster changes | People with changes | Planner | As a list to settle | Telling only those concerned | Good: one long page | Low to medium: comparing two versions |
+| Timetable made from rules | People, or lesson times | Planner, once a week or term | Those no plan can fill | A first draft under many rules | Fair: choose, not edit | Very high: a solver |
 
 ## Options
 
@@ -40,25 +44,35 @@ A row per person, a column per day. Type 7-3 in a field to give somebody a shift
 Staff take open shifts, or swap and give away their own, without calling the planner. Best for: Teams with changing shifts and part-time staff who all have the app on their phone. Avoid when: Shifts are fixed, or every change has to be decided by one person anyway.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters/open-shifts-and-swaps.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/rosters/previews/open-shifts-and-swaps.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/rosters/previews/open-shifts-and-swaps-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/rosters/open-shifts-and-swaps.html)
 
-### 3. Roster by role (`roster-by-role`)
+### 3. Warnings for breaks, rest and overtime (`work-rule-warnings`)
+
+Each shift says at once which work rule it breaks and what that costs, with a change that puts it right. Best for: Planners who have to keep rest, break and overtime rules, and pay for it when they do not. Avoid when: Shifts are the same every week and were checked once.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters/work-rule-warnings.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/rosters/previews/work-rule-warnings.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/rosters/previews/work-rule-warnings-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/rosters/work-rule-warnings.html)
+
+### 4. Roster by role (`roster-by-role`)
 
 Rows are the shifts you need, by role. Press an empty one to see who can work it. Best for: Places where certain posts must be filled every day: kitchens, wards, counters, sites, events. Avoid when: Hours per person matter more than posts, or people do a bit of everything.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters/roster-by-role.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/rosters/previews/roster-by-role.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/rosters/previews/roster-by-role-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/rosters/roster-by-role.html)
 
-### 4. Find cover for a shift (`find-shift-cover`)
+### 5. Find cover for a shift (`find-shift-cover`)
 
 Somebody is off sick: pick from people ranked by rest, hours and cost, and ask them. Best for: Sick calls and late dropouts, handled by a planner or whoever runs the shift that day. Avoid when: There is time and staff sort it out among themselves with open shifts.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters/find-shift-cover.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/rosters/previews/find-shift-cover.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/rosters/previews/find-shift-cover-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/rosters/find-shift-cover.html)
 
-### 5. Roster with staffing demand (`roster-with-staffing-demand`)
+### 6. Roster with staffing demand (`roster-with-staffing-demand`)
 
 One day by the hour: a line of how many you need, and the shifts that fill it. Best for: Shops, cafes, call centres and wards with peaks, and a sales or visitor history to learn from. Avoid when: The same number of people is needed all day, or there is no figure to work the need out from.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters/roster-with-staffing-demand.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/rosters/previews/roster-with-staffing-demand.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/rosters/previews/roster-with-staffing-demand-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/rosters/roster-with-staffing-demand.html)
 
-### 6. Publish roster changes (`publish-roster-changes`)
+### 7. Publish roster changes (`publish-roster-changes`)
 
 Before it goes out: what is still wrong, who has a change, and what each one is told. Best for: Changes to a roster people already have, and planners who answer for rest times and cost. Avoid when: It is the first roster of a small team: a plain Publish button with one question is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters/publish-roster-changes.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/rosters/previews/publish-roster-changes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/rosters/previews/publish-roster-changes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/rosters/publish-roster-changes.html)
+
+### 8. Timetable made from rules (`draft-from-rules`)
+
+Say what must hold and what would be nice. You get 3 complete plans and see which wishes each one breaks. Best for: Weeks or terms with many people and rules, where a first draft by hand takes hours. Avoid when: Fewer than ten people, or the rules are only in somebody’s head.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters/draft-from-rules.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/rosters/previews/draft-from-rules.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/rosters/previews/draft-from-rules-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/rosters/draft-from-rules.html)
 
 ## Pitfalls
 
@@ -72,9 +86,10 @@ Before it goes out: what is still wrong, who has a change, and what each one is 
 - An offered or swapped shift that belongs to nobody while people decide. It stays with the first person until another says yes.
 - The same people always get late shifts and weekends. Show the count per person before it becomes a fight.
 - Taking a shift from somebody deletes the shift. The work is still there: leave it open.
+- A plan made by the computer without saying which wishes it broke. People find out themselves and stop trusting it.
 
 ## Often used with it
 
-[App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [To-do cards and insights](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights.md), [Leave and absence](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md), [Time tracking and timesheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md), [Opening hours and booking rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours.md), [Team and resource planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md), [Staff directories and org charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Notification centres](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Date and time fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Heat maps, scatter plots, histograms and risk matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts.md), [Pay runs and payslips](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs.md), [HR screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/hr-screen.md)
+[App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [To-do cards and insights](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights.md), [Leave and absence](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md), [Time tracking and timesheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md), [Opening hours and booking rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours.md), [Team and resource planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md), [Staff directories and org charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Notification centres](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Rule and condition builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md), [Date and time fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Heat maps, scatter plots, histograms and risk matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts.md), [Pay runs and payslips](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs.md), [HR screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/hr-screen.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=rosters. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.json

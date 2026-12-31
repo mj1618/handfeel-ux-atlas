@@ -3,7 +3,7 @@
 
 List on the left, map on the right. Point at a home and its pin lights up.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Homes, stays and venues, compared on a computer by people who care about both place and price

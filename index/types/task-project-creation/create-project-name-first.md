@@ -3,7 +3,7 @@
 
 One field for the name; people, dates and tasks are added inside the new, empty project.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/task-project-creation.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/task-project-creation.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Small teams and products where projects are light: anyone may start one at any time.

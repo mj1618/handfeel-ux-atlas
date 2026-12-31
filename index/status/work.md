@@ -263,7 +263,7 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Online programme `online-programme` | page | 27 | reviewed | `course-home-pages` | 1 of 5 | Steps over some weeks, opened day by day, with others |
 | Parking space booking `parking-booking` | flow | 27 | built | `parking-and-charging` | 1 of 2 | Reserve a space by time and number plate |
 | Personal goal `personal-goal` | component | 27 | built | `day-and-week-planning` | 2 of 4 | Set an aim, see progress and lower it without shame |
-| Baseline compare `plan-baseline` | component | 27 | mapped |  | 0 of 2 | The first plan behind the present one, to see what moved |
+| Baseline compare `plan-baseline` | component | 27 | built | `gantt` | 1 of 3 | The first plan behind the present one, to see what moved |
 | Schedule an accepted job `quote-to-schedule` | flow | 27 | built | `team-schedulers` | 1 of 1 | An accepted quote becomes a job with people and days |
 | Responsibility chart `raci-chart` | component | 27 | built | `project-responsibilities` | 2 of 3 | Who does, decides, advises and hears, by task |
 | Risks, issues and decisions log `raid-log` | screen | 27 | built | `project-responsibilities` | 2 of 2 | One place for what may go wrong, what did, and what was decided |
@@ -275,43 +275,43 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Work breakdown structure `work-breakdown` | component | 27 | built | `project-responsibilities` | 2 of 2 | Splits a project into parts, down to tasks |
 | Hold an appointment aside `appointment-pinboard` | component | 26 | built | `calendar-parts` | 1 of 2 | Park an appointment while you look for a new time in another week |
 | Construction schedule `construction-schedule` | screen | 26 | built | `gantt` | 1 of 2 | Linked activities with critical path, baseline and trades |
-| Copy to several places `copy-to-several-places` | element | 26 | mapped |  | 0 of 1 | While making something, tick other classes, projects or lists that should get a copy too |
+| Copy to several places `copy-to-several-places` | element | 26 | built | `task-project-creation` | 1 of 1 | While making something, tick other classes, projects or lists that should get a copy too |
 | Day bar `day-bar` | component | 26 | built | `day-and-week-planning` | 2 of 4 | The whole day as one bar to look over or drag through |
 | Family calendar `family-calendar` | screen | 26 | reviewed | `calendars-on-home` | 0 of 3 | The whole household's week with a colour per person |
 | Idle time question `idle-time-prompt` | component | 26 | reviewed | `time-tracking` | 1 of 1 | Asks what to do with minutes when nobody was working |
-| Check in at a place `place-check-in` | component | 26 | mapped |  | 0 of 2 | Record that you are somewhere, with time and place |
+| Check in at a place `place-check-in` | component | 26 | built | `time-tracking` | 1 of 2 | Record that you are somewhere, with time and place |
 | Planning poker `planning-poker` | component | 26 | built | `release-planning` | 3 of 5 | Everybody guesses size with hidden cards shown together |
 | Release timeline `release-timeline` | component | 26 | built | `release-planning` | 2 of 3 | Versions as bars with what is in each |
 | Table seating plan `seating-plan` | component | 26 | built | `group-bookings` | 2 of 3 | Place guests at tables with who should or should not sit together |
 | Second time zone beside the hours `second-time-zone-column` | component | 26 | built | `calendar-parts` | 1 of 3 | Shows the hours of another place next to your own in a day or week |
-| Deputy for my tasks while away `task-deputy-while-away` | flow | 26 | mapped |  | 0 of 3 | New and open tasks go to a colleague between two dates, in a list of their own |
+| Deputy for my tasks while away `task-deputy-while-away` | flow | 26 | built | `task-lists` | 1 of 4 | New and open tasks go to a colleague between two dates, in a list of their own |
 | Who can play `team-availability` | component | 26 | built | `sports-fixtures` | 3 of 3 | Yes, no or maybe for each game, with a count |
 | Import a calendar file `calendar-import` | flow | 25 | built | `calendar-parts` | 1 of 3 | Bring events from a file or another app and check doubles |
 | Garage job board `garage-job-board` | screen | 25 | reviewed | `kanban` | 1 of 2 | Cars as cards from drop-off to ready |
 | Days left to a legal deadline `legal-deadline` | component | 25 | built | `countdowns` | 1 of 2 | Counts working days to a date set by law, with pauses |
-| Open home times `open-house-times` | component | 25 | mapped |  | 0 of 2 | Viewing times with sign-in and add to calendar |
-| Packing list `packing-list` | component | 25 | mapped |  | 0 of 6 | What to take, ticked off by group |
+| Open home times `open-house-times` | component | 25 | built | `listing-detail-pages` | 1 of 3 | Viewing times with sign-in and add to calendar |
+| Packing list `packing-list` | component | 25 | built | `task-lists` | 1 of 7 | What to take, ticked off by group |
 | Swipe to decide `swipe-review` | component | 25 | reviewed | `triage-queues` | 1 of 2 | Judge items one by one with a swipe and undo |
 | User story map `user-story-map` | screen | 25 | built | `release-planning` | 1 of 1 | Steps of a user across, wishes below, cut into releases |
 | Shared facility booking `amenity-booking` | screen | 24 | built | `court-and-equipment-booking` | 1 of 2 | Residents reserve the gym, lift or party room |
 | Booking for two or a group `booking-for-two-or-a-group` | flow | 24 | built | `treatment-bookings` | 2 of 2 | Same time for several people |
-| Book an official inspection `building-inspection-booking` | flow | 24 | mapped |  | 0 of 2 | Permit, kind of check, day, and the result later |
+| Book an official inspection `building-inspection-booking` | flow | 24 | built | `inspections` | 1 of 3 | Permit, kind of check, day, and the result later |
 | Call noticed, record it? `call-detected-prompt` | component | 24 | mapped |  | 0 of 3 | Asks to start recording or notes when a call app starts, and can ignore some apps |
 | Cycle time chart `cycle-time-chart` | component | 24 | built | `pattern-charts` | 1 of 4 | How many days items take, and which take too long |
 | Dock and gate schedule `dock-schedule` | screen | 24 | reviewed | `logistics-screen` | 1 of 3 | Trucks by door or gate and hour |
-| Medicine schedule `dose-schedule` | component | 24 | mapped |  | 0 of 4 | Set days, times, cycles or as needed for a medicine |
+| Medicine schedule `dose-schedule` | component | 24 | built | `medicines-and-interactions` | 1 of 4 | Set days, times, cycles or as needed for a medicine |
 | Exhibitor list and stand map `exhibitor-map` | screen | 24 | built | `trade-fair-guides` | 4 of 4 | Find a stand at a fair and plan a round |
 | Extras for an appointment `extras-for-an-appointment` | component | 24 | built | `booking-extras` | 1 of 1 | Small add-ons with minutes and price |
 | Festival line-up by stage `festival-timetable` | component | 24 | built | `event-page-designs` | 1 of 3 | Stages side by side by the hour, with my picks |
 | Hill chart `hill-chart` | component | 24 | built | `gantt` | 1 of 1 | Shows if work is still being figured out or being finished |
-| Join a call from a page `meeting-embed` | component | 24 | mapped |  | 0 of 2 | Name and join a video meeting without leaving the site |
+| Join a call from a page `meeting-embed` | component | 24 | built | `call-set-up` | 1 of 2 | Name and join a video meeting without leaving the site |
 | Renumber records `renumber-records` | component | 24 | built | `bulk-actions` | 1 of 2 | Gives a list new running numbers from a chosen start |
 | Ask for people `resource-request` | flow | 24 | built | `team-schedulers` | 1 of 2 | A project asks for a role and weeks; somebody gives a person |
-| Review stages set-up `review-stages-set-up` | screen | 24 | mapped |  | 0 of 3 | Line up rounds of review, each with own reviewers and either a vote, a score form or no review |
+| Review stages set-up `review-stages-set-up` | screen | 24 | built | `approvals` | 1 of 3 | Line up rounds of review, each with own reviewers and either a vote, a score form or no review |
 | Pick your spot in the room `spot-map` | component | 24 | reviewed | `slot-pickers` | 1 of 2 | Room plan with free bikes, mats or machines |
 | Tables across the evening `table-timeline` | component | 24 | built | `guest-check-in` | 1 of 3 | Tables as rows and parties as bars, to avoid gaps and doubles |
 | Missing hours reminder `time-gap-reminder` | component | 24 | reviewed | `calendars` | 1 of 2 | Says which days have no hours and fills them in |
-| Tutor finder and lesson booking `tutor-finder-and-lesson-booking` | flow | 24 | mapped |  | 0 of 1 | Compare tutors and take a trial lesson |
+| Tutor finder and lesson booking `tutor-finder-and-lesson-booking` | flow | 24 | built | `directory-pages` | 1 of 1 | Compare tutors and take a trial lesson |
 | Work stage path `value-stream` | component | 24 | reviewed | `timelines` | 1 of 2 | Stages with the time spent in each |
 | Weekly review `weekly-review` | flow | 24 | built | `day-and-week-planning` | 3 of 5 | Goes through open lists step by step to clean up and plan |
 | Cumulative flow chart `cumulative-flow` | component | 23 | mapped |  | 0 of 3 | Work by state over time, to see where it piles up |

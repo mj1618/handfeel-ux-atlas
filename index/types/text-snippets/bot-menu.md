@@ -3,7 +3,7 @@
 
 A Menu button opens six large tiles under the chat; a press asks the bot.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-snippets.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-snippets.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Customers who write to a business now and then, mostly on a phone

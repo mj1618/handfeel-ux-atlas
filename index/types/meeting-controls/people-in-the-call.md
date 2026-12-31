@@ -3,7 +3,7 @@
 
 Everybody in the call in one list: see who is muted, mute one or all, add or remove.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-controls.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-controls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every call with three or more people, and any with guests.
@@ -93,3 +93,4 @@ Three small pictures on top and the list below, with 44 px buttons. Menus and Ad
 - [Waiting room list with Admit](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-controls/admit-from-the-waiting-room.md): Whoever waits stands on top of the list of people. Press Admit to let them in.
 - [Raise hand queue](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-controls/raised-hands-in-order.md): Raised hands stand in a numbered line. The host gives the floor to the next, and all see their place.
 - [Video call with control bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens/video-call-with-control-bar.md) in Voice and video calls: Faces above, and one row of labelled buttons at the foot that never moves.
+- Alternative to [Breakout rooms](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-controls/breakout-rooms.md): Split the call into small groups by chance, by hand or by choice, and bring them back with a countdown.

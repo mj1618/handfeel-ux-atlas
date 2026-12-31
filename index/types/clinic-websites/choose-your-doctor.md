@@ -3,7 +3,7 @@
 
 Doctors as rows with a face, what they are good at and their next free times. Three filters.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/clinic-websites.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/clinic-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Four or more doctors who differ in subject, language or being a woman or a man
@@ -76,6 +76,6 @@ Portrait 96 px beside name and subjects, times full width below. The first filte
 - [Service, staff, then time](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/what-who-when.md) in Booking pages and time slots: Choose the service, then the person, then a time that fits both.
 - [Clinic website with online booking](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinic-websites/clinic-website-with-online-booking.md): The next free times stand beside the heading; doctors, fees and the map follow below.
 - [Directory pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages.md): Find the right business, app or service among many you do not know.
+- Alternative to [Waiting times by hospital](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinic-websites/wait-by-hospital.md): Choose a treatment and see how many weeks each hospital needs. Emergency rooms by the hour.
 - Alternative to [Hospital site by department](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinic-websites/find-a-department.md): Emergency and visiting hours stay on top; search an illness, body part or doctor to get floor and phone.
 - Alternative to [Where does it hurt](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinic-websites/where-does-it-hurt.md): Press the place on a body: complaints, how treatment goes and who treats it, with free times.
-- Alternative to [Music school website by instrument and teacher](https://mj1618.github.io/handfeel-ux-atlas/index/types/class-and-studio-websites/music-school-teachers.md) in Yoga studio, music and language school websites: Press an instrument: its teachers appear, each with the times they have free every week.

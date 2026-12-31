@@ -3,7 +3,7 @@
 
 Pictures on top, text below, and a box beside it with your dates and the total.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Stays, furnished homes, rooms, cars and equipment that are booked by date without a visit

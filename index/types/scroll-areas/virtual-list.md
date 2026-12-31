@@ -3,7 +3,7 @@
 
 50,000 rows in one list, but only the ones in view are drawn, so it stays quick.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Orders, logs, stock and other lists of thousands of rows that people move through freely
@@ -85,3 +85,4 @@ Rows of 60 px with two lines. The bar is 44 px wide so that a thumb can hold it,
 - [Numbered pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/pagination/numbered-pages.md) in Pagination and loading more: The list is cut into pages, and you press a number or Next.
 - [Scroll box (scroll area)](https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas/scroll-box.md): A box scrolls by itself; a shadow at its edge says there is more.
 - [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
+- Alternative to [Scroll bar with marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas/marks-along-the-bar.md): Marks on the bar show where matches, changes or comments are. Drag it, and a bubble names the date.

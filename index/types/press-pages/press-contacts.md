@@ -74,5 +74,5 @@ Topics first, the person below. Choosing a topic moves the page to the person. T
 ## Also consider
 
 - [Contact pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages.md): Reach the right person and know when they will answer.
-- [Staff profile pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-profile-pages.md): Decide for one doctor, lawyer or agent and get a time with them.
+- [Staff profile pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-profile-pages.md): Decide for one doctor, lawyer, agent or teacher, and get a time or a place with them.
 - [Press kit on one page](https://mj1618.github.io/handfeel-ux-atlas/index/types/press-pages/press-kit-page.md): Pictures, facts, logo and contact on one page, with one button to download it all.

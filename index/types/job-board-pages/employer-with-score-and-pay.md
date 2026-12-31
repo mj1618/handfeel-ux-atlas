@@ -3,7 +3,7 @@
 
 What staff say about one employer: score, pay by role, reviews with good and hard, then its jobs.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Job boards with many employers, where people check a name before they apply.
@@ -76,3 +76,4 @@ Score first, its parts below. Follow and See open jobs stay at the bottom.
 - [Careers page, culture first](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages/careers-page-with-culture-first.md): Shows the people, a working day and the hard parts first, then the open jobs.
 - [Ratings and reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings.md): Let someone say how good something was, or see what others thought and why.
 - [Answering the reviews you receive](https://mj1618.github.io/handfeel-ux-atlas/index/types/review-management.md): Get honest reviews, answer them well in public, and learn from them.
+- Alternative to [Career guide](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages/what-the-job-is-like.md): One occupation explained: a normal day, the pay, how many are needed, and the courses there.

@@ -3,7 +3,7 @@
   "name": "Leave and absence",
   "section": "people-hr",
   "job": "Ask for time off, answer requests, see who is away, and set the rules.",
-  "summary": "Request with balance, approval, who is away, many people at once, year planner, balance, dates, and the rules behind.",
+  "summary": "Request with balance, change or cancel, approval, who is away, many at once, year planner, balance, dates and rules.",
   "usefulness": 54,
   "aka": [
     "time off request",
@@ -32,7 +32,13 @@
     "accrual rules",
     "carry-over rules",
     "time off policy",
-    "entitlement"
+    "entitlement",
+    "cancel time off",
+    "amend leave",
+    "shorten holiday",
+    "cancel approved leave",
+    "change approved leave",
+    "return early from leave"
   ],
   "tags": [
     "leave",
@@ -46,7 +52,9 @@
     "carry over",
     "policy",
     "settings",
-    "accrual"
+    "accrual",
+    "cancel",
+    "change"
   ],
   "decide": [
     {
@@ -88,6 +96,11 @@
       "if": "Somebody has to set how many days there are, how they build up and what ends",
       "use": "kinds-of-leave",
       "because": "It asks the rule in plain words and shows what one person gets from it. All other options here follow it."
+    },
+    {
+      "if": "Plans change after the leave was agreed",
+      "use": "change-or-cancel-approved-leave",
+      "because": "You give back single days or all, see what returns, and the old dates hold until the approver agrees."
     }
   ],
   "compare": {
@@ -163,6 +176,14 @@
         "For one person, by date",
         "One rule, for everybody",
         "List, then one page each"
+      ],
+      "change-or-cancel-approved-leave": [
+        "Everybody, now and then",
+        "Leave already agreed",
+        "No",
+        "Before and after giving back",
+        "One, whole or some days",
+        "Good: sum stays in view"
       ]
     }
   },
@@ -189,7 +210,8 @@
     "Sick days during leave that still use up annual leave. Whether they come back depends on the country: make it a rule you can set.",
     "First come, first served at Christmas. Collect wishes until a date, then answer them together.",
     "Entering a closed week for everybody without leaving out people who are away or do not work then. They lose the days twice.",
-    "Changing a rule in the middle of the year for days people already have. Let it count from the next leave year."
+    "Changing a rule in the middle of the year for days people already have. Let it count from the next leave year.",
+    "Deleting the approved dates as soon as somebody asks to change them. Until the yes, the old dates hold."
   ],
   "usedIn": [
     "hr-screen",
@@ -335,6 +357,30 @@
       "url": "https://smarthr.dreamstechnologies.com/html/leave-type.html",
       "publisher": "Dreams Technologies",
       "howUsed": "The ordinary table of kinds in an admin template.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Request to cancel approved time off",
+      "url": "https://clockify.me/help/track-time-and-expenses/request-to-cancel-approved-time-off",
+      "publisher": "Clockify",
+      "howUsed": "Cancelling needs the approver again, a reason can be given, the days return to the balance and the question can be withdrawn.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Canceling time-off requests",
+      "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_1509720113.html",
+      "publisher": "Oracle NetSuite",
+      "howUsed": "Approved leave in the future can be cancelled; once the timesheet is locked it cannot.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Edit past time off requests",
+      "url": "https://bamboohr.com/product-updates/edit-past-time-off-requests",
+      "publisher": "BambooHR",
+      "howUsed": "Leave that has begun or is over is only changed by people with that right.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1292,6 +1338,123 @@
       "width": "container",
       "apps": [
         "hr"
+      ]
+    },
+    {
+      "id": "change-or-cancel-approved-leave",
+      "name": "Change or cancel approved leave",
+      "usefulness": 48,
+      "idea": "Open leave that was already agreed, press the days you give back, and see what returns to you.",
+      "bestFor": "Plans that change after the yes: come back early, drop one day, or call the whole leave off.",
+      "avoidWhen": "Nobody has answered the request yet. Then it is simply edited or withdrawn.",
+      "tradeoffs": {
+        "gains": [
+          "One screen for a single day, several days and the whole leave",
+          "Shows what comes back, and what would be lost at the end of the leave year",
+          "The old dates stay valid until the approver agrees, so nobody loses a holiday by asking"
+        ],
+        "costs": [
+          "A second round for the approver",
+          "Needs a link to payroll to know which days are closed",
+          "Adding days is a new request, so a move takes two steps"
+        ]
+      },
+      "seenIn": [
+        "Clockify",
+        "NetSuite",
+        "BambooHR"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "List of own leave: dates, number of days, and approved, taken or partly taken",
+          "The chosen leave as days, each a button with its weekday",
+          "“Cancel all” beside the days",
+          "Sum: left as booked, days that come back, what ends with the leave year, what is left",
+          "Warning line when returned days would be lost",
+          "Reason, optional",
+          "One button that names the size: “Ask for 3 days back”",
+          "The approver’s view: before and after side by side, Agree, Leave it as approved"
+        ],
+        "flow": [
+          "Choose the leave",
+          "Press the days you will work after all, or pull across several",
+          "Read what comes back",
+          "Ask. The leave says that it waits for the approver, and all days stay booked",
+          "The approver agrees: the days return to the balance and to the team calendar"
+        ],
+        "behaviour": [
+          "Days already taken cannot be given back",
+          "Days in a pay run that is closed are locked. HR corrects them, and one press asks them",
+          "Days in the past or in the closed pay stay visible, with the reason",
+          "The balance is worked out for the last day of the leave, with the part that ends at the turn of the leave year",
+          "The change can be taken back while it waits",
+          "The approver may refuse. Then the leave stays exactly as it was agreed",
+          "More or other days are asked for first, as a new request, so that the old ones are not given away too early"
+        ],
+        "states": [
+          "Nothing chosen: the button is off and the line says what to press",
+          "All days chosen: the button says that the whole leave is cancelled",
+          "Partly taken: the past days are closed",
+          "Too late: the days are in the pay, with a button to ask HR",
+          "Waiting: the asked days are marked, with a way to take the question back",
+          "Given back: the new balance, and the shorter leave"
+        ],
+        "keyboard": [
+          "Tab: leave list, days, reason, button",
+          "Arrows: move between the days",
+          "Space or Enter: give a day back, or keep it"
+        ],
+        "phone": "The list of leave becomes a row on top. The sum and the button stay at the lower edge while the days scroll.",
+        "a11y": [
+          "Each day is a button with a pressed state and its full date",
+          "The sum is read out after each change",
+          "Given back, locked and taken are words, not only colours"
+        ],
+        "copy": [
+          "Say what happens until the yes: “All days stay booked until Grace agrees”",
+          "“3 days come back”, not “Balance adjustment”",
+          "Name who can still help when it is too late"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "chat",
+          "ref": "",
+          "how": "Write “I am back on 30 March after all”; the answer shows the days and the new balance to confirm"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "The approver gets before and after, with Agree and Leave it"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "notification-centres-on-watch",
+          "how": "The approver sees “3 days fewer” and agrees with one press"
+        }
+      ],
+      "alternatives": [
+        "leave-request-with-balance",
+        "leave-approval-with-team-calendar",
+        "pay-runs/pay-correction",
+        "approvals/changes-since-last-approval"
+      ],
+      "states": [
+        "default",
+        "nothing-chosen",
+        "cancel-all",
+        "partly-taken",
+        "too-late",
+        "waiting",
+        "approver-sees",
+        "given-back"
+      ],
+      "height": 820,
+      "width": "full",
+      "apps": [
+        "hr",
+        "projects"
       ]
     }
   ],

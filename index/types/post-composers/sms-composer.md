@@ -3,7 +3,7 @@
 
 Counts letters, parts and price while you write a text to many people.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Reminders, closures and offers that must be read soon, by people who agreed to texts.
@@ -86,3 +86,4 @@ One column, with the phone preview after the form. The Send button stays at the 
 - [Announcement with read receipts](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/announcement-with-read-receipts.md): Only a few can write, everybody reads, and you see who has not read it yet.
 - [Campaign checklist setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns/who-what-when.md) in Email campaigns and sequences: One page with five parts, To, From, Subject, Email, Send time, each marked ready or missing.
 - [Newsletters and promotion emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails.md): Send news or an offer that can be read in the inbox and leads to one page.
+- Alternative to [Text messages: stop and start by reply](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscriber-lists/stop-and-start-by-text.md) in Subscriber lists: Reply STOP and the texts end, START and they come back. The office sees why its switch is locked.

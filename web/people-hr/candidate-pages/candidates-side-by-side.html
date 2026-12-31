@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Candidates side by side</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1:focus { outline: 0; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; } .wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 19px; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--sp-3) var(--sp-6); margin-bottom: var(--sp-5); }
+/* this option: a table in divs, because a phone needs it by point and not by person */
+.grid { --n: 3; } .r { display: grid; grid-template-columns: 168px repeat(var(--n), minmax(0, 1fr)); gap: 0 var(--sp-6); border-top: 1px solid var(--line); } .r > * { min-width: 0; padding: var(--sp-4) 0; overflow-wrap: anywhere; }
+.r--head { position: sticky; top: 0; z-index: 3; background: var(--surface); border-top: 0; border-bottom: 1px solid var(--line-press); } .r--head + .r { border-top: 0; } .r--head > * { padding-top: var(--sp-2); }
+.who { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 10px; align-items: start; } .who b { font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); display: block; } .who .ui-btn { margin: -4px -6px 0 0; }
+.r [role="rowheader"] { font-weight: var(--fw-medium); } .r [role="rowheader"] small { display: block; color: var(--text-muted); font-weight: var(--fw-regular); font-size: var(--fs-13); }
+.nums { display: flex; align-items: center; gap: 4px; margin-bottom: 6px; } .nums span { min-width: 26px; height: 24px; padding: 0 6px; display: grid; place-items: center; border-radius: 4px; background: var(--surface-2); font-variant-numeric: tabular-nums; font-size: var(--fs-13); font-weight: var(--fw-medium); } .nums .low { background: none; box-shadow: inset 0 0 0 1.5px var(--warn); } .nums em { margin-left: 6px; font-style: normal; font-size: var(--fs-13); color: var(--text-muted); }
+.proof { margin: 0; line-height: 20px; text-wrap: pretty; } .proof small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+.open { display: grid; gap: 8px; justify-items: start; } .open p { margin: 0; color: var(--text-muted); } .open p b { color: var(--text); font-weight: var(--fw-medium); }
+.nm { display: none; } .r--act { border-top-color: var(--line-press); }
+@media (max-width: 760px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; } .h1 { font-size: 22px; line-height: 29px; }
+  .r { grid-template-columns: minmax(0, 1fr); padding: var(--sp-4) 0; } .r > * { padding: var(--sp-2) 0; } .r [role="rowheader"] { font-size: var(--fs-16); font-weight: var(--fw-strong); } .r--head { position: static; border-bottom: 0; padding-top: 0; } .r--head > :first-child { display: none; } .r--head > * { padding: var(--sp-2) 0; } .nm { display: block; font-weight: var(--fw-medium); margin-bottom: 4px; } .cell { border-top: 1px dashed var(--line); } .r [role="rowheader"] + .cell { border-top: 0; } .r .ui-btn { margin-top: 0; } }
+</style>
+</head>
+<body>
+<main class="wrap"><header class="head"><div><h1 class="h1" id="h" tabindex="-1">Customer support specialist</h1><p class="quiet" id="sum" aria-live="polite"></p></div><div class="ui-row ui-row--wrap"><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="diff"><span>Only what differs</span></label><button class="ui-btn" type="button" id="add" data-ui-menu="more" data-ui-align="end"><i data-ui-icon="plus"></i>Add a candidate</button></div></header>
+<div class="ui-alert" id="mine" hidden style="margin-bottom:20px"><i data-ui-icon="eye-off"></i><div class="ui-alert__body"><p class="ui-alert__title">Your scores for Priya are missing</p><p>You see what the others wrote about her after you have given yours.</p></div><button class="ui-btn ui-btn--sm" type="button" id="mine-go">Score Priya</button></div>
+<div class="grid" id="grid" role="table" aria-label="Candidates side by side"></div></main>
+<div class="ui-menu ui-menu--sheet" id="more" popover aria-label="Add a candidate"></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="offer" aria-labelledby="offer-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="offer-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack ui-stack--lg" id="offer-b"></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="offer-go">Decide</button></div></dialog>
+<script>
+/* the same people, team and points as in the candidate profile */
+const $ = (id) => document.getElementById(id), esc = ui.escape, S = ui.state, TEAM = ['Grace', 'Tom', 'Aisha'];
+const POINTS = [['Stays calm with upset customers', 'Role play'], ['Solves problems', 'Real case'], ['Writes clearly', 'Two test emails'], ['Knows online orders', 'Talk']];
+const C = [
+  { id: 'samuel', n: 'Samuel Adeyemi', she: 'him', av: 4, now: 'Team leader, homeware shop', say: '2 yes, 1 not sure', s: [[4, 4, 4], [4, 3, 3], [3, 4, 2], [3, 2, 3]], p: ['Asked three questions before he offered anything', 'Set up card look-up for returns himself', 'Friendly, but the second answer took two readings', 'Phone orders and returns, no tracking yet'], start: '18 January', pay: '$70,000 to $74,000', open: '' },
+  { id: 'chloe', n: 'Chloe Nguyen', she: 'her', av: 3, now: 'IT help desk, university', say: '3 yes', s: [[3, 3, 3], [4, 4, 4], [4, 4, 4], [2, 2, 3]], p: ['Polite and steady, a little formal', 'Found the cause of our test case in four minutes', 'Her password guide ended a yearly rush', 'Has never worked with parcels or returns'], start: '1 March', pay: '$78,000', open: 'Would she come for $74,000?' },
+  { id: 'priya', n: 'Priya Raghunathan', she: 'her', av: 5, now: 'Call centre agent, insurance', say: '1 yes, 2 not sure', s: [[4, 3, 4], [3, 2, 3], null, [2, 3, 2]], p: ['Let the caller finish, then repeated the problem', 'Good with a script, slower without one', '', 'Orders by phone in a pharmacy'], start: '11 January', pay: '$66,000', open: 'Test emails are missing' },
+  { id: 'oliver', n: 'Oliver Brandt', she: 'him', av: 1, now: 'Barista and shift trainer', say: '1 yes, 2 no', s: [[4, 4, 3], [2, 3, 2], [3, 2, 2], [1, 2, 1]], p: ['Smiled through the whole role play', 'Solved half of the case', 'Short, with two mistakes', 'Only ordered stock by phone'], start: '11 January', pay: '$64,000', open: '' }];
+let on = ['samuel', 'chloe', 'priya'], asked = new Set(), res = {}, hide = S === 'your-score-missing', to = '';
+if (S === 'four-candidates') on.push('oliver'); if (S === 'decided') res = { samuel: 'Second', chloe: 'Gets the offer', priya: 'No' };
+const sum = (v) => v ? v[0] + v[1] + v[2] : null, first = (c) => c.n.split(' ')[0], pick = () => on.map((i) => C.find((c) => c.id === i));
+const differs = (cs, i) => { const v = cs.map((c) => sum(c.s[i])); return v.includes(null) || Math.max(...v) - Math.min(...v) > 2; };
+const unknown = (c, t, k) => '<div class="open"><p><b>Not known.</b> ' + t + '</p>' + (asked.has(k) ? '<span class="ui-badge">Asked today</span>' : '<button class="ui-btn ui-btn--sm" type="button" data-ask="' + k + '" data-n="' + first(c) + '">Ask ' + c.she + '</button>') + '</div>';
+const cell = (c, html) => '<div class="cell" role="cell"><span class="nm">' + esc(c.n) + '</span>' + html + '</div>';
+const row = (name, sub, cells, cls = '') => '<div class="r ' + cls + '" role="row"><div role="rowheader">' + name + (sub ? '<small>' + sub + '</small>' : '') + '</div>' + cells.join('') + '</div>';
+function score(c, i) { const v = c.s[i]; if (hide && c.id === 'priya') return '<p class="quiet">Hidden until you have scored</p>'; if (!v) return unknown(c, 'She has not sent the test emails.', c.id + i); const apart = Math.max(...v) - Math.min(...v) > 1; return '<div class="nums" role="img" aria-label="' + TEAM.map((t, j) => t + ' ' + v[j]).join(', ') + ' of 4">' + v.map((x) => '<span class="' + (apart && x < 3 ? 'low' : '') + '">' + x + '</span>').join('') + (apart ? '<em>Scores differ</em>' : '') + '</div><p class="proof">' + c.p[i] + '</p>'; }
+function draw() {
+  const cs = pick(), only = $('diff').checked, pts = POINTS.map((p, i) => i).filter((i) => !only || differs(cs, i)), done = Object.keys(res).length; $('grid').style.setProperty('--n', cs.length);
+  $('sum').textContent = done ? 'Decided today. Nobody has been told yet' : cs.length + ' candidates, scored by Grace, Tom and Aisha, 1 weak to 4 strong';
+  $('grid').innerHTML = '<div class="r r--head" role="row"><span role="columnheader"><span class="ui-sr">Point</span></span>' + cs.map((c) => '<div class="who" role="columnheader"><span class="ui-avatar ui-avatar--' + c.av + '" aria-hidden="true">' + c.n.split(' ').map((w) => w[0]).join('') + '</span><span><b>' + esc(c.n) + '</b><span class="quiet">' + c.now + '</span></span>' + (cs.length > 2 && !done ? '<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-off="' + c.id + '" aria-label="Take ' + first(c) + ' out of the comparison">' + ui.icon('x', 'sm') + '</button>' : '<span></span>') + '</div>').join('') + '</div>'
+    + row('The team says', '', cs.map((c) => cell(c, hide && c.id === 'priya' ? '<p class="quiet">Hidden until you have scored</p>' : '<b class="ui-strong">' + c.say + '</b>')))
+    + pts.map((i) => row(POINTS[i][0], POINTS[i][1], cs.map((c) => cell(c, score(c, i))))).join('')
+    + row('Can start', '', cs.map((c) => cell(c, c.start))) + row('Asks for', 'We planned up to $74,000', cs.map((c) => cell(c, '<span class="ui-num">' + c.pay + '</span>')))
+    + row('Still unknown', '', cs.map((c) => cell(c, c.open ? (/missing/.test(c.open) ? '<p class="quiet">' + c.open + ', see above</p>' : unknown(c, c.open, c.id + 'x')) : '<p class="quiet">Nothing</p>')))
+    + row('Decision', '', cs.map((c) => cell(c, res[c.id] ? '<span class="ui-badge ' + (res[c.id] === 'Gets the offer' ? 'ui-badge--good' : '') + '">' + res[c.id] + '</span>' : '<button class="ui-btn" type="button" data-offer="' + c.id + '" aria-label="Offer the job to ' + esc(c.n) + '">Offer to ' + first(c) + '</button>')), 'r--act') + (done ? '<button class="ui-btn" type="button" id="undo">Change the decision</button>' : '');
+  const left = C.filter((c) => !on.includes(c.id)); $('add').hidden = !left.length || done > 0; $('more').innerHTML = left.map((c) => '<button class="ui-menu__item" type="button" data-on="' + c.id + '"><span class="ui-two"><span>' + c.n + '</span><small>' + c.now + '</small></span></button>').join('');
+}
+$('diff').onchange = draw; $('mine-go').onclick = () => { hide = false; $('mine').hidden = true; draw(); $('h').focus(); ui.toast('The score form opens here. Then you see all scores'); };
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.off) { const was = [...on]; on = on.filter((i) => i !== d.off); draw(); $('h').focus({ preventScroll: true }); ui.toast(first(C.find((c) => c.id === d.off)) + ' is out of the comparison', { action: 'Undo', onAction() { on = was; draw(); } }); }
+  if (d.on) { ui.hide($('more')); on.push(d.on); draw(); }
+  if (d.ask) { asked.add(d.ask); draw(); $('h').focus({ preventScroll: true }); ui.toast('A question to ' + d.n + ' is on its way', { kind: 'good' }); }
+  if (b.id === 'undo') { res = {}; draw(); $('h').focus({ preventScroll: true }); }
+  if (d.offer) { to = d.offer; const c = C.find((x) => x.id === to); $('offer-t').textContent = 'Offer the job to ' + c.n + '?'; $('offer-b').innerHTML = pick().filter((x) => x.id !== to).map((x, i) => '<fieldset class="ui-choices"><legend>And ' + x.n + '?</legend>' + [['Second', 'Keep as second until ' + first(c) + ' has answered'], ['No', 'Say no now']].map(([v, t], j) => '<label class="ui-choice"><input class="ui-radio" type="radio" name="' + x.id + '" value="' + v + '" ' + (j === (i ? 1 : 0) ? 'checked' : '') + '><span>' + t + '</span></label>').join('') + '</fieldset>').join('') + '<p class="quiet">You write the offer and the emails next. Nobody is told before that.</p>'; ui.open('offer', b); } });
+$('offer-go').onclick = () => { res = { [to]: 'Gets the offer' }; for (const r of $('offer-b').querySelectorAll(':checked')) res[r.name] = r.value; ui.close('offer'); draw(); $('h').focus({ preventScroll: true }); ui.toast('Decided. Next: the offer letter', { kind: 'good' }); };
+$('mine').hidden = !hide; if (S === 'only-differences') $('diff').checked = true; draw();
+</script>
+</body>
+</html>

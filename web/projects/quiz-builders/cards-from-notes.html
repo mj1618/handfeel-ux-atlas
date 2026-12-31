@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flashcards from your notes</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p, ol { margin: 0; text-wrap: pretty; } h1:focus { outline: 0; }
+  .pg { max-width: 1160px; width: 100%; margin-inline: auto; } .two { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: var(--sp-12); align-items: start; } .two > * { min-width: 0; } .part { padding-top: var(--sp-5); display: grid; gap: var(--sp-4); }
+  .rows { list-style: none; padding: 0; display: grid; } .row { display: grid; grid-template-columns: 24px minmax(0, 1fr) minmax(0, 1fr) 36px; gap: var(--sp-3); align-items: start; padding-block: 6px; } .row > span { padding-top: 10px; color: var(--text-muted); font-variant-numeric: tabular-nums; } .row textarea { min-height: 44px; field-sizing: content; resize: none; } .row.is-on > span { color: var(--accent); font-weight: var(--fw-strong); } .cap { display: grid; grid-template-columns: 24px minmax(0, 1fr) minmax(0, 1fr) 36px; gap: var(--sp-3); font-weight: var(--fw-medium); }
+  .split { width: 100%; border-collapse: collapse; } .split td { padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; width: 50%; overflow-wrap: anywhere; } .split tr.is-bad td { color: var(--bad); }
+  .txt { font-size: var(--fs-16); line-height: 30px; user-select: none; display: grid; gap: var(--sp-3); } .txt h2 { font-size: var(--fs-16); line-height: 24px; } .w { cursor: pointer; padding: 3px 2px; border-radius: 3px; } .w:hover { background: var(--wash-1); } .w.is-in { background: var(--primary); color: var(--on-primary); border-radius: 0; } .w.is-used { background: color-mix(in oklab, var(--accent) 16%, var(--surface)); } .w:focus-visible { outline: 2px solid var(--accent); }
+  .bar { position: sticky; bottom: 0; background: var(--surface); border-top: 1px solid var(--line); padding-block: var(--sp-3); display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; justify-content: space-between; } .bar p { flex: 1 1 200px; min-width: 0; }
+  .try { position: sticky; top: var(--sp-6); display: grid; gap: var(--sp-4); } .card { display: grid; place-items: center; align-content: center; gap: var(--sp-3); width: 100%; min-height: 250px; padding: var(--sp-6); border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: inherit; font: inherit; text-align: center; cursor: pointer; box-shadow: 6px 6px 0 -1px var(--surface), 6px 6px 0 0 var(--line-press); overflow-wrap: anywhere; } .card:hover { background: var(--wash-1); } .card b { font-size: var(--fs-20); line-height: 28px; text-wrap: balance; } .card.is-back { background: var(--wash-accent); } .nav { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } .try { position: static; padding-right: 6px; } }
+  @media (max-width: 640px) { .cap { display: none; } .row { grid-template-columns: 24px minmax(0, 1fr) 44px; padding-block: 10px; border-bottom: 1px solid var(--line); gap: 6px var(--sp-2); } .row > :nth-child(3) { grid-column: 2; grid-row: 2; } .row > button { grid-column: 3; grid-row: 1; } .card { min-height: 190px; } }
+</style>
+</head>
+<body>
+<main class="ui-page pg">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1" id="t">Customer privacy basics</h1></div><div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" id="save">Save cards</button></div><p class="ui-pagehead__lead" id="n"></p></header>
+  <div class="two"><div>
+    <div class="ui-tabs" role="tablist" aria-label="How to add cards" id="tabs"><button class="ui-tab" role="tab" aria-controls="p-rows" data-value="rows">Type in rows</button><button class="ui-tab" role="tab" aria-controls="p-paste" data-value="paste">Paste a list</button><button class="ui-tab" role="tab" aria-controls="p-text" data-value="text">Mark in a text</button></div>
+    <div id="p-rows" class="part"><div class="cap" aria-hidden="true"><span></span><span>Front</span><span>Back</span></div><ol class="rows" id="rows"></ol><div><button class="ui-btn" id="more"><i data-ui-icon="plus"></i>Add a card</button></div></div>
+    <div id="p-paste" class="part"><div class="ui-field"><label class="ui-label" for="src">Your list, one card on each line</label><textarea class="ui-textarea" id="src" rows="7" aria-describedby="src-h"></textarea><p class="ui-help" id="src-h">Copy it from a spreadsheet, a document or your notes.</p></div>
+      <div class="ui-row ui-row--wrap"><span id="sep-l">Between front and back</span><span class="ui-segment" role="group" aria-labelledby="sep-l" id="sep"><button data-value="tab">Tab</button><button data-value="dash">Dash</button><button data-value="colon">Colon</button><button data-value="comma">Comma</button></span></div><div id="split" aria-live="polite" class="ui-stack"></div></div>
+    <div id="p-text" class="part"><p class="ui-muted">Press the first and the last word of an answer. The sentence becomes the front.</p><div class="txt" id="txt" role="group" aria-label="Your text. Arrow keys move, Shift and arrow keys mark, Enter makes a card."></div><div class="bar" data-ui-foot><p id="sel" aria-live="polite"></p><button class="ui-btn ui-btn--primary" id="mk">Make a card</button></div></div>
+  </div>
+  <aside class="try" aria-label="Try the cards" id="try"></aside></div>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], h = ui.escape, icon = ui.icon;
+const READY = [['How long do we have to answer when somebody asks what we know about them?', '30 days'], ['How do we check who is asking?', 'Email address and number of the last order'], ['How long are orders kept?', 'Seven years, because of tax law'], ['Details went to the wrong person. Who do you tell?', 'The privacy officer, on the same day'], ['What do we never ask for?', 'A date of birth']];
+const LIST = 'Personal details - Anything that says who somebody is\nPrivacy officer - Decides whether a customer must be told\nData leak - Details reached somebody who should not have them\nConsent - A clear yes that can be taken back\nCustomer lists stay in the shop system';
+const TEXT = [['We only collect what we need to deliver an order: a name, an address, a phone number and an email address.', 'We never ask for a date of birth.'], ['When somebody asks what we know about them, we answer within 30 days.', 'Before we answer, we check who is asking.'], ['Orders are kept for seven years because tax law asks for it.', 'Everything else is deleted two years after the last order.']];
+let cards = [], at = 0, back = false, sep = 'dash', a = null, b = null, used = new Set(), W = [], cur = 0;
+const full = () => cards.filter((c) => c[0].trim() && c[1].trim());
+function tryIt() { const f = full(), t = $('#try'); at = Math.max(0, Math.min(at, f.length - 1)); const half = cards.filter((c) => !c[0].trim() !== !c[1].trim()).length;
+  $('#n').textContent = `${f.length} ${f.length === 1 ? 'card' : 'cards'}${half ? `, ${half} with an empty side` : ''}`;
+  if (!f.length) { t.innerHTML = '<h2 class="ui-title">Try them</h2><p class="ui-muted">Your first card shows here as soon as both sides are filled in.</p>'; return; }
+  const c = f[at]; if (!$('#card')) t.innerHTML = `<h2 class="ui-title">Try them</h2><button class="card" id="card"></button><div class="nav"><button class="ui-btn ui-btn--icon" id="prev" aria-label="Card before">${icon('chevron-left')}</button><span class="ui-num ui-muted" id="pos"></span><button class="ui-btn ui-btn--icon" id="next" aria-label="Next card">${icon('chevron-right')}</button></div>`;
+  $('#card').className = `card${back ? ' is-back' : ''}`; $('#card').innerHTML = `<span class="ui-muted">${back ? 'Back' : 'Front'}</span><b>${h(c[back ? 1 : 0])}</b><span class="ui-small ui-muted">Press to turn</span>`; $('#pos').textContent = `${at + 1} of ${f.length}`; }
+function rows(focus) { $('#rows').innerHTML = cards.map((c, i) => `<li class="row" data-i="${i}"><span aria-hidden="true">${i + 1}</span><textarea class="ui-textarea" rows="1" data-s="0" aria-label="Front of card ${i + 1}" placeholder="Question or word">${h(c[0])}</textarea><textarea class="ui-textarea" rows="1" data-s="1" aria-label="Back of card ${i + 1}" placeholder="Answer">${h(c[1])}</textarea><button class="ui-btn ui-btn--ghost ui-btn--icon" data-del aria-label="Remove card ${i + 1}">${icon('x', 'sm')}</button></li>`).join(''); if (focus != null) $(`[data-i="${focus}"] textarea`)?.focus(); tryIt(); }
+const SEP = { tab: /\t+/, dash: /\s+[-–—]\s+/, colon: /:\s+/, comma: /,\s*/ };
+const cut = () => $('#src').value.split('\n').filter((l) => l.trim()).map((l) => { const m = l.match(SEP[sep]); return m ? [l.slice(0, m.index).trim(), l.slice(m.index + m[0].length).trim()] : [l.trim(), '']; });
+function guess() { const l = $('#src').value.split('\n').filter((x) => x.trim()); let best = 'dash', n = -1; for (const k of ['tab', 'dash', 'colon', 'comma']) { const c = l.filter((x) => SEP[k].test(x)).length; if (c > n) { n = c; best = k; } } sep = best; }
+function split() { $$('#sep button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.value === sep))); const c = cut(), ok = c.filter((x) => x[1]), bad = c.length - ok.length;
+  $('#split').innerHTML = !c.length ? '' : `<table class="split"><tbody>${c.map((x) => `<tr class="${x[1] ? '' : 'is-bad'}"><td>${h(x[0])}</td><td>${x[1] ? h(x[1]) : 'No back found'}</td></tr>`).join('')}</tbody></table>${bad ? `<p class="ui-error">${icon('alert', 'sm')}<span>${bad} ${bad === 1 ? 'line has' : 'lines have'} no ${sep}. Add one above, or it is left out.</span></p>` : ''}<div><button class="ui-btn ui-btn--primary" id="addp" ${ok.length ? '' : 'disabled'}>Add ${ok.length} ${ok.length === 1 ? 'card' : 'cards'}</button></div>`; }
+function text() { W = []; $('#txt').innerHTML = '<h2>Customer privacy policy</h2>' + TEXT.map((p) => `<p>${p.map((s) => { const n = W.length ? W.at(-1).s + 1 : 0; return s.split(' ').map((w) => { W.push({ w, s: n, t: s }); return `<span class="w" role="button" data-w="${W.length - 1}">${h(w)}</span>`; }).join(' '); }).join(' ')}</p>`).join(''); mark(); }
+function mark(focus) { const lo = a == null ? -1 : Math.min(a, b), hi = a == null ? -1 : Math.max(a, b); $$('.w').forEach((el, i) => { el.className = `w${i >= lo && i <= hi && a != null ? ' is-in' : used.has(i) ? ' is-used' : ''}`; el.tabIndex = i === cur ? 0 : -1; el.setAttribute('aria-pressed', String(i >= lo && i <= hi && a != null)); }); if (focus) $(`[data-w="${cur}"]`).focus();
+  const p = pair(); $('#mk').disabled = !p; $('#sel').innerHTML = p ? `Answer: <b>${h(p[1])}</b>` : '<span class="ui-muted">Nothing marked yet</span>'; }
+function pair() { if (a == null) return null; const lo = Math.min(a, b), hi = Math.max(a, b), ans = W.slice(lo, hi + 1).map((x) => x.w).join(' ').replace(/[.,:]$/, ''), end = W[hi].w.match(/[.,:]$/)?.[0] || '', f = W.map((x, i) => [x, i]).filter(([x]) => x.s === W[lo].s); return [f.map(([x, i]) => i === lo ? `____${end}` : i > lo && i <= hi ? '' : x.w).filter(Boolean).join(' '), ans]; }
+function pick(i, more) { if (more && a != null && W[a].s === W[i].s) b = i; else if (!more && a != null && a === b && a !== i && W[a].s === W[i].s) b = i; else a = b = i; cur = i; mark(true); }
+function make() { const p = pair(); if (!p) return; const lo = Math.min(a, b), hi = Math.max(a, b); for (let i = lo; i <= hi; i++) used.add(i); add([p]); a = b = null; mark(true); }
+function add(list) { const before = structuredClone(cards); cards = cards.filter((c) => c[0].trim() || c[1].trim()).concat(list); back = false; at = full().length - list.length; rows(); ui.toast(`${list.length} ${list.length === 1 ? 'card' : 'cards'} added`, { action: 'Undo', onAction() { cards = before; at = 0; rows(); } }); }
+document.addEventListener('ui:state', () => { const s = ui.state; cards = s === 'empty' ? [['', ''], ['', ''], ['', '']] : structuredClone(READY); at = 0; back = s === 'card-turned'; a = b = null; used = new Set(); cur = 0; $('#src').value = s === 'paste-a-list' ? LIST : ''; sep = 'dash'; rows(); split(); text(); if (s === 'mark-in-a-text') { const i = W.findIndex((x) => x.w === '30'); a = i; b = i + 1; cur = i; mark(); }
+  const v = { 'paste-a-list': 'paste', 'mark-in-a-text': 'text' }[s] || 'rows'; queueMicrotask(() => { $$('#tabs .ui-tab').forEach((x) => x.setAttribute('aria-selected', String(x.dataset.value === v))); ['rows', 'paste', 'text'].forEach((k) => { $(`#p-${k}`).hidden = k !== v; }); lead(v); }); });
+// one filled button at a time: Save while typing, Add or Make on the other two tabs
+const lead = (v) => $('#save').classList.toggle('ui-btn--primary', v === 'rows');
+$('#tabs').addEventListener('ui:change', (e) => lead(e.detail.value));
+document.addEventListener('input', (e) => { const r = e.target.closest('.row'); if (r) { cards[r.dataset.i][e.target.dataset.s] = e.target.value; const c = cards[r.dataset.i], k = full().indexOf(c); if (k >= 0) { at = k; back = e.target.dataset.s === '1'; } tryIt(); } if (e.target.id === 'src') split(); });
+$('#src').addEventListener('paste', () => setTimeout(() => { guess(); split(); }));
+document.addEventListener('focusin', (e) => { const r = e.target.closest('.row'); if (!r || e.target.tagName !== 'TEXTAREA') return; const k = full().indexOf(cards[r.dataset.i]); if (k >= 0) { at = k; back = e.target.dataset.s === '1'; tryIt(); } });
+document.addEventListener('keydown', (e) => { const r = e.target.closest('.row');
+  if (r && e.key === 'Enter' && !e.shiftKey && !e.isComposing && e.target.tagName === 'TEXTAREA') { e.preventDefault(); const i = +r.dataset.i; if (e.target.dataset.s === '0') $('[data-s="1"]', r).focus(); else if (i + 1 < cards.length) $(`[data-i="${i + 1}"] textarea`).focus(); else { cards.push(['', '']); rows(i + 1); } }
+  if (e.target.id === 'card' && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { e.preventDefault(); go(e.key === 'ArrowRight' ? 1 : -1); }
+  if (e.target.matches?.('.w')) { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); const n = Math.max(0, Math.min(W.length - 1, cur + d)); if (e.shiftKey) { if (a == null) a = b = cur; if (W[n].s === W[a].s) { b = n; cur = n; } } else cur = n; mark(true); } if (e.key === ' ') { e.preventDefault(); pick(cur); } if (e.key === 'Enter') { e.preventDefault(); if (a == null) pick(cur); else make(); } if (e.key === 'Escape') { a = b = null; mark(true); } } });
+const go = (d) => { const n = full().length; at = (at + d + n) % n; back = false; tryIt(); };
+document.addEventListener('click', (e) => { const w = e.target.closest('.w'); if (w) return pick(+w.dataset.w, e.shiftKey); const b2 = e.target.closest('button'); if (!b2) return;
+  if (b2.id === 'card') { back = !back; tryIt(); ui.say(full()[at][back ? 1 : 0]); } if (b2.id === 'next') go(1); if (b2.id === 'prev') go(-1); if (b2.id === 'mk') make(); if (b2.id === 'more') { cards.push(['', '']); rows(cards.length - 1); }
+  if (b2.closest('#sep')) { sep = b2.dataset.value; split(); } if (b2.id === 'addp') { add(cut().filter((x) => x[1])); $('#src').value = ''; split(); $('#src').focus(); }
+  if ('del' in b2.dataset) { const i = +b2.closest('.row').dataset.i, was = cards.splice(i, 1)[0]; rows(Math.min(i, cards.length - 1)); ui.toast('Card removed', { action: 'Undo', onAction() { cards.splice(i, 0, was); rows(i); } }); }
+  if (b2.id === 'save') { const n = full().length; ui.toast(n ? `${n} cards saved. Your team can learn them now.` : 'Fill in both sides of one card first', { kind: n ? 'good' : 'bad' }); } });
+</script>
+</body>
+</html>

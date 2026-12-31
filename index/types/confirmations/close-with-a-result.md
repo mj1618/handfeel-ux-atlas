@@ -3,7 +3,7 @@
 
 Closing asks how it ended: done, duplicate, will not do. Then the one thing that result needs.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tasks, tickets, faults, cases and leads that others look up again, or that are counted in reports

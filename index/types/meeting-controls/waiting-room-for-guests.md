@@ -3,7 +3,7 @@
 
 Tells a guest who will let them in, how many are before them, and about how long.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-controls.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-controls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Video appointments: doctors, advisers, support, interviews.

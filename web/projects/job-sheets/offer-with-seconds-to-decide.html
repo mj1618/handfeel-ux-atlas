@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job offer with a countdown</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p, ol { margin: 0; text-wrap: pretty; } h1:focus, h2:focus { outline: 0; }
+  .lay { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); min-height: 100vh; }
+  .map { position: relative; background: var(--surface-2); min-height: 240px; overflow: hidden; } .map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .st { fill: none; stroke: var(--surface); stroke-width: 12; } .st--s { stroke-width: 6; } .way { fill: none; stroke: var(--accent); stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; } .way--to { stroke-dasharray: 2 11; } .pin { fill: var(--accent); stroke: var(--surface); stroke-width: 4; } .pin--me { fill: var(--text); } .pl { font: 600 15px var(--font-ui); fill: var(--on-accent); text-anchor: middle; } .wat { fill: color-mix(in oklab, var(--info) 16%, var(--surface-2)); }
+  .side { display: grid; align-content: center; gap: var(--sp-5); padding: var(--sp-8); min-width: 0; }
+  .top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-4); align-items: center; }
+  .pay { display: block; font: var(--fw-strong) 56px/60px var(--font-display); letter-spacing: -.035em; font-variant-numeric: tabular-nums; } .how { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+  .ring { position: relative; width: 88px; height: 88px; display: grid; place-items: center; flex: none; } .ring svg { position: absolute; inset: 0; rotate: -90deg; } .ring circle { fill: none; stroke-width: 7; stroke: var(--surface-2); } .ring .run { stroke: var(--accent); stroke-linecap: round; } .ring.is-end .run { stroke: var(--bad); } .ring b { font-size: 28px; line-height: 32px; font-variant-numeric: tabular-nums; }
+  .stops { list-style: none; padding: 0; display: grid; gap: var(--sp-4); } .stops li { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: var(--sp-3); font-size: var(--fs-16); line-height: 24px; } .stops i { font-style: normal; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--primary); color: var(--on-primary); font-size: var(--fs-13); font-weight: var(--fw-strong); } .stops small { display: block; font-size: var(--fs-14); line-height: 20px; color: var(--text-muted); }
+  .go { display: grid; gap: var(--sp-3); } .go .ui-btn, .duo .ui-btn { min-height: 64px; font-size: var(--fs-20); justify-content: center; } .side .no { min-height: 52px; font-size: var(--fs-16); justify-content: center; }
+  .duo { display: grid; gap: var(--sp-3); } .one { display: grid; gap: var(--sp-3); padding: var(--sp-4); border: 1px solid var(--line-press); border-radius: var(--r-lg); } .one .pay { font-size: 36px; line-height: 40px; } .one p { font-size: var(--fs-16); line-height: 24px; } .one .ui-btn { min-height: 52px; font-size: var(--fs-16); } .hr { text-align: right; } .hr b { display: block; font-size: var(--fs-16); }
+  .slide { position: relative; } .slide input { appearance: none; -webkit-appearance: none; display: block; width: 100%; height: 72px; margin: 0; border-radius: 36px; background: var(--primary); cursor: grab; touch-action: none; } .slide input:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+  .slide input::-webkit-slider-thumb { -webkit-appearance: none; width: 60px; height: 60px; margin-inline: 6px; border-radius: 50%; background: var(--on-primary); border: 0; } .slide input::-moz-range-thumb { width: 60px; height: 60px; border-radius: 50%; background: var(--on-primary); border: 0; }
+  .slide span { position: absolute; inset: 0 24px 0 78px; display: grid; place-items: center; color: var(--on-primary); font-size: var(--fs-20); font-weight: var(--fw-strong); pointer-events: none; } .slide .ui-icon { position: absolute; left: 26px; top: 26px; color: var(--primary); pointer-events: none; }
+  .say { display: grid; gap: var(--sp-4); } .say h1 { font: var(--fw-strong) 32px/40px var(--font-display); letter-spacing: -.02em; } .say p { font-size: var(--fs-16); line-height: 24px; } .say .ui-btn { min-height: 52px; justify-content: center; }
+  @media (max-width: 860px) { .lay { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(150px, 1fr) auto; } .map { min-height: 150px; } .side { padding: var(--sp-5) var(--sp-4); gap: var(--sp-4); } .duo-on .map { min-height: 90px; } }
+  @media (max-width: 400px) { .pay { font-size: 46px; line-height: 52px; } .ring { width: 76px; height: 76px; } }
+</style>
+</head>
+<body>
+<main class="lay" id="lay">
+  <div class="map" aria-hidden="true"><svg viewBox="0 0 640 640" preserveAspectRatio="xMidYMid slice"><path class="wat" d="M0 470C140 430 190 540 330 540S560 470 640 500V640H0Z"/><path class="st" d="M0 180H640M150 0V640M430 0V640M0 390H640"/><path class="st st--s" d="M0 80H640M290 0V460M550 0V480M0 290H640M60 0V460"/><g id="way"></g></svg></div>
+  <section class="side" id="side" aria-label="Job offer"></section>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), icon = ui.icon, C = 2 * Math.PI * 39;
+const LONG = 20; // seconds to decide
+const JOB = { pay: 18.4, km: 6.2, min: 22, dir: 'North, towards your home', stops: [['Fernhill Heating', '3 Station Street, 4 min away', 'Pick up'], ['Helen Marsh', '14 Carlisle Street, Thornbury', 'Drop off']], what: '1 box, 6 kg' };
+const B = { pay: 24.9, km: 14.8, min: 41, dir: 'West, away from your home', stops: [['Rossi Tiles', '88 Dock Road, 11 min away'], ['Lantern Street Books', '5 Lantern Street, Footscray']] };
+const MANY = { pay: 31.2, km: 9.4, min: 48, dir: 'North, ends near your home', what: '4 boxes, 19 kg', stops: [['Fernhill Heating', '3 Station Street, 4 min away'], ['Helen Marsh', '14 Carlisle Street, Thornbury', 12.4], ['Bellbird Primary School', '60 Bell Street, Preston', 9.6], ['Okafor and Daughters', '212 High Street, Preston', 9.2]] };
+let mode, step, left, tick;
+const j = () => mode === 'many' ? MANY : JOB, hour = (x) => `$${Math.round(x.pay / x.min * 60)} an hour`;
+const ring = () => `<div class="ring" id="ring" role="timer" aria-label="Seconds to decide"><svg viewBox="0 0 88 88" aria-hidden="true"><circle cx="44" cy="44" r="39"/><circle class="run" cx="44" cy="44" r="39" stroke-dasharray="${C}"/></svg><b></b></div>`;
+const stops = (x) => `<ol class="stops">${x.stops.map(([n, a, p], i) => `<li><i>${String.fromCharCode(65 + i)}</i><span>${n}<small>${a}</small></span>${typeof p === 'number' ? `<span class="ui-num">${ui.money(p)}</span>` : p ? `<small>${p}</small>` : ''}</li>`).join('')}</ol>`;
+const no = '<button class="ui-btn no" id="no">Decline</button>';
+function draw() {
+  $('#lay').classList.toggle('duo-on', mode === 'two' && step === 'offer'); const x = j(), s = $('#side');
+  $('#way').innerHTML = step === 'none' || step === 'gone' || step === 'no' ? '<circle class="pin pin--me" cx="150" cy="390" r="12"/>' : (mode === 'many' ? '<path class="way way--to" d="M150 390H290"/><path class="way" d="M290 390V290H430V180H550V80"/>' : '<path class="way way--to" d="M150 390H290"/><path class="way" d="M290 390V290H430V80H550"/>') + (mode === 'two' ? '<path class="way way--to" d="M150 390V180"/><path class="way" d="M150 180H60V80"/>' : '') + '<circle class="pin pin--me" cx="150" cy="390" r="12"/>' + (mode === 'two' ? '<circle class="pin" cx="150" cy="180" r="15"/><circle class="pin" cx="60" cy="80" r="15"/>' : '') + (mode === 'many' ? [[290, 390], [430, 290], [430, 180], [550, 80]] : [[290, 390], [550, 80]]).map(([a, b], i) => `<circle class="pin" cx="${a}" cy="${b}" r="17"/>${mode === 'two' ? '' : `<text class="pl" x="${a}" y="${b + 5}">${String.fromCharCode(65 + i)}</text>`}`).join('');
+  if (step === 'offer' && mode === 'two') s.innerHTML = `<div class="top"><h1 class="how" tabindex="-1" id="t">Two jobs. Take one.</h1>${ring()}</div><div class="duo">${[JOB, B].map((o, i) => `<article class="one"><div class="top"><b class="pay">${ui.money(o.pay)}</b><span class="hr"><b>${hour(o)}</b><span class="ui-muted">${o.km} km, ${o.min} min</span></span></div><p>${o.stops[0][0]} to ${o.stops[1][0]}<br><span class="ui-muted">${o.dir}</span></p><button class="ui-btn ${i ? '' : 'ui-btn--primary'}" data-take="${i}">Take ${ui.money(o.pay)}</button></article>`).join('')}</div>${no}`;
+  else if (step === 'offer') s.innerHTML = `<div class="top"><h1 tabindex="-1" id="t"><span class="ui-sr">New job: </span><span class="pay">${ui.money(x.pay)}</span></h1>${ring()}</div><div><p class="how">${x.km} km, ${x.min} min in all${mode === 'many' ? ', 3 drops' : ''}</p><p class="how ui-muted">${x.dir}</p></div>${stops(x)}<p class="ui-muted">${x.what}. Tips are extra and all yours.</p><div class="go">${mode === 'slide' ? `<div class="slide"><input type="range" id="sl" min="0" max="100" step="5" value="0" aria-label="Slide to accept, or press Enter" aria-valuetext="Not accepted">${icon('chevrons-right')}<span>Slide to accept</span></div>` : '<button class="ui-btn ui-btn--primary" id="yes">Accept</button>'}${no}</div>`;
+  if (step === 'mine') { const o = j.b ? B : x; s.innerHTML = `<div class="say"><h1 tabindex="-1" id="t">It is yours</h1><p>Pick up at ${o.stops[0][0]}, ${o.stops[0][1]}.</p>${stops(o)}<p><b class="ui-num">${ui.money(o.pay)}</b> for ${o.km} km</p><button class="ui-btn ui-btn--primary" data-say="Opens the way in the maps app">Start driving</button><button class="ui-btn ui-btn--ghost" data-say="Tells the office why, then the job is offered again">I cannot do it</button></div>`; }
+  if (step === 'gone' || step === 'no') s.innerHTML = `<div class="say"><h1 tabindex="-1" id="t">${step === 'gone' ? 'Time is up' : 'Declined'}</h1><p>The job went to the next driver. ${step === 'gone' ? 'This does not count against you.' : 'You stay online.'}</p><p class="ui-muted">Waiting for the next job near you.</p><button class="ui-btn ui-btn--primary" id="again">Show another offer</button><button class="ui-btn" data-say="No more offers until you go online again">Go offline</button></div>`;
+  if (step === 'offer') { paint(); ui.settle(s); }
+}
+function paint() { const r = $('#ring'); if (!r) return; const n = Math.ceil(left); if ($('b', r).textContent !== String(n)) $('b', r).textContent = n; $('.run', r).style.strokeDashoffset = C * (1 - left / LONG); r.classList.toggle('is-end', n <= 5); }
+function to(s) { clearInterval(tick); step = s; draw(); $('#t')?.focus({ preventScroll: true }); ui.settle($('#side')); }
+function start() { clearInterval(tick); j.b = false; left = LONG; step = 'offer'; draw(); ui.say(mode === 'two' ? 'Two job offers. 20 seconds to decide.' : `New job. ${ui.money(j().pay)}, ${j().km} kilometres. 20 seconds to decide.`);
+  let last = performance.now(), told = false; tick = setInterval(() => { const t = performance.now(), d = (t - last) / 1000; last = t; if (window.hf?.paused || document.hidden) return; left -= d; if (left <= 5 && !told) { told = true; ui.say('5 seconds left'); } if (left <= 0) { to('gone'); ui.say('Time is up. The job went to the next driver.'); } else paint(); }, 100); }
+document.addEventListener('ui:state', () => { clearInterval(tick); const s = ui.state; mode = { 'two-offers': 'two', 'several-drops': 'many', 'slide-to-accept': 'slide' }[s] || 'one'; j.b = false; if (s === 'accepted') { step = 'mine'; draw(); } else if (s === 'too-late') { step = 'gone'; draw(); } else start(); });
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'yes') to('mine'); if (b.id === 'no') to('no'); if (b.id === 'again') { start(); $('#t').focus({ preventScroll: true }); } if (b.dataset.take) { j.b = b.dataset.take === '1'; to('mine'); } if (b.dataset.say) ui.toast(b.dataset.say); });
+document.addEventListener('change', (e) => { if (e.target.id === 'sl') { if (+e.target.value >= 85) to('mine'); else if (!e.target.matches(':focus-visible') || !+e.target.value) e.target.value = 0; } });
+document.addEventListener('keydown', (e) => { if (e.target.id === 'sl' && e.key === 'Enter') to('mine'); });
+document.addEventListener('input', (e) => { if (e.target.id === 'sl') { const v = +e.target.value; $('.slide span').style.visibility = v > 15 ? 'hidden' : ''; const w = e.target.clientWidth - 72; $('.slide .ui-icon').style.left = `${26 + w * v / 100}px`; } });
+</script>
+</body>
+</html>

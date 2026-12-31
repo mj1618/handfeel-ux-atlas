@@ -3,7 +3,7 @@
 
 Your place in search for each word you follow, as a line over 12 weeks, also against a rival.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/seo-tools.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/seo-tools.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops and agencies that work on a fixed list of 10 to 500 words.
@@ -75,3 +75,4 @@ Chart on top, then a list: word and place, below it the change and the searches.
 
 - [Search performance report](https://mj1618.github.io/handfeel-ux-atlas/index/types/seo-tools/search-performance-report.md): Clicks, times shown, click rate and place. Press a figure to see it over time, or a search to look closer.
 - [Annotated line chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/with-what-happened.md) in Line charts and trends: Notes above the line mark what happened; press one to compare before and after.
+- Alternative to [AI answer visibility: are you named?](https://mj1618.github.io/handfeel-ux-atlas/index/types/seo-tools/named-in-ai-answers.md): Asks AI assistants your customers’ questions and shows if you are named, beside whom, and from which pages.

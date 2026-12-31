@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How early you get updates</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.wrap { max-width: 640px; margin: 0 auto; padding: var(--sp-10) var(--sp-6); }
+h1 { font-size: 28px; line-height: 1.2; margin: 0; text-wrap: balance; outline: none; }
+.lead { margin: var(--sp-2) 0 var(--sp-6); font-size: var(--fs-16); line-height: var(--lh-16); }
+.ch { display: grid; gap: var(--sp-3); }
+.ch .ui-choice--card { padding: var(--sp-4); width: 100%; } .ch .ui-choice__text { width: 100%; gap: 2px; }
+.ch__top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--sp-3); } .ch__top b { font-size: var(--fs-16); } .ch__top span { color: var(--text-muted); font-size: var(--fs-13); }
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-1) var(--sp-4); margin: var(--sp-2) 0 0; font-size: var(--fs-13); } .facts dt { color: var(--text-muted); } .facts dd { margin: 0; }
+.next { margin-top: var(--sp-6); display: grid; gap: var(--sp-4); } .next h2 { margin: 0; font-size: var(--fs-16); outline: none; } .next ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; } .next p { margin: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+@media (max-width: 640px) { .wrap { padding: var(--sp-6) var(--sp-4); } h1 { font-size: 24px; } .acts .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1 id="ttl" tabindex="-1">How early you get updates</h1>
+  <p class="lead ui-muted" id="lead" role="status"></p>
+  <div id="pick"></div>
+  <section class="next" id="next" aria-live="polite"></section>
+</main>
+<script>
+/* Harrow Books, the invented accounting product of the other options. */
+const $ = (id) => document.getElementById(id);
+const CH = {
+  stable: { name: 'Stable', for: 'For your real books', v: '8.42.1', pace: 'Every 2 weeks', risk: 'Faults are rare' },
+  early: { name: 'Early', for: 'See what comes next', v: '8.43.0 test 2', pace: 'Every week, 3 weeks ahead', risk: 'Small faults, fixed within days' },
+  daily: { name: 'Daily', for: 'Only for trying things out', v: '8.44.0 of today', pace: 'Every night', risk: 'Can stop working for a day' } };
+const ORDER = ['stable', 'early', 'daily'], rank = (k) => ORDER.indexOf(k);
+let on, want, how, busy, menu, locked, timer;
+const radio = (k) => { const c = CH[k]; return `<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="ch" value="${k}"${k === want ? ' checked' : ''}${locked || busy ? ' disabled' : ''}><span class="ui-choice__text"><span class="ch__top"><b>${c.name}</b><span>${k === on ? 'You have this' : c.for}</span></span><span class="facts"><span>${c.pace}</span><span>${c.risk}</span></span></span></label>`; };
+function pick() {
+  $('pick').innerHTML = menu ? `<div class="ui-field"><label class="ui-label" for="sel">Updates</label><span class="ui-select"><select id="sel" aria-describedby="sel-h">${ORDER.map((k) => `<option value="${k}"${k === want ? ' selected' : ''}>${CH[k].name}: ${CH[k].for.toLowerCase()}</option>`).join('')}</select></span><p class="ui-help" id="sel-h">${CH[want].pace}. ${CH[want].risk}.</p></div>` : `<div class="ch" role="radiogroup" aria-label="How early">${ORDER.map(radio).join('')}</div>`;
+}
+const li = (a) => `<ul>${a.map((x) => `<li>${x}</li>`).join('')}</ul>`;
+function next() {
+  const c = CH[want], from = CH[on], up = rank(want) > rank(on);
+  $('lead').textContent = locked ? 'Imogen Kerr chose Stable for everybody at Harrow Street.' : `You have Harrow Books ${from.v}, from ${from.name}.`;
+  if (locked) { $('next').innerHTML = '<p>Want to try new versions? Ask her for a copy of the books to try them on.</p><div class="acts"><button class="ui-btn" id="ask">Ask Imogen</button></div>'; $('ask').onclick = () => { $('next').innerHTML = '<p>Imogen has your question. The answer comes by email.</p>'; }; return; }
+  if (busy) { $('next').innerHTML = `<p id="b-t">${up ? 'Saving a copy, then loading' : 'Loading'} ${c.v}</p><progress class="ui-progress" aria-label="Changing version"></progress>`; return; }
+  if (want === on) { $('next').innerHTML = on === 'stable' ? '' : `<p>Something wrong in ${from.v}? Tell us, or go back to Stable at any time.</p><div class="acts"><button class="ui-btn" data-go="stable">Go back to Stable</button></div>`; return; }
+  if (up) { $('next').innerHTML = `<h2>If you change to ${c.name}</h2>${li([want === 'daily' ? 'You work on a copy of your books. The real ones stay on Stable.' : 'A copy of your books is saved first.', `${c.v} loads now, in about 10 seconds.`, want === 'daily' ? 'What you enter in the copy stays there, also when you go back.' : 'You can go back at any time, and what you enter is kept.'])}<div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="do">Change to ${c.name}</button><button class="ui-btn ui-btn--lg" id="no">Stay on ${from.name}</button></div>`; }
+  else if (on === 'daily') { $('next').innerHTML = `<h2>If you change to ${c.name}</h2>${li(['Your real books open again, as you left them.', 'The copy is kept for 30 days, and then deleted.'])}<div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="do">Change to ${c.name}</button><button class="ui-btn ui-btn--lg" id="no">Stay on ${from.name}</button></div>`; }
+  else { $('next').innerHTML = `<h2 id="way">When do you want to go back?</h2><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="way"><label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="wait"${how === 'wait' ? ' checked' : ''}><span class="ui-choice__text"><span>On 12 January, when Stable gets 8.43.0 too</span><span class="ui-small ui-muted">Nothing changes until then. All your data stays.</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="now"${how === 'now' ? ' checked' : ''}><span class="ui-choice__text"><span>Now, to 8.42.1</span><span class="ui-small ui-muted">Your data stays, but 2 deposits matched to several invoices are open again. Stable cannot do that yet.</span></span></label></div><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="do"></button><button class="ui-btn ui-btn--lg" id="no">Stay on ${from.name}</button></div>`; label(); }
+  $('do').onclick = go; $('no').onclick = () => { want = on; pick(); next(); focus(); };
+}
+const label = () => { $('do').textContent = how === 'wait' ? 'Go back on 12 January' : 'Go back now'; };
+const focus = () => (menu ? $('sel') : $('pick').querySelector(':checked')).focus();
+function go() {
+  const old = on;
+  if (on === 'early' && want === 'stable' && how === 'wait') { want = on; pick(); $('next').innerHTML = `<div class="ui-alert ui-alert--info">${ui.icon('calendar')}<div class="ui-alert__body"><p class="ui-alert__title">Back to Stable on 12 January</p><p>Until then you stay on 8.43.0 and get only its corrections.</p></div><button class="ui-btn ui-btn--sm" id="keep">Stay on Early</button></div>`; $('keep').onclick = () => { next(); focus(); }; $('keep').focus(); return; }
+  busy = true; pick(); next();
+  timer = setTimeout(() => { busy = false; on = want; pick(); next(); $('ttl').focus(); ui.toast(`You are on ${CH[on].name} now`, { kind: 'good' }); }, 2200);
+}
+$('pick').addEventListener('change', (e) => { want = e.target.value; how = 'wait'; if (menu) { $('sel-h').textContent = `${CH[want].pace}. ${CH[want].risk}.`; } next(); });
+$('next').addEventListener('change', (e) => { if (e.target.name === 'how') { how = e.target.value; label(); } });
+$('next').addEventListener('click', (e) => { const g = e.target.closest('[data-go]'); if (g) { want = g.dataset.go; how = 'wait'; pick(); next(); $('next').querySelector('input').focus(); } });
+document.addEventListener('ui:state', () => { const s = ui.state; clearTimeout(timer); busy = false; menu = s === 'as-a-menu'; locked = s === 'chosen-for-you'; how = 'wait'; on = want = 'stable';
+  if (s === 'early-chosen' || menu) want = 'early'; if (s === 'daily-chosen') want = 'daily'; if (s === 'on-early' || s === 'going-back') on = want = 'early'; if (s === 'going-back') want = 'stable';
+  pick(); next(); });
+</script>
+</body>
+</html>

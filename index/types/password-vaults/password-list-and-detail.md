@@ -3,7 +3,7 @@
 
 Search the list on the left, copy the user name or password on the right.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/password-vaults.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/password-vaults.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The main page of any password manager, and a shared list of logins inside another product.
@@ -88,3 +88,4 @@ List and details are two screens, with "Passwords" as the way back. Show and Cop
 - [Hidden values](https://mj1618.github.io/handfeel-ux-atlas/index/types/key-value-editors/hidden-values.md) in Key and value editors: Values are dots. Show one for 30 seconds, copy it, or replace it without seeing it.
 - Alternative to [Personal document vault](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-inventory/personal-document-vault.md) in Belongings and important papers: A locked list of papers by kind, each with its end date and where the original lies.
 - Alternative to [Fill-in panel at the sign-in field](https://mj1618.github.io/handfeel-ux-atlas/index/types/password-vaults/fill-in-panel.md): A small panel under the sign-in field offers the saved logins and fills in both fields.
+- Alternative to [Secrets for programs (secrets manager)](https://mj1618.github.io/handfeel-ux-atlas/index/types/password-vaults/keys-for-programs.md): Keys that programs read. Each changes on a date, and people see one only for a set time.

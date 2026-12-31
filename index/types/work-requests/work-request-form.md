@@ -3,7 +3,7 @@
 
 Four short questions. After sending you see who reads it and by when you get an answer.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/work-requests.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/work-requests.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any team that gets work from others: design, IT, facilities, marketing, an agency.
@@ -87,3 +87,4 @@ One column, kinds below each other, Send across the whole width.
 - [Request queue with a score](https://mj1618.github.io/handfeel-ux-atlas/index/types/work-requests/request-queue-with-score.md): Requests stand in order of a score, with a line where the team’s time runs out. Answer beside the list.
 - [Create task and create project forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-project-creation.md): Start a task or a project with as little as is needed, and fill in the rest later.
 - [Feedback widgets and forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-forms.md): Let people tell the makers what is good, wrong or missing, in a few seconds.
+- Alternative to [System change with risk and time slot](https://mj1618.github.io/handfeel-ux-atlas/index/types/work-requests/change-in-a-safe-window.md): Say what could go wrong, then take a free slot in a calendar that shows clashes and closed days.

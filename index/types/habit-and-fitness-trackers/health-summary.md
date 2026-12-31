@@ -3,7 +3,7 @@
 
 One sentence says what is unusual today; below are the figures you picked.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Apps that collect sleep, steps, heart rate and more from a watch, phone or scale.
@@ -79,3 +79,4 @@ The finding first with its bars below the text, then cards in two columns withou
 - [Health record and test result pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages.md): Let a patient understand a result or their history, and know if they must do something.
 - Alternative to [Last night's sleep in stages](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/last-night-in-stages.md): One sentence says what was unusual; a graph shows when you were awake, in REM, light or deep sleep.
 - Alternative to [Workout summary with map and splits](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-tracking/workout-summary.md) in Start, follow and finish a workout: One good result as the headline, then the route, three figures and a bar for each kilometre.
+- Alternative to [Ready to train, or rest today](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/ready-to-train.md): One piece of advice for today, a score on a dial, and the reasons for it below.

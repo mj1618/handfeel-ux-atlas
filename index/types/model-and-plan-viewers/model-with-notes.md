@@ -74,3 +74,4 @@ The model on top, one note at a time below it with back, “2 of 6” and next.
 
 - [Marking places on a picture](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-labelling.md): Put marks on a picture and say what each one is.
 - [3D model viewer](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-and-plan-viewers/3d-model-viewer.md): Drag the model to turn it, zoom in, or jump to front, side and top.
+- Alternative to [Faults pinned on a plan](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/pins-on-the-plan.md) in Inspections and safety checklists: Press the exact spot on the floor plan. Each pin is a fault with photo, trade, day and state.

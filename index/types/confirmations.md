@@ -3,8 +3,8 @@
 
 Delete, cancel or close something without losing the wrong thing.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: confirmations/close-with-a-result.
-10 options, most useful first. Usefulness 88 of 100, which is how likely a normal product needs this. Also called: delete dialog, delete confirmation, are you sure, destructive action, confirm dialog, confirmation modal, undo delete, undo toast, trash, popconfirm, inline confirm, type to confirm, typed confirmation, danger zone, soft delete, reassign and delete, transfer ownership, grace period, scheduled deletion, pending deletion, smart confirmation, conditional confirmation, unusual activity warning, outlier warning, confirm large amounts, cancel order dialog, cancellation reason, refund on cancel, cancel and refund, restock on cancel, interruption page, interruption card, warning page, are you sure page, resolution, resolve dialog, close reason, closing code, close as duplicate, close issue dialog, resolve ticket, mark as won't do.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: confirmations/close-with-a-result, confirmations/goes-back-unless-you-keep-it.
+11 options, most useful first. Usefulness 88 of 100, which is how likely a normal product needs this. Also called: delete dialog, delete confirmation, are you sure, destructive action, confirm dialog, confirmation modal, undo delete, undo toast, trash, popconfirm, inline confirm, type to confirm, typed confirmation, danger zone, soft delete, reassign and delete, transfer ownership, grace period, scheduled deletion, pending deletion, smart confirmation, conditional confirmation, unusual activity warning, outlier warning, confirm large amounts, cancel order dialog, cancellation reason, refund on cancel, cancel and refund, restock on cancel, interruption page, interruption card, warning page, are you sure page, resolution, resolve dialog, close reason, closing code, close as duplicate, close issue dialog, resolve ticket, mark as won't do, keep these changes, keep display settings, revert countdown, auto revert, revert automatically, confirm or roll back, commit confirmed, timed rollback, try before you keep, lockout protection.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -19,6 +19,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the things inside are still needed: **Reassign before delete** (`move-things-first`). The 41 tasks end up in another project instead of being lost.
 - If it belongs to a team and only one person decides: **Scheduled deletion with grace period** (`wait-then-gone`). Everybody sees the date and can stop it with one press.
 - If it sits between the steps of a long form, often on a phone: **Interruption page** (`interruption-page`). One filled page says one thing, and Back returns to the list. In a dialog Back left the page. Keep it rare.
+- If the change could lock people out or make the screen unreadable: **Keep this change? Goes back by itself** (`goes-back-unless-you-keep-it`). It is tried for real, and doing nothing brings the old state back.
 
 ## Compare
 
@@ -34,6 +35,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Reassign before delete | 4 to 10 | Contents live on | Yes, part by part | No | Large: moving that can resume |
 | Interruption page | 2, on two pages | None, Undo if it was empty | One or two sentences | No | Small, plus an address |
 | Scheduled deletion with grace period | 2, erased later | Anyone, until the date | Yes, as dated steps | No, one by one | Large: dates, reminders, read-only |
+| Keep this change? Goes back by itself | Not for deleting: 1 to keep | By itself, when time runs out | No, you see the result | No, one trial at a time | Medium: timer that survives you |
 
 ## Options
 
@@ -87,6 +89,11 @@ A full page in another colour says one thing. One button goes on, a link goes ba
 It is erased on a set date, and anyone can stop it until then. Best for: Accounts, workspaces and large archives that belong to several people. Avoid when: People need it gone now, for privacy or cost, or the list would fill with things in waiting. In the test: Unhurried. The date is everywhere and one press stops it.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/wait-then-gone.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/confirmations/previews/wait-then-gone.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/confirmations/previews/wait-then-gone-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/confirmations/wait-then-gone.html)
 
+### 11. Keep this change? Goes back by itself (`goes-back-unless-you-keep-it`)
+
+The change is tried at once. If you do not press Keep in time, it goes back by itself. Best for: Changes that can take away the very screen you would need to undo them: display size, network, sign-in rules, permissions. Avoid when: The change cannot be taken back, has already told other people something, or can be undone at leisure. Then ask before, or offer Undo.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/goes-back-unless-you-keep-it.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/confirmations/previews/goes-back-unless-you-keep-it.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/confirmations/previews/goes-back-unless-you-keep-it-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/confirmations/goes-back-unless-you-keep-it.html)
+
 ## Pitfalls
 
 - "Are you sure?" with Yes and No. After a week nobody reads it. Name the thing and put the verb on the button.
@@ -104,6 +111,7 @@ It is erased on a set date, and anyone can stop it until then. Best for: Account
 - A reason already chosen for people. Everybody leaves it, and the reports are worthless.
 - Refunding at once when several orders are cancelled together, without saying so. Money needs its own answer.
 - An interruption page in front of every small act. People learn to press its button without reading.
+- A trial that is counted in the page. When the connection is lost, nobody is left to take it back.
 
 ## Test results
 

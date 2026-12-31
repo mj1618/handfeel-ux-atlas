@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game HUD: corners, on change, in the world</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* The picture behind every screen of the game. All colours come from the tokens. */
+.gs { --w: var(--c6); --lift: 0px; --v: oklch(from var(--w) .68 .16 h); --sky: color-mix(in oklab, oklch(from var(--accent) .72 .13 h) 30%, var(--surface)); --ground: color-mix(in oklab, var(--v) 88%, var(--text)); position: relative; isolation: isolate; overflow: hidden; min-height: 100dvh; background: var(--sky); color: var(--text); }
+.gs-pic { position: absolute; inset: 0; width: 100%; height: calc(100% - var(--lift)); z-index: -1; }
+/* --lift keeps the ground above whatever stands at the bottom edge */
+.gs::before { content: ""; position: absolute; inset: auto 0 0; height: var(--lift); margin-top: -1px; background: var(--ground); z-index: -1; }
+.gs-pic .cloud { fill: color-mix(in oklab, var(--surface) 70%, var(--sky)); }
+.gs-pic .sun { fill: oklch(from var(--c4) .84 .14 h); }
+.gs-pic .h1 { fill: color-mix(in oklab, var(--v) 34%, var(--sky)); }
+.gs-pic .h2 { fill: color-mix(in oklab, var(--v) 64%, var(--sky)); }
+.gs-pic .h3 { fill: var(--ground); }
+.gs-pic .t1 { fill: color-mix(in oklab, var(--v) 80%, var(--text)); }
+.gs-pic .t2 { fill: color-mix(in oklab, var(--text) 45%, var(--sky)); }
+.gs-pic .t3 { fill: color-mix(in oklab, var(--surface) 75%, var(--sky)); }
+.gs-pic .t4 { fill: none; stroke: color-mix(in oklab, var(--text) 45%, var(--sky)); stroke-width: 6; }
+.pip-b { fill: var(--accent-2); } .pip-e { fill: var(--on-accent-2); } .pip-m { fill: none; stroke: var(--on-accent-2); stroke-width: 3; stroke-linecap: round; }
+.pip-l { fill: color-mix(in oklab, var(--c6) 80%, var(--text)); } .pip-s { fill: color-mix(in oklab, var(--text) 22%, transparent); }
+.gs h1, .gs h2 { margin: 0; letter-spacing: -.03em; line-height: 1.05; text-wrap: balance; }
+.gs-play { position: fixed; inset: 0; z-index: 20; display: grid; justify-items: center; align-content: start; gap: 16px; padding: max(12vh, 48px) 24px 24px; text-align: center; }
+.gs-play[hidden] { display: none; }
+.gs-play p { margin: 0; font-size: var(--fs-16); } .gs-play h2 { font-size: clamp(32px, 6vw, 56px); font-weight: 800; }
+@keyframes hop { 50% { transform: translateY(-34px); } }
+.pip--run { animation: hop .7s var(--ease-out) infinite; }
+@media (prefers-reduced-motion: reduce) { .pip--run { animation: none; } }
+/* This screen */
+.scr { display: grid; grid-template-rows: minmax(420px, 1fr) auto; min-height: 100dvh; }
+.stage { min-height: 0 !important; --lift: 0px; touch-action: none; user-select: none; -webkit-user-select: none; }
+.stage .thorn { fill: color-mix(in oklab, var(--text) 78%, var(--ground)); } .stage .key { fill: none; stroke: var(--text); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; } .stage .key2 { fill: none; stroke: oklch(from var(--c4) .84 .16 h); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; } .stage .app { fill: oklch(from var(--bad) .62 .2 h); stroke: var(--text); stroke-width: 2; }
+.stage .leaf { stroke: var(--text); stroke-width: 1; fill: oklch(from var(--c6) .72 .17 h); } .stage .leaf.off { fill: none; stroke-dasharray: 3 3; } .stage .plank { fill: var(--t3, color-mix(in oklab, var(--surface) 80%, var(--sky))); stroke: var(--text); stroke-width: 2; } .stage .post { fill: color-mix(in oklab, var(--text) 45%, var(--sky)); } .stage text { font: 700 20px var(--font-ui); fill: var(--text); }
+.stage:focus { outline: 0; }
+.pieces { position: absolute; inset: 16px 16px 92px; pointer-events: none; }
+.pc { position: absolute; left: 0; top: 0; max-width: 100%; transform-origin: 0 0; transition: opacity .2s; font-size: 17px; line-height: 24px; font-weight: 700; }
+.pc > .in { padding: 8px 12px; border-radius: 12px; background: var(--surface); } .pc.gone { opacity: 0; visibility: hidden; } .pc.new > .in { animation: new .5s var(--ease-out); } @keyframes new { 40% { transform: scale(1.09); } }
+.tr { width: 232px; height: 22px; padding: 3px; border-radius: 8px; background: oklch(from var(--text) .27 .02 h); } .tr i { display: block; height: 100%; border-radius: 5px; background: oklch(from var(--c6) .78 .17 h); transition: width .25s; } .low .tr i { background: oklch(from var(--bad) .68 .2 h); }
+.pc .ln { display: flex; align-items: center; gap: 8px; white-space: nowrap; } .pc .ln .ui-icon { flex: none; } .pc small { font-size: 16px; font-weight: 600; } .low .hw { color: var(--bad); } .hw { margin-top: 4px; }
+.mini { display: block; width: 200px; height: 62px; } .mini path { fill: none; stroke: var(--text-muted); stroke-width: 3; stroke-linecap: round; } .mini .me { fill: var(--accent-2); stroke: var(--text); stroke-width: 2; } .mini .k { fill: oklch(from var(--c4) .84 .16 h); stroke: var(--text); stroke-width: 2; } .mini .tw { fill: var(--text); stroke: none; }
+.hurt::after { content: ""; z-index: -1; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 90px 10px color-mix(in oklab, var(--bad) 60%, transparent); }
+.pads { position: absolute; inset: auto 16px 16px; display: flex; gap: 10px; } .pads button { display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 60px; height: 60px; padding: 0 16px; border: 2px solid var(--text); border-radius: 30px; background: var(--surface); color: var(--text); font: 700 17px var(--font-ui); cursor: pointer; touch-action: none; } .pads button:active, .pads .on { background: var(--text); color: var(--surface); } .pads button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; } .pads .r { margin-left: auto; }
+.msg { position: absolute; inset: 0; z-index: 5; display: grid; place-content: center; justify-items: center; gap: 16px; text-align: center; background: color-mix(in oklab, var(--surface) 72%, transparent); } .msg[hidden] { display: none; } .msg h2 { font-size: 40px; font-weight: 800; }
+.strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px clamp(16px, 3vw, 32px); background: var(--surface); border-top: 1px solid var(--line); } .strip p { margin: 0; flex: 1 1 200px; color: var(--text-muted); }
+/* arranging */
+.arr .pads { visibility: hidden; } .arr .pc { pointer-events: auto; cursor: grab; touch-action: none; opacity: 1 !important; visibility: visible; } .arr .pc:active { cursor: grabbing; } .arr .pc > .in { outline: 3px dashed var(--accent); outline-offset: 3px; } .arr .pc:focus { outline: 0; } .arr .pc:focus-visible > .in { outline-style: solid; }
+.eye { display: none; } .arr .eye { position: absolute; right: 0; bottom: -40px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 2px solid var(--text); border-radius: 50%; background: var(--surface); color: var(--text); cursor: pointer; } .arr .eye:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.arr .pc.off > .in > * { visibility: hidden; } .arr .pc.off > .in { background: color-mix(in oklab, var(--surface) 55%, transparent); } .arr .pc.off > .in::after { content: attr(data-off); position: absolute; left: 12px; top: 8px; }
+.tools { display: none; } .arr ~ .strip .tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; } .arr ~ .strip .ways { display: none; }
+.ways { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 760px) { .tr { width: 150px; } .mini { width: 116px; height: 48px; } .strip { padding: 12px 16px; } .strip p { display: none; } .ways, .ways .ui-segment, .arr ~ .strip .tools { width: 100%; } .ways .ui-segment { display: flex; } .ways .ui-segment button { flex: 1; padding-inline: 6px; } .ways > .ui-btn { flex: 1; } .arr ~ .strip .tools > * { flex: 1 1 auto; } .pads button { min-width: 56px; padding: 0 14px; } }
+@media (prefers-reduced-motion: reduce) { .pc.new > .in { animation: none; } .pc, .tr i { transition: none; } }
+</style>
+</head>
+<body>
+<main class="scr"><h1 class="ui-sr">Game with a heads-up display</h1>
+  <section class="gs stage" id="stage" tabindex="-1" aria-label="In the game"><div id="world"></div>
+    <div class="pieces" id="pieces"></div>
+    <div class="pads" id="pads"><button type="button" data-hold="ArrowLeft" aria-label="Walk left"><i data-ui-icon="arrow-left"></i></button><button type="button" data-hold="ArrowRight" aria-label="Walk right"><i data-ui-icon="arrow-right"></i></button><button type="button" class="r" data-tap="eat" id="eat"></button><button type="button" data-tap="jump">Jump</button></div>
+    <div class="msg" id="msg" role="group" aria-label="Message" hidden><h2 tabindex="-1"></h2><button class="ui-btn ui-btn--primary ui-btn--xl" id="again" type="button">Play again</button></div></section>
+  <div class="strip"><p id="tip"></p>
+    <div class="ways"><span class="ui-segment" role="group" aria-label="How the display works"><button aria-pressed="true" data-value="corners">In the corners</button><button aria-pressed="false" data-value="changes">On change</button><button aria-pressed="false" data-value="world">In the world</button></span><button class="ui-btn" type="button" id="arrange">Move or hide parts</button></div>
+    <div class="tools"><span class="ui-segment" role="group" aria-label="Size"><button aria-pressed="false" data-value=".8">Small</button><button aria-pressed="true" data-value="1">Normal</button><button aria-pressed="false" data-value="1.25">Large</button></span><button class="ui-btn" type="button" id="reset">Put back</button><button class="ui-btn ui-btn--primary" type="button" id="ready">Done</button></div></div>
+</main>
+<section class="gs gs-play" id="play" hidden></section>
+<script>
+/* ---- the invented game, the same in every option ---- */
+const NAMES = ['First Steps', 'Low Bridge', 'Duck Pond', 'Stone Wall', 'Old Windmill', 'Orchard', 'Mill Road', 'Windy Ridge', 'Rope Bridge', 'Owl Wood', 'Cliff Path', 'Lookout Tower'];
+const THINGS = ['trees', 'bridge', 'pond', 'wall', 'mill', 'trees', 'wall', 'mill', 'bridge', 'trees', 'pond', 'tower'];
+const BEST = ['0:41', '0:52', '1:08', '0:59', '1:31', '1:02', '1:17'];
+const THREE = ['0:45', '0:55', '1:00', '1:00', '1:10', '1:05', '1:10', '1:10', '1:15', '1:20', '1:20', '1:30'];
+const STARS = [3, 3, 2, 3, 1, 3, 2];
+const WORLDS = [{ name: 'Meadow', w: '--c6', need: 0 }, { name: 'Harbour', w: '--c1', need: 24 }, { name: 'Canyon', w: '--c2', need: 50 }, { name: 'Glacier', w: '--c3', need: 80 }];
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+/* ---- drawing ---- */
+const PIP = '<ellipse class="pip-s" rx="36" ry="6"/><g class="pip-g"><path class="pip-b" d="M-30-8v-34a30 30 0 0 1 60 0v34a8 8 0 0 1-8 8h-44a8 8 0 0 1-8-8z"/><path class="pip-l" d="M-2-70c0-16 12-24 28-22 0 14-12 24-28 22z"/><circle class="pip-e" cx="2" cy="-44" r="5"/><circle class="pip-e" cx="20" cy="-44" r="5"/><path class="pip-m" d="M5-29q6 6 12 0"/></g>';
+const hillY = (y, a, l, s) => (x) => y + a * Math.sin(x / l + s) + a * .4 * Math.sin(x / l * 2.3 + s * 2);
+function thing(kind, x, y) {
+  const tree = (dx, r) => `<path class="t2" d="M${x + dx - 4} ${y + 10}v-${r * 1.6}h8v${r * 1.6}z"/><circle class="t1" cx="${x + dx}" cy="${y - r * 1.7}" r="${r}"/>`;
+  if (kind === 'mill') return `<path class="t3" d="M${x - 26} ${y + 14}l9-104h34l9 104z"/><path class="t2" d="M${x - 20} ${y - 88}a20 20 0 0 1 40 0z"/><g transform="translate(${x} ${y - 88}) rotate(24)"><path class="t2" d="M-4-74h22v60h-22zM4 74h-22v-60h22zM74-4v22h-60v-22zM-74 4v-22h60v22z"/></g>`;
+  if (kind === 'tower') return `<path class="t3" d="M${x - 24} ${y + 14}v-140h48v140z"/><path class="t2" d="M${x - 34} ${y - 124}l34-44 34 44z"/><path class="t2" d="M${x - 8} ${y - 96}h16v26h-16z"/>`;
+  if (kind === 'bridge') return `<path class="t4" d="M${x - 110} ${y - 8}q110 60 220 0M${x - 110} ${y - 48}q110 60 220 0M${x - 110} ${y - 60}v70M${x + 110} ${y - 60}v70M${x - 40} ${y - 24}v40M${x + 40} ${y - 24}v40"/>`;
+  if (kind === 'pond') return `<ellipse class="t3" cx="${x}" cy="${y + 40}" rx="120" ry="20"/>${tree(130, 28)}`;
+  if (kind === 'wall') return `<path class="t2" d="M${x - 110} ${y + 16}v-46h44v-14h40v14h52v-14h40v14h44v46z"/>${tree(-150, 32)}`;
+  return tree(-70, 32) + tree(0, 44) + tree(66, 30);
+}
+const cloud = (x, y, k) => `<path class="cloud" transform="translate(${x} ${y}) scale(${k})" d="M-70 20a24 24 0 0 1 8-46 36 36 0 0 1 66-12 30 30 0 0 1 46 24 18 18 0 0 1 4 34z"/>`;
+function scene({ seed = 1, kind = 'mill', x = 880, pip = null, box = '0 0 1200 700', extra = '', sun = 760 + seed * 37 % 200, fit = 'xMidYMax' } = {}) {
+  const hill = (c, f) => { let d = 'M0 700'; for (let i = 0; i <= 1200; i += 20) d += `L${i} ${f(i).toFixed(1)}`; return `<path class="${c}" d="${d}V700z"/>`; };
+  const back = hillY(470, 34, 210, seed), mid = hillY(545, 26, 170, seed * 1.7);
+  return `<svg class="gs-pic" viewBox="${box}" preserveAspectRatio="${fit} slice" aria-hidden="true"><circle class="sun" cx="${sun}" cy="250" r="54"/>${cloud(sun - 330, 200, 1)}${cloud(sun + 190, 330, .7)}${hill('h1', back)}${hill('h2', mid)}${thing(kind, x, mid(x))}${hill('h3', hillY(628, 5, 240, seed))}${extra}${pip === null ? '' : `<g transform="translate(${pip} 634)">${PIP}</g>`}</svg>`;
+}
+
+/* ---- starting a level: the same small stand-in everywhere ---- */
+let cameFrom;
+function play(name, seed = 1, w = '--c6') {
+  cameFrom = document.activeElement;
+  const el = $('#play'); el.style.setProperty('--w', `var(${w})`);
+  el.innerHTML = `${scene({ seed, pip: 600, kind: THINGS[seed % 12] })}<p>You are playing</p><h2 tabindex="-1">${ui.escape(name)}</h2><button class="ui-btn ui-btn--xl" id="leave">Leave the level</button>`;
+  $('.pip-g', el).classList.add('pip--run');
+  el.hidden = false; $('main').inert = true; $('h2', el).focus(); ui.settle(el);
+  $('#leave').onclick = () => { el.hidden = true; $('main').inert = false; document.dispatchEvent(new Event('left')); cameFrom?.isConnected && cameFrom.focus(); };
+}
+
+/* ---- a real controller: the D-pad works as arrow keys, the lower button as Enter, the right one as Escape ---- */
+const PAD = { 0: 'Enter', 1: 'Escape', 12: 'ArrowUp', 13: 'ArrowDown', 14: 'ArrowLeft', 15: 'ArrowRight' };
+let padOn = false; const held = {};
+function readPad() {
+  for (const g of navigator.getGamepads()) if (g) g.buttons.forEach((b, i) => {
+    const k = `${g.index}/${i}`;
+    if (b.pressed !== !!held[k]) { held[k] = b.pressed; document.dispatchEvent(new CustomEvent('pad', { detail: { button: i, down: b.pressed, id: g.id } })); }
+    if (!b.pressed || held[k] === 'sent' || !PAD[i]) return;
+    held[k] = 'sent';
+    const el = document.activeElement || document.body, go = el.dispatchEvent(new KeyboardEvent('keydown', { key: PAD[i], bubbles: true, cancelable: true }));
+    if (go && PAD[i] === 'Enter' && el.matches('button, a')) el.click();
+  });
+  requestAnimationFrame(readPad);
+}
+addEventListener('gamepadconnected', () => { if (!padOn) { padOn = true; readPad(); } });
+/* ---- a short level to walk through: three keys, thorns, apples and a tower with a gate ---- */
+const LEN = 2900, KEYS = [600, 1420, 2300], THORNS = [1010, 1790, 2060], APPLES = [820, 1930], GATE = 2700, SPOTS = [['trees', 420], ['pond', 1000], ['mill', 1560], ['wall', 2050], ['trees', 2430], ['tower', GATE]];
+const stage = $('#stage'), box = $('#pieces'), TIPS = { corners: 'Always there, each in its own corner.', changes: 'Empty until something changes. Press M or touch the picture to see all.', world: 'No panels: leaves are health, keys hang on the belt, signs show the way.' };
+const PARTS = { health: 'Health', goal: 'Goal', map: 'Map', bag: 'Apples' };
+const HOME = () => innerWidth > 760 ? { health: [0, 0], goal: [.5, 0], map: [1, 0], bag: [1, 1] } : { health: [0, 0], goal: [0, .18], map: [1, 0], bag: [1, 1] };
+let S, mode = 'corners', at = HOME(), off = new Set(), size = 1, arr = false, shown = {}, keys = {}, last = 0, touched = false;
+const leaf = 'M0 0c-10-6-12-18-4-28 10 6 12 18 4 28z', KEY = '<path d="M0 0a9 9 0 1 1 0 .1M9 0h24v9M24 0v8"/>';
+const keyAt = (x, y, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})">${KEY.replace('<path', '<path class="key"')}${KEY.replace('<path', '<path class="key2"')}</g>`;
+function build() {
+  const wave = (cls, f) => { let d = 'M-900 700'; for (let i = -900; i <= LEN + 900; i += 20) d += `L${i} ${f(i).toFixed(1)}`; return `<path class="${cls}" d="${d}V700z"/>`; }, mid = hillY(545, 26, 170, 6.8);
+  $('#world').innerHTML = `<svg class="gs-pic" id="pic" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g id="far"><circle class="sun" cx="980" cy="270" r="54"/>${[180, 700, 1290, 1800].map((x, i) => cloud(x, 250 + i % 2 * 90, i % 2 ? .7 : 1)).join('')}</g>${wave('h1', hillY(470, 34, 210, 4))}${wave('h2', mid)}${SPOTS.map(([k, x]) => thing(k, x, mid(x))).join('')}${wave('h3', hillY(628, 5, 240, 4))}
+    ${THORNS.map((x) => `<path class="thorn" d="M${x - 34} 640l10-34 9 18 13-30 11 30 11-24 14 40z"/>`).join('')}<g id="things"></g><g id="signs"></g><g id="pip">${PIP}<g id="wear"></g></g></svg>`;
+}
+function things() {
+  $('#things').innerHTML = KEYS.map((x, i) => S.got.has(i) ? '' : keyAt(x - 12, 572, 1.2)).join('') + APPLES.map((x, i) => S.ate.has(i) ? '' : `<circle class="app" cx="${x}" cy="600" r="14"/><path class="pip-l" d="M${x} 588c0-10 8-14 14-12 0 8-6 13-14 12z"/>`).join('');
+  const w = mode === 'world', next = KEYS.findIndex((x, i) => !S.got.has(i));
+  $('#wear').innerHTML = w ? [0, 1, 2, 3, 4].map((i) => `<path class="leaf${S.hp > i * 20 ? '' : ' off'}" transform="translate(${-24 + i * 12} -72) rotate(${-50 + i * 25})" d="${leaf}"/>`).join('') + [0, 1, 2].map((i) => S.got.size > i ? keyAt(-24 + i * 17, -13, .5) : '').join('') : '';
+  $('#wear').previousElementSibling.querySelector('.pip-l').style.setProperty('display', w ? 'none' : '');
+  $('#signs').innerHTML = w ? [350, 1320, 2170].map((x) => { const to = next < 0 ? GATE : KEYS[next], r = to >= x; return `<rect class="post" x="${x - 4}" y="560" width="8" height="80"/><path class="plank" d="${r ? `M${x - 50} 520h92l20 22-20 22h-92z` : `M${x + 50} 520h-92l-20 22 20 22h92z`}"/><text x="${x - (r ? 40 : 42)}" y="549">${next < 0 ? 'Tower' : `Key ${S.got.size + 1}`}</text>`; }).join('') : '';
+}
+const html = {
+  health: () => `<div class="tr" role="meter" aria-label="Health" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${S.hp}"><i style="width:${S.hp}%"></i></div>${S.hp <= 25 ? '<div class="hw">Low health</div>' : ''}`,
+  goal: () => `<div class="ln">${ui.icon(S.got.size < 3 ? 'key' : 'flag')}<span>${S.got.size < 3 ? `Find the keys: ${S.got.size} of 3` : 'Go to the tower'}</span></div>`,
+  map: () => { const X = (x) => 12 + x / LEN * 176; return `<svg class="mini" viewBox="0 0 200 62" role="img" aria-label="Map: you are ${Math.round(S.x / LEN * 100)}% of the way"><path d="M8 44q30-12 60 0t60-4 64 2"/><path class="tw" d="M${X(GATE) - 7} 42V16h14v26z"/>${KEYS.map((x, i) => S.got.has(i) ? '' : `<circle class="k" cx="${X(x)}" cy="30" r="6"/>`).join('')}<circle class="me" id="me" cx="${X(S.x)}" cy="40" r="8"/></svg>`; },
+  bag: () => `<div class="ln"><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><circle class="stage-app" cx="11" cy="14" r="9" fill="oklch(from var(--bad) .62 .2 h)" stroke="var(--text)" stroke-width="1.5"/><path d="M11 6c0-4 3-6 6-5 0 3-3 6-6 5z" fill="var(--c6)"/></svg><span>${S.apples}</span><small>${S.apples === 1 ? 'apple' : 'apples'}</small></div>` };
+/* Draws one part. "news" makes it pop, and shows it for four seconds when the display is quiet */
+function part(id, news) { const el = $(`[data-part="${id}"]`); $('.in', el).innerHTML = html[id](); if (news) { shown[id] = performance.now() + 4000; el.classList.remove('new'); void el.offsetWidth; el.classList.add('new'); } }
+function visible(id, now) { if (arr) return true; if (off.has(id) || mode === 'world') return false; if (mode === 'corners') return true; return shown[id] > now || (id === 'health' && S.hp <= 25); }
+function place() { const W = box.clientWidth, H = box.clientHeight; for (const id in PARTS) { const el = $(`[data-part="${id}"]`), w = el.offsetWidth * size, h = el.offsetHeight * size; el.style.transform = `translate(${Math.max(0, (W - w) * at[id][0])}px, ${Math.max(0, (H - h) * at[id][1])}px) scale(${size})`; el.classList.toggle('off', off.has(id)); const e = $('.eye', el), l = `${off.has(id) ? 'Show' : 'Hide'} ${PARTS[id].toLowerCase()}`; if (e.getAttribute('aria-label') !== l) { e.setAttribute('aria-label', l); e.innerHTML = ui.icon(off.has(id) ? 'eye-off' : 'eye', 'sm'); } } }
+function all(news) { for (const id in PARTS) part(id, news); things(); stage.classList.toggle('low', S.hp <= 25); stage.classList.toggle('hurt', S.hp <= 25 && S.hp > 0); $('#eat').innerHTML = 'Eat'; $('#eat').setAttribute('aria-label', `Eat an apple, ${S.apples} left`); place(); }
+function fresh(o = {}) { S = { x: 1230, y: 0, vy: 0, hp: 70, got: new Set([0]), ate: new Set([0]), apples: 1, safe: 0, over: false, ...o }; $('#msg').hidden = true; $('#pads').inert = false; shown = {}; all(); frame(1); }
+function end(text) { S.over = true; keys = {}; const m = $('#msg'); $('h2', m).textContent = text; m.hidden = false; $('#pads').inert = true; $('#again').focus({ preventScroll: true }); ui.settle(m); ui.say(text); }
+function hit() { S.hp = Math.max(0, S.hp - 20); S.safe = 1.2; S.x -= 60; part('health', true); all(); ui.say(S.hp <= 25 ? `Low health, ${S.hp}` : `Health ${S.hp}`); if (!S.hp) end('Out of health'); }
+function eat() { if (S.over || arr) return; if (!S.apples) { part('bag', true); return ui.say('No apples left'); } if (S.hp === 100) return ui.say('Health is full'); S.apples--; S.hp = Math.min(100, S.hp + 20); part('health', true); part('bag', true); all(); ui.say(`Health ${S.hp}`); }
+const look = () => { if (mode === 'changes' && !arr) for (const id in PARTS) shown[id] = performance.now() + 4000; };
+const jump = () => { if (!S.over && !arr && S.y === 0) S.vy = 720; };
+function frame(dt) {
+  if (!S.over && !arr) {
+    const go = (keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0); S.x = Math.max(120, Math.min(LEN - 60, S.x + (dt === 1 ? 0 : go * 300 * dt))); if (go) S.face = go;
+    if (dt !== 1) { S.vy -= 1900 * dt; S.y = Math.max(0, S.y + S.vy * dt); if (!S.y) S.vy = 0; S.safe -= dt; }
+    KEYS.forEach((x, i) => { if (!S.got.has(i) && Math.abs(S.x - x) < 44) { S.got.add(i); part('goal', true); part('map', true); all(); ui.say(S.got.size < 3 ? `Key ${S.got.size} of 3` : 'All keys. Go to the tower'); } });
+    APPLES.forEach((x, i) => { if (!S.ate.has(i) && Math.abs(S.x - x) < 40) { S.ate.add(i); S.apples++; part('bag', true); all(); ui.say(`Apples ${S.apples}`); } });
+    if (S.safe <= 0 && S.y < 34 && THORNS.some((x) => Math.abs(S.x - x) < 46)) hit();
+    if (!S.over && S.got.size === 3 && S.x > GATE - 30) end('The gate is open');
+  }
+  $('#pic').setAttribute('viewBox', `${(S.x - 600).toFixed(1)} 0 1200 700`); $('#far').setAttribute('transform', `translate(${((S.x - 600) * .8).toFixed(1)} 0)`);
+  $('#pip').setAttribute('transform', `translate(${S.x.toFixed(1)} ${(634 - S.y).toFixed(1)})`); $('#pip .pip-g').setAttribute('transform', S.hp ? `scale(${S.face === -1 ? -1 : 1} 1)` : 'rotate(84) translate(-8 26)');
+  $('#me')?.setAttribute('cx', 12 + S.x / LEN * 176);
+  const now = performance.now(); for (const id in PARTS) { const el = $(`[data-part="${id}"]`), v = visible(id, now); if (el.classList.contains('gone') === v) el.classList.toggle('gone', !v); }
+}
+function tick(now) { const dt = Math.min(50, now - (last || now)) / 1000; last = now; if (S && !hf.paused) frame(dt || .001); requestAnimationFrame(tick); }
+function setMode(m) { mode = m; $('#tip').textContent = TIPS[m]; $('#arrange').disabled = m === 'world'; $$('.ways .ui-segment button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === m)); if (S) { shown = {}; all(); } }
+function arrange(on) { arr = on; keys = {}; stage.classList.toggle('arr', on); $$('.pc').forEach((p) => { on ? p.setAttribute('tabindex', '0') : p.removeAttribute('tabindex'); }); box.toggleAttribute('data-on', on); $('#tip').textContent = on ? 'The game waits. Drag a part, or use the arrow keys.' : TIPS[mode]; place(); if (on) { $('.pc').focus({ preventScroll: true }); ui.say('Arranging. The game waits.'); } else $('#arrange').focus({ preventScroll: true }); }
+box.innerHTML = Object.entries(PARTS).map(([id, n]) => `<div class="pc gone" data-part="${id}" role="group" aria-label="${n}"><div class="in" data-off="${n}, hidden"></div><button class="eye" type="button"></button></div>`).join('');
+/* ---- moving a part: it sticks to the edges and the middle ---- */
+const stick = (v) => { v = Math.max(0, Math.min(1, v)); return v < .04 ? 0 : v > .96 ? 1 : Math.abs(v - .5) < .03 ? .5 : v; };
+box.addEventListener('pointerdown', (e) => { const p = e.target.closest('.pc'); if (!arr || !p || e.target.closest('.eye')) return; e.preventDefault(); p.focus({ preventScroll: true }); p.setPointerCapture(e.pointerId); const id = p.dataset.part, x = e.clientX, y = e.clientY, W = box.clientWidth - p.offsetWidth * size, H = box.clientHeight - p.offsetHeight * size, [a, b] = at[id]; const move = (m) => { at[id] = [stick(a + (m.clientX - x) / W), stick(b + (m.clientY - y) / H)]; place(); }; p.addEventListener('pointermove', move); const stop = () => { p.removeEventListener('pointermove', move); p.removeEventListener('pointerup', stop); p.removeEventListener('pointercancel', stop); }; p.addEventListener('pointerup', stop); p.addEventListener('pointercancel', stop); });
+box.addEventListener('click', (e) => { const b = e.target.closest('.eye'); if (!b) return; const id = b.closest('.pc').dataset.part; off.has(id) ? off.delete(id) : off.add(id); place(); ui.say(`${PARTS[id]} ${off.has(id) ? 'hidden' : 'shown'}`); });
+const D = { ArrowLeft: [-.05, 0], ArrowRight: [.05, 0], ArrowUp: [0, -.05], ArrowDown: [0, .05] };
+document.addEventListener('keydown', (e) => {
+  const k = { a: 'ArrowLeft', d: 'ArrowRight' }[e.key] || e.key, onButton = e.target.closest?.('button, input');
+  if (arr) { const p = e.target.closest('.pc'); if (e.key === 'Escape') return arrange(false); if (p && D[k] && !e.target.closest('.eye')) { e.preventDefault(); const id = p.dataset.part; at[id] = at[id].map((v, i) => Math.max(0, Math.min(1, v + D[k][i]))); place(); } return; }
+  if (S.over || (e.target.closest?.('.ui-segment') && !/^[a-z]$/.test(e.key))) return;
+  if (k === 'ArrowLeft' || k === 'ArrowRight') { keys[k] = 1; e.preventDefault(); } if (e.key === 'ArrowUp' || (e.key === ' ' && !onButton)) { e.preventDefault(); if (!e.repeat) jump(); }
+  if (e.key === 'e' && !e.repeat) eat(); if (e.key === 'm') look();
+});
+document.addEventListener('keyup', (e) => { delete keys[{ a: 'ArrowLeft', d: 'ArrowRight' }[e.key] || e.key]; }); addEventListener('blur', () => { keys = {}; });
+$$('[data-hold]').forEach((b) => { const k = b.dataset.hold, stop = () => { delete keys[k]; b.classList.remove('on'); }; b.addEventListener('pointerdown', (e) => { b.setPointerCapture(e.pointerId); keys[k] = 1; b.classList.add('on'); }); for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(t, stop); b.addEventListener('contextmenu', (e) => e.preventDefault()); b.addEventListener('click', (e) => { if (e.detail === 0) { keys[k] = 1; setTimeout(stop, 220); } }); });
+$('[data-tap=jump]').addEventListener('pointerdown', jump); $('[data-tap=jump]').addEventListener('click', (e) => { if (e.detail === 0) jump(); }); $('#eat').addEventListener('click', eat);
+stage.addEventListener('pointerdown', (e) => { if (!e.target.closest('button')) look(); });
+$('.ways').addEventListener('ui:change', (e) => setMode(e.detail.value)); $('.tools').addEventListener('ui:change', (e) => { size = +e.detail.value; place(); });
+$('#arrange').onclick = () => arrange(true); $('#ready').onclick = () => arrange(false); $('#reset').onclick = () => { at = HOME(); off.clear(); size = 1; $$('.tools .ui-segment button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === '1')); place(); ui.say('All parts are back'); };
+$('#again').onclick = () => { fresh({ x: 200, hp: 100, got: new Set(), ate: new Set(), apples: 0 }); stage.focus({ preventScroll: true }); };
+addEventListener('resize', () => { place(); }); new ResizeObserver(() => place()).observe(box);
+build();
+document.addEventListener('ui:state', () => { const s = ui.state; at = HOME(); off = new Set(); size = 1; if (arr) arrange(false); setMode(s === 'on-change' ? 'changes' : s === 'in-the-world' ? 'world' : 'corners'); fresh(s === 'low' ? { hp: 20 } : {}); if (s === 'on-change') { shown.health = performance.now() + 8000; frame(1); } if (s === 'arrange') { off.add('map'); arrange(true); } });
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

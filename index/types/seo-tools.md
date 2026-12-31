@@ -4,17 +4,20 @@
 Find out how people find your site in search engines and what to improve first.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 37 of 100, which is how likely a normal product needs this. Also called: SEO tools, SEO audit, site audit, Lighthouse report, SEO issues, speed and access scores, rank tracker, search positions, keyword research, keyword planner, search console, search analytics, keyword grouping, on-page SEO checker.
+9 options, most useful first. Usefulness 37 of 100, which is how likely a normal product needs this. Also called: SEO tools, SEO audit, site audit, Lighthouse report, SEO issues, speed and access scores, rank tracker, search positions, keyword research, keyword planner, search console, search analytics, keyword grouping, on-page SEO checker, Core Web Vitals, web vitals report, page speed report, performance score, AI visibility, answer engine optimisation, AI search tracking, brand mentions in AI, backlinks, backlink checker, links to us, referring domains, broken links, web vitals, page speed score, loading filmstrip, performance report, answer engine tracking, AEO, GEO, brand mentions in AI answers, prompt tracking, backlink list, broken link building, link profile.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
 
 - If somebody asks what is wrong with the site: **Site audit report** (`site-audit-report`). One score, then the faults in the order of what they bring. Start here.
+- If pages feel slow, or people leave before a page is there: **Page speed report (Core Web Vitals)** (`page-speed-report`). It shows what real visitors wait for, and how many seconds each fix wins.
 - If you can read the real figures of a search engine: **Search performance report** (`search-performance-report`). It shows real searches and clicks, not estimates.
 - If the people who fix things work page by page, such as writers: **Page-by-page audit** (`page-by-page-audit`). All faults of one page are mended in one go, with the search result beside them.
 - If the business follows a fixed list of words, week after week: **Rank tracker** (`rank-tracker`). It shows the place of each word over time, and against a rival.
+- If customers ask an AI assistant instead of a search engine: **AI answer visibility: are you named?** (`named-in-ai-answers`). An answer has no places. You see whether you are named, beside whom, and which page decided it.
 - If somebody plans adverts or looks for words to write about: **Keyword planner** (`keyword-planner`). Searches, difficulty and price stand side by side, and ticked words become a plan.
 - If there is a long list of words and nobody knows which pages to write: **Keyword clusters** (`keyword-clusters`). Words with the same answer become one page, and missing pages come first.
+- If you moved pages, or want to know who recommends you: **Backlinks: websites that link to you** (`who-links-to-you`). Links to pages that are gone can be mended in one press, without writing to anybody.
 
 ## Compare
 
@@ -25,7 +28,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Rank tracker | Where are we for this word? | A line over 12 weeks | Looking up each word daily | Every week | Compare with a rival | High: daily look-ups cost money |
 | Page-by-page audit | What does this page need? | Pages by visits | Reading your own pages | While writing | Rewrite title and description | Medium: checks while typing |
 | Keyword planner | What do people type? | Words by searches | Estimates of a data supplier | Before a campaign | Tick words, set money | Medium: buy the data |
+| Page speed report (Core Web Vitals) | How fast does it feel? | Three goals, one missed | Real visits, and a test | After each release | Try fixes, hand them over | Medium: visit data and a test |
+| AI answer visibility: are you named? | Do AI assistants name us? | The answer, your name marked | Asking assistants, five times each | Once a week | Mend facts, get into sources | High: daily asking costs money |
 | Keyword clusters | Which pages are missing? | Topics without a page | Comparing search results | A few times a year | Plan a page, move words | High: grouping has to be good |
+| Backlinks: websites that link to you | Who recommends us? | Sites, strongest first | A crawler of the whole web | Once a month | Mend broken links, ask for lost | Medium: buy the data |
 
 ## Options
 
@@ -54,10 +60,25 @@ Pages by visits on the left. On the right, one page with its search result and w
 Type a word and see what people search for, how often, how hard and what an advert costs. Best for: Planning adverts, or choosing words before writing. Avoid when: You have the words already and need to know which pages to write: use keyword-clusters.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/seo-tools/keyword-planner.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/seo-tools/previews/keyword-planner.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/seo-tools/previews/keyword-planner-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/seo-tools/keyword-planner.html)
 
-### 6. Keyword clusters (`keyword-clusters`)
+### 6. Page speed report (Core Web Vitals) (`page-speed-report`)
+
+Three speed goals on coloured scales, the loading as a row of pictures, and fixes by seconds won. Best for: Shops and content sites that lose people on phones, and the developer who mends it. Avoid when: Nobody knows yet whether speed is the problem: start with site-audit-report.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/seo-tools/page-speed-report.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/seo-tools/previews/page-speed-report.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/seo-tools/previews/page-speed-report-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/seo-tools/page-speed-report.html)
+
+### 7. AI answer visibility: are you named? (`named-in-ai-answers`)
+
+Asks AI assistants your customers’ questions and shows if you are named, beside whom, and from which pages. Best for: Brands and shops whose customers ask an assistant before they buy. Avoid when: You are hardly found in ordinary search: mend that first with site-audit-report.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/seo-tools/named-in-ai-answers.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/seo-tools/previews/named-in-ai-answers.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/seo-tools/previews/named-in-ai-answers-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/seo-tools/named-in-ai-answers.html)
+
+### 8. Keyword clusters (`keyword-clusters`)
 
 Words with the same answer are grouped into one topic. Topics without a page come first. Best for: Turning a list of 50 to 5,000 words into pages to write. Avoid when: Fewer than about 30 words: a table is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/seo-tools/keyword-clusters.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/seo-tools/previews/keyword-clusters.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/seo-tools/previews/keyword-clusters-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/seo-tools/keyword-clusters.html)
+
+### 9. Backlinks: websites that link to you (`who-links-to-you`)
+
+Other sites that link to you, strongest first, with new and lost links and broken ones to mend. Best for: Sites that live from recommendations: shops, publishers, clubs, and whoever moved to a new address. Avoid when: You want to know what brings visitors: use search-performance-report.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/seo-tools/who-links-to-you.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/seo-tools/previews/who-links-to-you.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/seo-tools/previews/who-links-to-you-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/seo-tools/who-links-to-you.html)
 
 ## Pitfalls
 
@@ -69,9 +90,11 @@ Words with the same answer are grouped into one topic. Topics without a page com
 - The last two days look like a fall because they are not complete. Mark them.
 - Jargon such as canonical or impressions without plain words.
 - Marking something as fixed without checking it again.
+- Mixing figures from real visits with those of one test. Say which is which.
+- A place for AI answers. They change each time: ask several times and give a share.
 
 ## Often used with it
 
-[Content management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-screen.md), [Analytics screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-screen.md), [Website settings and menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Email campaigns and sequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md), [Last updated and content freshness](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-freshness.md), [Free tool pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/free-tool-pages.md)
+[Content management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-screen.md), [Analytics screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-screen.md), [Website settings and menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Email campaigns and sequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md), [Last updated and content freshness](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-freshness.md), [Free tool pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/free-tool-pages.md), [AI answers and sources](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=seo-tools. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/seo-tools.json

@@ -3,7 +3,7 @@
 
 All pictures, documents and links sent in one chat, in tabs, month by month.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/conversation-tools.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/conversation-tools.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Projects, customer chats and families: wherever things are sent and looked for later.

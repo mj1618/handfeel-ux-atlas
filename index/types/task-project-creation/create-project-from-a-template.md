@@ -3,7 +3,7 @@
 
 Pick a template, give one date, and every task gets its day and person before you create it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/task-project-creation.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/task-project-creation.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Agencies, events, onboarding, month end: projects that run the same way each time.
@@ -80,3 +80,4 @@ One column: templates, name, date, roles, plan. The person is only a face. Creat
 - [Gantt charts, roadmaps and goals](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt.md): Plan work over weeks and months, see what a change does, and tell people honestly where it stands.
 - [Create project in steps](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-project-creation/create-project-in-steps.md): Four short steps: name, people, dates, first tasks. The finished project builds up beside them.
 - [Checklist grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/checklist-grid.md) in Task lists and task pages: Customers down the side, the same steps across the top. Tick where they meet.
+- Alternative to [Create in several projects at once](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-project-creation/copy-to-several-places.md): Tick the other projects while you create a task. Each gets its own copy, with its own date if needed.

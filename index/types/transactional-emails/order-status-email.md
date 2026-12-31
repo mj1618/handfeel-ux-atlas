@@ -3,7 +3,7 @@
 
 The same email comes at each stage, with the arrival day on top and all stages below.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md
 Rebuild it with the product's own components. 
 
 - Best for: Things that pass through stages while the person waits: deliveries, repairs, applications, refunds, claims.

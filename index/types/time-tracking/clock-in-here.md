@@ -3,7 +3,7 @@
 
 Tap your name on a shared tablet, enter a PIN, and press one large button.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops, workshops, kitchens, care and building sites, where hours are paid by presence.
@@ -97,7 +97,7 @@ On a person's own phone there is no list and no PIN: it opens on the personal sc
 - [Timesheet filled from the plan](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking/confirm-planned-hours.md): The planned shifts are filled in already. Change only the day that was different.
 - [Timer with idle correction](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking/timer-that-forgives.md): Press Start and Stop. If it ran too long, it asks when you really stopped.
 - [Timesheet exceptions review](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking/only-the-odd-ones.md): For the approver: one press for all weeks that match the plan, a closer look at the rest.
-- Alternative to [Home care visit](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-check-in/home-care-visit.md) in Checking in at a customer or patient visit: Clock in at the address, tick the tasks, let the client sign, clock out.
+- Alternative to [Check in at a place (GPS or QR code)](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking/check-in-at-the-place.md): On your own phone: near enough, one press checks you in. Otherwise scan the code at the door.
 
 ## Tested by agents, not by people
 

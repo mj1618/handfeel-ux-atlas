@@ -3,7 +3,7 @@
  "name": "Reminders and appointment reminders",
  "section": "projects",
  "job": "Tell someone about a thing again when they can act on it.",
- "summary": "Remind me menus, snooze, follow-up if no reply, reminder schedules, texts and pages before an appointment.",
+ "summary": "Remind me menus, snooze, follow-up if no reply, schedules, texts and pages before an appointment, breaks.",
  "usefulness": 55,
  "aka": [
   "reminder",
@@ -18,7 +18,23 @@
   "confirmation text",
   "before your visit",
   "notification before an event",
-  "nudge"
+  "nudge",
+  "break reminder",
+  "take a break",
+  "take a break reminder",
+  "screen time reminder",
+  "play time notice",
+  "parental play time notice",
+  "movement reminder",
+  "hydration reminder",
+  "eye break",
+  "time limit",
+  "daily limit",
+  "are you still watching",
+  "are you still there",
+  "end of new posts",
+  "screen that dims",
+  "idle prompt"
  ],
  "tags": [
   "reminders",
@@ -27,7 +43,9 @@
   "follow-up",
   "sms",
   "no-shows",
-  "notifications"
+  "notifications",
+  "breaks",
+  "screen time"
  ],
  "decide": [
   {
@@ -59,6 +77,11 @@
    "if": "People must prepare, find the place or choose another time",
    "use": "before-your-visit-page",
    "because": "A page has room for what a text cannot hold, without a sign-in."
+  },
+  {
+   "if": "People sit in your product for hours, or a parent sets a limit",
+   "use": "time-for-a-break",
+   "because": "It waits for a good moment, says how long it was, and can be put off once."
   }
  ],
  "compare": {
@@ -111,6 +134,13 @@
     "Yes, move, cancel",
     "Yes, any browser",
     "Medium"
+   ],
+   "time-for-a-break": [
+    "You, or your child",
+    "Time spent, then a pause",
+    "Take it, later once, skip",
+    "As a push message",
+    "Low to medium"
    ]
   }
  },
@@ -122,7 +152,8 @@
   "Sound, vibration or silent",
   "A number of days typed in words, such as \"in 3 weeks\"",
   "The name of the business as sender, or a number people can call",
-  "A calendar file attached to the first email"
+  "A calendar file attached to the first email",
+  "What the break is for: to move, to drink, to look away, or to find shade on a hot day"
  ],
  "pitfalls": [
   "Quick times without the real day and hour. \"Next week\" can be Monday or in seven days: write \"Mon 4 Jan, 9:00 am\" beside it.",
@@ -135,7 +166,8 @@
   "Reading only the exact word YES. People write \"yep\", \"ok thanks\" and \"can't make it\", and ask questions.",
   "An automatic reply counted as an answer, so the follow-up never comes.",
   "Putting the reason for a medical or private appointment in a text that shows on a locked phone.",
-  "No way to move or cancel, so people simply do not come."
+  "No way to move or cancel, so people simply do not come.",
+  "A break that covers the page in the middle of a word. Wait until the typing stops, and say that the work is saved."
  ],
  "usedIn": [
   "task-lists",
@@ -153,7 +185,10 @@
   "transactional-emails",
   "message-actions",
   "triage-queues",
-  "toasts"
+  "toasts",
+  "parental-controls",
+  "feed-controls",
+  "media-players"
  ],
  "sources": [
   {
@@ -234,6 +269,30 @@
    "publisher": "UK Ministry of Justice",
    "howUsed": "What people need before an appointment: what to expect, what to bring, reminders, and a way to change or cancel. Basis for before-your-visit-page.",
    "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Take a break reminder",
+   "url": "https://support.google.com/youtube/answer/9012523?hl=en",
+   "publisher": "YouTube",
+   "howUsed": "The video pauses until the reminder is dismissed. People choose how often. On by default for teenagers, off for adults.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Stretchly",
+   "url": "https://raw.githubusercontent.com/hovancik/stretchly/trunk/README.md",
+   "publisher": "Stretchly",
+   "howUsed": "A note some seconds before the break, putting it off once for a few minutes, skipping later, and a pause while nobody is there.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Wellbeing panel",
+   "url": "https://raw.githubusercontent.com/GNOME/gnome-control-center/main/panels/wellbeing/cc-wellbeing-panel.blp",
+   "publisher": "GNOME",
+   "howUsed": "Screen limit per day, eyesight and movement reminders, each with its own switch.",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -501,7 +560,12 @@
     "projects",
     "crm"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "reminders/time-for-a-break",
+     "as": "alternative"
+    }
+   ],
    "path": "web/projects/reminders/comes-up-with-snooze.html",
    "preview": "web/projects/reminders/previews/comes-up-with-snooze.jpg",
    "previewSize": [
@@ -1044,16 +1108,148 @@
     760
    ],
    "previewPhone": "web/projects/reminders/previews/only-if-nobody-answered-phone.jpg"
+  },
+  {
+   "id": "time-for-a-break",
+   "name": "Break reminder",
+   "usefulness": 34,
+   "idea": "After a time you set, it waits until you stop typing, dims the page and offers a short break.",
+   "bestFor": "Products people sit in for hours: work tools, players, games, feeds, and accounts for children.",
+   "avoidWhen": "The work must not be interrupted: calls, checkout, driving, anything live.",
+   "tradeoffs": {
+    "gains": [
+     "Comes at the end of a sentence, not in the middle",
+     "Easy to put off once, so it is not switched off for good",
+     "The same pattern serves films, feeds and limits for children"
+    ],
+    "costs": [
+     "Annoys people who did not ask for it",
+     "Can only guess when a moment is good",
+     "People learn to press Skip"
+    ]
+   },
+   "seenIn": [
+    "YouTube: Take a break reminder, off or at a time you choose",
+    "Stretchly: a note before the break, put off once, waits while you are idle",
+    "GNOME Settings: movement and eyesight reminders, daily screen limit"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "A small button in the page: “Break in 12 min”, with the settings behind it",
+     "Before the break, a note in the corner: “A break when you are done here”",
+     "Then the page dims. In the middle: “Time for a break”, how long you have worked, that your work is saved",
+     "Take 5 minutes, In 5 minutes, Skip this one",
+     "On the break: a ring and the time left, one plain tip, Back to work"
+    ],
+    "flow": [
+     "The time is up while you are typing: only the note shows",
+     "You stop for 3 seconds: the page dims and asks",
+     "Take the break: the ring runs, and the page comes back by itself",
+     "Or put it off: it comes back in 5 minutes, this time without “In 5 minutes”",
+     "Back in the page, the cursor stands where it was"
+    ],
+    "behaviour": [
+     "Set by each person: after 30, 50 or 90 minutes, for 2, 5 or 10. Dim the page, or a small note only",
+     "Off by default for adults, unless a workplace asks for it",
+     "Being away from the keyboard counts as a break, and the time starts again",
+     "Put off once per break. Skip leaves the next one as it was, with Undo",
+     "Never during a call or while something is being sent",
+     "Films: after three parts without a press it pauses and asks “Are you still watching?”, at the same second",
+     "Limit set by a parent: no Skip. Finish, or ask for 15 more minutes, which the parent answers on their phone",
+     "Feeds: a card between two posts, and an end after the last new post instead of endless loading"
+    ],
+    "states": [
+     "Time for a break",
+     "Put off once already",
+     "Waits until you stop typing",
+     "On a break",
+     "Settings",
+     "Are you still watching?",
+     "Time is up, limit set by a parent",
+     "Card in a feed, with an end"
+    ],
+    "keyboard": [
+     "Enter takes the break, it has the focus",
+     "Escape puts it off, or goes back to work during a break",
+     "Tab: later, skip"
+    ],
+    "phone": "The same, with the box across the width. The note stands above the bottom edge. On a phone a push message can do the work when the app is closed.",
+    "a11y": [
+     "A real dialog: the page behind cannot be reached, and the focus comes back to the field",
+     "The note does not take the focus",
+     "The seconds are a timer that is not read out one by one",
+     "No sound by default"
+    ],
+    "copy": [
+     "“You have worked for 50 minutes. Your note is saved.”",
+     "“It waits until you stop typing.”",
+     "“That was your hour for today”, with who set the limit",
+     "No praise, no blame, no health claims"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "A tap on the wrist: “Time for a break”, with Later"
+    },
+    {
+     "formFactor": "tv",
+     "ref": "",
+     "how": "“Are you still watching?” over the paused film"
+    },
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "A push message, or the limit as a full page"
+    },
+    {
+     "formFactor": "car",
+     "ref": "",
+     "how": "“You have driven for two hours. The next rest stop is in 8 km.”"
+    }
+   ],
+   "alternatives": [
+    "reminders/comes-up-with-snooze",
+    "settings/parental-controls",
+    "messaging/feed-controls"
+   ],
+   "states": [
+    "default",
+    "put-off-once",
+    "waits-for-you",
+    "on-a-break",
+    "settings",
+    "still-watching",
+    "daily-limit",
+    "in-a-feed"
+   ],
+   "height": 720,
+   "width": "full",
+   "apps": [
+    "any",
+    "health",
+    "content"
+   ],
+   "linkedFrom": [],
+   "path": "web/projects/reminders/time-for-a-break.html",
+   "preview": "web/projects/reminders/previews/time-for-a-break.jpg",
+   "previewSize": [
+    1200,
+    720
+   ],
+   "previewPhone": "web/projects/reminders/previews/time-for-a-break-phone.jpg"
   }
  ],
  "created": "2026-12-29",
  "linkedFrom": [
   "buying-choices",
   "purchase-requests",
+  "subscriber-lists",
   "performance-reviews",
   "staff-news",
-  "health-diaries",
-  "prescriptions"
+  "health-diaries"
  ],
  "path": "web/projects/reminders",
  "doc": "index/types/reminders.md",

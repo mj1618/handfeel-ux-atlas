@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checks and treatments due for this patient</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body{background:var(--surface)}
+h1[tabindex="-1"]:focus{outline:none}
+.pb{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-6);padding:var(--sp-3) var(--sp-8);border-bottom:1px solid var(--line);background:var(--surface);position:sticky;top:0;z-index:5}
+.pb__who{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 var(--sp-3);min-width:0}.pb__who b{font-size:var(--fs-16)}
+.pb__al{display:inline-flex;align-items:center;gap:var(--sp-2);color:var(--bad);font-weight:var(--fw-medium)}
+@media(max-width:640px){.pb{padding:var(--sp-3) var(--sp-4)}}
+h2[tabindex="-1"]:focus,h3[tabindex="-1"]:focus{outline:none}
+.page{max-width:920px;margin:0 auto;padding:var(--sp-6) var(--sp-8) 96px;display:grid;gap:var(--sp-6)}
+.page>*{min-width:0}.page p{margin:0;text-wrap:pretty}
+.ui-card h1{margin:0;font-size:var(--fs-20);line-height:var(--lh-20)}
+.hd{padding:var(--sp-5) var(--sp-6)}.due{list-style:none;margin:0;padding:0}
+.due>li{border-top:1px solid var(--line);padding:var(--sp-4) var(--sp-6);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--sp-2) var(--sp-5);align-items:center}
+.due h2{margin:0;font-size:var(--fs-16);line-height:24px}.due .why{margin-top:2px}.due .why b{font-weight:var(--fw-medium)}
+.due .late{color:var(--warn);font-weight:var(--fw-medium)}
+.acts{display:flex;gap:var(--sp-2);flex-wrap:wrap}
+.due>li.is-done{padding-block:var(--sp-3)}.due>li.is-done p{display:flex;gap:var(--sp-2);align-items:center;flex-wrap:wrap}
+.rule{border:0;background:none;padding:0;font:inherit;color:inherit;text-decoration:underline;text-decoration-color:var(--line-press);text-underline-offset:3px;cursor:pointer;min-height:24px}
+.rest details>*{max-width:none}.rest summary{min-height:44px;display:flex;align-items:center}
+.quiet{list-style:none;margin:0;padding:0}.quiet li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;gap:var(--sp-1) var(--sp-4);padding:var(--sp-3) 0;border-top:1px solid var(--line);align-items:center}
+#why{width:min(380px,calc(100vw - 32px))}#why .ui-dl{margin:var(--sp-3) 0}
+@media(max-width:640px){.pb{padding:var(--sp-3) var(--sp-4)}.page{padding:var(--sp-4) var(--sp-4) 96px}.hd,.due>li{padding-inline:var(--sp-4)}.due>li:not(.is-done){grid-template-columns:minmax(0,1fr)}.due .acts .ui-btn{flex:1 1 auto}.quiet li{grid-template-columns:minmax(0,1fr) auto}.quiet li>:nth-child(2){grid-column:1;grid-row:2}.rule{min-height:0;padding:12px 0;margin:-12px 0}#why{width:auto}}
+</style>
+</head>
+<body>
+<header class="pb" aria-label="Patient">
+  <div class="pb__who"><b>Rosalind Achterberg</b><span class="ui-muted">67, female. Born 14 Mar 1959. No. 40822</span></div>
+  <span class="pb__al"><i data-ui-icon="alert sm"></i>Allergic to penicillin</span>
+</header>
+<main class="page">
+  <section class="ui-card" aria-labelledby="h"><div class="ui-spread hd"><div><h1 id="h" tabindex="-1"></h1><p class="ui-small ui-muted" id="sub" style="margin-top:2px"></p></div><button class="ui-btn ui-btn--primary" id="all"></button></div><ul class="due" id="due"></ul></section>
+  <div class="ui-accordion rest" id="rest"></div>
+  <p class="ui-small ui-muted">Ages and intervals are those of health.gov.au and Diabetes Australia, read in December 2026. The patient and her results are invented. Example data, not medical advice.</p>
+</main>
+<div class="ui-popover ui-popover--sheet" id="why" popover aria-labelledby="w-t"><h2 class="ui-title" id="w-t"></h2><dl class="ui-dl ui-dl--start" id="w-d"></dl><button class="ui-btn" data-ui-close>Close</button></div>
+<div class="ui-menu ui-menu--sheet" id="later" popover aria-label="Remind again"><div class="ui-menu__label">Remind again</div><button class="ui-menu__item" data-l="at the next visit"><span>At the next visit</span></button><button class="ui-menu__item" data-l="on 28 Jan 2027"><span>In 1 month</span></button><button class="ui-menu__item" data-l="on 28 Mar 2027"><span>In 3 months</span></button></div>
+<div class="ui-menu ui-menu--sheet" id="not" popover aria-label="Why not"><div class="ui-menu__label">Why not?</div><div id="reasons"></div></div>
+<script>
+const $=(s,r=document)=>r.querySelector(s),E=ui.escape,S=ui.state
+/* who: why this patient. last: what is on record. since: from when it was due. rule and src for the small window */
+let L=[
+{id:'eye',n:'Eye check for diabetes',v:'Order referral',ok:'Referral to the optometrist written',who:'Type 2 diabetes',last:'2 Dec 2024, no changes',since:'Dec 2026',rule:'Every one to two years with diabetes',src:'Diabetes Australia, annual cycle of care',no:['Done elsewhere','She does not want it','Not useful for her now']},
+{id:'kid',n:'Kidney test, urine',v:'Order test',ok:'Test ordered, label printed',who:'Type 2 diabetes',last:'12 Nov 2025, normal',since:'Nov 2026',rule:'At least once a year with diabetes',src:'Diabetes Australia, annual cycle of care',no:['Done elsewhere','She does not want it','Kidney disease already known']},
+{id:'bow',n:'Bowel cancer screening',v:'Send home test',ok:'Home test goes out by post',who:'67 years old',last:'14 Nov 2024, nothing found',since:'Nov 2026',rule:'Every 2 years from 45 to 74',src:'health.gov.au, National Bowel Cancer Screening Program',no:['Done elsewhere','She does not want it','Had a colonoscopy instead','Not useful for her now']},
+{id:'shi',n:'Shingles vaccine',v:'Give today',ok:'Vaccine on today’s list for the nurse',who:'67 years old',last:'',since:'Mar 2024, when she turned 65',rule:'Free from 65, two doses',src:'health.gov.au, shingles vaccine',no:['Had it elsewhere','She does not want it','Must not have it']}]
+const FINE=[['Long-term blood sugar (HbA1c)','21 Sep 2026, 6.8%','Next in Mar 2027'],['Breast screening','9 May 2025, nothing found','Next in May 2027'],['Foot check','14 Dec 2026, wound on the left heel','Next in Dec 2027'],['Cholesterol','21 Sep 2026','Next in Sep 2027']]
+let D={},was=[{n:'Hearing test',t:'She does not want it',by:'Dr Henrik Sund, 3 Jun 2025'}],cur
+if(S==='nothing-due')L=[]
+if(S==='some-done')D={eye:{k:'ok'},kid:{k:'later',t:'at the next visit'},bow:{k:'not',t:'Had a colonoscopy instead'}}
+if(S==='no-record')L=L.map(x=>({...x,last:'',gap:1}))
+const open=()=>L.filter(x=>!D[x.id])
+function item(x){const d=D[x.id]
+ if(d)return `<li class="is-done" data-id="${x.id}"><p>${d.k==='ok'?ui.icon('check','sm'):d.k==='later'?ui.icon('clock','sm'):ui.icon('x','sm')}<b>${x.n}</b><span class="ui-muted">${d.k==='ok'?x.ok:d.k==='later'?`Shown again ${d.t}`:`Not suitable: ${d.t.toLowerCase()}`}</span></p><button class="ui-btn ui-btn--ghost ui-btn--sm" data-undo="${x.id}" aria-label="Undo ${x.n}">Undo</button></li>`
+ return `<li data-id="${x.id}"><div><h2>${x.n}</h2><p class="why">${x.who}. ${x.last?`Last one ${x.last}.`:x.gap?'<b>No result here. Ask if it was done elsewhere.</b>':'<b>None on record.</b>'}</p><p class="ui-small"><button class="rule" data-why="${x.id}">${x.rule}</button><span class="ui-muted">, due since ${x.since}</span></p></div><div class="acts"><button class="ui-btn" data-ok="${x.id}">${x.v}</button><button class="ui-btn ui-btn--ghost" data-later="${x.id}" data-ui-menu="later" data-ui-align="end">Later</button><button class="ui-btn ui-btn--ghost" data-not="${x.id}" data-ui-menu="not" data-ui-align="end">Not suitable</button></div></li>`}
+function draw(focus){const o=open(),n=o.length
+ $('#h').textContent=n?`${n} ${n===1?'thing':'things'} due for Rosalind`:L.length?'All settled for today':'Nothing due for Rosalind';$('#sub').textContent=n?'By her age, her illnesses and her last results':L.length?'What you ordered is in the visit note':'Next: long-term blood sugar in March 2027'
+ $('#all').hidden=n<2||S==='no-record';$('#all').textContent=`Order all ${n}`;$('#due').hidden=!L.length;$('#due').innerHTML=L.map(item).join('')
+ const no=[...L.filter(x=>D[x.id]?.k==='not').map(x=>({n:x.n,t:D[x.id].t,by:'You, today',id:x.id})),...was],op=[...document.querySelectorAll('#rest details')].map(d=>d.open)
+ $('#rest').innerHTML=`<details ${op[0]??(S==='nothing-due'||S==='up-to-date')?'open':''}><summary>Up to date (${FINE.length})</summary><ul class="quiet">${FINE.map(([a,b,c])=>`<li><span>${a}</span><span class="ui-muted">${b}</span><span class="ui-small">${c}</span></li>`).join('')}</ul></details><details ${op[1]??S==='some-done'?'open':''}><summary>Not suitable for her (${no.length})</summary><ul class="quiet">${no.map(x=>`<li><span>${x.n}</span><span class="ui-muted">${x.t}. ${x.by}</span>${x.id?`<button class="ui-btn ui-btn--ghost ui-btn--sm" data-undo="${x.id}">Suggest again</button>`:`<button class="ui-btn ui-btn--ghost ui-btn--sm" data-again="${x.n}">Suggest again</button>`}</li>`).join('')}</ul></details>`
+ if(focus)($(focus)||$('#h')).focus()}
+const nextOne=id=>{const o=open(),i=L.findIndex(x=>x.id===id),t=o.find(x=>L.indexOf(x)>i)||o[0];return t?`[data-ok="${t.id}"]`:'#h'}
+function set(id,d,word){D[id]=d;draw(nextOne(id));ui.settle($('#due'));const x=L.find(y=>y.id===id);ui.toast(`${x.n}: ${word}`,{action:'Undo',onAction(){delete D[id];draw(`[data-ok="${id}"]`)}})}
+/* before the kit opens the menu */
+document.addEventListener('click',e=>{const g=e.target.closest('[data-ui-menu]')?.dataset;if(!g)return;cur=g.later||g.not;if(g.not)$('#reasons').innerHTML=L.find(x=>x.id===cur).no.map(t=>`<button class="ui-menu__item" data-r="${t}"><span>${t}</span></button>`).join('')},true)
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=b.dataset
+ if(g.ok)return set(g.ok,{k:'ok'},L.find(x=>x.id===g.ok).ok.toLowerCase())
+
+ if(g.l){ui.hide($('#later'));return set(cur,{k:'later',t:g.l},`shown again ${g.l}`)}
+ if(g.r){ui.hide($('#not'));return set(cur,{k:'not',t:g.r},g.r.toLowerCase())}
+ if(g.undo){delete D[g.undo];return draw(`[data-ok="${g.undo}"]`)}
+ if(g.again){was=was.filter(x=>x.n!==g.again);draw('#h');return ui.toast(`${g.again} is suggested again when it is due`)}
+ if(g.why)return why(L.find(x=>x.id===g.why),b)
+ if(b.id==='all'){const ids=open().map(x=>x.id);ids.forEach(i=>D[i]={k:'ok'});draw('#h');ui.toast(`${ids.length} ordered`,{action:'Undo',onAction(){ids.forEach(i=>delete D[i]);draw()}})}})
+function why(x,by){$('#w-t').textContent=`Why ${x.n[0].toLowerCase()+x.n.slice(1)}?`;$('#w-d').innerHTML=[['For her because',x.who],['Rule',x.rule],['Last on record',x.last||'None'],['Due since',x.since],['Rule from',x.src],['Checked','1 Dec 2026 by Dr Amara Nwosu']].map(([a,b])=>`<dt>${a}</dt><dd>${E(b)}</dd>`).join('');ui.show($('#why'),by)}
+draw()
+if(S==='why-open')addEventListener('load',()=>why(L[2],$('[data-why=bow]')))
+if(S==='not-suitable')addEventListener('load',()=>$('[data-not=bow]').click())
+</script>
+</body>
+</html>

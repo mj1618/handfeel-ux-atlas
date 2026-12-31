@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gantt baseline: first plan behind the present one</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--surface); } h1, h2, p, ul { margin: 0; } ul { padding: 0; list-style: none; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 20px 24px 16px; } .top__t { flex: 1 1 300px; min-width: 0; } h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; } .top p { color: var(--text-muted); line-height: 20px; } .top p b { color: var(--text); font-weight: var(--fw-strong); } .cmp { display: flex; align-items: center; gap: 8px; min-width: 0; } .cmp .ui-select { min-width: 0; }
+  .body { display: grid; grid-template-columns: minmax(0, 1fr) 320px; border-top: 1px solid var(--line); } .chart { min-width: 0; --left: 268px; } .side { border-left: 1px solid var(--line); padding: 16px 20px 24px; min-width: 0; }
+  .head { position: relative; height: 48px; margin-left: var(--left); border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .head span { position: absolute; white-space: nowrap; } .head .m { top: 6px; color: var(--text); font-weight: var(--fw-medium); } .head .d { bottom: 5px; }
+  .rows { position: relative; } .bg { position: absolute; inset: 0 0 0 var(--left); overflow: hidden; pointer-events: none; } .bg i { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line); } .bg .t { width: 2px; background: var(--text); } .bg .end { width: 0; background: none; border-left: 2px dashed var(--line-field); }
+  .row { position: relative; display: grid; grid-template-columns: var(--left) minmax(0, 1fr); width: 100%; height: 38px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .row:hover { background: var(--wash-1); } .row.is-on { background: var(--wash-accent); } .row:focus-visible { outline-offset: -2px; } .row > span:first-child { display: flex; align-items: center; gap: 8px; padding: 0 12px 0 24px; border-right: 1px solid var(--line); min-width: 0; } .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .mv { flex: none; font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .is-late > .mv { color: var(--bad); font-weight: var(--fw-medium); } .is-early > .mv { color: var(--good); font-weight: var(--fw-medium); }
+  .lane { position: relative; } .now, .old { position: absolute; min-width: 6px; } .now { top: 7px; height: 16px; border: 1px solid color-mix(in oklab, var(--accent) 55%, var(--surface)); border-radius: 4px; background: color-mix(in oklab, var(--accent) 30%, var(--surface)); } .old { top: 26px; height: 5px; border-radius: 2px; background: color-mix(in oklab, var(--text) 45%, var(--surface)); } .is-done .now { border-color: transparent; background: color-mix(in oklab, var(--text) 16%, var(--surface)); } .now.mile { width: 14px; height: 14px; top: 8px; margin-left: -4px; border-radius: 2px; rotate: 45deg; border-color: var(--text); background: var(--text); } .old.mile { width: 8px; height: 8px; min-width: 0; top: 25px; border-radius: 1px; rotate: 45deg; }
+  .key { display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 12px 24px 20px; border-top: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .key span { display: inline-flex; align-items: center; gap: 8px; } .key i { width: 28px; } .key .a { height: 12px; border-radius: 3px; border: 1px solid color-mix(in oklab, var(--accent) 55%, var(--surface)); background: color-mix(in oklab, var(--accent) 30%, var(--surface)); box-sizing: border-box; } .key .b { height: 5px; border-radius: 2px; background: color-mix(in oklab, var(--text) 45%, var(--surface)); } .key .c { width: 0; height: 14px; border-left: 2px dashed var(--line-field); }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .grp { padding: 14px 0 4px; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-medium); }
+  .mvd { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 12px; width: 100%; padding: 8px; margin: 0 -8px; width: calc(100% + 16px); border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; line-height: 20px; text-align: left; cursor: pointer; } .mvd:hover { background: var(--wash-1); } .mvd[aria-pressed="true"] { background: var(--wash-accent); } .mvd small { grid-column: 1 / -1; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .mvd b { font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; white-space: nowrap; } .mvd b.is-late { color: var(--bad); } .mvd b.is-early { color: var(--good); }
+  .strip { display: none; } .pop { width: 340px; display: grid; gap: 14px; } .pop h3 { margin: 0; font-size: var(--fs-16); line-height: 22px; } .pop table { width: 100%; border-collapse: collapse; line-height: 20px; font-variant-numeric: tabular-nums; } .pop th { font-weight: var(--fw-regular); color: var(--text-muted); text-align: left; padding: 3px 0; } .pop td { padding: 3px 0; text-align: right; }
+  @media (max-width: 1100px) { .body { grid-template-columns: minmax(0, 1fr); } .side { border-left: 0; border-top: 1px solid var(--line); } .chart { --left: 240px; } }
+  @media (max-width: 760px) { .top { padding: 16px 16px 12px; } .cmp { width: 100%; } .cmp .ui-select { flex: 1; } .top > .ui-btn { width: 100%; } .side { order: 1; border: 0; padding: 12px 16px; } .chart { order: 2; border-top: 1px solid var(--line); } .head, .bg { display: none; } .row { display: block; height: auto; padding: 12px 16px; border-bottom: 1px solid var(--line); } .row > span:first-child { padding: 0; border: 0; } .nm { white-space: normal; } .lane { display: block; height: 28px; margin-top: 4px; } .now { top: 2px; } .old { top: 20px; } .now.mile { top: 3px; } .old.mile { top: 19px; } .key { padding-inline: 16px; } .key .k-end, .key .k-day { display: none; } .pop { width: auto; } }
+</style>
+</head>
+<body>
+<main>
+  <header class="top"><div class="top__t"><h1>Customer portal</h1><p id="sum" role="status"></p></div>
+    <div class="cmp" id="cmp"><label class="ui-label" for="base">Compare with</label><span class="ui-select"><select id="base"></select></span></div><button class="ui-btn" id="save">Save today’s plan</button></header>
+  <div class="body" id="body"><section class="chart" id="chart" aria-label="Plan"></section><aside class="side" id="side" aria-labelledby="side-t"></aside></div>
+</main>
+<div class="ui-popover ui-popover--sheet pop" id="pop" popover aria-labelledby="pop-t"></div>
+<script>
+/* Larkfield sells office furniture to companies. The same project as in the other options. Today is Monday 28 December 2026 */
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, { fromIso, addDays, iso, MONTHS } = ui.date, d = (s) => fromIso(s), dm = (s) => `${d(s).getDate()} ${MONTHS[d(s).getMonth()].slice(0, 3)}`;
+  const OFF = new Set(['2026-12-25', '2027-01-01', '2027-01-26']), work = (x) => x.getDay() % 6 !== 0 && !OFF.has(iso(x));
+  /* working days from a to b; negative when b is earlier */
+  const gap = (a, b) => { if (a === b) return 0; const back = b < a; let x = d(back ? b : a), n = 0; const z = back ? a : b; while (iso(x) < z) { x = addDays(x, 1); if (work(x)) n++; } return back ? -n : n; };
+  const days = (n) => `${Math.abs(n)} day${Math.abs(n) === 1 ? '' : 's'}`, some = (n, a, b) => `${n} ${n === 1 ? a : b}`;
+  const PEOPLE = { an: 'Amara Nwosu', bh: 'Ben Hartley', cm: 'Chloe Martin', dp: 'Dev Patel', er: 'Elena Rossi', fh: 'Farid Haddad', gk: 'Grace Kim', hl: 'Hugo Lindqvist' };
+  /* id, name, who, now from-to, first plan from-to, needs, done, plan of 14 December */
+  const T = [
+    ['talk', 'Talk to 12 customers', 'an', '2026-11-23', '2026-12-02', '2026-11-23', '2026-12-02', [], 1],
+    ['scope', 'Agree what the first version does', 'an', '2026-12-03', '2026-12-04', '2026-12-03', '2026-12-04', ['talk'], 1],
+    ['d-orders', 'Design order list and order page', 'bh', '2026-12-07', '2026-12-16', '2026-12-07', '2026-12-11', ['scope'], 1, ['2026-12-07', '2026-12-16'], 'Trade customers need two views, not one.'],
+    ['d-pay', 'Design paying an invoice', 'bh', '2026-12-17', '2026-12-31', '2026-12-14', '2026-12-24', ['d-orders'], 0, ['2026-12-17', '2026-12-31']],
+    ['login', 'Customer sign-in', 'dp', '2026-12-14', '2026-12-30', '2026-12-14', '2026-12-23', ['scope'], 0, null, 'The old accounts have no email address.'],
+    ['b-orders', 'Build order list and order page', 'cm', '2026-12-17', '2027-01-08', '2026-12-14', '2027-01-05', ['d-orders'], 0, ['2026-12-17', '2027-01-08']],
+    ['d-mail', 'Design the emails', 'bh', '2027-01-04', '2027-01-08', '2026-12-28', '2027-01-04', ['d-pay'], 0, ['2027-01-04', '2027-01-08']],
+    ['import', 'Move 4,200 customer accounts', 'hl', '2027-01-04', '2027-01-15', '2027-01-04', '2027-01-15', ['login'], 0],
+    ['b-pay', 'Build paying an invoice by card', 'cm', '2027-01-11', '2027-01-22', '2027-01-06', '2027-01-19', ['d-pay', 'b-orders'], 0, ['2027-01-11', '2027-01-22']],
+    ['b-mail', 'Build the emails', 'dp', '2027-01-11', '2027-01-15', '2027-01-05', '2027-01-11', ['d-mail'], 0, ['2027-01-11', '2027-01-15']],
+    ['help', 'Write 14 help articles', 'er', '2027-01-18', '2027-02-03', '2027-01-18', '2027-02-03', ['b-orders'], 0],
+    ['test', 'Test on phones and computers', 'fh', '2027-01-25', '2027-02-03', '2027-01-20', '2027-01-29', ['b-pay', 'import', 'b-mail'], 0, ['2027-01-25', '2027-02-03']],
+    ['fix', 'Fix what the test finds', 'cm', '2027-02-04', '2027-02-09', '2027-02-01', '2027-02-04', ['test'], 0, ['2027-02-04', '2027-02-09']],
+    ['pilot', 'Try it with 10 customers', 'an', '2027-02-10', '2027-02-19', '2027-02-05', '2027-02-16', ['fix', 'help'], 0, ['2027-02-10', '2027-02-19']],
+    ['train', 'Train the support team', 'gk', '2027-02-15', '2027-02-16', '2027-02-17', '2027-02-18', ['help'], 0, null, 'Grace is away from 17 February.'],
+    ['last', 'Last corrections', 'cm', '2027-02-22', '2027-02-24', '2027-02-17', '2027-02-19', ['pilot'], 0, ['2027-02-22', '2027-02-24']],
+    ['live', 'Launch', 'an', '2027-02-26', '2027-02-26', '2027-02-23', '2027-02-23', ['last', 'train'], 0, ['2027-02-26', '2027-02-26']],
+  ].map(([id, name, who, a, b, a0, b0, needs, done, mid, why]) => ({ id, name, who, a, b, needs, done, why, plans: { first: [a0, b0], mid: mid || [a0, b0] } }));
+  const A = '2026-11-23', Z = '2027-03-01', len = (d(Z) - d(A)) / 864e5, pos = (s, end) => ((Math.round((d(s) - d(A)) / 864e5) + (end ? 1 : 0)) / len) * 100;
+  let base, saved, on, why;
+  const old = (t) => saved.find((s) => s.id === base)?.of(t), last = () => T[T.length - 1];
+  const label = (n) => (n > 0 ? `+${days(n)}` : n < 0 ? `${days(n)} earlier` : ''), cls = (n) => (n > 0 ? 'is-late' : n < 0 ? 'is-early' : '');
+  function info(t) { const o = old(t); if (!o) return { n: 0 }; const n = gap(o[1], t.b), len0 = gap(o[0], o[1]), len1 = gap(t.a, t.b), by = t.needs.map((x) => T.find((y) => y.id === x)).filter((x) => old(x) && gap(old(x)[1], x.b) > 0).sort((x, y) => (x.b < y.b ? 1 : -1))[0]; const own = !by || n < 0 || len1 - len0 >= n; return { n, own, by, grew: len1 - len0 }; }
+  const reason = (t, x) => (why[t.id] ? why[t.id] : x.own ? (x.grew > 0 ? `Takes ${days(x.grew)} longer` : 'Moved by hand') : `Waits for “${x.by.name}”${x.grew > 0 ? `, and takes ${days(x.grew)} longer` : ''}`);
+  function draw() {
+    const has = !!saved.length, moved = T.map((t) => [t, info(t)]).filter(([, x]) => x.n), L = info(last()), was = has && old(last()), b = saved.find((s) => s.id === base);
+    $('#cmp').hidden = !has; $('#base').innerHTML = saved.map((s) => `<option value="${s.id}"${s.id === base ? ' selected' : ''}>${s.name}</option>`).join('');
+    $('#sum').innerHTML = !has ? `Launch on <b>Fri ${dm(last().b)}</b>. No earlier plan is saved.` : L.n ? `Launch moved from ${dm(was[1])} to <b>${dm(last().b)}</b>, ${days(L.n)} ${L.n > 0 ? 'later' : 'earlier'}` : `Launch still on <b>${dm(last().b)}</b>, as in this plan`;
+    const months = ['2026-12-01', '2027-01-01', '2027-02-01'], ticks = []; for (let x = d(A); iso(x) < Z; x = addDays(x, 14)) ticks.push(iso(x));
+    $('#chart').innerHTML = `<div class="head" aria-hidden="true">${months.map((m) => `<span class="m" style="left:${pos(m)}%">${MONTHS[d(m).getMonth()]}</span>`).join('')}${ticks.map((x) => `<span class="d" style="left:${pos(x)}%">${d(x).getDate()}</span>`).join('')}</div><div class="rows"><div class="bg">${months.map((m) => `<i style="left:${pos(m)}%"></i>`).join('')}<i class="t" style="left:${pos('2026-12-28')}%"></i>${L.n ? `<i class="end" style="left:${pos(was[1], 1)}%"></i>` : ''}</div>${T.map((t) => { const o = old(t), x = info(t), m = t.id === 'live'; return `<button class="row${t.done ? ' is-done' : ''}${on === t.id ? ' is-on' : ''}" data-t="${t.id}" aria-label="${esc(t.name)}, ${dm(t.a)} to ${dm(t.b)}${o ? `, first ${dm(o[0])} to ${dm(o[1])}${x.n ? `, ${label(x.n)}` : ', not moved'}` : ''}"><span class="${cls(x.n)}"><span class="nm">${t.name}</span><span class="mv">${label(x.n)}</span></span><span class="lane"><i class="now${m ? ' mile' : ''}" style="left:${pos(t.a)}%;${m ? '' : `width:${pos(t.b, 1) - pos(t.a)}%`}"></i>${o ? `<i class="old${m ? ' mile' : ''}" style="left:${pos(o[0])}%;${m ? '' : `width:${pos(o[1], 1) - pos(o[0])}%`}"></i>` : ''}</span></button>`; }).join('')}</div><div class="key"><span><i class="a"></i>Plan now</span>${has ? `<span><i class="b"></i>${b.short}</span>` : ''}${L.n ? '<span class="k-end"><i class="c"></i>Launch in that plan</span>' : ''}</div>`;
+    const own = moved.filter(([, x]) => x.own), push = moved.filter(([, x]) => !x.own), sort = (l) => l.sort((p, q) => Math.abs(q[1].n) - Math.abs(p[1].n)), item = ([t, x]) => `<li><button class="mvd" data-m="${t.id}" aria-pressed="${on === t.id}"><span>${t.name}</span><b class="${cls(x.n)}">${label(x.n)}</b><small>${dm(old(t)[1])} → ${dm(t.b)}. ${esc(reason(t, x))}</small></button></li>`;
+    $('#side').innerHTML = !has ? '<div class="ui-empty"><i data-ui-art="calendar"></i><h3 id="side-t">Nothing to compare with yet</h3><p>Save the plan once everybody agrees to it. From then on you see here what moved.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="save2">Save today’s plan</button></div></div>' : !moved.length ? '<h2 id="side-t">Nothing moved</h2><p class="ui-muted">Every date is as it was in this plan.</p>' : `<h2 id="side-t">${some(moved.length, 'date', 'dates')} moved</h2><p class="ui-small ui-muted">Counted in working days</p>${own.length ? `<p class="grp">Where it began</p><ul>${sort(own).map(item).join('')}</ul>` : ''}${push.length ? `<p class="grp">Moved along</p><ul>${sort(push).map(item).join('')}</ul>` : ''}`;
+    $('#save').hidden = !has;
+  }
+  function open(id, by) {
+    on = id; $$('.row').forEach((r) => r.classList.toggle('is-on', r.dataset.t === id)); $$('.mvd').forEach((r) => r.setAttribute('aria-pressed', r.dataset.m === id)); const t = T.find((x) => x.id === id), o = old(t), x = info(t);
+    $('#pop').innerHTML = `<div><h3 id="pop-t">${t.name}</h3><p class="ui-muted">${PEOPLE[t.who]}</p></div><table><tr><td></td><th style="text-align:right">Starts</th><th style="text-align:right">Ends</th></tr>${o ? `<tr><th>${saved.find((s) => s.id === base).short}</th><td>${dm(o[0])}</td><td>${dm(o[1])}</td></tr>` : ''}<tr><th>Now</th><td>${dm(t.a)}</td><td>${dm(t.b)}</td></tr>${o ? `<tr><th>Moved</th><td>${label(gap(o[0], t.a)) || 'No'}</td><td>${label(x.n) || 'No'}</td></tr>` : ''}</table>${x.n ? `<div class="ui-field"><label class="ui-label" for="why">Why it moved</label><textarea class="ui-textarea" id="why" rows="2" placeholder="${esc(why[id] ? '' : reason(t, x))}">${esc(why[id] || '')}</textarea></div>` : ''}<button class="ui-btn" data-ui-close>Done</button>`;
+    ui.show($('#pop'), by, { side: 'bottom' });
+  }
+  $('#pop').addEventListener('input', (e) => { if (e.target.id === 'why') { why[on] = e.target.value.trim(); const s = $(`[data-m="${on}"] small`), t = T.find((x) => x.id === on); if (s) s.textContent = `${dm(old(t)[1])} → ${dm(t.b)}. ${reason(t, info(t))}`; } });
+  $('#body').addEventListener('click', (e) => { const r = e.target.closest('.row'), m = e.target.closest('.mvd'); if (r) open(r.dataset.t, $('.now', r).checkVisibility() ? $('.now', r) : r); if (m) open(m.dataset.m, m); if (e.target.closest('#save2')) save(); });
+  const save = () => { const id = `p${saved.length}`, of = new Map(T.map((t) => [t, [t.a, t.b]])), was = base; saved.push({ id, name: 'Plan of 28 Dec', short: 'Plan of 28 Dec', of: (t) => of.get(t) }); base = id; draw(); $('#base').focus(); ui.toast('Today’s plan is saved. Later changes are compared with it', { action: 'Undo', onAction() { saved.pop(); base = was; draw(); } }); };
+  $('#save').onclick = save; $('#base').onchange = (e) => { base = e.target.value; draw(); };
+  document.addEventListener('ui:state', () => {
+    const s = ui.state; on = null; why = Object.fromEntries(T.filter((t) => t.why).map((t) => [t.id, t.why]));
+    saved = s === 'no-plan-saved' ? [] : [{ id: 'first', name: 'First plan, 20 Nov', short: 'First plan', of: (t) => t.plans.first }, { id: 'mid', name: 'Plan of 14 Dec', short: 'Plan of 14 Dec', of: (t) => t.plans.mid }]; base = s === 'later-plan' ? 'mid' : 'first'; draw(); if (s === 'nothing-moved') { save(); ui.toast.clear(); }
+    if (s === 'one-date') addEventListener('load', () => { const r = $('[data-t="login"]'); open('login', $('.now', r)); });
+  });
+})();
+</script>
+</body>
+</html>

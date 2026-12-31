@@ -3,7 +3,7 @@
 
 Pass on a person: tick which details go along, and the other side saves, calls or writes.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-kinds.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-kinds.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Handing a customer to a colleague, giving a driver or a supplier the right number.

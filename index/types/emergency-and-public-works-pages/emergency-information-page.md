@@ -3,7 +3,7 @@
 
 The instruction is the title, then four numbered steps, the numbers to call and dated updates.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/emergency-and-public-works-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/emergency-and-public-works-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The one page a town links to from everywhere during a flood, fire, storm or outage. Start here.

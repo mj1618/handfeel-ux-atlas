@@ -88,4 +88,4 @@ The same in one column. Copy link also offers the share sheet of the phone.
 
 - [Share link with expiry and password](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/link-with-limits.md): One link with an end date and a password. See how often it was opened, or turn it off.
 - [Password on the file itself](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/lock-the-file-itself.md): Lock a copy of the document. It asks for the password wherever it is opened.
-- [Password managers and vaults](https://mj1618.github.io/handfeel-ux-atlas/index/types/password-vaults.md): Keep passwords safe, and find or fill in the right one in seconds.
+- [Password managers and vaults](https://mj1618.github.io/handfeel-ux-atlas/index/types/password-vaults.md): Keep passwords and keys safe, and get the right one to a person or a program in seconds.

@@ -3,7 +3,7 @@
   "name": "Subscriber lists",
   "section": "messaging",
   "job": "See who gets the mails, who may, and whether they arrived.",
-  "summary": "Subscriber table, segments, groups, close friends, address check, sent mail log and blocked addresses.",
+  "summary": "Subscriber table, segments, groups, stop and start by text, address check, sent mail log, blocked addresses.",
   "usefulness": 46,
   "aka": [
     "mailing list",
@@ -25,7 +25,14 @@
     "email verification",
     "verify list",
     "clean a mailing list",
-    "email validation"
+    "email validation",
+    "sms opt-out",
+    "text message opt-out",
+    "STOP and START keywords",
+    "re-subscribe to SMS",
+    "opt back in to texts",
+    "unsubscribe by reply",
+    "sms consent"
   ],
   "tags": [
     "email",
@@ -33,7 +40,9 @@
     "permission",
     "contacts",
     "bounces",
-    "groups"
+    "groups",
+    "sms",
+    "opt-out"
   ],
   "decide": [
     {
@@ -75,6 +84,11 @@
       "if": "A list comes from a fair, an old system or a spreadsheet",
       "use": "check-addresses-first",
       "because": "It finds typing errors and dead mailboxes before your first mail comes back."
+    },
+    {
+      "if": "You send texts: reminders, pick-ups, offers",
+      "use": "stop-and-start-by-text",
+      "because": "People end and restart them with one word, and the office sees why it may not."
     }
   ],
   "compare": {
@@ -141,6 +155,13 @@
         "Nobody, it is checked once",
         "Up to some 100,000 a time",
         "Good, correct with one press"
+      ],
+      "stop-and-start-by-text": [
+        "Who still wants our texts?",
+        "Everybody with a mobile number",
+        "People themselves, by one word",
+        "Any",
+        "Made for it: a reply"
       ]
     }
   },
@@ -151,7 +172,8 @@
     "A group inside a group. Show the people it adds up to, not the groups",
     "Colour or star that marks a post for close friends",
     "Clicked as a further state after Opened",
-    "How long mails are kept in the log: 30, 90 or 365 days"
+    "How long mails are kept in the log: 30, 90 or 365 days",
+    "More words for stop and start in other languages"
   ],
   "pitfalls": [
     "Treating everybody with an address as a subscriber. Buying something is not yet a yes to a newsletter: keep where, when and how each person agreed.",
@@ -161,7 +183,8 @@
     "Error codes such as 550 5.1.1 as the answer. Say: the address does not exist.",
     "Sending again and again to an address that fails. It harms all your other mail, so stop by yourself and show that you did.",
     "Putting a group in To so that everybody sees everybody. Hide the addresses when people do not know each other.",
-    "A list nobody can find from the writing window. Groups and segments have to turn up in To."
+    "A list nobody can find from the writing window. Groups and segments have to turn up in To.",
+    "Stopping only at the word STOP in capitals. Take it in any case, and look at sentences that mean the same."
   ],
   "usedIn": [
     "campaigns",
@@ -176,7 +199,8 @@
     "rule-builders",
     "customer-lists",
     "empty-states",
-    "imports-exports"
+    "imports-exports",
+    "reminders"
   ],
   "sources": [
     {
@@ -248,6 +272,22 @@
       "url": "https://www.zerobounce.net/docs/email-validation-api-quickstart/v2-status-codes/",
       "publisher": "ZeroBounce",
       "howUsed": "A status and a reason for each address: shared addresses, servers that accept everything, addresses to review. Basis for the reasons and the group in between.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Re-subscribe to SMS notifications",
+      "url": "https://help.razorsync.com/re-subscribe-to-sms-notifications",
+      "publisher": "RazorSync",
+      "howUsed": "The person has to reply START in the old thread; the office cannot do it.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Customize users’ opt-in and opt-out experience with Advanced Opt-Out",
+      "url": "https://www.twilio.com/docs/messaging/tutorials/advanced-opt-out",
+      "publisher": "Twilio",
+      "howUsed": "Words for start, stop and help, an answer to each, and a number that stays blocked until the person writes START.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1150,6 +1190,125 @@
         "commerce",
         "content",
         "crm",
+        "any"
+      ]
+    },
+    {
+      "id": "stop-and-start-by-text",
+      "name": "Text messages: stop and start by reply",
+      "usefulness": 40,
+      "idea": "Reply STOP and the texts end, START and they come back. The office sees why its switch is locked.",
+      "bestFor": "Anybody who sends texts to customers: shops, clinics, workshops, schools.",
+      "avoidWhen": "You send only email: a link in the mail does it.",
+      "tradeoffs": {
+        "gains": [
+          "No link, no sign-in, works on every phone",
+          "The answer proves that it worked",
+          "The office cannot switch it on by mistake"
+        ],
+        "costs": [
+          "STOP ends all texts from that number, also the useful ones",
+          "Whoever forgets START has to be told",
+          "Sentences such as “please stop” need a person to look"
+        ]
+      },
+      "seenIn": [
+        "RazorSync",
+        "Twilio"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Phone: the thread with the shop, the answer box. The demo adds STOP, START and HELP as buttons",
+          "Office: Who gets texts, with 1 of 4 get them",
+          "Each person: name, number, On or Off, and where and when they agreed",
+          "Stopped by reply: a lock, who, when, and the only way back: START to the number",
+          "Switched off by the office: the switch still works",
+          "Text to everybody: the button counts only those who get it, with the number left out beside it"
+        ],
+        "flow": [
+          "A text ends with Reply STOP to end these texts",
+          "Reply STOP: one answer confirms it and names the way back. Nothing comes after that",
+          "The list shows Off with a lock at once",
+          "Reply START: one answer, texts come again, the list shows On with the date",
+          "Reply HELP: who writes, a phone number, and STOP again"
+        ],
+        "behaviour": [
+          "Only the word alone counts, in any case, with or without a full stop",
+          "Stop: STOP, END, QUIT, CANCEL, UNSUBSCRIBE. Start: START, UNSTOP, YES. Help: HELP, INFO",
+          "A second STOP gets no answer, so nobody is written to after they said stop",
+          "START while already on: You already get our texts",
+          "YES counts as start only for somebody who has stopped",
+          "A sentence such as “please stop texting me” is not acted on by itself. The office sees it with the button Stop texts for Dana",
+          "What a person stopped, only that person can start. The office can switch off anybody, and switch on again only what it switched off itself",
+          "Every change is kept with date, time and who did it",
+          "It belongs to the number: a new number starts without a yes"
+        ],
+        "states": [
+          "Stopped by reply: lock",
+          "Still on",
+          "Started again",
+          "Help",
+          "Other words: the office is asked",
+          "Switched off by the office"
+        ],
+        "keyboard": [
+          "Enter: sends the text",
+          "Space on a switch: on or off; a locked one cannot be reached and says why beside it"
+        ],
+        "phone": "For the person it is the usual messages app. The office list stands below in one column, the reason under each name.",
+        "a11y": [
+          "The locked switch is tied to its reason",
+          "Dana gets no more texts is read out once",
+          "On and Off are words as well as a position"
+        ],
+        "copy": [
+          "Name the shop at the start of each answer",
+          "You will get no more texts from us. Reply START if you want them again.",
+          "Dana stopped this by reply. Not: Error, opted out"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The messages app itself: STOP and START as replies"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "STOP as a ready reply under the text"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "“Reply stop”, read back before it is sent"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "The list for the office, in the customer’s record"
+        }
+      ],
+      "alternatives": [
+        "notification-preferences/changed-from-the-message",
+        "blocked-addresses",
+        "post-composers/sms-composer"
+      ],
+      "states": [
+        "default",
+        "still-on",
+        "started-again",
+        "help",
+        "other-words",
+        "stopped-by-the-office"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "commerce",
+        "booking",
+        "health",
         "any"
       ]
     }

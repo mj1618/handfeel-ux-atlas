@@ -3,7 +3,7 @@
 
 Paste one connection address or fill in the fields. The test names the part that fails.
 
-One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md
+One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Reporting, internal tools, automation and imports that read a customer’s own database.

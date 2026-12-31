@@ -3,7 +3,7 @@
 
 Choose a person, an action and a record. You get yes or no, and the path that leads there.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products with several roles, groups and extras per person, where nobody can add up the rules in their head.

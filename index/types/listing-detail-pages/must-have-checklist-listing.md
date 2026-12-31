@@ -3,7 +3,7 @@
 
 Starts with your own list: what fits, what does not, and what is not stated.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Signed-in people who look at dozens of homes, rooms or cars over weeks
@@ -87,6 +87,7 @@ A lower strip of pictures, the title, then the heading and the groups. In each r
 - [Location first listing](https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages/location-first-listing.md): Map and travel times to your own places come first, the rooms after.
 - Alternative to [Grouped yes and no list](https://mj1618.github.io/handfeel-ux-atlas/index/types/place-facts-and-photos/grouped-yes-no-list.md) in Facts and photos of a place: Every fact in groups such as parking and paying, with a tick for yes and a cross for no.
 - Alternative to [Amenities section](https://mj1618.github.io/handfeel-ux-atlas/index/types/services-pages/amenities-section.md) in Services sections and pages: What a place has, as signs with words and one fact each, and what it does not have.
+- Alternative to [A pet, and whether it fits your home](https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages/a-pet-that-fits.md): Character first, then five answers about your home, checked against what the animal needs.
 
 ## Tested by agents, not by people
 

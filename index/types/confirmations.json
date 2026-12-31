@@ -3,7 +3,7 @@
  "name": "Confirmations and undo",
  "section": "overlays",
  "job": "Delete, cancel or close something without losing the wrong thing.",
- "summary": "Ten ways to delete, cancel or close safely: confirm, undo, only when unusual, typed name, settle, close with a result.",
+ "summary": "Eleven ways to delete, cancel, change or close safely: confirm, undo, typed name, settle, or go back unless kept.",
  "usefulness": 88,
  "aka": [
   "delete dialog",
@@ -47,7 +47,17 @@
   "close as duplicate",
   "close issue dialog",
   "resolve ticket",
-  "mark as won't do"
+  "mark as won't do",
+  "keep these changes",
+  "keep display settings",
+  "revert countdown",
+  "auto revert",
+  "revert automatically",
+  "confirm or roll back",
+  "commit confirmed",
+  "timed rollback",
+  "try before you keep",
+  "lockout protection"
  ],
  "tags": [
   "delete",
@@ -106,6 +116,11 @@
    "if": "It sits between the steps of a long form, often on a phone",
    "use": "interruption-page",
    "because": "One filled page says one thing, and Back returns to the list. In a dialog Back left the page. Keep it rare."
+  },
+  {
+   "if": "The change could lock people out or make the screen unreadable",
+   "use": "goes-back-unless-you-keep-it",
+   "because": "It is tried for real, and doing nothing brings the old state back."
   }
  ],
  "compare": {
@@ -186,6 +201,13 @@
     "Yes, loose ends come first",
     "No, each has its own result",
     "Medium: results, search, loose ends"
+   ],
+   "goes-back-unless-you-keep-it": [
+    "Not for deleting: 1 to keep",
+    "By itself, when time runs out",
+    "No, you see the result",
+    "No, one trial at a time",
+    "Medium: timer that survives you"
    ]
   }
  },
@@ -197,7 +219,8 @@
   "Archive offered as a gentler third button",
   "Icons in the list, or plain lines",
   "Restock, notify or release: which questions a cancel dialog asks follows from what was sold",
-  "The colour of the interruption page, as long as no other page uses it"
+  "The colour of the interruption page, as long as no other page uses it",
+  "The time before a trial goes back: 15, 30 or 60 seconds"
  ],
  "pitfalls": [
   "\"Are you sure?\" with Yes and No. After a week nobody reads it. Name the thing and put the verb on the button.",
@@ -214,7 +237,8 @@
   "A cancel dialog whose safe button says Cancel. Write \"Keep the project\" and \"Cancel project\".",
   "A reason already chosen for people. Everybody leaves it, and the reports are worthless.",
   "Refunding at once when several orders are cancelled together, without saying so. Money needs its own answer.",
-  "An interruption page in front of every small act. People learn to press its button without reading."
+  "An interruption page in front of every small act. People learn to press its button without reading.",
+  "A trial that is counted in the page. When the connection is lost, nobody is left to take it back."
  ],
  "usedIn": [
   "settings-pages",
@@ -237,7 +261,8 @@
   "returns-refunds",
   "multi-step-forms",
   "task-lists",
-  "buttons"
+  "buttons",
+  "settings-pages"
  ],
  "sources": [
   {
@@ -413,6 +438,30 @@
    "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/administering-issues/closing-an-issue",
    "publisher": "GitHub Docs",
    "howUsed": "Closing sets Done, Not planned or Duplicate, depending on the reason chosen with the close button.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "GNOME Shell, windowManager.js: display change dialog",
+   "url": "https://github.com/GNOME/gnome-shell/blob/main/js/ui/windowManager.js",
+   "publisher": "GNOME",
+   "howUsed": "“Keep these display settings?” with a countdown, Revert Settings and Keep Changes. Going back at the end of the time happens below the dialog. Basis for goes-back-unless-you-keep-it.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Commit the configuration: commit confirmed",
+   "url": "https://www.juniper.net/documentation/us/en/software/junos/cli/topics/topic-map/junos-configuration-commit.html",
+   "publisher": "Juniper Networks",
+   "howUsed": "A change is active for a while and rolled back unless it is confirmed, after 10 minutes by default.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "netplan try",
+   "url": "https://netplan.readthedocs.io/en/stable/netplan-try/",
+   "publisher": "Netplan",
+   "howUsed": "Applies a network setting and takes it back without an answer, so that nobody is locked out of a distant machine.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -1860,6 +1909,127 @@
     541
    ],
    "previewPhone": "web/overlays/confirmations/previews/wait-then-gone-phone.jpg"
+  },
+  {
+   "id": "goes-back-unless-you-keep-it",
+   "name": "Keep this change? Goes back by itself",
+   "usefulness": 33,
+   "idea": "The change is tried at once. If you do not press Keep in time, it goes back by itself.",
+   "bestFor": "Changes that can take away the very screen you would need to undo them: display size, network, sign-in rules, permissions.",
+   "avoidWhen": "The change cannot be taken back, has already told other people something, or can be undone at leisure. Then ask before, or offer Undo.",
+   "tradeoffs": {
+    "gains": [
+     "Nobody is locked out: doing nothing is always safe",
+     "People judge the real result, not a description",
+     "No warning text to read before trying"
+    ],
+    "costs": [
+     "Has to be able to go back completely, without the person",
+     "Whoever looks away for a moment loses the change",
+     "The count must run where it survives a lost connection"
+    ]
+   },
+   "seenIn": [
+    "GNOME, display settings",
+    "Junos, commit confirmed",
+    "Netplan, netplan try"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "The setting with its choices and Apply",
+     "For what can still be seen: a small dialog over the changed screen. “Keep this display size?”, a ring with the seconds, what it goes back to, “Go back now” and “Keep 125%”",
+     "For what may cut the connection: the choice of how long to wait, beside the setting: after 60 seconds or at the next restart",
+     "If the connection is gone: a plain page that says why, that nothing has to be done, and the seconds",
+     "Until the next restart: a notice at the top of the settings with the hour of the restart, “Keep it for good” and “Go back now”"
+    ],
+    "flow": [
+     "Choose and press Apply. There is no question before it",
+     "The change is on at once, and the count starts",
+     "Keep: it stays, and a message confirms it",
+     "Go back now, Escape or no answer: the old value returns, on the screen and in the form, and a message says which",
+     "Locked out: wait. When the time is over the page is back, with the old rule",
+     "Until the next restart: work with it for a day. Keep it, or let the restart take it back"
+    ],
+    "behaviour": [
+     "15 seconds for something that is seen at once, 60 for a network or a sign-in rule, a restart for what needs a day of trying",
+     "The old value is stored before the change, on the side that cannot be lost: the server or the device, never the page",
+     "The dialog is not changed by what is tried: it keeps its size, so it can always be read and pressed",
+     "A press outside does not close it",
+     "The focus is on Go back now, so a blind Enter is safe",
+     "Only one trial at a time. A second Apply waits for the first answer",
+     "Keep is only possible for somebody who still sees the page: that is the proof that it works",
+     "Everybody signed in as an admin sees that a trial is running and can keep it or end it"
+    ],
+    "states": [
+     "Counting (default), 12 seconds left",
+     "Settings, before anything is tried",
+     "Locked out, 41 seconds left",
+     "Gone back: the message after no answer",
+     "Until the next restart: the notice",
+     "Kept"
+    ],
+    "keyboard": [
+     "Tab: Go back now, then Keep",
+     "Enter: presses the button with the focus, at first Go back now",
+     "Escape: goes back now"
+    ],
+    "phone": "The dialog fills the width with both buttons in reach of the thumb. The count goes on when the phone is locked, and the change goes back.",
+    "a11y": [
+     "The dialog has a name and says in a sentence what happens without an answer",
+     "The seconds are not read out one by one: only at 10 and at 5",
+     "The ring is decoration, the number is text",
+     "15 seconds are short. Let people set a longer time, or wait for the restart"
+    ],
+    "copy": [
+     "“Keep 125%” and “Go back now”. Not “OK” and “Cancel”",
+     "“It goes back to 100% by itself.” Say what happens if they do nothing"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "The dialog after changing the screen resolution"
+    },
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same dialog. Permissions of an app: “Only this time”"
+    },
+    {
+     "formFactor": "command line",
+     "ref": "",
+     "how": "A command that tries the change and waits for Enter, then rolls back"
+    }
+   ],
+   "alternatives": [
+    "do-it-and-offer-undo",
+    "wait-then-gone",
+    "display-density",
+    "settings-pages"
+   ],
+   "states": [
+    "default",
+    "settings",
+    "locked-out",
+    "gone-back",
+    "until-restart",
+    "kept"
+   ],
+   "height": 620,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/overlays/confirmations/goes-back-unless-you-keep-it.html",
+   "preview": "web/overlays/confirmations/previews/goes-back-unless-you-keep-it.jpg",
+   "previewSize": [
+    1200,
+    620
+   ],
+   "previewPhone": "web/overlays/confirmations/previews/goes-back-unless-you-keep-it-phone.jpg"
   }
  ],
  "created": "2026-12-28",

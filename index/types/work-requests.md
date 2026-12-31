@@ -4,7 +4,7 @@
 Ask a team for work, or for something extra, and get a clear yes or no with cost and date.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 36 of 100, which is how likely a normal product needs this. Also called: project request form, intake form, work request, creative request, project intake, request queue, change request, change order, scope change, variation, change log, scope creep.
+7 options, most useful first. Usefulness 36 of 100, which is how likely a normal product needs this. Also called: project request form, intake form, work request, creative request, project intake, request queue, change request, change order, scope change, variation, change log, scope creep, RFC, request for change, IT change request, change management, change calendar, maintenance window, change window, blackout window, change freeze, risk assessment.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the client pays for the extra: **Change order the client signs** (`client-signs-the-change`). Their name under the new price and date settles later arguments.
 - If a project has several changes and people ask what it costs now: **Change log with a running total** (`change-log`). One list with a running total, also for changes that cost nothing.
 - If date and price must stay, but the wish is a good one: **Swap for planned work** (`swap-for-planned-work`). It asks what can wait, instead of adding work in silence.
+- If the change is wanted, and the question is whether it is safe and when: **System change with risk and time slot** (`change-in-a-safe-window`). It asks for the risk and the way back, and offers only times when nothing is in the way.
 
 ## Compare
 
@@ -25,6 +26,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Cost and date side by side | One person who decides | Agree or decline | Both, before and after | Two narrow columns | Low |
 | Change order the client signs | A client outside the team | A signed page | Both, as in the agreement | Page, then signature | Medium |
 | Change log with a running total | Lead and client | The price and date now | Running total of all changes | One card per change | Medium |
+| System change with risk and time slot | Whoever changes a system | A booked time | Risk and slot, no cost | A list by day | Medium to high |
 | Swap for planned work | The lead with the asker | Same size out, same date | Both stay as they are | Works well | Low to medium |
 
 ## Options
@@ -54,7 +56,12 @@ A page like the agreement: what changes, new price, new date. The client types t
 All changes of a project in one list, with the price and launch date at the start, now and if all is agreed. Best for: Projects with a fixed price and more than two or three changes. Avoid when: Work paid by the hour without a promised date.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/work-requests/change-log.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/work-requests/previews/change-log.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/work-requests/previews/change-log-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/work-requests/change-log.html)
 
-### 6. Swap for planned work (`swap-for-planned-work`)
+### 6. System change with risk and time slot (`change-in-a-safe-window`)
+
+Say what could go wrong, then take a free slot in a calendar that shows clashes and closed days. Best for: IT, shop and operations teams that change systems others depend on. Avoid when: Nobody but the team notices a change, or it can go live at any hour and back in a minute.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/work-requests/change-in-a-safe-window.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/work-requests/previews/change-in-a-safe-window.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/work-requests/previews/change-in-a-safe-window-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/work-requests/change-in-a-safe-window.html)
+
+### 7. Swap for planned work (`swap-for-planned-work`)
 
 New idea, not seen in a product yet. The date stays. Tick planned work that can wait until the new wish fits in. Best for: Fixed dates: a fair, a season, a launch that has been announced. Avoid when: The date can move, or nothing planned may be left out.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/work-requests/swap-for-planned-work.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/work-requests/previews/swap-for-planned-work.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/work-requests/previews/swap-for-planned-work-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/work-requests/swap-for-planned-work.html)
@@ -71,9 +78,10 @@ New idea, not seen in a product yet. The date stays. Tick planned work that can 
 - Counting waiting changes as agreed.
 - A price without an end date.
 - Colour as the only sign of more cost.
+- Asking for a risk from 1 to 5. People guess. Ask who notices and how long it takes to go back.
 
 ## Often used with it
 
-[Project management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen.md), [Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md), [Project home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md), [Form layouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md), [Form sent and thank-you pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-sent-pages.md), [Signature fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields.md), [Work queues and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md), [Moving and filling a whole plan](https://mj1618.github.io/handfeel-ux-atlas/index/types/reschedule-a-plan.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md), [Validation and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md), [Putting ideas and tasks in order of importance](https://mj1618.github.io/handfeel-ux-atlas/index/types/prioritise-ideas.md), [Housekeeping and guest requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-housekeeping-and-guests.md)
+[Project management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen.md), [Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md), [Project home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md), [Form layouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md), [Form sent and thank-you pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-sent-pages.md), [Signature fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields.md), [Work queues and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md), [Moving and filling a whole plan](https://mj1618.github.io/handfeel-ux-atlas/index/types/reschedule-a-plan.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md), [Validation and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Putting ideas and tasks in order of importance](https://mj1618.github.io/handfeel-ux-atlas/index/types/prioritise-ideas.md), [Housekeeping and guest requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-housekeeping-and-guests.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=work-requests. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/work-requests.json

@@ -3,7 +3,7 @@
 
 Add your CV, check the details read from it, and answer a few questions for this job.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The page behind every Apply button, for jobs where people have a CV
@@ -96,3 +96,4 @@ One column. The facts about the job fold into one line under the title, “38 ho
 - [File upload button](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/file-upload-button.md) in File uploads: Press "Choose file"; the file and its actions take the button's place.
 - [Open roles by department](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages/open-roles-by-department.md): One page with every open job, in rows under the name of its team.
 - Alternative to [Job advert page](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages/job-advert.md): One job on its own page: pay, hours and place on top, the text below, Apply always in reach.
+- Alternative to [My job applications](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages/my-applications.md): Everything you applied for: what you must do now, where each stands, and by when you hear.

@@ -3,7 +3,7 @@
   "name": "Social posts and likes",
   "section": "messaging",
   "job": "Read one post, see how others took it, and answer with one press.",
-  "summary": "Post cards for text, pictures, links, quotes and video, the like button, votes, and figures for the writer.",
+  "summary": "Post cards for text, pictures, links and video, likes, votes, notes from readers, and figures for the writer.",
   "usefulness": 56,
   "aka": [
     "post card",
@@ -30,7 +30,14 @@
     "post analytics",
     "post insights",
     "impressions",
-    "view count"
+    "view count",
+    "community notes",
+    "fact check",
+    "fact check box",
+    "claim review",
+    "readers added context",
+    "crowd-sourced fact check",
+    "misinformation label"
   ],
   "tags": [
     "social",
@@ -39,7 +46,9 @@
     "like",
     "vote",
     "share",
-    "comment"
+    "comment",
+    "fact check",
+    "context"
   ],
   "decide": [
     {
@@ -76,6 +85,11 @@
       "if": "People post for work and want to know whether anybody saw it",
       "use": "figures-under-my-post",
       "because": "The answer stands under the post itself, and nobody else sees it."
+    },
+    {
+      "if": "Posts make claims, and wrong ones spread faster than you can check them",
+      "use": "readers-add-context",
+      "because": "A short note with a source stands right under the claim, and no post has to be removed."
     }
   ],
   "compare": {
@@ -135,6 +149,13 @@
         "One line, or a panel",
         "Nothing, only the writer reads",
         "Medium: counting, privacy"
+      ],
+      "readers-add-context": [
+        "The post, then a framed note",
+        "All, the note is short",
+        "Medium: post and note",
+        "Ratings and notes",
+        "High: ratings, abuse, sources"
       ]
     }
   },
@@ -145,7 +166,8 @@
     "Pictures as a strip to swipe, with dots, in place of the grid of four",
     "A follow button in the head of the post",
     "Card with a line, or posts divided by a line only",
-    "Six lines of text before the cut, or four in a dense feed"
+    "Six lines of text before the cut, or four in a dense feed",
+    "Words of a verdict: wrong, mostly wrong, missing context"
   ],
   "pitfalls": [
     "A like that waits for the server. It must change under the finger and go back only when saving failed.",
@@ -154,7 +176,8 @@
     "Cutting a text that has only one line more. Show it whole when the cut would save less than two lines.",
     "Pictures and videos without a description. The person who posts must be asked for one.",
     "Links whose preview shows a different page than the one that opens. Always show the site name.",
-    "Sorting again right after a vote. The row jumps away from the pointer, and the next press lands on another answer."
+    "Sorting again right after a vote. The row jumps away from the pointer, and the next press lands on another answer.",
+    "Counting helpful votes alone. The larger group then decides what is true: ask for both sides."
   ],
   "usedIn": [
     "social-feeds/single-column-feed",
@@ -169,7 +192,8 @@
     "file-viewers",
     "polls",
     "avatars",
-    "social-dashboards"
+    "social-dashboards",
+    "content-moderation"
   ],
   "sources": [
     {
@@ -257,6 +281,22 @@
       "url": "https://www.linkedin.com/help/linkedin/answer/a516971",
       "publisher": "LinkedIn Help",
       "howUsed": "Figures of a single post for its writer: how often it was shown, how many different people saw it, inside or outside the own network, and that figures are estimates. Basis for figures-under-my-post.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Note ranking algorithm",
+      "url": "https://raw.githubusercontent.com/twitter/communitynotes/main/documentation/under-the-hood/ranking-notes.md",
+      "publisher": "X, Community Notes",
+      "howUsed": "Three states, and a note that is shown only when people with different views found it helpful. The status is worked out again and again.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Fact check (ClaimReview) structured data",
+      "url": "https://developers.google.com/search/docs/appearance/structured-data/factcheck",
+      "publisher": "Google",
+      "howUsed": "What belongs in a fact check box: the claim, a verdict in words, and who checked it.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1032,6 +1072,132 @@
         "crm",
         "hr",
         "commerce"
+      ]
+    },
+    {
+      "id": "readers-add-context",
+      "name": "Fact check under a post (community notes)",
+      "usefulness": 34,
+      "idea": "A short note with a source stands under the post once readers of different views found it helpful.",
+      "bestFor": "Large open networks and communities, where nobody can check every claim.",
+      "avoidWhen": "A closed team or a small group: a comment does it. Or something is dangerous or illegal: remove it.",
+      "tradeoffs": {
+        "gains": [
+          "Readers see the other side where they read the claim",
+          "Nobody at the company decides what is true",
+          "The post stays, so there is less quarrel about removal"
+        ],
+        "costs": [
+          "A note often comes hours after the post was read",
+          "Needs many active readers of different views",
+          "Groups will try to vote together"
+        ]
+      },
+      "seenIn": [
+        "X, Community Notes",
+        "Google Search, fact checks",
+        "Facebook"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "The post, unchanged",
+          "Below the text a framed box: Readers added context, the note, the source as a link",
+          "Is this note helpful? Yes, Partly, No",
+          "After Yes or No: up to three reasons to tick",
+          "For members who rate: the same box with a dashed frame, and two bars, one for each group of views",
+          "Under the three dots: Add context, How notes work",
+          "The other way, by an editor: Fact check, a verdict in words, claim, finding, who checked it and when, link to the whole check"
+        ],
+        "flow": [
+          "Read the post and the note under it. The source is one press away",
+          "Rate it with one press, change it at any time",
+          "To write one: three dots, Add context, up to 280 letters and a link",
+          "Send for rating: only members who rate can see it",
+          "When enough people of both groups find it helpful, it appears under the post for everybody"
+        ],
+        "behaviour": [
+          "Shown only when both groups reach the number needed. Many votes from one side are not enough",
+          "The groups come from how people rated before, not from what they say about themselves",
+          "Worked out again as ratings come in: a note can also go away",
+          "At most one note is shown under a post, the most helpful one",
+          "No note without a source",
+          "The writer of a note cannot rate it. Readers see no name, only that readers wrote it",
+          "The writer of the post is told, and can write a note too, but cannot remove one",
+          "A repost or a quote carries the note along"
+        ],
+        "states": [
+          "A note shown to all, and one that needs more ratings",
+          "Rated, with reasons",
+          "Shown to all: both sides found it helpful",
+          "Not helpful: not shown, Write a better one",
+          "No note yet: Add context",
+          "Writing",
+          "Source missing"
+        ],
+        "keyboard": [
+          "Tab: source, Yes, Partly, No, then the reasons",
+          "Enter or Space: rates, a second press takes it back",
+          "Escape: closes the form"
+        ],
+        "phone": "The box takes the width of the post, answers are 44 px high, and the form comes up as a sheet.",
+        "a11y": [
+          "The note is a region with the name Context added by readers",
+          "The bars also say in words how many are still needed",
+          "Rated is read out, the focus stays on the answer"
+        ],
+        "copy": [
+          "Readers added context. Never False or Lie",
+          "Facts only, no opinion about the person",
+          "A verdict is a word, not a colour: Mostly wrong"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same box; a push message when a note comes under something you liked or shared"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The same box"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "One line under the clip, the source as a code to scan"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "The reader says after the post: “Readers added context”, then the note"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "Only the first line: Readers added context"
+        }
+      ],
+      "alternatives": [
+        "content-moderation/report-dialog",
+        "up-and-down-votes",
+        "discussion-pages/best-answer-first"
+      ],
+      "states": [
+        "default",
+        "rated",
+        "shown-to-all",
+        "not-helpful",
+        "no-note",
+        "writing",
+        "source-missing"
+      ],
+      "height": 860,
+      "width": "full",
+      "apps": [
+        "content",
+        "any"
       ]
     }
   ],

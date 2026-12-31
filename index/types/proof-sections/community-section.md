@@ -3,7 +3,7 @@
 
 Channels with member counts beside this week's questions; open one to read the best answer.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Software, tools, courses and hobby shops whose customers already help each other in a forum, chat or group.

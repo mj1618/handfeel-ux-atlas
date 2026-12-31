@@ -77,3 +77,4 @@ Press and hold the message, or tap the small smile under it: the bar opens above
 
 - [Reactions and quick poll](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments/quick-voices.md) in Comments and mentions: One press answers: a thumb under a comment, or a vote in a small poll.
 - [Emoji picker with search](https://mj1618.github.io/handfeel-ux-atlas/index/types/emoji-icon-pickers/emoji-picker-grid.md): A panel with search on top, often used first, and all emoji in groups below.
+- Alternative to [Floating reactions](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-controls/reactions-that-float-up.md) in Waiting room, people, screen sharing and webinar controls: One press sends a clap or a heart. It floats over the call for some seconds, and the speaker sees how many.

@@ -3,7 +3,7 @@
 
 Tests, medicines, diet and nursing gather in one basket; a ready set fills it, one signature sends it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Hospitals and clinics where one decision leads to several orders to different places.
@@ -86,3 +86,5 @@ One column: search, sets, then the basket. A button stays at the bottom with the
 - [Prescription form](https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions/prescription-form.md): Choose the medicine, strength, dose and days; the label beside it shows what the patient reads.
 - [One-line prescription entry](https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions/one-line-prescription.md): Type “cefalexin 500 1 bd 7d”; it shows what it understood, and Enter adds it.
 - [Full cart page](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets/page-to-check.md) in Shopping carts: All lines on one page, with delivery, discount code and total beside them.
+- Alternative to [Pharmacy queue: check, fill, hand over](https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions/pharmacy-fill-queue.md): All prescriptions by when the customer comes. Each goes through check, count, second check and hand over.
+- Alternative to [Lab tests with samples and labels](https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions/tests-with-tube-labels.md): Choose tests, and it says how many tubes of which colour. Labels are printed at the bedside.

@@ -3,7 +3,7 @@
 
 One dialog asks why, and what happens to the money, the booked time and the customer.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md
 Rebuild it with the product's own components. 
 
 - Best for: Orders, bookings, jobs and payments that are called off while money, stock or people hang on them.

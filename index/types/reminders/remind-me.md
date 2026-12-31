@@ -3,7 +3,7 @@
 
 Press the bell on a task or message and pick later today, tomorrow or next week.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Task lists, inboxes, chats, invoices and CRM records: anything one person means to come back to.

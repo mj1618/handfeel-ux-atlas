@@ -4,7 +4,7 @@
 See if they do it near you, and ring or book them.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-11 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: tradesperson website, contractor website, home services website, plumber website, electrician website, tradie website, emergency callout bar, action links, reserve button, place action links, builder website, construction company website, renovation website, remodeling website, our process page, electrical website, HVAC website, heating and cooling website, air conditioning website, cleaning website, cleaning service website, maid service website, cleaning company site, gardener website, landscaping website, landscaper site, gardening website.
+13 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: tradesperson website, contractor website, home services website, plumber website, electrician website, tradie website, emergency callout bar, action links, reserve button, place action links, builder website, construction company website, renovation website, remodeling website, our process page, electrical website, HVAC website, heating and cooling website, air conditioning website, cleaning website, cleaning service website, maid service website, cleaning company site, gardener website, landscaping website, landscaper site, gardening website, pest control website, exterminator website, handyman website, odd jobs website, home repair website, home repair booking, hourly booking, to-do list booking, pest identifier, symptom picker, picture chooser.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -20,6 +20,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you repair and also install, as electricians and heating firms do: **Heating and electrician website: repair or new** (`repair-or-new-one`). A fault and a new system need different questions, and each door asks only its own.
 - If the price depends on size and how often, as in cleaning: **Cleaning website: price by rooms and how often** (`price-by-rooms`). People see the final price and book a day without ringing.
 - If customers do not know what is due, as with gardens: **Gardener website: jobs for this season** (`jobs-for-this-season`). The month says what to do, with a price and a last date.
+- If customers have a list of small jobs, as for a handyman: **Handyman website: small jobs by the hour** (`small-jobs-by-the-hour`). They see one visit fill up, what it costs, and what else fits into it.
+- If people see a sign but do not know what it is, as with pests: **Pest control website: what did you see?** (`what-did-you-see`). Pictures need no names, and the danger, first steps and price follow at once.
 
 ## Compare
 
@@ -35,7 +37,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Builder website: how a project runs | Whole site | Seven stages with weeks and money | Ask for a visit | Work that takes weeks | A new job now and then |
 | Gardener website: jobs for this season | Whole site | This month’s jobs with dates | Add jobs, pick a day | Work with its season | Job dates, once |
 | Licences and past jobs first | Whole site | Papers, and before and after | Ask for a price | Large, costly jobs | A new job each month |
+| Handyman website: small jobs by the hour | Whole site | A list to tick | Tick jobs, pick a day | Many small jobs, paid by time | Usual times, free days |
 | What to do until we come | A page or a panel | Three pictures with one step each | Do it, then Done | Water, gas, power | Low: check once a year |
+| Pest control website: what did you see? | Whole site | Six pictures of signs | Press what you saw | Trouble nobody can name | Low: pictures, once |
 
 ## Options
 
@@ -89,10 +93,20 @@ What needs doing this month, each job with its price and last sensible date. Add
 Licence, insurance and guarantee to open and check, beside one job before and after. Best for: Bathrooms, roofs, rewiring: large jobs where people compare firms. Avoid when: Something leaks right now.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites/licences-and-past-jobs-first.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/trades-websites/previews/licences-and-past-jobs-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/trades-websites/previews/licences-and-past-jobs-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/trades-websites/licences-and-past-jobs-first.html)
 
-### 11. What to do until we come (`first-steps-until-we-come`)
+### 11. Handyman website: small jobs by the hour (`small-jobs-by-the-hour`)
+
+Tick several small jobs and see the hours fill one visit with its price. Then pick a day. Best for: Handymen, garden help, computer help, moving help: many small jobs paid by time. Avoid when: Each job has a size of its own that sets the price: use price-by-rooms.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites/small-jobs-by-the-hour.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/trades-websites/previews/small-jobs-by-the-hour.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/trades-websites/previews/small-jobs-by-the-hour-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/trades-websites/small-jobs-by-the-hour.html)
+
+### 12. What to do until we come (`first-steps-until-we-come`)
 
 Three large pictures with one step each, and the number always above them. Best for: Water, gas and power: damage grows while people wait. Avoid when: Nothing can be done until somebody comes.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites/first-steps-until-we-come.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/trades-websites/previews/first-steps-until-we-come.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/trades-websites/previews/first-steps-until-we-come-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/trades-websites/first-steps-until-we-come.html)
+
+### 13. Pest control website: what did you see? (`what-did-you-see`)
+
+Press the picture that looks like it. Read how dangerous it is, what to do now and the price. Best for: Pest control, and other trades where people see a sign but not the cause: damp, roof, trees, cars. Avoid when: People know what they need: use urgent-call-first-site or price-by-rooms.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites/what-did-you-see.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/trades-websites/previews/what-did-you-see.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/trades-websites/previews/what-did-you-see-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/trades-websites/what-did-you-see.html)
 
 ## Pitfalls
 
@@ -108,6 +122,7 @@ Three large pictures with one step each, and the number always above them. Best 
 - Our process as five icons with Consult, Design, Build. Say weeks, decisions and money.
 - One contact form for a dead heater and a new one. They need other questions and another speed.
 - A price calculator that ends in “we will send you a quote”. Show the price.
+- Naming a pest or a fault for certain from a picture. Say “most likely” and look first.
 
 ## Often used with it
 

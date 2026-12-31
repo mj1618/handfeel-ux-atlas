@@ -3,7 +3,7 @@
 
 Late people stand on top with a Call button; everybody who is in follows as a quiet list.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/attendance.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/attendance.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shift leads and office managers who look once or twice each morning and must fill a gap.
@@ -83,3 +83,4 @@ One column. How late, due time and both buttons stand below the name, 44 px high
 - [Find cover for a shift](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters/find-shift-cover.md) in Shift rosters: Somebody is off sick: pick from people ranked by rest, hours and cost, and ask them.
 - [Team absence calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave/team-absence-calendar.md) in Leave and absence: A row per person across four weeks, with a bar when they are away. Or a list by day.
 - Alternative to [Front desk visitor list](https://mj1618.github.io/handfeel-ux-atlas/index/types/door-check-in/front-desk-visitor-list.md) in Checking people in at the door: Expected, inside and left as three lists; reception checks people in with one press.
+- Alternative to [Who is working on what right now](https://mj1618.github.io/handfeel-ux-atlas/index/types/attendance/who-does-what-now.md): What each person is doing at this moment and since when; free or stuck people are on top.

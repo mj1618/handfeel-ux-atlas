@@ -3,7 +3,7 @@
 
 One press to like, one to take it back. The number changes at once.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/social-posts.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/social-posts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Posts, comments, articles, products, answers: a light yes from many people.

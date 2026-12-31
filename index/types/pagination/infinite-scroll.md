@@ -3,7 +3,7 @@
 
 Scrolling loads more by itself, and a rail shows the month you are at and lets you jump.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pagination.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pagination.md
 Rebuild it with the product's own components. 
 
 - Best for: Photos, files, messages and history in time order, in the thousands
@@ -89,6 +89,7 @@ The rail stays, 68 px wide, with a 44 px handle. While it is held, the month is 
 - [Card grids](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids.md): Let people find and choose things they recognise by a picture or a few facts.
 - Alternative to [Back to top button](https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas/back-to-top-button.md) in Scroll areas, sticky parts and back to top: After two screens a button appears that jumps to the top, and back again.
 - Alternative to [Virtual scrolling (very long list)](https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas/virtual-list.md) in Scroll areas, sticky parts and back to top: 50,000 rows in one list, but only the ones in view are drawn, so it stays quick.
+- Alternative to [Next article loads by itself](https://mj1618.github.io/handfeel-ux-atlas/index/types/pagination/next-article-follows.md): At the end of one article the next one follows: below it, after a countdown, or when you pull.
 
 ## Tested by agents, not by people
 

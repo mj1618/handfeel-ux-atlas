@@ -81,7 +81,7 @@ Cards become three rows with an arrow at the right, all on the first screen toge
 - [Radio groups and choice cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists.md): Let someone answer from a few options, with all of them in view.
 - Alternative to [Accountant website with prices](https://mj1618.github.io/handfeel-ux-atlas/index/types/adviser-websites/accountant-website-with-prices.md) in Websites for lawyers, accountants and advisers: Say what you run, your sales and your staff; three monthly prices change at once and one fits.
 - Alternative to [Switch by kind of visitor (Private / Business)](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars/who-are-you-switch.md) in Navbars: Private or Business: one press changes the whole menu, the prices and the pages.
-- Alternative to [Testimonial tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections/testimonial-tabs.md) in Testimonials and social proof: Press the customer most like you; one large quote and one figure change below.
+- Alternative to [Property manager website for tenants and owners](https://mj1618.github.io/handfeel-ux-atlas/index/types/estate-agent-websites/already-a-tenant-or-owner.md) in Estate agent, new building and rental manager websites: Say if you rent or own. Report a repair, pay rent or see the statement. New homes come below.
 
 ## Tested by agents, not by people
 

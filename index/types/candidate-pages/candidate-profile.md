@@ -3,7 +3,7 @@
 
 The CV on one side, scores and notes on the other. Who disagrees is seen at once.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The page behind every name in a hiring product, opened before and after interviews.
@@ -84,3 +84,5 @@ Tabs: Scores, CV, Notes. Scores come first once there are any. The buttons stand
 - [Application review queue](https://mj1618.github.io/handfeel-ux-atlas/index/types/hiring/application-review-queue.md) in Hiring and performance reviews: One application at a time beside the same few points. Decide, and the next one opens.
 - [Candidate search with CV preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages/candidate-search-with-cv.md): Type a skill; matching people are listed on the left, with the words marked in the CV beside it.
 - [Customer profile with highlights](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/customer-profile-with-highlights.md) in Customer profiles and duplicates: Name on top, then what is open now, then the history with details beside it.
+- Alternative to [Candidates side by side](https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages/candidates-side-by-side.md): The last few candidates in columns, the same points in rows, with proof under each score.
+- Alternative to [Background checks of a candidate](https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages/background-checks.md): Each check in a list: agreed, running, clear or to look at. The candidate can answer first.

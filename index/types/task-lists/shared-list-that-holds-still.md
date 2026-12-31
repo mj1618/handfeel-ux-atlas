@@ -3,7 +3,7 @@
 
 Several people tick one list at once; rows never move, each tick shows who.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md
 Rebuild it with the product's own components. 
 
 - Best for: A run-through done together: a server move, an opening, a handover, an event.
@@ -88,6 +88,7 @@ Rows are at least 64 px high and the whole row ticks, except the small button. N
 - [Offline, sync and live presence](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md): Know that your work is safe and that nobody else is changing the same thing.
 - Alternative to [Tick off a task](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-cards/tick-off-a-task.md) in Task cards, due dates and priority: Press the circle: the line is crossed out, waits a moment with Undo, then joins the finished ones.
 - Alternative to [Shared queue with claim](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/take-the-next.md) in Work queues and triage: A team works from one list. Take one, and your name on it tells the others.
+- Alternative to [Packing list made from the trip](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/packing-list.md): Say where, when and with whom. The list is made from the days and the weather, sorted by bag or person.
 
 ## Tested by agents, not by people
 

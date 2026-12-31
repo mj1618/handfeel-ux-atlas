@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en-AU" data-ui-toasts="left" style="--toast-bottom: 84px" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breakout rooms</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { min-width: 0; background: var(--surface); } h1, h2, h3, p { margin: 0; }
+  .plain { margin: 0; padding: 0; list-style: none; }
+  .call { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; min-height: 100vh; }
+  .see { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 16px 24px 0; }
+  .main { display: grid; align-content: start; gap: 20px; width: 100%; max-width: 1080px; margin: 0 auto; padding: 24px; min-width: 0; }
+  .head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; } .head > div { flex: 1 1 260px; min-width: 0; } .head h2 { font-size: var(--fs-20); line-height: 28px; letter-spacing: -.012em; } .head h2:focus { outline: 0; } .head p { color: var(--text-muted); }
+  .set { display: flex; flex-wrap: wrap; align-items: end; gap: 16px 28px; padding-bottom: 20px; border-bottom: 1px solid var(--line); } .set .ui-label { display: block; margin-bottom: 6px; } .set .ui-stepper { width: 132px; } .set .ui-segment { justify-self: start; } .set > .grow { margin-left: auto; }
+  .rooms { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+  .room { display: flex; flex-direction: column; min-width: 0; padding: 14px 16px 10px; border: 1px solid var(--line); border-radius: var(--r-lg); } .room.is-over { outline: 2px dashed var(--accent); outline-offset: -4px; } .room.is-ask { border-color: var(--warn); }
+  .room__h { display: flex; align-items: center; gap: 8px; min-height: 32px; margin-bottom: 4px; } .room__h h3 { flex: 1; min-width: 0; font-size: var(--fs-16); line-height: 24px; } .room__h span { color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; }
+  .who { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 4px 8px; margin: 0 -8px; width: calc(100% + 16px); border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; } button.who { cursor: grab; } button.who:hover { background: var(--wash-1); } .who b { flex: 1; min-width: 0; font-weight: var(--fw-regular); overflow-wrap: anywhere; } .who small { color: var(--text-muted); font-size: var(--fs-13); } .who > .ui-icon { color: var(--text-muted); flex: none; }
+  .nobody { padding: 10px 0; color: var(--text-muted); } .room__f { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: auto; padding: 10px 0 6px; } .ask { flex: 1 0 100%; font-weight: var(--fw-medium); }
+  .left { padding: 14px 16px; border-radius: var(--r-lg); background: var(--surface-2); } .left h3 { font-size: var(--fs-14); line-height: 20px; } .left ul { display: flex; flex-wrap: wrap; gap: 0 28px; } .left .who { width: auto; margin: 0 0 0 -8px; }
+  .time { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .tell { display: flex; gap: 8px; } .tell .ui-input { flex: 1; min-width: 0; }
+  .ctl { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--line); background: var(--surface); }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; } .tile { display: grid; place-content: center; justify-items: center; gap: 8px; min-height: 190px; padding: 12px; border-radius: var(--r-lg); background: var(--surface-2); text-align: center; } .tile b { font-weight: var(--fw-medium); overflow-wrap: anywhere; }
+  .said { padding: 10px 14px; border-radius: var(--r-md); background: var(--wash-accent); } .pick .ui-btn { margin-left: auto; }
+  @media (max-width: 860px) { .see { padding: 12px 16px 0; } .main { padding: 16px; gap: 16px; } .set > .grow { margin-left: 0; } .rooms { grid-template-columns: minmax(0, 1fr); gap: 12px; } .head .ui-btn { flex: 1 1 auto; } .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .tile { min-height: 130px; } }
+</style>
+</head>
+<body>
+<main class="call">
+  <h1 class="ui-sr">Quarterly review with Okafor and Daughters</h1>
+  <div class="see"><span class="ui-small ui-muted" id="see-l">See it as</span><span class="ui-segment" role="group" aria-labelledby="see-l" id="see"><button aria-pressed="true" data-value="host">Nora, host</button><button aria-pressed="false" data-value="guest">Samuel, guest</button></span></div>
+  <section class="main" id="main" aria-label="Breakout rooms"></section>
+  <div class="ctl" data-ui-foot><button class="ui-btn ui-btn--lg ui-btn--icon" data-ui-press aria-pressed="false" aria-label="Mute"><i data-ui-icon="mic"></i></button><button class="ui-btn ui-btn--lg ui-btn--icon" data-ui-press aria-pressed="false" aria-label="Turn camera off"><i data-ui-icon="video"></i></button><button class="ui-btn ui-btn--lg" id="home" hidden>Leave room</button><button class="ui-btn ui-btn--lg ui-btn--danger" id="leave">Leave call</button></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="move" popover aria-label="Move to a room"></div>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), esc = ui.escape, I = ui.icon, quick = hf.preview;
+  const ALL = [['Chidi Okafor', 5], ['Adaeze Okafor', 2], ['Imogen Karras', 1], ['Samuel Brightwater-Nakagawa', 6], ['Tomasz Wieczorek', 4], ['Priya Raghunathan', 5], ['Malik Osei', 2], ['Rosa Delgado', 1], ['Henrik Aaltonen', 3]].map(([name, c]) => ({ id: name.replace(/\W/g, ''), name, c, room: -1, late: false }));
+  const ME = 'SamuelBrightwaterNakagawa', by = (id) => ALL.find((p) => p.id === id), first = (p) => p.name.split(' ')[0];
+  let view = 'host', how = 'auto', n = 3, mins = 10, open = false, left = 0, closing = 0, asks = new Set(), said = '', at = -1, cur = null, round = 0;
+  const face = (p, s = '') => `<span class="ui-avatar ${s} ui-avatar--${p.c}" aria-hidden="true">${p.name.split(' ').map((w) => w[0]).slice(0, 2).join('')}</span>`;
+  const clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`, people = (k) => `${k} ${k === 1 ? 'person' : 'people'}`;
+  const inRoom = (r) => ALL.filter((p) => p.room === r);
+  /* By chance: dealt like cards, so rooms never differ by more than one. */
+  function deal() { const a = ALL.slice(); if (round) for (let i = a.length - 1; i; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } a.forEach((p, i) => { p.room = i % n; }); round++; }
+  const HOW = { auto: 'Everybody is spread evenly by chance.', hand: 'Drag a name to a room, or press it and choose.', pick: 'Rooms open empty. Everybody picks one, and can change it.' };
+  const row = (p, can) => can ? `<li><button class="who" type="button" draggable="true" data-p="${p.id}" data-ui-menu="move" aria-label="${esc(p.name)}, move">${face(p)}<b>${esc(p.name)}</b>${p.late ? '<small>Joining</small>' : ''}${I('grip', 'sm')}</button></li>` : `<li class="who">${face(p)}<b>${esc(p.name)}</b></li>`;
+  function rooms() { return `<div class="rooms">${Array.from({ length: n }, (_, r) => { const w = inRoom(r), ask = asks.has(r); return `<section class="room ${ask ? 'is-ask' : ''}" data-r="${r}" aria-label="Room ${r + 1}"><div class="room__h"><h3>Room ${r + 1}</h3><span>${people(w.length)}</span></div><ul class="plain">${w.map((p) => row(p, !closing)).join('')}</ul>${w.length ? '' : `<p class="nobody">${how === 'pick' ? 'Nobody has picked it yet' : 'Nobody yet'}</p>`}${open && !closing ? `<div class="room__f">${ask ? '<span class="ask">Asked for help</span>' : ''}<button class="ui-btn ui-btn--sm" data-join="${r}">${at === r ? 'Leave room' : 'Join'}<span class="ui-sr"> Room ${r + 1}</span></button>${at === r ? '<span class="ui-small ui-muted">You are here</span>' : ''}</div>` : ''}</section>`; }).join('')}</div>`; }
+  function waiting() { const w = inRoom(-1); return w.length ? `<section class="left" data-r="-1" aria-label="Not in a room"><h3>${open ? 'Still in the main call' : 'Not in a room yet'} (${w.length})</h3><ul class="plain">${w.map((p) => row(p, !closing)).join('')}</ul></section>` : ''; }
+  function host() {
+    if (closing) return `<div class="head"><div><h2 id="t" tabindex="-1">Rooms are closing</h2><p>Everybody comes back by themselves, or earlier with a press.</p></div><b class="time" data-close>${clock(closing)}</b><button class="ui-btn ui-btn--lg" id="keep">Keep rooms open</button></div>${rooms()}`;
+    if (open) return `<div class="head"><div><h2 id="t" tabindex="-1">${n} rooms are open</h2><p>${mins ? 'They close by themselves when the time is up.' : 'They stay open until you close them.'}</p></div>${mins ? `<b class="time" data-left aria-label="Time left">${clock(left)}</b><button class="ui-btn ui-btn--lg" id="more">2 min more</button>` : ''}<button class="ui-btn ui-btn--lg ui-btn--primary" id="close">Close rooms</button></div>
+      <form class="tell" id="tell"><input class="ui-input" id="msg" aria-label="Message to all rooms" placeholder="Message to all rooms" autocomplete="off"><button class="ui-btn ui-btn--lg">Send to all</button></form>${waiting()}${rooms()}`;
+    const some = how !== 'pick' && inRoom(-1).length === ALL.length;
+    return `<div class="head"><div><h2 id="t" tabindex="-1">Breakout rooms</h2><p>${HOW[how]}</p></div><button class="ui-btn ui-btn--lg ui-btn--primary" id="open" ${some ? 'aria-disabled="true"' : ''}>Open ${n} rooms</button></div>
+      <div class="set"><div><label class="ui-label" for="num">Rooms</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One room fewer">${I('minus', 'sm')}</button><input class="ui-input" id="num" type="number" min="2" max="6" value="${n}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One room more">${I('plus', 'sm')}</button></div></div>
+      <div><span class="ui-label" id="how-l">Who goes where</span><span class="ui-segment" role="group" aria-labelledby="how-l" id="how">${[['auto', 'Automatic'], ['hand', 'By hand'], ['pick', 'People choose']].map(([v, t]) => `<button aria-pressed="${how === v}" data-value="${v}">${t}</button>`).join('')}</span></div>
+      <div><label class="ui-label" for="min">Close after</label><span class="ui-select"><select id="min">${[[5, '5 minutes'], [10, '10 minutes'], [20, '20 minutes'], [0, 'No limit']].map(([v, t]) => `<option value="${v}" ${v === mins ? 'selected' : ''}>${t}</option>`).join('')}</select></span></div>
+      ${how === 'auto' ? `<button class="ui-btn ui-btn--lg grow" id="mix">${I('refresh')}Mix again</button>` : ''}</div>${how === 'pick' ? '' : waiting()}${rooms()}`;
+  }
+  function guest() {
+    const me = by(ME), r = me.room;
+    if (!open) return `<div class="head"><div><h2 id="t" tabindex="-1">Main call</h2><p>Nora has not opened any rooms.</p></div></div>${tiles([{ name: 'Nora Whitfield', c: 3 }, ...ALL.slice(0, 5)])}`;
+    if (r < 0) return `<div class="head"><div><h2 id="t" tabindex="-1">${how === 'pick' ? 'Pick a room' : 'You are in the main call'}</h2><p>${how === 'pick' ? 'You can change to another one later.' : 'The others are in their rooms.'}</p></div>${mins ? `<b class="time" data-left aria-label="Time left">${clock(left)}</b>` : ''}</div><div class="rooms">${Array.from({ length: n }, (_, i) => `<section class="room pick" aria-label="Room ${i + 1}"><div class="room__h"><h3>Room ${i + 1}</h3><button class="ui-btn" data-in="${i}">Join<span class="ui-sr"> Room ${i + 1}</span></button></div><ul class="plain">${inRoom(i).map((p) => row(p)).join('')}</ul>${inRoom(i).length ? '' : '<p class="nobody">Nobody yet</p>'}</section>`).join('')}</div>`;
+    return `<div class="head"><div><h2 id="t" tabindex="-1">Room ${r + 1}</h2><p>${closing ? 'The room closes. You go back to everybody by yourself.' : `You and ${people(inRoom(r).length - 1)}. The others cannot hear you.`}</p></div>${closing || mins ? `<b class="time" ${closing ? 'data-close' : 'data-left'} aria-label="Time left">${clock(closing || left)}</b>` : ''}${closing ? '' : `<button class="ui-btn ui-btn--lg" id="help">${asks.has(r) ? 'Cancel request' : 'Ask Nora for help'}</button>`}</div>${said ? `<p class="said"><b>Nora to all rooms:</b> ${esc(said)}</p>` : ''}${asks.has(r) && !closing ? '<p>Nora sees that you need help and can come in.</p>' : ''}${tiles([...(at === r ? [{ name: 'Nora Whitfield', c: 3 }] : []), ...inRoom(r)])}`;
+  }
+  const tiles = (w) => `<div class="tiles">${w.map((p) => `<div class="tile">${face(p, 'ui-avatar--xl')}<b>${p.id === ME ? 'You' : esc(p.name)}</b></div>`).join('')}</div>`;
+  function draw(focus) {
+    const a = document.activeElement, keep = focus || (a && $('main').contains(a) && (a.id ? `#${a.id}` : a.dataset.p ? `[data-p="${a.dataset.p}"]` : a.dataset.join ? `[data-join="${a.dataset.join}"]` : a.dataset.value ? `#how [data-value="${a.dataset.value}"]` : '')), typed = $('msg')?.value;
+    $('main').innerHTML = view === 'host' ? host() : guest(); if (typed && $('msg')) $('msg').value = typed;
+    $('home').hidden = !(view === 'guest' && open && by(ME).room >= 0);
+    if (keep) (document.querySelector(keep) || $('t')).focus({ preventScroll: true });
+  }
+  const shut = () => { open = false; closing = 0; at = -1; said = ''; asks.clear(); ALL.forEach((p) => { p.late = false; }); };
+  function back() { shut(); if (how === 'pick') ALL.forEach((p) => { p.room = -1; }); draw('#t'); ui.settle($('main')); ui.toast(`Everybody is back. ${ALL.length + 1} people in the call.`); }
+  function start() { open = true; left = mins * 60; closing = 0; if (how === 'pick') ALL.forEach((p) => { p.room = -1; }); draw('#t'); ui.settle($('main')); ui.say(`${n} rooms are open`); }
+  function put(id, r) { const p = by(id), was = p.room; if (was === r) return; p.room = r; draw(`[data-p="${id}"]`); ui.toast(r < 0 ? `${p.name} is ${open ? 'back in the main call' : 'not in a room'}` : `${p.name} ${open ? 'goes' : 'is'} ${open ? 'to' : 'in'} Room ${r + 1}`, { action: 'Undo', onAction() { p.room = was; draw(); } }); }
+  $('main').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || b.getAttribute('aria-disabled') === 'true') return;
+    if (b.id === 'open') start(); if (b.id === 'mix') { deal(); draw(); ui.say('Mixed again'); } if (b.id === 'more') { left += 120; draw(); ui.toast('2 minutes more for all rooms'); }
+    if (b.id === 'close') { closing = 30; draw('#keep'); ui.settle($('main')); ui.say('Rooms close in 30 seconds'); } if (b.id === 'keep') { closing = 0; if (left < 60) left = 60; draw('#close'); ui.settle($('main')); }
+    if (b.dataset.join) { const r = +b.dataset.join; at = at === r ? -1 : r; asks.delete(r); draw(); ui.say(at < 0 ? 'You are back in the main call' : `You are in Room ${r + 1}`); }
+    if (b.dataset.in) { by(ME).room = +b.dataset.in; draw('#t'); ui.settle($('main')); }
+    if (b.id === 'help') { const r = by(ME).room; asks.has(r) ? asks.delete(r) : asks.add(r); draw(); ui.say(asks.has(r) ? 'Nora was asked to come' : 'Request cancelled'); } });
+  $('main').addEventListener('submit', (e) => { e.preventDefault(); const t = $('msg').value.trim(); if (!t) return $('msg').focus(); said = t; ui.write($('msg'), ''); $('msg').focus(); ui.toast(`Sent to ${n} rooms: ${t}`); });
+  $('main').addEventListener('ui:change', (e) => { if (e.target.closest('#how')) { how = e.detail.value; if (how === 'auto') deal(); else if (how === 'pick') ALL.forEach((p) => { p.room = -1; }); draw(); } });
+  $('main').addEventListener('change', (e) => { if (e.target.id === 'min') mins = +e.target.value; });
+  $('main').addEventListener('input', (e) => { if (e.target.id !== 'num') return; const v = +e.target.value; if (!(v >= 2 && v <= 6) || v === n) return; n = v; if (how === 'auto') { round = 0; deal(); } else ALL.forEach((p) => { if (p.room >= n) p.room = -1; }); const f = document.activeElement?.dataset.uiStep; draw(f ? `[data-ui-step="${f}"]` : '#num'); });
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-p]'); if (!b) return; cur = b.dataset.p; const p = by(cur); $('move').innerHTML = `<div class="ui-menu__label">${esc(p.name)}</div>${[...Array(n).keys(), -1].filter((r) => r !== p.room).map((r) => `<button class="ui-menu__item" data-to="${r}"><span>${r < 0 ? (open ? 'Bring back to the main call' : 'Not in a room') : `Room ${r + 1}`}</span><span class="ui-menu__end">${r < 0 ? '' : inRoom(r).length}</span></button>`).join('')}`; }, true);
+  $('move').addEventListener('click', (e) => { const b = e.target.closest('[data-to]'); if (!b) return; ui.hide($('move')); put(cur, +b.dataset.to); });
+  /* Drag with the mouse; the menu does the same for keyboard and finger. */
+  const main = $('main'), over = (e) => e.target.closest('[data-r]'); main.addEventListener('dragstart', (e) => { cur = e.target.closest('[data-p]')?.dataset.p; e.dataTransfer?.setData('text/plain', cur || ''); }); main.addEventListener('dragover', (e) => { const r = over(e); if (!r) return; e.preventDefault(); main.querySelectorAll('.is-over').forEach((x) => x !== r && x.classList.remove('is-over')); r.classList.add('is-over'); }); main.addEventListener('drop', (e) => { const r = over(e); if (!r || !cur) return; e.preventDefault(); r.classList.remove('is-over'); put(cur, +r.dataset.r); }); main.addEventListener('dragend', () => main.querySelectorAll('.is-over').forEach((x) => x.classList.remove('is-over')));
+  $('home').onclick = () => { by(ME).room = -1; draw('#t'); }; $('leave').onclick = () => ui.toast('Leaving the call: not part of this demo');
+  $('see').addEventListener('ui:change', (e) => { view = e.detail.value; draw(); });
+  const as = (v) => { view = v; document.querySelectorAll('#see button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v)); };
+  deal(); draw();
+  document.addEventListener('ui:state', () => queueMicrotask(() => { const s = ui.state; if (s === 'default') return;
+    if (s === 'by-hand') { how = 'hand'; ALL.forEach((p, i) => { p.room = i < 4 ? i % 2 : -1; }); }
+    if (['rooms-open', 'closing', 'in-a-room'].includes(s)) { open = true; left = 462; asks.add(1); }
+    if (s === 'closing') { closing = 24; asks.clear(); }
+    if (s === 'in-a-room') { asks.clear(); said = 'Two minutes left. Please write down one result per room.'; left = 118; as('guest'); }
+    if (s === 'people-choose') { how = 'pick'; ALL.forEach((p, i) => { p.room = i % 4 === 3 ? -1 : i % 3; }); by(ME).room = -1; open = true; left = 584; as('guest'); }
+    draw(); }));
+  let t = 0; setInterval(() => { if (quick || hf.paused || !open) return; t++;
+    if (closing) { if (!--closing) return back(); } else if (mins) { if (--left <= 0) { closing = 30; return draw(); } }
+    document.querySelectorAll('[data-left]').forEach((x) => { x.textContent = clock(left); }); document.querySelectorAll('[data-close]').forEach((x) => { x.textContent = clock(closing); });
+    if (how === 'pick' && !closing && t % 3 === 0) { const p = inRoom(-1).find((x) => x.id !== ME); if (p) { let r = 0; for (let i = 1; i < n; i++) if (inRoom(i).length < inRoom(r).length) r = i; p.room = r; if (!document.querySelector('.ui-menu:popover-open')) draw(); } } }, 1000);
+})();
+</script>
+</body>
+</html>

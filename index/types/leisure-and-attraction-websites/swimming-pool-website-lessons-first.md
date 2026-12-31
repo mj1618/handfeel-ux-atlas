@@ -80,6 +80,6 @@ Ages in two columns, then as a strip on top. The level follows below the choices
 
 ## Also consider
 
-- [Language school website with level check](https://mj1618.github.io/handfeel-ux-atlas/index/types/class-and-studio-websites/language-school-level-check.md) in Yoga studio, music and language school websites: Pick the hardest sentence you understand. Your level and its courses appear beside it.
-- [Dance classes by age](https://mj1618.github.io/handfeel-ux-atlas/index/types/class-and-studio-websites/dance-classes-by-age.md) in Yoga studio, music and language school websites: Press an age. A chart shows which classes span it, and a list gives their times.
+- [Language school website with level check](https://mj1618.github.io/handfeel-ux-atlas/index/types/class-and-studio-websites/language-school-level-check.md) in Yoga studio, music, language and driving school websites: Pick the hardest sentence you understand. Your level and its courses appear beside it.
+- [Dance classes by age](https://mj1618.github.io/handfeel-ux-atlas/index/types/class-and-studio-websites/dance-classes-by-age.md) in Yoga studio, music, language and driving school websites: Press an age. A chart shows which classes span it, and a list gives their times.
 - [Service, staff, then time](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/what-who-when.md) in Booking pages and time slots: Choose the service, then the person, then a time that fits both.

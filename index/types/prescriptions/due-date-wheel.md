@@ -3,7 +3,7 @@
 
 Type a date or turn the wheel; it shows the due date, the week today and the scan dates.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clinics, midwives and health websites, as one page or inside a record.

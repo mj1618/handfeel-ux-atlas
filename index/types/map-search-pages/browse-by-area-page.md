@@ -3,7 +3,7 @@
 
 Choose an area first: each has a sentence, usual rent and travel time to the centre.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: People new to a city or region, and visitors who arrive from a web search for an area
@@ -83,7 +83,8 @@ One column: title, still map of 270 px that only reacts to taps, key, cards. The
 - [Category directory](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages/category-directory.md) in Directory pages: Shows every category with its count. Pick one to see the entries.
 - [Split map and list](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages/split-map-and-list.md): List on the left, map on the right. Point at a home and its pin lights up.
 - [Travel-time search](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages/travel-time-search.md): Say where you need to be and how fast. The map shows every place that works.
-- Alternative to [Local area expert](https://mj1618.github.io/handfeel-ux-atlas/index/types/estate-agent-websites/local-area-expert.md) in Estate agent websites: A map of the areas with typical prices. Each has a page: what it is like, homes, sales, the agent.
+- Alternative to [Local area expert](https://mj1618.github.io/handfeel-ux-atlas/index/types/estate-agent-websites/local-area-expert.md) in Estate agent, new building and rental manager websites: A map of the areas with typical prices. Each has a page: what it is like, homes, sales, the agent.
+- Alternative to [Homes in the area of a school](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages/homes-near-a-school.md): Pick a school. The map draws its area, and the list has only homes inside it.
 
 ## Tested by agents, not by people
 

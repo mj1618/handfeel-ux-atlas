@@ -3,7 +3,7 @@
 
 One row per person, one column per kind of work; press a number to see the calls behind it.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/attendance.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/attendance.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sales or service teams that log calls, texts, emails, visits and meetings, looked at once a week.
@@ -80,3 +80,4 @@ Each person is a block: name, then six numbers with their words in two rows of t
 
 - [Activity against a goal](https://mj1618.github.io/handfeel-ux-atlas/index/types/attendance/activity-against-goal.md): A bar per person with a line where it should be today; whoever is furthest behind is on top.
 - [Sales targets](https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-targets.md): See how far each person is from the target and what is missing
+- Alternative to [Who is working on what right now](https://mj1618.github.io/handfeel-ux-atlas/index/types/attendance/who-does-what-now.md): What each person is doing at this moment and since when; free or stuck people are on top.

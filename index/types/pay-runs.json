@@ -3,7 +3,7 @@
  "name": "Pay runs and payslips",
  "section": "people-hr",
  "job": "Pay everybody the right amount on time, and explain each amount.",
- "summary": "Payroll overview, payroll table, changes review, guided pay run, payslip, pay correction and staff preview.",
+ "summary": "Payroll overview, payroll table, changes review, guided pay run, payslip, correction, staff preview and contractors.",
  "usefulness": 48,
  "aka": [
   "payroll",
@@ -23,7 +23,14 @@
   "payroll report",
   "payroll overview",
   "payroll home",
-  "payroll cost by month"
+  "payroll cost by month",
+  "contractor payments",
+  "freelancer portal",
+  "pay contractors",
+  "contractor invoices",
+  "contractor onboarding",
+  "self-billing",
+  "contractor compliance"
  ],
  "tags": [
   "payroll",
@@ -34,7 +41,10 @@
   "compare",
   "deadline",
   "dashboard",
-  "report"
+  "report",
+  "contractors",
+  "invoice",
+  "papers"
  ],
  "decide": [
   {
@@ -76,6 +86,11 @@
    "if": "People open payroll and ask: when is the next pay, is it ready, what did we spend?",
    "use": "next-run-and-year-so-far",
    "because": "It answers the three in that order and leads into the pay run. It does not replace the review."
+  },
+  {
+   "if": "You pay freelancers or contractors, not only employees",
+   "use": "contractors-by-invoice",
+   "because": "Papers, contract and approved hours meet in one invoice, and a missing paper stops only the payment."
   }
  ],
  "compare": {
@@ -143,6 +158,14 @@
     "Naming what is missing",
     "Any: it shows sums",
     "Good: next pay comes first"
+   ],
+   "contractors-by-invoice": [
+    "Each contractor, then payroll",
+    "Papers, hours and the invoice",
+    "When hours are approved",
+    "The contractor reads the invoice",
+    "Any: each confirms their own",
+    "Good: invoice comes first"
    ]
   }
  },
@@ -188,7 +211,9 @@
   "people-directories",
   "dashboards",
   "stat-tiles",
-  "tax-returns"
+  "tax-returns",
+  "uploads",
+  "signature-fields"
  ],
  "sources": [
   {
@@ -309,6 +334,22 @@
    "url": "https://www.odoo.com/documentation/18.0/applications/hr/payroll.html",
    "publisher": "Odoo",
    "howUsed": "Warnings, pay runs and cost on the first page of payroll.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Payment holds and compliance documents",
+   "url": "https://docs.oracle.com/cd/E97085_01/TPMhelp/en/North_America/10330998.htm",
+   "publisher": "Oracle Textura",
+   "howUsed": "A missing compliance document holds the payment; it is released once the documents are approved.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Deel payroll setup",
+   "url": "https://support.hubstaff.com/deel-payroll-setup/",
+   "publisher": "Hubstaff",
+   "howUsed": "Approved hours become lines of the contractor’s invoice; late ones go on the next open invoice.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -437,7 +478,12 @@
     "hr",
     "accounting"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "pay-runs/contractors-by-invoice",
+     "as": "alternative"
+    }
+   ],
    "path": "web/people-hr/pay-runs/pay-run-table.html",
    "preview": "web/people-hr/pay-runs/previews/pay-run-table.jpg",
    "previewSize": [
@@ -717,11 +763,11 @@
      "as": "alternative"
     },
     {
-     "ref": "offboarding/final-pay-calculation",
+     "ref": "pay-runs/contractors-by-invoice",
      "as": "alternative"
     },
     {
-     "ref": "payroll-tax/tax-form-with-next-pay",
+     "ref": "offboarding/final-pay-calculation",
      "as": "alternative"
     }
    ],
@@ -837,7 +883,12 @@
     "hr",
     "accounting"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "pay-runs/contractors-by-invoice",
+     "as": "alternative"
+    }
+   ],
    "path": "web/people-hr/pay-runs/next-run-and-year-so-far.html",
    "preview": "web/people-hr/pay-runs/previews/next-run-and-year-so-far.jpg",
    "previewSize": [
@@ -1080,6 +1131,10 @@
    ],
    "linkedFrom": [
     {
+     "ref": "leave/change-or-cancel-approved-leave",
+     "as": "alternative"
+    },
+    {
      "ref": "offboarding/final-pay-calculation",
      "as": "alternative"
     }
@@ -1091,6 +1146,129 @@
     769
    ],
    "previewPhone": "web/people-hr/pay-runs/previews/pay-correction-phone.jpg"
+  },
+  {
+   "id": "contractors-by-invoice",
+   "name": "Contractors paid by invoice",
+   "usefulness": 36,
+   "idea": "The invoice is written from approved hours. The contractor confirms it, and it is paid once all papers are there.",
+   "bestFor": "Paying freelancers for hours or fixed sums, with papers that have to be valid.",
+   "avoidWhen": "The people are employees, or each contractor sends an invoice of their own that only has to be paid.",
+   "tradeoffs": {
+    "gains": [
+     "No typing of invoices, and no invoice that differs from the hours",
+     "A missing paper is seen weeks before payday, by the one who can send it",
+     "Payroll sees in one list who can be paid"
+    ],
+    "costs": [
+     "Hours need somebody who approves them in time",
+     "The contractor has to come in and confirm",
+     "Papers differ from country to country and have to be set up"
+    ]
+   },
+   "seenIn": [
+    "Deel",
+    "Hubstaff",
+    "Oracle Textura"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Heading that says what is missing or ready",
+     "Papers: contract, tax form, insurance, bank details, each with a state and a date",
+     "Approved hours by week, with hours that nobody has approved yet set apart",
+     "The invoice as it will be sent: number, lines, sum",
+     "Confirm, and “Something is wrong”",
+     "Payroll’s side: a row per contractor with papers, hours, invoice, amount and what holds it",
+     "One button that pays all that are ready, with their number and sum"
+    ],
+    "flow": [
+     "The contractor hands in the papers once",
+     "Approved hours become lines of the invoice by themselves",
+     "The contractor reads it and confirms, or says what is wrong",
+     "If a paper has run out, the invoice is confirmed but the payment is held",
+     "The new paper is checked and the payment goes with the next run"
+    ],
+    "behaviour": [
+     "A missing or expired paper holds the payment, not the work and not the invoice",
+     "Hours that are not approved stay off the invoice. They can be asked for with one press, and go on the next one if they come late",
+     "A confirmed invoice does not change. A correction is a new one that names the old",
+     "A paper that will run out soon is asked for early",
+     "Payroll cannot pay a held row by accident: the sum on the button leaves it out",
+     "Bank details that were just changed are checked before money goes there"
+    ],
+    "states": [
+     "First time: papers to hand in, no invoice yet",
+     "Paper missing: which one, since when, and a place to send it",
+     "Being checked: the file is here, a person looks at it",
+     "All papers valid: only Confirm is left",
+     "Confirmed but held: until which paper",
+     "Confirmed: the day the money comes"
+    ],
+    "keyboard": [
+     "Tab: papers, hours, invoice, Confirm",
+     "Enter or Space: open, send, confirm",
+     "Escape: close “Something is wrong”, the text stays"
+    ],
+    "phone": "The invoice with its button comes first, then papers and hours. In payroll’s list each row becomes a card with the amount beside the name.",
+    "a11y": [
+     "States are words with a sign, never only a colour",
+     "After a file was sent the new state is read out",
+     "The invoice is text with headings and a table, not a picture"
+    ],
+    "copy": [
+     "“Your insurance paper ended on 30 November”, not “Non-compliant”",
+     "Say what is held and what is not: “The invoice counts. The money waits for the paper.”",
+     "“Pay 2 invoices, $5,355.00”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "email",
+     "ref": "",
+     "how": "“Your invoice for December is ready” with the sum and a link to confirm"
+    },
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Photograph the new certificate and confirm in the same visit"
+    },
+    {
+     "formFactor": "chat",
+     "ref": "",
+     "how": "A message says which paper runs out next month and takes the file as an answer"
+    }
+   ],
+   "alternatives": [
+    "pay-run-table",
+    "next-run-and-year-so-far",
+    "explained-payslip",
+    "time-tracking/only-the-odd-ones"
+   ],
+   "states": [
+    "default",
+    "being-checked",
+    "all-papers",
+    "confirmed-on-hold",
+    "confirmed",
+    "first-time",
+    "what-payroll-sees"
+   ],
+   "height": 900,
+   "width": "full",
+   "apps": [
+    "hr",
+    "accounting",
+    "projects"
+   ],
+   "linkedFrom": [],
+   "path": "web/people-hr/pay-runs/contractors-by-invoice.html",
+   "preview": "web/people-hr/pay-runs/previews/contractors-by-invoice.jpg",
+   "previewSize": [
+    1020,
+    765
+   ],
+   "previewPhone": "web/people-hr/pay-runs/previews/contractors-by-invoice-phone.jpg"
   },
   {
    "id": "pay-preview-before-payday",

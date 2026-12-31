@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Floating bubble you can drag</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* The phone: fills a real phone; on a larger screen it is a phone in the middle */
+body { background: var(--bg); overflow: hidden; }
+.phone { --safe-b: env(safe-area-inset-bottom, 0px); --h-sm: 36px; --h-md: 40px; --h-lg: 44px; --h-xl: 48px; position: relative; display: flex; flex-direction: column; overflow: hidden; width: 100%; height: 100dvh; background: var(--surface); }
+.beside, .clock, .homeline { display: none; }
+@media (min-width: 640px) and (min-height: 500px) { body { overflow: auto; }
+  .stage { min-height: 100dvh; display: flex; align-items: center; justify-content: center; gap: clamp(40px, 6vw, 88px); padding: 24px; }
+  .phone { --safe-b: 22px; flex: none; width: 390px; height: min(780px, calc(100dvh - 48px)); border-radius: 40px; outline: 9px solid var(--strong); box-shadow: 0 24px 60px -12px var(--scrim); }
+  .clock { display: flex; justify-content: space-between; align-items: center; flex: none; height: 38px; padding: 6px 28px 0; font-size: var(--fs-13); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .clock svg { width: 24px; height: 12px; }
+  .homeline { display: block; position: absolute; z-index: 40; left: 50%; bottom: 7px; width: 128px; height: 4px; margin-left: -64px; border-radius: 2px; background: var(--text); pointer-events: none; } }
+.phone .ui-input { font-size: 16px; } .phone h1:focus, .phone h2:focus { outline: none; }
+.top { flex: none; position: relative; z-index: 3; display: flex; align-items: center; gap: var(--sp-2); min-height: 56px; padding: 0 var(--sp-3) 0 var(--sp-4); background: var(--surface); border-bottom: 1px solid transparent; } .top.is-stuck { border-color: var(--line); }
+.top h1 { flex: 1; min-width: 0; margin: 0; font-size: 22px; line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .top .back { display: inline-flex; align-items: center; gap: 2px; min-height: 44px; margin-left: -12px; padding: 0 10px 0 4px; border: 0; background: none; color: var(--accent); font-size: 16px; font-weight: var(--fw-medium); cursor: pointer; border-radius: var(--r-md); } .top .grow { flex: 1; }
+.main { flex: 1; min-height: 0; position: relative; display: flex; flex-direction: column; } .view { flex: 1; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: none; padding-bottom: calc(var(--clear, 24px) + var(--foot-safe, var(--safe-b))); } .view::-webkit-scrollbar { display: none; } .view:focus-visible { outline-offset: -3px; }
+.rows { list-style: none; margin: 0; padding: 0; } .rows li + li { border-top: 1px solid var(--line); }
+.row { display: flex; align-items: center; gap: var(--sp-3); width: 100%; min-height: 64px; padding: 8px var(--sp-4); border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } @media (hover: hover) { button.row:hover { background: var(--wash-1); } } button.row:active { background: var(--wash-2); } .row:focus-visible { outline-offset: -2px; } .row > span:first-child { flex: 1; min-width: 0; } .row b { display: block; font-weight: var(--fw-medium); font-size: 15px; line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .row small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .row > span:last-child { flex: none; display: grid; justify-items: end; font-variant-numeric: tabular-nums; } .row .due { color: var(--warn); } div.row { cursor: default; }
+.day { margin: 0; padding: var(--sp-3) var(--sp-4) var(--sp-1); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-strong); color: var(--text-muted); }
+.doc { padding: var(--sp-2) var(--sp-4) 0; display: grid; gap: var(--sp-5); } .doc h1 { margin: 0; font-size: 24px; line-height: 30px; font-weight: var(--fw-strong); letter-spacing: -.01em; overflow-wrap: anywhere; } .doc p { margin: 4px 0 0; color: var(--text-muted); } .lines { margin: 0; } .lines > div { display: flex; justify-content: space-between; gap: var(--sp-4); padding: 12px 0; border-bottom: 1px solid var(--line); } .lines dd { margin: 0; font-variant-numeric: tabular-nums; white-space: nowrap; } .lines .all { font-weight: var(--fw-strong); font-size: 16px; }
+.none { display: grid; justify-items: center; text-align: center; padding: var(--sp-12) var(--sp-6); } .none svg { width: 160px; height: 120px; } .none h2 { margin: var(--sp-3) 0 4px; font-size: var(--fs-16); line-height: 24px; } .none p { margin: 0; color: var(--text-muted); max-width: 30ch; } .read { margin: 0 var(--sp-4) var(--sp-2); padding: 12px 14px; border-radius: var(--r-md); background: var(--surface-2); line-height: 20px; }
+.scrim { position: absolute; inset: 0; z-index: 20; background: var(--scrim); }
+.sheet { position: absolute; z-index: 21; left: 0; right: 0; bottom: 0; max-height: calc(100% - 24px); overflow: auto; padding: var(--sp-4) var(--sp-4) calc(var(--sp-4) + var(--safe-b)); border-radius: 16px 16px 0 0; background: var(--surface-float); box-shadow: var(--shadow); } .sheet header { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--sp-3); } .sheet h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; } .sheet header .ui-btn { width: 44px; height: 44px; margin-right: -8px; } .sheet form { display: grid; gap: var(--sp-4); } .sheet form .ui-btn { height: 48px; font-size: 16px; }
+.snack { position: absolute; z-index: 15; left: 12px; right: 12px; bottom: calc(var(--under, var(--safe-b)) + 12px); display: flex; align-items: center; gap: var(--sp-2); min-height: 48px; padding: 2px 6px 2px 16px; border-radius: var(--r-lg); background: var(--strong); color: var(--on-strong); box-shadow: var(--shadow); } .snack p { flex: 1; margin: 0; } .snack button { min-height: 44px; padding: 0 12px; border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-strong); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; } .snack button:focus-visible { outline-color: currentColor; }
+@media (prefers-reduced-motion: no-preference) { .sheet { animation: up 220ms var(--ease-out); } .scrim { animation: fade 160ms; } @keyframes up { from { translate: 0 60px; opacity: 0; } } @keyframes fade { from { opacity: 0; } } }
+.pay { height: 48px !important; font-size: 16px; }
+/* Usual forms, beside the phone */
+@media (min-width: 1080px) and (min-height: 500px) { .beside { display: block; width: 520px; } .beside h2 { margin: 0 0 var(--sp-4); font-size: var(--fs-16); line-height: 24px; } .forms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5) var(--sp-5); } .forms figure { margin: 0; min-width: 0; } .forms figcaption { margin-top: 6px; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } }
+.crop { position: relative; height: 172px; overflow: hidden; border: 1px solid var(--line-press); border-radius: 18px; background: var(--surface); } .crop.is-foot { border-top-style: dashed; border-radius: 0 0 18px 18px; } .crop.is-head { border-bottom-style: dashed; border-radius: 18px 18px 0 0; } .crop > * { pointer-events: none; }
+.crop .bones { padding: 6px 14px; } .crop .bones i { display: flex; justify-content: space-between; align-items: center; height: 40px; border-bottom: 1px solid var(--line); } .crop .bones i::before, .crop .bones i::after { content: ""; width: 46%; height: 8px; border-radius: 4px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); } .crop .bones i::after { width: 16%; } .crop .bones i:nth-child(even)::before { width: 58%; }
+
+/* This option */
+.bub { position: absolute; z-index: 16; left: 0; top: 0; display: grid; place-items: center; width: 56px; height: 56px; padding: 0; border: 0; border-radius: 50%; background: var(--primary); color: var(--on-primary); box-shadow: 0 6px 18px -4px var(--scrim), var(--shadow); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; } .bub[hidden] { display: none; } .bub .ui-icon { width: 24px; height: 24px; pointer-events: none; }
+.bub.glides { transition: translate 240ms var(--ease-spring, var(--ease-out)), scale var(--dur-2); } .bub:hover { background: color-mix(in oklab, var(--primary) 90%, var(--text)); } .bub:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; } .bub.held { cursor: grabbing; scale: 1.08; } .bub.in { scale: .8; }
+.tip { position: absolute; z-index: 15; left: 0; top: 0; width: max-content; padding: 8px 12px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); font-size: var(--fs-13); line-height: 18px; pointer-events: none; } .tip::after { content: ""; position: absolute; right: -5px; top: 12px; width: 10px; height: 10px; background: inherit; rotate: 45deg; }
+.bin { position: absolute; z-index: 14; left: 0; right: 0; bottom: 0; display: grid; justify-items: center; gap: 6px; padding: 48px 0 calc(20px + var(--safe-b)); background: linear-gradient(transparent, var(--surface) 45%); color: var(--text); font-size: var(--fs-13); font-weight: var(--fw-medium); pointer-events: none; } .bin i, .bin b { display: grid; place-items: center; width: 64px; height: 64px; border: 2px solid var(--text); border-radius: 50%; background: var(--surface); } .bin.is-over b { background: var(--strong); color: var(--on-strong); }
+.top .ui-btn--icon { width: 44px; height: 44px; margin-right: -4px; } .top.has-both { gap: 0; }
+.crop .bub { position: absolute; left: auto; } .crop .bub.is-l { left: 12px; } .crop .bub.is-r { right: 12px; } .crop .bin { padding: 24px 0 10px; } .crop .bin b { width: 48px; height: 48px; } .crop .bub { cursor: default; }
+.shake { margin-top: var(--sp-5); display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); } .shake p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); }
+@media (prefers-reduced-motion: no-preference) { .phone.shakes { animation: sh 420ms; } @keyframes sh { 20%, 60% { transform: translateX(-9px); } 40%, 80% { transform: translateX(9px); } } }
+@media (prefers-reduced-motion: reduce) { .bub.glides { transition: none; } }
+</style>
+</head>
+<body>
+<div class="stage">
+  <main class="phone" id="phone" aria-label="Orders">
+    <div class="clock" aria-hidden="true"><span>11:20</span><svg viewBox="0 0 24 12" fill="none" stroke="currentColor"><rect x=".5" y="1" width="20" height="10" rx="3"/><rect x="2.5" y="3" width="13" height="6" rx="1.5" fill="currentColor" stroke="none"/><path d="M22.5 4.5v3"/></svg></div>
+    <header class="top" id="top"></header>
+    <div class="main" id="main"><button class="bub" id="bub" type="button" data-new hidden aria-label="New order" aria-describedby="how"><i data-ui-icon="plus"></i></button><span id="how" class="ui-sr">Drag it to either side. Arrow keys move it, Delete puts it away.</span><div class="view" id="view" tabindex="-1"></div></div>
+    <span class="homeline"></span>
+  </main>
+  <aside class="beside" aria-label="Usual forms"><h2>Usual forms</h2><div class="forms" id="forms"></div><div class="shake" id="shake" hidden><button class="ui-btn" type="button" id="shaker">Shake the phone</button><p>Brings the button back, as shaking a real phone does.</p></div></aside>
+</div>
+<div class="ui-menu" id="place" popover aria-label="Floating button"></div>
+<script>
+(() => {
+  /* Orders of an invented wholesaler, the same in every option */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, I = ui.icon, money = (n) => ui.money(n);
+  const TODAY = 'Today', SUN = 'Yesterday', SAT = 'Saturday';
+  let orders = [[4182, 'Marguerite Osei', TODAY, 212.5, 0], [4181, 'Tomasz Wren', TODAY, 52.2, 1], [4180, 'Harbour & Finch Catering Supplies', TODAY, 1286.9, 0], [4179, 'Haruto Bell', TODAY, 54, 1], [4178, 'Anna Reid', TODAY, 161, 1], [4177, 'Sunniva Hart', SUN, 35.5, 1], [4176, 'Northgate Primary School', SUN, 640, 0], [4175, 'Daniel Okafor', SUN, 98.4, 1], [4174, 'Leila Farouk', SUN, 27.95, 1], [4173, 'Corner Street Bakery', SAT, 318.75, 1], [4172, 'Peter Lindqvist', SAT, 74, 1], [4171, 'Mei Tanaka', SAT, 449, 1], [4170, 'Oakfield Dental', SAT, 182.6, 1], [4169, 'Ruth Adeyemi', SAT, 63.3, 1]].map(([id, who, day, total, paid]) => ({ id, who, day, total, paid }));
+  if (ui.state === 'empty') orders = [];
+  const reader = ui.state === 'no-permission';
+  let screen = { at: 'list' }, keep = 0, from = null;
+  const view = $('#view'), top = $('#top'), main = $('#main'), phone = $('#phone');
+  const line = (o) => '<li><button class="row" type="button" data-order="' + o.id + '"><span><b>' + esc(o.who) + '</b><small>Order ' + o.id + '</small></span><span>' + money(o.total) + '<small' + (o.paid ? '' : ' class="due"') + '>' + (o.paid ? 'Paid' : 'To pay') + '</small></span></button></li>';
+  const list = () => orders.length ? [...new Set(orders.map((o) => o.day))].map((d) => '<h2 class="day">' + d + '</h2><ul class="rows">' + orders.filter((o) => o.day === d).map(line).join('') + '</ul>').join('') : '<div class="none">' + ui.art('box') + '<h2 tabindex="-1">No orders yet</h2><p>Press New order to add the first one.</p></div>';
+  const note = () => reader ? '<p class="read">You can look at orders. Ask an owner if you need to add them.</p>' : '';
+  const order = (o, pay) => '<div class="doc"><div><h1 tabindex="-1">' + esc(o.who) + '</h1><p>Order ' + o.id + ', ' + o.day.toLowerCase() + '. ' + (o.paid ? 'Paid.' : 'Not paid yet.') + '</p></div>' + (pay || '') + '<dl class="lines"><div><dt>Goods</dt><dd>' + money(o.total / 1.1) + '</dd></div><div><dt>Tax</dt><dd>' + money(o.total - o.total / 1.1) + '</dd></div><div class="all"><dt>Total</dt><dd>' + money(o.total) + '</dd></div><div><dt>Delivery</dt><dd>Tuesday</dd></div><div><dt>Payment terms</dt><dd>14 days</dd></div></dl></div>';
+  const PAY = (k = '') => '<button class="ui-btn ui-btn--primary ' + k + '" type="button" data-pay>Take payment</button>';
+  const cur = () => orders.find((o) => o.id === screen.id);
+  const head = (o) => o ? '<button class="back" type="button" data-back>' + I('chevron-left') + 'Orders</button><span class="grow"></span>' : '<h1 tabindex="-1">Orders</h1>';
+  function draw() { const o = screen.at === 'order' && cur(); option.draw(o); top.classList.toggle('is-stuck', view.scrollTop > 2); }
+  const open = (id) => { keep = view.scrollTop; screen = { at: 'order', id }; draw(); view.scrollTop = 0; option.scrolled?.(); $('.doc h1')?.focus({ preventScroll: true }); };
+  const back = () => { const id = screen.id; screen = { at: 'list' }; draw(); view.scrollTop = keep; option.scrolled?.(); $('[data-order="' + id + '"]')?.focus({ preventScroll: true }); };
+  let snackT; const snack = (t, undo) => { $('.snack')?.remove(); main.insertAdjacentHTML('beforeend', '<div class="snack" role="status"><p>' + esc(t) + '</p>' + (undo ? '<button type="button">Undo</button>' : '') + '</div>'); const s = $('.snack'); if (undo) $('button', s).onclick = () => { s.remove(); undo(); const f = $('.doc h1') || $('h1', top); f?.focus({ preventScroll: true }); }; clearTimeout(snackT); snackT = setTimeout(() => s.remove(), 8000); };
+  const FORMS = { order: ['New order', 'Customer', 'Total', 'Create order'], customer: ['New customer', 'Name', 'Email', 'Add customer'], invoice: ['New invoice', 'Customer', 'Amount', 'Create invoice'] };
+  const shut = (focus = true) => { $('.sheet')?.remove(); $('.scrim')?.remove(); main.inert = false; top.inert = false; if (focus) (from?.isConnected ? from : $('[data-new]') || $('h1', top))?.focus({ preventScroll: true }); };
+  function create(kind = 'order', by) { if ($('.sheet')) return; from = by || document.activeElement; $('.snack')?.remove(); const f = FORMS[kind], sum = kind !== 'customer'; main.inert = true; top.inert = true;
+    phone.insertAdjacentHTML('beforeend', '<div class="scrim"></div><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sh"><header><h2 id="sh">' + f[0] + '</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-shut aria-label="Close">' + I('x') + '</button></header><form novalidate><div class="ui-field"><label class="ui-label" for="n1">' + f[1] + '</label><input class="ui-input" id="n1" autocomplete="off" aria-describedby="n1e"><p class="ui-error" id="n1e" hidden>' + I('alert', 'sm') + '<span>Enter ' + (kind === 'customer' ? 'a name' : 'a customer') + '</span></p></div><div class="ui-field"><label class="ui-label" for="n2">' + f[2] + '</label>' + (sum ? '<div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="n2" inputmode="decimal" autocomplete="off" aria-describedby="n2e"></div>' : '<input class="ui-input" id="n2" type="email" autocomplete="off" aria-describedby="n2e">') + '<p class="ui-error" id="n2e" hidden>' + I('alert', 'sm') + '<span>' + (sum ? 'Enter an amount, such as 120.50' : 'Enter a whole email address') + '</span></p></div><button class="ui-btn ui-btn--primary ui-btn--block">' + f[3] + '</button></form></div>');
+    const sheet = $('.sheet'); ui.settle(sheet); $('#n1').focus({ preventScroll: true }); $('.scrim').onclick = () => shut(); $('[data-shut]').onclick = () => shut();
+    const ok = (id) => { const v = $('#' + id).value.trim(); return id === 'n1' ? !!v : sum ? +v.replace(/[$, ]/g, '') > 0 : /^\S+@\S+\.\S+$/.test(v); }, mark = (id) => { const g = ok(id); $('#' + id + 'e').hidden = g; g ? $('#' + id).removeAttribute('aria-invalid') : $('#' + id).setAttribute('aria-invalid', 'true'); return g; };
+    sheet.addEventListener('input', (e) => { if (e.target.getAttribute('aria-invalid') && ok(e.target.id)) mark(e.target.id); });
+    sheet.addEventListener('submit', (e) => { e.preventDefault(); const bad = ['n1', 'n2'].filter((x) => !mark(x)); if (bad.length) return $('#' + bad[0]).focus(); const who = $('#n1').value.trim(), v = +$('#n2').value.replace(/[$, ]/g, ''); shut(false);
+      if (kind !== 'order') { shut(); return snack(who + (kind === 'customer' ? ' is added' : ': invoice for ' + money(v) + ' created')); }
+      const id = Math.max(4168, ...orders.map((o) => o.id)) + 1; orders.unshift({ id, who, day: TODAY, total: v, paid: 0 }); screen = { at: 'list' }; option.home?.(); draw(); view.scrollTop = 0; option.scrolled?.(); $('[data-order="' + id + '"]')?.focus({ preventScroll: true }); snack('Order ' + id + ' created', () => { orders = orders.filter((o) => o.id !== id); screen = { at: 'list' }; draw(); }); }); }
+  phone.addEventListener('click', (e) => { const t = e.target.closest('[data-order], [data-back], [data-new], [data-pay]'); if (!t || t.closest('.sheet')) return; if (t.dataset.order) return open(+t.dataset.order); if ('back' in t.dataset) return back(); if ('new' in t.dataset) return create(t.dataset.new || 'order', t);
+    const o = cur(); o.paid = 1; draw(); $('.doc h1').focus({ preventScroll: true }); snack(money(o.total) + ' recorded as paid', () => { o.paid = 0; draw(); }); });
+  phone.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if ($('.sheet')) { e.stopPropagation(); shut(); } else if (!option.escape?.() && screen.at === 'order') back(); } if (e.key === 'Tab' && $('.sheet')) { const f = $$('.sheet :is(button, input)'), i = f.indexOf(document.activeElement); if (e.shiftKey ? i <= 0 : i === f.length - 1) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); } } });
+  view.addEventListener('scroll', () => { top.classList.toggle('is-stuck', view.scrollTop > 2); option.scrolled?.(); }, { passive: true });
+  const crop = (cap, html, k = 'is-foot') => '<figure><div class="crop ' + k + '" inert>' + html + '</div><figcaption>' + cap + '</figcaption></figure>', bones = (n = 4) => '<div class="bones">' + '<i></i>'.repeat(n) + '</div>';
+  const start = () => { draw(); if (ui.state === 'order') open(4180); if (ui.state === 'scrolled') view.scrollTop = 260; if (ui.state === 'end') view.scrollTop = 9999; if (ui.state === 'form') create('order', $('[data-new]')); };
+
+  /* Where the bubble rests: one side and a height. It is the same on every screen. */
+  const bub = $('#bub'), SIZE = 56, GAP = 10, spot = { side: 'right', y: .74 }, away = { is: false };
+  let drag = null, dropped = 0, bin = null;
+  const room = () => ({ w: main.clientWidth, h: main.clientHeight, safe: parseFloat(getComputedStyle(phone).getPropertyValue('--safe-b')) || 0 });
+  const rest = () => { const r = room(), low = r.h - SIZE - r.safe - GAP; let y = GAP + spot.y * (low - GAP); const s = $('.snack'); if (s && y + SIZE > s.offsetTop - 8) y = s.offsetTop - SIZE - 12; return [spot.side === 'left' ? GAP : r.w - SIZE - GAP, y]; };
+  const put = ([x, y], glide) => { bub.classList.toggle('glides', !!glide); bub.style.translate = x + 'px ' + y + 'px'; };
+  const settle = (glide = true) => put(rest(), glide);
+  const sideWords = () => 'New order button, ' + spot.side + ' side';
+  function show(is, say) { away.is = !is; bub.hidden = !is || reader; $('#shake').hidden = is || reader; phone.style.setProperty('--clear', bub.hidden ? '24px' : '88px'); phone.style.setProperty('--under', 'var(--safe-b)'); head2(); if (is) settle(false); if (say) ui.say(say); }
+  /* Put away, the action moves into the top bar. It is never lost. */
+  const head2 = () => { $$('[data-own]', top).forEach((x) => x.remove()); if (reader) return; top.classList.toggle('has-both', away.is); top.insertAdjacentHTML('beforeend', (away.is ? '<button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-own data-new aria-label="New order">' + I('plus') + '</button>' : '') + '<button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-own data-ui-menu="place" data-ui-align="end" aria-label="Where the New order button stands">' + I('more') + '</button>'); };
+  const hide = () => { show(false); snack('Button put away. New order is at the top.', () => { show(true, 'The button is back'); bub.focus({ preventScroll: true }); }); $('[data-new]', top).focus({ preventScroll: true }); };
+  const back2 = (why) => { $('.snack')?.remove(); show(true, 'The button is back'); if (why) bub.focus({ preventScroll: true }); };
+  const overBin = (x, y) => { if (!bin) return false; const b = $('b', bin).getBoundingClientRect(); return Math.hypot(x - b.left - 32, y - b.top - 32) < 62; };
+  /* Under 6 px it is a press. Beyond, it follows the finger, and the target comes up at the bottom. */
+  bub.addEventListener('pointerdown', (e) => { if (e.button) return; const [x, y] = rest(); drag = { x0: e.clientX, y0: e.clientY, x, y, id: e.pointerId, far: false }; bub.setPointerCapture(e.pointerId); });
+  bub.addEventListener('pointermove', (e) => { if (!drag || e.pointerId !== drag.id) return; const dx = e.clientX - drag.x0, dy = e.clientY - drag.y0; if (!drag.far && Math.hypot(dx, dy) < 6) return;
+    if (!drag.far) { drag.far = true; $('.snack')?.remove(); bub.classList.add('held'); main.insertAdjacentHTML('beforeend', '<div class="bin"><b>' + I('x') + '</b><span>Put away</span></div>'); bin = $('.bin', main); }
+    const r = room(), over = overBin(e.clientX, e.clientY), m = main.getBoundingClientRect(); if (over !== drag.over) { drag.over = over; bin.classList.toggle('is-over', over); bub.classList.toggle('in', over); if (over) navigator.vibrate?.(8); }
+    if (over) { const b = $('b', bin).getBoundingClientRect(); return put([b.left - m.left + 4, b.top - m.top + 4], true); }
+    drag.at = [Math.max(0, Math.min(r.w - SIZE, drag.x + dx)), Math.max(0, Math.min(r.h - SIZE, drag.y + dy))]; put(drag.at); });
+  const drop = (e, ok) => { if (!drag) return; const d = drag; drag = null; bub.classList.remove('held', 'in'); bin?.remove(); bin = null; if (!d.far) return; dropped = performance.now(); if (!ok) return settle(); if (d.over) return hide();
+    const r = room(), low = r.h - SIZE - r.safe - GAP; spot.side = d.at[0] + SIZE / 2 < r.w / 2 ? 'left' : 'right'; spot.y = Math.max(0, Math.min(1, (d.at[1] - GAP) / (low - GAP))); settle(); ui.say(sideWords()); };
+  bub.addEventListener('pointerup', (e) => drop(e, true)); bub.addEventListener('pointercancel', (e) => drop(e, false));
+  /* The end of a drag is not a press */
+  bub.addEventListener('click', (e) => { if (performance.now() - dropped < 300 && e.detail) { e.stopPropagation(); e.preventDefault(); } });
+  bub.addEventListener('keydown', (e) => { const k = e.key; if (k === 'ArrowLeft' || k === 'ArrowRight') spot.side = k === 'ArrowLeft' ? 'left' : 'right'; else if (k === 'ArrowUp' || k === 'ArrowDown') spot.y = Math.max(0, Math.min(1, spot.y + (k === 'ArrowUp' ? -.1 : .1))); else if (k === 'Delete' || k === 'Backspace') { e.preventDefault(); return hide(); } else return; e.preventDefault(); settle(); ui.say(sideWords()); });
+  /* The same without dragging */
+  const menu = $('#place'), items = () => away.is ? [['back', 'Show the floating button', 'undo']] : [['left', 'Button on the left', spot.side === 'left' ? 'check' : ''], ['right', 'Button on the right', spot.side === 'right' ? 'check' : ''], ['away', 'Put the button away', 'x']];
+  menu.addEventListener('beforetoggle', (e) => { if (e.newState === 'open') menu.innerHTML = items().map(([k, w, i]) => '<button class="ui-menu__item" data-k="' + k + '">' + (i ? I(i) : '<span style="width:20px"></span>') + '<span>' + w + '</span></button>').join(''); });
+  menu.addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (!b) return; ui.hide(menu); const k = b.dataset.k; if (k === 'away') hide(); else if (k === 'back') back2(true); else { spot.side = k; settle(); ui.say(sideWords()); } });
+  const shook = () => { if (!away.is) return; phone.classList.add('shakes'); setTimeout(() => { phone.classList.remove('shakes'); back2(); }, 430); };
+  $('#shaker').onclick = shook; let hits = []; addEventListener('devicemotion', (e) => { const a = e.acceleration; if (!a || Math.hypot(a.x, a.y, a.z) < 16) return; const t = Date.now(); hits = [...hits.filter((x) => t - x < 900), t]; if (hits.length > 3) { hits = []; shook(); } });
+  new MutationObserver(() => { if (!drag && !bub.hidden && !$('#shown')) settle(); }).observe(main, { childList: true }); addEventListener('resize', () => { if (!$('#shown')) settle(false); });
+
+  const option = { draw(o) { top.innerHTML = head(o); view.innerHTML = o ? order(o, o.paid || reader ? '' : PAY('pay ui-btn--block')) : note() + list(); show(!away.is); } };
+  start(); show(true);
+  if (ui.state === 'left-side') { spot.side = 'left'; spot.y = .4; settle(false); open(4180); } if (ui.state === 'put-away') { show(false); snack('Button put away. New order is at the top.', () => back2(true)); }
+  if (ui.state === 'dragging') { bub.classList.add('held'); put([150, room().h * .56]); main.insertAdjacentHTML('beforeend', '<div class="bin" id="shown"><b>' + I('x') + '</b><span>Put away</span></div>'); $('.bin').onanimationend = null; bub.addEventListener('pointerdown', () => { $('#shown')?.remove(); }, { once: true }); }
+  /* Said once, on the first visit, until the first press anywhere */
+  if (ui.state === 'default') { const [x, y] = rest(); main.insertAdjacentHTML('beforeend', '<div class="tip" id="tip">Drag it out of the way</div>'); const t = $('#tip'); t.style.translate = (x - t.offsetWidth - 12) + 'px ' + (y + 11) + 'px'; const gone = () => t.remove(); phone.addEventListener('pointerdown', gone, { once: true }); phone.addEventListener('keydown', gone, { once: true }); }
+  const b2 = (k, st = '') => '<span class="bub ' + k + '" style="' + st + '">' + I('plus') + '</span>';
+  $('#forms').innerHTML = crop('Rests at either side, at any height', bones() + b2('is-r', 'top:20px')) + crop('The same place on every screen', bones() + b2('is-l', 'top:70px'))
+    + crop('While you drag: a target to put it away', bones(2) + '<span class="bub" style="left:calc(50% + 14px);top:26px">' + I('plus') + '</span><div class="bin"><b>' + I('x') + '</b></div>') + crop('With a count, for messages or a call', bones() + '<span class="bub is-r" style="top:76px">' + I('chat') + '<span class="ui-count ui-count--bad" style="position:absolute;top:-4px;right:-4px">2</span></span>');
+})();
+</script>
+</body>
+</html>

@@ -79,3 +79,4 @@ The sender’s page fills the screen, and the dropzone opens camera or files. Th
 - [Document checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/document-checklist.md): A list of the documents you need, each with its own upload button and status.
 - [Dropzone with file list](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/dropzone-with-file-list.md): Drop files on one area or press it; each file gets its own row below.
 - [Upload from phone by QR code](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/upload-from-phone-by-qr-code.md): Scan a code with your phone, take a photo there, and it appears in the form on your computer.
+- Alternative to [Send in your prescription](https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions/send-in-your-prescription.md) in Prescriptions and treatment: You have a prescription already: photograph it, type the values, let us ask for it, or send it later.

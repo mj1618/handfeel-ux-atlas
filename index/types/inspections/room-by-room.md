@@ -3,7 +3,7 @@
 
 Pick a room on the plan; each check shows last time's answer and photo beside today's.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Rentals, hotels, offices and machines that are looked at again and again.
@@ -77,3 +77,4 @@ Plan and list first. A room opens as its own page with All rooms to go back. Old
 - [Pass or fail checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/pass-fail-checklist.md): All checks on one page with Pass, Fail and N/A; a fail opens a note and a photo right there.
 - [Problems only, confirmed by area](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/problems-only.md): Everything counts as fine until you report a problem; then confirm each area with one press.
 - [Lease and occupancy timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen/lease-occupancy-timeline.md) in Property: homes, rents and repairs: A row per home across 15 months: who lives there, when it ends, and where it is empty.
+- Alternative to [Faults pinned on a plan](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/pins-on-the-plan.md): Press the exact spot on the floor plan. Each pin is a fault with photo, trade, day and state.

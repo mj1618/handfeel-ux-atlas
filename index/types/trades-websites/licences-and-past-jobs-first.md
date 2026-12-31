@@ -3,7 +3,7 @@
 
 Licence, insurance and guarantee to open and check, beside one job before and after.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Bathrooms, roofs, rewiring: large jobs where people compare firms
@@ -78,4 +78,4 @@ Papers and Ask for a price first, then the picture. Jobs become rows.
 - [Request a quote page](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/request-a-quote-page.md) in Small business website pages: Two questions and a photo. It says the usual cost and by when you get a price.
 - Alternative to [Builder website: how a project runs](https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites/how-a-project-runs.md): The whole job as a line of stages. Each says how long, what you decide and what you pay.
 - Alternative to [Gardener website: jobs for this season](https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites/jobs-for-this-season.md): What needs doing this month, each job with its price and last sensible date. Add some and pick a day.
-- Alternative to [Repair quote from photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/garage-and-car-dealer-websites/repair-quote-from-photos.md) in Garage and car dealer websites: Add three photos of the damage. The garage answers the same day with one or two prices.
+- Alternative to [Repair quote from photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/garage-and-car-dealer-websites/repair-quote-from-photos.md) in Garage, car dealer and car maker websites: Add three photos of the damage. The garage answers the same day with one or two prices.

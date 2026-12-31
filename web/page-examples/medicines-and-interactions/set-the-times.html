@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set the times for a medicine</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > *, .stack > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.stack { display: grid; gap: var(--sp-6); min-width: 0; }
+.list { margin: 0; padding-left: 20px; display: grid; gap: var(--sp-2); line-height: 21px; }
+.bad { color: var(--bad); }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+
+/* ---- this option ---- */
+.wrap { max-width: 1000px; }
+.med { display: flex; align-items: center; gap: var(--sp-4); flex-wrap: wrap; } .med svg { width: 64px; flex: none; } .med > div { flex: 1 1 200px; min-width: 0; } .med .ui-select { flex: 0 1 270px; min-width: 0; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 336px; gap: var(--sp-6) var(--sp-10); align-items: start; }
+.ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); }
+.panel { display: grid; gap: var(--sp-5); min-width: 0; } .panel > * { min-width: 0; }
+.say { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); font-size: var(--fs-16); } .say .ui-input { width: 68px; text-align: center; } .say .ui-stepper { width: 132px; flex: none; } .ui-field > .ui-stepper { width: 132px; }
+.days { display: flex; flex-wrap: wrap; gap: var(--sp-2); } .days .ui-btn { flex: 1 1 44px; min-width: 44px; padding-inline: 0; }
+.t { display: grid; grid-template-columns: minmax(0, 1fr) 132px 36px; gap: var(--sp-3); align-items: center; } .t + .t { margin-top: var(--sp-2); }
+#next { display: grid; gap: var(--sp-3); justify-items: start; } #next > * { width: 100%; } #next > .ui-btn { width: auto; }
+.next { grid-column: 2; grid-row: 1 / span 2; border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-5); display: grid; gap: var(--sp-4); min-width: 0; }
+.next dl { margin: 0; } .next dl > div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: var(--sp-3); padding: var(--sp-2) 0; border-top: 1px solid var(--line); } .next dl > div:first-child { border-top: 0; } .next dt { color: var(--text-muted); } .next dd { margin: 0; font-variant-numeric: tabular-nums; } .next dd span { display: inline-block; margin-right: var(--sp-3); } .next dd .night { color: var(--warn); font-weight: var(--fw-medium); }
+.cyc { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 3px; } .cyc i { aspect-ratio: 1; border-radius: 3px; border: 1px solid var(--line-field); } .cyc .on { background: var(--accent); border-color: var(--accent); }
+.foot { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; }
+.day { list-style: none; margin: 0; padding: 0; } .day li { display: grid; grid-template-columns: 88px minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; min-height: 60px; padding: var(--sp-2) 0; border-top: 1px solid var(--line); } .day time { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .next { grid-column: 1; grid-row: auto; } }
+@media (max-width: 640px) { .day li { grid-template-columns: 80px minmax(0, 1fr); } .day .ui-row { grid-column: 2; } .foot .ui-btn { flex: 1; } .t { grid-template-columns: minmax(0, 1fr) 128px 44px; gap: var(--sp-2); } .next dl > div { grid-template-columns: 92px minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <form class="stack" id="f" novalidate>
+    <div class="med"><span id="pic"></span><div><h1 class="h1" tabindex="-1">When do you take it?</h1><p class="quiet" id="label"></p></div><span class="ui-select"><select id="med" aria-label="Medicine"></select></span></div>
+    <div class="two"><div class="stack">
+      <div class="ways" role="radiogroup" aria-label="Kind of plan" id="ways"></div>
+      <div class="panel" id="panel"></div>
+      </div>
+      <section class="next" aria-labelledby="nt"><div><h2 class="h2" id="nt"></h2><p class="p" id="sum" role="status" style="margin-top:4px"></p></div><div id="next"></div></section>
+      <div class="foot"><button class="ui-btn ui-btn--primary ui-btn--lg">Save the plan</button><p class="quiet" id="ferr" role="alert"></p></div></div>
+  </form>
+  <section class="stack" id="done" hidden><div class="foot" style="justify-content:space-between"><h1 class="h1" id="dt" tabindex="-1">Today, Monday 28 December</h1><button class="ui-btn" id="back">Change the plan</button></div><p class="p" id="ds"></p><ul class="day" id="dl"></ul></section>
+</main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example data, not medical advice.</footer>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date;
+/* ---- this option ---- */
+/* A drawing of the medicine: shape, one or two colours, letters, a line to break it */
+const HUE = { White: '0.98 0 0', Yellow: '0.9 0.13 98', Orange: '0.78 0.15 62', Pink: '0.82 0.09 0', Red: '0.6 0.19 27', Brown: '0.55 0.08 55', Green: '0.72 0.12 150', Blue: '0.65 0.13 245', Grey: '0.75 0.005 250' };
+const SHAPES = { round: 'Round', oval: 'Oval', capsule: 'Capsule', long: 'Long', square: 'Square', liquid: 'Liquid', drops: 'Drops', inhaler: 'Inhaler', cream: 'Cream', injection: 'Injection' };
+function pill({ shape = 'round', c1 = 'White', c2 = c1, text = '', line = false }) {
+  const a = `oklch(${HUE[c1]})`, b = `oklch(${HUE[c2]})`, s = 'stroke="oklch(0.45 0.02 250)" stroke-width="1.5" stroke-linejoin="round"', dark = ['Red', 'Brown', 'Blue'].includes(c1), cut = `<path d="M60 18v44" ${s} stroke-width="2" opacity=".6"/>`;
+  const body = { round: `<circle cx="60" cy="40" r="28" fill="${a}" ${s}/>`, oval: `<ellipse cx="60" cy="40" rx="42" ry="25" fill="${a}" ${s}/>`, long: `<rect x="12" y="23" width="96" height="34" rx="17" fill="${a}" ${s}/>`, square: `<rect x="34" y="14" width="52" height="52" rx="9" fill="${a}" ${s}/>`,
+    capsule: `<path d="M60 22H29a18 18 0 0 0 0 36h31z" fill="${a}" ${s}/><path d="M60 22h31a18 18 0 0 1 0 36H60z" fill="${b}" ${s}/><path d="M28 29h24M68 29h24" stroke="oklch(1 0 0)" stroke-width="3" stroke-linecap="round" opacity=".55"/>`,
+    liquid: `<path d="M48 14h24v10l8 9v33a5 5 0 0 1-5 5H45a5 5 0 0 1-5-5V33l8-9z" fill="${a}" ${s}/><rect x="46" y="6" width="28" height="10" rx="2" fill="oklch(0.95 0 0)" ${s}/><rect x="40" y="42" width="40" height="18" fill="oklch(0.98 0 0)" ${s}/>`,
+    drops: `<path d="M60 10c12 17 20 26 20 37a20 20 0 0 1-40 0c0-11 8-20 20-37z" fill="${a}" ${s}/>`, inhaler: `<rect x="48" y="6" width="22" height="26" rx="4" fill="oklch(0.9 0 0)" ${s}/><path d="M44 24h30v46H26V52h18z" fill="${a}" ${s}/>`,
+    cream: `<path d="M20 24l64 6v20l-64 6z" fill="${a}" ${s}/><rect x="84" y="32" width="16" height="16" rx="3" fill="oklch(0.95 0 0)" ${s}/><path d="M20 20v40" ${s} stroke-width="4"/>`, injection: `<rect x="36" y="30" width="48" height="20" rx="3" fill="${a}" ${s}/><path d="M84 40h26M36 40H18M18 30v20M52 30v7M64 30v7" fill="none" ${s}/>` }[shape];
+  const plain = ['round', 'oval', 'long', 'square'].includes(shape), label = plain || shape === 'capsule' ? esc(text) : '';
+  return `<svg viewBox="0 0 120 80" role="img" aria-label="${SHAPES[shape]}, ${c1.toLowerCase()}${c2 !== c1 && shape === 'capsule' ? ` and ${c2.toLowerCase()}` : ''}">${body}${plain && line ? cut : ''}${label ? `<text x="${shape === 'capsule' ? 40 : 60}" y="${shape === 'capsule' ? 48 : 46}" text-anchor="middle" font-size="${label.length > 3 ? 12 : 16}" font-weight="600" fill="${dark ? 'oklch(1 0 0)' : 'oklch(0.3 0.02 250)'}">${label}</text>` : ''}</svg>`;
+}
+/* ---- this option ---- */
+/* what the label says, and the plan that follows from it. A real product takes the usual plan from the prescription or a medicines database */
+const MED = {
+  amoxicillin: { n: 'Amoxicillin 500 mg', u: ['capsule', 'capsules'], look: { shape: 'capsule', c1: 'Red', c2: 'Yellow' }, label: 'Label: 1 capsule 3 times a day, for 7 days', way: 'hours' },
+  metformin: { n: 'Metformin 500 mg', u: ['tablet', 'tablets'], look: { shape: 'long' }, label: 'Label: 1 tablet twice a day with food', way: 'times' },
+  pill: { n: 'Combined pill, 21 days', u: ['pill', 'pills'], look: { c1: 'Yellow' }, label: 'Label: 1 pill a day for 21 days, then 7 days without', way: 'cycle' },
+  paracetamol: { n: 'Paracetamol 500 mg', u: ['tablet', 'tablets'], look: { line: true }, label: 'Label: 2 tablets when needed. At least 4 hours apart, at most 8 tablets in 24 hours', way: 'need' },
+};
+const WAYS = [['times', 'Times of day', 'Such as 8 am and 6 pm'], ['hours', 'Every so many hours', 'Day and night, evenly'], ['cycle', 'Days on, days off', 'Such as 21 on, 7 off'], ['need', 'Only when needed', 'No reminders, with limits']];
+const NOW = 14 * 60 + 40, DAY = 1440, today = D.today(), W = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const clock = (m) => { m = ((m % DAY) + DAY) % DAY; const h = Math.floor(m / 60); return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+const mins = (t) => { const m = /^(\d+)(?::(\d+))?\s*(am|pm)$/i.exec((t || '').trim()); return m ? (m[1] % 12 + (/pm/i.test(m[3]) ? 12 : 0)) * 60 + +(m[2] || 0) : null; };
+const at = (m) => D.addDays(today, Math.floor(m / DAY)), dayName = (n) => n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : `${W[D.addDays(today, n).getDay()]} ${D.text(D.addDays(today, n)).replace(/ 20\d\d$/, '')}`;
+const join = (l) => l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} and ${l.at(-1)}`, many = (n, u = M.u) => `${n} ${u[n === 1 ? 0 : 1]}`;
+let key = 'amoxicillin', M = MED[key], way = M.way, P;
+const fresh = () => { P = { times: [[480, 1], [1080, 1]], days: [0, 1, 2, 3, 4, 5, 6], some: false, every: 8, first: 900, one: 1, end: key === 'amoxicillin' ? 7 : 0, on: 21, off: 7, start: 0, at: 1260, gap: 4, max: 4, dose: key === 'paracetamol' ? 2 : 1, took: [] }; };
+/* parts of the form */
+const step = (id, v, min, max, name) => `<div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="${name}: one fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="${id}" type="number" min="${min}" max="${max}" value="${v}" aria-label="${name}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="${name}: one more"><i data-ui-icon="plus sm"></i></button></div>`;
+const time = (id, m, name) => `<div class="ui-combo" data-ui-time="30" id="${id}c"><div class="ui-control"><i data-ui-icon="clock"></i><input class="ui-input" id="${id}" data-value="${clock(m)}" value="${clock(m)}" ${name ? `aria-label="${name}"` : ''}></div><div class="ui-listbox" role="listbox" aria-label="Times"></div></div>`;
+const fld = (id, label, html) => `<div class="ui-field"><label class="ui-label" for="${id}">${label}</label>${html}</div>`;
+const ends = () => fld('end', 'For how long', `<span class="ui-select"><select id="end">${[[0, 'Until I stop it'], [5, '5 days'], [7, '7 days'], [10, '10 days'], [14, '14 days'], [28, '4 weeks']].map(([v, t]) => `<option value="${v}" ${v === P.end ? 'selected' : ''}>${t}</option>`).join('')}</select></span>`);
+function panel() {
+  $('panel').innerHTML = way === 'times' ? `<div class="ui-field"><span class="ui-label" id="dl0">Days</span><span class="ui-segment" role="group" aria-labelledby="dl0" id="some" style="justify-self:start"><button type="button" aria-pressed="${!P.some}" data-value="all">Every day</button><button type="button" aria-pressed="${P.some}" data-value="some">Certain days</button></span><div class="days" id="days" role="group" aria-label="Which days" style="margin-top:var(--sp-2)" ${P.some ? '' : 'hidden'}>${[1, 2, 3, 4, 5, 6, 0].map((d) => `<button class="ui-btn ui-btn--toggle" type="button" data-d="${d}" aria-pressed="${P.days.includes(d)}">${W[d]}</button>`).join('')}</div></div>
+      <div class="ui-field"><span class="ui-label">Times, and how many</span><div id="rows"></div><div><button class="ui-btn ui-btn--sm" type="button" id="plus" style="margin-top:var(--sp-2)">${ui.icon('plus', 'sm')}Add a time</button></div></div>${ends()}`
+    : way === 'hours' ? `<div class="ui-field"><span class="ui-label">How often</span><div class="say"><span>Every</span>${step('every', P.every, 1, 72, 'Hours between')}<span>hours</span></div></div><div class="ui-fields"><div class="ui-field is-half is-keep"><label class="ui-label" for="first">First dose today</label>${time('first', P.first)}</div><div class="ui-field is-half is-keep"><span class="ui-label">Each time</span>${step('one', P.one, 1, 20, `Number of ${M.u[1]}`)}</div></div>${ends()}`
+    : way === 'cycle' ? `<div class="ui-field"><span class="ui-label">Rhythm</span><div class="say"><span>Take it</span>${step('on', P.on, 1, 90, 'Days with')}<span>days</span></div><div class="say" style="margin-top:var(--sp-2)"><span>then stop</span>${step('off', P.off, 1, 90, 'Days without')}<span>days</span></div></div><div class="ui-fields"><div class="ui-field is-half is-keep"><label class="ui-label" for="start">First day</label><div class="ui-control" data-ui-date id="startc"><input class="ui-input" id="start" data-value="${D.iso(D.addDays(today, P.start))}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><div class="ui-field is-half is-keep"><label class="ui-label" for="cat">Time</label>${time('cat', P.at)}</div></div><p class="quiet">Already started? Set the day of your first ${M.u[0]}, also in the past.</p>`
+    : `<div class="ui-field"><span class="ui-label">Each time</span><div class="say">${step('dose', P.dose, 1, 20, `Number of ${M.u[1]} each time`)}<span>${M.u[1]}</span></div></div><div class="ui-field"><span class="ui-label">Wait in between</span><div class="say"><span>At least</span>${step('gap', P.gap, 1, 48, 'Hours to wait')}<span>hours</span></div></div><div class="ui-field"><span class="ui-label">Most in 24 hours</span><div class="say">${step('max', P.max, 1, 24, 'Times in 24 hours')}<span id="maxt"></span></div></div>`;
+  if (way === 'times') rows();
+}
+function rows(focus) { $('rows').innerHTML = P.times.map(([m, n], i) => `<div class="t">${time(`t${i}`, m, `Time ${i + 1}`)}${step(`n${i}`, n, 1, 20, `How many at time ${i + 1}`)}<button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-rm="${i}" aria-label="Remove time ${i + 1}" ${P.times.length < 2 ? 'hidden' : ''}>${ui.icon('x', 'sm')}</button></div>`).join(''); $('plus').hidden = P.times.length > 7; if (focus) $(focus)?.focus(); }
+/* every dose from now on, as [minute counted from today 0:00, how many] */
+function doses(limit) {
+  const out = []; if (way === 'need') return out;
+  if (way === 'hours') { const n = P.end ? Math.ceil(P.end * 24 / P.every) : 1e4; for (let i = 0; i < n && out.length < limit; i++) out.push([P.first + i * P.every * 60, P.one]); return out; }
+  for (let d = 0, used = 0; d < 400 && out.length < limit; d++) {
+    if (way === 'cycle') { const k = d - P.start; if (k >= 0 && k % (P.on + P.off) < P.on && (d > 0 || P.at >= NOW)) out.push([d * DAY + P.at, 1]); continue; }
+    if (P.end && d >= P.end) break; if (P.some && !P.days.includes(D.addDays(today, d).getDay())) continue;
+    [...P.times].sort((a, b) => a[0] - b[0]).forEach(([m, n]) => { if ((d > 0 || m >= NOW) && out.length < limit) out.push([d * DAY + m, n]); });
+  } return out;
+}
+const isNight = (m) => { const x = m % DAY; return x < 360 || x >= 1410; };
+function problem() {
+  if (way === 'times') { const t = P.times.map((x) => x[0]); if (P.some && !P.days.length) return 'Choose at least one day.'; const twice = t.find((x, i) => t.indexOf(x) !== i); if (twice !== undefined) return `${clock(twice)} is there twice. Change one of them.`; }
+  if (document.querySelector('#panel [aria-invalid=true]')) return 'One time or date cannot be read. Write it like 8 am or 3 jan.'; return '';
+}
+function tell() {
+  const bad = problem(), l = doses(8), box = $('next'); $('ferr').textContent = bad; $('ferr').classList.toggle('bad', !!bad); $('nt').textContent = way === 'need' ? 'How this works' : 'Your next doses';
+  if ($('maxt')) $('maxt').textContent = `times, so ${many(P.dose * P.max)}`;
+  if (bad) { $('sum').textContent = 'They show when the plan is complete.'; box.innerHTML = ''; return; }
+  if (way === 'need') { $('sum').textContent = `${many(P.dose)}, at least ${P.gap} ${P.gap === 1 ? 'hour' : 'hours'} apart, at most ${P.max} ${P.max === 1 ? 'time' : 'times'} in 24 hours.`; const c = P.took.length, last = P.took.at(-1), free = c >= P.max ? P.took[c - P.max] + DAY : last + P.gap * 60;
+    box.innerHTML = c ? `<dl><div><dt>Taken</dt><dd>${P.took.map((m) => `<span>${clock(m)}</span>`).join('')}</dd></div><div><dt>Next possible</dt><dd><b>${dayName(Math.floor(Math.max(free, last + P.gap * 60) / DAY)).toLowerCase()} from ${clock(Math.max(free, last + P.gap * 60))}</b></dd></div><div><dt>Left</dt><dd>${Math.max(0, P.max - c)} of ${P.max} in these 24 hours</dd></div></dl><button class="ui-btn" type="button" id="untake">Not taken after all</button>` : `<p class="p">Press “I took one” after each dose. You then see the time from which the next one is possible.</p><button class="ui-btn" type="button" id="take">I took one now, ${clock(NOW)}</button>`; return; }
+  const total = P.end ? doses(1e4) : [], w = way === 'times' && P.some && P.days.length < 7 ? `on ${join([1, 2, 3, 4, 5, 6, 0].filter((d) => P.days.includes(d)).map((d) => D.DAYS[d]))}` : 'every day', same = P.times.every((x) => x[1] === P.times[0][1]);
+  $('sum').textContent = way === 'times' ? `${same ? `${many(P.times[0][1])} at ${join([...P.times].sort((a, b) => a[0] - b[0]).map((x) => clock(x[0])))}` : join(P.times.map((x) => `${many(x[1])} at ${clock(x[0])}`))}, ${w}.` : way === 'hours' ? `${many(P.one)} every ${P.every === 1 ? 'hour' : `${P.every} hours`}.` : `1 ${M.u[0]} at ${clock(P.at)} for ${P.on} ${P.on === 1 ? 'day' : 'days'}, then ${P.off} ${P.off === 1 ? 'day' : 'days'} without.`;
+  let html = '';
+  if (way === 'cycle') { const c = P.on + P.off, st = (n) => dayName(P.start + n); let s = P.start; while (s + c <= 0) s += c; const row = [[s, 'Start'], [s + P.on - 1, `Last ${M.u[0]}`], [s + P.on, 'Stop from'], [s + c, 'Start again']];
+    html = `<div class="cyc" role="img" aria-label="${P.on} days with, ${P.off} days without">${Array.from({ length: Math.min(c, 56) }, (_, i) => `<i class="${i < P.on ? 'on' : ''}"></i>`).join('')}</div><dl>${row.map(([n, t]) => `<div><dt>${t}</dt><dd>${dayName(n)}</dd></div>`).join('')}</dl><p class="quiet">We remind you the evening before you start again, and stay quiet on the days without.</p>`; }
+  else { const by = {}; l.forEach(([m, n]) => (by[Math.floor(m / DAY)] ||= []).push([m, n])); const night = l.filter((x) => isNight(x[0])), last = total.at(-1);
+    html = `<dl>${Object.entries(by).slice(0, 3).map(([d, x]) => `<div><dt>${dayName(+d)}</dt><dd>${x.map(([m, n]) => `<span class="${isNight(m) ? 'night' : ''}">${clock(m)}${same ? '' : ` (${n})`}</span>`).join('')}</dd></div>`).join('')}${last ? `<div><dt>Last dose</dt><dd>${dayName(Math.floor(last[0] / DAY))}, ${clock(last[0])}</dd></div><div><dt>In all</dt><dd>${many(total.reduce((a, x) => a + x[1], 0))}</dd></div>` : ''}</dl>`;
+    if (night.length && way === 'hours') { const s = [...Array(48)].map((_, i) => i * 30).filter((m) => m >= NOW && Array.from({ length: 24 / P.every }, (_, i) => m + i * P.every * 60).every((x) => !isNight(x)))[0]; html += `<div class="ui-alert ui-alert--warn">${ui.icon('moon')}<div class="ui-alert__body"><p class="ui-alert__title">A dose at ${clock(night[0][0])}, in the night</p><p>${s !== undefined && 24 % P.every === 0 ? `Start at ${clock(s)} and all fall between 6 am and 11:30 pm.` : 'Ask a pharmacist if you may sleep through it.'}</p></div>${s !== undefined && 24 % P.every === 0 ? `<button class="ui-btn ui-btn--sm" type="button" id="shift" data-m="${s}">Start then</button>` : ''}</div>`; } }
+  box.innerHTML = html;
+}
+function load(k, w) { key = k; M = MED[k]; way = w || M.way; fresh(); $('med').value = k; head(); }
+function head() { $('pic').innerHTML = pill(M.look); $('label').textContent = M.label; $('ways').innerHTML = WAYS.map(([v, t, s]) => `<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="way" value="${v}" ${v === way ? 'checked' : ''}><span class="ui-choice__text"><b>${t}</b><span class="ui-small ui-muted">${s}</span></span></label>`).join(''); panel(); tell(); }
+$('med').innerHTML = Object.entries(MED).map(([k, m]) => `<option value="${k}">${m.n}</option>`).join('');
+$('med').addEventListener('change', () => load($('med').value));
+$('ways').addEventListener('change', (e) => { way = e.target.value; panel(); tell(); });
+/* read the form after each change */
+const NUM = { every: 'every', one: 'one', on: 'on', off: 'off', gap: 'gap', max: 'max', dose: 'dose' };
+$('panel').addEventListener('input', (e) => { const i = e.target, v = Math.round(+i.value); if (i.type !== 'number' || !(v >= +i.min && v <= +i.max)) return; if (NUM[i.id]) P[NUM[i.id]] = v; else if (/^n\d/.test(i.id)) P.times[i.id.slice(1)][1] = v; tell(); });
+$('panel').addEventListener('focusout', (e) => { const i = e.target; if (i.type === 'number') { const v = NUM[i.id] ? P[NUM[i.id]] : P.times[i.id.slice(1)]?.[1]; if (v && +i.value !== v) i.value = v; } });
+$('panel').addEventListener('change', (e) => { if (e.target.id === 'end') { P.end = +e.target.value; tell(); } });
+$('panel').addEventListener('ui:change', (e) => { const id = e.target.id || e.target.parentElement?.id, v = e.detail.value;
+  if (e.target.closest('#some')) { P.some = v === 'some'; $('days').hidden = !P.some; return tell(); }
+  if (id === 'startc') { if (v) P.start = Math.round((D.fromIso(v) - today) / 864e5); return queueMicrotask(tell); }
+  const m = mins(v); if (m !== null) { if (id === 'firstc') P.first = m; else if (id === 'catc') P.at = m; else if (/^t\d+c$/.test(id)) P.times[parseInt(id.slice(1))][0] = m; } queueMicrotask(tell); });
+$('panel').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.d) { const d = +b.dataset.d, on = !P.days.includes(d); P.days = on ? [...P.days, d] : P.days.filter((x) => x !== d); b.setAttribute('aria-pressed', on); tell(); }
+  if (b.id === 'plus') { const last = Math.max(...P.times.map((x) => x[0])); P.times.push([last + 240 < DAY ? last + 240 : 720, P.times[0][1]]); rows(`t${P.times.length - 1}`); tell(); }
+  if (b.dataset.rm) { P.times.splice(b.dataset.rm, 1); rows('t0'); tell(); } });
+$('next').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'shift') { P.first = +b.dataset.m; panel(); tell(); ui.say($('sum').textContent); $('first').focus(); } if (b.id === 'take') { P.took.push(NOW); tell(); $('untake').focus(); } if (b.id === 'untake') { P.took.pop(); tell(); $('take')?.focus(); } });
+/* saved: today, with Taken or Skipped */
+let marks = {};
+function show(on) { $('f').hidden = on; $('done').hidden = !on; if (!on) return; const l = doses(8).filter((x) => x[0] < DAY); $('ds').textContent = `${M.n}. ${$('sum').textContent}`;
+  $('dl').innerHTML = l.length ? l.map(([m, n], i) => `<li><time>${clock(m)}</time><span class="ui-two ui-two--wrap"><span>${many(n)}</span><small>${marks[i] ? marks[i] : 'We remind you then, and once more after 30 minutes'}</small></span><span class="ui-row">${marks[i] ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-u="${i}">Undo</button>` : `<button class="ui-btn ui-btn--sm" data-k="${i}">Taken</button><button class="ui-btn ui-btn--ghost ui-btn--sm" data-s="${i}">Skip</button>`}</span></li>`).join('') : `<li style="display:block;padding:var(--sp-4) 0">${way === 'need' ? 'Nothing is planned. Open it when you take one.' : `Nothing more today. The next one is ${(([m]) => `${dayName(Math.floor(m / DAY)).toLowerCase()} at ${clock(m)}`)(doses(1)[0])}.`}</li>`; }
+$('dl').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const i = b.dataset.k ?? b.dataset.s ?? b.dataset.u; if (b.dataset.u) delete marks[i]; else marks[i] = b.dataset.k ? `Taken at ${clock(NOW)}` : 'Skipped. Do not take two next time'; show(true); $('dl').querySelector(`[data-u="${i}"],[data-k="${i}"]`)?.focus(); });
+$('f').addEventListener('submit', (e) => { e.preventDefault(); if (problem()) { tell(); return (document.querySelector('#panel [aria-invalid=true]') || $('panel').querySelector('input,button')).focus(); } marks = {}; show(true); $('dt').focus(); ui.toast('Plan saved', { kind: 'good' }); });
+$('back').addEventListener('click', () => { show(false); document.querySelector('[name=way]:checked').focus(); });
+const S = ui.state; load({ 'times-of-day': 'metformin', 'certain-days': 'metformin', 'days-on-and-off': 'pill', 'when-needed': 'paracetamol', 'just-took-one': 'paracetamol' }[S] || 'amoxicillin');
+if (S === 'certain-days') { P.some = true; P.days = [1, 3, 5]; P.times = [[480, 1]]; } if (S === 'night-dose') P.first = 960; if (S === 'just-took-one') P.took = [NOW];
+if (S !== 'default') { panel(); tell(); } if (S === 'saved') show(true);
+</script>
+</body>
+</html>

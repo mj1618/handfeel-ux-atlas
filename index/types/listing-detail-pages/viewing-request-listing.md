@@ -3,7 +3,7 @@
 
 Free viewing times stand beside the picture: pick one, and it is booked.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Selling homes, long lets, used cars: whatever nobody takes without having seen it
@@ -85,6 +85,7 @@ Picture, title, rent, then the times: days in two columns, buttons 44 px high. T
 - [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md): Let someone book an appointment, a visit or a place that suits them.
 - [Photo gallery with booking box](https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages/photo-gallery-with-booking-box.md): Pictures on top, text below, and a box beside it with your dates and the total.
 - [Inline calendar with availability](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields/days-explained.md) in Date and time fields: An always open month where each day shows seats left, Full or Closed.
+- Alternative to [Open home times, no booking](https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages/open-home-times.md): Fixed times when anyone may come, one press into the calendar, and others open nearby.
 
 ## Tested by agents, not by people
 

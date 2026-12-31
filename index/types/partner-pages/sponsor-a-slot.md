@@ -3,7 +3,7 @@
 
 Choose one thing, such as the coffee or a newsletter date, and see your name on it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Events, newsletters, podcasts and clubs with single things or dates to sell
@@ -73,3 +73,4 @@ The list, then the picture and the form. While they are out of view a bar at the
 - [Sponsors by level](https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages/sponsors-by-level.md): Sponsor logos in rows by level: the more a firm gave, the larger its logo.
 - [Ways to give page](https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give/ways-to-give-page.md) in Donation pages and forms: Five ways on top: money, time, goods, a will, your work. Each one starts on this page.
 - [Ticket type and quantity pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers.md): Choose which tickets and how many for an event, museum or attraction.
+- Alternative to [Advertise with us page (media kit)](https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages/advertise-with-us.md): Who reads it and how many, each kind of advert at real size with its price, then an enquiry.

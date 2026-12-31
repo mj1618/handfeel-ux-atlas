@@ -3,7 +3,7 @@
 
 One score for the whole site, then the faults in order of how many points each fix brings.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/seo-tools.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/seo-tools.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Owners and small teams who want to know what to do next, once a month.
@@ -77,3 +77,5 @@ Score and Check again on top, the figures scroll sideways, rows wrap with the po
 
 - [Page-by-page audit](https://mj1618.github.io/handfeel-ux-atlas/index/types/seo-tools/page-by-page-audit.md): Pages by visits on the left. On the right, one page with its search result and what to fix.
 - [Task-first dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/what-needs-you.md) in Dashboards: A short list of things to do, each with its button. Figures come after.
+- Alternative to [Page speed report (Core Web Vitals)](https://mj1618.github.io/handfeel-ux-atlas/index/types/seo-tools/page-speed-report.md): Three speed goals on coloured scales, the loading as a row of pictures, and fixes by seconds won.
+- Alternative to [Backlinks: websites that link to you](https://mj1618.github.io/handfeel-ux-atlas/index/types/seo-tools/who-links-to-you.md): Other sites that link to you, strongest first, with new and lost links and broken ones to mend.

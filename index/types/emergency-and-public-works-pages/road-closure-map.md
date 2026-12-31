@@ -3,7 +3,7 @@
 
 Pick a day and see which roads are closed, on a numbered map and in a list with the way around.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/emergency-and-public-works-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/emergency-and-public-works-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Towns, regions and utilities with several works at once, and people who plan a drive or a delivery.
@@ -77,3 +77,4 @@ Title, the days as a strip that scrolls sideways, the map, then the list.
 - [Public works project page with stages](https://mj1618.github.io/handfeel-ux-atlas/index/types/emergency-and-public-works-pages/public-works-project-page.md): The title says what is closed until when. Stages stand on a line, and each says what changes for you.
 - [My address: services at your home](https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites/services-at-my-address.md) in Council and government websites: Type your address once and see bin day, road works, plans nearby, rates and your councillor.
 - [Map and list search pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages.md): Choose a place to rent, visit or collect from, by where it is and what it offers.
+- Alternative to [Power cut map with time back](https://mj1618.github.io/handfeel-ux-atlas/index/types/emergency-and-public-works-pages/power-cut-map.md): Areas without power or water, each with the time it comes back. Type your address or report a cut.

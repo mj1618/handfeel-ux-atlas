@@ -3,7 +3,7 @@
 
 One project fills the window; go on with arrows, keys or a swipe.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Photographers, film makers, interiors and fashion: a few excellent large pictures.

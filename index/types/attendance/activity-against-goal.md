@@ -3,7 +3,7 @@
 
 A bar per person with a line where it should be today; whoever is furthest behind is on top.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/attendance.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/attendance.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams with an agreed number of calls, visits or meetings per month and a lead who coaches.

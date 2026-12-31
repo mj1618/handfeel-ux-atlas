@@ -84,7 +84,7 @@ The fields stack in one card with the button as the last row, all of it on the f
 - [Hero with a form](https://mj1618.github.io/handfeel-ux-atlas/index/types/heroes/form-in-the-hero.md): The promise on the left, a short form on the right. Sending it is the main action.
 - [Interactive hero](https://mj1618.github.io/handfeel-ux-atlas/index/types/heroes/try-it-right-here.md): A small working tool in the hero: move a slider and your own price changes at once.
 - Alternative to [Hotel website with booking bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-websites/hotel-website-with-booking-bar.md) in Hotel websites: A big picture of the hotel with a date box on it. Choose dates and every room shows its total.
-- Alternative to [Property search first](https://mj1618.github.io/handfeel-ux-atlas/index/types/estate-agent-websites/property-search-first.md) in Estate agent websites: A search box on a street picture, homes right below, then selling, areas and agents.
+- Alternative to [Property search first](https://mj1618.github.io/handfeel-ux-atlas/index/types/estate-agent-websites/property-search-first.md) in Estate agent, new building and rental manager websites: A search box on a street picture, homes right below, then selling, areas and agents.
 - Alternative to [Online course site with search](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-pages/course-site-with-search.md) in Course and school websites: One large search field, subjects under it, then the courses that start soon.
 
 ## Tested by agents, not by people

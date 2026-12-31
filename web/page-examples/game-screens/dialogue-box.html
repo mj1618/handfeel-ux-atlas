@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dialogue box: box, balloon, whole page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* The picture behind every screen of the game. All colours come from the tokens. */
+.gs { --w: var(--c6); --lift: 0px; --v: oklch(from var(--w) .68 .16 h); --sky: color-mix(in oklab, oklch(from var(--accent) .72 .13 h) 30%, var(--surface)); --ground: color-mix(in oklab, var(--v) 88%, var(--text)); position: relative; isolation: isolate; overflow: hidden; min-height: 100dvh; background: var(--sky); color: var(--text); }
+.gs-pic { position: absolute; inset: 0; width: 100%; height: calc(100% - var(--lift)); z-index: -1; }
+/* --lift keeps the ground above whatever stands at the bottom edge */
+.gs::before { content: ""; position: absolute; inset: auto 0 0; height: var(--lift); margin-top: -1px; background: var(--ground); z-index: -1; }
+.gs-pic .cloud { fill: color-mix(in oklab, var(--surface) 70%, var(--sky)); }
+.gs-pic .sun { fill: oklch(from var(--c4) .84 .14 h); }
+.gs-pic .h1 { fill: color-mix(in oklab, var(--v) 34%, var(--sky)); }
+.gs-pic .h2 { fill: color-mix(in oklab, var(--v) 64%, var(--sky)); }
+.gs-pic .h3 { fill: var(--ground); }
+.gs-pic .t1 { fill: color-mix(in oklab, var(--v) 80%, var(--text)); }
+.gs-pic .t2 { fill: color-mix(in oklab, var(--text) 45%, var(--sky)); }
+.gs-pic .t3 { fill: color-mix(in oklab, var(--surface) 75%, var(--sky)); }
+.gs-pic .t4 { fill: none; stroke: color-mix(in oklab, var(--text) 45%, var(--sky)); stroke-width: 6; }
+.pip-b { fill: var(--accent-2); } .pip-e { fill: var(--on-accent-2); } .pip-m { fill: none; stroke: var(--on-accent-2); stroke-width: 3; stroke-linecap: round; }
+.pip-l { fill: color-mix(in oklab, var(--c6) 80%, var(--text)); } .pip-s { fill: color-mix(in oklab, var(--text) 22%, transparent); }
+.gs h1, .gs h2 { margin: 0; letter-spacing: -.03em; line-height: 1.05; text-wrap: balance; }
+.gs-play { position: fixed; inset: 0; z-index: 20; display: grid; justify-items: center; align-content: start; gap: 16px; padding: max(12vh, 48px) 24px 24px; text-align: center; }
+.gs-play[hidden] { display: none; }
+.gs-play p { margin: 0; font-size: var(--fs-16); } .gs-play h2 { font-size: clamp(32px, 6vw, 56px); font-weight: 800; }
+@keyframes hop { 50% { transform: translateY(-34px); } }
+.pip--run { animation: hop .7s var(--ease-out) infinite; }
+@media (prefers-reduced-motion: reduce) { .pip--run { animation: none; } }
+/* This screen */
+.scr { display: grid; grid-template-rows: minmax(440px, 1fr) auto; min-height: 100dvh; }
+.stage { min-height: 0 !important; cursor: pointer; } .stage[data-way="box"] { --lift: 176px; } .stage[data-way="box"].asks { --lift: 250px; }
+.mar-b { fill: oklch(from var(--c1) .5 .1 h); } .mar-h { fill: color-mix(in oklab, var(--surface) 88%, var(--text)); } .mar-a { fill: color-mix(in oklab, var(--surface) 92%, var(--c4)); } .mar-e { fill: var(--surface); } .mar-m { fill: none; stroke: var(--surface); stroke-width: 3; stroke-linecap: round; } .mar-g { fill: none; stroke: var(--surface); stroke-width: 2; }
+.talks { animation: talk .36s ease-in-out infinite alternate; } @keyframes talk { to { transform: translateY(-5px); } }
+.say { position: absolute; z-index: 2; color: var(--text); background: var(--surface); font-size: 20px; line-height: 30px; cursor: pointer; }
+.say p { margin: 0; text-wrap: pretty; } .say .hd { visibility: hidden; } .say .who { font-size: 18px; line-height: 24px; font-weight: 800; }
+.nx { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--text); cursor: pointer; } .nx:hover { background: var(--wash-1); } .nx:focus-visible { outline: 3px solid var(--accent); } .nx.is-ready .ui-icon { animation: nod .9s ease-in-out infinite alternate; } @keyframes nod { to { transform: translateY(5px); } }
+.nx:not(.is-ready) .ui-icon { visibility: hidden; }
+.ans { display: grid; gap: 6px; margin-top: 10px; cursor: default; } .ans button { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 46px; padding: 7px 14px; border: 2px solid var(--line-press); border-radius: 12px; background: var(--surface); color: var(--text); font: 600 18px/26px var(--font-ui); text-align: left; cursor: pointer; } .ans button:hover { background: var(--wash-1); } .ans button:focus { outline: 0; border-color: var(--text); background: var(--text); color: var(--surface); } .ans button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; } .ans small { font-size: 16px; font-weight: 400; }
+/* box below */
+[data-way="box"] .say { left: 50%; bottom: 20px; translate: -50% 0; width: min(860px, 100% - 32px); display: grid; grid-template-columns: 112px minmax(0, 1fr) 44px; gap: 0 20px; min-height: 148px; padding: 18px 14px 18px 18px; border: 3px solid var(--text); border-radius: 20px; }
+[data-way="box"] .face { width: 112px; height: 112px; border-radius: 14px; background: var(--sky); overflow: hidden; } [data-way="box"] .nx { align-self: end; }
+/* balloon */
+[data-way="balloon"] .say { width: min(400px, 100% - 32px); padding: 14px 18px 12px; border: 3px solid var(--text); border-radius: 26px; } [data-way="balloon"] .say::before, [data-way="balloon"] .say::after { content: ""; position: absolute; left: var(--tail); top: 100%; translate: -50% 0; border: 16px solid transparent; border-top-color: var(--text); border-bottom: 0; } [data-way="balloon"] .say::after { border-width: 12px; border-bottom: 0; border-top-color: var(--surface); top: calc(100% - 1px); }
+[data-way="balloon"] .face, [data-way="page"] .face { display: none; } [data-way="balloon"] .nx { position: absolute; right: 4px; bottom: 2px; } [data-way="balloon"] .txt { padding-right: 32px; } [data-way="balloon"] .asked .txt { padding-right: 0; }
+/* whole page */
+[data-way="page"] .say { inset: 72px 0 24px; margin-inline: auto; width: min(720px, 100% - 32px); display: grid; grid-template-rows: minmax(0, 1fr) auto; padding: 24px 28px 8px; border-radius: 20px; background: color-mix(in oklab, var(--surface) 94%, transparent); } [data-way="page"] .nx { justify-self: end; } [data-way="page"] .txt { overflow-y: auto; } [data-way="page"] .old { margin-bottom: 14px; color: var(--text-muted); } [data-way="page"] .old b { color: var(--text); } [data-way="page"] .txt > .who { display: inline; } [data-way="page"] .txt > .now { display: inline; }
+.corner { position: absolute; top: 16px; right: 16px; z-index: 3; display: flex; gap: 8px; } .corner .ui-btn { font-size: 16px; }
+.over { position: absolute; inset: 24% 16px auto; display: grid; justify-items: center; gap: 14px; text-align: center; cursor: default; } .over p { margin: 0; padding: 8px 16px; border-radius: 14px; background: var(--surface); font-size: 18px; font-weight: 700; } [hidden] { display: none !important; }
+.strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 14px clamp(16px, 3vw, 32px); background: var(--surface); border-top: 1px solid var(--line); } .strip label { display: flex; align-items: center; gap: 10px; }
+.log { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; font-size: 18px; line-height: 27px; } .log b { display: block; font-size: 16px; line-height: 22px; } .log .me { padding-left: 14px; border-left: 3px solid var(--text); }
+@media (max-width: 760px) { .say { font-size: 18px; line-height: 27px; } .stage[data-way="box"] { --lift: 190px; } .stage[data-way="box"].asks { --lift: 330px; } [data-way="box"] .say { grid-template-columns: 56px minmax(0, 1fr); gap: 0 12px; padding: 14px; min-height: 172px; bottom: 16px; } [data-way="box"] .face { width: 56px; height: 56px; } [data-way="box"] .nx { position: absolute; right: 4px; bottom: 2px; } [data-way="box"] .txt { padding-bottom: 20px; } [data-way="box"] .asked .txt { padding-bottom: 0; } [data-way="box"] .ans { margin: 20px 0 0 -68px; } [data-way="page"] .say { padding: 18px 18px 4px; } .strip { padding: 12px 16px; } .strip > .ui-segment { display: flex; width: 100%; } .strip > .ui-segment button { flex: 1; } .strip label { width: 100%; justify-content: space-between; } }
+@media (prefers-reduced-motion: reduce) { .talks, .nx.is-ready .ui-icon { animation: none; } }
+</style>
+</head>
+<body>
+<main class="scr"><h1 class="ui-sr">Dialogue in a game</h1>
+  <section class="gs stage" id="stage" data-way="box" aria-label="In the game"><div id="pic"></div>
+    <div class="corner"><button class="ui-btn ui-btn--toggle" type="button" id="auto" aria-pressed="false">Auto</button><button class="ui-btn" type="button" id="logb">Log</button></div>
+    <div class="say" id="say" role="group" aria-label="Dialogue"></div>
+    <div class="over" id="over" hidden><p id="note"></p><button class="ui-btn ui-btn--primary ui-btn--xl" type="button" id="again">Talk again</button></div></section>
+  <div class="strip"><span class="ui-segment" role="group" aria-label="Where the words stand"><button aria-pressed="true" data-value="box">Box below</button><button aria-pressed="false" data-value="balloon">Balloon</button><button aria-pressed="false" data-value="page">Whole page</button></span>
+    <label>Text speed <span class="ui-select"><select id="speed"><option value="22">Slow</option><option value="45" selected>Normal</option><option value="0">At once</option></select></span></label></div>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="log" aria-labelledby="log-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="log-t">What was said</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close" autofocus><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" tabindex="0"><ol class="log" id="lines"></ol></div></dialog>
+<section class="gs gs-play" id="play" hidden></section>
+<script>
+/* ---- the invented game, the same in every option ---- */
+const NAMES = ['First Steps', 'Low Bridge', 'Duck Pond', 'Stone Wall', 'Old Windmill', 'Orchard', 'Mill Road', 'Windy Ridge', 'Rope Bridge', 'Owl Wood', 'Cliff Path', 'Lookout Tower'];
+const THINGS = ['trees', 'bridge', 'pond', 'wall', 'mill', 'trees', 'wall', 'mill', 'bridge', 'trees', 'pond', 'tower'];
+const BEST = ['0:41', '0:52', '1:08', '0:59', '1:31', '1:02', '1:17'];
+const THREE = ['0:45', '0:55', '1:00', '1:00', '1:10', '1:05', '1:10', '1:10', '1:15', '1:20', '1:20', '1:30'];
+const STARS = [3, 3, 2, 3, 1, 3, 2];
+const WORLDS = [{ name: 'Meadow', w: '--c6', need: 0 }, { name: 'Harbour', w: '--c1', need: 24 }, { name: 'Canyon', w: '--c2', need: 50 }, { name: 'Glacier', w: '--c3', need: 80 }];
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+/* ---- drawing ---- */
+const PIP = '<ellipse class="pip-s" rx="36" ry="6"/><g class="pip-g"><path class="pip-b" d="M-30-8v-34a30 30 0 0 1 60 0v34a8 8 0 0 1-8 8h-44a8 8 0 0 1-8-8z"/><path class="pip-l" d="M-2-70c0-16 12-24 28-22 0 14-12 24-28 22z"/><circle class="pip-e" cx="2" cy="-44" r="5"/><circle class="pip-e" cx="20" cy="-44" r="5"/><path class="pip-m" d="M5-29q6 6 12 0"/></g>';
+const hillY = (y, a, l, s) => (x) => y + a * Math.sin(x / l + s) + a * .4 * Math.sin(x / l * 2.3 + s * 2);
+function thing(kind, x, y) {
+  const tree = (dx, r) => `<path class="t2" d="M${x + dx - 4} ${y + 10}v-${r * 1.6}h8v${r * 1.6}z"/><circle class="t1" cx="${x + dx}" cy="${y - r * 1.7}" r="${r}"/>`;
+  if (kind === 'mill') return `<path class="t3" d="M${x - 26} ${y + 14}l9-104h34l9 104z"/><path class="t2" d="M${x - 20} ${y - 88}a20 20 0 0 1 40 0z"/><g transform="translate(${x} ${y - 88}) rotate(24)"><path class="t2" d="M-4-74h22v60h-22zM4 74h-22v-60h22zM74-4v22h-60v-22zM-74 4v-22h60v22z"/></g>`;
+  if (kind === 'tower') return `<path class="t3" d="M${x - 24} ${y + 14}v-140h48v140z"/><path class="t2" d="M${x - 34} ${y - 124}l34-44 34 44z"/><path class="t2" d="M${x - 8} ${y - 96}h16v26h-16z"/>`;
+  if (kind === 'bridge') return `<path class="t4" d="M${x - 110} ${y - 8}q110 60 220 0M${x - 110} ${y - 48}q110 60 220 0M${x - 110} ${y - 60}v70M${x + 110} ${y - 60}v70M${x - 40} ${y - 24}v40M${x + 40} ${y - 24}v40"/>`;
+  if (kind === 'pond') return `<ellipse class="t3" cx="${x}" cy="${y + 40}" rx="120" ry="20"/>${tree(130, 28)}`;
+  if (kind === 'wall') return `<path class="t2" d="M${x - 110} ${y + 16}v-46h44v-14h40v14h52v-14h40v14h44v46z"/>${tree(-150, 32)}`;
+  return tree(-70, 32) + tree(0, 44) + tree(66, 30);
+}
+const cloud = (x, y, k) => `<path class="cloud" transform="translate(${x} ${y}) scale(${k})" d="M-70 20a24 24 0 0 1 8-46 36 36 0 0 1 66-12 30 30 0 0 1 46 24 18 18 0 0 1 4 34z"/>`;
+function scene({ seed = 1, kind = 'mill', x = 880, pip = null, box = '0 0 1200 700', extra = '', sun = 760 + seed * 37 % 200, fit = 'xMidYMax' } = {}) {
+  const hill = (c, f) => { let d = 'M0 700'; for (let i = 0; i <= 1200; i += 20) d += `L${i} ${f(i).toFixed(1)}`; return `<path class="${c}" d="${d}V700z"/>`; };
+  const back = hillY(470, 34, 210, seed), mid = hillY(545, 26, 170, seed * 1.7);
+  return `<svg class="gs-pic" viewBox="${box}" preserveAspectRatio="${fit} slice" aria-hidden="true"><circle class="sun" cx="${sun}" cy="250" r="54"/>${cloud(sun - 330, 200, 1)}${cloud(sun + 190, 330, .7)}${hill('h1', back)}${hill('h2', mid)}${thing(kind, x, mid(x))}${hill('h3', hillY(628, 5, 240, seed))}${extra}${pip === null ? '' : `<g transform="translate(${pip} 634)">${PIP}</g>`}</svg>`;
+}
+
+/* ---- starting a level: the same small stand-in everywhere ---- */
+let cameFrom;
+function play(name, seed = 1, w = '--c6') {
+  cameFrom = document.activeElement;
+  const el = $('#play'); el.style.setProperty('--w', `var(${w})`);
+  el.innerHTML = `${scene({ seed, pip: 600, kind: THINGS[seed % 12] })}<p>You are playing</p><h2 tabindex="-1">${ui.escape(name)}</h2><button class="ui-btn ui-btn--xl" id="leave">Leave the level</button>`;
+  $('.pip-g', el).classList.add('pip--run');
+  el.hidden = false; $('main').inert = true; $('h2', el).focus(); ui.settle(el);
+  $('#leave').onclick = () => { el.hidden = true; $('main').inert = false; document.dispatchEvent(new Event('left')); cameFrom?.isConnected && cameFrom.focus(); };
+}
+
+/* ---- a real controller: the D-pad works as arrow keys, the lower button as Enter, the right one as Escape ---- */
+const PAD = { 0: 'Enter', 1: 'Escape', 12: 'ArrowUp', 13: 'ArrowDown', 14: 'ArrowLeft', 15: 'ArrowRight' };
+let padOn = false; const held = {};
+function readPad() {
+  for (const g of navigator.getGamepads()) if (g) g.buttons.forEach((b, i) => {
+    const k = `${g.index}/${i}`;
+    if (b.pressed !== !!held[k]) { held[k] = b.pressed; document.dispatchEvent(new CustomEvent('pad', { detail: { button: i, down: b.pressed, id: g.id } })); }
+    if (!b.pressed || held[k] === 'sent' || !PAD[i]) return;
+    held[k] = 'sent';
+    const el = document.activeElement || document.body, go = el.dispatchEvent(new KeyboardEvent('keydown', { key: PAD[i], bubbles: true, cancelable: true }));
+    if (go && PAD[i] === 'Enter' && el.matches('button, a')) el.click();
+  });
+  requestAnimationFrame(readPad);
+}
+addEventListener('gamepadconnected', () => { if (!padOn) { padOn = true; readPad(); } });
+/* ---- the talk. A line has a speaker, a text and the line after it, or answers ---- */
+const WHO = { marta: 'Marta, the miller', pip: 'Pip' };
+const TALK = {
+  a: ['marta', 'You there, small one. Did you come over the Low Bridge?', 'b'],
+  b: ['pip', 'I did. It wobbled the whole way.', 'c'],
+  c: ['marta', 'Then you have seen it. Somebody took the big key, and now the gate stays shut.', 'd'],
+  d: ['marta', 'Will you look for it?', [['Yes. Where do I start?', 'e'], ['What do I get for it?', 'f'], ['Not now.', 'g']]],
+  e: ['marta', 'At the Duck Pond. The ducks see everything, and they like to talk.', 'end:New on your map: Duck Pond'],
+  f: ['marta', 'Two apples, and I show you the quick way to the tower.', 'd'],
+  g: ['marta', 'Suit yourself. I am here until it gets dark.', 'end:Marta is still at the mill'],
+};
+const MARTA = '<ellipse class="pip-s" rx="40" ry="6"/><g class="mar"><circle class="mar-h" cx="10" cy="-126" r="13"/><path class="mar-b" d="M-34-8v-66a34 34 0 0 1 68 0v66a8 8 0 0 1-8 8h-52a8 8 0 0 1-8-8z"/><path class="mar-h" d="M-36-72c-4-52 76-52 72 0-6-16-20-24-36-24s-30 8-36 24z"/><path class="mar-a" d="M-22 0v-34h44v34z"/><circle class="mar-e" cx="-18" cy="-70" r="5"/><circle class="mar-e" cx="4" cy="-70" r="5"/><circle class="mar-g" cx="-18" cy="-70" r="10"/><circle class="mar-g" cx="4" cy="-70" r="10"/><path class="mar-m" d="M-14-50q6 5 12 0"/></g>';
+const FACE = { pip: `<svg viewBox="-44 -84 88 88" width="100%" height="100%" aria-hidden="true">${PIP}</svg>`, marta: `<svg viewBox="-52 -142 104 104" width="100%" height="100%" aria-hidden="true">${MARTA}</svg>` };
+const stage = $('#stage'), say = $('#say'), SHAPE = { pip: [510, '.pip-g', 84], marta: [690, '.mar', 146] };
+let way = 'box', id = 'a', n = 0, full = false, read = [], asked = new Set(), auto = false, wait = 0, last = 0, over = false;
+$('#pic').innerHTML = scene({ seed: 4, kind: 'mill', x: 930, sun: 330, extra: `<g id="f-pip" transform="translate(510 634)">${PIP}</g><g id="f-marta" transform="translate(690 634)">${MARTA}</g>` });
+const line = () => TALK[id], speed = () => still.matches ? 0 : +$('#speed').value;
+/* The whole line is there from the start, the rest of it unseen, so no word jumps to the next row while it appears */
+function type() { const t = line()[1]; $('.sh', say).textContent = t.slice(0, n); $('.hd', say).textContent = t.slice(n); }
+function draw() {
+  const [who, , next] = line(); full = false; n = 0; wait = 0; over = false; say.hidden = false; $('#over').hidden = true; stage.classList.remove('asks');
+  const old = way === 'page' ? read.map((r) => `<p class="old"><b>${r.me ? 'You' : WHO[r.who]}:</b> ${r.text}</p>`).join('') : '';
+  say.innerHTML = `<div class="face">${FACE[who]}</div><div class="txt">${old}<p class="who">${WHO[who]}${way === 'page' ? ': ' : ''}</p><p class="now" aria-hidden="true"><span class="sh"></span><span class="hd"></span></p></div><button class="nx" type="button" aria-label="Next line">${ui.icon('chevron-down')}</button>`;
+  say.classList.remove('asked'); type(); $$('.talks').forEach((x) => x.classList.remove('talks')); $(`#f-${who} ${SHAPE[who][1]}`).classList.add('talks');
+  const box = $('.txt', say); box.scrollTop = box.scrollHeight; stand(); ui.say(`${WHO[who]}: ${line()[1]}`); if (!speed()) finish();
+}
+function finish() {
+  if (full) return; full = true; n = line()[1].length; type(); $$('.talks').forEach((x) => x.classList.remove('talks')); const next = line()[2];
+  if (!Array.isArray(next)) { $('.nx', say).classList.add('is-ready'); return stand(); }
+  const had = document.activeElement; $('.nx', say).remove(); say.classList.add('asked'); stage.classList.add('asks');
+  $('.txt', say).insertAdjacentHTML('beforeend', `<div class="ans" role="group" aria-label="Your answer">${next.map(([t, to]) => `<button type="button" data-to="${to}"><span>${t}</span>${asked.has(to) ? '<small>asked</small>' : ''}</button>`).join('')}</div>`);
+  ui.settle($('.ans', say)); if (!$('#log').open) { const b = $$('.ans button', say); (b.find((x) => !asked.has(x.dataset.to)) || b[0]).focus({ preventScroll: true }); } const box = $('.txt', say); box.scrollTop = box.scrollHeight; stand();
+}
+/* The balloon stands over the one who speaks and stays inside the picture */
+function stand() {
+  say.style.cssText = ''; if (way !== 'balloon' || say.hidden) return;
+  const who = line()[0], [, , tall] = SHAPE[who], m = $(`#f-${who}`).getScreenCTM(), r = stage.getBoundingClientRect(), x = m.e - r.left, top = m.f - r.top - tall * m.d, w = say.offsetWidth, l = Math.max(16, Math.min(r.width - w - 16, x - w * (who === 'pip' ? .62 : .38)));
+  say.style.left = l + 'px'; say.style.bottom = r.height - top + 20 + 'px'; say.style.setProperty('--tail', Math.max(34, Math.min(w - 34, x - l)) + 'px');
+}
+function on(to) { read.push({ who: line()[0], text: line()[1] }); if (to.startsWith('end:')) { over = true; say.hidden = true; $('#note').textContent = to.slice(4); $('#over').hidden = false; $('#again').focus({ preventScroll: true }); ui.settle($('#over')); return ui.say(to.slice(4)); } id = to; draw(); }
+function press() { if (over) return; if (!full) return finish(); const next = line()[2]; if (!Array.isArray(next)) on(next); }
+function answer(b) { const to = b.dataset.to; read.push({ who: line()[0], text: line()[1] }, { me: 1, text: $('span', b).textContent }); asked.add(to); id = to; draw(); }
+function setWay(w) { way = w; stage.dataset.way = w; $$('.strip .ui-segment button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === w)); }
+function setAuto(v) { auto = v; wait = 0; $('#auto').setAttribute('aria-pressed', v); }
+function openLog(by) { $('#lines').innerHTML = [...read, ...(over ? [] : [{ who: line()[0], text: line()[1] }])].map((r) => `<li${r.me ? ' class="me"' : ''}><b>${r.me ? 'You' : WHO[r.who]}</b>${r.text}</li>`).join(''); if (!full && !over) finish(); ui.open('log', by); const b = $('#log .ui-dialog__body'); b.scrollTop = b.scrollHeight; }
+stage.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b?.dataset.to) return answer(b); if (b?.id === 'again') { id = 'a'; read = []; asked.clear(); return draw(); } if (b?.id === 'logb') return openLog(b); if (b?.id === 'auto') return setAuto(!auto); if (e.target.closest('.over, .ans, .corner')) return; press(); });
+document.addEventListener('keydown', (e) => {
+  if ($('#log').open || e.target.closest('.strip')) return; const list = $$('.ans button', say), i = list.indexOf(document.activeElement);
+  if (e.key === 'l') return openLog($('#logb')); if (e.key === 'a') return setAuto(!auto);
+  if (list.length && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) { e.preventDefault(); return list[(i + (e.key === 'ArrowDown' ? 1 : -1) + list.length) % list.length].focus(); }
+  if (list.length && list[e.key - 1]) return answer(list[e.key - 1]);
+  if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('button:not(.nx)')) { e.preventDefault(); if (!e.repeat) press(); }
+});
+$('.strip').addEventListener('ui:change', (e) => { if (!e.detail?.value || !e.target.closest('.ui-segment')) return; setWay(e.detail.value); if (!over) draw(); }); $('#speed').addEventListener('change', () => { if (!over) draw(); });
+new ResizeObserver(stand).observe(stage);
+function tick(now) { const dt = Math.min(100, now - (last || now)); last = now;
+  if (!hf.paused && !over && $('.sh', say) && !$('#log').open) { if (!full) { n += dt / 1000 * (speed() || 1e4); if (n >= line()[1].length) finish(); else { const f = Math.floor(n); if ($('.sh', say).textContent.length !== f) { const t = line()[1]; $('.sh', say).textContent = t.slice(0, f); $('.hd', say).textContent = t.slice(f); } } } else if (auto && !Array.isArray(line()[2])) { wait += dt; if (wait > 1200 + line()[1].length * 45) press(); } }
+  requestAnimationFrame(tick); }
+document.addEventListener('ui:state', () => { const s = ui.state; $('#log').open && ui.close('log'); setAuto(false); setWay(s === 'balloon' ? 'balloon' : s === 'whole-page' ? 'page' : 'box'); read = []; asked = new Set(); id = 'a';
+  if (s !== 'default') read = [{ who: 'marta', text: TALK.a[1] }, { who: 'pip', text: TALK.b[1] }]; if (s === 'answers' || s === 'log') { read.push({ who: 'marta', text: TALK.c[1] }); id = 'd'; } else if (s !== 'default') id = 'c';
+  draw(); if (s !== 'default') finish(); if (s === 'log') queueMicrotask(() => openLog($('#logb'))); });
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

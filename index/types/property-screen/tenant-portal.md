@@ -87,6 +87,7 @@ The normal case. One column: a line that rings the emergency number, rent, repai
 - voice: The emergency number answers with the same questions: which home, which problem, then what to do while somebody comes.
 - kiosk: In the entrance of a large building: report a fault in the lift, light or door. No sign-in, no rent.
 - email: A message when somebody is booked, one the evening before, one asking whether it is fixed.
+- Equivalent to [Property manager website for tenants and owners](https://mj1618.github.io/handfeel-ux-atlas/index/types/estate-agent-websites/already-a-tenant-or-owner.md) in Estate agent, new building and rental manager websites: Say if you rent or own. Report a repair, pay rent or see the statement. New homes come below.
 
 ## Also consider
 

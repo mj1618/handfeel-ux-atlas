@@ -3,8 +3,8 @@
 
 Find a home, room, vehicle or thing to hire, judge it from its page, then ask for it, book it or go and see it.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: listing-detail-pages/property-cards-and-search.
-8 options, most useful first. Usefulness 52 of 100, which is how likely a normal product needs this. Also called: property details page, listing page, rental page, vacation rental page, real estate listing, apartment listing, car listing page, classified ad, PDP for rentals, home details page, property search, property card, property listing card, home card, home search, real estate search, listing cards, rental search.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: listing-detail-pages/property-cards-and-search, listing-detail-pages/open-home-times, listing-detail-pages/a-pet-that-fits.
+10 options, most useful first. Usefulness 52 of 100, which is how likely a normal product needs this. Also called: property details page, listing page, rental page, vacation rental page, real estate listing, apartment listing, car listing page, classified ad, PDP for rentals, home details page, property search, property card, property listing card, home card, home search, real estate search, listing cards, rental search, adopt a pet, pet adoption, adoptable pets, find a pet, animal shelter listing, open house schedule, open house times, open for inspection, open home.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If it sells by its looks, and people open many listings one after another: **Split screen with photo wall** (`split-screen-photo-wall`). Pictures and words are on screen at the same time, and a press on the floor plan shows that room.
 - If your visitors have an account and search for weeks, with needs that differ from person to person: **Must-have checklist listing** (`must-have-checklist-listing`). The page answers their own list first and says what does not fit.
 - If the way to work decides: homes to live in, offices or student rooms: **Location first listing** (`location-first-listing`). Travel times to people's own places come first, and in the test a new place was added in one go. Pictures come late: the first was two scrolls down at a desk.
+- If everybody may come at fixed times, without booking: **Open home times, no booking** (`open-home-times`). The times go into the calendar, and other homes open nearby make one round.
+- If animals look for a home, and the home has to suit them: **A pet, and whether it fits your home** (`a-pet-that-fits`). It checks the home before the heart decides, and leads to a talk instead of a purchase.
 
 ## Compare
 
@@ -28,8 +30,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Listing with section menu | Menu and two large pictures | Good: a part of its own | Good: one jump away | Weak: from memory | Fair: long, menu slides sideways | Enough content per part |
 | Viewing request listing | One picture, free times | Good: things to check there | Fair: small, under the pictures | Weak: from memory | Good: times in two columns | Someone who keeps the calendar |
 | Split screen with photo wall | One large picture, floor plan | Fair: scroll the panel | Good: fixed at the bottom | Fair: quick from one to next | Fair: plan stays, split goes | Many good pictures |
+| Open home times, no booking | Times, one picture | Weak: seen on the day | Fair: rent under the picture | Good: others open that day | Good: times first, then map | Someone at the door |
 | Location first listing | Map and travel times | Good for noise and distance | Fair: beside the text below | Fair: your places stay | Fair: map, then list | Map and travel data |
 | Must-have checklist listing | What fits you, what does not | Best: yours come first | Good: checked against your limit | Good: same list every time | Good: a plain list | Facts as data, known visitors |
+| A pet, and whether it fits your home | Picture, character, what fits | Best: what does not fit first | Good: fee and monthly cost | Fair: three others that fit | Good: button stays in view | Honest notes per animal |
 
 ## Options
 
@@ -63,15 +67,25 @@ Free viewing times stand beside the picture: pick one, and it is booked. Best fo
 Pictures scroll on the left, details on the right; press a room on the plan to see it. Best for: Homes, cars and second-hand things chosen by eye, opened one after another from a result list. Avoid when: You often have one or two pictures, or most visitors use a phone. In the test: Lively on a desktop: words on one side, rooms on the other, and the buttons never leave.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages/split-screen-photo-wall.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/listing-detail-pages/previews/split-screen-photo-wall.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/listing-detail-pages/previews/split-screen-photo-wall-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/listing-detail-pages/split-screen-photo-wall.html)
 
-### 7. Location first listing (`location-first-listing`)
+### 7. Open home times, no booking (`open-home-times`)
+
+Fixed times when anyone may come, one press into the calendar, and others open nearby. Best for: Homes to rent or buy that are shown to many people at once. Avoid when: Each visit is agreed one by one, or somebody still lives there.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages/open-home-times.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/listing-detail-pages/previews/open-home-times.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/listing-detail-pages/previews/open-home-times-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/listing-detail-pages/open-home-times.html)
+
+### 8. Location first listing (`location-first-listing`)
 
 Map and travel times to your own places come first, the rooms after. Best for: Homes for living in, offices and student rooms, where the way to work decides. Avoid when: The thing moves or is delivered, or the place must stay secret until booking. In the test: Very good at "how do I get there every day", slow at everything about the flat itself.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages/location-first-listing.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/listing-detail-pages/previews/location-first-listing.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/listing-detail-pages/previews/location-first-listing-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/listing-detail-pages/location-first-listing.html)
 
-### 8. Must-have checklist listing (`must-have-checklist-listing`)
+### 9. Must-have checklist listing (`must-have-checklist-listing`)
 
 Starts with your own list: what fits, what does not, and what is not stated. Best for: Signed-in people who look at dozens of homes, rooms or cars over weeks. Avoid when: People come once from an advert, or your listings are free text without fields. In the test: Says at once what is wrong with it: the night trams stand on the first screen, before the praise.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages/must-have-checklist-listing.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/listing-detail-pages/previews/must-have-checklist-listing.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/listing-detail-pages/previews/must-have-checklist-listing-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/listing-detail-pages/must-have-checklist-listing.html)
+
+### 10. A pet, and whether it fits your home (`a-pet-that-fits`)
+
+Character first, then five answers about your home, checked against what the animal needs. Best for: Shelters and rescue groups that place dogs, cats and other animals. Avoid when: Animals are sold, or staff match people and animals themselves.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages/a-pet-that-fits.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/listing-detail-pages/previews/a-pet-that-fits.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/listing-detail-pages/previews/a-pet-that-fits-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/listing-detail-pages/a-pet-that-fits.html)
 
 ## Pitfalls
 
@@ -87,6 +101,7 @@ Starts with your own list: what fits, what does not, and what is not stated. Bes
 - On a phone the button is at the end of a very long page. Keep price and button at the bottom edge until the real button is in view.
 - A date is typed, the button below is pressed at once, and nothing happens: the total or an error appeared and moved the button away. Take the date first, then let the press count.
 - A search that ends at “0 results”. Say which single change brings homes back, and how many.
+- An open home moves, and calendars keep the old time. Tell everybody who added it, and give them the new entry.
 
 ## Test results
 
@@ -121,6 +136,6 @@ Goals:
 
 ## Often used with it
 
-[Property: homes, rents and repairs](https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen.md), [Map and list search pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages.md), [Travel and availability results pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-results-pages.md), [Saved items and wish list pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages.md), [Appointment booking pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [Details and inline editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists.md), [Tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs.md), [Ratings and reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md), [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md), [Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Images and captions](https://mj1618.github.io/handfeel-ux-atlas/index/types/images.md), [Product picture galleries](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-galleries.md), [Services sections and pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/services-pages.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Checkers and calculators](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md), [Subscribe, offer, bid, name a price and ask on a product](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices.md)
+[Property: homes, rents and repairs](https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen.md), [Map and list search pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages.md), [Travel and availability results pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-results-pages.md), [Saved items and wish list pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages.md), [Appointment booking pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [Details and inline editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists.md), [Tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs.md), [Ratings and reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md), [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md), [Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Calendar helpers](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-helpers.md), [Images and captions](https://mj1618.github.io/handfeel-ux-atlas/index/types/images.md), [Product picture galleries](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-galleries.md), [Services sections and pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/services-pages.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Checkers and calculators](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md), [Subscribe, offer, bid, name a price and ask on a product](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=listing-detail-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages.json

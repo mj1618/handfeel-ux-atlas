@@ -80,6 +80,7 @@ Both columns stay next to each other with smaller pictures and short lists. In t
 - [Verdict-first comparison page](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/verdict-first-comparison-page.md): Says which one is best for whom at the top; table and reasons follow.
 - Alternative to [Long scrolling landing page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages/long-scrolling-landing-page.md) in Landing pages: Scroll through one page: promise, how it works, features, proof, price, questions.
 - Alternative to [Objection-handling FAQ with proof](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections/doubts-answered.md) in Testimonials and social proof: The five worries people have, each with a short answer and its proof in the same row.
+- Alternative to [Benchmark section with its method](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections/measured-against-others.md) in Testimonials and social proof: Your speed in bars beside others, task by task, with the date, the method and a button to run it yourself.
 
 ## Tested by agents, not by people
 

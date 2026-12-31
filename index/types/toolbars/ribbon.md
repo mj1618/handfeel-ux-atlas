@@ -3,7 +3,7 @@
 
 Tabs such as Home and Insert, each showing large named tools in labelled groups.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars.md
 Rebuild it with the product's own components. 
 
 - Best for: Document, report and planning tools with thirty to a hundred commands, used on large screens.
@@ -86,6 +86,7 @@ One line at the bottom, above the keyboard. At the left a button with the name o
 - [Overflow toolbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars/folds-into-more.md): When the row gets narrow, the least used tools move into a More menu.
 - [Contextual toolbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars/changes-with-selection.md): The row shows only the tools for the thing you selected: text, table or picture.
 - [Document editor with toolbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/document-editor.md) in Text and block editors: A sheet of paper under one bar with every tool, and a list of contents at the left.
+- Alternative to [Customisable toolbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars/choose-your-buttons.md): Drag tools into the bar or out of it, or tick them in a list. One press brings the usual set back.
 
 ## Tested by agents, not by people
 

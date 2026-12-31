@@ -3,7 +3,7 @@
 
 Choose the company’s sign-in or your own while connecting, and hand it over when someone leaves.
 
-One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md
+One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams where several people use the same connected mail, files, courier or accounting.
@@ -84,3 +84,4 @@ The two cards stand one under the other with the same three lines. In the list e
 - [Reconnect prompt](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/connection-expired.md): A notice where the data is missing: sign in again, the set-up stays, and what waited is sent.
 - [Connection status list](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/health-of-connections.md): One row per connection: working or not, what waits, and the button that repairs it.
 - [Apps and people with access](https://mj1618.github.io/handfeel-ux-atlas/index/types/connected-app-access.md): See who and what can get into an account, how far, and stop it.
+- Alternative to [Choose the account a step uses](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-steps/account-for-this-step.md) in Steps inside an automation: Pick a saved sign-in inside the step, or add one there, and see which other steps use it.

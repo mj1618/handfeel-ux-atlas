@@ -3,7 +3,7 @@
 
 A slider for the people you send, the monthly sum it brings, when it is paid, and your link.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Affiliate and ambassador programmes for writers, podcasters, trainers and consultants

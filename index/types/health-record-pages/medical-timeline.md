@@ -3,7 +3,7 @@
 
 Visits, tests, medicines and letters in one list by date. Filter by kind or search.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Long histories, several clinics, a new doctor, and questions such as “when was my last tetanus shot?”

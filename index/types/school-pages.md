@@ -4,7 +4,7 @@
 Judge a course and find out if and how you can get in.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 38 of 100, which is how likely a normal product needs this. Also called: online course website, online course platform, e-learning website, LMS website, academy page, customer training, how to apply page, admissions page, college website, school website, entry requirements, admission requirements, grade requirements, country requirements, entry requirements by qualification, international qualifications, grade equivalents, equivalent qualifications.
+8 options, most useful first. Usefulness 38 of 100, which is how likely a normal product needs this. Also called: online course website, online course platform, e-learning website, LMS website, academy page, customer training, how to apply page, admissions page, college website, school website, entry requirements, admission requirements, grade requirements, country requirements, entry requirements by qualification, international qualifications, grade equivalents, equivalent qualifications, ask a student, ask a current student, student ambassador chat, chat to our students, chat with somebody like you, peer chat, talk to a member, ask a real customer, ask a member, match me with a student.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If what somebody needs depends on who they are, or half-finished applications pile up: **Can I apply, then a checklist** (`application-checklist`). Three answers say if they may apply, and the list holds only their own papers.
 - If there are fixed starts, and papers from others take weeks: **Apply by deadline** (`apply-by-deadline`). It counts back from the last day, so the slow things are asked for in time.
 - If applicants come with school certificates from many countries: **Entry requirements by country and exam** (`entry-grades-for-your-country`). Every course shows its grade in their own scale, so nobody has to translate.
+- If people ask “what is it really like?”, or come from far away: **Ask a student (student ambassador chat)** (`ask-a-student`). They hear it from somebody who took the same course or made the same way. Only if answers come within a day or two.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Course site by career goal | Six goals with pictures | Pick a goal | What do I need, in total? | Best of all | High: each path by hand |
 | Entry requirements by country and exam | Country, exam, then every grade | Choose a country | Are my grades enough? | Yes, in their own scale | Equal grades, once a year |
 | Apply by deadline | Starts, and days left | Pick a start | What must I do by when? | If they know the course | Dates for every start |
+| Ask a student (student ambassador chat) | Faces of current students | Pick a face or a filter | What is it really like? | Yes, no words to know | Students who answer every day |
 
 ## Options
 
@@ -66,6 +68,11 @@ Choose your country and exam. Every course then shows the grade it asks for in y
 Choose when to start. Every step gets its last day, counted back from the deadline. Best for: Schools with fixed starts, grants, visas, anything where papers take weeks. Avoid when: You can apply on any day of the year.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-pages/apply-by-deadline.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/school-pages/previews/apply-by-deadline.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/school-pages/previews/apply-by-deadline-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/school-pages/apply-by-deadline.html)
 
+### 8. Ask a student (student ambassador chat) (`ask-a-student`)
+
+Faces of current students. Filter by course or country, choose one and send your question. Best for: Colleges, courses, clubs and employers where people want to hear it from somebody like them. Avoid when: Nobody has time to answer within a day or two.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-pages/ask-a-student.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/school-pages/previews/ask-a-student.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/school-pages/previews/ask-a-student-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/school-pages/ask-a-student.html)
+
 ## Pitfalls
 
 - Hundreds of courses and no word on where to begin.
@@ -78,9 +85,10 @@ Choose when to start. Every step gets its last day, counted back from the deadli
 - Applications closed, and the page only says so. Name the next start and offer to write.
 - A certificate promised, with the test or the fee mentioned at the end.
 - Grades only in the scale of the home country, with “or equivalent”. People guess, or do not apply.
+- Students who answer after a week, or only say nice things.
 
 ## Often used with it
 
-[Course home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages.md), [Course sales pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-sales-pages.md), [Checkers and calculators](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [FAQ pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages.md), [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md), [More sections for a website](https://mj1618.github.io/handfeel-ux-atlas/index/types/site-sections.md), [School forms for parents](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-forms.md)
+[Course home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages.md), [Course sales pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-sales-pages.md), [Checkers and calculators](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [FAQ pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages.md), [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md), [Staff profile pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-profile-pages.md), [Chat widgets and live chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets.md), [More sections for a website](https://mj1618.github.io/handfeel-ux-atlas/index/types/site-sections.md), [School forms for parents](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-forms.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=school-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/school-pages.json

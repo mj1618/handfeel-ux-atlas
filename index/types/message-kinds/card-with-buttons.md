@@ -3,7 +3,7 @@
 
 A message with a question, the facts and buttons; the answer stays in the card.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-kinds.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-kinds.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Approvals, alerts and offers sent by an app into a team or customer chat.
@@ -84,4 +84,5 @@ The card takes the width of the message. The carousel is swiped and stops at eac
 - [Carousels and scrolling shelves](https://mj1618.github.io/handfeel-ux-atlas/index/types/carousels.md): Show several things in the space of one, and make clear that there are more.
 - [Approve or decline by email](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails/approval-email.md) in Transactional emails: The facts and two buttons, Approve and Decline. One more press on a page confirms.
 - Alternative to [Form in a chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-kinds/form-in-a-chat.md): Fill in a few fields without leaving the chat; your answers stay there as one message.
+- Alternative to [Mini app inside a message](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-kinds/mini-app-in-the-chat.md): One message in which everybody orders, votes or plays. It always shows the newest state to all.
 - Alternative to [Send or ask for money in the chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-kinds/money-in-the-chat.md): The sum is a message with its own state: asked, paid, declined or taken back.

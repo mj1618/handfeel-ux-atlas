@@ -3,7 +3,7 @@
 
 When it is due, a card says what it is: open it, mark it done, or get it again in an hour.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every product that sends reminders to the person who set them.
@@ -84,3 +84,4 @@ A push message with the same three answers as its buttons. Inside the app the ca
 - [Remind me menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders/remind-me.md): Press the bell on a task or message and pick later today, tomorrow or next week.
 - [Notification centres](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md): Show people what is new, and take them to it.
 - [Persistent error toast](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts/persistent-error-toast.md) in Toasts and undo messages: An error stays until you retry or close it, and is kept in a Messages list.
+- Alternative to [Break reminder](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders/time-for-a-break.md): After a time you set, it waits until you stop typing, dims the page and offers a short break.

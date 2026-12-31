@@ -3,7 +3,7 @@
 
 Ask the present owner and see until when they can answer. No answer: prove that it is yours.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/business-profiles.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/business-profiles.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A former agency, employee or stranger holds the listing, and the business wants it back.

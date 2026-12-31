@@ -3,7 +3,7 @@
 
 The next pay with its deadline and what is missing, then the cost of each month and its pay runs.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The first page of a payroll product, and owners who ask what staff cost.
@@ -78,3 +78,4 @@ Next pay first, then what is due, the year with narrow columns, and the pay runs
 - [Pay run changes review](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs/pay-run-changes-review.md): Shows only who gets a different amount than last time, by how much and why.
 - [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md): See how things are going and where to look next.
 - [Tax returns](https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns.md): See where each figure comes from, fix what is odd and lodge in time.
+- Alternative to [Contractors paid by invoice](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs/contractors-by-invoice.md): The invoice is written from approved hours. The contractor confirms it, and it is paid once all papers are there.

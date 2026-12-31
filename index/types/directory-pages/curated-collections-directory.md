@@ -3,7 +3,7 @@
 
 An editor's themed picks come first, each with a reason. Categories follow.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: App shops, template shops and guides, where people want ideas and trust the publisher.

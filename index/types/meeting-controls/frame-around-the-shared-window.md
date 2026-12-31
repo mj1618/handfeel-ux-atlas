@@ -3,7 +3,7 @@
 
 The window others see has a thick frame with a label and Stop. Nothing else is seen.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-controls.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-controls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sharing one window while mail, chat and notes stay private.

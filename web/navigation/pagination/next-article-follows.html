@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Next article loads by itself</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; } h1:focus, h2:focus { outline: 0; }
+  /* The bar that stays: where you are. The address stands in it because a demo has no address of its own. */
+  .top { position: sticky; top: 0; z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .top__in { display: flex; align-items: center; gap: var(--sp-2) var(--sp-4); max-width: 1040px; min-height: 56px; margin: 0 auto; padding: 8px var(--sp-6); }
+  .addr { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 4px 12px; border-radius: var(--r-md); background: var(--surface-2); color: var(--text-muted); font-size: var(--fs-13); } .addr span { min-width: 0; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .addr svg { flex: none; }
+  .fill { height: 2px; background: var(--primary); width: 0; }
+  .art { max-width: 640px; margin: 0 auto; padding: 48px var(--sp-6) 40px; }
+  .art h1 { font-size: 30px; line-height: 38px; font-weight: var(--fw-strong); letter-spacing: -.02em; text-wrap: balance; } .art .by { margin: 10px 0 24px; color: var(--text-muted); font-size: var(--fs-13); }
+  .art .txt { font-size: 17px; line-height: 28px; } .art .txt p + p, .art .txt p + h2 { margin-top: 18px; } .art .txt h2 { margin: 28px 0 6px !important; font-size: 19px; line-height: 27px; font-weight: var(--fw-strong); } .art .txt p { text-wrap: pretty; }
+  .done { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--text-muted); } .done p { margin-right: auto; }
+  /* The seam: the only place that is not white, so that one text never runs into the other */
+  .seam { background: var(--bg); border-block: 1px solid var(--line); } .seam__in { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); max-width: 640px; margin: 0 auto; padding: 20px var(--sp-6); } .seam__t { flex: 1 1 280px; min-width: 0; } .seam small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .seam b { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .seam__do { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .count { position: relative; flex: none; display: grid; place-items: center; width: 52px; height: 52px; } .count svg { position: absolute; inset: 0; rotate: -90deg; fill: none; stroke-width: 4; } .count .t { stroke: var(--line); } .count .v { stroke: var(--primary); } .count span { font-size: var(--fs-16); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .pull { display: grid; justify-items: center; gap: 8px; padding: 24px var(--sp-6) 40px; text-align: center; min-height: 300px; align-content: start; } .pull__a { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line-press); border-radius: 50%; background: var(--surface); transition: rotate var(--dur-2) var(--ease-out); } .pull.is-far .pull__a { rotate: 180deg; background: var(--primary); border-color: var(--primary); color: var(--on-primary); } .pull p { color: var(--text-muted); } .pull b { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  #flow { will-change: auto; } #flow.back { transition: translate 220ms var(--ease-out); }
+  .all { max-width: 640px; margin: 0 auto; padding: 40px var(--sp-6) 56px; } .all h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .all p { margin-top: 4px; color: var(--text-muted); } .all ul { margin: 16px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .all li { border-bottom: 1px solid var(--line); } .all li button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 8px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .all li button:hover span:first-child { text-decoration: underline; text-underline-offset: 3px; } .all li span:first-child { flex: 1; min-width: 0; font-weight: var(--fw-medium); } .all li span + span { color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; }
+  footer { border-top: 1px solid var(--line); padding: 20px var(--sp-6); text-align: center; color: var(--text-muted); font-size: var(--fs-13); }
+  .wait { max-width: 640px; margin: 0 auto; padding: 48px var(--sp-6); display: grid; gap: 14px; }
+  @media (max-width: 640px) { .top__in { flex-wrap: wrap; padding: 6px var(--sp-4) 8px; } .top .ui-segment { flex: 1 1 100%; } .top .ui-segment button { flex: 1; padding-inline: 4px; } .addr { flex: 1 1 180px; } .art { padding: 28px var(--sp-4) 28px; } .art h1 { font-size: 25px; line-height: 32px; } .seam__in { padding: 16px var(--sp-4); } .seam__do { flex: 1 1 100%; } .seam__do .ui-btn { flex: 1; } .all, .wait { padding-inline: var(--sp-4); } }
+  @media (prefers-reduced-motion: reduce) { .pull__a, #flow.back { transition: none; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="top__in">
+  <button class="ui-btn ui-btn--ghost" type="button" id="back"><i data-ui-icon="arrow-left"></i>Guides</button>
+  <div class="addr"><i data-ui-icon="lock sm"></i><span id="addr"></span></div>
+  <span class="ui-segment" role="group" aria-label="How the next article comes" id="how"><button data-value="below" aria-pressed="true">Follows below</button><button data-value="count" aria-pressed="false">Countdown</button><button data-value="pull" aria-pressed="false">Pull up</button></span>
+</div><div class="fill" id="fill"></div></header>
+<main id="flow"></main>
+<script>
+(() => {
+  /* Guides of an invented invoicing product */
+  const G = [
+    { id: 'payment-reminders', t: 'How to word a payment reminder', min: 3, by: 'Malik Osei', txt: `<p>Most late invoices are forgotten, not refused. A short, friendly note gets more of them paid than a stern one, and it costs you nothing.</p><p>Say which invoice it is, what is owed and since when. Put the link to pay in the same message, so nobody has to look for it.</p><h2>The first reminder</h2><p>Send it two days after the due date. Write as if the customer has simply missed it, because that is usually true. One sentence and the link are enough.</p><p>Leave out any talk of fees or next steps. You can still say that later, and you cannot take it back.</p><h2>The second reminder</h2><p>Wait a week. Now name a day: “Please pay by Friday 8 January.” A date is easier to act on than “as soon as possible”.</p><p>Ask one question, such as whether something was wrong with the work. Many late payments hide a small complaint that nobody wanted to bring up.</p><h2>After that, call</h2><p>A third email is read like the first two. A call of two minutes tells you whether the money is coming, and when.</p>` },
+    { id: 'deposits', t: 'When to ask for a deposit', min: 2, by: 'Imogen Kerr', txt: `<p>Ask for a deposit when you have to spend money before you can start: materials, a booked day, somebody you hire for the job.</p><p>A third of the total is easy to explain. For small jobs, ask for the material alone and say so on the quote.</p><h2>Put it on the quote</h2><p>People accept what they read before they say yes. Write the sum and what it is for, and start once it has arrived.</p><p>Say what happens if the job is cancelled. One line is enough: what you keep, and what goes back.</p><h2>Take it off at the end</h2><p>Show the deposit on the final invoice as already paid. The customer sees the full price, what they gave you and what is left.</p>` },
+    { id: 'what-belongs-on-an-invoice', t: 'What belongs on an invoice', min: 2, by: 'Malik Osei', txt: `<p>An invoice answers four questions: who did the work, what was done, what it costs and how to pay. Whatever does not answer one of them can go.</p><p>Put the total and the due date at the top. They are what people look for, and what they check again a week later.</p><h2>Describe the work in their words</h2><p>“Repaired the kitchen light, two hours” is approved faster than “Service call 2B”. The person who pays was often not there.</p><p>Give every invoice its own number, and use it whenever you write about it.</p>` }];
+  const MORE = [['Quotes that get a yes', '4 min'], ['Five ways to get paid sooner', '3 min'], ['Working with a bookkeeper', '5 min']];
+  const $ = (s, r = document) => r.querySelector(s), I = ui.icon, flow = $('#flow'), still = matchMedia('(prefers-reduced-motion: reduce)');
+  let how = 'below', on = 0, last = 0, stop = false, fail = false, slow = false, timer, tick, left = 8, busy = false;
+  const art = (i) => `<article class="art" id="a${i}" data-i="${i}" aria-labelledby="t${i}"><h1 id="t${i}" tabindex="-1">${G[i].t}</h1><p class="by">${G[i].by}, ${G[i].min} minutes to read</p><div class="txt">${G[i].txt}</div><div class="done"><p>End of “${G[i].t}”</p><button class="ui-btn ui-btn--sm" type="button" data-ui-press aria-pressed="false">${I('bookmark', 'sm')}Save</button></div></article>`;
+  const seam = (i) => `<div class="seam" id="s${i}"><div class="seam__in"><div class="seam__t"><small>Next guide, ${G[i].min} minutes</small><b>${G[i].t}</b></div><div class="seam__do"><button class="ui-btn" type="button" data-stop>Stop here</button></div></div></div>`;
+  const all = (read) => `<section class="all" id="all"><h2 tabindex="-1">${read === 1 ? 'More guides' : `You have read ${read} guides`}</h2><p>Nothing more loads by itself. Choose what comes next.</p><ul>${(read < 3 ? G.slice(read).map((g) => [g.t, `${g.min} min`, g.id]) : []).concat(MORE).slice(0, 4).map(([t, m, id]) => `<li><button type="button" data-guide="${id || ''}"><span>${t}</span><span>${m}</span></button></li>`).join('')}</ul></section><footer>Harrow, invoicing for small teams. Help, prices, contact</footer>`;
+  const add = (html) => flow.insertAdjacentHTML('beforeend', html);
+  /* Which one is being read: the last article whose top has passed 40% of the window. Address, title and the line follow it. */
+  function where() { const line = innerHeight * .4; let now = +$('.art').dataset.i; document.querySelectorAll('.art').forEach((a) => { if (a.getBoundingClientRect().top < line) now = +a.dataset.i; });
+    const r = $(`#a${now}`).getBoundingClientRect(), span = Math.max(1, r.height - innerHeight + 57), done = Math.min(1, Math.max(0, (57 - r.top) / span)); $('#fill').style.width = `${done * 100}%`;
+    if (now !== on || !$('#addr').textContent) { on = now; $('#addr').textContent = `harrow.example/guides/${G[on].id}`; document.title = G[on].t; } }
+  function begin(i, mode = how) { clearTimeout(timer); quit(); how = mode; on = last = i; stop = false; busy = false; $('#addr').textContent = ''; flow.innerHTML = art(i); flow.style.translate = ''; document.querySelectorAll('#how button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === how)); after(); where(); }
+  /* What stands under the last article */
+  function after() { const n = last + 1; if (n >= G.length) return add(all(n)); if (how === 'count') add(card(n)); if (how === 'pull') add(`<div class="pull" id="pull"><span class="pull__a">${I('arrow-up')}</span><p id="pt">Pull up for the next guide</p><b>${G[n].t}</b><button class="ui-btn" type="button" data-next>Open it</button></div>`); }
+  /* 1. Follows below: fetched when one window is left */
+  function near() { if (how !== 'below' || stop || busy || last + 1 >= G.length || document.documentElement.scrollHeight - scrollY - innerHeight > innerHeight) return; fetchNext(); }
+  function fetchNext() { busy = true; const n = last + 1; add(seam(n)); add('<div class="wait" id="wait"><span class="ui-skel" style="width:70%;height:30px"></span><span class="ui-skel" style="width:36%"></span><span class="ui-skel"></span><span class="ui-skel"></span><span class="ui-skel" style="width:82%"></span><span class="ui-sr">Loading the next guide</span></div>');
+    if (slow) return; timer = setTimeout(() => { $('#wait').remove(); if (fail) { fail = false; add(`<div class="wait" id="wait"><div class="ui-alert ui-alert--bad" role="alert">${I('alert')}<div class="ui-alert__body"><p class="ui-alert__title">The next guide did not load</p><p>The one above is complete.</p></div><button class="ui-btn ui-btn--sm" type="button" data-again>Try again</button></div></div>`); return; } add(art(n)); last = n; busy = false; if (last + 1 >= G.length) add(all(n + 1)); where(); }, 450); }
+  function halt() { const by = [...document.querySelectorAll('.seam')].pop(); clearTimeout(timer); stop = true; busy = false; while (by.nextSibling) by.nextSibling.remove(); const n = +by.id.slice(1); by.remove(); last = n - 1; add(all(n)); $('#all h2').focus({ preventScroll: true }); $('#all').scrollIntoView({ block: 'nearest' }); where(); }
+  /* 2. Countdown: starts when the end is in view, waits while somebody is on it, stops for good when they scroll up or press */
+  const C = 2 * Math.PI * 23, card = (n) => `<div class="seam" id="card"><div class="seam__in"><div class="count" id="ring" aria-hidden="true"><svg viewBox="0 0 52 52"><circle class="t" cx="26" cy="26" r="23"/><circle class="v" cx="26" cy="26" r="23" stroke-dasharray="${C}"/></svg><span>8</span></div><div class="seam__t"><small id="cs">Next guide opens by itself</small><b>${G[n].t}</b></div><div class="seam__do"><button class="ui-btn" type="button" data-stay>Stay here</button><button class="ui-btn ui-btn--primary" type="button" data-next>Read it now</button></div></div></div>`;
+  const quit = () => { clearInterval(tick); tick = 0; left = 8; };
+  const paint = () => { const r = $('#ring'); if (!r) return; $('span', r).textContent = Math.ceil(left); $('.v', r).style.strokeDashoffset = C * (1 - left / 8); };
+  function stay() { quit(); stop = true; $('#ring')?.remove(); if ($('#cs')) $('#cs').textContent = 'Next guide'; $('[data-stay]')?.remove(); }
+  function count() { const c = $('#card'); if (how !== 'count' || stop || tick || !c || c.getBoundingClientRect().bottom > innerHeight + 4 || ui.state === 'countdown' && !moved) return; if (still.matches) return stay(); let t = performance.now(); ui.say(`${G[last + 1].t} opens in 8 seconds. Press Stay here to stop it.`);
+    tick = setInterval(() => { const n = performance.now(), d = (n - t) / 1000; t = n; if (hf?.paused || document.hidden || c.matches(':hover') || c.contains(document.activeElement)) return; left -= d; paint(); if (left <= 0) open(); }, 100); }
+  /* Opens it in place of this one, at its top. The reader is told, and the way back is the arrow. */
+  function open(i = last + 1) { quit(); begin(i); scrollTo(0, 0); $(`#t${i}`).focus({ preventScroll: true }); if (matchMedia('(prefers-reduced-motion: no-preference)').matches) flow.animate([{ opacity: 0, translate: '0 40px' }, { opacity: 1, translate: '0 0' }], { duration: 260, easing: 'ease-out' }); ui.settle(flow); }
+  /* 3. Pull: go on past the end, with resistance. Let go after 90 px and it opens; before that it springs back. */
+  let pulled = 0, from = null, wheelT; const end = () => scrollY + innerHeight >= document.documentElement.scrollHeight - 2, pull = (d) => { if (how !== 'pull' || !$('#pull')) return; pulled = Math.max(0, d); flow.classList.remove('back'); flow.style.translate = `0 ${-Math.min(110, pulled * .55)}px`; const far = pulled > 90; $('#pull').classList.toggle('is-far', far); $('#pt').textContent = far ? 'Let go to open it' : 'Pull up for the next guide'; };
+  const letGo = () => { if (!pulled) return; const far = pulled > 90; pulled = 0; from = null; if (far) return open(); flow.classList.add('back'); flow.style.translate = ''; };
+  addEventListener('touchstart', (e) => { from = null; }, { passive: true });
+  addEventListener('touchmove', (e) => { if (how !== 'pull') return; const y = e.touches[0].clientY; if (from === null) { if (end()) from = y; return; } const d = from - y; if (d > 0 && end()) { if (e.cancelable) e.preventDefault(); pull(d); } else if (pulled) pull(0); }, { passive: false });
+  addEventListener('touchend', letGo); addEventListener('touchcancel', () => { pulled = Math.min(pulled, 1); letGo(); });
+  addEventListener('wheel', (e) => { if (how !== 'pull' || !end() || (e.deltaY < 0 && !pulled)) return; pull(pulled + e.deltaY * .4); clearTimeout(wheelT); wheelT = setTimeout(letGo, 220); }, { passive: true });
+
+  let was = 0, moved = false; addEventListener('scroll', () => { const y = scrollY; if (how === 'count' && tick && y < was - 40) stay(); if (Math.abs(y - was) > 4) was = y; where(); near(); count(); }, { passive: true });
+  ['wheel', 'keydown', 'pointerdown', 'touchstart'].forEach((k) => addEventListener(k, () => { moved = true; }, { passive: true }));
+  document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if ('stop' in b.dataset) halt(); else if ('stay' in b.dataset) { stay(); $('[data-next]').focus(); } else if ('next' in b.dataset) open(); else if ('again' in b.dataset) { $('#wait').remove(); [...document.querySelectorAll('.seam')].pop().remove(); fetchNext(); $('#wait').scrollIntoView({ block: 'nearest' }); }
+    else if ('guide' in b.dataset) { const i = G.findIndex((g) => g.id === b.dataset.guide); if (i >= 0) open(i); else ui.toast(`“${b.firstChild.textContent}” opens here`); } else if (b.id === 'back') ui.toast('Back to the list of guides, with one press, however many you have read'); });
+  $('#how').addEventListener('ui:change', (e) => { begin(on, e.detail.value); foot(e.detail.value === 'below' ? .55 : 0); near(); });
+  /* Shows the end of the first guide: that is what this option is about */
+  const foot = (part) => { const d = $(`#a${on} .done`).getBoundingClientRect(); scrollTo({ top: part ? scrollY + d.top - innerHeight * (1 - part) : 1e6, behavior: 'instant' }); };
+  const s = ui.state; slow = s === 'loading'; fail = s === 'failed';
+  begin(s === 'last' ? 2 : 0, { countdown: 'count', 'pull-up': 'pull' }[s] || 'below');
+  if (s === 'default') { add(seam(1)); add(art(1)); last = 1; foot(.62); } else if (s === 'stopped') { add(seam(1)); halt(); } else if (s === 'loading' || s === 'failed') { foot(.7); near(); foot(.6); setTimeout(() => foot(.6), 480); } else if (s === 'countdown') { left = 6; paint(); foot(0); } else if (s === 'pull-up' || s === 'last') foot(0);
+  where();
+})();
+</script>
+</body>
+</html>

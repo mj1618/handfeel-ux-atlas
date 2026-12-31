@@ -3,7 +3,7 @@
 
 All questions by topic. Say how many each person gets from each topic.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-builders.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tests that are repeated or taken side by side: yearly checks, driving theory, exams, certificates.

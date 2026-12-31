@@ -3,7 +3,7 @@
 
 Pick a plan by days a week, choose your training days and a start date.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Members without a coach, and people new to training
@@ -72,5 +72,6 @@ List first, the plan on its own screen with All plans as the way back. Days are 
 
 - [Template gallery pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/template-gallery-pages.md): Pick a good starting point instead of an empty page.
 - [AI draft of a workout plan](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans/ai-draft-plan.md): Describe the person in a sentence. Check the draft, swap exercises, then send it.
-- [Course catalogues](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-catalogues.md): Find a course by subject, level and time.
+- [Course catalogues](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-catalogues.md): Find courses by subject, level and time, compare them, and register.
+- Alternative to [Exercise finder with a body map](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans/exercises-by-muscle.md): Press a muscle on the body, say what equipment you have, and watch the movements that fit.
 - Alternative to [Workout list, recent first](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-tracking/workout-picker.md) in Start, follow and finish a workout: What you did last stands on top. Press it to start, or press the small goal button first.

@@ -3,7 +3,7 @@
 
 Who must do which training until when, the late ones first, with a Remind button.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-builders.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Whoever has to make sure that everybody does their training: HR, safety, team leaders.
@@ -85,3 +85,4 @@ Each row becomes a block: person, training, how late, with Remind at the right. 
 - [Inspections and safety checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections.md): Go through the same checks on the spot, record what is wrong with proof, and get it put right.
 - Alternative to [Skills matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews/skills-and-gaps.md) in Performance reviews: People down, skills across, the level in each square, and beside it the gaps that need closing.
 - Alternative to [Training matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-training/training-matrix.md) in Staff courses and mentors: People down, courses across. Missing ones stand out, and one press books them.
+- Alternative to [Controlled documents with review dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance/controlled-documents.md) in Risk registers and compliance checks: Each procedure has one valid version, a date for its next review, and a list of who holds a copy.

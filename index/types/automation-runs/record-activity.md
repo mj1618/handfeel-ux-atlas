@@ -3,7 +3,7 @@
 
 On the order itself: what automations will send, what they sent, and why some did not run.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-runs.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-runs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Support and sales staff who are asked “why did I get this?” or “where is my email?”, and know the customer, not the automation.

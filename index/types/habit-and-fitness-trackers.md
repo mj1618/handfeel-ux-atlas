@@ -4,7 +4,7 @@
 Note what you did for your body today and see whether you are getting closer to your goal.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-11 options, most useful first. Usefulness 36 of 100, which is how likely a normal product needs this. Also called: fitness tracker, health tracker, daily habits, streaks, hydration tracker, weight tracker, workout log, home exercise plan, sleep summary, sleep report, sleep stages, sleep tracker, hypnogram, breathing exercise, breathing guide, paced breathing, box breathing, breathing circle, meditation timer.
+14 options, most useful first. Usefulness 36 of 100, which is how likely a normal product needs this. Also called: fitness tracker, health tracker, daily habits, streaks, hydration tracker, weight tracker, workout log, home exercise plan, sleep summary, sleep report, sleep stages, sleep tracker, hypnogram, breathing exercise, breathing guide, paced breathing, box breathing, breathing circle, meditation timer, readiness score, recovery score, training readiness, body battery, health metric detail, heart rate history, health measure page, screen time report, digital wellbeing report, app usage list, app time limit.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -20,6 +20,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If patients follow a plan at home and should report pain: **Home exercises with feedback** (`home-exercises`). It shows the movement, counts sets and asks how it went.
 - If a device measures the night and people ask why they are tired: **Last night's sleep in stages** (`last-night-in-stages`). The sentence names what was unusual, and the graph shows when.
 - If people want to calm down now, not to record something: **Breathing exercise with a moving shape** (`breathe-with-the-shape`). They follow a shape, a tone or a vibration, and have nothing to enter.
+- If people train and ask every morning whether to go hard or rest: **Ready to train, or rest today** (`ready-to-train`). It gives one piece of advice, shows what led to it, and changes the planned session.
+- If somebody wants to follow one measure, from a single hour to a whole year: **One measure, from day to year** (`one-measure-day-to-year`). The same page zooms from day to year, with the usual band behind the figures.
+- If people want to know where their phone time goes, and to cap one app: **Screen time, with a limit per app** (`screen-time-report`). The limit is set on the bar of the app, and it says how often it would have stopped them.
 
 ## Compare
 
@@ -36,6 +39,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Home exercises with feedback | Sets, pain, effort | 1 press per set | How to do it | Very good | High: moving pictures |
 | Last night's sleep in stages | Nothing, a device measures | None | What was unusual last night | Not needed | High: device data, stages |
 | Breathing exercise with a moving shape | Pace and minutes, once | 2 presses | When to breathe in, out | Good, eyes closed too | Low |
+| One measure, from day to year | Nothing, or one value | 3 presses | What is usual for you | Not needed | Medium: four time spans |
+| Ready to train, or rest today | Nothing, or how you feel | 1 press | Hard, easy or rest today | Good | High: device data, a model |
+| Screen time, with a limit per app | Nothing, or a limit | 2 presses | Which apps take the time | Not needed | High: needs system access |
 
 ## Options
 
@@ -94,6 +100,21 @@ One sentence says what was unusual; a graph shows when you were awake, in REM, l
 Breathe in while the shape grows and out while it shrinks, for the minutes you set. Best for: Calm, sleep and stress apps, a pause inside a work tool, or the wait before a test. Avoid when: People want to log or measure something, or cannot look or listen at that moment.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/breathe-with-the-shape.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/habit-and-fitness-trackers/previews/breathe-with-the-shape.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/habit-and-fitness-trackers/previews/breathe-with-the-shape-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/habit-and-fitness-trackers/breathe-with-the-shape.html)
 
+### 12. One measure, from day to year (`one-measure-day-to-year`)
+
+One measure fills the page. Day, week, month or year, with your usual band behind it. Best for: Heart rate, weight or any other figure that a device measures all the time. Avoid when: One figure a day towards a goal: the weight log is quicker.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/one-measure-day-to-year.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/habit-and-fitness-trackers/previews/one-measure-day-to-year.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/habit-and-fitness-trackers/previews/one-measure-day-to-year-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/habit-and-fitness-trackers/one-measure-day-to-year.html)
+
+### 13. Ready to train, or rest today (`ready-to-train`)
+
+One piece of advice for today, a score on a dial, and the reasons for it below. Best for: Training apps with a watch or ring that is worn at night. Avoid when: Nothing is measured at night, or people train only now and then.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/ready-to-train.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/habit-and-fitness-trackers/previews/ready-to-train.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/habit-and-fitness-trackers/previews/ready-to-train-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/habit-and-fitness-trackers/ready-to-train.html)
+
+### 14. Screen time, with a limit per app (`screen-time-report`)
+
+Time on the phone per day and app, with a limit you set on the bar itself. Best for: Phone systems, browsers and family apps that can see which app is open. Avoid when: You only know the time in your own app.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/screen-time-report.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/habit-and-fitness-trackers/previews/screen-time-report.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/habit-and-fitness-trackers/previews/screen-time-report-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/habit-and-fitness-trackers/screen-time-report.html)
+
 ## Pitfalls
 
 - A streak that falls to zero after one missed day. Show days out of the last 30, and let people skip on purpose.
@@ -107,6 +128,7 @@ Breathe in while the shape grows and out while it shrinks, for the minutes you s
 - Bars that do not start at zero for heart rate or weight. Use dots or a line.
 - An exercise plan with ten exercises. Three to five get done.
 - A low score in red for a short night. Say what was different and leave it there.
+- A readiness score without its reasons. People follow it blindly or stop believing it.
 
 ## Often used with it
 

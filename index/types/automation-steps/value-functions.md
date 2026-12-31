@@ -3,7 +3,7 @@
 
 Put a value into the text as a chip, then choose from a list what it should look like.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-steps.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-steps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Messages and fields with names, dates and amounts, filled in by people who never typed a formula.

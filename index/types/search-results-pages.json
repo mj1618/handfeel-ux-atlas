@@ -3,7 +3,7 @@
  "name": "Search results pages",
  "section": "page-examples",
  "job": "Find the right thing among everything a search brought back.",
- "summary": "A list, filters, tabs, groups, a preview, an AI answer, a map, near matches, or places inside documents.",
+ "summary": "A list, filters, tabs, groups, preview, AI answer, map, near matches, strength of match, register, places in documents.",
  "usefulness": 80,
  "aka": [
   "search results page",
@@ -24,7 +24,19 @@
   "partial matches",
   "filter relaxation",
   "search inside documents",
-  "full-text search"
+  "full-text search",
+  "public register search",
+  "company register",
+  "register lookup",
+  "licence check",
+  "license lookup",
+  "professional register",
+  "verify a professional",
+  "match quality",
+  "match strength",
+  "relevance score",
+  "search confidence label",
+  "weak matches"
  ],
  "tags": [
   "search",
@@ -82,6 +94,16 @@
    "if": "Results are long texts, and people look for one sentence in them",
    "use": "matching-passages-inside-documents",
    "because": "The sentence stands on the results page, and a press opens the document there instead of on page 1."
+  },
+  {
+   "if": "People check whether a person or firm is licensed, before they trust them",
+   "use": "public-register",
+   "because": "The status is in the row, similar names stand apart, and the search can be proved. Not tested yet."
+  },
+  {
+   "if": "People type several words, and few results have them all",
+   "use": "strength-of-each-match",
+   "because": "Each result says what it has and what it lacks, and weak ones stand apart. Not tested yet."
   }
  ],
  "compare": {
@@ -165,6 +187,22 @@
     "Mixed, short records one row",
     "Places as full-width rows",
     "Large, text split by heading"
+   ],
+   "public-register": [
+    "Exact names with their status",
+    "Type the number instead",
+    "Status in the row, open none",
+    "One kind: entries",
+    "Status under the name",
+    "Medium, plus true data"
+   ],
+   "strength-of-each-match": [
+    "Results that have every word",
+    "Strong only, one press",
+    "Words that fit are named",
+    "Mixed, kind named per row",
+    "Level above the title",
+    "Medium: levels need trying"
    ]
   }
  },
@@ -200,7 +238,8 @@
   "pagination",
   "empty-states",
   "loading",
-  "launchers"
+  "launchers",
+  "id-number-fields"
  ],
  "sources": [
   {
@@ -390,6 +429,46 @@
    "publisher": "Microsoft",
    "howUsed": "Search across files: results grouped by file with the number of hits, each hit shown in its line, one press opens the file there.",
    "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Find and update company information",
+   "url": "https://find-and-update.company-information.service.gov.uk/",
+   "publisher": "Companies House",
+   "howUsed": "Exact name first, status and dates in the result row.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Registers of practitioners",
+   "url": "https://www.ahpra.gov.au/Registration/Registers-of-Practitioners.aspx",
+   "publisher": "Ahpra",
+   "howUsed": "Conditions on a registration are shown in the public register.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Search the register",
+   "url": "https://olr.gdc-uk.org/SearchRegister",
+   "publisher": "General Dental Council",
+   "howUsed": "Search by name or number, similar sounding names as a choice, and people who were removed.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Display smart search quality in a grid",
+   "url": "https://docs.appian.com/suite/help/25.4/recipe-display-smart-search-quality-in-grid.html",
+   "publisher": "Appian",
+   "howUsed": "Words for the level instead of the score, and testing the limits on your own data.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Semantic ranking in Azure AI Search",
+   "url": "https://learn.microsoft.com/en-us/azure/search/semantic-search-overview",
+   "publisher": "Microsoft",
+   "howUsed": "A score with a meaning for each level.",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -1263,7 +1342,16 @@
     "booking",
     "hr"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "search-results-pages/public-register",
+     "as": "alternative"
+    },
+    {
+     "ref": "search-results-pages/strength-of-each-match",
+     "as": "alternative"
+    }
+   ],
    "path": "web/page-examples/search-results-pages/near-matches-below-exact-results.html",
    "preview": "web/page-examples/search-results-pages/previews/near-matches-below-exact-results.jpg",
    "previewSize": [
@@ -1404,6 +1492,10 @@
     {
      "ref": "text-styles/highlighted-text",
      "as": "alternative"
+    },
+    {
+     "ref": "search-results-pages/strength-of-each-match",
+     "as": "alternative"
     }
    ],
    "path": "web/page-examples/search-results-pages/matching-passages-inside-documents.html",
@@ -1534,6 +1626,250 @@
     680
    ],
    "previewPhone": "web/page-examples/search-results-pages/previews/results-on-a-map-phone.jpg"
+  },
+  {
+   "id": "public-register",
+   "name": "Public register with status of each entry",
+   "usefulness": 43,
+   "idea": "Type a name or number. Exact entries come first with valid, limited or ended, and similar names stand apart.",
+   "bestFor": "Registers of licences, professions, companies and charities, where people check somebody before they trust them.",
+   "avoidWhen": "Results are not people or firms with a status, or people browse rather than check.",
+   "tradeoffs": {
+    "gains": [
+     "Whether it is valid is read in the list, without opening",
+     "A person with nearly the same name is not taken for the right one",
+     "The search can be proved later, also when nothing was found"
+    ],
+    "costs": [
+     "Limits and reasons need plain words, agreed with lawyers",
+     "Old entries must stay, or a missing one is misread"
+    ]
+   },
+   "seenIn": [
+    "Companies House (find company information)",
+    "Ahpra (register of practitioners)",
+    "General Dental Council (search the register)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "One large field for name or number, and where to find the number",
+     "Heading: “3 entries for exactly Daniel Marsh”, and Proof of this search",
+     "A row: name, number, kind and town. At the right the status as word and icon, its date, and the limit",
+     "Under a thick line: “Similar names, not the same”",
+     "An entry: the status large in a box, then the facts",
+     "When the register was last updated"
+    ],
+    "flow": [
+     "Type and press Search",
+     "Compare the number with the card in your hand",
+     "Open the entry to read limits in full",
+     "Proof of this search: a page with number, time and result, to save as PDF"
+    ],
+    "behaviour": [
+     "A number is matched exactly and never guessed",
+     "Several people with one name: the heading says that they are different people",
+     "Ended entries stay in the list for 10 years, with date and reason",
+     "Somebody who changed the name is found under the old one, which is shown",
+     "No entry: what to check before deciding, and how to report",
+     "If the register does not answer, it says that this is not a no"
+    ],
+    "states": [
+     "Default: three people with one name",
+     "By number",
+     "Found by an earlier name",
+     "A limited entry open",
+     "An ended entry open",
+     "Nothing found, similar names below",
+     "No such number",
+     "Proof of the search",
+     "The register does not answer"
+    ],
+    "keyboard": [
+     "Enter searches; the heading with the number found gets the focus",
+     "Tab goes from entry to entry, Enter opens",
+     "Back returns to the same entry"
+    ],
+    "phone": "The status stands under name and number. Proof of this search is a full-width button above the list.",
+    "a11y": [
+     "Status is a word with an icon, never colour alone",
+     "The whole row is one link named with the person",
+     "The result heading is read out after each search"
+    ],
+    "copy": [
+     "“Limited. Only under supervision, no work on switchboards”",
+     "“Similar names, not the same”",
+     "“Nobody is called exactly …”",
+     "“This says nothing about Daniel Marsh. Please do not take it as a no.”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Same order; a code on the licence card opens the entry"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "Say the number, hear name and status"
+    },
+    {
+     "formFactor": "api",
+     "ref": "",
+     "how": "Number in, status and dates out, for firms that check many"
+    }
+   ],
+   "alternatives": [
+    "simple-results-list",
+    "id-number-fields/tax-number-field",
+    "near-matches-below-exact-results",
+    "patient-records/find-patient"
+   ],
+   "states": [
+    "default",
+    "by-number",
+    "earlier-name",
+    "entry-open",
+    "entry-ended",
+    "nothing-found",
+    "no-such-number",
+    "proof",
+    "not-answering"
+   ],
+   "height": 820,
+   "width": "full",
+   "apps": [
+    "any",
+    "health",
+    "property",
+    "education"
+   ],
+   "linkedFrom": [],
+   "path": "web/page-examples/search-results-pages/public-register.html",
+   "preview": "web/page-examples/search-results-pages/previews/public-register.jpg",
+   "previewSize": [
+    1200,
+    820
+   ],
+   "previewPhone": "web/page-examples/search-results-pages/previews/public-register-phone.jpg"
+  },
+  {
+   "id": "strength-of-each-match",
+   "name": "Strength of each match",
+   "usefulness": 42,
+   "idea": "Each result says strong, partly or weak, and which words it has. Weak ones stand apart below.",
+   "bestFor": "Searches with several words where few results have them all: documents, parts, candidates, cases.",
+   "avoidWhen": "Short searches, where every result has the word, or records found by number.",
+   "tradeoffs": {
+    "gains": [
+     "People stop reading where it gets weak",
+     "“Not in it: motor” explains a strange result",
+     "A word that is missing no longer empties the page"
+    ],
+    "costs": [
+     "Limits between the levels must be tried with your own searches",
+     "One more thing in every row"
+    ]
+   },
+   "seenIn": [
+    "Appian (search quality shown in a grid)",
+    "Azure AI Search (relevance score with levels)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Search field and “9 good matches for standing desk motor warranty”",
+     "All or Strong only, and How strength is worked out",
+     "A row as in the simple list, plus “Fits” and “Not in it” with the words",
+     "At the right: three bars and the word Strong, Partly or Weak",
+     "Under a thick line: the weak matches, the first three, and Show all"
+    ],
+    "flow": [
+     "Search with several words",
+     "Read from the top; the words under each result say why it is there",
+     "Strong only leaves the ones with every word",
+     "Below the line, open the weak ones if nothing fits"
+    ],
+    "behaviour": [
+     "Strong has every word. Partly lacks one but has the rare ones that count most. Weak has few, or only common ones",
+     "Rare words count more than words that stand nearly everywhere",
+     "No percentage: the same figure means something else in the next search",
+     "When all results are strong the levels are not shown, because they would say nothing",
+     "The heading counts good matches only"
+    ],
+    "states": [
+     "Default: strong, partly and weak",
+     "Weak matches open",
+     "Strong only",
+     "Only weak matches",
+     "All the same: no levels",
+     "Nothing found"
+    ],
+    "keyboard": [
+     "Tab: field, All or Strong only, then results",
+     "Enter opens a result",
+     "Show all weak matches keeps the focus on the button"
+    ],
+    "phone": "The level stands above the title, bars and word. The short explanation is left out.",
+    "a11y": [
+     "The level is a word; the bars only repeat it",
+     "“Fits” and “Not in it” are text, so marks are not needed to understand it",
+     "The number of good matches is announced"
+    ],
+    "copy": [
+     "“9 good matches for …”",
+     "“Fits: standing, desk, motor. Not in it: warranty”",
+     "“They have few of your words, or only common ones.”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Level above the title"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "A column with strong, partly or weak, sortable"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "“Three strong matches. The first is …”"
+    }
+   ],
+   "alternatives": [
+    "simple-results-list",
+    "near-matches-below-exact-results",
+    "sorting/best-first-with-reason",
+    "matching-passages-inside-documents"
+   ],
+   "states": [
+    "default",
+    "weak-open",
+    "strong-only",
+    "only-weak",
+    "all-the-same",
+    "no-match"
+   ],
+   "height": 820,
+   "width": "full",
+   "apps": [
+    "content",
+    "support",
+    "hr",
+    "crm"
+   ],
+   "linkedFrom": [],
+   "path": "web/page-examples/search-results-pages/strength-of-each-match.html",
+   "preview": "web/page-examples/search-results-pages/previews/strength-of-each-match.jpg",
+   "previewSize": [
+    1020,
+    697
+   ],
+   "previewPhone": "web/page-examples/search-results-pages/previews/strength-of-each-match-phone.jpg"
   }
  ],
  "created": "2026-12-28",

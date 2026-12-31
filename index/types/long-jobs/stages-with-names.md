@@ -86,7 +86,7 @@ The same vertical line at full width. The question of a stuck step has a full-wi
 
 - [Inline progress bar with count](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/count-in-place.md): A bar where you pressed the button, with "340 of 1,250" and the time left.
 - [Milestone tracker with dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/stages-with-dates.md) in Progress and status trackers: Named stages in a line: done ones have a date, the next has an expected one.
-- [Automation overviews and runs](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-runs.md): See that automations work, find out why one did not, and put it right.
+- [Automation overviews and runs](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-runs.md): See that automations work, find out why one did not, put it right, and know what they save.
 - [Agent step log](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work/steps-in-plain-words.md) in Agents at work: A list of steps in plain words: done, running now and still to come. Open one to see the work.
 - Alternative to [Loading overlay on a table](https://mj1618.github.io/handfeel-ux-atlas/index/types/loading/cover-over-the-table.md) in Loading states: A pale cover locks the rows, and a box on it says what runs and how far.
 - Alternative to [Bulk action that stops at a failed step](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/stopped-at-one-step.md) in Bulk actions: One press runs four steps. If one fails, it is named, and you carry on from there.

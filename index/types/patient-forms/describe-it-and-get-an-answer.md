@@ -3,7 +3,7 @@
 
 Check for danger signs, describe the problem with photos, and get an answer in writing by a set hour.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clinics that settle rashes, coughs, questions and results without a visit
@@ -94,3 +94,4 @@ One column. Photos stand two in a row and open the camera. Send is full width at
 - [Appointment request form](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/appointment-request.md): Say what is wrong and mark every part of a day that suits you. The clinic answers.
 - [Video visit: device check and waiting room](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/video-visit-waiting-room.md): Check camera and sound, wait and see how late it is, then the call opens.
 - [Short form, we call back](https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms/short-form-we-call-back.md) in Enquiry and quote request forms: Name, phone, one line and a time that suits. A named person calls you then.
+- Alternative to [Order a treatment by questionnaire](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/treatment-by-questionnaire.md): Health questions, delivery, then a prescriber says yes, asks more, or refuses with a reason.

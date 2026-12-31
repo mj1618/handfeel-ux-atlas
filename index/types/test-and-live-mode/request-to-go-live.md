@@ -3,7 +3,7 @@
 
 Fill in a short form, then see who is checking it and when you get an answer.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/test-and-live-mode.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/test-and-live-mode.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Payments, bulk messages, public services and marketplaces, where a person must rule out abuse.

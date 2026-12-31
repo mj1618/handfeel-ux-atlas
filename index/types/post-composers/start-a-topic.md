@@ -3,7 +3,7 @@
 
 As you type the title, topics like it appear with their answers. The form asks what each board needs.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Customer communities, forums, question pages and help desks, where the same things get asked again and again.
@@ -91,4 +91,5 @@ One column. The similar topics are a button right under the title, 4 similar top
 - [Create post box above a feed](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/create-post-box.md): One line above the feed that opens into a text field with photo, link and poll.
 - [Best answer first (Q&A)](https://mj1618.github.io/handfeel-ux-atlas/index/types/discussion-pages/best-answer-first.md) in Discussion and question pages: The accepted answer comes right under the question, the others follow by votes.
 - [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md): Find the answer to a problem yourself, or reach a person without starting over.
+- Alternative to [Topic label on a post](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/label-from-the-group.md): Pick one of the board’s own labels before you post. It stands on the post, and a press on it filters.
 - Alternative to [Rules at the first post](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-and-safety-pages/first-post-reminder.md) in Product support and safety pages: Three rules stand beside your first post and tick themselves off as you write.

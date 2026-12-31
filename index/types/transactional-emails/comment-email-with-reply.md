@@ -3,7 +3,7 @@
 
 Shows the whole comment. Reply from your inbox, and the answer appears in the product.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md
 Rebuild it with the product's own components. 
 
 - Best for: Comments, tickets, questions about a booking or an order, above all with people who rarely sign in.

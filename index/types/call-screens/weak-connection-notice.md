@@ -3,7 +3,7 @@
 
 A bar in the call says whose line is weak and offers what helps: no video, or go on by phone.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any call over the internet, above all with people at home or on the move
@@ -86,4 +86,5 @@ The bar stands above the faces, its buttons fill a second row and the cross stay
 - [Voice call screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens/voice-call-screen.md): One name, the time, six round buttons and a red one to hang up.
 - [Video call with control bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens/video-call-with-control-bar.md): Faces above, and one row of labelled buttons at the foot that never moves.
 - [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md): Tell everyone about something that concerns the whole product or account.
+- Alternative to [Call ended screen: rejoin or rate the call](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens/rate-or-rejoin.md): After you leave: go back in, open the notes, or give stars. Few stars ask what was wrong.
 - Alternative to [Connection strength bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-saver/connection-strength-bars.md) in Data saver: Four bars show how good the connection is. Words come only when it is weak or gone.

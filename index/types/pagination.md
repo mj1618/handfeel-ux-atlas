@@ -3,8 +3,8 @@
 
 Let someone move through a long list and find their place again.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-5 options, most useful first. Usefulness 83 of 100, which is how likely a normal product needs this. Also called: pager, page numbers, load more, show more, infinite scroll, endless scroll, next and previous, cursor pagination, keyset pagination, virtual scroll, record navigation, rows per page.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: pagination/next-article-follows.
+6 options, most useful first. Usefulness 83 of 100, which is how likely a normal product needs this. Also called: pager, page numbers, load more, show more, infinite scroll, endless scroll, next and previous, cursor pagination, keyset pagination, virtual scroll, record navigation, rows per page, next article, infinite articles, autoload next article, continuous reading, up next, next page recommendations, overscroll to next, pull to next, autoplay next, read next.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people open one result after another and read each: **Previous and next record** (`previous-and-next-record`). It saves the trip back to the list. Use it together with one of the others.
 - If thousands of rows or photos are in time order, and people know roughly when: **Infinite scroll with position** (`infinite-scroll`). One press on the rail takes them to a month.
 - If you are unsure: **Numbered pages** (`numbered-pages`). It works for 30 rows and for 30,000, and is the easiest to get right.
+- If people read articles, guides or lessons one after another: **Next article loads by itself** (`next-article-follows`). The next one is there when this one ends, and a band between them keeps the end clear.
 
 ## Compare
 
@@ -25,6 +26,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Previous and next only | Type a day or a month | The address holds a row | Dates only, or a limit | Within one page | Nothing moves, a button offers them | Small, and fast on large data |
 | Previous and next record | No, needs a list beside it | The list marks the last one | 14 of 48 | No, one at a time | The list stays as opened | Medium: the list travels along |
 | Infinite scroll with position | Press the rail, or type a month | Month always shown | Position, total and rail | All in one list | Nothing moves | Large |
+| Next article loads by itself | No, only the next one | Address follows the article | Three at most, then a list | No, one after another | Not affected | Medium: address, Back, end |
 
 ## Options
 
@@ -53,6 +55,11 @@ From an open record, go straight to the next one, with "14 of 48" beside it. Bes
 Scrolling loads more by itself, and a rail shows the month you are at and lets you jump. Best for: Photos, files, messages and history in time order, in the thousands. Avoid when: Lists to be worked through or compared, pages with a footer, and results sorted by relevance. In the test: You always know the month, and any month is one press on the rail. The best of the five for going far.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/pagination/infinite-scroll.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/pagination/previews/infinite-scroll.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/pagination/previews/infinite-scroll-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/pagination/infinite-scroll.html)
 
+### 6. Next article loads by itself (`next-article-follows`)
+
+At the end of one article the next one follows: below it, after a countdown, or when you pull. Best for: News, guides, lessons and stories in a clear order, where people came to read and not to look something up. Avoid when: People come for one answer, compare things, or need the footer. Also for forms and records: nobody wants to land in the next customer by scrolling.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/pagination/next-article-follows.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/pagination/previews/next-article-follows.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/pagination/previews/next-article-follows-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/pagination/next-article-follows.html)
+
 ## Pitfalls
 
 - Back from a detail page lands at the top of the list. This is the most common complaint about load more and infinite scroll.
@@ -66,6 +73,7 @@ Scrolling loads more by itself, and a rail shows the month you are at and lets y
 - A total that is a guess. Write "More than 10,000" when you stopped counting.
 - A failed load that empties the list, or that looks like the end of it.
 - Cutting a list into pages that would load quickly as a whole. Up to about 100 plain rows, show them all.
+- A next article that starts without a clear end of the last one. People think it is the same text.
 
 ## Test results
 
@@ -94,6 +102,6 @@ Goals:
 
 ## Often used with it
 
-[Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Product lists and shop filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Card grids](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids.md), [Logs, errors and traces](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers.md), [Lists and feeds](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md), [Loading states](https://mj1618.github.io/handfeel-ux-atlas/index/types/loading.md), [Empty states](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md), [Tables on small screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-screen-tables.md), [List pages (index pages)](https://mj1618.github.io/handfeel-ux-atlas/index/types/index-pages.md), [Search results pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages.md), [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding.md), [Toolbars over tables and lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-toolbars.md), [Sorting a list](https://mj1618.github.io/handfeel-ux-atlas/index/types/sorting.md), [Saved views and columns](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views.md)
+[Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Product lists and shop filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Card grids](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids.md), [Logs, errors and traces](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers.md), [Lists and feeds](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md), [Loading states](https://mj1618.github.io/handfeel-ux-atlas/index/types/loading.md), [Empty states](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md), [Tables on small screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-screen-tables.md), [Article and blog post pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md), [List pages (index pages)](https://mj1618.github.io/handfeel-ux-atlas/index/types/index-pages.md), [Search results pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages.md), [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding.md), [Toolbars over tables and lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-toolbars.md), [Sorting a list](https://mj1618.github.io/handfeel-ux-atlas/index/types/sorting.md), [Saved views and columns](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=pagination. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/pagination.json

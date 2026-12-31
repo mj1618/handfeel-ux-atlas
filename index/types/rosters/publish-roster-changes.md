@@ -3,7 +3,7 @@
 
 Before it goes out: what is still wrong, who has a change, and what each one is told.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Changes to a roster people already have, and planners who answer for rest times and cost.
@@ -88,3 +88,4 @@ One column: problems, people with their changes under the name, message. The pub
 - [Draft and publish](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/draft-and-publish.md) in Saving changes: Edits go into a draft. The live page changes only when you press Publish.
 - [Approve a whole plan](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/yes-to-the-whole-plan.md) in Approvals: A list of steps gets one yes. Untick what you do not want; final steps are marked.
 - Alternative to [Pay run changes review](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs/pay-run-changes-review.md) in Pay runs and payslips: Shows only who gets a different amount than last time, by how much and why.
+- Alternative to [Warnings for breaks, rest and overtime](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters/work-rule-warnings.md): Each shift says at once which work rule it breaks and what that costs, with a change that puts it right.

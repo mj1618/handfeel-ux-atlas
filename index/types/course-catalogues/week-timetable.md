@@ -3,7 +3,7 @@
 
 Monday to Saturday side by side, morning to evening. Press a class for teacher and price.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/course-catalogues.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/course-catalogues.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Gyms, studios, language and evening schools whose classes come back every week
@@ -78,3 +78,4 @@ Six day tabs on top, one day as a list below with the time at the left. The popo
 - [Class timetable with Book buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/class-timetable.md) in Classes, guest lists and helpers: A week of days on top, the classes of one day below, each with places left and one button.
 - [Course list with dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-catalogues/course-list-with-dates.md): One row per start date with day, time, price and free places. Press the days that suit you.
 - Alternative to [Weekly timetable grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables/weekly-timetable-grid.md) in Public timetables: Monday to Saturday side by side, morning to evening. Press a class for its details.
+- Alternative to [Course registration with clash check](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-catalogues/basket-with-clashes.md): Pick several classes for a term. A week plan shows clashes and points, then register for all.

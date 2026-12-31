@@ -3,7 +3,7 @@
 
 One fact at a time in large type: is it still right? Yes, change it, or not now.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/business-profiles.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/business-profiles.md
 Rebuild it with the product's own components. Not tested yet.
 
 A new idea of this atlas, not seen in a product yet. The usual editors wait until the owner notices a mistake. This asks, one fact at a time, starting with those that calls, jobs or a holiday put in doubt. Closest: map providers that ask owners to confirm holiday hours. It fails if it asks too often or without a reason, because people then press Yes unread.
@@ -79,3 +79,4 @@ The buttons stay at the bottom, Yes over the full width. The fact is 24 px.
 - [Review suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/business-profiles/review-suggested-changes.md): Each change somebody suggested is a question, with yours and theirs side by side.
 - [Special hours and holidays](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours/days-that-differ.md) in Opening hours and booking rules: A list of single days that differ from the week, with the visits already booked on them.
 - [Form with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/business-profiles/form-with-preview.md): Fill in one form on the left and watch the public profile change on the right.
+- Alternative to [Business profile insights](https://mj1618.github.io/handfeel-ux-atlas/index/types/business-profiles/seen-called-visited.md): How often your profile was seen, which searches led there, and calls, routes and visits by weekday.

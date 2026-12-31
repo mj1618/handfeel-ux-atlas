@@ -2,8 +2,8 @@
  "id": "job-sheets",
  "name": "Job sheets",
  "section": "projects",
- "job": "Do a job on site or in the workshop, write down what was done, and have it signed off.",
- "summary": "One page, step by step, on my way, parts and hours, signature, second visit, day log, repair card.",
+ "job": "Take a job on site or in the workshop, do it, write down what was done, and have it signed off.",
+ "summary": "Take the job, one page, step by step, on my way, parts and hours, signature, second visit, day log, repair card.",
  "usefulness": 44,
  "aka": [
   "job sheet",
@@ -33,7 +33,21 @@
   "daily report",
   "site diary",
   "construction diary",
-  "logbook"
+  "logbook",
+  "job offer",
+  "driver offer",
+  "driver job offer",
+  "driver offer card",
+  "courier offer",
+  "trip request",
+  "ride request card",
+  "accept a ride",
+  "ride offer to accept",
+  "accept or decline job",
+  "countdown ring",
+  "slide to accept",
+  "batch of drops",
+  "dispatch offer"
  ],
  "tags": [
   "field work",
@@ -45,7 +59,9 @@
   "offline",
   "messages",
   "barcode",
-  "construction"
+  "construction",
+  "dispatch",
+  "driver"
  ],
  "decide": [
   {
@@ -87,6 +103,11 @@
    "if": "Many small parts are used and billed",
    "use": "parts-and-hours",
    "because": "Kits and usual parts take one press, the rest is scanned."
+  },
+  {
+   "if": "A job goes to whoever is near, and must be taken or passed on at once",
+   "use": "offer-with-seconds-to-decide",
+   "because": "Pay, distance and direction can be judged in one look, and the job moves on by itself."
   }
  ],
  "compare": {
@@ -153,6 +174,13 @@
     "Good: cards and scanner",
     "Parts, hours, van stock",
     "Medium: stock, barcodes"
+   ],
+   "offer-with-seconds-to-decide": [
+    "Driver, on the road",
+    "Look, then take or pass",
+    "Very good: one large press",
+    "A job taken or passed on",
+    "High: live offers, distances"
    ]
   }
  },
@@ -165,7 +193,8 @@
   "Two people on one job, each with their own time",
   "Kilometres and travel time",
   "Payment by card on the spot",
-  "The next job’s address at the end"
+  "The next job’s address at the end",
+  "Seconds to decide, and the sound of a new offer"
  ],
  "pitfalls": [
   "Address and access note below the fold, while the person stands at the gate",
@@ -180,7 +209,9 @@
   "Small boxes for people with wet hands",
   "Notes for the office printed on the customer’s report",
   "A copied day that nobody has looked at. Ask once whether the people are still right",
-  "Telling the customer a time and saying nothing when it changes"
+  "Telling the customer a time and saying nothing when it changes",
+  "An offer that hides the drive to the pick-up, so a well-paid job turns out badly paid",
+  "An offer that appears under the finger and is accepted by mistake"
  ],
  "usedIn": [
   "projects-screen",
@@ -195,7 +226,10 @@
   "quotes",
   "sync-presence",
   "printed-documents",
-  "status-trackers"
+  "status-trackers",
+  "ride-booking",
+  "rosters",
+  "countdowns"
  ],
  "sources": [
   {
@@ -307,6 +341,22 @@
    "url": "https://www.odoo.com/documentation/18.0/applications/services/field_service/product_management.html",
    "publisher": "Odoo",
    "howUsed": "Products are added to a job from cards, with plus and minus.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Driver app",
+   "url": "https://www.uber.com/us/en/drive/driver-app/",
+   "publisher": "Uber",
+   "howUsed": "A request shows fare, time and distance to the pick-up and of the trip. It is yours alone for a limited time, with one Accept button.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "How to Accept an Offer",
+   "url": "https://help.doordash.com/en-nz/dashers/article/how-to-accept-an-order",
+   "publisher": "DoorDash",
+   "howUsed": "An offer has a fixed number of seconds. At busy times several come at once.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -822,7 +872,12 @@
     "logistics",
     "booking"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "job-sheets/offer-with-seconds-to-decide",
+     "as": "alternative"
+    }
+   ],
    "path": "web/projects/job-sheets/on-my-way-message.html",
    "preview": "web/projects/job-sheets/previews/on-my-way-message.jpg",
    "previewSize": [
@@ -1319,6 +1374,137 @@
     680
    ],
    "previewPhone": "web/projects/job-sheets/previews/repair-job-card-phone.jpg"
+  },
+  {
+   "id": "offer-with-seconds-to-decide",
+   "name": "Job offer with a countdown",
+   "usefulness": 30,
+   "idea": "Pay, distance and direction in large type, a ring running down, and one press to take the job.",
+   "bestFor": "Drivers, couriers and on-call people who are offered one job at a time while they are out.",
+   "avoidWhen": "People plan their own day, or a job needs more than a glance to judge. Then show a list of open jobs.",
+   "tradeoffs": {
+    "gains": [
+     "Can be judged in one look, from a phone holder",
+     "A job never lies around: it goes on by itself",
+     "No list to search while driving"
+    ],
+    "costs": [
+     "Puts people under pressure",
+     "Needs a live connection and a next person to ask",
+     "Comparing is hard unless two offers come together"
+    ]
+   },
+   "seenIn": [
+    "Uber Driver: fare, time and distance before accepting, a limited time",
+    "DoorDash Dasher: a set number of seconds, several offers at busy times"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Map with the way: dotted to the pick-up, solid from A to B, a dark dot for you",
+     "Pay as the largest thing on the screen",
+     "Beside it a ring of 88 px that runs down, with the seconds inside",
+     "Kilometres and minutes in all, then the direction: “North, towards your home”",
+     "Stops with letters as on the map, name, address, and how far the first one is",
+     "One quiet line: size and weight, and what is not in the pay",
+     "Accept, 64 px high, and Decline below it"
+    ],
+    "flow": [
+     "The offer comes up over whatever is open, with a sound",
+     "Look at pay, distance, direction",
+     "Press Accept: “It is yours”, the pick-up address and Start driving",
+     "Or Decline, or do nothing: it goes to the next driver",
+     "Two offers: each has its own button with the pay on it, and one ring for both",
+     "Several drops: one pay for all, with a part for each stop"
+    ],
+    "behaviour": [
+     "20 seconds here. The ring starts full and runs down evenly; the last 5 seconds are red",
+     "For half a second after it appears nothing can be pressed, so a press meant for the map does not accept",
+     "The figure is the whole pay before tips. It never changes after accepting",
+     "The time counts the drive to the pick-up as well",
+     "Two offers show dollars an hour, because the larger pay is often the worse job",
+     "Time running out is not counted as a decline",
+     "Slide to accept: past 85% it counts, before that it springs back. Use it when phones ride in a pocket",
+     "“I cannot do it” after accepting asks why and offers the job again",
+     "People who need longer can be given twice the time in their profile"
+    ],
+    "states": [
+     "Offer with the ring",
+     "Two offers",
+     "Several drops",
+     "Slide to accept",
+     "Accepted",
+     "Time is up, and declined: online, waiting, with the way to go offline"
+    ],
+    "keyboard": [
+     "Tab: Accept, then Decline",
+     "Enter or Space presses",
+     "On the slider: arrow keys move it, Enter accepts"
+    ],
+    "phone": "This is a phone screen: the map above, the offer below with both buttons within reach of the thumb. On a wide screen the map stands at the left.",
+    "a11y": [
+     "The offer is read out once: pay, distance, seconds",
+     "“5 seconds left” is read out, the other seconds are not",
+     "The slider also takes Enter, so nobody has to drag",
+     "After a choice the focus goes to the new heading"
+    ],
+    "copy": [
+     "“6.2 km, 22 min in all”",
+     "“North, towards your home”",
+     "“The job went to the next driver. This does not count against you.”",
+     "The button for one of two jobs: “Take $18.40”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "car",
+     "ref": "",
+     "how": "Pay, minutes and direction on the car screen, with Accept and Decline as two large areas"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "Pay and minutes with a ring round the edge; tap to accept"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "“Eighteen dollars, six kilometres north. Take it?” Yes or No"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "The wide layout, map at the left"
+    }
+   ],
+   "alternatives": [
+    "calendar-booking/ride-booking",
+    "job-sheets/on-my-way-message",
+    "people-hr/rosters"
+   ],
+   "states": [
+    "default",
+    "two-offers",
+    "several-drops",
+    "slide-to-accept",
+    "accepted",
+    "too-late"
+   ],
+   "height": 760,
+   "width": "full",
+   "apps": [
+    "logistics",
+    "projects",
+    "booking"
+   ],
+   "linkedFrom": [],
+   "path": "web/projects/job-sheets/offer-with-seconds-to-decide.html",
+   "preview": "web/projects/job-sheets/previews/offer-with-seconds-to-decide.jpg",
+   "previewSize": [
+    1200,
+    760
+   ],
+   "previewPhone": "web/projects/job-sheets/previews/offer-with-seconds-to-decide-phone.jpg"
   }
  ],
  "created": "2026-12-31",

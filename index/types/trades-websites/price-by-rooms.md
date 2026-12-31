@@ -3,7 +3,7 @@
 
 Set bedrooms, bathrooms, how often and extras. The price changes with each press, then pick a day.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Home cleaning, window cleaning, carpet cleaning, ironing and other work with a size
@@ -82,4 +82,5 @@ One column. Price and button stay in a bar at the bottom; the sum stands after t
 - [Booking calendar on the home page](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/booking-first-page.md) in Small business website pages: The next free times are on the first screen. Press one, add name and mobile, done.
 - [Request a quote page](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/request-a-quote-page.md) in Small business website pages: Two questions and a photo. It says the usual cost and by when you get a price.
 - [Checkers and calculators](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md): Let someone put in their own facts and get an answer: may I, does it fit, how much, what if.
+- Alternative to [Handyman website: small jobs by the hour](https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites/small-jobs-by-the-hour.md): Tick several small jobs and see the hours fill one visit with its price. Then pick a day.
 - Alternative to [Solar website with systems and prices](https://mj1618.github.io/handfeel-ux-atlas/index/types/energy-and-solar-websites/solar-packages-with-prices.md) in Energy supplier and solar websites: Three systems with the full price on the card. Four questions then make the price final.

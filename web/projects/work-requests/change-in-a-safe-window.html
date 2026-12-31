@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System change with risk and time slot</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+html { --bar-bottom: 90px; }
+.page { max-width: 1160px; margin: 0 auto; padding: var(--sp-8); display: grid; gap: var(--sp-6); }
+body { background: var(--surface); }
+h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); outline: none; text-wrap: balance; } .lead { margin: var(--sp-1) 0 0; }
+.two { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: var(--sp-10); align-items: start; }
+form { display: grid; gap: var(--sp-5); min-width: 0; }
+.sys { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; } legend { padding: 0; margin-bottom: 6px; font-weight: var(--fw-medium); }
+.ui-segment { display: flex; } .ui-segment button { flex: 1; }
+.risk { display: grid; gap: 2px; padding: var(--sp-4); border-radius: var(--r-lg); background: var(--surface-2); } .risk b { font-size: var(--fs-16); } .risk p { margin: 0; } .risk.is-high { background: color-mix(in oklab, var(--bad) 9%, var(--surface)); } .risk.is-high b { color: var(--bad); }
+.cal__head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin-bottom: var(--sp-3); } .cal__head h2 { margin: 0 auto 0 0; font-size: var(--fs-16); }
+.week { display: grid; grid-template-columns: 62px repeat(7, minmax(0, 1fr)); gap: 4px; }
+.week > p { margin: 0; font-size: var(--fs-13); color: var(--text-muted); } .week .t { padding-top: 8px; } .week .d { padding: 4px 6px; } .week .d b { display: block; color: var(--text); font-weight: var(--fw-medium); }
+.slot { display: grid; align-content: start; gap: 2px; min-height: 92px; min-width: 0; padding: 8px 6px; border: 1px solid transparent; border-radius: var(--r-md); font: inherit; font-size: var(--fs-13); line-height: 1.3; text-align: left; color: var(--text-muted); background: var(--surface-2); overflow-wrap: anywhere; hyphens: auto; } .slot b { font-weight: var(--fw-medium); }
+.slot .s-day { display: none; }
+button.slot { cursor: pointer; } .slot--free { background: var(--surface); border-color: var(--line-press); color: var(--text); } .slot--free small, .slot small { font-size: var(--fs-12); color: var(--text-muted); } .slot--free:hover { background: var(--wash-1); }
+.slot--off { background: var(--surface); border: 1px dashed var(--line-press); } .slot--off:hover { background: var(--wash-1); }
+.slot--clash b { color: var(--bad); } .slot--shut { background: repeating-linear-gradient(135deg, var(--surface-2) 0 6px, transparent 6px 12px) var(--surface); } .slot--shut b { background: var(--surface); justify-self: start; padding: 0 3px; }
+.slot[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); } .slot[aria-pressed="true"] small { color: inherit; }
+.end { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-5); padding: var(--sp-4) 0; border-top: 1px solid var(--line); background: var(--surface); } .end p { flex: 1 1 320px; margin: 0; }
+.done { display: grid; gap: var(--sp-6); max-width: 620px; } .done .ui-btn { justify-self: start; }
+@media (max-width: 1000px) { .two { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 700px) { .page { padding: var(--sp-4); } .week { grid-template-columns: minmax(0, 1fr); } .week > .d, .week > .t { display: none; } .slot { min-height: 52px; padding: 10px 12px; font-size: var(--fs-14); } .slot .s-day { display: block; font-size: var(--fs-13); } .slot--none { display: none; } .end .ui-btn { flex: 1 1 100%; } .ui-segment button { padding-inline: 6px; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <div id="ask" class="ui-stack ui-stack--lg">
+    <div><h1>Ask for a system change</h1><p class="lead ui-muted">Say what could go wrong, then take a time when nothing else is in the way.</p></div>
+    <div class="two">
+      <form id="f" novalidate>
+        <div class="ui-field"><label class="ui-label" for="what">What changes</label><input class="ui-input" id="what" maxlength="90"><p class="ui-error" id="what-e" hidden>Write what changes, in a few words</p></div>
+        <fieldset><legend>What it touches</legend><div class="sys" id="sys"></div><p class="ui-error" id="sys-e" hidden>Choose at least one</p></fieldset>
+        <fieldset><legend id="q1">If it goes wrong, who notices?</legend><span class="ui-segment" role="group" aria-labelledby="q1" data-q="who"><button type="button" data-value="0">Only us</button><button type="button" data-value="1">Colleagues</button><button type="button" data-value="2">Customers</button></span></fieldset>
+        <fieldset><legend id="q2">How long to go back?</legend><span class="ui-segment" role="group" aria-labelledby="q2" data-q="back"><button type="button" data-value="0">Minutes</button><button type="button" data-value="1">Hours</button><button type="button" data-value="2">Not possible</button></span></fieldset>
+        <div class="risk" id="risk" role="status"></div>
+        <div class="ui-field"><label class="ui-label" for="way"><span id="way-l">How to go back</span></label><textarea class="ui-textarea" id="way" rows="2"></textarea><p class="ui-error" id="way-e" hidden></p></div>
+      </form>
+      <section aria-labelledby="wk"><div class="cal__head"><h2 id="wk" aria-live="polite"></h2><button class="ui-btn ui-btn--icon" id="prev" aria-label="Week before"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn ui-btn--icon" id="next" aria-label="Next week"><i data-ui-icon="chevron-right"></i></button></div><div class="week" id="week"></div></section>
+    </div>
+    <div class="end" data-ui-foot><p id="sum" role="status"></p><button class="ui-btn ui-btn--primary ui-btn--lg" id="send">Ask for this time</button></div>
+  </div>
+  <section class="done" id="done" hidden></section>
+</main>
+<script>
+/* The online shop team of the other options. The duty team looks after all systems in fixed windows: Tuesday to Thursday, early and late. */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date;
+const SYS = ['Online shop', 'Card payments', 'Warehouse scanners', 'Accounting'], TIMES = ['6 to 8 am', '1 to 3 pm', '8 to 10 pm'], LONG = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const SHUT = [['2026-12-28', '2027-01-04', 'Closed', 'New Year sale'], ['2027-01-15', '2027-01-15', 'Closed', 'Stocktake']];
+const TAKEN = { '2027-01-05 2': ['Card terminals update', 1], '2027-01-06 0': ['Shop speed test', 0], '2027-01-07 2': ['Till printers', 2], '2027-01-12 2': ['Accounting year change', 3], '2027-01-13 0': ['Card fee rules', 1] };
+const START = () => ({ what: 'Move the online shop to a new database', sys: [0, 1], who: 2, back: 0, way: 'Switch back to the old database. It stays as it is for 7 days.', slot: '' });
+let q, monday, st;
+const risk = () => { const n = q.who + q.back + (q.sys.length > 2 ? 1 : 0); return n >= 3 ? 2 : n >= 1 ? 1 : 0; };
+const outside = () => !!q.slot && kind(...q.slot.split(' ')).k === 'off';
+const WORD = ['Low risk', 'Medium risk', 'High risk'];
+const who = () => { const a = [[], ['Malik Osei, shop lead'], ['Malik Osei, shop lead', 'Noor Haidari, duty team']][risk()].slice(); if (outside() && !a.some((x) => x.startsWith('Noor'))) a.push('Noor Haidari, duty team'); return a; };
+const short = () => who().map((x) => x.split(',')[0]).join(' and ');
+function kind(iso, t) {
+  const d = D.fromIso(iso), day = d.getDay(), shut = SHUT.find((s) => iso >= s[0] && iso <= s[1]);
+  if (shut) return { k: 'shut', a: shut[2], b: shut[3] };
+  if (day === 0 || day === 6) return { k: 'none', a: 'No duty team', b: '' };
+  const x = TAKEN[`${iso} ${t}`];
+  if (x && q.sys.includes(x[1])) return { k: 'clash', a: 'Clash', b: `${x[0]}, also ${SYS[x[1]]}` };
+  if (+t === 1 || day === 1 || day === 5) return { k: 'off', a: 'Outside', b: 'Duty team must agree' };
+  return { k: 'free', a: 'Free', b: x ? `Beside: ${x[0]}` : 'Duty team is there' };
+}
+const say = (iso) => { const d = D.fromIso(iso); return `${LONG[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}`; };
+function week() {
+  const days = Array.from({ length: 7 }, (_, i) => D.iso(D.addDays(monday, i))), a = D.fromIso(days[0]), b = D.fromIso(days[6]), M = (d) => D.MONTHS[d.getMonth()].slice(0, 3);
+  $('wk').textContent = `${a.getDate()}${a.getMonth() === b.getMonth() ? '' : ` ${M(a)}`} to ${b.getDate()} ${M(b)} ${b.getFullYear()}`;
+  $('prev').disabled = days[0] <= '2026-12-28'; $('next').disabled = days[0] >= '2027-01-25';
+  const focus = document.activeElement?.dataset?.slot;
+  let h = `<p></p>${days.map((i) => { const d = D.fromIso(i); return `<p class="d"><b>${LONG[d.getDay()].slice(0, 3)}</b>${d.getDate()} ${M(d)}</p>`; }).join('')}`;
+  TIMES.forEach((t, n) => { h += `<p class="t">${t}</p>`; days.forEach((i) => { const c = kind(i, n), key = `${i} ${n}`, inner = `<span class="s-day">${say(i)}, ${t}</span><b>${c.a}</b>${c.b ? `<small>${esc(c.b)}</small>` : ''}`;
+    h += c.k === 'free' || c.k === 'off' ? `<button class="slot slot--${c.k}" data-slot="${key}" aria-pressed="${q.slot === key}" aria-label="${say(i)}, ${t}. ${c.a}. ${esc(c.b)}">${inner}</button>` : `<div class="slot slot--${c.k}">${inner}</div>`; }); });
+  $('week').innerHTML = h; if (focus) $('week').querySelector(`[data-slot="${focus}"]`)?.focus();
+}
+/* On a phone the days stand under each other, so they have to run by day and not by time. */
+const small = matchMedia('(max-width: 700px)');
+function order() { if (!small.matches) { [...$('week').children].forEach((e) => { e.style.order = ''; }); return; } [...$('week').children].forEach((e, i) => { const r = Math.floor(i / 8), c = i % 8; e.style.order = c * 10 + r; }); const shutDays = new Set(); [...$('week').querySelectorAll('.slot--shut')].forEach((e) => { const k = e.querySelector('.s-day').textContent.split(',')[0]; e.hidden = shutDays.has(k); e.style.display = e.hidden ? 'none' : ''; shutDays.add(k); }); }
+function draw() {
+  const r = risk(); if (q.slot && !['free', 'off'].includes(kind(...q.slot.split(' ')).k)) q.slot = '';
+  document.querySelectorAll('[data-q]').forEach((s) => s.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(q[s.dataset.q] === +b.dataset.value))));
+  [...$('sys').children].forEach((b, i) => b.setAttribute('aria-pressed', String(q.sys.includes(i))));
+  $('risk').className = `risk${r === 2 ? ' is-high' : ''}`;
+  const text = `<b>${WORD[r]}</b><p>${r ? `${short()} ${who().length > 1 ? 'have' : 'has'} to agree.` : who().length ? `${short()} has to agree, because the time is outside a window.` : 'Nobody has to agree. It only needs a free window.'}</p>`; if ($('risk').innerHTML !== text) $('risk').innerHTML = text;
+  $('way-l').textContent = q.back === 2 ? 'What you do instead' : 'How to go back';
+  week(); order();
+  if (q.slot) { const [i, t] = q.slot.split(' '); $('sum').innerHTML = `<b>${say(i)}, ${TIMES[t]}.</b> ${WORD[r]}, touches ${q.sys.map((s) => SYS[s].toLowerCase()).join(', ').replace(/, ([^,]*)$/, ' and $1')}. ${who().length ? `${short()} ${who().length > 1 ? 'are' : 'is'} asked.` : 'It is booked at once.'}`; } else $('sum').textContent = 'No time chosen yet. Press a free one in the calendar.';
+  const w = who().length ? 'Ask for this time' : 'Book this time'; if ($('send').textContent !== w) $('send').textContent = w; $('send').disabled = !q.slot;
+}
+const err = (id, t) => { $(`${id}-e`).hidden = !t; if (t) $(`${id}-e`).textContent = t; $(id).setAttribute('aria-invalid', String(!!t)); return !!t; };
+function send() {
+  q.what = $('what').value.trim(); q.way = $('way').value.trim();
+  const a = err('what', q.what ? '' : 'Write what changes, in a few words'), b = !q.sys.length; $('sys-e').hidden = !b;
+  const c = err('way', q.way || !risk() ? '' : q.back === 2 ? 'Without a way back, write what you do if it fails' : 'Write the steps back, so that anybody on duty can do them');
+  if (a) return $('what').focus(); if (b) return $('sys').firstElementChild.focus(); if (c) return $('way').focus();
+  result(who().length ? 'asked' : 'agreed'); $('done').querySelector('h1').focus(); ui.settle($('done'));
+}
+function result(s) {
+  st = s; const [i, t] = q.slot.split(' '), ok = s === 'agreed'; $('ask').hidden = !!s; $('done').hidden = !s;
+  $('done').innerHTML = `<div><h1 tabindex="-1">${ok ? 'The change is booked' : `Waiting for ${short()}`}</h1><p class="lead ui-muted">${esc(q.what)}</p></div><dl class="ui-dl ui-dl--rows"><div><dt>When</dt><dd>${say(i)}, ${TIMES[t]}</dd></div><div><dt>Risk</dt><dd>${WORD[risk()]}</dd></div><div><dt>Touches</dt><dd>${q.sys.map((x) => SYS[x]).join(', ')}</dd></div><div><dt>${q.back === 2 ? 'If it fails' : 'Way back'}</dt><dd>${esc(q.way || 'Not needed')}</dd></div></dl>${who().length ? `<ol class="ui-timeline"><li class="is-done"><span>You asked</span><time>Today, 10:20 am</time></li>${who().map((p) => `<li class="${ok ? 'is-done' : 'is-now'}"><b>${p}</b><time>${ok ? 'Agreed today, 2:05 pm' : 'Asked today, 10:20 am'}</time></li>`).join('')}<li class="is-next"><span>The duty team starts at ${TIMES[t].split(' ')[0]} ${TIMES[t].slice(-2)}</span></li></ol>` : ''}<p style="margin:0">${ok ? 'You get a reminder one day before. If something else moves into this time, we tell you.' : 'Nobody else can take this time until Wednesday, 10:20 am. Without an answer by then it is free again.'}</p><button class="ui-btn" id="undo">${ok ? 'Choose another time' : 'Take it back'}</button>`;
+  $('undo')?.addEventListener('click', () => { result(''); draw(); $('send').focus(); }); scrollTo(0, 0);
+}
+$('sys').innerHTML = SYS.map((s, i) => `<button class="ui-btn ui-btn--toggle" type="button" data-s="${i}" aria-pressed="false">${s}</button>`).join('');
+$('sys').onclick = (e) => { const b = e.target.closest('[data-s]'); if (!b) return; const s = +b.dataset.s; q.sys = q.sys.includes(s) ? q.sys.filter((x) => x !== s) : [...q.sys, s].sort(); $('sys-e').hidden = true; const had = q.slot; draw(); if (had && !q.slot) $('sum').textContent = 'The time you had now clashes with another change. Choose a new one.'; };
+document.querySelectorAll('[data-q]').forEach((s) => s.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { q[s.dataset.q] = +b.dataset.value; draw(); } }));
+$('week').onclick = (e) => { const b = e.target.closest('[data-slot]'); if (b) { q.slot = q.slot === b.dataset.slot ? '' : b.dataset.slot; draw(); } };
+$('week').onkeydown = (e) => { const go = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 7, ArrowUp: -7 }[e.key], cells = [...$('week').querySelectorAll('.slot')]; let i = cells.indexOf(document.activeElement); if (!go || i < 0) return; e.preventDefault(); for (i += go; i >= 0 && i < cells.length; i += go) if (cells[i].dataset.slot && cells[i].offsetParent) return cells[i].focus(); };
+$('prev').onclick = () => { monday = D.addDays(monday, -7); draw(); }; $('next').onclick = () => { monday = D.addDays(monday, 7); draw(); };
+$('what').oninput = () => err('what', ''); $('way').oninput = () => err('way', '');
+$('f').onsubmit = (e) => e.preventDefault(); $('send').onclick = send; small.addEventListener('change', draw);
+document.addEventListener('ui:state', () => { const s = ui.state; q = START(); monday = D.fromIso('2027-01-04'); $('done').hidden = true; $('ask').hidden = false; ['what', 'way'].forEach((i) => err(i, ''));
+  if (s === 'default' || s === 'asked' || s === 'agreed') q.slot = '2027-01-07 2';
+  if (s === 'low-risk') { q = { what: 'New footer text in the online shop', sys: [0], who: 0, back: 0, way: '', slot: '2027-01-05 0' }; }
+  if (s === 'high-risk') { q = { ...q, back: 2, way: '', slot: '2027-01-13 2' }; monday = D.fromIso('2027-01-11'); }
+  if (s === 'closed-week') monday = D.fromIso('2026-12-28');
+  if (s === 'outside-a-window') q.slot = '2027-01-08 1';
+  $('what').value = q.what; $('way').value = q.way; draw(); if (s === 'high-risk') { err('way', 'Without a way back, write what you do if it fails'); }
+  if (s === 'asked' || s === 'agreed') result(s); });
+</script>
+</body>
+</html>

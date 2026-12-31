@@ -3,7 +3,7 @@
 
 A few sentences from a named person, with no logo or button. A reply reaches them.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md
 Rebuild it with the product's own components. 
 
 - Best for: A welcome, a quote, an apology, a question to somebody who stopped using the product.
@@ -85,6 +85,7 @@ Nothing changes. Lines wrap by themselves, because none was broken by hand.
 - [Book a call](https://mj1618.github.io/handfeel-ux-atlas/index/types/calls-to-action/talk-to-someone.md) in Calls to action, newsletter and contact: The next free times with a named person as buttons: press one, leave a number, done.
 - Alternative to [Your words in the shop's email](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails/your-words-in-the-template.md): Staff type a few lines on the order, and they go out inside the shop's usual email.
 - Alternative to [Letter-style newsletter](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails/letter-newsletter.md) in Newsletters and promotion emails: Plain text from one person, without logo or pictures. One link, and you can reply.
+- Alternative to [Apology email after a mistake](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails/apology-after-a-mistake.md): Says what went wrong, what it means for you, what is already put right and whom to ask.
 
 ## Tested by agents, not by people
 

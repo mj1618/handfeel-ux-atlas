@@ -3,7 +3,7 @@
 
 A page like the agreement: what changes, new price, new date. The client types their name to sign.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/work-requests.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/work-requests.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Agencies, builders and consultants whose client pays for extras.
@@ -83,3 +83,4 @@ The page comes first. A bar at the bottom shows amount and days with “Go to si
 - [Send for signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests.md): Get a document signed by the right people, in the right order, and see where it is stuck.
 - [Quote with e-signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes/read-and-sign.md) in Quotes and approvals by customers: One page with the work and the price, and a box beside it to type or draw a signature.
 - Alternative to [Change log with a running total](https://mj1618.github.io/handfeel-ux-atlas/index/types/work-requests/change-log.md): All changes of a project in one list, with the price and launch date at the start, now and if all is agreed.
+- Alternative to [System change with risk and time slot](https://mj1618.github.io/handfeel-ux-atlas/index/types/work-requests/change-in-a-safe-window.md): Say what could go wrong, then take a free slot in a calendar that shows clashes and closed days.

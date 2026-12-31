@@ -3,8 +3,8 @@
 
 Write down what has to be done, know what is next, and get it done.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: task-lists/lists-and-projects-sidebar, task-lists/by-place, task-lists/finish-the-sprint.
-13 options, most useful first. Usefulness 77 of 100, which is how likely a normal product needs this. Also called: to-do list, todo list, task list, my tasks, issue list, issue tracker, checklist, shared checklist, subtasks, outline, task detail, issue detail, backlog, sprint planning, capacity planning, task dependencies, blocked tasks, quick add, checklist grid, checklist matrix, client onboarding tracker, month-end checklist, completion grid, task detail panel, task side panel, task pane, split view tasks, task lists sidebar, list navigation, project sidebar, areas, smart lists, my lists, task folders, list of lists, tasks by location, location-based tasks, nearby tasks, errands list, tasks near me, context list, finish sprint, complete sprint, close sprint, sprint review, sprint report, end of sprint, carry over tasks, unfinished tasks.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: task-lists/lists-and-projects-sidebar, task-lists/by-place, task-lists/finish-the-sprint, task-lists/deputy-while-away, task-lists/packing-list.
+15 options, most useful first. Usefulness 77 of 100, which is how likely a normal product needs this. Also called: to-do list, todo list, task list, my tasks, issue list, issue tracker, checklist, shared checklist, subtasks, outline, task detail, issue detail, backlog, sprint planning, capacity planning, task dependencies, blocked tasks, quick add, checklist grid, checklist matrix, client onboarding tracker, month-end checklist, completion grid, task detail panel, task side panel, task pane, split view tasks, task lists sidebar, list navigation, project sidebar, areas, smart lists, my lists, task folders, list of lists, tasks by location, location-based tasks, nearby tasks, errands list, tasks near me, context list, finish sprint, complete sprint, close sprint, sprint review, sprint report, end of sprint, carry over tasks, unfinished tasks, packing list, travel checklist, what to bring, trip checklist, luggage list, pack by bag, packing by person, event packing list, deputy for my tasks, absence cover, delegate tasks during leave, out of office task delegation, stand-in for my work, vacation coverage, holiday cover, task delegation, substitute, hand over tasks.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -23,6 +23,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people ask when they will find the time to do it: **Day view with unscheduled tasks** (`calendars/day-and-unplanned`). Tasks are dragged from a list onto free hours. What does not fit stays in the list.
 - If tasks are errands or site work in different places: **By place** (`by-place`). The nearest place comes first with everything to do there, so one trip is enough.
 - If two weeks are over and some tasks are not done: **Finish the sprint** (`finish-the-sprint`). Each unfinished task gets a place, so nothing slips along unseen, and the report is there for the review.
+- If things have to go into bags for a trip, a shoot or an event: **Packing list made from the trip** (`packing-list`). Place, days and weather make the list, so people only take off and add.
+- If somebody goes on leave and their tasks must not wait: **Deputy for my tasks while away** (`deputy-while-away`). One colleague gets them between two dates, and everything open comes back by itself.
 
 ## Compare
 
@@ -41,6 +43,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Task dependencies | Who holds the others up? | People who hand over work | No, only links between tasks | Links and dates | As a list, no map | High: layout of the map |
 | Sprint planning from backlog | How much can we take on? | A team, every two weeks | At the end of the backlog | Estimates and days off | Good, one list at once | Medium to high |
 | Finish the sprint | What was done, what moves on? | A team, every two weeks | Not here | A place per unfinished task | Good, one column | Medium |
+| Deputy for my tasks while away | Who does it while I am away? | One person and a deputy | New ones go there too | Two dates and a name | Good, one column | Medium: rights, return, messages |
+| Packing list made from the trip | What still has to go in? | Travellers, alone or together | Made for you, then add | Almost none | Made for it | Medium: rules, forecast |
 
 ## Options
 
@@ -109,6 +113,16 @@ Move tasks from the backlog into the next two weeks until the days are full. Bes
 Close the last two weeks: what was done, what was added, and where each unfinished task goes. Best for: Teams that work in sprints or fixed weeks and look back together at the end. Avoid when: Work flows without fixed periods. Then a column “Done” that empties itself is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/finish-the-sprint.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-lists/previews/finish-the-sprint.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-lists/previews/finish-the-sprint-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-lists/finish-the-sprint.html)
 
+### 14. Deputy for my tasks while away (`deputy-while-away`)
+
+Name a colleague and two dates. Your tasks go to a list of their own there and come back by themselves. Best for: Teams in which work must go on during leave, and tasks belong to one person. Avoid when: The work belongs to a team anyway and anybody can take the next task.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/deputy-while-away.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-lists/previews/deputy-while-away.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-lists/previews/deputy-while-away-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-lists/deputy-while-away.html)
+
+### 15. Packing list made from the trip (`packing-list`)
+
+Say where, when and with whom. The list is made from the days and the weather, sorted by bag or person. Best for: Travel, events, photo shoots, field work and moves: anything where things must go into bags and come along. Avoid when: The same steps happen every time in the same way. Use a checklist from a template.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/packing-list.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-lists/previews/packing-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-lists/previews/packing-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/task-lists/packing-list.html)
+
 ## Pitfalls
 
 - Ticked tasks that vanish at once: people think they pressed the wrong one. Leave them for a few seconds and offer Undo
@@ -127,6 +141,8 @@ Close the last two weeks: what was done, what was added, and where each unfinish
 - Showing who holds a task up without a way to ask that person
 - Counts in the sidebar that include finished tasks, or that do not change when one is ticked
 - Moving everything unfinished into the next sprint without showing how full it gets.
+- A list made from a trip that throws away ticks and own lines when the dates change
+- Handing over all tasks by giving them a new owner. Nobody knows afterwards whose they were.
 
 ## Test results
 
@@ -173,6 +189,6 @@ Goals:
 
 ## Often used with it
 
-[Project management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen.md), [Kanban boards](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban.md), [Gantt charts, roadmaps and goals](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt.md), [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md), [List with detail and split views](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Date and time fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Sidebars](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars.md), [App shells](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [People and avatars](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars.md), [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md), [Step indicators and steppers](https://mj1618.github.io/handfeel-ux-atlas/index/types/step-indicators.md)
+[Project management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen.md), [Kanban boards](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban.md), [Gantt charts, roadmaps and goals](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt.md), [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md), [List with detail and split views](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Date and time fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Sidebars](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars.md), [Travel search forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-search-forms.md), [Leave and absence](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md), [App shells](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [People and avatars](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars.md), [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md), [Step indicators and steppers](https://mj1618.github.io/handfeel-ux-atlas/index/types/step-indicators.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=task-lists. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.json

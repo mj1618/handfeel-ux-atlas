@@ -3,7 +3,7 @@
 
 Choose 15 minutes, 1 hour or 8 hours. The other person sees you move until then.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/location-sharing.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/location-sharing.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Meeting up, finding each other in a crowd, a crew on the road
@@ -81,5 +81,5 @@ The map in the upper 40 percent, the choice and the buttons below it.
 - [Exact or approximate location per person](https://mj1618.github.io/handfeel-ux-atlas/index/types/location-sharing/exact-or-approximate-per-person.md): Choose for each person: exact place, an area, only the city, or nothing.
 - [Special messages in a chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-kinds.md): Show and send what is not plain talk: cards, forms, places, contacts, money, forwards, translations and videos.
 - Alternative to [Location in a message](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-kinds/location-in-a-message.md) in Special messages in a chat: Send a map with one place, or let the other person see you move for a set time.
+- Alternative to [Friends on one map](https://mj1618.github.io/handfeel-ux-atlas/index/types/location-sharing/friends-on-one-map.md): A full map with a face for each friend, the closest first below, and Pause for yourself.
 - Alternative to [Ask for a location by text link](https://mj1618.github.io/handfeel-ux-atlas/index/types/location-sharing/ask-by-text-link.md): Text a link to a caller. One press on their phone shows you where they are, once.
-- Alternative to [Arrival check-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/location-sharing/arrival-check-in.md): Your contact hears when you arrive, and gets your place only if you do not answer.

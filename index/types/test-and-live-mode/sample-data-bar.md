@@ -3,7 +3,7 @@
 
 The account starts filled with marked examples, and one button takes them all out.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/test-and-live-mode.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/test-and-live-mode.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: CRMs, project tools and shops, where people learn on the screens they will use every day.

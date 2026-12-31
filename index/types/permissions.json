@@ -3,7 +3,7 @@
  "name": "Roles and permissions",
  "section": "settings",
  "job": "Decide who may see and do what, and check that it is right.",
- "summary": "Roles, levels, a matrix, record and channel rules, an access checker, file rights, temporary access and reviews.",
+ "summary": "Roles, levels, a matrix, granting in steps, record and channel rules, a checker, temporary access, reviews.",
  "usefulness": 68,
  "aka": [
   "access control",
@@ -45,7 +45,15 @@
   "private channel",
   "file permissions",
   "chmod calculator",
-  "rwx"
+  "rwx",
+  "grant access wizard",
+  "grant wizard",
+  "give access",
+  "add access",
+  "bulk permissions",
+  "database rights",
+  "grant privileges",
+  "share with many people"
  ],
  "tags": [
   "roles",
@@ -121,6 +129,11 @@
    "if": "Files lie on a server and people know codes like 640",
    "use": "owner-group-everyone",
    "because": "Ticks, number and letters are one thing, so whichever somebody knows will do."
+  },
+  {
+   "if": "Several people need the same rights on several things, once",
+   "use": "things-people-rights",
+   "because": "Three short lists and one sentence, instead of a cell for every pair."
   }
  ],
  "compare": {
@@ -241,6 +254,15 @@
     "By class, not by name",
     "Good",
     "Open to everybody by 777"
+   ],
+   "things-people-rights": [
+    "Things and people you tick",
+    "Three lists",
+    "High: one sentence",
+    "Yes, any mix",
+    "Only for what you ticked",
+    "Very good, step by step",
+    "Rights nobody remembers later"
    ]
   }
  },
@@ -274,7 +296,8 @@
   "Letting people move the end of their own extra access as often as they like. Allow it once, then somebody else decides.",
   "Ending the access and leaving API keys, links and scheduled jobs that were made with it.",
   "Setting which records a role sees without showing the result for one real person. Nobody can tell from the words Own and Team what is left.",
-  "Deny, allow and inherit without saying which rule wins. Write the result beside each rule."
+  "Deny, allow and inherit without saying which rule wins. Write the result beside each rule.",
+  "Giving many rights at once without saying who had them already. People then take back too much."
  ],
  "usedIn": [
   "settings-pages",
@@ -296,7 +319,8 @@
   "change-history",
   "error-pages",
   "file-managers",
-  "community-groups"
+  "community-groups",
+  "multi-step-forms"
  ],
  "sources": [
   {
@@ -515,6 +539,14 @@
    "url": "https://en.wikipedia.org/wiki/Chmod",
    "publisher": "Wikipedia",
    "howUsed": "Read is 4, write 2, execute 1, one digit for each class, and a fourth digit for the special bits. Checked the sums.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Grant Wizard",
+   "url": "https://www.pgadmin.org/docs/pgadmin4/latest/grant_wizard.html",
+   "publisher": "pgAdmin",
+   "howUsed": "Objects, then who and which rights, then a page that shows what will be done. Basis for the steps of things-people-rights.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -1200,15 +1232,15 @@
    ],
    "linkedFrom": [
     {
+     "ref": "permissions/things-people-rights",
+     "as": "alternative"
+    },
+    {
      "ref": "connected-app-access/guest-list",
      "as": "alternative"
     },
     {
      "ref": "admin-panels/log-in-as-user",
-     "as": "alternative"
-    },
-    {
-     "ref": "connected-app-access/people-who-act-for-me",
      "as": "alternative"
     }
    ],
@@ -1344,6 +1376,126 @@
     765
    ],
    "previewPhone": "web/settings/permissions/previews/which-records-each-role-sees-phone.jpg"
+  },
+  {
+   "id": "things-people-rights",
+   "name": "Give access in steps (grant access wizard)",
+   "usefulness": 48,
+   "idea": "Tick the things, the people and the rights. One sentence says what will change before you give it.",
+   "bestFor": "Many things for many people at once: a new project, a new team, files for an audit.",
+   "avoidWhen": "Everybody with the same job needs the same: give a role. For one file and one person, a share dialog is faster.",
+   "tradeoffs": {
+    "gains": [
+     "Many rights in one go, without a matrix",
+     "The sentence can be checked by anybody",
+     "Says who has it already, so nothing is given twice"
+    ],
+    "costs": [
+     "Gives rights one by one, which nobody reviews later unless you list them",
+     "Four screens, also for a small case"
+    ]
+   },
+   "seenIn": [
+    "pgAdmin"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Four steps on top: Things, People, Rights, Check. Those done can be pressed",
+     "Things: search, kind, list with ticks, who made each. What you may not share is grey, with the reason",
+     "People: teams first, then persons, with their job and a mark for people from outside",
+     "Rights: See, Change, Share, Delete, each with a line that says what it means",
+     "Foot, always in view: the sentence as it stands, Back and Next",
+     "Check: the sentence in large type, warnings, and per person what is new"
+    ],
+    "flow": [
+     "Tick things and press Next",
+     "Tick teams or people and press Next",
+     "Tick the rights. See comes with every other right",
+     "Read the sentence. Press a part of it to go back to that step",
+     "Give access. An email with the links goes to those who got something new",
+     "Take it back is offered on the same page"
+    ],
+    "behaviour": [
+     "Nothing is given before the last button",
+     "The sentence names up to three things or people, then “and 4 more”",
+     "Next can be pressed as soon as one thing is ticked",
+     "Going back keeps all ticks. A search does not lose what was ticked before",
+     "A team counts for whoever joins later. Its members are ticked and locked while the team is chosen",
+     "Only new rights are given. What somebody has already is said, and never taken away",
+     "People from outside, Share and Delete each bring a line of warning on the last page, and do not block",
+     "If nothing would change, the last button cannot be pressed"
+    ],
+    "states": [
+     "default: two things ticked",
+     "empty: nothing ticked, Next is off",
+     "people: a team and one person",
+     "rights: See and Change",
+     "check: the sentence and the table",
+     "from-outside: warnings before giving",
+     "nothing-new: they have it already",
+     "given: done, with Take it back"
+    ],
+    "keyboard": [
+     "Space: tick",
+     "Tab: search, list, Back, Next",
+     "Enter on a part of the sentence: to that step"
+    ],
+    "phone": "The same steps, one column. The step in front keeps its name, the others are lines. Back and Next share the foot under the sentence.",
+    "a11y": [
+     "The steps are a list with aria-current=\"step\"",
+     "The sentence at the foot is a live region",
+     "Each step moves the focus to its heading",
+     "A grey row says why in words"
+    ],
+    "copy": [
+     "Subject, right, thing: “Mei Nakamura and the Warehouse team can see and change Supplier prices 2027”",
+     "“Nobody loses anything.”",
+     "“Has it already”, not “Duplicate grant”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same steps, with the sentence above the thumb"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "The sentence as a question: “Give 5 people see and change on 2 things? y/n”"
+    }
+   ],
+   "alternatives": [
+    "share-dialogs/people-and-roles",
+    "grid-of-rights",
+    "temporary-access"
+   ],
+   "states": [
+    "default",
+    "empty",
+    "people",
+    "rights",
+    "check",
+    "from-outside",
+    "nothing-new",
+    "given"
+   ],
+   "height": 760,
+   "width": "container",
+   "apps": [
+    "any",
+    "projects",
+    "content"
+   ],
+   "linkedFrom": [],
+   "path": "web/settings/permissions/things-people-rights.html",
+   "preview": "web/settings/permissions/previews/things-people-rights.jpg",
+   "previewSize": [
+    760,
+    774
+   ],
+   "previewPhone": "web/settings/permissions/previews/things-people-rights-phone.jpg"
   },
   {
    "id": "view-as-user",

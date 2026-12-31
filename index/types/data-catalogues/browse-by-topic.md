@@ -70,4 +70,4 @@ Two topics side by side. On a topic page the words come after the datasets.
 
 - [Data catalogue with search](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-catalogues/catalogue-search.md): Search all tables, reports and files. Filter by topic, kind and owner at the side.
 - [Metric glossary](https://mj1618.github.io/handfeel-ux-atlas/index/types/where-figures-come-from/metric-glossary.md) in Where the figures come from: A searchable list of all figures: meaning, formula and who looks after each one.
-- [Course catalogues](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-catalogues.md): Find a course by subject, level and time.
+- [Course catalogues](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-catalogues.md): Find courses by subject, level and time, compare them, and register.

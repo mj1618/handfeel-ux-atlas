@@ -150,7 +150,7 @@ Generated from `map/feedback.json` and the files. Mapped: we know it exists. Bui
 | Give support access `support-access` | component | 27 | built | `support-access` | 4 of 4 | Lets a support person look at your account for a time |
 | Something is blocked in your browser `blocked-by-browser` | component | 26 | built | `blocked-by-the-browser` | 5 of 5 | Pop-up, script or storage is off, and how to allow it |
 | Device idle status `device-idle-status` | element | 26 | mapped |  | 0 of 0 | Shows that someone is away |
-| Account closing for inactivity notice `inactive-account-warning` | component | 26 | mapped |  | 0 of 1 | Warns that an unused account will be deleted, by when, and what to do to keep it |
+| Account closing for inactivity notice `inactive-account-warning` | component | 26 | built | `coming-back` | 1 of 2 | Warns that an unused account will be deleted, by when, and what to do to keep it |
 | Page not responding `not-responding` | component | 26 | reviewed | `loading` | 1 of 3 | Wait for or leave something that is stuck |
 | Weather warning list `weather-warning-list` | component | 26 | built | `weather-forecasts` | 1 of 1 | Warnings by area, level and time |
 | Ad blocker notice `adblock-notice` | component | 25 | built | `blocked-by-the-browser` | 2 of 5 | Asks people to allow ads or to pay |
@@ -158,10 +158,10 @@ Generated from `map/feedback.json` and the files. Mapped: we know it exists. Bui
 | Empty canvas hint `empty-canvas-hint` | component | 25 | built | `empty-states` | 1 of 3 | Faint words and arrows on a blank page show where to begin |
 | File changed outside `file-changed-outside` | component | 25 | reviewed | `saving-changes` | 1 of 3 | Another program changed the open file |
 | Recording indicator `recording-indicator` | element | 25 | reviewed | `voice-attention-ring` | 0 of 4 | Shows that camera, microphone or screen is in use, with stop |
-| Keep this change? `revert-countdown` | component | 25 | mapped |  | 0 of 2 | Goes back by itself unless you confirm in time |
+| Keep this change? `revert-countdown` | component | 25 | built | `confirmations` | 1 of 2 | Goes back by itself unless you confirm in time |
 | Is this a scam? checker `scam-checker` | component | 25 | built | `support-and-safety-pages` | 1 of 3 | Hand in a message, link, number or screenshot and hear if it looks like a scam and what to do |
 | Video tutorials list `video-tutorials` | page | 25 | built | `help-centres` | 1 of 4 | Short films that show how to do things |
-| Break reminder `break-reminder` | component | 24 | mapped |  | 0 of 9 | Says it is time to stop or rest |
+| Break reminder `break-reminder` | component | 24 | built | `reminders` | 1 of 10 | Says it is time to stop or rest |
 | Full-screen alert `critical-alert` | screen | 24 | built | `alert-watch` | 2 of 3 | Breaks through silence for alarms and danger |
 | Daily goals `daily-quest` | component | 24 | built | `badges-and-streaks` | 1 of 3 | Small goals for today with a count or reward |
 | Light version for rush hours `light-version-for-rush-hours` | screen | 24 | built | `error-pages` | 1 of 2 | When far too many people are in, a plainer home keeps the main job working and leaves out the rest |

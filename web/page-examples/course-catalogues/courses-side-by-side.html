@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare courses side by side</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* Shared by all options of this type */
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: var(--fw-strong); text-wrap: balance; overflow-wrap: anywhere; }
+  h1 { font-size: 32px; line-height: 40px; letter-spacing: -.025em; } h2 { font-size: var(--fs-20); line-height: 28px; letter-spacing: -.012em; } h3 { font-size: var(--fs-16); line-height: 24px; }
+  [tabindex="-1"]:focus { outline: 0; }
+  .wrap { width: min(1120px, 100% - 64px); margin-inline: auto; } .page { padding-block: 36px 72px; }
+  .lead { max-width: 60ch; margin-top: var(--sp-2); font-size: 17px; line-height: 26px; color: var(--text-muted); }
+  .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .site { border-bottom: 1px solid var(--line); } .site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; } .site b { font-size: var(--fs-16); letter-spacing: -.01em; } .site a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text-muted); text-decoration: none; } .site a:hover { color: var(--text); }
+  .back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0; border: 0; background: none; font: inherit; color: var(--text-muted); text-decoration: none; cursor: pointer; } .back:hover { color: var(--text); }
+  .receipt > * + * { margin-top: var(--sp-3); } .receipt__mark { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: color-mix(in oklab, var(--good) 14%, var(--surface)); color: var(--good); }
+  @media (max-width: 860px) { .wrap { width: calc(100% - 32px); } .page { padding-block: 24px 56px; } h1 { font-size: 26px; line-height: 32px; } .lead { font-size: var(--fs-16); line-height: 24px; } }
+  /* This option */
+  .page { padding-top: 24px; } .page > h1 { margin-top: 4px; }
+  .set { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-block: 20px 12px; }
+  .cmp { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .cmp th, .cmp td { text-align: left; vertical-align: top; font-weight: var(--fw-regular); }
+  .cmp .lab { width: 212px; }
+  .cmp .names th { position: sticky; top: 0; z-index: 2; padding: 14px 20px 6px 0; background: var(--surface); }
+  .cmp .names h2 { font-size: 18px; line-height: 24px; }
+  .cmp .tops td { padding: 0 20px 16px 0; border-bottom: 2px solid var(--text); }
+  .cmp .tops p { min-height: 20px; margin-bottom: 10px; color: var(--text-muted); }
+  .cmp .grp th { padding: 24px 0 6px; font-size: var(--fs-16); font-weight: var(--fw-strong); }
+  .cmp .row th { padding: 11px 20px 11px 0; color: var(--text-muted); } .cmp .row td { padding: 11px 20px 11px 0; overflow-wrap: anywhere; hyphens: auto; }
+  .cmp .row > * { border-top: 1px solid var(--line); line-height: 20px; }
+  .cmp .big td { font-size: 18px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .cmp .big small { display: block; font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); }
+  .cmp li + li { margin-top: 2px; }
+  .cmp .is-same td { color: var(--text-muted); }
+  .cmp .ends td { padding: 20px 20px 0 0; }
+  .add { display: grid; place-items: center; gap: 8px; }
+  .same { margin-top: 20px; padding: 14px 16px; border-radius: var(--r-lg); background: var(--surface-2); text-wrap: pretty; } .same b { font-weight: var(--fw-strong); }
+  .pick { margin-top: 20px; border-top: 1px solid var(--line); } .pick label { display: grid; grid-template-columns: 24px minmax(0, 1.5fr) 90px 100px minmax(0, 1fr); gap: 4px 16px; align-items: center; min-height: 60px; padding: 10px 8px; border-bottom: 1px solid var(--line); cursor: pointer; }
+  .pick label:hover { background: var(--wash-1); } .pick b { font-weight: var(--fw-strong); } .pick .n { font-variant-numeric: tabular-nums; } .pick .g { color: var(--text-muted); }
+  .bar { position: sticky; bottom: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 24px; padding: 12px 0; background: var(--surface); border-top: 1px solid var(--line-press); } .bar p { min-width: 0; }
+  .only-ph { display: none; }
+  @media (max-width: 860px) {
+    .set > * { flex: 1 1 100%; } .set .ui-segment { display: flex; } .set .ui-segment button { flex: 1; }
+    .cmp, .cmp tbody { display: block; } .cmp thead { display: contents; } .cmp tr { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 0 10px; }
+    .cmp .names { position: sticky; top: 0; z-index: 2; background: var(--surface); border-bottom: 1px solid var(--line); } .cmp .names th { position: static; padding: 10px 0 8px; } .cmp .names h2 { font-size: 14px; line-height: 19px; hyphens: auto; }
+    .cmp .names .lab, .cmp .tops .lab, .cmp .ends .lab { display: none; } .cmp .lab { width: auto; }
+    .cmp .tops { padding-top: 8px; border-bottom: 2px solid var(--text); } .cmp .tops td { display: flex; flex-direction: column; justify-content: space-between; padding: 0 0 8px; border: 0; } .cmp .tops p { font-size: var(--fs-13); line-height: 18px; margin-bottom: 4px; } .cmp .tops .ui-btn { padding-inline: 8px; }
+    .cmp .grp { display: block; } .cmp .grp th { display: block; padding-bottom: 8px; }
+    .cmp .row { padding: 10px 0; border-top: 1px solid var(--line); } .cmp .row > * { border: 0; } .cmp .row th { grid-column: 1 / -1; padding: 0 0 2px; font-size: var(--fs-13); } .cmp .row td { padding: 0; } .cmp .big td { font-size: 16px; }
+    .cmp .ends td { padding: 16px 0 0; } .cmp .ends .ui-btn { width: 100%; padding-inline: 4px; white-space: normal; }
+    .pick label { grid-template-columns: 24px minmax(0, 1fr) auto; } .pick .g, .pick .l { grid-column: 2; font-size: var(--fs-13); } .pick .n { grid-column: 3; grid-row: 1; } .pick .l { color: var(--text-muted); }
+  }
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap"><b>Kestrel Lane College</b><a href="tel:+61355500142">03 5550 0142</a></div></header>
+<main class="wrap page" id="main"></main>
+<div class="ui-menu ui-menu--sheet" id="swap" popover aria-label="Choose a course"></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="ask" aria-labelledby="ask-t"></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = ui.escape, cash = (n) => '$' + Math.round(n).toLocaleString('en-AU');
+const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const short = (d) => d.getDate() + ' ' + MON[d.getMonth()].slice(0, 3), long = (d) => DAYS[d.getDay()] + ' ' + d.getDate() + ' ' + MON[d.getMonth()];
+const clock = (n) => { const h = Math.floor(n / 100), m = n % 100; return (h % 12 || 12) + (m ? ':' + String(m).padStart(2, '0') : '') + (h < 12 ? ' am' : ' pm'); };
+const span = (a, b) => ((a < 1200) === (b < 1200) ? clock(a).replace(/ [ap]m/, '') : clock(a)) + ' to ' + clock(b);
+const mail = (v) => /^\S+@\S+\.\S{2,}$/.test(v.trim());
+/* The long courses of the college: [id, name, fee, months, hours a week, grades, placement, finish %, jobs, first pay, in work after six months %] */
+const LONG = [
+  ['bookkeeping', 'Certificate in Bookkeeping', 2400, 6, 8, 'None', 'None', 86, ['Bookkeeper', 'Accounts assistant'], 58000, 81],
+  ['accounting', 'Diploma of Accounting', 6800, 12, 16, 'Year 12, maths 65 or higher', '4 weeks', 74, ['Assistant accountant', 'Payroll officer', 'Accounts manager'], 67000, 88],
+  ['business', 'Diploma of Business', 6200, 12, 14, 'Year 12, English 60 or higher', '4 weeks', 78, ['Office manager', 'Project coordinator'], 63000, 79],
+  ['office', 'Certificate in Office Administration', 1900, 5, 8, 'None', '2 weeks', 89, ['Office assistant', 'Receptionist'], 54000, 83],
+  ['data', 'Certificate in Data Analysis', 3600, 8, 10, 'Year 12, maths 60 or higher', 'None', 71, ['Reporting analyst', 'Data assistant'], 66000, 77],
+  ['it', 'Diploma of Information Technology', 7400, 18, 16, 'Year 12, maths 60 or higher', '6 weeks', 69, ['Support technician', 'Web developer'], 69000, 84],
+].map(([id, name, fee, months, hours, grades, placement, finish, jobs, pay, work]) => ({ id, name, fee, months, hours, grades, placement, finish, jobs, pay, work, when: 'Two evenings and some Saturdays', start: 'Mon 1 February', where: 'City campus or online' }));
+/* The same course in three places: only what the place changes */
+const PLACES = [
+  { id: 'city', name: 'City campus', fee: 1, months: 1, when: 'Tue and Thu, 6 to 8:30 pm', start: 'Tue 2 February', where: '12 Kestrel Lane, 3 min from Central station', size: 18, finish: 2, work: 1 },
+  { id: 'online', name: 'Online', fee: .85, months: 1, when: 'Mon and Wed, 7 to 9:30 pm, live', start: 'Mon 1 February', where: 'At home, nothing to travel', size: 26, finish: -9, work: -4 },
+  { id: 'harbour', name: 'Harbour campus', fee: 1, months: 1.5, when: 'Saturday, 9 am to 3 pm', start: 'Sat 20 February', where: '4 Wharf Road, free parking', size: 12, finish: 4, work: 2 },
+];
+const LC = Object.fromEntries(LONG.map((c) => [c.id, c])), jobs = (c) => `<ul>${c.jobs.map((j) => `<li>${j}</li>`).join('')}</ul>`;
+const weekly = (c) => cash(c.fee / (c.months * 4.33)) + ' a week', months = (c) => c.months + ' months';
+/* Rows: [label, what it shows, a small line under it, large] */
+const ROWS = {
+  courses: [['Cost and time'], ['Fee for the whole course', (c) => cash(c.fee), weekly, 1], ['Length', months, 0, 1], ['Hours a week, with homework', (c) => String(c.hours)], ['Pay in parts', () => '10 parts, no interest'], ['Classes', (c) => c.when], ['Next start', (c) => c.start],
+    ['Getting in'], ['Grades you need', (c) => c.grades], ['Over 21 without grades', () => 'A 20-minute talk instead'],
+    ['What it leads to'], ['Work placement', (c) => c.placement], ['Jobs afterwards', jobs], ['First pay, a year', (c) => 'about ' + cash(c.pay)], ['In work after six months', (c) => c.work + '%'], ['People who finish', (c) => c.finish + '%']],
+  places: [['Cost and time'], ['Fee for the whole course', (c) => cash(c.fee), weekly, 1], ['Length', months, 0, 1], ['Classes', (c) => c.when], ['Next start', (c) => c.start], ['Pay in parts', () => '10 parts, no interest'],
+    ['The place'], ['Where', (c) => c.where], ['People in a class', (c) => 'up to ' + c.size],
+    ['Getting in and afterwards'], ['Grades you need', (c) => c.grades], ['Work placement', (c) => c.placement], ['People who finish', (c) => c.finish + '%'], ['In work after six months', (c) => c.work + '%']],
+};
+let view = 'compare', kind = 'courses', picks = ['bookkeeping', 'accounting', 'business'], one = 'bookkeeping', hide = false, slotAt = 0, note = '';
+const main = $('#main'), menu = $('#swap'), ask = $('#ask');
+const cols = () => kind === 'courses' ? picks.map((id) => LC[id]) : PLACES.map((p) => { const c = LC[one]; return { ...c, ...p, fee: Math.round(c.fee * p.fee / 10) * 10, months: Math.round(c.months * p.months), finish: c.finish + p.finish, work: c.work + p.work }; });
+/* What stands out, in words. Only when it is true of one column alone */
+function verdict(c, all) {
+  const only = (f) => all.every((o) => o === c || f(c) < f(o)), out = [];
+  if (all.length < 2) return '';
+  if (only((x) => x.fee)) out.push('cheapest'); if (only((x) => x.months)) out.push('shortest');
+  if (kind === 'courses') { if (c.grades === 'None' && all.every((o) => o === c || o.grades !== 'None')) out.push('no grades needed'); if (only((x) => -x.pay)) out.push('highest first pay'); }
+  else { if (only((x) => x.size)) out.push('smallest class'); if (only((x) => -x.finish)) out.push('most people finish'); }
+  const s = out.slice(0, 2).join(', '); return s ? s[0].toUpperCase() + s.slice(1) : only((x) => -x.fee) ? 'Most expensive' : 'In between on price';
+}
+function compare() {
+  const all = cols(), room = kind === 'courses' && all.length < 3, n = all.length + (room ? 1 : 0), blank = room ? '<td role="cell"></td>' : '', same = [], c1 = kind === 'courses';
+  let body = '', group = '';
+  for (const [label, f, small, big] of ROWS[kind]) {
+    if (!f) { group = `<tr class="grp" role="row"><th scope="rowgroup" role="rowheader" colspan="${n + 1}">${label}</th></tr>`; continue; }
+    const vals = all.map(f), eq = all.length > 1 && vals.every((v) => v === vals[0]); if (eq) same.push([label, vals[0]]);
+    if (eq && hide) continue;
+    body += group + `<tr class="row${big ? ' big' : ''}${eq ? ' is-same' : ''}" role="row"><th scope="row" role="rowheader">${label}</th>${all.map((c, i) => `<td role="cell">${vals[i]}${small ? `<small>${small(c)}</small>` : ''}</td>`).join('')}${blank}</tr>`; group = '';
+  }
+  return `<a class="back" href="#" data-do="list">${ui.icon('arrow-left', 'sm')}All courses</a><h1 tabindex="-1">${c1 ? 'Compare courses' : esc(LC[one].name)}</h1>
+    <div class="set"><span class="ui-segment" role="group" aria-label="What to compare"><button aria-pressed="${c1}" data-value="courses">Different courses</button><button aria-pressed="${!c1}" data-value="places">Different places</button></span>
+      <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="hide"${hide ? ' checked' : ''}><span>Hide what is the same</span></label></div>
+    ${all.length ? `<table class="cmp" role="table" aria-label="${c1 ? 'Courses' : 'Places'} side by side" style="--n:${n}"><thead role="rowgroup"><tr class="names" role="row"><td class="lab" role="cell"></td>${all.map((c) => `<th scope="col" role="columnheader"><h2>${c.name}</h2></th>`).join('')}${room ? '<th scope="col" role="columnheader"><h2 class="ui-muted">Room for one more</h2></th>' : ''}</tr>
+      <tr class="tops" role="row"><td class="lab" role="cell"></td>${all.map((c, i) => `<td role="cell"><p>${verdict(c, all)}</p>${c1 ? `<div class="ui-row"><button class="ui-btn ui-btn--sm" data-ui-menu="swap" data-slot="${i}" aria-label="Change ${c.name}">Change</button><button class="ui-btn ui-btn--sm ui-btn--ghost ui-btn--icon" data-off="${i}" aria-label="Remove ${c.name}">${ui.icon('x', 'sm')}</button></div>` : ''}</td>`).join('')}${room ? `<td role="cell"><p></p><div><button class="ui-btn ui-btn--sm" data-ui-menu="swap" data-slot="${all.length}" aria-label="Add a course">${ui.icon('plus', 'sm')}Add</button></div></td>` : ''}</tr></thead>
+      <tbody role="rowgroup">${body}<tr class="ends" role="row"><td class="lab" role="cell"></td>${all.map((c, i) => `<td role="cell"><button class="ui-btn" data-ask="${i}" aria-label="Ask for a place: ${c.name}">Ask for a place</button></td>`).join('')}${blank}</tr></tbody></table>
+      ${hide && same.length ? `<p class="same"><b>The same for ${all.length === 2 ? 'both' : 'all three'}.</b> ${same.map(([l, v]) => `${l}: ${v.replace(/<li>/g, ', ').replace(/<[^>]+>/g, '').replace(/^, /, '')}`).join('. ')}.</p>` : ''}` : `<div class="ui-empty"><h2>Nothing to compare yet</h2><p>Pick two or three courses from the list.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-do="list">See all courses</button></div></div>`}`;
+}
+function list() {
+  return `<h1 tabindex="-1">Certificates and diplomas</h1><p class="lead">Tick two or three to see them side by side.</p><div class="pick">${LONG.map((c) => `<label><input class="ui-check" type="checkbox" value="${c.id}"${picks.includes(c.id) ? ' checked' : ''}><b>${c.name}</b><span class="n">${cash(c.fee)}</span><span class="l">${months(c)}</span><span class="g">${c.grades === 'None' ? 'No grades needed' : c.grades}</span></label>`).join('')}</div>
+    <div class="bar" data-ui-foot><p id="picked" role="status"></p><button class="ui-btn ui-btn--primary" data-do="compare" id="go"></button></div>`;
+}
+function count() { const n = picks.length; $('#picked').textContent = note || `${n} of 3 picked`; const g = $('#go'), t = n < 2 ? 'Compare' : `Compare ${n} courses`; if (g.textContent !== t) g.textContent = t; }
+function draw(focus) {
+  const f = document.activeElement?.id; main.innerHTML = view === 'list' ? list() : compare(); if (view === 'list') count();
+  history.replaceState(null, '', view === 'list' ? '#' : '#compare=' + (kind === 'courses' ? picks.join('+') : one + '@places'));
+  if (focus) $(focus)?.focus({ preventScroll: true }); else if (f === 'hide') $('#hide').focus({ preventScroll: true });
+}
+const go = (v) => { view = v; note = ''; draw('h1'); scrollTo(0, 0); ui.settle(main); };
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-slot]'); if (b) { slotAt = +b.dataset.slot; menu.innerHTML = `<div class="ui-menu__label">${slotAt < picks.length ? 'Put in its place' : 'Add a course'}</div>` + LONG.filter((c) => !picks.includes(c.id)).map((c) => `<button class="ui-menu__item" data-id="${c.id}"><span>${c.name}</span><span class="ui-menu__end">${cash(c.fee)}</span></button>`).join(''); } }, true);
+menu.addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (!b) return; ui.hide(menu); picks[slotAt] = b.dataset.id; const at = slotAt; draw(); requestAnimationFrame(() => $(`[data-slot="${at}"]`)?.focus({ preventScroll: true })); ui.say(LC[b.dataset.id].name + ' is in column ' + (at + 1)); });
+main.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-do], [data-off], [data-ask]'); if (!t) return;
+  if (t.dataset.do) { e.preventDefault(); if (t.dataset.do === 'compare' && picks.length < 2) { note = 'Tick at least two courses.'; count(); return; } if (t.dataset.do === 'compare') kind = 'courses'; go(t.dataset.do); }
+  if (t.dataset.off) { const i = +t.dataset.off, id = picks[i], before = [...picks]; picks.splice(i, 1); draw(picks.length ? `[data-slot="${Math.min(i, picks.length)}"]` : 'h1'); ui.toast(LC[id].name + ' removed', { action: 'Undo', onAction() { picks = before; draw(`[data-slot="${i}"]`); } }); }
+  if (t.dataset.ask) { const c = cols()[t.dataset.ask], title = kind === 'courses' ? c.name : `${LC[one].name}, ${c.name}`; ask.innerHTML = `<button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ask-t">Ask for a place</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${ui.icon('x')}</button></div><form novalidate><div class="ui-dialog__body"><p>${title}, from ${c.start}. ${cash(c.fee)}, nothing to pay now.</p><div class="ui-field" style="margin-top:16px"><label class="ui-label" for="mail">Your email</label><input class="ui-input" id="mail" type="email" autocomplete="email" autofocus aria-describedby="mail-e"><p class="ui-error" id="mail-e" hidden>${ui.icon('alert', 'sm')}<span>Write an email address such as name@company.example</span></p></div></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary">Send</button></div></form>`; ui.open('ask', t);
+    $('form', ask).onsubmit = (ev) => { ev.preventDefault(); const m = $('#mail'), ok = mail(m.value); m.toggleAttribute('aria-invalid', !ok); if (!ok) m.setAttribute('aria-invalid', 'true'); $('#mail-e').hidden = ok; if (!ok) return m.focus(); const to = m.value.trim(); ui.close('ask'); ui.toast(`Sent. We write to ${to} within two working days.`, { kind: 'good' }); }; }
+});
+main.addEventListener('ui:change', (e) => { if (e.target.closest('.ui-segment')) { kind = e.detail.value; if (kind === 'places') one = picks[0] || one; draw(`.ui-segment [data-value="${kind}"]`); } });
+main.addEventListener('change', (e) => {
+  if (e.target.id === 'hide') { hide = e.target.checked; draw(); }
+  if (e.target.matches('.pick input')) { const id = e.target.value; note = ''; if (!e.target.checked) picks = picks.filter((x) => x !== id); else if (picks.length === 3) { e.target.checked = false; note = 'Three at most. Untick one first.'; } else picks.push(id); count(); }
+});
+document.addEventListener('ui:state', () => { const s = ui.state; view = s === 'list' ? 'list' : 'compare'; kind = s === 'places' ? 'places' : 'courses'; hide = s === 'differences'; picks = s === 'two' ? ['bookkeeping', 'office'] : ['bookkeeping', 'accounting', 'business']; one = 'bookkeeping'; note = ''; draw(); });
+</script>
+</body>
+</html>

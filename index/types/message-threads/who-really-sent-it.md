@@ -3,7 +3,7 @@
 
 The real address under the name, the checks behind it, and a warning when something is off.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Mail to people who pay invoices, change bank details or hold customer data. Any inbox that takes mail from outside.

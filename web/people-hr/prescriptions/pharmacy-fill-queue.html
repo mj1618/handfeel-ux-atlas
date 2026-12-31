@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pharmacy queue</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 64px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.warnline { display: flex; gap: 6px; margin: 4px 0 0; color: var(--bad); font-weight: var(--fw-medium); } .warnline .ui-icon { flex: none; margin-top: 1px; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 64px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.wrap { max-width: 1240px; gap: var(--sp-5); padding-bottom: 40px; } .bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); } .bar .end { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); }
+.two { display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: var(--sp-10); align-items: start; } .two > * { min-width: 0; }
+.g { margin: 0; padding: 0; list-style: none; } .g + .gh { margin-top: var(--sp-5); } .gh { display: flex; justify-content: space-between; margin: 0; padding-bottom: 6px; border-bottom: 1px solid var(--line-press); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-strong); } .gh span { font-weight: var(--fw-regular); color: var(--text-muted); }
+.q { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 0 var(--sp-3); align-items: center; width: 100%; min-height: 56px; padding: 8px; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--text); font: inherit; line-height: 19px; text-align: left; cursor: pointer; } .q:hover { background: var(--wash-1); } .q[aria-current] { background: var(--wash-accent); } .q b { font-weight: var(--fw-medium); } .q time { white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: var(--fw-strong); } .q small { display: block; font-size: var(--fs-13); color: var(--text-muted); } .q .late { color: var(--bad); } .q .ui-status { font-size: var(--fs-13); }
+.cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-5); align-items: start; } .cols > section { min-width: 0; } .card { display: grid; gap: 2px; width: 100%; margin-top: var(--sp-2); padding: 10px 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; line-height: 20px; text-align: left; cursor: pointer; } .card:hover { background: var(--wash-1); } .card b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .card small { font-size: var(--fs-13); color: var(--text-muted); } .card time { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .late { color: var(--bad); } .card .hold, .q .hold { color: var(--bad); }
+.pan { display: grid; gap: var(--sp-5); } .pan .ui-steps { margin: 0; } .meds { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-press); } .meds li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-2) var(--sp-4); align-items: center; min-height: 60px; padding: 10px 4px; border-bottom: 1px solid var(--line); line-height: 20px; } .meds b { font-weight: var(--fw-medium); } .meds small { display: block; font-size: var(--fs-13); color: var(--text-muted); } .cnt { display: flex; align-items: center; gap: var(--sp-2); } .cnt .ui-input { width: 72px; } .meds .ui-error { grid-column: 1 / -1; margin: 0; } .meds .ui-choices { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px var(--sp-5); }
+.shelf { display: flex; gap: var(--sp-4); align-items: center; } .shelf strong { font-size: var(--fs-32); line-height: 40px; font-variant-numeric: tabular-nums; } .none { padding: var(--sp-6) 0; }
+@media (max-width: 960px) { .two { grid-template-columns: minmax(0, 1fr); } #side { display: none; } .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .bar .end { margin-left: 0; width: 100%; } .bar .ui-segment { flex: 1; } .bar .ui-segment button { flex: 1; } .cols { grid-template-columns: minmax(0, 1fr); } .q { grid-template-columns: 78px minmax(0, 1fr); } .q > :last-child { grid-column: 2; } .pan .acts .ui-btn { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="bar"><h1 class="h1" id="h" tabindex="-1">Prescriptions to fill</h1><div class="end"><span class="ui-segment" role="group" aria-label="View" id="view"><button type="button" data-value="list" aria-pressed="true">By time</button><button type="button" data-value="cols" aria-pressed="false">By step</button></span><span class="ui-segment" role="group" aria-label="Who is working" id="me"><button type="button" data-value="Luca" aria-pressed="true">Luca</button><button type="button" data-value="Aisha" aria-pressed="false">Aisha</button></span></div></header>
+  <div class="two" id="lv"><div id="list"></div><section class="pan" id="side" aria-labelledby="pt"></section></div>
+  <div class="cols" id="cv" hidden></div>
+  <footer class="p ui-muted" style="text-align:center;padding-top:16px">Example data, not medical advice.</footer>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="dr" aria-labelledby="pt"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Prescription</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body pan" id="drb"></div></dialog>
+<script>
+/* ---- this option ---- */
+const $ = (id) => document.getElementById(id), e = ui.escape, icon = ui.icon, S = ui.state, STEP = ['Check', 'Count', 'Second check', 'Hand over'], DO = ['To check', 'To count', 'To check again', 'Ready'], NOW = 610;
+const many = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`, clock = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`;
+const med = (n, how, q, unit) => ({ n, how, q, unit, scan: false, got: '' }), I = 'Ferrous fumarate 210 mg', P = 'Paracetamol 500 mg', C = 'Cefalexin 500 mg';
+/* due = when the customer comes, in minutes after midnight; here = waiting in the shop */
+let Q = [
+  { id: 'priya', name: 'Priya Raghunathan', born: '14 May 1992', due: 602, here: 1, doc: 'Dr Malik Osei', note: 'Allergic to penicillin', at: 0, m: [med(C, '1 capsule 2 times a day for 7 days', 14, 'capsules')] },
+  { id: 'grace', name: 'Grace Nakamura', born: '3 April 1988', due: 585, doc: 'Dr Rosa Lindqvist', at: 3, by: 'Aisha', chk: 'Luca', shelf: 'A2', m: [med(I, '1 tablet once a day', 28, 'tablets')] },
+  { id: 'owen', name: 'Owen Fairley', born: '2 March 1951', due: 630, doc: 'Dr Malik Osei', note: 'Has a cold remedy at home that also holds paracetamol', at: 0, m: [med(P, '2 tablets when needed, for 3 days', 24, 'tablets')] },
+  { id: 'hana', name: 'Hana Suzuki', born: '8 January 1980', due: 645, doc: 'Dr Rosa Lindqvist', at: 1, m: [med(I, '1 tablet once a day', 28, 'tablets'), med(P, '1 tablet when needed', 12, 'tablets')] },
+  { id: 'marg', name: 'Margaret Okonkwo-Hughes', born: '19 July 1947', due: 660, doc: 'Dr Malik Osei', at: 2, by: 'Luca', m: [med(C, '1 capsule 2 times a day for 7 days', 14, 'capsules'), med(I, '1 tablet once a day', 28, 'tablets')] },
+  { id: 'tom', name: 'Tomasz Wieczorek', born: '30 October 1968', due: 690, doc: 'Dr Aiko Lindgren', at: 1, m: [med(P, '2 tablets when needed, for 3 days', 24, 'tablets')] },
+  { id: 'peter', name: 'Peter Vanderlinden', born: '25 June 1959', due: 840, doc: 'Dr Aiko Lindgren', at: 1, hold: 'Out of stock until 1 pm', m: [med(I, '1 tablet once a day', 84, 'tablets')] },
+  { id: 'sofia', name: 'Sofia Papadopoulos-Whitmore', born: '11 November 1990', due: 960, doc: 'Dr Rosa Lindqvist', at: 2, by: 'Aisha', m: [med(C, '1 capsule 2 times a day for 7 days', 14, 'capsules')] }];
+let view = S === 'by-step' ? 'cols' : 'list', me = S === 'second-check' ? 'Aisha' : 'Luca', open = { 'second-check': 'marg', 'your-own-count': 'marg', counting: 'hana', 'hand-over': 'grace', 'on-hold': 'owen' }[S] || 'priya', gone = 0, ticks = new Set();
+if (S === 'on-hold') Q.find((x) => x.id === 'owen').hold = 'Waiting for Dr Malik Osei'; if (S === 'nothing-left') { Q = []; gone = 23; }
+if (S === 'counting') { const h = Q.find((x) => x.id === 'hana').m[0]; h.scan = true; h.got = '26'; h.bad = true; }
+const wide = () => matchMedia('(min-width: 961px)').matches, inDrawer = () => view === 'cols' || !wide(), cur = () => Q.find((x) => x.id === open), sorted = () => [...Q].sort((a, b) => (b.here || 0) - (a.here || 0) || a.due - b.due);
+const when = (x) => x.here ? '<time class="late">Here now</time>' : `<time>${clock(x.due)}</time>`;
+const mine = (x) => !x.hold && !(x.at === 2 && x.by === me);
+const status = (x) => x.hold ? `<span class="ui-status ui-status--stopped ui-status--bad">On hold</span>` : `<span class="ui-status${x.at === 3 ? ' ui-status--done' : x.at ? ' ui-status--part' : ''}">${DO[x.at]}</span>`;
+const what = (x) => x.hold || (x.m.length > 1 ? many(x.m.length, 'medicine') : x.m[0].n);
+
+function draw() {
+  document.querySelectorAll('#view button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === view)); document.querySelectorAll('#me button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === me));
+  $('lv').hidden = view !== 'list'; $('cv').hidden = view !== 'cols'; const L = sorted();
+  if (!L.length) { $('lv').hidden = false; $('cv').hidden = true; $('list').innerHTML = `<div class="none"><h2 class="h2">Nothing left to fill</h2><p class="quiet">${gone} handed over today. New prescriptions appear here by themselves.</p></div>`; $('side').innerHTML = ''; return; }
+  const G = [['Waiting in the shop', L.filter((x) => x.here)], ['Ready, not fetched yet', L.filter((x) => !x.here && x.due < NOW)], ['Coming in the next hour', L.filter((x) => !x.here && x.due >= NOW && x.due <= NOW + 60)], ['Later today', L.filter((x) => !x.here && x.due > NOW + 60)]];
+  $('list').innerHTML = G.filter((g) => g[1].length).map(([t, l]) => `<h2 class="gh">${t}<span>${l.length}</span></h2><ul class="g">${l.map((x) => `<li><button type="button" class="q" data-q="${x.id}" ${x.id === open && !inDrawer() ? 'aria-current="true"' : ''}>${when(x)}<span><b>${e(x.name)}</b><small class="${x.hold ? 'hold' : ''}">${what(x)}</small></span>${status(x)}</button></li>`).join('')}</ul>`).join('');
+  $('cv').innerHTML = STEP.map((t, i) => { const l = L.filter((x) => x.at === i); return `<section aria-label="${t}"><h2 class="gh">${t}<span>${l.length}</span></h2>${l.map((x) => `<button type="button" class="card" data-q="${x.id}">${when(x)}<b>${e(x.name)}</b><small class="${x.hold ? 'hold' : ''}">${what(x)}</small>${x.at === 2 ? `<small>Counted by ${x.by}</small>` : x.at === 3 ? `<small>Shelf ${x.shelf}</small>` : ''}</button>`).join('') || '<p class="quiet" style="padding-top:8px">Nothing here</p>'}</section>`; }).join('');
+  panel();
+}
+function panel(focus) {
+  const box = inDrawer() ? $('drb') : $('side'), x = cur(); $('drb').innerHTML = $('side').innerHTML = ''; if (!x) return;
+  const li = (f) => `<ul class="meds">${x.m.map((m, i) => `<li>${f(m, i)}</li>`).join('')}</ul>`, name = (m) => `<span><b>${m.n}</b><small>${m.how}</small></span>`;
+  let body = '';
+  if (x.hold) body = `<div class="ui-alert ui-alert--warn">${icon('pause')}<div class="ui-alert__body"><p class="ui-alert__title">${e(x.hold)}</p><p>${x.at ? `${e(x.name.split(' ')[0])} got a message that it is later.` : 'You asked whether the two medicines may be taken together.'}</p></div></div>${li((m) => `${name(m)}<span class="ui-num">${m.q} ${m.unit}</span>`)}<div class="acts"><button type="button" class="ui-btn" data-do="go">${x.at ? 'It has arrived' : 'The doctor said yes'}</button></div>`;
+  else if (x.at === 0) body = `${x.note ? `<p class="warnline" style="margin:0">${icon('alert')}<span>${e(x.note)}</span></p>` : ''}${li((m) => `${name(m)}<span class="ui-num">${m.q} ${m.unit}</span>`)}<p class="quiet">Does it suit this person, and is the dose right?</p><div class="acts"><button type="button" class="ui-btn ui-btn--primary" data-do="ok">All right, print ${many(x.m.length, 'label')}</button><button type="button" class="ui-btn" data-do="ask">Ask the doctor</button></div>`;
+  else if (x.at === 1) body = `${li((m, i) => `${name(m)}<span class="cnt">${m.scan ? `<input class="ui-input ui-input--num" inputmode="numeric" data-n="${i}" value="${m.got}" ${m.bad ? 'aria-invalid="true"' : ''} aria-label="Counted ${m.n}"><span class="ui-muted">of ${m.q}</span>` : `<button type="button" class="ui-btn" data-scan="${i}">${icon('barcode')}Scan the pack</button>`}</span><p class="ui-error" data-er="${i}" ${m.bad ? '' : 'hidden'}>${icon('alert', 'sm')}<span>Count again: ${m.q} are prescribed</span></p>`)}<p class="quiet">The scan stops you when it is another medicine or strength.</p><div class="acts"><button type="button" class="ui-btn ui-btn--primary" data-do="counted">Counted, to second check</button></div>`;
+  else if (x.at === 2) body = x.by === me ? `<div class="ui-alert ui-alert--info">${icon('users')}<div class="ui-alert__body"><p class="ui-alert__title">You counted this one yourself</p><p>Somebody else does the second check. It is on ${me === 'Luca' ? 'Aisha' : 'Luca'}’s list.</p></div></div>${li((m) => `${name(m)}<span class="ui-num">${m.q} ${m.unit}</span>`)}<div class="acts"><button type="button" class="ui-btn" data-do="recount">Count again</button></div>`
+    : `<p class="p">Counted by ${x.by}. Open the bag and compare.</p>${li((m, i) => `${name(m)}<span class="ui-num">${m.q} ${m.unit}</span><div class="ui-choices">${['Right medicine', 'Right number', 'Label is right'].map((t, k) => `<label class="ui-choice"><input class="ui-check" type="checkbox" data-k="${i}${k}" ${ticks.has(`${i}${k}`) ? 'checked' : ''}><span>${t}</span></label>`).join('')}</div>`)}<div class="acts"><button type="button" class="ui-btn ui-btn--primary" data-do="release" ${ticks.size < x.m.length * 3 ? 'disabled' : ''}>Release, put on the shelf</button><button type="button" class="ui-btn" data-do="recount">Something is wrong</button></div>`;
+  else body = `<div class="shelf"><strong>${x.shelf}</strong><span>Shelf<br><span class="quiet">Counted by ${x.by}, checked by ${x.chk}</span></span></div>${li((m) => `${name(m)}<span class="ui-num">${m.q} ${m.unit}</span>`)}<div class="ui-choices"><label class="ui-choice"><input class="ui-check" type="checkbox" data-k="a" ${ticks.has('a') ? 'checked' : ''}><span>Said the date of birth: <b>${x.born}</b></span></label><label class="ui-choice"><input class="ui-check" type="checkbox" data-k="b" ${ticks.has('b') ? 'checked' : ''}><span>Knows how to take it</span></label></div><div class="acts"><button type="button" class="ui-btn ui-btn--primary" data-do="give" ${ticks.size < 2 ? 'disabled' : ''}>Handed over</button></div>`;
+  box.innerHTML = `<div><h2 class="ui-title" id="pt" tabindex="-1">${e(x.name)}</h2><p class="quiet">${x.here ? `In the shop since ${clock(x.due)}` : `${x.due < NOW ? 'Was due at' : 'Comes at'} ${clock(x.due)}`}. Prescribed by ${x.doc}</p></div><ol class="ui-steps" aria-label="Steps">${STEP.map((t, i) => `<li class="${i < x.at ? 'is-done' : ''}" ${i === x.at ? 'aria-current="step"' : ''}>${t}</li>`).join('')}</ol><div class="pan" id="body">${body}</div>`;
+  if (focus) { $('pt').focus({ preventScroll: true }); ui.settle($('body')); }
+}
+/* after a step: stay with the prescription while you can go on, else open the next one you can do */
+function step(x, to, text, extra = {}) {
+  const was = JSON.stringify(x); Object.assign(x, { at: to }, extra); ticks.clear(); let left = false;
+  if (!mine(x) || (to === 3 && !x.here)) { const n = sorted().find((y) => mine(y) && y.at < 3); if (n) open = n.id; left = true; }
+  if (left && $('dr').open) ui.close('dr'); draw(); if (!left || !inDrawer()) panel(true);
+  ui.toast(`${x.name}: ${text}`, { action: 'Undo', onAction() { Object.assign(x, { hold: '' }, JSON.parse(was)); if (!Q.includes(x)) { Q.push(x); gone--; } open = x.id; draw(); } });
+}
+$('view').addEventListener('ui:change', (ev) => { view = ev.detail.value; draw(); }); $('me').addEventListener('ui:change', (ev) => { me = ev.detail.value; ticks.clear(); draw(); });
+document.addEventListener('change', (ev) => { const t = ev.target, x = cur(); if (t.dataset.k) { t.checked ? ticks.add(t.dataset.k) : ticks.delete(t.dataset.k); const b = document.querySelector('[data-do="release"],[data-do="give"]'); b.disabled = ticks.size < (x.at === 3 ? 2 : x.m.length * 3); }
+  if (t.dataset.n) { const m = x.m[t.dataset.n]; m.got = t.value.trim(); m.bad = !!m.got && +m.got !== m.q; t.toggleAttribute('aria-invalid', m.bad); if (m.bad) t.setAttribute('aria-invalid', 'true'); document.querySelector(`[data-er="${t.dataset.n}"]`).hidden = !m.bad; } });
+document.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' && ev.target.dataset?.n) { ev.preventDefault(); ev.target.dispatchEvent(new Event('change', { bubbles: true })); if (cur().m[ev.target.dataset.n].bad) ev.target.select(); else (document.querySelector('[data-scan]') || document.querySelector('[data-do="counted"]')).focus(); }
+  if (['ArrowDown', 'ArrowUp'].includes(ev.key) && ev.target.matches?.('.q, .card')) { ev.preventDefault(); const l = [...document.querySelectorAll('.q, .card')].filter((b) => b.offsetParent); l[l.indexOf(ev.target) + (ev.key === 'ArrowDown' ? 1 : -1)]?.focus(); } });
+document.addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (!b) return; const d = b.dataset, x = cur();
+  if (d.q) { open = d.q; ticks.clear(); draw(); if (inDrawer()) ui.open('dr', document.querySelector(`[data-q="${open}"]`)); else document.querySelector(`#list [data-q="${open}"]`).focus({ preventScroll: true }); }
+  if (d.scan) { x.m[d.scan].scan = true; panel(); document.querySelector(`[data-n="${d.scan}"]`).focus(); ui.say(`${x.m[d.scan].n} is right. Type the number.`); }
+  if (d.do === 'ok') step(x, 1, 'labels printed'); if (d.do === 'ask') step(x, 0, 'waits for the doctor', { hold: `Waiting for ${x.doc}` }); if (d.do === 'go') { x.hold = ''; step(x, x.at || 1, 'goes on'); }
+  if (d.do === 'counted') { const i = x.m.findIndex((m) => !m.scan || +m.got !== m.q); if (i >= 0) { const m = x.m[i]; if (m.scan) { m.bad = true; document.querySelector(`[data-er="${i}"]`).hidden = false; document.querySelector(`[data-n="${i}"]`).focus(); } else document.querySelector(`[data-scan="${i}"]`).focus(); ui.say(m.scan ? 'The number is not right yet' : 'Scan the pack first'); return; } step(x, 2, 'goes to second check', { by: me }); }
+  if (d.do === 'recount') { x.m.forEach((m) => { m.scan = false; m.got = ''; m.bad = false; }); step(x, 1, 'back to counting'); }
+  if (d.do === 'release') step(x, 3, 'on shelf B4', { chk: me, shelf: 'B4' });
+  if (d.do === 'give') { Q = Q.filter((y) => y !== x); gone++; const n = sorted().find((y) => mine(y) && y.at < 3) || sorted()[0]; open = n?.id; ticks.clear(); if ($('dr').open) ui.close('dr'); draw(); if (!inDrawer() && n) panel(true); else $('h').focus({ preventScroll: true }); ui.toast(`${x.name}: handed over`, { action: 'Undo', onAction() { Q.push(x); gone--; open = x.id; draw(); } }); } });
+matchMedia('(min-width: 961px)').addEventListener('change', () => { if ($('dr').open) ui.close('dr'); draw(); });
+draw();
+if (inDrawer() && ['second-check', 'your-own-count', 'counting', 'hand-over', 'on-hold'].includes(S)) addEventListener('load', () => ui.open('dr'));
+</script>
+</body>
+</html>

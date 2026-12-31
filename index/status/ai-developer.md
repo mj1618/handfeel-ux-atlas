@@ -255,7 +255,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Backup and restore dialog `backup-and-restore-dialog` | screen | 27 | built | `storage-and-backups` | 1 of 1 | Choose parts, format and place |
 | Intents and use cases of a bot `bot-intent-list` | screen | 27 | built | `chatbot-builders` | 1 of 2 | Lists what people come for, with examples and what the bot does for each |
 | Escalation policy `escalation-policy` | component | 27 | built | `alert-watch` | 1 of 3 | Who is called next when nobody answers |
-| Grant access wizard `grant-access-wizard` | flow | 27 | mapped |  | 0 of 0 | Pick things, people and rights |
+| Grant access wizard `grant-access-wizard` | flow | 27 | built | `permissions` | 1 of 1 | Pick things, people and rights |
 | Problem solver from a photo `homework-solver` | flow | 27 | built | `ai-tutors` | 4 of 4 | Photo of a task gives steps, or hints first |
 | Merge conflict resolver `merge-conflict-resolver` | screen | 27 | built | `pull-requests` | 1 of 3 | Choose between two versions of the same lines |
 | Reference picture for a prompt `reference-picture-input` | component | 27 | built | `ai-generators` | 1 of 2 | Show a picture and say what to copy from it |
@@ -263,10 +263,10 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | AI video maker `video-generator` | screen | 27 | built | `ai-video-and-music` | 4 of 4 | Make a short clip from words or a picture |
 | Agent status sign `agent-status-glyph` | element | 26 | built | `avatars` | 1 of 4 | Tiny sign for working, needs you, done or failed |
 | Live sound visualizer `audio-visualizer` | component | 26 | reviewed | `device-permission-prompts` | 1 of 4 | Prove that the microphone hears something |
-| Time saved by an automation `automation-time-saved` | component | 26 | mapped |  | 0 of 2 | Enter what one run saves in time; every run adds up to a chart of what the automations are worth |
+| Time saved by an automation `automation-time-saved` | component | 26 | built | `automation-runs` | 1 of 3 | Enter what one run saves in time; every run adds up to a chart of what the automations are worth |
 | Browser console `browser-console` | screen | 26 | built | `browser-dev-tools` | 2 of 2 | Messages and a line to try code |
 | Code outline `code-outline` | component | 26 | built | `code-navigation` | 2 of 2 | Parts of a file as a list, and where you are in it |
-| Saved sign-ins for a step `credentials-picker` | component | 26 | mapped |  | 0 of 2 | Choose or add the account a step uses |
+| Saved sign-ins for a step `credentials-picker` | component | 26 | built | `automation-steps` | 1 of 3 | Choose or add the account a step uses |
 | Data access request `data-access-request` | flow | 26 | built | `data-catalogues` | 1 of 1 | Reason, time and who approves |
 | Data catalogue `data-catalogue` | screen | 26 | built | `data-catalogues` | 3 of 3 | Find data, know what it means and who owns it |
 | Data pipeline graph `data-pipeline-graph` | screen | 26 | built | `error-tracking` | 1 of 1 | Tasks and order with state by run |
@@ -288,7 +288,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Command output view `terminal-output` | component | 26 | built | `browser-ide` | 1 of 3 | Read coloured machine output in a page |
 | Virtual machines `virtual-machines` | screen | 26 | built | `servers-and-services` | 1 of 1 | Start, stop, copy and size machines |
 | Visual change review `visual-diff-review` | screen | 26 | built | `software-testing` | 5 of 5 | Compare before and after pictures and accept or refuse |
-| Page speed figures `web-vitals` | component | 26 | mapped |  | 0 of 5 | How fast a page feels, against the goal |
+| Page speed figures `web-vitals` | component | 26 | built | `seo-tools` | 1 of 5 | How fast a page feels, against the goal |
 | Data quality checks list `data-quality-checks-list` | screen | 25 | built | `data-catalogues` | 1 of 1 | Rules with pass or fail over time |
 | Design system site `design-system-site` | page | 25 | built | `design-system-sites` | 3 of 3 | Tokens, parts and rules of a design system |
 | Lineage graph `lineage-graph` | screen | 25 | built | `data-catalogues` | 1 of 1 | Where a table comes from and feeds |
@@ -302,7 +302,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Allowed addresses list `allowed-addresses` | component | 24 | built | `domain-settings` | 1 of 3 | Which sites or networks may connect |
 | API version picker `api-version-picker` | component | 24 | built | `docs-pages` `content-freshness` | 2 of 2 | Read or use the right version of an interface |
 | Who last changed each line `blame-view` | component | 24 | built | `code-history-and-branches` | 1 of 3 | Author, date and reason per line |
-| Certificate expiry list `certificates` | screen | 24 | mapped |  | 0 of 0 | Name, days left and renew |
+| Certificate expiry list `certificates` | screen | 24 | built | `domain-settings` | 1 of 1 | Name, days left and renew |
 | What was agreed in a chat `chat-memory-canvas` | component | 24 | built | `ai-assistant-pages` | 1 of 2 | Points settled so far, as cards to correct |
 | Cloud console home `cloud-console-home` | screen | 24 | reviewed | `app-home-pages` | 1 of 4 | Many services, found by search and favourites |
 | Code file page `code-file-page` | page | 24 | built | `code-navigation` | 1 of 2 | One file with history and links to lines |
@@ -324,19 +324,19 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Hover documentation `hover-documentation` | component | 24 | built | `code-navigation` | 2 of 3 | Meaning and type of the word under the pointer |
 | AI music maker `music-generator` | screen | 24 | built | `ai-video-and-music` | 3 of 3 | Describe a song and hear versions of it |
 | Network requests list `network-requests` | screen | 24 | built | `browser-dev-tools` | 1 of 2 | What a page loads, how big and how slow |
-| Add a node `node-library` | component | 24 | mapped |  | 0 of 4 | Find the right block and put it in the right place |
+| Add a node `node-library` | component | 24 | built | `automation-steps` | 1 of 5 | Find the right block and put it in the right place |
 | Pipeline runs grid `pipeline-runs-grid` | component | 24 | built | `relationship-charts` | 1 of 1 | Tasks down, runs across, colour for state |
 | Prediction explorer `prediction-explorer` | component | 24 | built | `model-results` | 2 of 2 | Change inputs and see the guess change |
 | Private address to copy `private-address-box` | component | 24 | built | `calendar-parts` | 2 of 3 | A secret link for feeds or incoming events, to renew |
 | Quick fix menu `quick-fix-menu` | component | 24 | built | `code-hints-and-errors` | 1 of 3 | Offered repairs at the place of the fault |
 | API response viewer `response-viewer` | component | 24 | built | `api-explorers` | 1 of 3 | State, time, size and content of an answer |
 | Site search set-up `search-index-setup` | flow | 24 | built | `site-settings` | 1 of 3 | What is searched, and which results come first |
-| Secrets vault `secrets-vault` | screen | 24 | mapped |  | 0 of 2 | Keep passwords and keys for systems, with access and change dates |
-| Turn off one step of a flow `skip-flow-step` | element | 24 | mapped |  | 0 of 3 | Leave a step in place but let the work pass it by |
-| Snippets manager `snippets-manager` | screen | 24 | mapped |  | 0 of 2 | Short words that grow into ready text or code |
+| Secrets vault `secrets-vault` | screen | 24 | built | `password-vaults` | 1 of 2 | Keep passwords and keys for systems, with access and change dates |
+| Turn off one step of a flow `skip-flow-step` | element | 24 | built | `automation-steps` | 1 of 4 | Leave a step in place but let the work pass it by |
+| Snippets manager `snippets-manager` | screen | 24 | built | `text-snippets` | 1 of 2 | Short words that grow into ready text or code |
 | Source control panel `source-control-panel` | component | 24 | reviewed | `line-staging-diff` | 0 of 3 | Pick what goes into a commit and describe it |
 | Split editor `split-editor` | layout | 24 | built | `windows-and-panels` | 1 of 4 | Several files side by side |
-| What to do when a step fails `step-error-path` | component | 24 | mapped |  | 0 of 2 | Try again, skip, or take another way |
+| What to do when a step fails `step-error-path` | component | 24 | built | `automation-steps` | 1 of 3 | Try again, skip, or take another way |
 | Tab order editor `tab-order-editor` | component | 24 | built | `form-builders` | 1 of 3 | Set in which order the keyboard moves through a form |
 | Voice agent builder `voice-agent-builder` | screen | 24 | built | `chatbot-builders` | 1 of 3 | Set up an AI that answers the phone, and call it to test |
 | Webhook tester `webhook-tester` | screen | 24 | built | `api-explorers` | 1 of 2 | An address that shows what arrives |

@@ -1,1934 +1,2078 @@
 {
-  "id": "permissions",
-  "name": "Roles and permissions",
-  "section": "settings",
-  "job": "Decide who may see and do what, and check that it is right.",
-  "summary": "Roles, levels, a matrix, record and channel rules, an access checker, file rights, temporary access and reviews.",
-  "usefulness": 68,
-  "aka": [
-    "access control",
-    "RBAC",
-    "role-based access",
-    "role editor",
-    "custom roles",
-    "permission matrix",
-    "user rights",
-    "user permissions",
-    "staff permissions",
-    "access levels",
-    "impersonation",
-    "view as",
-    "login as user",
-    "AI agent permissions",
-    "access certification",
-    "permission grid",
-    "access rights",
-    "role management",
-    "temporary access",
-    "just-in-time access",
-    "JIT access",
-    "time-limited role",
-    "access expiry",
-    "elevated access",
-    "privileged access",
-    "record visibility",
-    "sharing rules",
-    "row-level security",
-    "data scope",
-    "who sees which rows",
-    "policy simulator",
-    "effective permissions",
-    "access checker",
-    "who can do what",
-    "channel permissions",
-    "permission overrides",
-    "private channel",
-    "file permissions",
-    "chmod calculator",
-    "rwx"
-  ],
-  "tags": [
-    "roles",
-    "least privilege",
-    "sensitive",
-    "dependencies",
-    "own records",
-    "lockout",
-    "audit",
-    "expiry",
-    "record scope",
-    "inherit",
-    "deny",
-    "chmod"
-  ],
-  "decide": [
-    {
-      "if": "You are adding roles to a product for the first time",
-      "use": "ready-roles",
-      "because": "Can and Cannot answer the usual questions without a press, and nobody has to learn your permissions."
-    },
-    {
-      "if": "Customers keep asking for a role that is almost like yours",
-      "use": "custom-role-editor",
-      "because": "They copy the nearest role and tick the one thing that is missing, and nothing else comes with it."
-    },
-    {
-      "if": "Access differs from person to person, in a small team",
-      "use": "access-levels-by-area",
-      "because": "Eight choices of None, View, Edit or Full show all of one person’s access on one screen."
-    },
-    {
-      "if": "An admin or auditor has to compare all roles",
-      "use": "grid-of-rights",
-      "because": "Only a table shows every role that can do a thing, in one look, with the cell to change beside it."
-    },
-    {
-      "if": "People ask why somebody cannot see something",
-      "use": "view-as-user",
-      "because": "You see their screen, and each hidden thing names the missing permission and can be allowed there."
-    },
-    {
-      "if": "An AI assistant acts in the product",
-      "use": "autonomy-per-task",
-      "because": "Yes or no is too coarse. Trust grows task by task, from what it did so far."
-    },
-    {
-      "if": "Somebody covers for a colleague, or needs a risky right now and then",
-      "use": "temporary-access",
-      "because": "You set the end when you give it. It stops by itself and the old role is still there."
-    },
-    {
-      "if": "The team is above about 20 people, or you must prove who had access",
-      "use": "access-review",
-      "because": "It finds access that nobody would think of removing, asks only about the odd cases, and leaves a record."
-    },
-    {
-      "if": "People in one role must see different records: their own customers, their region",
-      "use": "which-records-each-role-sees",
-      "because": "Own, Team or All per kind of record covers most cases, and the check shows what one person is left with."
-    },
-    {
-      "if": "Support asks “why can she do that?” or “why can he not?”",
-      "use": "can-this-person-do-this",
-      "because": "One question gives yes or no, the way it comes about, and the change that would fix it."
-    },
-    {
-      "if": "One channel, folder or project needs other rules than the rest",
-      "use": "own-rules-for-one-room",
-      "because": "Only what differs is set there. Everything else goes on following the role."
-    },
-    {
-      "if": "Files lie on a server and people know codes like 640",
-      "use": "owner-group-everyone",
-      "because": "Ticks, number and letters are one thing, so whichever somebody knows will do."
-    }
-  ],
-  "compare": {
-    "criteria": [
-      "You decide about",
-      "Decisions to make",
-      "Clear to newcomers",
-      "Handles exceptions",
-      "Who can do this?",
-      "On a phone",
-      "Main risk"
-    ],
-    "rows": {
-      "ready-roles": [
-        "A person’s job",
-        "One",
-        "High: plain sentences",
-        "No",
-        "Open every role",
-        "Good: list, then page",
-        "No role fits"
-      ],
-      "custom-role-editor": [
-        "One role in detail",
-        "Many, fewer with a copy",
-        "Medium: many ticks",
-        "Yes, for a group",
-        "Not shown",
-        "Works: areas fold",
-        "Too many almost equal roles"
-      ],
-      "access-levels-by-area": [
-        "One person or role",
-        "One per area",
-        "High: four levels",
-        "Per person, in big steps",
-        "Not shown",
-        "Very good",
-        "A level gives too much"
-      ],
-      "grid-of-rights": [
-        "All roles at once",
-        "One per cell",
-        "Medium: dense, plain words",
-        "Yes, for a group",
-        "One look, by role",
-        "One or two roles",
-        "A wrong cell goes unseen"
-      ],
-      "view-as-user": [
-        "What one person sees",
-        "None, you look",
-        "High: the real screens",
-        "Finds and adds them",
-        "Names the roles",
-        "Good",
-        "Shows private data"
-      ],
-      "autonomy-per-task": [
-        "How freely it acts",
-        "One per kind of task",
-        "High: four plain levels",
-        "Limits by amount",
-        "Only the assistant",
-        "Good",
-        "Trust given too early"
-      ],
-      "temporary-access": [
-        "How long extra access lasts",
-        "Who, what, until when",
-        "High: the end in words",
-        "Yes, for a set time",
-        "Only who has extra",
-        "Good: list, then form",
-        "Ends in the middle of work"
-      ],
-      "access-review": [
-        "Who still needs access",
-        "One per odd case",
-        "High: reason and button",
-        "Removes old ones",
-        "Only the odd cases",
-        "Good",
-        "Keep all without reading"
-      ],
-      "which-records-each-role-sees": [
-        "Which records a role sees",
-        "One per kind of record",
-        "High: Own, Team, All",
-        "By a rule on a field",
-        "One person at a time",
-        "Good: rules, then check",
-        "Records nobody can see"
-      ],
-      "can-this-person-do-this": [
-        "One person, one action",
-        "None, you ask",
-        "High: yes or no",
-        "Shows and adds them",
-        "One look, by name",
-        "Good: steps stacked",
-        "Answer differs from the product"
-      ],
-      "own-rules-for-one-room": [
-        "One channel or folder",
-        "One per right that differs",
-        "Medium: three states",
-        "Yes, per role and person",
-        "One person at a time",
-        "Good, but long",
-        "Nobody knows which rule wins"
-      ],
-      "owner-group-everyone": [
-        "One file or folder",
-        "Nine ticks or a code",
-        "Low, helped by the sentences",
-        "Only through the group",
-        "By class, not by name",
-        "Good",
-        "Open to everybody by 777"
-      ]
-    }
+ "id": "permissions",
+ "name": "Roles and permissions",
+ "section": "settings",
+ "job": "Decide who may see and do what, and check that it is right.",
+ "summary": "Roles, levels, a matrix, granting in steps, record and channel rules, a checker, temporary access, reviews.",
+ "usefulness": 68,
+ "aka": [
+  "access control",
+  "RBAC",
+  "role-based access",
+  "role editor",
+  "custom roles",
+  "permission matrix",
+  "user rights",
+  "user permissions",
+  "staff permissions",
+  "access levels",
+  "impersonation",
+  "view as",
+  "login as user",
+  "AI agent permissions",
+  "access certification",
+  "permission grid",
+  "access rights",
+  "role management",
+  "temporary access",
+  "just-in-time access",
+  "JIT access",
+  "time-limited role",
+  "access expiry",
+  "elevated access",
+  "privileged access",
+  "record visibility",
+  "sharing rules",
+  "row-level security",
+  "data scope",
+  "who sees which rows",
+  "policy simulator",
+  "effective permissions",
+  "access checker",
+  "who can do what",
+  "channel permissions",
+  "permission overrides",
+  "private channel",
+  "file permissions",
+  "chmod calculator",
+  "rwx",
+  "grant access wizard",
+  "grant wizard",
+  "give access",
+  "add access",
+  "bulk permissions",
+  "database rights",
+  "grant privileges",
+  "share with many people"
+ ],
+ "tags": [
+  "roles",
+  "least privilege",
+  "sensitive",
+  "dependencies",
+  "own records",
+  "lockout",
+  "audit",
+  "expiry",
+  "record scope",
+  "inherit",
+  "deny",
+  "chmod"
+ ],
+ "decide": [
+  {
+   "if": "You are adding roles to a product for the first time",
+   "use": "ready-roles",
+   "because": "Can and Cannot answer the usual questions without a press, and nobody has to learn your permissions."
   },
-  "smallVariations": [
-    "Ticks, words or switches in the cells",
-    "Order of the roles: from most to least powerful, or by number of people",
-    "Names of the levels: Read and Write, View and Edit",
-    "Names and number of the predefined roles",
-    "People shown under the role as a list or as a row of pictures",
-    "A description for each permission, always shown or on request",
-    "Export of the matrix as a file for an auditor",
-    "Groups or teams that hold a role, in place of single persons (see team-members)",
-    "Length of the ready ends, and the longest time that is allowed",
-    "Teams, regions or branches in place of Own, Team and All",
-    "The number code first, or the ticks first, for file rights"
+  {
+   "if": "Customers keep asking for a role that is almost like yours",
+   "use": "custom-role-editor",
+   "because": "They copy the nearest role and tick the one thing that is missing, and nothing else comes with it."
+  },
+  {
+   "if": "Access differs from person to person, in a small team",
+   "use": "access-levels-by-area",
+   "because": "Eight choices of None, View, Edit or Full show all of one person’s access on one screen."
+  },
+  {
+   "if": "An admin or auditor has to compare all roles",
+   "use": "grid-of-rights",
+   "because": "Only a table shows every role that can do a thing, in one look, with the cell to change beside it."
+  },
+  {
+   "if": "People ask why somebody cannot see something",
+   "use": "view-as-user",
+   "because": "You see their screen, and each hidden thing names the missing permission and can be allowed there."
+  },
+  {
+   "if": "An AI assistant acts in the product",
+   "use": "autonomy-per-task",
+   "because": "Yes or no is too coarse. Trust grows task by task, from what it did so far."
+  },
+  {
+   "if": "Somebody covers for a colleague, or needs a risky right now and then",
+   "use": "temporary-access",
+   "because": "You set the end when you give it. It stops by itself and the old role is still there."
+  },
+  {
+   "if": "The team is above about 20 people, or you must prove who had access",
+   "use": "access-review",
+   "because": "It finds access that nobody would think of removing, asks only about the odd cases, and leaves a record."
+  },
+  {
+   "if": "People in one role must see different records: their own customers, their region",
+   "use": "which-records-each-role-sees",
+   "because": "Own, Team or All per kind of record covers most cases, and the check shows what one person is left with."
+  },
+  {
+   "if": "Support asks “why can she do that?” or “why can he not?”",
+   "use": "can-this-person-do-this",
+   "because": "One question gives yes or no, the way it comes about, and the change that would fix it."
+  },
+  {
+   "if": "One channel, folder or project needs other rules than the rest",
+   "use": "own-rules-for-one-room",
+   "because": "Only what differs is set there. Everything else goes on following the role."
+  },
+  {
+   "if": "Files lie on a server and people know codes like 640",
+   "use": "owner-group-everyone",
+   "because": "Ticks, number and letters are one thing, so whichever somebody knows will do."
+  },
+  {
+   "if": "Several people need the same rights on several things, once",
+   "use": "things-people-rights",
+   "because": "Three short lists and one sentence, instead of a cell for every pair."
+  }
+ ],
+ "compare": {
+  "criteria": [
+   "You decide about",
+   "Decisions to make",
+   "Clear to newcomers",
+   "Handles exceptions",
+   "Who can do this?",
+   "On a phone",
+   "Main risk"
   ],
-  "pitfalls": [
-    "Naming permissions after the code, such as orders.write. Say what a person can do: Change orders before they ship.",
-    "Turning off a permission without turning off those that need it, or doing it without a word.",
-    "Letting the last owner give up the role, or an admin untick the permission that opens this page.",
-    "Taking back a tick without taking back what came along with it. A slip then leaves access that nobody chose.",
-    "A search that knows only your own words. People type client, money back or inventory.",
-    "Letting people give permissions they do not have themselves.",
-    "Leaving out the limit. “Can refund” is a wrong answer when it means up to $200.",
-    "Hiding what is not allowed without any way to find out why. See error-pages/not-allowed-ask.",
-    "Marking half of all permissions as sensitive. Keep it for money, exports, deleting and access itself.",
-    "Showing No and Not set the same way when several roles add up.",
-    "New permissions that arrive with a release and are silently on, or silently off. Say so to admins.",
-    "Hiding a button and leaving the server open. The interface only explains the rule; the server has to enforce it.",
-    "Not saying who is affected. A role change reaches everybody in the role at once.",
-    "Letting people move the end of their own extra access as often as they like. Allow it once, then somebody else decides.",
-    "Ending the access and leaving API keys, links and scheduled jobs that were made with it.",
-    "Setting which records a role sees without showing the result for one real person. Nobody can tell from the words Own and Team what is left.",
-    "Deny, allow and inherit without saying which rule wins. Write the result beside each rule."
-  ],
-  "usedIn": [
-    "settings-pages",
-    "team-members",
-    "hr-screen",
-    "accounting-screen",
-    "crm-screen",
-    "projects-screen"
-  ],
-  "goesWith": [
-    "team-members",
-    "share-dialogs",
-    "checkboxes-switches",
-    "settings-pages",
-    "saving-changes",
-    "confirmations",
-    "integrations",
+  "rows": {
+   "ready-roles": [
+    "A person’s job",
+    "One",
+    "High: plain sentences",
+    "No",
+    "Open every role",
+    "Good: list, then page",
+    "No role fits"
+   ],
+   "custom-role-editor": [
+    "One role in detail",
+    "Many, fewer with a copy",
+    "Medium: many ticks",
+    "Yes, for a group",
+    "Not shown",
+    "Works: areas fold",
+    "Too many almost equal roles"
+   ],
+   "access-levels-by-area": [
+    "One person or role",
+    "One per area",
+    "High: four levels",
+    "Per person, in big steps",
+    "Not shown",
+    "Very good",
+    "A level gives too much"
+   ],
+   "grid-of-rights": [
+    "All roles at once",
+    "One per cell",
+    "Medium: dense, plain words",
+    "Yes, for a group",
+    "One look, by role",
+    "One or two roles",
+    "A wrong cell goes unseen"
+   ],
+   "view-as-user": [
+    "What one person sees",
+    "None, you look",
+    "High: the real screens",
+    "Finds and adds them",
+    "Names the roles",
+    "Good",
+    "Shows private data"
+   ],
+   "autonomy-per-task": [
+    "How freely it acts",
+    "One per kind of task",
+    "High: four plain levels",
+    "Limits by amount",
+    "Only the assistant",
+    "Good",
+    "Trust given too early"
+   ],
+   "temporary-access": [
+    "How long extra access lasts",
+    "Who, what, until when",
+    "High: the end in words",
+    "Yes, for a set time",
+    "Only who has extra",
+    "Good: list, then form",
+    "Ends in the middle of work"
+   ],
+   "access-review": [
+    "Who still needs access",
+    "One per odd case",
+    "High: reason and button",
+    "Removes old ones",
+    "Only the odd cases",
+    "Good",
+    "Keep all without reading"
+   ],
+   "which-records-each-role-sees": [
+    "Which records a role sees",
+    "One per kind of record",
+    "High: Own, Team, All",
+    "By a rule on a field",
+    "One person at a time",
+    "Good: rules, then check",
+    "Records nobody can see"
+   ],
+   "can-this-person-do-this": [
+    "One person, one action",
+    "None, you ask",
+    "High: yes or no",
+    "Shows and adds them",
+    "One look, by name",
+    "Good: steps stacked",
+    "Answer differs from the product"
+   ],
+   "own-rules-for-one-room": [
+    "One channel or folder",
+    "One per right that differs",
+    "Medium: three states",
+    "Yes, per role and person",
+    "One person at a time",
+    "Good, but long",
+    "Nobody knows which rule wins"
+   ],
+   "owner-group-everyone": [
+    "One file or folder",
+    "Nine ticks or a code",
+    "Low, helped by the sentences",
+    "Only through the group",
+    "By class, not by name",
+    "Good",
+    "Open to everybody by 777"
+   ],
+   "things-people-rights": [
+    "Things and people you tick",
+    "Three lists",
+    "High: one sentence",
+    "Yes, any mix",
+    "Only for what you ticked",
+    "Very good, step by step",
+    "Rights nobody remembers later"
+   ]
+  }
+ },
+ "smallVariations": [
+  "Ticks, words or switches in the cells",
+  "Order of the roles: from most to least powerful, or by number of people",
+  "Names of the levels: Read and Write, View and Edit",
+  "Names and number of the predefined roles",
+  "People shown under the role as a list or as a row of pictures",
+  "A description for each permission, always shown or on request",
+  "Export of the matrix as a file for an auditor",
+  "Groups or teams that hold a role, in place of single persons (see team-members)",
+  "Length of the ready ends, and the longest time that is allowed",
+  "Teams, regions or branches in place of Own, Team and All",
+  "The number code first, or the ticks first, for file rights"
+ ],
+ "pitfalls": [
+  "Naming permissions after the code, such as orders.write. Say what a person can do: Change orders before they ship.",
+  "Turning off a permission without turning off those that need it, or doing it without a word.",
+  "Letting the last owner give up the role, or an admin untick the permission that opens this page.",
+  "Taking back a tick without taking back what came along with it. A slip then leaves access that nobody chose.",
+  "A search that knows only your own words. People type client, money back or inventory.",
+  "Letting people give permissions they do not have themselves.",
+  "Leaving out the limit. “Can refund” is a wrong answer when it means up to $200.",
+  "Hiding what is not allowed without any way to find out why. See error-pages/not-allowed-ask.",
+  "Marking half of all permissions as sensitive. Keep it for money, exports, deleting and access itself.",
+  "Showing No and Not set the same way when several roles add up.",
+  "New permissions that arrive with a release and are silently on, or silently off. Say so to admins.",
+  "Hiding a button and leaving the server open. The interface only explains the rule; the server has to enforce it.",
+  "Not saying who is affected. A role change reaches everybody in the role at once.",
+  "Letting people move the end of their own extra access as often as they like. Allow it once, then somebody else decides.",
+  "Ending the access and leaving API keys, links and scheduled jobs that were made with it.",
+  "Setting which records a role sees without showing the result for one real person. Nobody can tell from the words Own and Team what is left.",
+  "Deny, allow and inherit without saying which rule wins. Write the result beside each rule.",
+  "Giving many rights at once without saying who had them already. People then take back too much."
+ ],
+ "usedIn": [
+  "settings-pages",
+  "team-members",
+  "hr-screen",
+  "accounting-screen",
+  "crm-screen",
+  "projects-screen"
+ ],
+ "goesWith": [
+  "team-members",
+  "share-dialogs",
+  "checkboxes-switches",
+  "settings-pages",
+  "saving-changes",
+  "confirmations",
+  "integrations",
+  "ai-permissions",
+  "change-history",
+  "error-pages",
+  "file-managers",
+  "community-groups",
+  "multi-step-forms"
+ ],
+ "sources": [
+  {
+   "title": "Predefined roles",
+   "url": "https://help.shopify.com/en/manual/your-account/users/roles/predefined-roles",
+   "publisher": "Shopify",
+   "product": "Shopify",
+   "howUsed": "Ready roles named after jobs such as customer support, merchandiser and cashier, each described by what it reaches and what needs a manager. Basis for ready-roles.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Managing roles",
+   "url": "https://help.shopify.com/en/manual/your-account/users/roles/manage-roles",
+   "publisher": "Shopify",
+   "product": "Shopify",
+   "howUsed": "A role page with name, description and permissions, duplicating a role to change it, and system roles that stay fixed. Informed custom-role-editor.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Custom roles",
+   "url": "https://docs.stripe.com/get-started/account/teams/custom-roles",
+   "publisher": "Stripe",
+   "product": "Stripe",
+   "howUsed": "A custom role starts from a template that ticks jobs in advance, groups fine permissions into jobs, and stays independent of its template. Basis for starting from a role in custom-role-editor.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "User Permissions",
+   "url": "https://help.getjobber.com/hc/en-us/articles/115009568687-User-Permissions",
+   "publisher": "Jobber",
+   "product": "Jobber",
+   "howUsed": "Presets that fill in every section and turn to custom when changed, permissions that need others, and a schedule limited to a person’s own. Basis for access-levels-by-area and for the dependency rules.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "HubSpot user permissions guide",
+   "url": "https://knowledge.hubspot.com/user-management/hubspot-user-permissions-guide",
+   "publisher": "HubSpot",
+   "product": "HubSpot",
+   "howUsed": "View, edit and delete are set per kind of record, for all records, the team’s or a person’s own, and nobody can give what they do not have. Basis for the own-records choice.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Add and manage custom roles in QuickBooks Online Advanced",
+   "url": "https://quickbooks.intuit.com/learn-support/en-global/help-article/access-permissions/add-manage-custom-roles-quickbooks-online-advanced/L8Ugph7xl_ROW_en",
+   "publisher": "Intuit QuickBooks",
+   "product": "Intuit QuickBooks",
+   "howUsed": "Areas by action, with a part-filled tick for a person’s own records only. Opened during the survey. Informed grid-of-rights and custom-role-editor.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Permissions by role in Slack",
+   "url": "https://slack.com/help/articles/201314026-Permissions-by-role-in-Slack",
+   "publisher": "Slack",
+   "product": "Slack",
+   "howUsed": "Tables with actions down and roles across, marks for what is on by default and what only owners have. Basis for grid-of-rights.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Policy Simulator for allow policies",
+   "url": "https://docs.cloud.google.com/iam/docs/understanding-simulator",
+   "publisher": "Google Cloud",
+   "product": "Google Cloud",
+   "howUsed": "Replays the last 90 days of access against a proposed change and lists what would have been refused. Basis for the list of who used a permission before a role is saved.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "User Switching",
+   "url": "https://wordpress.org/plugins/user-switching/",
+   "publisher": "WordPress",
+   "product": "WordPress",
+   "howUsed": "An admin switches to another account without a password, sees a way back on every screen, and can only switch to people they may edit. Informed view-as-user.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Use the Jira admin helper",
+   "url": "https://support.atlassian.com/jira-cloud-administration/docs/use-the-jira-admin-helper",
+   "publisher": "Atlassian Jira",
+   "product": "Atlassian Jira",
+   "howUsed": "A permission helper takes a person, an item and a permission, and explains why that person can or cannot see it. Basis for the why panel in view-as-user.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Use connectors to extend Claude’s capabilities",
+   "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+   "publisher": "Anthropic",
+   "product": "Anthropic",
+   "howUsed": "Each tool an assistant can use is set to always allow, always ask or blocked, one by one or per group. Basis for the levels in autonomy-per-task.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Tool permissions",
+   "url": "https://zed.dev/docs/ai/tool-permissions",
+   "publisher": "Zed",
+   "product": "Zed",
+   "howUsed": "Allow, confirm or deny per tool with a default, stricter rules win, and a few dangerous acts are blocked whatever is set. Informed the limits and locked tasks in autonomy-per-task.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Review recommendations for access reviews",
+   "url": "https://learn.microsoft.com/en-us/entra/id-governance/review-recommendations-access-reviews",
+   "publisher": "Microsoft Entra",
+   "product": "Microsoft Entra",
+   "howUsed": "Reviewers see the last sign-in and a recommendation to deny people who were inactive for 30 days or do not fit the group. Basis for access-review.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Access Certifications",
+   "url": "https://help.okta.com/oie/en-us/content/topics/identity-governance/access-certification/iga-access-cert.htm",
+   "publisher": "Okta",
+   "product": "Okta",
+   "howUsed": "Campaigns in which reviewers approve or revoke each access with usage history beside it, and similar items are answered together. Informed access-review.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Activate Microsoft Entra roles in PIM",
+   "url": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-how-to-activate-role",
+   "publisher": "Microsoft Entra",
+   "product": "Microsoft Entra",
+   "howUsed": "People are eligible for a role and activate it when they need it, with a reason, a duration, a start time if wanted and an approval if the role asks for it. They can deactivate it early. Basis for turning access on when needed in temporary-access.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Manage team members",
+   "url": "https://coralogix.com/docs/user-guides/account-management/user-management/manage-team-members/",
+   "publisher": "Coralogix",
+   "product": "Coralogix",
+   "howUsed": "An expiry date is set in the invitation, per user or for many, shown in the member list as days left, Expired or No expiry, and moved or cleared there. Warns that API keys outlive the user. Basis for the list and the ends in temporary-access.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Members of a project",
+   "url": "https://docs.gitlab.com/user/project/members/",
+   "publisher": "GitLab",
+   "product": "GitLab",
+   "howUsed": "A member can get an access expiration date, is warned by email seven days before, and maintainers can extend their own. Informed the warning and the rule against extending yourself in temporary-access.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Admin access requests",
+   "url": "https://docs.beyondtrust.com/epm-wm/v26.1/docs/jit-admin-access",
+   "publisher": "BeyondTrust",
+   "product": "BeyondTrust",
+   "howUsed": "Admin sessions of 5 minutes to 24 hours with a reason, notices when 5 minutes and 1 minute are left, and End Session. Informed the running line and the last minutes in temporary-access.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Manage JIT access",
+   "url": "https://docs.pingidentity.com/pingoneaic/identity-governance/end-user/manage-jit-access-end-user.html",
+   "publisher": "Ping Identity",
+   "product": "Ping Identity",
+   "howUsed": "Start and end date are part of the request, access is removed on the end date, and a later end needs a reason and the owner’s yes. Informed Start later and asking for longer in temporary-access.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Row Level Security",
+   "url": "https://supabase.com/docs/guides/database/postgres/row-level-security",
+   "publisher": "Supabase",
+   "howUsed": "A policy works like a condition added to every query, one for each kind of action, and is tested by acting as another user. Informed the rule on a field and the check with a person.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "IAM policy testing with the IAM policy simulator",
+   "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_testing-policies.html",
+   "publisher": "Amazon Web Services",
+   "howUsed": "Choose an identity, actions and resources; the answer is allowed or denied with the statement that decided it, and nothing is really carried out. Basis for can-this-person-do-this.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Permissions",
+   "url": "https://docs.discord.com/developers/topics/permissions",
+   "publisher": "Discord",
+   "howUsed": "Order in which channel rules count: everybody, then roles, then the member; hiding a channel or denying writing takes other rights along. Basis for own-rules-for-one-room.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Private channels in Microsoft Teams",
+   "url": "https://learn.microsoft.com/en-us/microsoftteams/private-channels",
+   "publisher": "Microsoft",
+   "howUsed": "Only the people added see a private channel, marked with a lock. Informed the private switch.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Chmod Calculator",
+   "url": "https://chmod-calculator.com/",
+   "publisher": "chmod-calculator.com",
+   "howUsed": "Read, write and execute for owner, group and public, tied to the number and the letters in both directions. Basis for owner-group-everyone.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "chmod",
+   "url": "https://en.wikipedia.org/wiki/Chmod",
+   "publisher": "Wikipedia",
+   "howUsed": "Read is 4, write 2, execute 1, one digit for each class, and a fourth digit for the special bits. Checked the sums.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Grant Wizard",
+   "url": "https://www.pgadmin.org/docs/pgadmin4/latest/grant_wizard.html",
+   "publisher": "pgAdmin",
+   "howUsed": "Objects, then who and which rights, then a page that shows what will be done. Basis for the steps of things-people-rights.",
+   "accessed": "2026-12-31",
+   "verified": true
+  }
+ ],
+ "variants": [
+  {
+   "id": "ready-roles",
+   "name": "Predefined roles",
+   "usefulness": 68,
+   "idea": "Pick a role by reading what it can and cannot do, then give it to someone.",
+   "bestFor": "Most team products, above all in their first years and for teams under about 50 people.",
+   "avoidWhen": "Many customers need exceptions, or access differs per project or location.",
+   "tradeoffs": {
+    "gains": [
+     "One decision per person",
+     "Reads like a job description, so an owner needs no training",
+     "Easy to support: everybody has the same few roles"
+    ],
+    "costs": [
+     "No exceptions: one more right means a whole other role",
+     "To find who can do one thing you open every role",
+     "Adding or changing a role later touches every customer"
+    ]
+   },
+   "seenIn": [
+    "Shopify",
+    "Slack",
+    "Jobber"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title “Roles” and one line with the number of people",
+     "Left: the roles from most to least powerful, each with name, number of people and one sentence",
+     "Right: the chosen role with its sentence and one filled button, “Give someone this role”",
+     "Two columns, Can and Cannot, with four to six plain lines each",
+     "A folded list of all permissions by area, with Yes, No or Own only",
+     "The people in the role, each with “Change role”"
+    ],
+    "flow": [
+     "Open the page: one role is chosen and explained",
+     "Press another role: the right side changes at once",
+     "Press “Give someone this role”, or “Change role” beside a person",
+     "A dialog asks for person and new role. As soon as both are chosen it lists what the person can now also do, and what they can no longer do. The two fields stay where they are while the list grows",
+     "Confirm with “Change Zoe’s role”. The person appears in the new role, with Undo in a message"
+    ],
+    "behaviour": [
+     "One role per person",
+     "Cannot lists what people would expect of this role and do not get, not everything that is missing",
+     "Gains and losses are worked out from the two roles: sensitive ones first and marked Sensitive. Up to six are listed, otherwise five and “Show 6 more”, which opens the rest in place",
+     "Undo in the message puts the person back in the old role. The second press of a double press does nothing",
+     "The only owner cannot change role. The dialog says to make somebody else an owner first, and the button stays off",
+     "Changing your own role to one without access to this page warns that you will lose it",
+     "The people without the right to change roles see the same page without buttons, open at their own role",
+     "“All 44 permissions” stays open while going from role to role, so roles can be compared line by line"
+    ],
+    "states": [
+     "Default: a role with its people",
+     "Role with nobody: “Nobody has this role yet”",
+     "Change role: the dialog with gains and losses",
+     "Only owner: warning in the dialog, button off",
+     "Read only: your own role, and who can change it"
+    ],
+    "keyboard": [
+     "Tab: into the list of roles, then the page of the role",
+     "Arrow up, arrow down in the list: move between roles. Enter: open",
+     "Escape: close the dialog, focus returns to the button"
+    ],
+    "phone": "First the list of roles with their sentences. A role opens as its own page with a way back, Can above Cannot, and the main button across the full width. The dialog is a sheet from the bottom.",
+    "a11y": [
+     "The list marks the chosen role with aria-current",
+     "Can and Cannot are headings with lists, so the meaning does not hang on tick and cross",
+     "Gains and losses are in a live region",
+     "After a change focus goes to the role page"
+    ],
+    "copy": [
+     "Name roles after jobs: Customer service, not Level 2",
+     "Lines start with a verb: “Refund up to $200”",
+     "Give the limit in the words, not in a note",
+     "The button names the person: “Change Zoe’s role”",
+     "Say in the plain lines who can export customer lists and refund large sums: these are what owners look for"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "settings-pages-on-phone",
+     "how": "A list of roles, then a page per role, like any phone settings"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "list-and-detail/two-panes",
+     "how": "Roles at the left, the chosen role at the right"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "One command lists the roles, one sets a role for a person and prints what changes before it asks"
+    }
+   ],
+   "alternatives": [
+    "custom-role-editor",
+    "access-levels-by-area",
+    "team-members/list-with-roles"
+   ],
+   "states": [
+    "default",
+    "change-role",
+    "last-owner",
+    "read-only"
+   ],
+   "height": 780,
+   "width": "container",
+   "apps": [
+    "any"
+   ]
+  },
+  {
+   "id": "custom-role-editor",
+   "name": "Custom role editor",
+   "usefulness": 61,
+   "idea": "Copy a role, tick and untick permissions by area, and see what differs.",
+   "bestFor": "Products with more than about 20 permissions, sold to teams whose jobs do not match your roles.",
+   "avoidWhen": "A handful of permissions, or teams under ten people: predefined roles do.",
+   "tradeoffs": {
+    "gains": [
+     "Fits any job, down to a person’s own records",
+     "Starting from a role leaves only a few ticks to think about",
+     "One change reaches everybody in the role"
+    ],
+    "costs": [
+     "Fifty ticks are a lot to read and to test",
+     "Shows one role, not who else can do something or who has it",
+     "Teams end up with many roles that are nearly the same"
+    ]
+   },
+   "seenIn": [
+    "Shopify",
+    "Stripe",
+    "Intuit QuickBooks"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Name, optional description, and “Start from” with all roles and an empty one",
+     "Left: the areas with how many are on, as links down the page",
+     "Middle: a search field, then a folding group per area with a checkbox per permission",
+     "At the right of a row: a choice of All or Own only where records have an owner, or the word Sensitive, or Owners only",
+     "Right: “Compared with Warehouse”, with Added, Taken away and Changed",
+     "Bar at the bottom: how many are on, how many changes, who has the role, Undo changes, Create role"
+    ],
+    "flow": [
+     "Choose the nearest role under “Start from”. Its ticks are filled in",
+     "Tick or untick. Changed rows turn bold and appear in the comparison",
+     "Ticking something that needs another permission ticks that too, and a line under the row says so",
+     "Unticking something others need unticks those too, and says so",
+     "Create role checks the name, then says where to give the role to people",
+     "For a role in use the button is “Review and save”. It shows how many people have the role and how often each used what is taken away in the last 30 days"
+    ],
+    "behaviour": [
+     "The new role is a copy. Later changes to the starting role do not reach it",
+     "Changing “Start from” replaces all ticks. If there were changes, the message says how many and offers Undo",
+     "Pressing the same box again right away also takes back what came along with it",
+     "Undo changes returns to the starting role, with “Bring back” in the message",
+     "Search looks in permission and area names and in other common words that are not shown, such as money back, client or inventory. It opens every group with a match",
+     "Own only means records the person is the owner of. It appears once the box is ticked",
+     "Permissions only owners can have are shown switched off, never left out",
+     "Nobody can give a permission they do not have",
+     "A manager editing the Manager role cannot untick what opens this page",
+     "Role names must be unique. Names are checked on leaving the field",
+     "A role in use cannot be deleted until its people have another one"
+    ],
+    "states": [
+     "Default: a copy with three changes",
+     "Empty role: nothing ticked, Create role asks for at least one",
+     "Searching: only matching rows, or a hint to try the thing it is about",
+     "Name taken or missing: said under the field",
+     "Review: people in the role, with how often they used it",
+     "Own role: the needed boxes are locked with the reason"
+    ],
+    "keyboard": [
+     "/: go to search",
+     "Tab: search, then each checkbox and its choice",
+     "Space: tick or untick. Focus stays on the row",
+     "Enter on an area heading: fold or unfold",
+     "Escape in the search field: empty it"
+    ],
+    "phone": "One column. All areas are folded except one, with the number on beside each. The comparison moves below the permissions, and the bar at the bottom keeps the number of changes. Rows are 48 px high.",
+    "a11y": [
+     "Real checkboxes with their label. The extra line is linked with aria-describedby and read out",
+     "The choice of records is named after its permission",
+     "The comparison is a live region",
+     "Bold in changed rows is repeated in words in the comparison"
+    ],
+    "copy": [
+     "Say what a person can do: “Pack and dispatch orders”",
+     "Explain links: Also turned on “See cost prices and margins”, which this needs",
+     "Sensitive marks money, exports, deleting and access",
+     "Before saving: “Change Sales for 6 people?”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "settings-pages-on-phone",
+     "how": "Folded areas with a count, and a bar for Create role"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "Two columns: permissions and comparison. The area links are left out"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "Roles as a text file in version control, with a trial run that prints who gains and loses what"
+    }
+   ],
+   "alternatives": [
+    "ready-roles",
+    "grid-of-rights",
+    "access-levels-by-area"
+   ],
+   "states": [
+    "default",
+    "empty",
+    "searching",
+    "review",
+    "own-role"
+   ],
+   "height": 860,
+   "width": "full",
+   "apps": [
+    "any",
+    "accounting",
+    "commerce",
+    "crm"
+   ]
+  },
+  {
+   "id": "access-levels-by-area",
+   "name": "Access level per area",
+   "usefulness": 57,
+   "idea": "Set None, View, Edit or Full for each area of the product.",
+   "bestFor": "Small and medium teams where access differs from person to person, and products with 5 to 12 clear areas.",
+   "avoidWhen": "One area holds rights that must be split finely, or hundreds of people need the same access. Take team-members/member-page when access differs by location or client; this one when it differs by part of the product, such as orders or reports.",
+   "tradeoffs": {
+    "gains": [
+     "Eight decisions in place of fifty",
+     "The same four words everywhere, so it is learned once",
+     "Works well on a phone"
+    ],
+    "costs": [
+     "A level brings more than you asked for: Full on Stock also gave cost prices and price changes",
+     "Set per person, it has to be repeated and drifts apart",
+     "Shows one person, never who else has the same access"
+    ]
+   },
+   "seenIn": [
+    "Jobber",
+    "HubSpot"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "The person: picture, name, job",
+     "“Start from” with the roles, showing how many areas differ, such as “Sales, 1 change”, and Reset",
+     "A row per area: name, a sentence for the present level, and four choices in the same order",
+     "Under orders and customers: a second choice, all records or only their own",
+     "Beside the name, when it differs: “Sales has View”",
+     "A closing line on what stays with owners",
+     "Bar with “2 changes not saved”, Discard and Save access"
+    ],
+    "flow": [
+     "Open a person. The levels line up in columns, so the pattern is visible at once",
+     "Press a level. The sentence below the area changes to what it now means",
+     "If the level needs another area, that one is raised too, and its row says why",
+     "Lowering an area lowers those that depend on it, with the reason",
+     "Save access. It works from the next page the person opens, with Undo in the message"
+    ],
+    "behaviour": [
+     "Levels always mean the same: None hides the area, View only reads, Edit creates and changes, Full adds the sensitive acts",
+     "Each level includes the ones to its left",
+     "A level an area does not have is left empty, so the columns stay in line",
+     "Choosing a role sets all areas at once. That, Reset and Discard each offer Undo. Nothing counts until it is saved",
+     "The own-records choice appears only from View upwards. Going down to View sets it back to all",
+     "Bank details, billing and closing the account are not in any level",
+     "Owners are shown with Full everywhere, switched off",
+     "Pressing the earlier level again right away also takes back what was raised or lowered with it"
+    ],
+    "states": [
+     "Default: a person with one area that differs from the role",
+     "Raised: an area that went up with another, with the reason",
+     "New person: all None, with a warning that they see an empty product",
+     "Owner: locked, and how to limit an owner"
+    ],
+    "keyboard": [
+     "Tab: one stop per area, then the choice of records",
+     "Arrow left, arrow right: change the level",
+     "Escape does nothing. Discard takes all changes back, with Undo"
+    ],
+    "phone": "Each row stacks: name, sentence, then four choices across the full width, 42 px high. The bar stays at the bottom with two wide buttons.",
+    "a11y": [
+     "A radio group per area, named by the area and described by its sentence",
+     "Areas that were raised or lowered are read out with the reason",
+     "The chosen level has a filled shape and is a checked radio, not only a colour"
+    ],
+    "copy": [
+     "Sentences are about the person: “Creates, changes and cancels orders. Refunds up to $200.”",
+     "Full starts with Also: “Also refunds any amount and exports orders.”",
+     "Reasons are short: “Raised to Full, because ordering from suppliers shows cost prices.”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "settings-pages-on-phone",
+     "how": "A page per person with four wide choices per area"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "team-members/member-page",
+     "how": "People at the left, the levels of the chosen person at the right"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "Ask what somebody can do and hear the sentences. Changes are left to the screen"
+    }
+   ],
+   "alternatives": [
+    "ready-roles",
+    "custom-role-editor",
+    "team-members/member-page",
+    "segmented-controls"
+   ],
+   "states": [
+    "default",
+    "raised",
+    "new-person",
+    "owner"
+   ],
+   "height": 800,
+   "width": "container",
+   "apps": [
+    "any",
+    "crm",
+    "accounting",
+    "booking"
+   ]
+  },
+  {
+   "id": "grid-of-rights",
+   "name": "Permission matrix",
+   "usefulness": 54,
+   "idea": "Permissions down, roles across. Press a cell to change it.",
+   "bestFor": "Admins, auditors and support staff who check and compare roles.",
+   "avoidWhen": "Owners of small firms who only want to know what to give one person, or more than about ten roles.",
+   "tradeoffs": {
+    "gains": [
+     "Shows who else can do this, which no other form does",
+     "Two roles can be compared down to the few rows that differ",
+     "Quick for somebody who changes many roles"
+    ],
+    "costs": [
+     "Dense: 44 rows and seven columns at first sight",
+     "Shows roles and head counts, not the names of the people",
+     "A press on the wrong cell is easy to miss, and reaches the whole role"
+    ]
+   },
+   "seenIn": [
+    "Slack",
+    "Intuit QuickBooks"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title and one line that explains “Own”",
+     "A switch between All roles and Compare two, and a search field",
+     "In Compare two: two role choices and “Only differences”, which starts on",
+     "Table: a sticky head with role names and number of people, a group row per area, a row per permission",
+     "Cells: a tick, the word Own, or a short dash",
+     "The words Sensitive or Owners only after the name of a permission",
+     "Bar: number of changes, roles and people affected, Discard, Review and save"
+    ],
+    "flow": [
+     "Read across to see who can do something, or down to see what a role can do",
+     "Press a cell to turn it on or off. It gets an outline until it is saved",
+     "A cell for records with an owner opens a menu: Yes, all records. Only their own. No",
+     "A permission that needs another turns that on in the same column, and the bar says so",
+     "Compare two shows only the rows where two roles differ, with “6 of 44 differ”",
+     "Review and save lists the changes under each role with its number of people: Can now, Can only do for their own, Can no longer. Save changes, with Undo"
+    ],
+    "behaviour": [
+     "Roles go from most to least powerful, areas in the order of the main menu",
+     "The owner column is fixed: always yes, in grey",
+     "Permissions only owners can have are fixed for all roles",
+     "Pressing the same cell again right away also takes back what came along with it",
+     "The second press of a double press on Save changes is ignored, so it cannot change a cell behind the dialog",
+     "Nothing changes for anybody before Save",
+     "Search keeps the group rows of areas with a match. It also knows other common words, such as client or money back",
+     "Pointing at a cell marks its row and its column head",
+     "Above about ten roles, start with Compare two or let people choose the columns"
+    ],
+    "states": [
+     "Default: all roles",
+     "Differences: two roles, only the rows that differ",
+     "Changed: outlined cells and the bar",
+     "Same: “These two roles have exactly the same permissions.”",
+     "Nothing found: repeats the words and suggests what to type"
+    ],
+    "keyboard": [
+     "Tab: one stop for the whole table",
+     "Arrow keys: move between cells. Home and End: first and last role",
+     "Space or Enter: change the cell, or open its menu",
+     "/: go to search"
+    ],
+    "phone": "One role at a time, chosen at the top, with its value at the right of each permission. While searching, each row also says who has it: “Owner and Manager”. Compare two shows two narrow columns. Cells are 48 px high.",
+    "a11y": [
+     "A real table with row and column headers",
+     "Each cell is a button named in full: “Sales, Refund any amount: no”",
+     "Fixed cells are pictures with the same name and the word fixed",
+     "What was turned on along with a change is in a live region"
+    ],
+    "copy": [
+     "Use a mark for yes, a word for a limit and a dash for no. Never red and green",
+     "The dialog asks “Save for 12 people?”",
+     "Say what came along: Also turned on for Warehouse: “See cost prices and margins”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "One role as a list, or two roles side by side"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "small-screen-tables",
+     "how": "The table with its first column fixed, moved sideways"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "A table printed as text, with a comparison of two roles as added and removed lines"
+    }
+   ],
+   "alternatives": [
+    "custom-role-editor",
+    "ready-roles",
+    "team-members/member-page",
+    "checkboxes-switches"
+   ],
+   "states": [
+    "default",
+    "differences",
+    "changed"
+   ],
+   "height": 800,
+   "width": "full",
+   "apps": [
+    "any",
+    "accounting",
+    "hr"
+   ]
+  },
+  {
+   "id": "temporary-access",
+   "name": "Temporary access",
+   "usefulness": 51,
+   "idea": "Give extra access until a set day or hour. It ends by itself.",
+   "bestFor": "Covering a holiday, outside helpers, busy weeks, and risky rights that are needed for minutes.",
+   "avoidWhen": "The need has no end: change the role. Or the team is so small that everybody is an owner.",
+   "tradeoffs": {
+    "gains": [
+     "Nobody has to remember to take it back",
+     "The normal role stays small, and is never lost",
+     "Every use has a reason, an end and a list of what was done"
+    ],
+    "costs": [
+     "Can end in the middle of a job, so unfinished work must be kept",
+     "Somebody has to guess the end when they give it",
+     "Shows only extra access, not what a role can do"
+    ]
+   },
+   "seenIn": [
+    "Microsoft Entra",
+    "Coralogix",
+    "GitLab",
+    "BeyondTrust",
+    "Ping Identity"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title “Temporary access” and one line: it comes on top of a role and ends by itself",
+     "If somebody is waiting for a yes: a box above the lists with name, length, right and reason, and the buttons Say no and Allow 1 hour",
+     "On now: one row for each extra. Name; “Warehouse, and Order from suppliers until today, 6:00 pm”; quietly the time left, what for and who gave it. Buttons Longer and End now",
+     "Can turn it on when needed: who, which right, for how long at most, whether an owner has to say yes, and a menu to change that",
+     "Ended: what they had, how it ended, and a folded list “What was done”",
+     "Beside the lists the form: Person, Extra access (a whole role or one permission), what that adds, For how long, What for, and the button “Give Elena access”",
+     "For how long has three choices: Until, When needed, Always. Until lists ready ends with the exact time at the right: Today, Friday, End of Dylan’s leave, Another day",
+     "For the person: a line above their work with the name of the right, the time it ends, the time left and “I am done”"
+    ],
+    "flow": [
+     "Choose the person and the role or permission. One line says how many more things they can then do and how many are sensitive; it unfolds into the list",
+     "Choose the end. Today is chosen already, because it is the shortest. Another day opens a day and a time box",
+     "It starts now. “Start later” adds a day and a time for the start",
+     "Give Elena access: the row appears in the list, marked for four seconds, with Undo in a message. She is told",
+     "Longer opens a menu of later ends, each with its exact time, and Another day. End now ends it at once, with Undo",
+     "When needed, seen by the person: more than $200 cannot be refunded. The Refund button is locked, and beside it stands “Turn on for 2 hours”",
+     "Press it: one line why, and 30 minutes, 1 hour or 2 hours. “Turn it on” starts it at once, the line appears above, and the Refund button works with everything still filled in",
+     "If an owner has to say yes: “Asked Isobel Tan and Marcus Webb at 2:10 pm”. The work is saved. The time starts with the yes, not with the question",
+     "15 minutes before the end the line turns to a warning and offers “30 minutes more”, once",
+     "“I am done” ends it early. Otherwise it ends at the time, the old role is back, and the person and the giver are told"
+    ],
+    "behaviour": [
+     "Extra access is added to the role. The role itself is never changed, so nothing has to be put back",
+     "The list is sorted by end, the next one first; extras without an end come last",
+     "Ready ends are worked out: 6:00 pm is the end of the working day, Friday is this week’s, and an absence in the leave calendar gives “End of Dylan’s leave”. Ends that are less than 30 minutes away or before the start are left out",
+     "If the leave changes afterwards, the giver is asked whether the end moves too. It never moves silently",
+     "A chosen end stays chosen when the start changes, as long as it is still possible",
+     "A permission brings the ones it needs, and the form names them. Owner-only rights are not offered, and nobody can give what they do not have",
+     "If the person can do it already, or has the same extra, the form says so and the button stays off",
+     "Always gives the right with no end. It is said that it stays until somebody takes it back, and it is listed in the access review",
+     "Time left: minutes under an hour, hours and minutes up to six hours, whole hours up to two days, then days",
+     "Told before the end: the day before for access longer than a day, 15 minutes before for shorter access",
+     "People can lengthen their own access once, by 30 minutes, and only what they turned on themselves. What somebody gave them they can only ask to keep for longer",
+     "What was pressed before the end still goes through. What is only typed is kept as a draft: “Your refund of $480.00 is saved, not sent”, with Turn on again and Ask an owner to send it",
+     "At the end, API keys, links and scheduled jobs made with the extra access are switched off too, and the record says so",
+     "The server keeps the end and enforces it on every request. The line on the screen only shows it. Times are in the time zone of the company",
+     "The second press of a double press on End now, Allow or Say no is ignored, because the rows move up"
+    ],
+    "states": [
+     "Default: three extras, two that can be turned on, two that ended",
+     "Giving: the form filled in, with what it adds",
+     "Nobody: “Everybody has only their own role”, and the form",
+     "Asked: somebody waits for a yes, on top of the lists",
+     "Blocked: the person’s own page, the button locked, with the offer to turn it on",
+     "On: the line with the end and the time left",
+     "Last minutes: the line as a warning, with 30 minutes more. After using it only “I am done” is left",
+     "Ended: when it ended, and that the work is saved",
+     "Said no: who and when, with the work still saved",
+     "Not started yet: “from tomorrow, 9:00 am, until Mon 11 Jan, 9:00 am”"
+    ],
+    "keyboard": [
+     "Tab: through the rows, then the form",
+     "Arrow keys: move through the ends",
+     "Enter in the reason: turn it on",
+     "Arrow keys in the Longer menu, Enter to choose, Escape to leave the end as it is",
+     "After giving, focus goes to Longer in the new row. After End now, to the first row"
+    ],
+    "phone": "First the lists, with “Give extra access” fixed at the bottom. It opens the form as its own page with a way back, and after giving returns to the new row. Longer and End now share the width under the text. The menu and the day box come up as sheets.",
+    "a11y": [
+     "The line with the running access is a region with a name. Only the start, the last 15 minutes and the end are read out, never each minute",
+     "Buttons name the person: “Longer for Ben Carter”",
+     "The warning differs by words and an icon, not only by colour",
+     "After turning it on, focus goes to the button that was locked, so Enter carries on with the job",
+     "The summary of what is added is read out, not the whole list"
+    ],
+    "copy": [
+     "Always the day and the time: “until Fri 15 Jan, 6:00 pm”. The time left comes second",
+     "Write it as one sentence with the role: “Warehouse, and Manager until Mon 11 Jan, 9:00 am”",
+     "Longer and End now, not Extend and Revoke. “I am done”, not Deactivate",
+     "Say when the work is safe: “saved, not sent”",
+     "In the offer give limit and length: “You can refund up to $200.00. For more, you can turn on ‘Refund any amount’ for 2 hours”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "settings-pages-on-phone",
+     "how": "The list as a page, giving access as a second page. The running time also as a live notification with “I am done”"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "A request with name, right and length, and two buttons: Allow 1 hour, Say no. For the person, the minutes left"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "One command asks for a right with a length and a reason, and prints when it ends. The prompt shows the minutes left"
+    }
+   ],
+   "alternatives": [
+    "ready-roles",
+    "access-review",
+    "checkboxes-switches/on-for-a-while",
+    "share-dialogs/link-with-limits",
+    "approvals/yes-no-or-ask",
+    "error-pages/not-allowed-ask"
+   ],
+   "states": [
+    "default",
+    "giving",
+    "empty",
+    "asked",
+    "blocked",
+    "on",
+    "last-minutes",
+    "ended"
+   ],
+   "height": 900,
+   "width": "container",
+   "apps": [
+    "any",
+    "accounting",
+    "commerce",
+    "hr",
+    "health"
+   ]
+  },
+  {
+   "id": "view-as-user",
+   "name": "View as another user",
+   "usefulness": 45,
+   "idea": "See the product with somebody else’s access, and ask why something is hidden.",
+   "bestFor": "Checking a new role before giving it out, and answering “I cannot find Reports”.",
+   "avoidWhen": "Screens hold private messages, health or pay data that an admin must not see.",
+   "tradeoffs": {
+    "gains": [
+     "Shows the real result, not a list of rights",
+     "Answers why in one press, and can fix it there",
+     "Finds what is missing by mistake, and what is visible by mistake"
+    ],
+    "costs": [
+     "An admin sees what the person sees, so it needs limits and a log",
+     "It adds a missing right but cannot take one away",
+     "Every screen has to be able to say what it left out"
+    ]
+   },
+   "seenIn": [
+    "WordPress",
+    "Atlassian Jira"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "A dark bar across the top, always visible: “Viewing as Fatima Siddiqui, Customer service”",
+     "In the bar: “Show 4 hidden”, Switch, Stop",
+     "Below it the product exactly as that person has it: menu, pages, buttons, columns",
+     "With hidden things shown: dashed outlines with a lock where a menu item, button or column is missing",
+     "A small panel at each: the permission it needs, which roles have it, and “Allow it for Customer service”",
+     "The dialog “View as”: what will happen, a search field, and people with their role"
+    ],
+    "flow": [
+     "Press View as and choose a person",
+     "The product changes to their access and the bar appears",
+     "Look around as usual. Buttons are there, but only say that nothing happened",
+     "Press “Show 4 hidden”. What is missing on this page and in the menu appears in dashed outline",
+     "Press one to read why. Allow it for the role, or leave it",
+     "Stop brings back your own view, with one press to return to the person"
+    ],
+    "behaviour": [
+     "Look only: nothing can be sent, saved or deleted. A press says that the person can do it, with the limit if there is one",
+     "The number in the bar counts what is missing in the menu and on the present page",
+     "Allowing changes the role, so the panel says how many people have it. Undo is in the message",
+     "Permissions only owners can have are explained but cannot be allowed",
+     "Owners, and people with more access than you, cannot be viewed",
+     "Private messages and personal notices are never shown",
+     "Each viewing is written to the activity log with who, whom and when",
+     "It ends by itself after 30 minutes, or when you sign out"
+    ],
+    "states": [
+     "Choose: the dialog with people",
+     "Viewing: the product as the person",
+     "Hidden shown: dashed outlines",
+     "Why not: the panel at one of them",
+     "Nothing hidden: the button is left out of the bar"
+    ],
+    "keyboard": [
+     "Tab: the bar comes first on every page",
+     "Enter on a dashed item: why it is hidden",
+     "Escape: close the panel. It does not stop the viewing"
+    ],
+    "phone": "The bar takes two lines, with the three buttons in a row. Hidden menu items show in the menu drawer, and the panel opens near the top after the drawer closes.",
+    "a11y": [
+     "The bar is a named region at the start of the page",
+     "Changing person is read out",
+     "Dashed items are buttons named “Reports, hidden. Why?”",
+     "Hidden cells hold the word Hidden, not an empty space"
+    ],
+    "copy": [
+     "Always say the name and the role",
+     "“It needs the permission “See sales reports”. The role Customer service does not have it.”",
+     "Before starting: “You cannot change anything, and private messages stay hidden.”",
+     "After a press, with the limit: “Fatima can do this, up to $200. You are only looking, so nothing happened.”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same bar in two lines. Useful for seeing what staff see on their phones"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "As on a desktop"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "A command that takes a person and an action, and prints allowed or refused with the rule that decided it"
+    }
+   ],
+   "alternatives": [
+    "grid-of-rights",
+    "ready-roles",
+    "error-pages/not-allowed-ask"
+   ],
+   "states": [
+    "default",
+    "choose",
+    "hidden-shown",
+    "why-not"
+   ],
+   "height": 720,
+   "width": "full",
+   "apps": [
+    "any",
+    "crm",
+    "support",
+    "commerce"
+   ]
+  },
+  {
+   "id": "things-people-rights",
+   "name": "Give access in steps (grant access wizard)",
+   "usefulness": 48,
+   "idea": "Tick the things, the people and the rights. One sentence says what will change before you give it.",
+   "bestFor": "Many things for many people at once: a new project, a new team, files for an audit.",
+   "avoidWhen": "Everybody with the same job needs the same: give a role. For one file and one person, a share dialog is faster.",
+   "tradeoffs": {
+    "gains": [
+     "Many rights in one go, without a matrix",
+     "The sentence can be checked by anybody",
+     "Says who has it already, so nothing is given twice"
+    ],
+    "costs": [
+     "Gives rights one by one, which nobody reviews later unless you list them",
+     "Four screens, also for a small case"
+    ]
+   },
+   "seenIn": [
+    "pgAdmin"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Four steps on top: Things, People, Rights, Check. Those done can be pressed",
+     "Things: search, kind, list with ticks, who made each. What you may not share is grey, with the reason",
+     "People: teams first, then persons, with their job and a mark for people from outside",
+     "Rights: See, Change, Share, Delete, each with a line that says what it means",
+     "Foot, always in view: the sentence as it stands, Back and Next",
+     "Check: the sentence in large type, warnings, and per person what is new"
+    ],
+    "flow": [
+     "Tick things and press Next",
+     "Tick teams or people and press Next",
+     "Tick the rights. See comes with every other right",
+     "Read the sentence. Press a part of it to go back to that step",
+     "Give access. An email with the links goes to those who got something new",
+     "Take it back is offered on the same page"
+    ],
+    "behaviour": [
+     "Nothing is given before the last button",
+     "The sentence names up to three things or people, then “and 4 more”",
+     "Next can be pressed as soon as one thing is ticked",
+     "Going back keeps all ticks. A search does not lose what was ticked before",
+     "A team counts for whoever joins later. Its members are ticked and locked while the team is chosen",
+     "Only new rights are given. What somebody has already is said, and never taken away",
+     "People from outside, Share and Delete each bring a line of warning on the last page, and do not block",
+     "If nothing would change, the last button cannot be pressed"
+    ],
+    "states": [
+     "default: two things ticked",
+     "empty: nothing ticked, Next is off",
+     "people: a team and one person",
+     "rights: See and Change",
+     "check: the sentence and the table",
+     "from-outside: warnings before giving",
+     "nothing-new: they have it already",
+     "given: done, with Take it back"
+    ],
+    "keyboard": [
+     "Space: tick",
+     "Tab: search, list, Back, Next",
+     "Enter on a part of the sentence: to that step"
+    ],
+    "phone": "The same steps, one column. The step in front keeps its name, the others are lines. Back and Next share the foot under the sentence.",
+    "a11y": [
+     "The steps are a list with aria-current=\"step\"",
+     "The sentence at the foot is a live region",
+     "Each step moves the focus to its heading",
+     "A grey row says why in words"
+    ],
+    "copy": [
+     "Subject, right, thing: “Mei Nakamura and the Warehouse team can see and change Supplier prices 2027”",
+     "“Nobody loses anything.”",
+     "“Has it already”, not “Duplicate grant”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same steps, with the sentence above the thumb"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "The sentence as a question: “Give 5 people see and change on 2 things? y/n”"
+    }
+   ],
+   "alternatives": [
+    "share-dialogs/people-and-roles",
+    "grid-of-rights",
+    "temporary-access"
+   ],
+   "states": [
+    "default",
+    "empty",
+    "people",
+    "rights",
+    "check",
+    "from-outside",
+    "nothing-new",
+    "given"
+   ],
+   "height": 760,
+   "width": "container",
+   "apps": [
+    "any",
+    "projects",
+    "content"
+   ]
+  },
+  {
+   "id": "autonomy-per-task",
+   "name": "Autonomy level per task",
+   "usefulness": 43,
+   "idea": "Choose per task whether the assistant acts alone, tells you, asks first or never does it.",
+   "bestFor": "Products with an AI assistant or automation that does real work. Also for new staff whose work is checked at first.",
+   "avoidWhen": "It only writes drafts, or you need to say who may see what.",
+   "tradeoffs": {
+    "gains": [
+     "Trust can grow one task at a time",
+     "The record beside each task makes the choice a fact, not a feeling",
+     "One look shows what happens without you"
+    ],
+    "costs": [
+     "Needs a list of tasks that people recognise",
+     "Needs a log and a working Undo for each task",
+     "Asking too often teaches people to say yes without reading"
+    ]
+   },
+   "seenIn": [
+    "Anthropic",
+    "Zed"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title “What the assistant may do” and a Pause button",
+     "At most one suggestion on top, with the figures behind it and two buttons",
+     "Four groups in order: Does it. Does it and tells you. Asks you first. Never. Each with a line on what it means",
+     "A row per task: name, limit if there is one, what happened in the last 30 days, and a button with the level",
+     "A row opens to its limit in dollars, “Up to $50 each. Above that it asks.”, and the last few times, with Undo"
+    ],
+    "flow": [
+     "Read the top group: this is what happens without you",
+     "Open a task to see what it did, and undo single things",
+     "Press the level and choose another. The row moves to its group, and a message offers Undo",
+     "Or accept the suggestion: “You said yes to all 24 in the last 30 days”",
+     "Pause stops everything at once and keeps the levels"
+    ],
+    "behaviour": [
+     "New tasks start at Asks you first",
+     "A change works at once. There is no Save",
+     "An amount limit turns “does it” into “asks” above the limit. A new limit counts at once, with Undo",
+     "What cannot be taken back, such as an email to all customers, cannot go above Asks you first. The menu says why",
+     "What only owners may do stays at Never and cannot be changed",
+     "It can never do more than the person it works for",
+     "A suggestion comes after at least 20 yeses without a change in 30 days. “Keep asking” hides it until 30 more",
+     "Suggest a step down as well, when more than one in ten was undone",
+     "Within a group, tasks go by how often they happen"
+    ],
+    "states": [
+     "Default: ten tasks and a suggestion",
+     "Opened: limit and last times",
+     "Paused: a notice on top, the levels switched off",
+     "First day: everything asks, with a line on how to go on",
+     "Empty group: “Nothing here yet.”"
+    ],
+    "keyboard": [
+     "Tab: name of the task, then its level",
+     "Enter on the name: open or close",
+     "Enter on the level: menu. Arrow keys move, Enter chooses, and focus follows the row to its new group"
+    ],
+    "phone": "Name, record and a wide level button stack in each row. The menu comes up from the bottom. Pause stays at the top.",
+    "a11y": [
+     "The level button is named “Refund an order: Does it and tells you. Change”",
+     "Groups are headings, so they can be jumped to",
+     "Moving a row keeps focus on its button and the message is read out",
+     "The flash on a moved row is left out with reduced motion, and never the only sign"
+    ],
+    "copy": [
+     "Tasks in the words of the work: “Refund an order”, not “payments tool”",
+     "Levels say what it does: “Asks you first”, not “Medium autonomy”",
+     "Counts, not scores: “17 done, 2 undone”",
+     "Limits in full: “Up to $50 each. Above that it asks”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "ask-or-guess-line",
+     "how": "One line through a list of tasks: above it the assistant asks, below it goes ahead"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "plan-approval-prompt",
+     "how": "Read the plan, then choose how much freedom it gets to carry it out"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "confirmations-on-watch",
+     "how": "Only the question itself arrives here: yes or no"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "“Always ask me before refunds.” It repeats the new rule and confirms it"
+    }
+   ],
+   "alternatives": [
+    "access-levels-by-area",
     "ai-permissions",
-    "change-history",
-    "error-pages",
+    "approvals/limits-decide-who"
+   ],
+   "states": [
+    "default",
+    "opened",
+    "paused",
+    "first-day"
+   ],
+   "height": 860,
+   "width": "container",
+   "apps": [
+    "support",
+    "commerce",
+    "accounting",
+    "crm"
+   ]
+  },
+  {
+   "id": "access-review",
+   "name": "Access review",
+   "usefulness": 38,
+   "idea": "Every few months, keep or remove access, with the odd cases listed first.",
+   "bestFor": "Teams above about 20 people, and firms that must prove who had access.",
+   "avoidWhen": "Small teams where one person knows everybody.",
+   "tradeoffs": {
+    "gains": [
+     "Takes away access that nobody would think of",
+     "Asks only about the odd cases, so it takes minutes",
+     "Leaves a record for an auditor"
+    ],
+    "costs": [
+     "Needs a log of what people use",
+     "Lists the odd cases, not everybody who can do a thing",
+     "Finds problems late, up to three months after they start"
+    ]
+   },
+   "seenIn": [
+    "Microsoft Entra",
+    "Okta"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title, how often, and by when to finish",
+     "Progress: “4 of 23 checked”",
+     "Worth a look: people with a reason and the evidence, the suggested change, Keep, and a menu with other roles",
+     "Nothing unusual: everybody else with role and last activity, and one button, “Keep all 18”",
+     "A line on who checks your own access",
+     "Bar: people left, changes waiting, Finish review"
+    ],
+    "flow": [
+     "A message says that a review is due and opens this page",
+     "Read the reason and press the suggested change or Keep. The row shrinks to one line with the answer and Undo, and focus goes to the next",
+     "Keep all others with one press, after looking through the list if wanted",
+     "Finish review lists the changes. Finish and apply carries them out and tells the people",
+     "The page turns into the record: who, what, when, with a download"
+    ],
+    "behaviour": [
+     "Reasons to flag: temporary role still on, not signed in for 60 days, two roles after a move, a sensitive permission not used for 90 days, somebody outside the company",
+     "Evidence is a date or a count, never a score",
+     "Strongest reasons first",
+     "Rows move up after an answer, so the second press of a double press is ignored",
+     "Nothing changes before Finish, so all answers can be taken back",
+     "Finish stays off until everybody is answered",
+     "Nobody reviews themselves. A second owner does it",
+     "Not finished by the date: the reviewer is reminded and then another owner. Nothing is removed by silence, unless the company chose that",
+     "The next review starts three months later"
+    ],
+    "states": [
+     "Default: nothing answered yet",
+     "Almost: one person left",
+     "Finished: the record and the date of the next one",
+     "Nothing to flag: only the list with Keep all"
+    ],
+    "keyboard": [
+     "Tab: suggested change, Keep, other choices",
+     "Enter: answer, focus moves to Keep of the next person",
+     "Escape: close the menu or the dialog"
+    ],
+    "phone": "Reason and evidence stack under the name, with the buttons below across the width. Answered people take one line. The bar with Finish stays at the bottom.",
+    "a11y": [
+     "Progress is a real progress bar with a name",
+     "Each answer is read out with the number of people left",
+     "Buttons name the person: “Keep the access of Oscar Reyes”"
+    ],
+    "copy": [
+     "The reason is a fact: “Has not signed in since 14 October.”",
+     "The button says the result: “Back to Warehouse”, not “Revoke”",
+     "Keep saying “Nothing changes until you finish”",
+     "Do not blame: access is old, people are not wrong"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "two-stage-swipe-triage",
+     "how": "One person at a time: swipe to keep, or further for more choices"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "As on a desktop"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "Only the reminder that a review is due"
+    }
+   ],
+   "alternatives": [
+    "team-members/someone-is-leaving",
+    "grid-of-rights",
+    "triage-queues"
+   ],
+   "states": [
+    "default",
+    "almost",
+    "finished",
+    "nothing-flagged"
+   ],
+   "height": 900,
+   "width": "container",
+   "apps": [
+    "any",
+    "accounting",
+    "hr",
+    "health"
+   ]
+  },
+  {
+   "id": "which-records-each-role-sees",
+   "name": "Record visibility rules (own, team, all)",
+   "usefulness": 49,
+   "idea": "Set None, Own, Team or All for each kind of record, and see the list one person is left with.",
+   "bestFor": "CRM, sales, help desk and clinic software where everybody uses the same pages but not the same records.",
+   "avoidWhen": "Everybody may see everything, or access is given record by record. Then a share dialog is enough.",
+   "tradeoffs": {
+    "gains": [
+     "Four words cover most companies",
+     "The list beside it shows each record with the reason why it is seen or not",
+     "A rule on a field handles the special case without a new role"
+    ],
+    "costs": [
+     "Every record needs an owner, and every person a team",
+     "Every list, search, report and export has to obey the same rule",
+     "Rules on fields pile up and are hard to read later"
+    ]
+   },
+   "seenIn": [
+    "HubSpot: all, their team’s or their own, with a box for unassigned",
+    "Supabase: a rule for each table and action"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title and one line that explains Own and Team",
+     "Role as a select, with the number of people who have it",
+     "One row per kind of record: name, May see as None, Own, Team, All, and May change as a select",
+     "The open row also has: “Also orders nobody looks after yet”, one rule on a field, and fields to hide",
+     "Beside it “Check with a person”: a select with the people in this role, “Grace sees 3 of 12 orders”, the records seen, then those not seen",
+     "Each record: name, number and status, amount, and the reason: Own, “Luca, same team”, “Status: To pack”, or whose it is",
+     "Save bar with the role, the kinds changed and the number of people"
+    ],
+    "flow": [
+     "Choose the role",
+     "Press Own, Team or All for a kind of record. That row opens and the list beside it changes at once",
+     "Records that come in are marked New, those that go “No longer”",
+     "If needed add a rule on a field, such as Status is To pack",
+     "Choose another person to check",
+     "Save rules. The message has Undo"
+    ],
+    "behaviour": [
+     "May change can never reach further than may see. Lowering one lowers the other, and larger choices are switched off in the select",
+     "Own means the owner field of the record is this person. Team means the owner is in the same team",
+     "Records without an owner are seen with All, and with Own or Team only when the box is ticked",
+     "A rule on a field adds records. It never takes any away. With None it reads “Only when”",
+     "A hidden field is missing in lists, on the record, in exports and in search",
+     "A kind of record with None is not in the menu at all",
+     "Changes in several roles are collected and saved together",
+     "Owners of the account always see everything, and their rows cannot be changed",
+     "The same rule counts in every list, search, report, export and in the API"
+    ],
+    "states": [
+     "Default: Sales, own orders",
+     "Changed: Team chosen, new records marked, save bar",
+     "Rule on a field: Warehouse sees only orders to pack",
+     "Sees nothing: a kind the role has no access to",
+     "Fixed role: Owner"
+    ],
+    "keyboard": [
+     "Tab: role, then row by row",
+     "Enter or Space on a level: set it. The focus stays there",
+     "Enter on the name of a kind: open the row",
+     "Tab from the rules to the check"
+    ],
+    "phone": "Each kind is a block: name, the four levels across the full width, may change under it. The check with a person follows below.",
+    "a11y": [
+     "Each group of levels is named “Orders: may see”",
+     "The result is read out when it changes",
+     "Seen and not seen have an icon, a heading and a reason, not only a grey text"
+    ],
+    "copy": [
+     "Own, Team, All. Not Private, Shared, Public",
+     "“Grace sees 3 of 12 orders”",
+     "“Also orders nobody looks after yet”",
+     "The reason in two or three words: “Luca, same team”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same rows as blocks, the check on a page of its own"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "As on a desktop, with the check under the rules when upright"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "A rule file per table, and a command that lists what one user would see"
+    }
+   ],
+   "alternatives": [
+    "access-levels-by-area",
+    "can-this-person-do-this",
+    "share-dialogs/where-access-comes-from"
+   ],
+   "states": [
+    "default",
+    "changed",
+    "field-rule",
+    "sees-nothing",
+    "fixed-role"
+   ],
+   "height": 900,
+   "width": "full",
+   "apps": [
+    "any",
+    "crm",
+    "support",
+    "health"
+   ]
+  },
+  {
+   "id": "can-this-person-do-this",
+   "name": "Access checker (can this person do this?)",
+   "usefulness": 42,
+   "idea": "Choose a person, an action and a record. You get yes or no, and the path that leads there.",
+   "bestFor": "Products with several roles, groups and extras per person, where nobody can add up the rules in their head.",
+   "avoidWhen": "Everybody has exactly one role. The role page answers it.",
+   "tradeoffs": {
+    "gains": [
+     "Answers in one sentence, with the rule that decided",
+     "Shows every way a right comes in, so taking away one is not mistaken for the end of it",
+     "The fix is beside the answer, from smallest to largest"
+    ],
+    "costs": [
+     "Has to use the very same check as the product, or it lies",
+     "Answers one question at a time. It gives no overview",
+     "You have to know what to ask"
+    ]
+   },
+   "seenIn": [
+    "AWS IAM policy simulator"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Three fields in a row that read as a question: Person, Wants to, With",
+     "The answer: a mark, one sentence with the name (“No, Fatima cannot refund order 4181”), one line why, and Allow it when that can help",
+     "“Where it stops” or “Where it comes from”: one row of boxes per way, from person to role or group, to permission, to record",
+     "The box where it stops has a red line and the reason. What comes after it is dashed",
+     "Under a second role or an extra: “Take away”",
+     "“6 other people can”, as names to press",
+     "Dialog Allow: only this person until 6 pm today, only this person until taken away, or everybody with the role and how many that is"
+    ],
+    "flow": [
+     "Choose or type a person, then what they want to do. The answer changes at once, without a button",
+     "Choose the record, when the action is about one",
+     "Read the answer and the row under it",
+     "Allow it, or take a way away. The answer changes in place, and Undo is in the message",
+     "Or press the name of somebody who can, to see how"
+    ],
+    "behaviour": [
+     "Nothing is really done. Only the check runs",
+     "The answer comes from the same function that guards the product",
+     "Order of the tests: a block, then the state of the record, then the limit, then whose record it is",
+     "A block in one group wins over everything that allows it",
+     "Several ways are all shown, those that work first. “In 2 ways. Take away one, and Hannah still can.”",
+     "When the reason has nothing to do with access (the order was already sent), it says so and offers no change",
+     "Rights that only owners can have are explained, and cannot be given",
+     "The record field is left out when the action is not about one record",
+     "Up to six other names, then “and 7 more”",
+     "Each change goes into the activity log"
+    ],
+    "states": [
+     "No: over the limit",
+     "Yes, through the role",
+     "Yes, in two ways",
+     "Blocked by a group",
+     "Not their own record",
+     "The role does not have it"
+    ],
+    "keyboard": [
+     "Type to filter people and actions, arrows and Enter to choose",
+     "Tab: person, action, record, then Allow it",
+     "Escape: close the list or the dialog",
+     "After a change the focus is on the answer"
+    ],
+    "phone": "The three fields and the boxes of a way stand under each other, joined by a line. Allow it has the full width.",
+    "a11y": [
+     "The answer is a heading and is read out after each change",
+     "The boxes are a list in reading order, with the reason as text",
+     "Yes and no have a mark and a word, not only a colour"
+    ],
+    "copy": [
+     "Always a full sentence with the name: “Yes, Hannah can create orders”",
+     "Say the limit: “Fatima can refund up to $200. This order is $1,290.00.”",
+     "“This is not about access. Nobody can, once an order has been sent.”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same question in three fields, the path from top to bottom"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "A command with person, action and record that prints allowed or denied and the rule"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "“Can Fatima refund order 4181?” answers in one sentence"
+    }
+   ],
+   "alternatives": [
+    "view-as-user",
+    "share-dialogs/where-access-comes-from",
+    "error-pages/not-allowed-ask"
+   ],
+   "states": [
+    "default",
+    "yes",
+    "two-ways",
+    "blocked",
+    "not-their-own",
+    "missing"
+   ],
+   "height": 720,
+   "width": "container",
+   "apps": [
+    "any",
+    "support",
+    "projects"
+   ]
+  },
+  {
+   "id": "own-rules-for-one-room",
+   "name": "Channel permission overrides",
+   "usefulness": 40,
+   "idea": "In one channel, deny, allow or leave each right as the role has it, for a role or a person.",
+   "bestFor": "Team chat, communities, folders and projects where a few places are more private or read-only.",
+   "avoidWhen": "More places have own rules than not. Then the roles are wrong.",
+   "tradeoffs": {
+    "gains": [
+     "Roles stay few, because exceptions live where they belong",
+     "As role is the normal state, so later changes to the role still arrive",
+     "A private switch does the most common case in one press"
+    ],
+    "costs": [
+     "Three states and three layers have to be explained",
+     "Exceptions are out of sight, in the settings of each channel",
+     "One rule too many hides the channel from people who need it"
+    ]
+   },
+   "seenIn": [
+    "Discord: allow, inherit or deny for each role and member",
+    "Microsoft Teams: private channels"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Name of the channel and “Permissions in this channel only”",
+     "Private channel as a switch, with how many of all people see the channel",
+     "List “Own rules for”: Everybody first, then roles and people, each with a short line of what differs, and Add",
+     "For the chosen one: each right with Deny, As role, Allow, and the result beside it: Can or Cannot",
+     "“In words”: one or two sentences on what this role or person can do here",
+     "“Check one person”: a select and one sentence with the reason for each no",
+     "Save bar, with how many people see the channel now and then"
+    ],
+    "flow": [
+     "For the simple case turn on Private channel, then Add who belongs in",
+     "Otherwise Add a role or a person, or choose one in the list",
+     "Set Deny or Allow only where it differs. The result and the words change at once",
+     "Check one person",
+     "Save. The message has Undo"
+    ],
+    "behaviour": [
+     "The closest rule wins: person, then role, then Everybody, then what the role may do everywhere",
+     "As role stores nothing, so a later change of the role counts here too",
+     "Without See the channel nothing else works, and each right says “The channel is hidden”. Without Write messages there are no files and no @all",
+     "Private denies See to Everybody. Whoever is added while it is on is allowed to see it at once",
+     "Turning Private off takes only that rule away. The others stay",
+     "Owners of the account always see everything and are not in the list",
+     "If a person has several roles, an Allow in one role beats a Deny in another, and a rule for the person beats both",
+     "Remove own rules takes the entry away and gives back the role’s rights",
+     "A channel with own rules has a lock or a mark in the list of channels"
+    ],
+    "states": [
+     "Default: a role that may read but not write",
+     "Private channel",
+     "One person with own rules",
+     "No own rules yet",
+     "A role that does not see the channel"
+    ],
+    "keyboard": [
+     "Tab: switch, list, then right by right",
+     "Enter or Space on Deny, As role or Allow: set it. The focus stays",
+     "In Add: type a name, arrows and Enter"
+    ],
+    "phone": "The list stands above the rights. Each right has its name and result in one line and the three states across the full width below. Choosing in the list scrolls to the rights.",
+    "a11y": [
+     "Each group of three is named after the right",
+     "Can and Cannot are words with a mark",
+     "The sentences are read out after a change",
+     "The switch is described by the number of people who see the channel"
+    ],
+    "copy": [
+     "Deny, As role, Allow. Not a cross, a slash and a tick alone",
+     "“Warehouse can see the channel … Elena Petrova has own rules, and they count first.”",
+     "“Not saved. 20 people see the channel now, then 2.”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "List of roles and people first, the rights on the next page"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "Both columns, as on a desktop"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "The same page in the settings window of the channel"
+    }
+   ],
+   "alternatives": [
+    "grid-of-rights",
+    "share-dialogs/where-access-comes-from",
+    "access-levels-by-area"
+   ],
+   "states": [
+    "default",
+    "private",
+    "person",
+    "no-rules",
+    "hidden"
+   ],
+   "height": 860,
+   "width": "container",
+   "apps": [
+    "any",
+    "projects",
+    "content"
+   ]
+  },
+  {
+   "id": "owner-group-everyone",
+   "name": "File permissions editor (chmod calculator)",
+   "usefulness": 30,
+   "idea": "Tick read, change and run for owner, group and everybody. The code 640 follows, and the other way round.",
+   "bestFor": "Hosting panels, file managers for servers, deployment tools and developer help pages.",
+   "avoidWhen": "People share files by name. Use a share dialog.",
+   "tradeoffs": {
+    "gains": [
+     "Works from either end: ticks, number or letters",
+     "Each line says in words what the code means",
+     "The command is ready to copy"
+    ],
+    "costs": [
+     "Only three classes. One more person needs a new group",
+     "Run means something else for a folder and has to be explained",
+     "The special rights are rarely needed and easy to get wrong"
+    ]
+   },
+   "seenIn": [
+    "chmod-calculator.com"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "File name, owner and group, and File or Folder",
+     "Two fields: Number (640) and Letters (rw-r-----)",
+     "Table: Owner, Group, Everybody else down; Read, Change, Run across; the digit at the end of each row",
+     "Buttons with the usual settings and their number: Only me 600, Group reads 640, Group edits 660, Everybody reads 644, Program 755",
+     "A warning when everybody can change it, with “Take that away”",
+     "Three sentences: what the owner, the group and everybody else can do",
+     "The command, with Copy",
+     "Folded: Special rights"
+    ],
+    "flow": [
+     "Tick boxes, press a usual setting, or type a number or letters",
+     "Everything else on the page follows at once",
+     "Read the three sentences",
+     "Copy the command, or press Save where the tool can change the file itself"
+    ],
+    "behaviour": [
+     "Read counts 4, change 2, run 1. Each row adds up to its digit",
+     "The field being typed in is never rewritten. The other one follows as soon as the code is complete",
+     "Three or four digits from 0 to 7 are accepted, and nine letters, or ten with the d or - of a list in front",
+     "A digit 8 or 9 is reported at once, a code that is too short only on leaving the field. The ticks stay as they were until the code is right",
+     "For a folder Run is called Open, and the sentences change: see the list, open files, add and delete them",
+     "Switching to Folder turns the same usual setting into its folder form: 640 becomes 750",
+     "The warning comes when everybody else can change it, except in a folder where only the owner deletes",
+     "A fourth digit in front appears only when a special right is on, and the letters show s, S, t or T"
+    ],
+    "states": [
+     "A file with 640",
+     "A folder with 750",
+     "Open to everybody, 777, with the warning",
+     "A program, 755",
+     "A wrong code"
+    ],
+    "keyboard": [
+     "Tab: number, letters, then the nine boxes row by row",
+     "Space: tick",
+     "Typing 640 in Number sets all nine"
+    ],
+    "phone": "The same table with narrower columns. The usual settings wrap, and the command wraps too.",
+    "a11y": [
+     "Each box is named with its row and column: “Group: read”",
+     "Digits are text beside the row",
+     "The sentences are read out after a change",
+     "The error is tied to its field"
+    ],
+    "copy": [
+     "Read, Change, Run in place of r, w, x. The letters stand in their own field",
+     "“Everybody else can do nothing at all.”",
+     "“Anyone on this server can change this file”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same table, the command to copy or share"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "chmod 640 file, and ls -l to read it back"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "A tab Permissions in the information window of a file"
+    }
+   ],
+   "alternatives": [
+    "grid-of-rights",
     "file-managers",
-    "community-groups"
-  ],
-  "sources": [
-    {
-      "title": "Predefined roles",
-      "url": "https://help.shopify.com/en/manual/your-account/users/roles/predefined-roles",
-      "publisher": "Shopify",
-      "product": "Shopify",
-      "howUsed": "Ready roles named after jobs such as customer support, merchandiser and cashier, each described by what it reaches and what needs a manager. Basis for ready-roles.",
-      "accessed": "2026-12-28",
-      "verified": true
-    },
-    {
-      "title": "Managing roles",
-      "url": "https://help.shopify.com/en/manual/your-account/users/roles/manage-roles",
-      "publisher": "Shopify",
-      "product": "Shopify",
-      "howUsed": "A role page with name, description and permissions, duplicating a role to change it, and system roles that stay fixed. Informed custom-role-editor.",
-      "accessed": "2026-12-28",
-      "verified": true
-    },
-    {
-      "title": "Custom roles",
-      "url": "https://docs.stripe.com/get-started/account/teams/custom-roles",
-      "publisher": "Stripe",
-      "product": "Stripe",
-      "howUsed": "A custom role starts from a template that ticks jobs in advance, groups fine permissions into jobs, and stays independent of its template. Basis for starting from a role in custom-role-editor.",
-      "accessed": "2026-12-28",
-      "verified": true
-    },
-    {
-      "title": "User Permissions",
-      "url": "https://help.getjobber.com/hc/en-us/articles/115009568687-User-Permissions",
-      "publisher": "Jobber",
-      "product": "Jobber",
-      "howUsed": "Presets that fill in every section and turn to custom when changed, permissions that need others, and a schedule limited to a person’s own. Basis for access-levels-by-area and for the dependency rules.",
-      "accessed": "2026-12-28",
-      "verified": true
-    },
-    {
-      "title": "HubSpot user permissions guide",
-      "url": "https://knowledge.hubspot.com/user-management/hubspot-user-permissions-guide",
-      "publisher": "HubSpot",
-      "product": "HubSpot",
-      "howUsed": "View, edit and delete are set per kind of record, for all records, the team’s or a person’s own, and nobody can give what they do not have. Basis for the own-records choice.",
-      "accessed": "2026-12-28",
-      "verified": true
-    },
-    {
-      "title": "Add and manage custom roles in QuickBooks Online Advanced",
-      "url": "https://quickbooks.intuit.com/learn-support/en-global/help-article/access-permissions/add-manage-custom-roles-quickbooks-online-advanced/L8Ugph7xl_ROW_en",
-      "publisher": "Intuit QuickBooks",
-      "product": "Intuit QuickBooks",
-      "howUsed": "Areas by action, with a part-filled tick for a person’s own records only. Opened during the survey. Informed grid-of-rights and custom-role-editor.",
-      "accessed": "2026-12-28",
-      "verified": true
-    },
-    {
-      "title": "Permissions by role in Slack",
-      "url": "https://slack.com/help/articles/201314026-Permissions-by-role-in-Slack",
-      "publisher": "Slack",
-      "product": "Slack",
-      "howUsed": "Tables with actions down and roles across, marks for what is on by default and what only owners have. Basis for grid-of-rights.",
-      "accessed": "2026-12-28",
-      "verified": true
-    },
-    {
-      "title": "Policy Simulator for allow policies",
-      "url": "https://docs.cloud.google.com/iam/docs/understanding-simulator",
-      "publisher": "Google Cloud",
-      "product": "Google Cloud",
-      "howUsed": "Replays the last 90 days of access against a proposed change and lists what would have been refused. Basis for the list of who used a permission before a role is saved.",
-      "accessed": "2026-12-28",
-      "verified": true
-    },
-    {
-      "title": "User Switching",
-      "url": "https://wordpress.org/plugins/user-switching/",
-      "publisher": "WordPress",
-      "product": "WordPress",
-      "howUsed": "An admin switches to another account without a password, sees a way back on every screen, and can only switch to people they may edit. Informed view-as-user.",
-      "accessed": "2026-12-28",
-      "verified": true
-    },
-    {
-      "title": "Use the Jira admin helper",
-      "url": "https://support.atlassian.com/jira-cloud-administration/docs/use-the-jira-admin-helper",
-      "publisher": "Atlassian Jira",
-      "product": "Atlassian Jira",
-      "howUsed": "A permission helper takes a person, an item and a permission, and explains why that person can or cannot see it. Basis for the why panel in view-as-user.",
-      "accessed": "2026-12-28",
-      "verified": true
-    },
-    {
-      "title": "Use connectors to extend Claude’s capabilities",
-      "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
-      "publisher": "Anthropic",
-      "product": "Anthropic",
-      "howUsed": "Each tool an assistant can use is set to always allow, always ask or blocked, one by one or per group. Basis for the levels in autonomy-per-task.",
-      "accessed": "2026-12-28",
-      "verified": true
-    },
-    {
-      "title": "Tool permissions",
-      "url": "https://zed.dev/docs/ai/tool-permissions",
-      "publisher": "Zed",
-      "product": "Zed",
-      "howUsed": "Allow, confirm or deny per tool with a default, stricter rules win, and a few dangerous acts are blocked whatever is set. Informed the limits and locked tasks in autonomy-per-task.",
-      "accessed": "2026-12-28",
-      "verified": true
-    },
-    {
-      "title": "Review recommendations for access reviews",
-      "url": "https://learn.microsoft.com/en-us/entra/id-governance/review-recommendations-access-reviews",
-      "publisher": "Microsoft Entra",
-      "product": "Microsoft Entra",
-      "howUsed": "Reviewers see the last sign-in and a recommendation to deny people who were inactive for 30 days or do not fit the group. Basis for access-review.",
-      "accessed": "2026-12-28",
-      "verified": true
-    },
-    {
-      "title": "Access Certifications",
-      "url": "https://help.okta.com/oie/en-us/content/topics/identity-governance/access-certification/iga-access-cert.htm",
-      "publisher": "Okta",
-      "product": "Okta",
-      "howUsed": "Campaigns in which reviewers approve or revoke each access with usage history beside it, and similar items are answered together. Informed access-review.",
-      "accessed": "2026-12-28",
-      "verified": true
-    },
-    {
-      "title": "Activate Microsoft Entra roles in PIM",
-      "url": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-how-to-activate-role",
-      "publisher": "Microsoft Entra",
-      "product": "Microsoft Entra",
-      "howUsed": "People are eligible for a role and activate it when they need it, with a reason, a duration, a start time if wanted and an approval if the role asks for it. They can deactivate it early. Basis for turning access on when needed in temporary-access.",
-      "accessed": "2026-12-28",
-      "verified": true
-    },
-    {
-      "title": "Manage team members",
-      "url": "https://coralogix.com/docs/user-guides/account-management/user-management/manage-team-members/",
-      "publisher": "Coralogix",
-      "product": "Coralogix",
-      "howUsed": "An expiry date is set in the invitation, per user or for many, shown in the member list as days left, Expired or No expiry, and moved or cleared there. Warns that API keys outlive the user. Basis for the list and the ends in temporary-access.",
-      "accessed": "2026-12-28",
-      "verified": true
-    },
-    {
-      "title": "Members of a project",
-      "url": "https://docs.gitlab.com/user/project/members/",
-      "publisher": "GitLab",
-      "product": "GitLab",
-      "howUsed": "A member can get an access expiration date, is warned by email seven days before, and maintainers can extend their own. Informed the warning and the rule against extending yourself in temporary-access.",
-      "accessed": "2026-12-28",
-      "verified": true
-    },
-    {
-      "title": "Admin access requests",
-      "url": "https://docs.beyondtrust.com/epm-wm/v26.1/docs/jit-admin-access",
-      "publisher": "BeyondTrust",
-      "product": "BeyondTrust",
-      "howUsed": "Admin sessions of 5 minutes to 24 hours with a reason, notices when 5 minutes and 1 minute are left, and End Session. Informed the running line and the last minutes in temporary-access.",
-      "accessed": "2026-12-28",
-      "verified": true
-    },
-    {
-      "title": "Manage JIT access",
-      "url": "https://docs.pingidentity.com/pingoneaic/identity-governance/end-user/manage-jit-access-end-user.html",
-      "publisher": "Ping Identity",
-      "product": "Ping Identity",
-      "howUsed": "Start and end date are part of the request, access is removed on the end date, and a later end needs a reason and the owner’s yes. Informed Start later and asking for longer in temporary-access.",
-      "accessed": "2026-12-28",
-      "verified": true
-    },
-    {
-      "title": "Row Level Security",
-      "url": "https://supabase.com/docs/guides/database/postgres/row-level-security",
-      "publisher": "Supabase",
-      "howUsed": "A policy works like a condition added to every query, one for each kind of action, and is tested by acting as another user. Informed the rule on a field and the check with a person.",
-      "accessed": "2026-12-31",
-      "verified": true
-    },
-    {
-      "title": "IAM policy testing with the IAM policy simulator",
-      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_testing-policies.html",
-      "publisher": "Amazon Web Services",
-      "howUsed": "Choose an identity, actions and resources; the answer is allowed or denied with the statement that decided it, and nothing is really carried out. Basis for can-this-person-do-this.",
-      "accessed": "2026-12-31",
-      "verified": true
-    },
-    {
-      "title": "Permissions",
-      "url": "https://docs.discord.com/developers/topics/permissions",
-      "publisher": "Discord",
-      "howUsed": "Order in which channel rules count: everybody, then roles, then the member; hiding a channel or denying writing takes other rights along. Basis for own-rules-for-one-room.",
-      "accessed": "2026-12-31",
-      "verified": true
-    },
-    {
-      "title": "Private channels in Microsoft Teams",
-      "url": "https://learn.microsoft.com/en-us/microsoftteams/private-channels",
-      "publisher": "Microsoft",
-      "howUsed": "Only the people added see a private channel, marked with a lock. Informed the private switch.",
-      "accessed": "2026-12-31",
-      "verified": true
-    },
-    {
-      "title": "Chmod Calculator",
-      "url": "https://chmod-calculator.com/",
-      "publisher": "chmod-calculator.com",
-      "howUsed": "Read, write and execute for owner, group and public, tied to the number and the letters in both directions. Basis for owner-group-everyone.",
-      "accessed": "2026-12-31",
-      "verified": true
-    },
-    {
-      "title": "chmod",
-      "url": "https://en.wikipedia.org/wiki/Chmod",
-      "publisher": "Wikipedia",
-      "howUsed": "Read is 4, write 2, execute 1, one digit for each class, and a fourth digit for the special bits. Checked the sums.",
-      "accessed": "2026-12-31",
-      "verified": true
-    }
-  ],
-  "variants": [
-    {
-      "id": "ready-roles",
-      "name": "Predefined roles",
-      "usefulness": 68,
-      "idea": "Pick a role by reading what it can and cannot do, then give it to someone.",
-      "bestFor": "Most team products, above all in their first years and for teams under about 50 people.",
-      "avoidWhen": "Many customers need exceptions, or access differs per project or location.",
-      "tradeoffs": {
-        "gains": [
-          "One decision per person",
-          "Reads like a job description, so an owner needs no training",
-          "Easy to support: everybody has the same few roles"
-        ],
-        "costs": [
-          "No exceptions: one more right means a whole other role",
-          "To find who can do one thing you open every role",
-          "Adding or changing a role later touches every customer"
-        ]
-      },
-      "seenIn": [
-        "Shopify",
-        "Slack",
-        "Jobber"
-      ],
-      "origin": "sourced",
-      "spec": {
-        "anatomy": [
-          "Title “Roles” and one line with the number of people",
-          "Left: the roles from most to least powerful, each with name, number of people and one sentence",
-          "Right: the chosen role with its sentence and one filled button, “Give someone this role”",
-          "Two columns, Can and Cannot, with four to six plain lines each",
-          "A folded list of all permissions by area, with Yes, No or Own only",
-          "The people in the role, each with “Change role”"
-        ],
-        "flow": [
-          "Open the page: one role is chosen and explained",
-          "Press another role: the right side changes at once",
-          "Press “Give someone this role”, or “Change role” beside a person",
-          "A dialog asks for person and new role. As soon as both are chosen it lists what the person can now also do, and what they can no longer do. The two fields stay where they are while the list grows",
-          "Confirm with “Change Zoe’s role”. The person appears in the new role, with Undo in a message"
-        ],
-        "behaviour": [
-          "One role per person",
-          "Cannot lists what people would expect of this role and do not get, not everything that is missing",
-          "Gains and losses are worked out from the two roles: sensitive ones first and marked Sensitive. Up to six are listed, otherwise five and “Show 6 more”, which opens the rest in place",
-          "Undo in the message puts the person back in the old role. The second press of a double press does nothing",
-          "The only owner cannot change role. The dialog says to make somebody else an owner first, and the button stays off",
-          "Changing your own role to one without access to this page warns that you will lose it",
-          "The people without the right to change roles see the same page without buttons, open at their own role",
-          "“All 44 permissions” stays open while going from role to role, so roles can be compared line by line"
-        ],
-        "states": [
-          "Default: a role with its people",
-          "Role with nobody: “Nobody has this role yet”",
-          "Change role: the dialog with gains and losses",
-          "Only owner: warning in the dialog, button off",
-          "Read only: your own role, and who can change it"
-        ],
-        "keyboard": [
-          "Tab: into the list of roles, then the page of the role",
-          "Arrow up, arrow down in the list: move between roles. Enter: open",
-          "Escape: close the dialog, focus returns to the button"
-        ],
-        "phone": "First the list of roles with their sentences. A role opens as its own page with a way back, Can above Cannot, and the main button across the full width. The dialog is a sheet from the bottom.",
-        "a11y": [
-          "The list marks the chosen role with aria-current",
-          "Can and Cannot are headings with lists, so the meaning does not hang on tick and cross",
-          "Gains and losses are in a live region",
-          "After a change focus goes to the role page"
-        ],
-        "copy": [
-          "Name roles after jobs: Customer service, not Level 2",
-          "Lines start with a verb: “Refund up to $200”",
-          "Give the limit in the words, not in a note",
-          "The button names the person: “Change Zoe’s role”",
-          "Say in the plain lines who can export customer lists and refund large sums: these are what owners look for"
-        ]
-      },
-      "equivalents": [
-        {
-          "formFactor": "phone",
-          "ref": "settings-pages-on-phone",
-          "how": "A list of roles, then a page per role, like any phone settings"
-        },
-        {
-          "formFactor": "tablet",
-          "ref": "list-and-detail/two-panes",
-          "how": "Roles at the left, the chosen role at the right"
-        },
-        {
-          "formFactor": "terminal",
-          "ref": "",
-          "how": "One command lists the roles, one sets a role for a person and prints what changes before it asks"
-        }
-      ],
-      "alternatives": [
-        "custom-role-editor",
-        "access-levels-by-area",
-        "team-members/list-with-roles"
-      ],
-      "states": [
-        "default",
-        "change-role",
-        "last-owner",
-        "read-only"
-      ],
-      "height": 780,
-      "width": "container",
-      "apps": [
-        "any"
-      ]
-    },
-    {
-      "id": "custom-role-editor",
-      "name": "Custom role editor",
-      "usefulness": 61,
-      "idea": "Copy a role, tick and untick permissions by area, and see what differs.",
-      "bestFor": "Products with more than about 20 permissions, sold to teams whose jobs do not match your roles.",
-      "avoidWhen": "A handful of permissions, or teams under ten people: predefined roles do.",
-      "tradeoffs": {
-        "gains": [
-          "Fits any job, down to a person’s own records",
-          "Starting from a role leaves only a few ticks to think about",
-          "One change reaches everybody in the role"
-        ],
-        "costs": [
-          "Fifty ticks are a lot to read and to test",
-          "Shows one role, not who else can do something or who has it",
-          "Teams end up with many roles that are nearly the same"
-        ]
-      },
-      "seenIn": [
-        "Shopify",
-        "Stripe",
-        "Intuit QuickBooks"
-      ],
-      "origin": "sourced",
-      "spec": {
-        "anatomy": [
-          "Name, optional description, and “Start from” with all roles and an empty one",
-          "Left: the areas with how many are on, as links down the page",
-          "Middle: a search field, then a folding group per area with a checkbox per permission",
-          "At the right of a row: a choice of All or Own only where records have an owner, or the word Sensitive, or Owners only",
-          "Right: “Compared with Warehouse”, with Added, Taken away and Changed",
-          "Bar at the bottom: how many are on, how many changes, who has the role, Undo changes, Create role"
-        ],
-        "flow": [
-          "Choose the nearest role under “Start from”. Its ticks are filled in",
-          "Tick or untick. Changed rows turn bold and appear in the comparison",
-          "Ticking something that needs another permission ticks that too, and a line under the row says so",
-          "Unticking something others need unticks those too, and says so",
-          "Create role checks the name, then says where to give the role to people",
-          "For a role in use the button is “Review and save”. It shows how many people have the role and how often each used what is taken away in the last 30 days"
-        ],
-        "behaviour": [
-          "The new role is a copy. Later changes to the starting role do not reach it",
-          "Changing “Start from” replaces all ticks. If there were changes, the message says how many and offers Undo",
-          "Pressing the same box again right away also takes back what came along with it",
-          "Undo changes returns to the starting role, with “Bring back” in the message",
-          "Search looks in permission and area names and in other common words that are not shown, such as money back, client or inventory. It opens every group with a match",
-          "Own only means records the person is the owner of. It appears once the box is ticked",
-          "Permissions only owners can have are shown switched off, never left out",
-          "Nobody can give a permission they do not have",
-          "A manager editing the Manager role cannot untick what opens this page",
-          "Role names must be unique. Names are checked on leaving the field",
-          "A role in use cannot be deleted until its people have another one"
-        ],
-        "states": [
-          "Default: a copy with three changes",
-          "Empty role: nothing ticked, Create role asks for at least one",
-          "Searching: only matching rows, or a hint to try the thing it is about",
-          "Name taken or missing: said under the field",
-          "Review: people in the role, with how often they used it",
-          "Own role: the needed boxes are locked with the reason"
-        ],
-        "keyboard": [
-          "/: go to search",
-          "Tab: search, then each checkbox and its choice",
-          "Space: tick or untick. Focus stays on the row",
-          "Enter on an area heading: fold or unfold",
-          "Escape in the search field: empty it"
-        ],
-        "phone": "One column. All areas are folded except one, with the number on beside each. The comparison moves below the permissions, and the bar at the bottom keeps the number of changes. Rows are 48 px high.",
-        "a11y": [
-          "Real checkboxes with their label. The extra line is linked with aria-describedby and read out",
-          "The choice of records is named after its permission",
-          "The comparison is a live region",
-          "Bold in changed rows is repeated in words in the comparison"
-        ],
-        "copy": [
-          "Say what a person can do: “Pack and dispatch orders”",
-          "Explain links: Also turned on “See cost prices and margins”, which this needs",
-          "Sensitive marks money, exports, deleting and access",
-          "Before saving: “Change Sales for 6 people?”"
-        ]
-      },
-      "equivalents": [
-        {
-          "formFactor": "phone",
-          "ref": "settings-pages-on-phone",
-          "how": "Folded areas with a count, and a bar for Create role"
-        },
-        {
-          "formFactor": "tablet",
-          "ref": "",
-          "how": "Two columns: permissions and comparison. The area links are left out"
-        },
-        {
-          "formFactor": "terminal",
-          "ref": "",
-          "how": "Roles as a text file in version control, with a trial run that prints who gains and loses what"
-        }
-      ],
-      "alternatives": [
-        "ready-roles",
-        "grid-of-rights",
-        "access-levels-by-area"
-      ],
-      "states": [
-        "default",
-        "empty",
-        "searching",
-        "review",
-        "own-role"
-      ],
-      "height": 860,
-      "width": "full",
-      "apps": [
-        "any",
-        "accounting",
-        "commerce",
-        "crm"
-      ]
-    },
-    {
-      "id": "access-levels-by-area",
-      "name": "Access level per area",
-      "usefulness": 57,
-      "idea": "Set None, View, Edit or Full for each area of the product.",
-      "bestFor": "Small and medium teams where access differs from person to person, and products with 5 to 12 clear areas.",
-      "avoidWhen": "One area holds rights that must be split finely, or hundreds of people need the same access. Take team-members/member-page when access differs by location or client; this one when it differs by part of the product, such as orders or reports.",
-      "tradeoffs": {
-        "gains": [
-          "Eight decisions in place of fifty",
-          "The same four words everywhere, so it is learned once",
-          "Works well on a phone"
-        ],
-        "costs": [
-          "A level brings more than you asked for: Full on Stock also gave cost prices and price changes",
-          "Set per person, it has to be repeated and drifts apart",
-          "Shows one person, never who else has the same access"
-        ]
-      },
-      "seenIn": [
-        "Jobber",
-        "HubSpot"
-      ],
-      "origin": "sourced",
-      "spec": {
-        "anatomy": [
-          "The person: picture, name, job",
-          "“Start from” with the roles, showing how many areas differ, such as “Sales, 1 change”, and Reset",
-          "A row per area: name, a sentence for the present level, and four choices in the same order",
-          "Under orders and customers: a second choice, all records or only their own",
-          "Beside the name, when it differs: “Sales has View”",
-          "A closing line on what stays with owners",
-          "Bar with “2 changes not saved”, Discard and Save access"
-        ],
-        "flow": [
-          "Open a person. The levels line up in columns, so the pattern is visible at once",
-          "Press a level. The sentence below the area changes to what it now means",
-          "If the level needs another area, that one is raised too, and its row says why",
-          "Lowering an area lowers those that depend on it, with the reason",
-          "Save access. It works from the next page the person opens, with Undo in the message"
-        ],
-        "behaviour": [
-          "Levels always mean the same: None hides the area, View only reads, Edit creates and changes, Full adds the sensitive acts",
-          "Each level includes the ones to its left",
-          "A level an area does not have is left empty, so the columns stay in line",
-          "Choosing a role sets all areas at once. That, Reset and Discard each offer Undo. Nothing counts until it is saved",
-          "The own-records choice appears only from View upwards. Going down to View sets it back to all",
-          "Bank details, billing and closing the account are not in any level",
-          "Owners are shown with Full everywhere, switched off",
-          "Pressing the earlier level again right away also takes back what was raised or lowered with it"
-        ],
-        "states": [
-          "Default: a person with one area that differs from the role",
-          "Raised: an area that went up with another, with the reason",
-          "New person: all None, with a warning that they see an empty product",
-          "Owner: locked, and how to limit an owner"
-        ],
-        "keyboard": [
-          "Tab: one stop per area, then the choice of records",
-          "Arrow left, arrow right: change the level",
-          "Escape does nothing. Discard takes all changes back, with Undo"
-        ],
-        "phone": "Each row stacks: name, sentence, then four choices across the full width, 42 px high. The bar stays at the bottom with two wide buttons.",
-        "a11y": [
-          "A radio group per area, named by the area and described by its sentence",
-          "Areas that were raised or lowered are read out with the reason",
-          "The chosen level has a filled shape and is a checked radio, not only a colour"
-        ],
-        "copy": [
-          "Sentences are about the person: “Creates, changes and cancels orders. Refunds up to $200.”",
-          "Full starts with Also: “Also refunds any amount and exports orders.”",
-          "Reasons are short: “Raised to Full, because ordering from suppliers shows cost prices.”"
-        ]
-      },
-      "equivalents": [
-        {
-          "formFactor": "phone",
-          "ref": "settings-pages-on-phone",
-          "how": "A page per person with four wide choices per area"
-        },
-        {
-          "formFactor": "tablet",
-          "ref": "team-members/member-page",
-          "how": "People at the left, the levels of the chosen person at the right"
-        },
-        {
-          "formFactor": "voice",
-          "ref": "",
-          "how": "Ask what somebody can do and hear the sentences. Changes are left to the screen"
-        }
-      ],
-      "alternatives": [
-        "ready-roles",
-        "custom-role-editor",
-        "team-members/member-page",
-        "segmented-controls"
-      ],
-      "states": [
-        "default",
-        "raised",
-        "new-person",
-        "owner"
-      ],
-      "height": 800,
-      "width": "container",
-      "apps": [
-        "any",
-        "crm",
-        "accounting",
-        "booking"
-      ]
-    },
-    {
-      "id": "grid-of-rights",
-      "name": "Permission matrix",
-      "usefulness": 54,
-      "idea": "Permissions down, roles across. Press a cell to change it.",
-      "bestFor": "Admins, auditors and support staff who check and compare roles.",
-      "avoidWhen": "Owners of small firms who only want to know what to give one person, or more than about ten roles.",
-      "tradeoffs": {
-        "gains": [
-          "Shows who else can do this, which no other form does",
-          "Two roles can be compared down to the few rows that differ",
-          "Quick for somebody who changes many roles"
-        ],
-        "costs": [
-          "Dense: 44 rows and seven columns at first sight",
-          "Shows roles and head counts, not the names of the people",
-          "A press on the wrong cell is easy to miss, and reaches the whole role"
-        ]
-      },
-      "seenIn": [
-        "Slack",
-        "Intuit QuickBooks"
-      ],
-      "origin": "sourced",
-      "spec": {
-        "anatomy": [
-          "Title and one line that explains “Own”",
-          "A switch between All roles and Compare two, and a search field",
-          "In Compare two: two role choices and “Only differences”, which starts on",
-          "Table: a sticky head with role names and number of people, a group row per area, a row per permission",
-          "Cells: a tick, the word Own, or a short dash",
-          "The words Sensitive or Owners only after the name of a permission",
-          "Bar: number of changes, roles and people affected, Discard, Review and save"
-        ],
-        "flow": [
-          "Read across to see who can do something, or down to see what a role can do",
-          "Press a cell to turn it on or off. It gets an outline until it is saved",
-          "A cell for records with an owner opens a menu: Yes, all records. Only their own. No",
-          "A permission that needs another turns that on in the same column, and the bar says so",
-          "Compare two shows only the rows where two roles differ, with “6 of 44 differ”",
-          "Review and save lists the changes under each role with its number of people: Can now, Can only do for their own, Can no longer. Save changes, with Undo"
-        ],
-        "behaviour": [
-          "Roles go from most to least powerful, areas in the order of the main menu",
-          "The owner column is fixed: always yes, in grey",
-          "Permissions only owners can have are fixed for all roles",
-          "Pressing the same cell again right away also takes back what came along with it",
-          "The second press of a double press on Save changes is ignored, so it cannot change a cell behind the dialog",
-          "Nothing changes for anybody before Save",
-          "Search keeps the group rows of areas with a match. It also knows other common words, such as client or money back",
-          "Pointing at a cell marks its row and its column head",
-          "Above about ten roles, start with Compare two or let people choose the columns"
-        ],
-        "states": [
-          "Default: all roles",
-          "Differences: two roles, only the rows that differ",
-          "Changed: outlined cells and the bar",
-          "Same: “These two roles have exactly the same permissions.”",
-          "Nothing found: repeats the words and suggests what to type"
-        ],
-        "keyboard": [
-          "Tab: one stop for the whole table",
-          "Arrow keys: move between cells. Home and End: first and last role",
-          "Space or Enter: change the cell, or open its menu",
-          "/: go to search"
-        ],
-        "phone": "One role at a time, chosen at the top, with its value at the right of each permission. While searching, each row also says who has it: “Owner and Manager”. Compare two shows two narrow columns. Cells are 48 px high.",
-        "a11y": [
-          "A real table with row and column headers",
-          "Each cell is a button named in full: “Sales, Refund any amount: no”",
-          "Fixed cells are pictures with the same name and the word fixed",
-          "What was turned on along with a change is in a live region"
-        ],
-        "copy": [
-          "Use a mark for yes, a word for a limit and a dash for no. Never red and green",
-          "The dialog asks “Save for 12 people?”",
-          "Say what came along: Also turned on for Warehouse: “See cost prices and margins”"
-        ]
-      },
-      "equivalents": [
-        {
-          "formFactor": "phone",
-          "ref": "",
-          "how": "One role as a list, or two roles side by side"
-        },
-        {
-          "formFactor": "tablet",
-          "ref": "small-screen-tables",
-          "how": "The table with its first column fixed, moved sideways"
-        },
-        {
-          "formFactor": "terminal",
-          "ref": "",
-          "how": "A table printed as text, with a comparison of two roles as added and removed lines"
-        }
-      ],
-      "alternatives": [
-        "custom-role-editor",
-        "ready-roles",
-        "team-members/member-page",
-        "checkboxes-switches"
-      ],
-      "states": [
-        "default",
-        "differences",
-        "changed"
-      ],
-      "height": 800,
-      "width": "full",
-      "apps": [
-        "any",
-        "accounting",
-        "hr"
-      ]
-    },
-    {
-      "id": "temporary-access",
-      "name": "Temporary access",
-      "usefulness": 51,
-      "idea": "Give extra access until a set day or hour. It ends by itself.",
-      "bestFor": "Covering a holiday, outside helpers, busy weeks, and risky rights that are needed for minutes.",
-      "avoidWhen": "The need has no end: change the role. Or the team is so small that everybody is an owner.",
-      "tradeoffs": {
-        "gains": [
-          "Nobody has to remember to take it back",
-          "The normal role stays small, and is never lost",
-          "Every use has a reason, an end and a list of what was done"
-        ],
-        "costs": [
-          "Can end in the middle of a job, so unfinished work must be kept",
-          "Somebody has to guess the end when they give it",
-          "Shows only extra access, not what a role can do"
-        ]
-      },
-      "seenIn": [
-        "Microsoft Entra",
-        "Coralogix",
-        "GitLab",
-        "BeyondTrust",
-        "Ping Identity"
-      ],
-      "origin": "sourced",
-      "spec": {
-        "anatomy": [
-          "Title “Temporary access” and one line: it comes on top of a role and ends by itself",
-          "If somebody is waiting for a yes: a box above the lists with name, length, right and reason, and the buttons Say no and Allow 1 hour",
-          "On now: one row for each extra. Name; “Warehouse, and Order from suppliers until today, 6:00 pm”; quietly the time left, what for and who gave it. Buttons Longer and End now",
-          "Can turn it on when needed: who, which right, for how long at most, whether an owner has to say yes, and a menu to change that",
-          "Ended: what they had, how it ended, and a folded list “What was done”",
-          "Beside the lists the form: Person, Extra access (a whole role or one permission), what that adds, For how long, What for, and the button “Give Elena access”",
-          "For how long has three choices: Until, When needed, Always. Until lists ready ends with the exact time at the right: Today, Friday, End of Dylan’s leave, Another day",
-          "For the person: a line above their work with the name of the right, the time it ends, the time left and “I am done”"
-        ],
-        "flow": [
-          "Choose the person and the role or permission. One line says how many more things they can then do and how many are sensitive; it unfolds into the list",
-          "Choose the end. Today is chosen already, because it is the shortest. Another day opens a day and a time box",
-          "It starts now. “Start later” adds a day and a time for the start",
-          "Give Elena access: the row appears in the list, marked for four seconds, with Undo in a message. She is told",
-          "Longer opens a menu of later ends, each with its exact time, and Another day. End now ends it at once, with Undo",
-          "When needed, seen by the person: more than $200 cannot be refunded. The Refund button is locked, and beside it stands “Turn on for 2 hours”",
-          "Press it: one line why, and 30 minutes, 1 hour or 2 hours. “Turn it on” starts it at once, the line appears above, and the Refund button works with everything still filled in",
-          "If an owner has to say yes: “Asked Isobel Tan and Marcus Webb at 2:10 pm”. The work is saved. The time starts with the yes, not with the question",
-          "15 minutes before the end the line turns to a warning and offers “30 minutes more”, once",
-          "“I am done” ends it early. Otherwise it ends at the time, the old role is back, and the person and the giver are told"
-        ],
-        "behaviour": [
-          "Extra access is added to the role. The role itself is never changed, so nothing has to be put back",
-          "The list is sorted by end, the next one first; extras without an end come last",
-          "Ready ends are worked out: 6:00 pm is the end of the working day, Friday is this week’s, and an absence in the leave calendar gives “End of Dylan’s leave”. Ends that are less than 30 minutes away or before the start are left out",
-          "If the leave changes afterwards, the giver is asked whether the end moves too. It never moves silently",
-          "A chosen end stays chosen when the start changes, as long as it is still possible",
-          "A permission brings the ones it needs, and the form names them. Owner-only rights are not offered, and nobody can give what they do not have",
-          "If the person can do it already, or has the same extra, the form says so and the button stays off",
-          "Always gives the right with no end. It is said that it stays until somebody takes it back, and it is listed in the access review",
-          "Time left: minutes under an hour, hours and minutes up to six hours, whole hours up to two days, then days",
-          "Told before the end: the day before for access longer than a day, 15 minutes before for shorter access",
-          "People can lengthen their own access once, by 30 minutes, and only what they turned on themselves. What somebody gave them they can only ask to keep for longer",
-          "What was pressed before the end still goes through. What is only typed is kept as a draft: “Your refund of $480.00 is saved, not sent”, with Turn on again and Ask an owner to send it",
-          "At the end, API keys, links and scheduled jobs made with the extra access are switched off too, and the record says so",
-          "The server keeps the end and enforces it on every request. The line on the screen only shows it. Times are in the time zone of the company",
-          "The second press of a double press on End now, Allow or Say no is ignored, because the rows move up"
-        ],
-        "states": [
-          "Default: three extras, two that can be turned on, two that ended",
-          "Giving: the form filled in, with what it adds",
-          "Nobody: “Everybody has only their own role”, and the form",
-          "Asked: somebody waits for a yes, on top of the lists",
-          "Blocked: the person’s own page, the button locked, with the offer to turn it on",
-          "On: the line with the end and the time left",
-          "Last minutes: the line as a warning, with 30 minutes more. After using it only “I am done” is left",
-          "Ended: when it ended, and that the work is saved",
-          "Said no: who and when, with the work still saved",
-          "Not started yet: “from tomorrow, 9:00 am, until Mon 11 Jan, 9:00 am”"
-        ],
-        "keyboard": [
-          "Tab: through the rows, then the form",
-          "Arrow keys: move through the ends",
-          "Enter in the reason: turn it on",
-          "Arrow keys in the Longer menu, Enter to choose, Escape to leave the end as it is",
-          "After giving, focus goes to Longer in the new row. After End now, to the first row"
-        ],
-        "phone": "First the lists, with “Give extra access” fixed at the bottom. It opens the form as its own page with a way back, and after giving returns to the new row. Longer and End now share the width under the text. The menu and the day box come up as sheets.",
-        "a11y": [
-          "The line with the running access is a region with a name. Only the start, the last 15 minutes and the end are read out, never each minute",
-          "Buttons name the person: “Longer for Ben Carter”",
-          "The warning differs by words and an icon, not only by colour",
-          "After turning it on, focus goes to the button that was locked, so Enter carries on with the job",
-          "The summary of what is added is read out, not the whole list"
-        ],
-        "copy": [
-          "Always the day and the time: “until Fri 15 Jan, 6:00 pm”. The time left comes second",
-          "Write it as one sentence with the role: “Warehouse, and Manager until Mon 11 Jan, 9:00 am”",
-          "Longer and End now, not Extend and Revoke. “I am done”, not Deactivate",
-          "Say when the work is safe: “saved, not sent”",
-          "In the offer give limit and length: “You can refund up to $200.00. For more, you can turn on ‘Refund any amount’ for 2 hours”"
-        ]
-      },
-      "equivalents": [
-        {
-          "formFactor": "phone",
-          "ref": "settings-pages-on-phone",
-          "how": "The list as a page, giving access as a second page. The running time also as a live notification with “I am done”"
-        },
-        {
-          "formFactor": "watch",
-          "ref": "",
-          "how": "A request with name, right and length, and two buttons: Allow 1 hour, Say no. For the person, the minutes left"
-        },
-        {
-          "formFactor": "terminal",
-          "ref": "",
-          "how": "One command asks for a right with a length and a reason, and prints when it ends. The prompt shows the minutes left"
-        }
-      ],
-      "alternatives": [
-        "ready-roles",
-        "access-review",
-        "checkboxes-switches/on-for-a-while",
-        "share-dialogs/link-with-limits",
-        "approvals/yes-no-or-ask",
-        "error-pages/not-allowed-ask"
-      ],
-      "states": [
-        "default",
-        "giving",
-        "empty",
-        "asked",
-        "blocked",
-        "on",
-        "last-minutes",
-        "ended"
-      ],
-      "height": 900,
-      "width": "container",
-      "apps": [
-        "any",
-        "accounting",
-        "commerce",
-        "hr",
-        "health"
-      ]
-    },
-    {
-      "id": "view-as-user",
-      "name": "View as another user",
-      "usefulness": 45,
-      "idea": "See the product with somebody else’s access, and ask why something is hidden.",
-      "bestFor": "Checking a new role before giving it out, and answering “I cannot find Reports”.",
-      "avoidWhen": "Screens hold private messages, health or pay data that an admin must not see.",
-      "tradeoffs": {
-        "gains": [
-          "Shows the real result, not a list of rights",
-          "Answers why in one press, and can fix it there",
-          "Finds what is missing by mistake, and what is visible by mistake"
-        ],
-        "costs": [
-          "An admin sees what the person sees, so it needs limits and a log",
-          "It adds a missing right but cannot take one away",
-          "Every screen has to be able to say what it left out"
-        ]
-      },
-      "seenIn": [
-        "WordPress",
-        "Atlassian Jira"
-      ],
-      "origin": "sourced",
-      "spec": {
-        "anatomy": [
-          "A dark bar across the top, always visible: “Viewing as Fatima Siddiqui, Customer service”",
-          "In the bar: “Show 4 hidden”, Switch, Stop",
-          "Below it the product exactly as that person has it: menu, pages, buttons, columns",
-          "With hidden things shown: dashed outlines with a lock where a menu item, button or column is missing",
-          "A small panel at each: the permission it needs, which roles have it, and “Allow it for Customer service”",
-          "The dialog “View as”: what will happen, a search field, and people with their role"
-        ],
-        "flow": [
-          "Press View as and choose a person",
-          "The product changes to their access and the bar appears",
-          "Look around as usual. Buttons are there, but only say that nothing happened",
-          "Press “Show 4 hidden”. What is missing on this page and in the menu appears in dashed outline",
-          "Press one to read why. Allow it for the role, or leave it",
-          "Stop brings back your own view, with one press to return to the person"
-        ],
-        "behaviour": [
-          "Look only: nothing can be sent, saved or deleted. A press says that the person can do it, with the limit if there is one",
-          "The number in the bar counts what is missing in the menu and on the present page",
-          "Allowing changes the role, so the panel says how many people have it. Undo is in the message",
-          "Permissions only owners can have are explained but cannot be allowed",
-          "Owners, and people with more access than you, cannot be viewed",
-          "Private messages and personal notices are never shown",
-          "Each viewing is written to the activity log with who, whom and when",
-          "It ends by itself after 30 minutes, or when you sign out"
-        ],
-        "states": [
-          "Choose: the dialog with people",
-          "Viewing: the product as the person",
-          "Hidden shown: dashed outlines",
-          "Why not: the panel at one of them",
-          "Nothing hidden: the button is left out of the bar"
-        ],
-        "keyboard": [
-          "Tab: the bar comes first on every page",
-          "Enter on a dashed item: why it is hidden",
-          "Escape: close the panel. It does not stop the viewing"
-        ],
-        "phone": "The bar takes two lines, with the three buttons in a row. Hidden menu items show in the menu drawer, and the panel opens near the top after the drawer closes.",
-        "a11y": [
-          "The bar is a named region at the start of the page",
-          "Changing person is read out",
-          "Dashed items are buttons named “Reports, hidden. Why?”",
-          "Hidden cells hold the word Hidden, not an empty space"
-        ],
-        "copy": [
-          "Always say the name and the role",
-          "“It needs the permission “See sales reports”. The role Customer service does not have it.”",
-          "Before starting: “You cannot change anything, and private messages stay hidden.”",
-          "After a press, with the limit: “Fatima can do this, up to $200. You are only looking, so nothing happened.”"
-        ]
-      },
-      "equivalents": [
-        {
-          "formFactor": "phone",
-          "ref": "",
-          "how": "The same bar in two lines. Useful for seeing what staff see on their phones"
-        },
-        {
-          "formFactor": "tablet",
-          "ref": "",
-          "how": "As on a desktop"
-        },
-        {
-          "formFactor": "terminal",
-          "ref": "",
-          "how": "A command that takes a person and an action, and prints allowed or refused with the rule that decided it"
-        }
-      ],
-      "alternatives": [
-        "grid-of-rights",
-        "ready-roles",
-        "error-pages/not-allowed-ask"
-      ],
-      "states": [
-        "default",
-        "choose",
-        "hidden-shown",
-        "why-not"
-      ],
-      "height": 720,
-      "width": "full",
-      "apps": [
-        "any",
-        "crm",
-        "support",
-        "commerce"
-      ]
-    },
-    {
-      "id": "autonomy-per-task",
-      "name": "Autonomy level per task",
-      "usefulness": 43,
-      "idea": "Choose per task whether the assistant acts alone, tells you, asks first or never does it.",
-      "bestFor": "Products with an AI assistant or automation that does real work. Also for new staff whose work is checked at first.",
-      "avoidWhen": "It only writes drafts, or you need to say who may see what.",
-      "tradeoffs": {
-        "gains": [
-          "Trust can grow one task at a time",
-          "The record beside each task makes the choice a fact, not a feeling",
-          "One look shows what happens without you"
-        ],
-        "costs": [
-          "Needs a list of tasks that people recognise",
-          "Needs a log and a working Undo for each task",
-          "Asking too often teaches people to say yes without reading"
-        ]
-      },
-      "seenIn": [
-        "Anthropic",
-        "Zed"
-      ],
-      "origin": "sourced",
-      "spec": {
-        "anatomy": [
-          "Title “What the assistant may do” and a Pause button",
-          "At most one suggestion on top, with the figures behind it and two buttons",
-          "Four groups in order: Does it. Does it and tells you. Asks you first. Never. Each with a line on what it means",
-          "A row per task: name, limit if there is one, what happened in the last 30 days, and a button with the level",
-          "A row opens to its limit in dollars, “Up to $50 each. Above that it asks.”, and the last few times, with Undo"
-        ],
-        "flow": [
-          "Read the top group: this is what happens without you",
-          "Open a task to see what it did, and undo single things",
-          "Press the level and choose another. The row moves to its group, and a message offers Undo",
-          "Or accept the suggestion: “You said yes to all 24 in the last 30 days”",
-          "Pause stops everything at once and keeps the levels"
-        ],
-        "behaviour": [
-          "New tasks start at Asks you first",
-          "A change works at once. There is no Save",
-          "An amount limit turns “does it” into “asks” above the limit. A new limit counts at once, with Undo",
-          "What cannot be taken back, such as an email to all customers, cannot go above Asks you first. The menu says why",
-          "What only owners may do stays at Never and cannot be changed",
-          "It can never do more than the person it works for",
-          "A suggestion comes after at least 20 yeses without a change in 30 days. “Keep asking” hides it until 30 more",
-          "Suggest a step down as well, when more than one in ten was undone",
-          "Within a group, tasks go by how often they happen"
-        ],
-        "states": [
-          "Default: ten tasks and a suggestion",
-          "Opened: limit and last times",
-          "Paused: a notice on top, the levels switched off",
-          "First day: everything asks, with a line on how to go on",
-          "Empty group: “Nothing here yet.”"
-        ],
-        "keyboard": [
-          "Tab: name of the task, then its level",
-          "Enter on the name: open or close",
-          "Enter on the level: menu. Arrow keys move, Enter chooses, and focus follows the row to its new group"
-        ],
-        "phone": "Name, record and a wide level button stack in each row. The menu comes up from the bottom. Pause stays at the top.",
-        "a11y": [
-          "The level button is named “Refund an order: Does it and tells you. Change”",
-          "Groups are headings, so they can be jumped to",
-          "Moving a row keeps focus on its button and the message is read out",
-          "The flash on a moved row is left out with reduced motion, and never the only sign"
-        ],
-        "copy": [
-          "Tasks in the words of the work: “Refund an order”, not “payments tool”",
-          "Levels say what it does: “Asks you first”, not “Medium autonomy”",
-          "Counts, not scores: “17 done, 2 undone”",
-          "Limits in full: “Up to $50 each. Above that it asks”"
-        ]
-      },
-      "equivalents": [
-        {
-          "formFactor": "phone",
-          "ref": "ask-or-guess-line",
-          "how": "One line through a list of tasks: above it the assistant asks, below it goes ahead"
-        },
-        {
-          "formFactor": "terminal",
-          "ref": "plan-approval-prompt",
-          "how": "Read the plan, then choose how much freedom it gets to carry it out"
-        },
-        {
-          "formFactor": "watch",
-          "ref": "confirmations-on-watch",
-          "how": "Only the question itself arrives here: yes or no"
-        },
-        {
-          "formFactor": "voice",
-          "ref": "",
-          "how": "“Always ask me before refunds.” It repeats the new rule and confirms it"
-        }
-      ],
-      "alternatives": [
-        "access-levels-by-area",
-        "ai-permissions",
-        "approvals/limits-decide-who"
-      ],
-      "states": [
-        "default",
-        "opened",
-        "paused",
-        "first-day"
-      ],
-      "height": 860,
-      "width": "container",
-      "apps": [
-        "support",
-        "commerce",
-        "accounting",
-        "crm"
-      ]
-    },
-    {
-      "id": "access-review",
-      "name": "Access review",
-      "usefulness": 38,
-      "idea": "Every few months, keep or remove access, with the odd cases listed first.",
-      "bestFor": "Teams above about 20 people, and firms that must prove who had access.",
-      "avoidWhen": "Small teams where one person knows everybody.",
-      "tradeoffs": {
-        "gains": [
-          "Takes away access that nobody would think of",
-          "Asks only about the odd cases, so it takes minutes",
-          "Leaves a record for an auditor"
-        ],
-        "costs": [
-          "Needs a log of what people use",
-          "Lists the odd cases, not everybody who can do a thing",
-          "Finds problems late, up to three months after they start"
-        ]
-      },
-      "seenIn": [
-        "Microsoft Entra",
-        "Okta"
-      ],
-      "origin": "sourced",
-      "spec": {
-        "anatomy": [
-          "Title, how often, and by when to finish",
-          "Progress: “4 of 23 checked”",
-          "Worth a look: people with a reason and the evidence, the suggested change, Keep, and a menu with other roles",
-          "Nothing unusual: everybody else with role and last activity, and one button, “Keep all 18”",
-          "A line on who checks your own access",
-          "Bar: people left, changes waiting, Finish review"
-        ],
-        "flow": [
-          "A message says that a review is due and opens this page",
-          "Read the reason and press the suggested change or Keep. The row shrinks to one line with the answer and Undo, and focus goes to the next",
-          "Keep all others with one press, after looking through the list if wanted",
-          "Finish review lists the changes. Finish and apply carries them out and tells the people",
-          "The page turns into the record: who, what, when, with a download"
-        ],
-        "behaviour": [
-          "Reasons to flag: temporary role still on, not signed in for 60 days, two roles after a move, a sensitive permission not used for 90 days, somebody outside the company",
-          "Evidence is a date or a count, never a score",
-          "Strongest reasons first",
-          "Rows move up after an answer, so the second press of a double press is ignored",
-          "Nothing changes before Finish, so all answers can be taken back",
-          "Finish stays off until everybody is answered",
-          "Nobody reviews themselves. A second owner does it",
-          "Not finished by the date: the reviewer is reminded and then another owner. Nothing is removed by silence, unless the company chose that",
-          "The next review starts three months later"
-        ],
-        "states": [
-          "Default: nothing answered yet",
-          "Almost: one person left",
-          "Finished: the record and the date of the next one",
-          "Nothing to flag: only the list with Keep all"
-        ],
-        "keyboard": [
-          "Tab: suggested change, Keep, other choices",
-          "Enter: answer, focus moves to Keep of the next person",
-          "Escape: close the menu or the dialog"
-        ],
-        "phone": "Reason and evidence stack under the name, with the buttons below across the width. Answered people take one line. The bar with Finish stays at the bottom.",
-        "a11y": [
-          "Progress is a real progress bar with a name",
-          "Each answer is read out with the number of people left",
-          "Buttons name the person: “Keep the access of Oscar Reyes”"
-        ],
-        "copy": [
-          "The reason is a fact: “Has not signed in since 14 October.”",
-          "The button says the result: “Back to Warehouse”, not “Revoke”",
-          "Keep saying “Nothing changes until you finish”",
-          "Do not blame: access is old, people are not wrong"
-        ]
-      },
-      "equivalents": [
-        {
-          "formFactor": "phone",
-          "ref": "two-stage-swipe-triage",
-          "how": "One person at a time: swipe to keep, or further for more choices"
-        },
-        {
-          "formFactor": "tablet",
-          "ref": "",
-          "how": "As on a desktop"
-        },
-        {
-          "formFactor": "watch",
-          "ref": "",
-          "how": "Only the reminder that a review is due"
-        }
-      ],
-      "alternatives": [
-        "team-members/someone-is-leaving",
-        "grid-of-rights",
-        "triage-queues"
-      ],
-      "states": [
-        "default",
-        "almost",
-        "finished",
-        "nothing-flagged"
-      ],
-      "height": 900,
-      "width": "container",
-      "apps": [
-        "any",
-        "accounting",
-        "hr",
-        "health"
-      ]
-    },
-    {
-      "id": "which-records-each-role-sees",
-      "name": "Record visibility rules (own, team, all)",
-      "usefulness": 49,
-      "idea": "Set None, Own, Team or All for each kind of record, and see the list one person is left with.",
-      "bestFor": "CRM, sales, help desk and clinic software where everybody uses the same pages but not the same records.",
-      "avoidWhen": "Everybody may see everything, or access is given record by record. Then a share dialog is enough.",
-      "tradeoffs": {
-        "gains": [
-          "Four words cover most companies",
-          "The list beside it shows each record with the reason why it is seen or not",
-          "A rule on a field handles the special case without a new role"
-        ],
-        "costs": [
-          "Every record needs an owner, and every person a team",
-          "Every list, search, report and export has to obey the same rule",
-          "Rules on fields pile up and are hard to read later"
-        ]
-      },
-      "seenIn": [
-        "HubSpot: all, their team’s or their own, with a box for unassigned",
-        "Supabase: a rule for each table and action"
-      ],
-      "origin": "sourced",
-      "spec": {
-        "anatomy": [
-          "Title and one line that explains Own and Team",
-          "Role as a select, with the number of people who have it",
-          "One row per kind of record: name, May see as None, Own, Team, All, and May change as a select",
-          "The open row also has: “Also orders nobody looks after yet”, one rule on a field, and fields to hide",
-          "Beside it “Check with a person”: a select with the people in this role, “Grace sees 3 of 12 orders”, the records seen, then those not seen",
-          "Each record: name, number and status, amount, and the reason: Own, “Luca, same team”, “Status: To pack”, or whose it is",
-          "Save bar with the role, the kinds changed and the number of people"
-        ],
-        "flow": [
-          "Choose the role",
-          "Press Own, Team or All for a kind of record. That row opens and the list beside it changes at once",
-          "Records that come in are marked New, those that go “No longer”",
-          "If needed add a rule on a field, such as Status is To pack",
-          "Choose another person to check",
-          "Save rules. The message has Undo"
-        ],
-        "behaviour": [
-          "May change can never reach further than may see. Lowering one lowers the other, and larger choices are switched off in the select",
-          "Own means the owner field of the record is this person. Team means the owner is in the same team",
-          "Records without an owner are seen with All, and with Own or Team only when the box is ticked",
-          "A rule on a field adds records. It never takes any away. With None it reads “Only when”",
-          "A hidden field is missing in lists, on the record, in exports and in search",
-          "A kind of record with None is not in the menu at all",
-          "Changes in several roles are collected and saved together",
-          "Owners of the account always see everything, and their rows cannot be changed",
-          "The same rule counts in every list, search, report, export and in the API"
-        ],
-        "states": [
-          "Default: Sales, own orders",
-          "Changed: Team chosen, new records marked, save bar",
-          "Rule on a field: Warehouse sees only orders to pack",
-          "Sees nothing: a kind the role has no access to",
-          "Fixed role: Owner"
-        ],
-        "keyboard": [
-          "Tab: role, then row by row",
-          "Enter or Space on a level: set it. The focus stays there",
-          "Enter on the name of a kind: open the row",
-          "Tab from the rules to the check"
-        ],
-        "phone": "Each kind is a block: name, the four levels across the full width, may change under it. The check with a person follows below.",
-        "a11y": [
-          "Each group of levels is named “Orders: may see”",
-          "The result is read out when it changes",
-          "Seen and not seen have an icon, a heading and a reason, not only a grey text"
-        ],
-        "copy": [
-          "Own, Team, All. Not Private, Shared, Public",
-          "“Grace sees 3 of 12 orders”",
-          "“Also orders nobody looks after yet”",
-          "The reason in two or three words: “Luca, same team”"
-        ]
-      },
-      "equivalents": [
-        {
-          "formFactor": "phone",
-          "ref": "",
-          "how": "The same rows as blocks, the check on a page of its own"
-        },
-        {
-          "formFactor": "tablet",
-          "ref": "",
-          "how": "As on a desktop, with the check under the rules when upright"
-        },
-        {
-          "formFactor": "terminal",
-          "ref": "",
-          "how": "A rule file per table, and a command that lists what one user would see"
-        }
-      ],
-      "alternatives": [
-        "access-levels-by-area",
-        "can-this-person-do-this",
-        "share-dialogs/where-access-comes-from"
-      ],
-      "states": [
-        "default",
-        "changed",
-        "field-rule",
-        "sees-nothing",
-        "fixed-role"
-      ],
-      "height": 900,
-      "width": "full",
-      "apps": [
-        "any",
-        "crm",
-        "support",
-        "health"
-      ]
-    },
-    {
-      "id": "can-this-person-do-this",
-      "name": "Access checker (can this person do this?)",
-      "usefulness": 42,
-      "idea": "Choose a person, an action and a record. You get yes or no, and the path that leads there.",
-      "bestFor": "Products with several roles, groups and extras per person, where nobody can add up the rules in their head.",
-      "avoidWhen": "Everybody has exactly one role. The role page answers it.",
-      "tradeoffs": {
-        "gains": [
-          "Answers in one sentence, with the rule that decided",
-          "Shows every way a right comes in, so taking away one is not mistaken for the end of it",
-          "The fix is beside the answer, from smallest to largest"
-        ],
-        "costs": [
-          "Has to use the very same check as the product, or it lies",
-          "Answers one question at a time. It gives no overview",
-          "You have to know what to ask"
-        ]
-      },
-      "seenIn": [
-        "AWS IAM policy simulator"
-      ],
-      "origin": "sourced",
-      "spec": {
-        "anatomy": [
-          "Three fields in a row that read as a question: Person, Wants to, With",
-          "The answer: a mark, one sentence with the name (“No, Fatima cannot refund order 4181”), one line why, and Allow it when that can help",
-          "“Where it stops” or “Where it comes from”: one row of boxes per way, from person to role or group, to permission, to record",
-          "The box where it stops has a red line and the reason. What comes after it is dashed",
-          "Under a second role or an extra: “Take away”",
-          "“6 other people can”, as names to press",
-          "Dialog Allow: only this person until 6 pm today, only this person until taken away, or everybody with the role and how many that is"
-        ],
-        "flow": [
-          "Choose or type a person, then what they want to do. The answer changes at once, without a button",
-          "Choose the record, when the action is about one",
-          "Read the answer and the row under it",
-          "Allow it, or take a way away. The answer changes in place, and Undo is in the message",
-          "Or press the name of somebody who can, to see how"
-        ],
-        "behaviour": [
-          "Nothing is really done. Only the check runs",
-          "The answer comes from the same function that guards the product",
-          "Order of the tests: a block, then the state of the record, then the limit, then whose record it is",
-          "A block in one group wins over everything that allows it",
-          "Several ways are all shown, those that work first. “In 2 ways. Take away one, and Hannah still can.”",
-          "When the reason has nothing to do with access (the order was already sent), it says so and offers no change",
-          "Rights that only owners can have are explained, and cannot be given",
-          "The record field is left out when the action is not about one record",
-          "Up to six other names, then “and 7 more”",
-          "Each change goes into the activity log"
-        ],
-        "states": [
-          "No: over the limit",
-          "Yes, through the role",
-          "Yes, in two ways",
-          "Blocked by a group",
-          "Not their own record",
-          "The role does not have it"
-        ],
-        "keyboard": [
-          "Type to filter people and actions, arrows and Enter to choose",
-          "Tab: person, action, record, then Allow it",
-          "Escape: close the list or the dialog",
-          "After a change the focus is on the answer"
-        ],
-        "phone": "The three fields and the boxes of a way stand under each other, joined by a line. Allow it has the full width.",
-        "a11y": [
-          "The answer is a heading and is read out after each change",
-          "The boxes are a list in reading order, with the reason as text",
-          "Yes and no have a mark and a word, not only a colour"
-        ],
-        "copy": [
-          "Always a full sentence with the name: “Yes, Hannah can create orders”",
-          "Say the limit: “Fatima can refund up to $200. This order is $1,290.00.”",
-          "“This is not about access. Nobody can, once an order has been sent.”"
-        ]
-      },
-      "equivalents": [
-        {
-          "formFactor": "phone",
-          "ref": "",
-          "how": "The same question in three fields, the path from top to bottom"
-        },
-        {
-          "formFactor": "terminal",
-          "ref": "",
-          "how": "A command with person, action and record that prints allowed or denied and the rule"
-        },
-        {
-          "formFactor": "voice",
-          "ref": "",
-          "how": "“Can Fatima refund order 4181?” answers in one sentence"
-        }
-      ],
-      "alternatives": [
-        "view-as-user",
-        "share-dialogs/where-access-comes-from",
-        "error-pages/not-allowed-ask"
-      ],
-      "states": [
-        "default",
-        "yes",
-        "two-ways",
-        "blocked",
-        "not-their-own",
-        "missing"
-      ],
-      "height": 720,
-      "width": "container",
-      "apps": [
-        "any",
-        "support",
-        "projects"
-      ]
-    },
-    {
-      "id": "own-rules-for-one-room",
-      "name": "Channel permission overrides",
-      "usefulness": 40,
-      "idea": "In one channel, deny, allow or leave each right as the role has it, for a role or a person.",
-      "bestFor": "Team chat, communities, folders and projects where a few places are more private or read-only.",
-      "avoidWhen": "More places have own rules than not. Then the roles are wrong.",
-      "tradeoffs": {
-        "gains": [
-          "Roles stay few, because exceptions live where they belong",
-          "As role is the normal state, so later changes to the role still arrive",
-          "A private switch does the most common case in one press"
-        ],
-        "costs": [
-          "Three states and three layers have to be explained",
-          "Exceptions are out of sight, in the settings of each channel",
-          "One rule too many hides the channel from people who need it"
-        ]
-      },
-      "seenIn": [
-        "Discord: allow, inherit or deny for each role and member",
-        "Microsoft Teams: private channels"
-      ],
-      "origin": "sourced",
-      "spec": {
-        "anatomy": [
-          "Name of the channel and “Permissions in this channel only”",
-          "Private channel as a switch, with how many of all people see the channel",
-          "List “Own rules for”: Everybody first, then roles and people, each with a short line of what differs, and Add",
-          "For the chosen one: each right with Deny, As role, Allow, and the result beside it: Can or Cannot",
-          "“In words”: one or two sentences on what this role or person can do here",
-          "“Check one person”: a select and one sentence with the reason for each no",
-          "Save bar, with how many people see the channel now and then"
-        ],
-        "flow": [
-          "For the simple case turn on Private channel, then Add who belongs in",
-          "Otherwise Add a role or a person, or choose one in the list",
-          "Set Deny or Allow only where it differs. The result and the words change at once",
-          "Check one person",
-          "Save. The message has Undo"
-        ],
-        "behaviour": [
-          "The closest rule wins: person, then role, then Everybody, then what the role may do everywhere",
-          "As role stores nothing, so a later change of the role counts here too",
-          "Without See the channel nothing else works, and each right says “The channel is hidden”. Without Write messages there are no files and no @all",
-          "Private denies See to Everybody. Whoever is added while it is on is allowed to see it at once",
-          "Turning Private off takes only that rule away. The others stay",
-          "Owners of the account always see everything and are not in the list",
-          "If a person has several roles, an Allow in one role beats a Deny in another, and a rule for the person beats both",
-          "Remove own rules takes the entry away and gives back the role’s rights",
-          "A channel with own rules has a lock or a mark in the list of channels"
-        ],
-        "states": [
-          "Default: a role that may read but not write",
-          "Private channel",
-          "One person with own rules",
-          "No own rules yet",
-          "A role that does not see the channel"
-        ],
-        "keyboard": [
-          "Tab: switch, list, then right by right",
-          "Enter or Space on Deny, As role or Allow: set it. The focus stays",
-          "In Add: type a name, arrows and Enter"
-        ],
-        "phone": "The list stands above the rights. Each right has its name and result in one line and the three states across the full width below. Choosing in the list scrolls to the rights.",
-        "a11y": [
-          "Each group of three is named after the right",
-          "Can and Cannot are words with a mark",
-          "The sentences are read out after a change",
-          "The switch is described by the number of people who see the channel"
-        ],
-        "copy": [
-          "Deny, As role, Allow. Not a cross, a slash and a tick alone",
-          "“Warehouse can see the channel … Elena Petrova has own rules, and they count first.”",
-          "“Not saved. 20 people see the channel now, then 2.”"
-        ]
-      },
-      "equivalents": [
-        {
-          "formFactor": "phone",
-          "ref": "",
-          "how": "List of roles and people first, the rights on the next page"
-        },
-        {
-          "formFactor": "tablet",
-          "ref": "",
-          "how": "Both columns, as on a desktop"
-        },
-        {
-          "formFactor": "desktop",
-          "ref": "",
-          "how": "The same page in the settings window of the channel"
-        }
-      ],
-      "alternatives": [
-        "grid-of-rights",
-        "share-dialogs/where-access-comes-from",
-        "access-levels-by-area"
-      ],
-      "states": [
-        "default",
-        "private",
-        "person",
-        "no-rules",
-        "hidden"
-      ],
-      "height": 860,
-      "width": "container",
-      "apps": [
-        "any",
-        "projects",
-        "content"
-      ]
-    },
-    {
-      "id": "owner-group-everyone",
-      "name": "File permissions editor (chmod calculator)",
-      "usefulness": 30,
-      "idea": "Tick read, change and run for owner, group and everybody. The code 640 follows, and the other way round.",
-      "bestFor": "Hosting panels, file managers for servers, deployment tools and developer help pages.",
-      "avoidWhen": "People share files by name. Use a share dialog.",
-      "tradeoffs": {
-        "gains": [
-          "Works from either end: ticks, number or letters",
-          "Each line says in words what the code means",
-          "The command is ready to copy"
-        ],
-        "costs": [
-          "Only three classes. One more person needs a new group",
-          "Run means something else for a folder and has to be explained",
-          "The special rights are rarely needed and easy to get wrong"
-        ]
-      },
-      "seenIn": [
-        "chmod-calculator.com"
-      ],
-      "origin": "sourced",
-      "spec": {
-        "anatomy": [
-          "File name, owner and group, and File or Folder",
-          "Two fields: Number (640) and Letters (rw-r-----)",
-          "Table: Owner, Group, Everybody else down; Read, Change, Run across; the digit at the end of each row",
-          "Buttons with the usual settings and their number: Only me 600, Group reads 640, Group edits 660, Everybody reads 644, Program 755",
-          "A warning when everybody can change it, with “Take that away”",
-          "Three sentences: what the owner, the group and everybody else can do",
-          "The command, with Copy",
-          "Folded: Special rights"
-        ],
-        "flow": [
-          "Tick boxes, press a usual setting, or type a number or letters",
-          "Everything else on the page follows at once",
-          "Read the three sentences",
-          "Copy the command, or press Save where the tool can change the file itself"
-        ],
-        "behaviour": [
-          "Read counts 4, change 2, run 1. Each row adds up to its digit",
-          "The field being typed in is never rewritten. The other one follows as soon as the code is complete",
-          "Three or four digits from 0 to 7 are accepted, and nine letters, or ten with the d or - of a list in front",
-          "A digit 8 or 9 is reported at once, a code that is too short only on leaving the field. The ticks stay as they were until the code is right",
-          "For a folder Run is called Open, and the sentences change: see the list, open files, add and delete them",
-          "Switching to Folder turns the same usual setting into its folder form: 640 becomes 750",
-          "The warning comes when everybody else can change it, except in a folder where only the owner deletes",
-          "A fourth digit in front appears only when a special right is on, and the letters show s, S, t or T"
-        ],
-        "states": [
-          "A file with 640",
-          "A folder with 750",
-          "Open to everybody, 777, with the warning",
-          "A program, 755",
-          "A wrong code"
-        ],
-        "keyboard": [
-          "Tab: number, letters, then the nine boxes row by row",
-          "Space: tick",
-          "Typing 640 in Number sets all nine"
-        ],
-        "phone": "The same table with narrower columns. The usual settings wrap, and the command wraps too.",
-        "a11y": [
-          "Each box is named with its row and column: “Group: read”",
-          "Digits are text beside the row",
-          "The sentences are read out after a change",
-          "The error is tied to its field"
-        ],
-        "copy": [
-          "Read, Change, Run in place of r, w, x. The letters stand in their own field",
-          "“Everybody else can do nothing at all.”",
-          "“Anyone on this server can change this file”"
-        ]
-      },
-      "equivalents": [
-        {
-          "formFactor": "phone",
-          "ref": "",
-          "how": "The same table, the command to copy or share"
-        },
-        {
-          "formFactor": "terminal",
-          "ref": "",
-          "how": "chmod 640 file, and ls -l to read it back"
-        },
-        {
-          "formFactor": "desktop",
-          "ref": "",
-          "how": "A tab Permissions in the information window of a file"
-        }
-      ],
-      "alternatives": [
-        "grid-of-rights",
-        "file-managers",
-        "api-explorers"
-      ],
-      "states": [
-        "default",
-        "folder",
-        "open-to-all",
-        "program",
-        "wrong-code"
-      ],
-      "height": 760,
-      "width": "container",
-      "apps": [
-        "any"
-      ]
-    }
-  ],
-  "created": "2026-12-28"
+    "api-explorers"
+   ],
+   "states": [
+    "default",
+    "folder",
+    "open-to-all",
+    "program",
+    "wrong-code"
+   ],
+   "height": 760,
+   "width": "container",
+   "apps": [
+    "any"
+   ]
+  }
+ ],
+ "created": "2026-12-28"
 }

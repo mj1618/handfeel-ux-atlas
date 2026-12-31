@@ -3,7 +3,7 @@
 
 Search whether you are listed already. Press “This is mine”, or add it, and prove it with a code.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/business-profiles.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/business-profiles.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Directories, map and review sites, marketplaces: every owner’s first visit.

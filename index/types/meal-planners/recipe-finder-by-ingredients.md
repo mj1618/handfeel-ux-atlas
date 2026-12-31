@@ -3,7 +3,7 @@
 
 Say what is in the fridge. Dishes you can cook now come first, then those missing one thing.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/meal-planners.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/meal-planners.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Cooking tonight without going to the shop, and sites with a hundred recipes or more.
@@ -85,3 +85,4 @@ The same order in one column. The field is large, labels are 40 px high.
 - [Meal plan made for you](https://mj1618.github.io/handfeel-ux-atlas/index/types/meal-planners/meal-plan-generator.md): Answer four short questions and get a week of dinners. Keep some, swap the rest.
 - [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md): Let someone type a few words and get to the right thing.
 - Alternative to [Meal planner with leftovers](https://mj1618.github.io/handfeel-ux-atlas/index/types/meal-planners/meal-planner-with-leftovers.md): Cook for more than one meal, and the rest takes the next free ones until its last day.
+- Alternative to [What is at home](https://mj1618.github.io/handfeel-ux-atlas/index/types/meal-planners/what-is-at-home.md): A list of the food in fridge, freezer and cupboard. What goes off first is on top, with dishes for it.

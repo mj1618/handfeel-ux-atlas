@@ -3,8 +3,8 @@
 
 Find the right thing among everything a search brought back.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-9 options, most useful first. Usefulness 80 of 100, which is how likely a normal product needs this. Also called: search results page, SERP, global search, site search, search page, results list, faceted search, federated search, universal search, enterprise search, no results page, search listing page, AI overview, two-pane search, near matches, partial matches, filter relaxation, search inside documents, full-text search.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: search-results-pages/public-register, search-results-pages/strength-of-each-match.
+11 options, most useful first. Usefulness 80 of 100, which is how likely a normal product needs this. Also called: search results page, SERP, global search, site search, search page, results list, faceted search, federated search, universal search, enterprise search, no results page, search listing page, AI overview, two-pane search, near matches, partial matches, filter relaxation, search inside documents, full-text search, public register search, company register, register lookup, licence check, license lookup, professional register, verify a professional, match quality, match strength, relevance score, search confidence label, weak matches.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If results are places, and near or far decides: **Results on a map** (`results-on-a-map`). One press on the map picks an area nobody has to name. Results without an address need a list of their own.
 - If people set several limits, such as price, size and date, and often only two or three results are left: **Near matches below exact results** (`near-matches-below-exact-results`). It shows what $20 more or one day longer would bring, before anything changes. A must have never moves.
 - If results are long texts, and people look for one sentence in them: **Matching passages inside each document** (`matching-passages-inside-documents`). The sentence stands on the results page, and a press opens the document there instead of on page 1.
+- If people check whether a person or firm is licensed, before they trust them: **Public register with status of each entry** (`public-register`). The status is in the row, similar names stand apart, and the search can be proved. Not tested yet.
+- If people type several words, and few results have them all: **Strength of each match** (`strength-of-each-match`). Each result says what it has and what it lacks, and weak ones stand apart. Not tested yet.
 
 ## Compare
 
@@ -32,6 +34,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Near matches below exact results | What fits, then what nearly fits | Set limits, loosen one by one | Facts in the row, then Next | One kind at a time, own limits | Groups below, limits in two columns | Large, one query per filter |
 | Matching passages inside each document | Sentences inside the best document | Three menus, one value each | Read the sentences, open none | Mixed, short records one row | Places as full-width rows | Large, text split by heading |
 | Results on a map | Where the results are | Press a pin, move or zoom | Open one, then Next four times | No address: kept off the map | Map or list, one button | Large, needs a map service |
+| Public register with status of each entry | Exact names with their status | Type the number instead | Status in the row, open none | One kind: entries | Status under the name | Medium, plus true data |
+| Strength of each match | Results that have every word | Strong only, one press | Words that fit are named | Mixed, kind named per row | Level above the title | Medium: levels need trying |
 
 ## Options
 
@@ -79,6 +83,16 @@ Each document lists the places where your words stand. Press one to open it ther
 
 List at the left, pins at the right; move the map and the list follows. Best for: Deliveries, homes, shops, venues and field visits, where near or far decides. Avoid when: Place is only one fact among many, or half of the results have no address. In the test: You point at a place and see who is there. For anything without an address it is in the way.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages/results-on-a-map.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/search-results-pages/previews/results-on-a-map.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/search-results-pages/previews/results-on-a-map-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/search-results-pages/results-on-a-map.html)
+
+### 10. Public register with status of each entry (`public-register`)
+
+Type a name or number. Exact entries come first with valid, limited or ended, and similar names stand apart. Best for: Registers of licences, professions, companies and charities, where people check somebody before they trust them. Avoid when: Results are not people or firms with a status, or people browse rather than check.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages/public-register.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/search-results-pages/previews/public-register.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/search-results-pages/previews/public-register-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/search-results-pages/public-register.html)
+
+### 11. Strength of each match (`strength-of-each-match`)
+
+Each result says strong, partly or weak, and which words it has. Weak ones stand apart below. Best for: Searches with several words where few results have them all: documents, parts, candidates, cases. Avoid when: Short searches, where every result has the word, or records found by number.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages/strength-of-each-match.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/search-results-pages/previews/strength-of-each-match.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/search-results-pages/previews/strength-of-each-match-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/search-results-pages/strength-of-each-match.html)
 
 ## Pitfalls
 
@@ -134,6 +148,6 @@ Goals:
 
 ## Often used with it
 
-[Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Pagination and loading more](https://mj1618.github.io/handfeel-ux-atlas/index/types/pagination.md), [Empty states](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md), [Loading states](https://mj1618.github.io/handfeel-ux-atlas/index/types/loading.md), [Launchers and command menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md), [Text styles and lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles.md), [Sorting a list](https://mj1618.github.io/handfeel-ux-atlas/index/types/sorting.md), [Product lists and shop filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md), [Saved views and columns](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views.md), [Article cards, lists and related articles](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-cards.md), [Directory pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages.md)
+[Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Pagination and loading more](https://mj1618.github.io/handfeel-ux-atlas/index/types/pagination.md), [Empty states](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md), [Loading states](https://mj1618.github.io/handfeel-ux-atlas/index/types/loading.md), [Launchers and command menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md), [ID, tax, PIN, expiry date and number plate fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields.md), [Text styles and lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles.md), [Sorting a list](https://mj1618.github.io/handfeel-ux-atlas/index/types/sorting.md), [Product lists and shop filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md), [Saved views and columns](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views.md), [Article cards, lists and related articles](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-cards.md), [Directory pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=search-results-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages.json

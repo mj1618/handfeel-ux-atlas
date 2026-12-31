@@ -3,7 +3,7 @@
 
 Turn through pictures and open sections inside the email, without leaving it.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One product or guide with several pictures and many small questions, sent to people who mostly read on phones or in Apple Mail.

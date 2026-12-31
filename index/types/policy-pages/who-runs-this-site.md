@@ -3,7 +3,7 @@
 
 Legal name, address, register and tax numbers in rows, each with a copy button.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every business website, above all in countries that ask for a legal notice, and customers who fill in a supplier form.

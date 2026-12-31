@@ -3,7 +3,7 @@
 
 Type a short code such as ;pay and the whole text takes its place.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-snippets.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-snippets.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who write the same sentences many times a day, in any field of a product
@@ -78,3 +78,4 @@ The list sits above the keyboard at the cursor, rows 40 px high. The shortcuts s
 
 - [Saved replies](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/ready-texts.md) in Message composers: Type / to put in a ready answer, with the name, order and date already filled in.
 - [Slash menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/slash-menu.md) in Launchers and command menus: Type / while writing to insert a heading, a fact or saved text.
+- Alternative to [Snippet library with gaps to fill](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-snippets/library-with-gaps.md): Find a ready text or code, put it in, and Tab from gap to gap. The same gap fills in everywhere.

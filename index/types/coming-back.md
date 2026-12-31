@@ -4,7 +4,7 @@
 Pick up where you were, or start again without fuss.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 36 of 100, which is how likely a normal product needs this. Also called: returning user, welcome back, win-back screen, what you missed, while you were away, reactivation, reactivate account, restore account, undo account deletion, cancel account deletion, paused account, expired plan, skip onboarding, skip button, not now, do it later, resume onboarding.
+8 options, most useful first. Usefulness 36 of 100, which is how likely a normal product needs this. Also called: returning user, welcome back, win-back screen, what you missed, while you were away, reactivation, reactivate account, restore account, undo account deletion, cancel account deletion, paused account, expired plan, skip onboarding, skip button, not now, do it later, resume onboarding, inactive account, inactive account warning, inactivity notice, account expiry, account will be deleted, use it or lose it, dormant account, keep my account.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If signing in no longer works, or somebody else closed it: **Restore request to support** (`restore-request`). A person has to check who asks, so say what is needed and by when they answer.
 - If setup asks for things people may not have at hand: **Skip button on each step** (`skip-each-step`). They fill in what they know and see what each gap means.
 - If the product can be used with nothing set up: **Skip all, find it in Help** (`skip-all-help-menu`). One press gets people in. Setup waits in Help and is asked for when it matters.
+- If accounts lie unused for years and you want to delete them: **Account closing for inactivity notice** (`closing-soon-for-lack-of-use`). It reaches people who are away, a month before, and one press keeps everything.
 
 ## Compare
 
@@ -27,6 +28,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Skip all, find it in Help | First run, once | Can I look around first? | Setup, in the Help menu | Skip, look around first | Medium: ask when needed |
 | Read-only account | After the plan ended | Is my data still there? | All of it, for six months | Download everything | High: lock every change |
 | Restore at sign-in | Signing in while deletion waits | Do I want it back? | All of it, for 14 days | Delete it as planned | Low |
+| Account closing for inactivity notice | 30 days before deletion, by email | Do I still want this account? | All of it, if you ask | Do nothing, or download first | Medium: nightly job, three emails |
 | Restore request to support | Sign-in no longer works | Who can bring it back? | Whatever is not deleted yet | A clear no, with a reason | Low, but people answer |
 
 ## Options
@@ -61,7 +63,12 @@ The plan has ended, but everything can still be read and downloaded. Only change
 Sign in while deletion is still waiting, and one press keeps the account. Best for: Every product where people can close or pause their own account. Avoid when: The law or the person wants deletion at once, or the account belongs to a company.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/coming-back/restore-at-sign-in.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/coming-back/previews/restore-at-sign-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/coming-back/previews/restore-at-sign-in-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/coming-back/restore-at-sign-in.html)
 
-### 7. Restore request to support (`restore-request`)
+### 7. Account closing for inactivity notice (`closing-soon-for-lack-of-use`)
+
+An email says which unused account is deleted, on which day and what is lost. One button keeps it. Best for: Free accounts and stores that cost you money or hold personal data, and that nobody has opened for a year or more. Avoid when: The account is paid for, holds money or records the law makes you keep, or you cannot be sure that the address still works.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/coming-back/closing-soon-for-lack-of-use.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/coming-back/previews/closing-soon-for-lack-of-use.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/coming-back/previews/closing-soon-for-lack-of-use-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/coming-back/closing-soon-for-lack-of-use.html)
+
+### 8. Restore request to support (`restore-request`)
 
 A short form asks support to bring an account back, and shows where the request stands. Best for: Accounts closed long ago, closed by somebody else, or whose email no longer exists. Avoid when: The person can still sign in. Let them do it themselves.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/coming-back/restore-request.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/coming-back/previews/restore-request.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/coming-back/previews/restore-request-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/coming-back/restore-request.html)
@@ -78,9 +85,10 @@ A short form asks support to bring an account back, and shows where the request 
 - Skip in pale small text, or a skip that asks "are you sure?".
 - Skipped steps that come back at every visit. Keep them in one place, and ask again only where they are needed.
 - A request for support without a day by which somebody answers.
+- A warning about an account that does not say which one. People have several and take it for a trick.
 
 ## Often used with it
 
-[App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md), [Joining and moving accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-changes.md), [Help desk pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen.md), [Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Setup checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md), [First-run questions and templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md), [Subscription changes: pause, renew, restore, refund](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscription-changes.md), [Digests and briefings](https://mj1618.github.io/handfeel-ux-atlas/index/types/digests.md), [Need help blocks and help menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-blocks.md)
+[App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md), [Joining and moving accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-changes.md), [Help desk pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen.md), [Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Setup checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md), [First-run questions and templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md), [Subscription changes: pause, renew, restore, refund](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscription-changes.md), [Digests and briefings](https://mj1618.github.io/handfeel-ux-atlas/index/types/digests.md), [Need help blocks and help menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-blocks.md), [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md), [Storage, backups and deletion](https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=coming-back. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/coming-back.json

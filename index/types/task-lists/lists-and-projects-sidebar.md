@@ -3,7 +3,7 @@
 
 All your lists down the side with open counts: Today on top, then folders and projects with a colour.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Task tools and team tools where people have five to fifty lists, projects or customers.

@@ -2,8 +2,8 @@
  "id": "domain-settings",
  "name": "Domain and network settings",
  "section": "settings",
- "job": "Find a domain name, point it at the right place, and keep strangers out.",
- "summary": "Find and buy a domain, DNS records as a table, by service or as text, and an IP allow list.",
+ "job": "Find a domain name, point it at the right place, keep its certificates valid and strangers out.",
+ "summary": "Buy a domain, DNS records as a table, by service or as text, certificates, and an IP allow list.",
  "usefulness": 37,
  "aka": [
   "DNS records editor",
@@ -32,14 +32,24 @@
   "domain availability",
   "whois",
   "domain name generator",
-  "bulk domain search"
+  "bulk domain search",
+  "SSL certificates",
+  "TLS certificates",
+  "certificate expiry",
+  "certificate renewal",
+  "SSL status",
+  "HTTPS certificate",
+  "certificate manager",
+  "AutoSSL"
  ],
  "tags": [
   "dns",
   "domain",
   "network",
   "security",
-  "admin"
+  "admin",
+  "ssl",
+  "certificates"
  ],
  "decide": [
   {
@@ -71,6 +81,11 @@
    "if": "Many people work from home or travel, and nobody knows all their networks",
    "use": "allow-list-report-only",
    "because": "A week of watching shows who would be blocked, before anybody is."
+  },
+  {
+   "if": "Certificates must not run out, and some addresses are run by others",
+   "use": "certificates-by-days-left",
+   "because": "Days left sort themselves, and a failed renewal says why and offers the repair."
   }
  ],
  "compare": {
@@ -123,6 +138,13 @@
     "Up to 500 names checked",
     "Shows later years’ prices",
     "High: needs a registrar"
+   ],
+   "certificates-by-days-left": [
+    "An address and its certificate",
+    "Nothing, reasons are plain",
+    "One after another",
+    "Warns before the end",
+    "High: daily checks, clear reasons"
    ]
   }
  },
@@ -134,7 +156,8 @@
   "Allow list for each role or for administrators only",
   "Import from a spreadsheet for long lists of networks",
   "Endings by trade: food, health, technology",
-  "Offer the .com and the country ending together when both are free"
+  "Offer the .com and the country ending together when both are free",
+  "Days left as a number, a bar or a date"
  ],
  "pitfalls": [
   "People paste the full name (shop.yourdomain) and get shop.yourdomain.yourdomain. Accept both and remove the domain.",
@@ -148,7 +171,8 @@
   "Integrations and scripts are forgotten in an allow list. They sign in too.",
   "Showing only the first year’s price. The second one can be many times higher.",
   "Extras ticked in the basket: privacy, email, protection. Leave them out or give privacy for free.",
-  "“Not available” and nothing else. Offer other endings and names at once."
+  "“Not available” and nothing else. Offer other endings and names at once.",
+  "Counting on renewal by itself. It fails without a word when a DNS record or the address has changed."
  ],
  "usedIn": [
   "settings-pages",
@@ -264,6 +288,30 @@
    "url": "https://www.auda.org.au/au-domain-names/the-different-au-domain-names/com-au-domain-names",
    "publisher": "auDA",
    "howUsed": "Who may have a .com.au: a business number, company number or trade mark",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "SSL/TLS Status",
+   "url": "https://docs.cpanel.net/cpanel/security/ssl-tls-status/",
+   "publisher": "cPanel",
+   "howUsed": "One row per domain with its certificate, the last run of the renewal and its error. Basis for the list.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Troubleshoot managed certificate renewal",
+   "url": "https://docs.aws.amazon.com/acm/latest/userguide/troubleshooting-renewal.html",
+   "publisher": "AWS",
+   "howUsed": "Renewal by itself before the end, and why it fails. Basis for the reasons.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Troubleshooting Universal SSL",
+   "url": "https://developers.cloudflare.com/ssl/edge-certificates/universal-ssl/troubleshooting/",
+   "publisher": "Cloudflare",
+   "howUsed": "Names the step where making a certificate stopped, and what to change in DNS.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -507,7 +555,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "domain-settings/certificates-by-days-left",
+     "as": "alternative"
+    }
+   ],
    "path": "web/settings/domain-settings/dns-records-table.html",
    "preview": "web/settings/domain-settings/previews/dns-records-table.jpg",
    "previewSize": [
@@ -734,6 +787,10 @@
     {
      "ref": "domain-settings/find-a-domain-name",
      "as": "alternative"
+    },
+    {
+     "ref": "domain-settings/certificates-by-days-left",
+     "as": "alternative"
     }
    ],
    "path": "web/settings/domain-settings/dns-by-service.html",
@@ -743,6 +800,119 @@
     720
    ],
    "previewPhone": "web/settings/domain-settings/previews/dns-by-service-phone.jpg"
+  },
+  {
+   "id": "certificates-by-days-left",
+   "name": "Certificates by days left (SSL expiry list)",
+   "usefulness": 34,
+   "idea": "Every address with the days its certificate has left. What failed to renew stands on top, with the reason.",
+   "bestFor": "Anybody with more than two or three addresses, some of them run by other services.",
+   "avoidWhen": "One address whose certificate the host renews without you ever seeing it.",
+   "tradeoffs": {
+    "gains": [
+     "Nobody finds out from a browser warning",
+     "The reason and its repair stand in the same row",
+     "Those made by hand are not forgotten"
+    ],
+    "costs": [
+     "Has to look at every address each day, also at other hosts",
+     "Reasons have to be translated from error codes"
+    ]
+   },
+   "seenIn": [
+    "cPanel",
+    "AWS Certificate Manager",
+    "Cloudflare"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title with the number that could not be renewed, and a line with the next end",
+     "Need you: failed first, then those made by hand. Days left large with a small bar, address, reason, and the button that repairs it",
+     "Renew by themselves: the same rows, quiet, with the day of the next renewal",
+     "Press an address: who made it, valid from and to, what it covers, tries",
+     "A switch for the email when a renewal fails"
+    ],
+    "flow": [
+     "Open: the title says if anything needs you",
+     "Read the reason in the row and press its repair: Allow it and renew, Try again, Remove the address",
+     "It renews at once. The row moves down to the quiet ones with 90 days",
+     "Made by hand: choose to let it renew by itself from now on, or upload a new one"
+    ],
+    "behaviour": [
+     "Sorted by days left within each group. Failed always stands above by hand",
+     "It renews 30 days before the end, and tries once a day until it works",
+     "The bar is full at the whole length of the certificate",
+     "A reason names the cause and the place: “A CAA record forbids it. Your DNS allows only certs.example”",
+     "The button does the repair and the renewal in one press",
+     "Removing an address takes its DNS record with it, and can be undone for 10 seconds",
+     "Ended ones say Ended and since when, and what visitors see",
+     "Emails go out at once, and 14, 7 and 1 day before the end"
+    ],
+    "states": [
+     "default: two failed, one by hand, four quiet",
+     "details: one address open",
+     "trying: a repair is running",
+     "by-hand: renew by itself, or upload",
+     "ended: visitors see a warning",
+     "all-renew: nothing needs you"
+    ],
+    "keyboard": [
+     "Enter on an address: open or close its details",
+     "Tab: from row to row and to the repair"
+    ],
+    "phone": "The days stay at the left of each row, the repair buttons go under the reason at full width.",
+    "a11y": [
+     "Days are text, the bar is hidden",
+     "The address is a button with aria-expanded",
+     "A finished repair is read out, and the focus stays on that address"
+    ],
+    "copy": [
+     "“The address does not answer”, not “DCV failed”",
+     "“4 days left”, and the date in the details",
+     "“Renew by themselves”, not “Auto-renew enabled”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "A notice when a renewal fails, with the reason and the repair"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "A table of address, days and reason, failed first"
+    }
+   ],
+   "alternatives": [
+    "dns-by-service",
+    "dns-records-table",
+    "connect-and-verify"
+   ],
+   "states": [
+    "default",
+    "details",
+    "trying",
+    "by-hand",
+    "ended",
+    "all-renew"
+   ],
+   "height": 760,
+   "width": "full",
+   "apps": [
+    "any",
+    "commerce",
+    "content"
+   ],
+   "linkedFrom": [],
+   "path": "web/settings/domain-settings/certificates-by-days-left.html",
+   "preview": "web/settings/domain-settings/previews/certificates-by-days-left.jpg",
+   "previewSize": [
+    1200,
+    760
+   ],
+   "previewPhone": "web/settings/domain-settings/previews/certificates-by-days-left-phone.jpg"
   },
   {
    "id": "allow-list-report-only",

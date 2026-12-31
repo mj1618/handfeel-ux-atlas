@@ -81,6 +81,7 @@ The card is the screen, without a frame. Show answer and the three ratings are a
 - voice: Asks, waits, says the answer, then “Did you know it?” Good on a walk.
 - eink: A card on a quiet screen that keeps its picture, with two side buttons.
 - print: Cards to cut out, question in front, answer on the back.
+- Equivalent to [Flashcards from your notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-builders/cards-from-notes.md) in Quiz builders and training lists: Cards with a front and a back: type them in rows, paste a list, or mark the answers in a text.
 
 ## Also consider
 

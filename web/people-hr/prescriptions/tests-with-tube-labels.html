@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab tests with samples and labels</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 64px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.warnline { display: flex; gap: 6px; margin: 4px 0 0; color: var(--bad); font-weight: var(--fw-medium); } .warnline .ui-icon { flex: none; margin-top: 1px; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 64px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-8) var(--sp-12); align-items: start; } .two > * { min-width: 0; }
+.pick { display: grid; gap: var(--sp-5); } .pick .ui-segment { justify-self: start; } .sets { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-2); }
+.tests { list-style: none; margin: var(--sp-2) 0 0; padding: 0; border-top: 1px solid var(--line-press); } .tests li { border-bottom: 1px solid var(--line); } .tests label { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 0 var(--sp-3); align-items: center; min-height: 44px; padding: 6px 4px; line-height: 20px; cursor: pointer; } .tests label:hover { background: var(--wash-1); } .tests small { font-size: var(--fs-13); color: var(--text-muted); display: inline-flex; align-items: center; gap: 6px; }
+.cap { flex: none; width: 12px; height: 12px; border-radius: 3px; background: var(--cap); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--text) 30%, transparent); }
+.k-blue { --cap: oklch(.78 .09 235); } .k-gold { --cap: oklch(.8 .14 85); } .k-green { --cap: oklch(.68 .13 150); } .k-lavender { --cap: oklch(.7 .12 300); } .k-pink { --cap: oklch(.8 .1 355); } .k-grey { --cap: oklch(.65 .01 250); }
+.box { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: var(--sp-5); display: grid; gap: var(--sp-4); }
+.tubes { list-style: none; margin: 0; padding: 0; display: grid; } .tubes li { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: var(--sp-4); align-items: center; padding: 12px 0; border-top: 1px solid var(--line); line-height: 20px; } .tubes b { font-weight: var(--fw-medium); } .tubes small { display: block; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); }
+.tube { width: 22px; height: 60px; } .tube .glass { fill: var(--surface); stroke: var(--line-field); } .tube .fill { fill: color-mix(in oklab, var(--bad) 55%, var(--surface)); } .tube .top { fill: var(--cap); stroke: color-mix(in oklab, var(--text) 40%, transparent); }
+.lab { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--sp-3); padding: 10px 12px; border: 1px solid var(--line-field); border-radius: 4px; background: var(--surface); font-size: var(--fs-13); line-height: 18px; } .lab b { font-size: var(--fs-14); } .lab svg { width: 92px; height: 34px; fill: var(--text); align-self: center; } .lab span { min-width: 0; }
+.labels { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-3); } .labels li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: var(--sp-3); align-items: center; } .labels .ui-choice { grid-column: 2; margin-top: -4px; }
+.who { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--sp-2) var(--sp-4); margin-top: var(--sp-2) !important; } .bed { max-width: 640px; display: grid; gap: var(--sp-5); } .band { display: flex; gap: var(--sp-3); align-items: center; padding: var(--sp-4); border: 1px dashed var(--line-field); border-radius: var(--r-lg); line-height: 20px; } .band .ui-btn { margin-left: auto; flex: none; }
+.next { display: grid; gap: 0; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .next li { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: 44px; border-bottom: 1px solid var(--line); } .sum { display: flex; flex-wrap: wrap; gap: 4px var(--sp-4); }
+#jump { display: none; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } #jump:not([hidden]) { display: flex; position: sticky; bottom: 12px; z-index: 2; justify-content: space-between; box-shadow: var(--shadow); } .pick .ui-segment { width: 100%; } .pick .ui-segment button { flex: 1; } }
+@media (max-width: 640px) { .box { padding: var(--sp-4); } .band { flex-wrap: wrap; } .band .ui-btn { width: 100%; } .lab { grid-template-columns: minmax(0, 1fr); } .tests small span:last-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="order">
+  <header class="ui-spread" style="align-items:flex-start"><div><h1 class="h1" tabindex="-1" id="h"></h1><p class="p" id="h2"></p></div><span class="ui-segment" role="group" aria-label="For whom" id="mode"><button type="button" data-value="one" aria-pressed="true">One patient</button><button type="button" data-value="many" aria-pressed="false">Several patients</button></span></header>
+  <div class="two">
+    <section class="pick" aria-label="Choose tests">
+      <div id="whobox" hidden><h2 class="h2">Patients</h2><ul class="who" id="who"></ul></div>
+      <div><h2 class="h2">Usual sets</h2><div class="sets" id="sets"></div></div>
+      <div><h2 class="h2">Tests</h2><ul class="tests" id="tests"></ul></div>
+      <div class="ui-field"><span class="ui-label" id="ul">How soon</span><span class="ui-segment" role="group" aria-labelledby="ul" id="soon"><button type="button" data-value="Routine" aria-pressed="true">Routine</button><button type="button" data-value="Today" aria-pressed="false">Today</button><button type="button" data-value="Urgent" aria-pressed="false">Urgent</button></span><p class="ui-help" id="soon-h"></p></div>
+      <button type="button" class="ui-btn ui-btn--lg ui-btn--block" id="jump"><span></span><i data-ui-icon="arrow-down"></i></button>
+    </section>
+    <section class="box" aria-labelledby="bh"><div><h2 class="h2" id="bh" tabindex="-1" aria-live="polite"></h2><p class="quiet" id="bs"></p></div><ol class="tubes" id="tubes"></ol><button type="button" class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="go"></button></section>
+  </div>
+</main>
+<main class="wrap" id="bed" hidden><div class="bed" id="bedin"></div></main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example data, not medical advice. Your own laboratory says which tube a test needs.</footer>
+<script>
+/* ---- this option ---- */
+const $ = (id) => document.getElementById(id), e = ui.escape, icon = ui.icon, S = ui.state, many = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+/* tube, in the order they are drawn, and what goes in: from the order of draw of a public laboratory service, see the sources of this page */
+const TUBE = [['blue', 'Blue', 'Fill to the line'], ['gold', 'Gold', ''], ['green', 'Green', 'To the lab within 4 hours'], ['lavender', 'Lavender', ''], ['pink', 'Pink', 'Sign this label by hand'], ['grey', 'Grey', '']];
+const T = [['fbc', 'Blood count', 'lavender'], ['hba1c', 'Long-term sugar (HbA1c)', 'lavender'], ['group', 'Blood group and antibodies', 'pink'], ['kidney', 'Kidney function', 'green'], ['liver', 'Liver function', 'green'], ['crp', 'Inflammation (CRP)', 'green'], ['thyroid', 'Thyroid hormones', 'gold'], ['hepb', 'Hepatitis B', 'gold'], ['clot', 'Clotting (INR)', 'blue'], ['glucose', 'Blood sugar', 'grey']].map(([id, n, k]) => ({ id, n, k }));
+const SETS = [['Pregnancy, week 20', ['fbc', 'group', 'thyroid']], ['Before an operation', ['fbc', 'group', 'kidney', 'clot']], ['Yearly check', ['fbc', 'hba1c', 'kidney', 'liver']]];
+const PEOPLE = [['Priya Raghunathan', '14 May 1992', 'Bed 4', '20 418 773'], ['Owen Fairley', '2 March 1951', 'Bed 5', '20 418 102'], ['Margaret Okonkwo-Hughes', '19 July 1947', 'Bed 6', '20 417 960'], ['Tomasz Wieczorek', '30 October 1968', 'Bed 7', '20 418 344'], ['Hana Suzuki', '8 January 1980', 'Bed 9', '20 418 590'], ['Peter Vanderlinden', '25 June 1959', 'Bed 11', '20 417 215']];
+let on = new Set(S === 'nothing-chosen' ? [] : ['fbc', 'group', 'thyroid', 'hba1c']), soon = 'Routine', mode = S === 'whole-ward' ? 'many' : 'one', who = new Set(S === 'whole-ward' ? [0, 1, 2, 3, 5] : [0]), at = 0, scanned = false, printed = false, stuck = new Set();
+if (S === 'whole-ward') on = new Set(['fbc', 'kidney', 'crp']);
+const need = () => TUBE.map(([k, n, tip]) => ({ k, n, tip, t: T.filter((x) => x.k === k && on.has(x.id)) })).filter((x) => x.t.length), beds = () => [...who].sort((a, b) => a - b);
+const pic = (k) => `<svg class="tube k-${k}" viewBox="0 0 22 60" aria-hidden="true"><path class="glass" d="M4.5 14v36a6.5 6.5 0 0 0 13 0V14z"/><path class="fill" d="M5 30v20a6 6 0 0 0 12 0V30z"/><rect class="top" x="2.5" y="2" width="17" height="14" rx="2.5"/></svg>`;
+const bars = (s) => { let x = 0, d = ''; for (const c of s.replace(/\s/g, '').repeat(2)) { const w = 1 + (+c % 3); d += `M${x} 0h${w}v34h-${w}z`; x += w + 1 + (+c % 2); } return `<svg viewBox="0 0 ${x} 34" preserveAspectRatio="none" aria-hidden="true"><path d="${d}"/></svg>`; };
+$('tests').innerHTML = T.map((t) => `<li><label><input class="ui-check" type="checkbox" data-t="${t.id}"><span>${t.n}</span><small><i class="cap k-${t.k}"></i><span>${TUBE.find((x) => x[0] === t.k)[1]}</span></small></label></li>`).join('');
+$('sets').innerHTML = SETS.map(([n], i) => `<button type="button" class="ui-btn ui-btn--toggle" data-set="${i}">${n}</button>`).join('');
+$('who').innerHTML = PEOPLE.map((p, i) => `<li><label class="ui-choice"><input class="ui-check" type="checkbox" data-p="${i}"><span class="ui-choice__text"><span>${p[0]}</span><span class="ui-small ui-muted">${p[2]}</span></span></label></li>`).join('');
+function draw() {
+  const N = need(), P = mode === 'many' ? who.size : 1, n = N.length * P;
+  $('h').textContent = mode === 'one' ? 'Lab tests for Priya Raghunathan' : 'The same lab tests for several patients'; $('h2').textContent = mode === 'one' ? 'Born 14 May 1992, 20 weeks pregnant' : 'Ward 3, morning round'; $('whobox').hidden = mode === 'one';
+  document.querySelectorAll('#mode button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === mode)); document.querySelectorAll('#soon button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === soon));
+  document.querySelectorAll('[data-t]').forEach((c) => { c.checked = on.has(c.dataset.t); }); document.querySelectorAll('[data-p]').forEach((c) => { c.checked = who.has(+c.dataset.p); });
+  document.querySelectorAll('[data-set]').forEach((b) => b.setAttribute('aria-pressed', SETS[b.dataset.set][1].every((x) => on.has(x))));
+  $('soon-h').textContent = { Routine: 'Goes with the next collection, at 2 pm.', Today: 'Results today, if the tubes are there by noon.', Urgent: 'Carry the tubes to the lab yourself. Say who to phone with the result.' }[soon];
+  $('bh').textContent = !N.length ? 'No tubes yet' : mode === 'one' ? `${many(N.length, 'tube')} to draw, in this order` : `${many(N.length, 'tube')} each, ${n} in all`;
+  $('bs').textContent = !N.length ? 'Choose a usual set or single tests. The tubes add up here.' : mode === 'many' ? `${many(P, 'patient')}, ${many(on.size, 'test')} each` : `For ${many(on.size, 'test')}. Tests that share a tube share its label.`;
+  $('tubes').innerHTML = N.map((x) => `<li>${pic(x.k)}<span><b>${x.n}</b><small>${x.t.map((t) => t.n).join(', ')}</small></span><small style="text-align:right">${x.tip}</small></li>`).join('');
+  $('go').hidden = !N.length; $('go').disabled = !P; $('go').textContent = !P ? 'Choose a patient' : mode === 'one' ? 'Order, and go to the bedside' : `Order for ${many(P, 'patient')}`; $('jump').hidden = !N.length; $('jump').firstElementChild.textContent = N.length ? `${many(n, 'tube')}` : '';
+}
+function bed(focus) { // one patient at a time: scan, print, stick, send
+  const L = mode === 'one' ? [0] : beds(), p = PEOPLE[L[at]], N = need(), all = N.every((x) => stuck.has(x.k)); $('order').hidden = true; $('bed').hidden = false;
+  if (!p) { $('bedin').innerHTML = `<h1 class="h1" tabindex="-1" id="bt">${many(N.length * L.length, 'tube')} on the way to the lab</h1><p class="p">${soon === 'Urgent' ? 'Marked as urgent. The lab phones you with the result.' : soon === 'Today' ? 'Results come today.' : 'They go with the collection at 2 pm. Results come tomorrow.'}</p><ul class="next">${L.map((i) => `<li><span>${PEOPLE[i][0]}</span><span class="ui-status ui-status--done">${many(N.length, 'tube')}, drawn 10:12 am by RD</span></li>`).join('')}</ul><div><button type="button" class="ui-btn" data-do="new">Order for somebody else</button></div>`; }
+  else $('bedin').innerHTML = `<div>${L.length > 1 ? `<p class="quiet">Patient ${at + 1} of ${L.length}</p>` : ''}<h1 class="h1" tabindex="-1" id="bt">${e(p[0])}, ${p[2]}</h1><p class="p">Born ${p[1]}. ${soon === 'Urgent' ? '<b>Urgent.</b> ' : ''}${many(N.length, 'tube')}</p></div>
+    ${!scanned ? `<div class="band">${icon('barcode')}<span><b>Scan the wristband</b><br><span class="ui-muted">Labels print only for the person in front of you</span></span><button type="button" class="ui-btn ui-btn--primary" data-do="scan">Scan wristband</button></div><ol class="tubes">${N.map((x) => `<li>${pic(x.k)}<span><b>${x.n}</b><small>${x.t.map((t) => t.n).join(', ')}</small></span><small>${x.tip}</small></li>`).join('')}</ol><div><button type="button" class="ui-btn ui-btn--ghost" data-do="noscan">The wristband cannot be read</button></div>`
+      : !printed ? `<p class="warnline" style="color:var(--good)">${icon('check-circle')}<span>This is ${e(p[0])}</span></p><ol class="tubes">${N.map((x) => `<li>${pic(x.k)}<span><b>${x.n}</b><small>${x.t.map((t) => t.n).join(', ')}</small></span><small>${x.tip}</small></li>`).join('')}</ol><div class="acts"><button type="button" class="ui-btn ui-btn--primary ui-btn--lg" data-do="print">${icon('printer')}Print ${many(N.length, 'label')}</button></div><p class="quiet">On the printer at this bed. Draw first, stick the labels here, never at the desk.</p>`
+        : `<div class="ui-spread"><h2 class="h2" id="lt" tabindex="-1">Stick each label on its tube</h2><button type="button" class="ui-btn ui-btn--sm" data-do="reprint">${icon('printer')}Print again</button></div><ul class="labels">${N.map((x) => `<li>${pic(x.k)}<div class="lab"><span><b>${e(p[0])}</b><br>Born ${p[1]}<br>${p[3]}</span>${bars(p[3])}<span style="grid-column:1/-1"><b>${x.n}</b>: ${x.t.map((t) => t.n).join(', ')}<br>28 Dec 2026, 10:12 am, RD${soon === 'Routine' ? '' : `, ${soon.toLowerCase()}`}${x.k === 'pink' ? '<br>Signed: ______________' : ''}</span></div><label class="ui-choice"><input class="ui-check" type="checkbox" data-st="${x.k}" ${stuck.has(x.k) ? 'checked' : ''}><span>${x.k === 'pink' ? 'On the pink tube, and signed' : `On the ${x.n.toLowerCase()} tube`}</span></label></li>`).join('')}</ul><div class="acts"><button type="button" class="ui-btn ui-btn--primary ui-btn--lg" data-do="send" ${all ? '' : 'disabled'}>${L[at + 1] === undefined ? 'Send to the lab' : `Done, next is ${e(PEOPLE[L[at + 1]][0].split(' ')[0])}`}</button></div>`}
+    <div><button type="button" class="ui-btn ui-btn--ghost" data-do="order">${icon('arrow-left')}Back to the tests</button></div>`;
+  if (focus) $(focus)?.focus({ preventScroll: focus === 'bt' });
+}
+$('order').addEventListener('change', (ev) => { const d = ev.target.dataset; if (d.t) ev.target.checked ? on.add(d.t) : on.delete(d.t); if (d.p) ev.target.checked ? who.add(+d.p) : who.delete(+d.p); draw(); });
+$('mode').addEventListener('ui:change', (ev) => { mode = ev.detail.value; if (mode === 'many' && who.size < 2) who = new Set([0, 1, 2]); draw(); }); $('soon').addEventListener('ui:change', (ev) => { soon = ev.detail.value; draw(); });
+$('bed').addEventListener('change', (ev) => { const k = ev.target.dataset.st; if (!k) return; ev.target.checked ? stuck.add(k) : stuck.delete(k); document.querySelector('[data-do="send"]').disabled = !need().every((x) => stuck.has(x.k)); });
+document.addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (!b) return; const d = b.dataset.do;
+  if (b.dataset.set) { const s = SETS[b.dataset.set][1], full = s.every((x) => on.has(x)); s.forEach((x) => full ? on.delete(x) : on.add(x)); draw(); }
+  if (b.id === 'go') { at = 0; scanned = printed = false; stuck.clear(); bed('bt'); scrollTo(0, 0); ui.settle($('bed')); }
+  if (b.id === 'jump') { $('bh').scrollIntoView({ block: 'start' }); $('bh').focus({ preventScroll: true }); }
+  if (d === 'scan') { scanned = true; bed('bt'); ui.say('Wristband matches'); }
+  if (d === 'noscan') ui.toast('Ask for name and date of birth, then type the number on the wristband.', { ms: 9000 });
+  if (d === 'print') { printed = true; bed('lt'); ui.settle($('bedin')); ui.say('Labels printed'); } if (d === 'reprint') ui.toast('The same labels are printed again. Throw the first ones away.');
+  if (d === 'send') { at++; scanned = printed = false; stuck.clear(); bed('bt'); scrollTo(0, 0); ui.settle($('bedin')); }
+  if (d === 'order') { $('bed').hidden = true; $('order').hidden = false; draw(); $('go').focus(); }
+  if (d === 'new') { on.clear(); at = 0; $('bed').hidden = true; $('order').hidden = false; draw(); $('h').focus(); } });
+draw();
+if (['at-the-bedside', 'labels-printed', 'sent'].includes(S)) { scanned = printed = S === 'labels-printed'; if (S === 'sent') at = 1; bed(); }
+</script>
+</body>
+</html>

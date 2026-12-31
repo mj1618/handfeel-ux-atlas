@@ -3,7 +3,7 @@
 
 Everybody is asked at once and answers in any order. It goes on when enough of them said yes.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Checks that do not depend on each other: budget, safety, legal and finance each look at their own part.
@@ -90,6 +90,6 @@ The columns become rows under each other. Yours is the first, with large buttons
 - [Polls and date polls](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls.md): Ask a group one question, or find a time, and see what most of them want.
 - [Approval chain tracker](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/who-has-it-now.md) in Progress and status trackers: The steps are people: who said yes, whose turn it is and how long they have had it.
 - [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/yes-no-or-ask.md): One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
+- Alternative to [Set up the rounds of review](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/set-up-the-rounds.md): Build the rounds yourself: each has its own people, and a yes or no, a score form, or no review at all.
 - Alternative to [Payment file with two approvals (bulk upload)](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/payment-file-two-approve.md) in Bills, receipts and expense claims: Drop a file with many payments, settle the lines with errors, and two people release it.
 - Alternative to [Go or no-go checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/release-planning/go-no-go-checklist.md) in Release planning: Every check has an owner and a yes or no. The release button works when all say yes.
-- Alternative to [Approval by a second admin](https://mj1618.github.io/handfeel-ux-atlas/index/types/setting-changes/second-admin-approval.md) in Changes to important settings: You ask, another admin sees old and new value and says yes. Until then nothing changes.

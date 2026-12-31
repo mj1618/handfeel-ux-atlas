@@ -3,7 +3,7 @@
 
 Pages by visits on the left. On the right, one page with its search result and what to fix.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/seo-tools.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/seo-tools.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Writers and shop staff who mend titles, descriptions and pictures.
@@ -77,3 +77,4 @@ The list first. A page opens on top of it with All pages to go back.
 - [Site audit report](https://mj1618.github.io/handfeel-ux-atlas/index/types/seo-tools/site-audit-report.md): One score for the whole site, then the faults in order of how many points each fix brings.
 - [Search and share preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings/search-and-share-preview.md) in Website settings and menus: Title, description and picture at the left. The search result and share cards at the right.
 - [SEO table of all pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings/seo-table-all-pages.md) in Website settings and menus: Every page with its title and description in one table. Filter what is missing, type, press Enter.
+- Alternative to [Page speed report (Core Web Vitals)](https://mj1618.github.io/handfeel-ux-atlas/index/types/seo-tools/page-speed-report.md): Three speed goals on coloured scales, the loading as a row of pictures, and fixes by seconds won.

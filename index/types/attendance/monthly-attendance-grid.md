@@ -3,7 +3,7 @@
 
 People down the side, days across; only late, sick, leave and missing days carry a letter.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/attendance.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/attendance.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Office and payroll staff who close the month for 10 to 60 people.

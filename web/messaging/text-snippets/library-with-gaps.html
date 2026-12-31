@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-AU" data-ui-toasts="top" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snippet library with gaps to fill</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p { margin: 0; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 24px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 32px 40px; align-items: start; } .wrap > * { min-width: 0; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; min-height: 36px; margin-bottom: 12px; } .top h1, .top h2 { font-size: var(--fs-16); line-height: 24px; }
+  /* The words stand in the text box; the coloured gaps lie behind it, letter for letter. */
+  .ed { position: relative; border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); } .ed:focus-within { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .ed > * { margin: 0; padding: 16px; border: 0; font: 400 16px/26px var(--font-ui); letter-spacing: normal; white-space: pre-wrap; overflow-wrap: break-word; tab-size: 2; } #back { min-height: 360px; padding-bottom: 42px; color: transparent; pointer-events: none; } #msg { position: absolute; inset: 0; width: 100%; height: 100%; outline: 0; resize: none; overflow: hidden; background: none; color: var(--text); } .ed.is-code > * { font: 400 15px/26px var(--font-mono); }
+  #back mark { margin: 0; padding: 0; border: 0; font-weight: inherit; text-decoration: none; border-radius: 4px; background: color-mix(in oklab, var(--accent) 16%, var(--surface)); color: transparent; box-shadow: 0 0 0 1px color-mix(in oklab, var(--accent) 55%, var(--surface)); } #back mark.is-now { background: color-mix(in oklab, var(--accent) 26%, var(--surface)); box-shadow: 0 0 0 2px var(--accent); } #back mark.is-full { background: color-mix(in oklab, var(--good) 14%, var(--surface)); box-shadow: none; }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 12px; min-height: 36px; } .foot p { flex: 1 1 220px; }
+  .list { max-height: 262px; margin: 10px -8px 0; overflow-y: auto; } .list .ui-option { min-height: 52px; } .list .ui-two { flex: 1; min-width: 0; }
+  .look { margin-top: 12px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--r-lg); } .look h3 { font-size: var(--fs-14); line-height: 20px; } .look pre { margin: 6px 0 14px; font: inherit; line-height: 22px; white-space: pre-wrap; overflow-wrap: anywhere; } .is-code .look pre { font: 13px/21px var(--font-mono); } .look mark { padding: 0 3px; font-weight: inherit; text-decoration: none; border-radius: 4px; background: color-mix(in oklab, var(--accent) 16%, var(--surface)); color: inherit; }
+  #form { display: grid; gap: 16px; } #form[hidden] { display: none; } #ft { min-height: 170px; } .is-code #ft { font-family: var(--font-mono); font-size: 14px; }
+  @media (min-width: 861px) and (pointer: fine) { #next { display: none; } }
+  @media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); padding: 16px; } #back { min-height: 250px; } #q ~ .ui-kbd { display: none; } .foot p { flex: 1 0 100%; } .foot .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section aria-labelledby="to"><div class="top"><h1 id="to"></h1><span class="ui-segment" role="group" aria-label="What you write" id="kind"><button aria-pressed="true" data-value="mail">Email</button><button aria-pressed="false" data-value="code">Code</button></span></div>
+    <div class="ed" id="ed"><div id="back" aria-hidden="true"></div><textarea id="msg" spellcheck="false" aria-labelledby="to" aria-describedby="say"></textarea></div>
+    <div class="foot"><p class="ui-small" id="say" role="status"></p><button class="ui-btn" type="button" id="next" hidden>Next gap</button><button class="ui-btn ui-btn--primary" id="send">Send</button></div></section>
+  <section id="lib" aria-labelledby="lib-h"><div class="top"><h2 id="lib-h">Snippets</h2><button class="ui-btn ui-btn--sm" id="new"><i data-ui-icon="plus sm"></i>New</button></div>
+    <div id="find"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" role="combobox" aria-expanded="true" aria-controls="list" autocomplete="off" placeholder="Find a snippet" aria-label="Find a snippet" data-ui-key="mod+/"><kbd class="ui-kbd" data-ui-kbd="mod+/"></kbd></div>
+      <div class="ui-listbox list" id="list" role="listbox" aria-label="Snippets"></div><div class="look" id="look"></div></div>
+    <form id="form" novalidate hidden><div class="ui-field"><label class="ui-label" for="fn">Name</label><input class="ui-input" id="fn" autocomplete="off" aria-describedby="fe"><p class="ui-error" id="fe" hidden><i data-ui-icon="alert sm"></i><span>A name and a text are needed</span></p></div><div class="ui-field"><label class="ui-label" for="ft">Text</label><textarea class="ui-textarea" id="ft"></textarea><p class="ui-help">Words in { } are gaps. The same word twice is one gap: fill it in once.</p></div><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary">Save snippet</button><button class="ui-btn" type="button" id="gap">Make a gap</button><button class="ui-btn ui-btn--ghost" type="button" id="no">Cancel</button><button class="ui-btn ui-btn--danger-quiet" type="button" id="del">Delete</button></div></form></section>
+</main>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), esc = ui.escape, msg = $('msg'), q = $('q'), list = $('list'), GAP = /\{([a-z][a-z ]*)\}/gi;
+  let S = [['mail', 'Payment reminder', 'Your invoice {invoice} for {amount} was due on {day}. Could you tell me when to expect the payment?\n\nIf it is already on its way, please ignore this. If something is wrong with {invoice}, just reply to this email.'],
+    ['mail', 'Delivery is late', 'We are sorry: order {order} leaves us on {day}, not today. {reason}\n\nWould you still like {order}, or shall we cancel it for you?'], ['mail', 'Quote, one week later', 'Last week we sent you quote {quote}. The prices in it are good until {day}. Shall I put it through?'], ['mail', 'Pay by bank transfer', 'You can pay by bank transfer. BSB 063 000, account 1055 7820, and please put the invoice number in the reference.'], ['mail', 'Opening hours', 'We are open Monday to Friday, 7 am to 4 pm. The last pick-up is at 3:30 pm.'], ['mail', 'Regards', 'Kind regards,\nMalik Osei\nNorthside Supplies, 03 5550 0100'],
+    ['code', 'Open invoices of a customer', "SELECT number, due, amount\nFROM invoices\nWHERE customer = '{customer}'\n  AND paid IS NULL\nORDER BY due;"], ['code', 'Loop over a list', 'for (const {item} of {list}) {\n  console.log({item}.total);\n}'], ['code', 'Function with a check', 'function {name}({value}) {\n  if (!{value}) return null;\n  return {value};\n}'], ['code', 'Table row', '<tr>\n  <td>{label}</td>\n  <td class="num">{amount}</td>\n</tr>']
+  ].map(([k, n, x], i) => ({ id: i + 1, k, n, x }));
+  const TO = { mail: 'Email to Rosa Marchetti', code: 'Reports script' }, text = { mail: 'Hi Rosa,\n\nthank you for your call this morning.\n\n', code: '// Reports for the month end\n\n' }, spot = {}, held = { mail: [], code: [] };
+  let kind = 'mail', gaps = [], cur = '', ins = 0, prev = '', sel = null, editing = null, last = 100; const seen = new Map();
+  const TOUCH = () => innerWidth < 861 || matchMedia('(pointer: coarse)').matches, step = (d) => { const n = names(), i = n.indexOf(cur) + d; if (i < 0) go(n[0]); else if (i < n.length) go(n[i]); else leave(last); };
+  const names = () => [...new Set(gaps.map((g) => g.k))], word = (k) => k.split(':')[1], copy = (g) => g.map((x) => ({ ...x }));
+  /* ---- the editor: gaps are places in the text, kept in step with every key ---- */
+  function paint() {
+    let at = 0, h = ''; for (const g of gaps) { h += esc(msg.value.slice(at, g.a)) + `<mark class="${g.k === cur ? 'is-now' : g.full ? 'is-full' : ''}">${esc(msg.value.slice(g.a, g.b))}</mark>`; at = g.b; } $('back').innerHTML = h + esc(msg.value.slice(at)) + '\u200b';
+    const n = names(), i = n.indexOf(cur), open = n.filter((k) => !gaps.find((g) => g.k === k).full).length, more = gaps.filter((g) => g.k === cur).length;
+    const w = i >= 0 ? `<b>Gap ${i + 1} of ${n.length}: ${esc(word(cur))}</b>${more > 1 ? `, in ${more} places` : ''}. ${i + 1 < n.length ? (TOUCH() ? '' : 'Tab goes to the next one.') : (TOUCH() ? '' : 'Tab goes on after the text.')}` : open ? `${open} ${open === 1 ? 'gap is' : 'gaps are'} still empty. <button class="ui-link" type="button" id="goto">Go to it</button>` : TOUCH() ? 'Choose a snippet below and put it in.' : `Find a snippet with ${ui.keyText('mod+/')}, Enter puts it in.`;
+    $('next').hidden = i < 0; $('next').textContent = i + 1 < n.length ? 'Next gap' : 'Done'; if ($('say').innerHTML !== w) $('say').innerHTML = w; seen.set(msg.value, copy(gaps));
+  }
+  function go(k) { cur = k; const g = gaps.find((x) => x.k === k); if (g) { msg.focus(); msg.setSelectionRange(g.a, g.b); } paint(); }
+  /* Leaving the gaps: full ones become plain text, empty ones stay marked. */
+  function leave(at) { cur = ''; gaps = gaps.filter((g) => !g.full); if (at !== undefined) msg.setSelectionRange(at, at); paint(); }
+  function put(s) {
+    ins++; const a = msg.selectionStart, b = msg.selectionEnd, fresh = [], before = msg.value.slice(0, a); let out = /\S$/.test(before) ? (kind === 'code' ? '\n' : msg.value.slice(b).trim() ? ' ' : '\n\n') : '', from = 0;
+    for (const m of s.x.matchAll(GAP)) { out += s.x.slice(from, m.index); fresh.push({ k: `${ins}:${m[1].toLowerCase()}`, a: a + out.length, b: a + out.length + m[1].length, full: false }); out += m[1]; from = m.index + m[0].length; } out += s.x.slice(from);
+    const d = out.length - (b - a); gaps = gaps.filter((g) => g.b <= a || g.a >= b).map((g) => g.a >= b ? { ...g, a: g.a + d, b: g.b + d } : g).concat(fresh).sort((x, y) => x.a - y.a);
+    ui.write(msg, msg.value.slice(0, a) + out + msg.value.slice(b)); prev = msg.value; last = a + out.length; msg.focus(); if (innerWidth < 861) $('ed').scrollIntoView({ block: 'nearest' }); if (fresh.length) go(fresh[0].k); else leave(last); ui.say(`${s.n} is in the text`);
+  }
+  msg.addEventListener('input', (e) => {
+    const now = msg.value; if (/^history/.test(e.inputType || '')) { gaps = copy(seen.get(now) || []); cur = ''; prev = now; return paint(); }
+    let a = 0; while (a < prev.length && a < now.length && prev[a] === now[a]) a++; a = Math.min(a, msg.selectionStart); let z = 0; while (z < prev.length - a && z < now.length - a && prev[prev.length - 1 - z] === now[now.length - 1 - z]) z++;
+    let oldEnd = prev.length - z; const d = now.length - prev.length, act = gaps.find((g) => g.k === cur && a >= g.a && oldEnd <= g.b);
+    if (!act) { gaps = gaps.filter((g) => g.b <= a || g.a >= oldEnd).map((g) => g.a >= oldEnd ? { ...g, a: g.a + d, b: g.b + d } : g); if (cur) { gaps = gaps.filter((g) => !g.full); cur = ''; } last += a <= last ? d : 0; prev = now; return paint(); }
+    /* typed inside the gap: the same words go to every place of the same name */
+    const word = now.slice(act.a, act.b + d), caret = msg.selectionStart - act.a; let out = '', at = 0, moved = []; for (const g of gaps) { const ga = g === act ? g.a : g.a + (g.a > act.a ? d : 0), gb = g === act ? g.b + d : g.b + (g.a > act.a ? d : 0); out += now.slice(at, ga); const w = g.k === cur ? word : now.slice(ga, gb); moved.push({ ...g, a: out.length, b: out.length + w.length, full: g.k === cur ? !!word : g.full, was: g === act }); out += w; at = gb; }
+    out += now.slice(at); last += out.length - prev.length; gaps = moved; const me = gaps.find((g) => g.was); gaps.forEach((g) => { delete g.was; }); if (out !== now) { ui.write(msg, out); msg.setSelectionRange(me.a + caret, me.a + caret); } prev = msg.value; paint();
+  });
+  msg.addEventListener('keydown', (e) => { if (e.isComposing || !cur) return;
+    if (e.key === 'Tab') { e.preventDefault(); step(e.shiftKey ? -1 : 1); }
+    if (e.key === 'Escape') { e.preventDefault(); leave(); } });
+  msg.addEventListener('click', () => { const p = msg.selectionStart; if (p !== msg.selectionEnd) return; const g = gaps.find((x) => p >= x.a && p <= x.b && !x.full); if (g) { cur = g.k; msg.setSelectionRange(g.a, g.b); paint(); } else if (cur && !gaps.some((x) => x.k === cur && p >= x.a && p <= x.b)) leave(); });
+  $('next').addEventListener('pointerdown', (e) => e.preventDefault()); $('next').onclick = () => step(1);
+  const empty = () => gaps.find((g) => !g.full);
+  $('say').addEventListener('click', (e) => { if (e.target.id === 'goto') go(empty().k); });
+  $('send').onclick = () => { const g = empty(); if (g) { ui.toast(`“${word(g.k)}” is still empty`, { kind: 'warn' }); return go(g.k); } ui.toast(kind === 'mail' ? 'Sent to Rosa Marchetti: not part of this demo' : 'Script saved: not part of this demo'); };
+  /* ---- the library ---- */
+  const marked = (x) => esc(x).replace(GAP, '<mark>$1</mark>'), count = (x) => new Set([...x.matchAll(GAP)].map((m) => m[1].toLowerCase())).size;
+  const nav = ui.listbox(q, list, { first: true, pick(o, e) { const s = S.find((x) => x.id === +o.dataset.id); if (!s) return; if (e?.type === 'click') { sel = s; nav.set(o); look(); } else put(s); } });
+  function rows(keep) { const t = q.value.trim(), hit = S.filter((s) => s.k === kind && (!t || ui.matches(`${s.n} ${s.x}`, t))); list.innerHTML = hit.map((s) => { const c = count(s.x); return `<div class="ui-option" role="option" data-id="${s.id}"><span class="ui-two"><span>${ui.mark(s.n, t)}</span><small>${esc(s.x.replace(GAP, '…').replace(/\s+/g, ' ').slice(0, 90))}</small></span><span class="ui-option__end">${c ? `${c} ${c === 1 ? 'gap' : 'gaps'}` : ''}</span></div>`; }).join('') || `<p class="ui-muted" style="padding:12px 8px">${t ? `Nothing with “${esc(t)}”` : 'No snippets yet. Press New to write the first one.'}</p>`; nav.refresh(); const o = keep && list.querySelector(`[data-id="${keep}"]`); if (o) nav.set(o); sel = S.find((s) => s.id === +nav.active?.dataset.id) || null; look(); }
+  function look() { $('look').hidden = !sel; if (sel) $('look').innerHTML = `<h3>${esc(sel.n)}</h3><pre>${marked(sel.x)}</pre><div class="ui-row"><button class="ui-btn" id="use">Put it in</button><button class="ui-btn ui-btn--ghost" id="edit">${ui.icon('edit')}Edit</button></div>`; }
+  q.addEventListener('input', () => rows()); list.addEventListener('ui:active', () => { const s = S.find((x) => x.id === +nav.active?.dataset.id); if (s && s !== sel) { sel = s; look(); } }); list.addEventListener('dblclick', () => sel && put(sel));
+  q.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !q.value) { e.preventDefault(); msg.focus(); } });
+  $('look').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b?.id === 'use') put(sel); if (b?.id === 'edit') form(sel); });
+  function form(s) { editing = s; $('find').hidden = true; $('new').hidden = true; $('form').hidden = false; $('lib-h').textContent = s ? 'Edit snippet' : 'New snippet'; $('fn').value = s?.n || ''; $('ft').value = s?.x || ''; $('del').hidden = !s; $('fe').hidden = true; $('fn').focus(); }
+  function shut(keep) { $('form').hidden = true; $('find').hidden = false; $('new').hidden = false; $('lib-h').textContent = 'Snippets'; rows(keep); q.focus(); }
+  $('new').onclick = () => form(null); $('no').onclick = () => shut(editing?.id);
+  $('gap').onclick = () => { const f = $('ft'), a = f.selectionStart, b = f.selectionEnd, w = f.value.slice(a, b).replace(/[^a-z ]/gi, '').trim() || 'name'; ui.write(f, `${f.value.slice(0, a)}{${w}}${f.value.slice(b)}`); f.focus(); f.setSelectionRange(a + 1, a + 1 + w.length); };
+  $('form').addEventListener('submit', (e) => { e.preventDefault(); const n = $('fn').value.trim(), x = $('ft').value.trimEnd(); if (!n || !x) { $('fe').hidden = false; (n ? $('ft') : $('fn')).focus(); return; } let s = editing; if (s) Object.assign(s, { n, x }); else { s = { id: Math.max(0, ...S.map((y) => y.id)) + 1, k: kind, n, x }; S.unshift(s); } q.value = ''; shut(s.id); ui.toast(`${n} is saved`); });
+  $('del').onclick = () => { const s = editing, i = S.indexOf(s); S.splice(i, 1); shut(); ui.toast(`${s.n} is deleted`, { action: 'Undo', onAction() { S.splice(i, 0, s); rows(s.id); } }); };
+  function load(k, quiet) { if (!quiet) { text[kind] = msg.value; held[kind] = gaps.filter((g) => !g.full); spot[kind] = msg.selectionStart; } kind = k; gaps = held[k]; cur = ''; seen.clear(); msg.value = prev = text[k]; const at = spot[k] ?? prev.length; msg.setSelectionRange(at, at); $('to').textContent = TO[k]; $('ed').classList.toggle('is-code', k === 'code'); $('lib').classList.toggle('is-code', k === 'code'); $('send').textContent = k === 'mail' ? 'Send' : 'Save script'; q.value = ''; if (!$('form').hidden) shut(); rows(); paint(); }
+  $('kind').addEventListener('ui:change', (e) => load(e.detail.value));
+  const type = (w) => { const g = gaps.find((x) => x.k === cur); msg.setRangeText(w, g.a, g.b, 'end'); msg.dispatchEvent(new Event('input', { bubbles: true })); };
+  load('mail', true);
+  document.addEventListener('ui:state', () => queueMicrotask(() => { const s = ui.state;
+    if (s === 'default') { put(S[0]); type('INV-2031'); go(names()[1]); }
+    if (s === 'nothing-put-in') paint(); if (s === 'gaps-left') { put(S[0]); type('INV-2031'); leave(); } if (s === 'code') { document.querySelectorAll('#kind button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === 'code')); load('code'); put(S.find((x) => x.n === 'Loop over a list')); type('order'); }
+    if (s === 'searching') { q.value = 'order'; rows(); q.focus(); } if (s === 'nothing-found') { q.value = 'voucher'; rows(); q.focus(); } if (s === 'editing') form(S[0]); }));
+})();
+</script>
+</body>
+</html>

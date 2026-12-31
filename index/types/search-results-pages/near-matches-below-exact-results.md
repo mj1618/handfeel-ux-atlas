@@ -3,7 +3,7 @@
 
 After the exact results come those that miss by one thing, grouped by what you give up.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops, rentals, jobs, venues and stock searches where people set several limits and often get only a few results
@@ -96,6 +96,8 @@ The bar becomes two columns, with the sort order as its last cell. A filter open
 - [Hidden by filters count](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/hidden-by-filters.md) in Filters: The end of the list says how many rows each filter hides, and one press shows them.
 - [Product grid with filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/grid-with-filters.md) in Product lists and shop filters: Pictures in a grid. Tick filters at the side and the grid narrows at once.
 - [Split map and list](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages/split-map-and-list.md) in Map and list search pages: List on the left, map on the right. Point at a home and its pin lights up.
+- Alternative to [Public register with status of each entry](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages/public-register.md): Type a name or number. Exact entries come first with valid, limited or ended, and similar names stand apart.
+- Alternative to [Strength of each match](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages/strength-of-each-match.md): Each result says strong, partly or weak, and which words it has. Weak ones stand apart below.
 
 ## Tested by agents, not by people
 

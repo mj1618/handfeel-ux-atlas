@@ -3,7 +3,7 @@
 
 A few planned weeks that take turns. The current one is large, the others wait below or above.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/meal-planners.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/meal-planners.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Schools, canteens, care homes and childcare, and families who like a routine.

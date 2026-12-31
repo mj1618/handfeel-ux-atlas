@@ -3,7 +3,7 @@
 
 Each goal has a few numbers with a start and a target. A line on the bar says where they should be today.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A company or team that sets a few goals for a quarter or half-year and looks at them every two weeks.

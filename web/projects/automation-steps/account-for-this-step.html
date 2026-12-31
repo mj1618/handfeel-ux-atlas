@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choose the account a step uses</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  [hidden] { display: none !important; }
+  .page { display: grid; grid-template-columns: minmax(0, 1fr) 440px; min-height: 100dvh; } h1, h2, p { margin: 0; }
+  .flow { display: grid; align-content: start; justify-items: center; padding: 40px 32px; } .step { display: flex; align-items: center; gap: 12px; width: 100%; max-width: 340px; min-height: 60px; padding: 8px 14px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: inherit; font: inherit; line-height: 20px; text-align: left; } button.step { cursor: pointer; } button.step:hover { border-color: var(--text-muted); } .step > .ui-icon { flex: none; color: var(--text-muted); } .step span { min-width: 0; } .step small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; overflow-wrap: anywhere; } .step small.is-bad { color: var(--bad); } .step[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); } .v { width: 1px; height: 24px; background: var(--line-field); }
+  .side { display: grid; align-content: start; gap: 24px; padding: 28px 24px; border-left: 1px solid var(--line); background: var(--surface); min-width: 0; } h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } h2 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); }
+  .acc { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 8px 12px; border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); color: inherit; font: inherit; text-align: left; cursor: pointer; } .acc:hover { border-color: var(--text-muted); } .acc .ui-two { flex: 1; } .acc.is-bad { border-color: var(--bad); }
+  .menu { width: 392px; max-width: calc(100vw - 16px); } .menu .ui-menu__item { min-height: 56px; } .menu .ui-two { flex: 1; } .menu .add { min-height: 40px; }
+  .used { margin: 6px 0 0; padding: 0; list-style: none; } .used li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); line-height: 20px; } .used span:last-child { color: var(--text-muted); text-align: right; }
+  .ask { display: grid; justify-items: start; gap: 12px; padding: 20px; border: 1px dashed var(--line-field); border-radius: var(--r-lg); } .ask p { color: var(--text-muted); text-wrap: pretty; }
+  .win { display: grid; gap: 14px; justify-items: center; padding: 24px 20px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--bg); text-align: center; } .win p { color: var(--text-muted); text-wrap: balance; }
+  .also { display: grid; gap: 10px; justify-items: start; }
+  @media (max-width: 860px) { .page { grid-template-columns: minmax(0, 1fr); } .side { border-left: 0; border-top: 1px solid var(--line); padding: 20px 16px 48px; } .flow { padding: 16px; } .v { height: 12px; } .step { max-width: none; min-height: 52px; } .menu { width: 100vw; max-width: none; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <section class="flow" id="flow" aria-label="Steps"></section>
+  <aside class="side" id="side" aria-labelledby="t"></aside>
+</main>
+<div class="ui-menu ui-menu--sheet menu" id="pick" popover aria-label="Account"></div>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="add" aria-labelledby="add-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="add-t" style="font-size:var(--fs-20)">Add a Bramble Books account</h2></div>
+  <div class="ui-dialog__body ui-stack"><div class="win" id="win"></div><div id="named" class="ui-stack" hidden><div class="ui-field"><label class="ui-label" for="nm">Name in your lists</label><input class="ui-input" id="nm" autocomplete="off"></div><fieldset class="ui-choices"><legend>Who may use it in their automations</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="who" value="me" checked><span>Only me</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="who" value="team"><span>Everybody in Finance</span></label></fieldset></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="use" hidden>Use this account</button></div></dialog>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui, wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  /* saved sign-ins for Bramble Books; elsewhere = steps of other automations */
+  const ACC = () => [{ id: 'au', name: 'Larkfield Australia', mail: 'accounts@larkfield.example', who: 'Shared by Malik Osei', c: 1, elsewhere: [['Payment reminder', 'Find late invoices'], ['Weekly sales summary', 'Read this week’s sales'], ['Refund note', 'Create a credit note']] }, { id: 'nz', name: 'Larkfield New Zealand', mail: 'nz@larkfield.example', who: 'Shared by Malik Osei', c: 4, elsewhere: [['Payment reminder NZ', 'Find late invoices']] }, { id: 'test', name: 'Test company', mail: 'malik@larkfield.example', who: 'Only you', c: 6, elsewhere: [] }];
+  const STEPS = () => [{ id: 's', name: 'An order is placed', icon: 'cart' }, { id: 'inv', name: 'Create an invoice', icon: 'receipt', books: true, acc: 'au' }, { id: 'mail', name: 'Email the customer', icon: 'mail', fixed: 'orders@larkfield.example' }, { id: 'pay', name: 'Record the payment', icon: 'card', books: true, acc: 'au' }];
+  let accs, steps, cur, also;
+  const acc = (id) => accs.find((a) => a.id === id), step = () => steps.find((s) => s.id === cur), others = (s) => steps.filter((x) => x.books && x !== s), av = (a) => `<span class="ui-avatar ui-avatar--square ui-avatar--${a.c}" aria-hidden="true">${a.name.replace('Larkfield ', '').slice(0, 1)}${a.name.includes('New') ? 'Z' : ''}</span>`;
+  const count = (a) => steps.filter((s) => s.acc === a.id).length + a.elsewhere.length;
+  function draw() {
+    $('#flow').innerHTML = steps.map((s, i) => { const a = s.acc && acc(s.acc), sub = s.books ? (a ? a.name : 'Needs an account') : s.fixed || 'Online shop', bad = s.books && (!a || a.out); return `${i ? '<div class="v"></div>' : ''}${s.books ? `<button class="step" data-step="${s.id}" aria-pressed="${s.id === cur}">` : '<div class="step">'}${icon(s.icon)}<span>${s.name}<small class="${bad ? 'is-bad' : ''}">${a?.out ? `${sub}, signed out` : sub}</small></span>${s.books ? '</button>' : '</div>'}`; }).join('');
+    const s = step(), a = s.acc && acc(s.acc), o = others(s);
+    $('#side').innerHTML = `<h1 id="t">${s.name}</h1>${!a ? `<section class="ask"><h2>${accs.length ? 'Which Bramble Books account?' : 'Sign in to Bramble Books'}</h2><p>${accs.length ? 'Choose a saved one, or sign in to another.' : 'This step makes invoices there. You sign in once, then every step can use it.'}</p>${accs.length ? '<button class="ui-btn ui-btn--primary" id="acc" data-ui-menu="pick">Choose an account</button>' : '<button class="ui-btn ui-btn--primary" id="new" data-ui-dialog="add">Sign in</button>'}</section>`
+      : `<div class="ui-field"><span class="ui-label" id="acc-l">Bramble Books account</span><button class="acc${a.out ? ' is-bad' : ''}" id="acc" data-ui-menu="pick" aria-labelledby="acc-l acc-n">${av(a)}<span class="ui-two" id="acc-n"><span>${esc(a.name)}</span><small>${a.mail}</small></span>${icon('up-down', 'sm')}</button>
+        ${a.out ? `<div class="ui-alert ui-alert--bad">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">Signed out on Sunday, 6:12 pm</p><p>${count(a)} steps wait for it. One sign-in starts them all again.</p></div><button class="ui-btn ui-btn--sm" id="again">Sign in again</button></div>` : `<p class="ui-help">${a.fresh ? 'Signed in just now' : 'Works. Last used today, 10:31 am'}. ${a.who}.</p>`}</div>
+      ${also ? `<div class="ui-alert ui-alert--info">${icon('info')}<div class="ui-alert__body"><p>“${o[0].name}” still uses ${esc(acc(o[0].acc).name)}.</p></div><button class="ui-btn ui-btn--sm" id="both">Change it too</button></div>` : ''}
+      <section><h2>${count(a) > 1 ? `${count(a) - 1} other step${count(a) === 2 ? '' : 's'} use${count(a) === 2 ? 's' : ''} it` : 'No other step uses it'}</h2><ul class="used">${o.filter((x) => x.acc === a.id).map((x) => `<li><span>${x.name}</span><span>This automation</span></li>`).join('')}${a.elsewhere.map(([f, t]) => `<li><span>${t}</span><span>${f}</span></li>`).join('')}</ul></section>`}`;
+    $('#pick').innerHTML = `<div class="ui-menu__label">Bramble Books</div>${accs.map((x) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${x.id === s.acc}" data-acc="${x.id}">${av(x)}<span class="ui-two"><span>${esc(x.name)}</span><small>${x.out ? 'Signed out' : x.mail}</small></span><span class="ui-menu__end">${count(x)} step${count(x) === 1 ? '' : 's'}</span></button>`).join('')}<div class="ui-menu__sep"></div><button class="ui-menu__item add" data-add><i data-ui-icon="plus"></i><span>Add an account</span></button>`;
+  }
+  function choose(id) { const s = step(), was = s.acc; if (was === id) return; s.acc = id; also = !!was && others(s).some((x) => x.acc && x.acc !== id); draw(); $('#acc').focus(); if (was) ui.toast(`Now uses ${acc(id).name}`, { action: 'Undo', onAction() { s.acc = was; also = false; draw(); } }); }
+  $('#pick').addEventListener('click', (e) => { const b = e.target.closest('[data-acc]'); if (b) { ui.hide($('#pick')); choose(b.dataset.acc); } if (e.target.closest('[data-add]')) { ui.hide($('#pick')); ui.open('add', $('#acc')); } });
+  $('#flow').addEventListener('click', (e) => { const b = e.target.closest('[data-step]'); if (b) { cur = b.dataset.step; also = false; draw(); $(`[data-step="${cur}"]`).focus(); } });
+  $('#side').addEventListener('click', async (e) => {
+    const b = e.target.closest('button'); if (!b) return; if (b.id === 'both') { others(step()).forEach((x) => { x.acc = step().acc; }); also = false; draw(); $('#acc').focus(); ui.toast('Both steps use the same account', { kind: 'good' }); }
+    if (b.id === 'again') { b.setAttribute('aria-busy', 'true'); await wait(900); const a = acc(step().acc); delete a.out; a.fresh = true; draw(); $('#acc').focus(); ui.toast(`Signed in. ${count(a)} steps go on`, { kind: 'good' }); }
+  });
+  /* the other company's own window does the sign-in; here nobody types a password */
+  const first = () => { $('#win').hidden = false; $('#named').hidden = $('#use').hidden = true; $('#win').innerHTML = `${icon('external')}<p>Bramble Books opens in a window of its own. You sign in there. Your password stays with them.</p><button class="ui-btn ui-btn--primary" id="go">Open Bramble Books</button>`; };
+  $('#add').addEventListener('ui:open', () => { first(); $('#go').focus(); });
+  const got = () => { $('#win').hidden = true; $('#named').hidden = $('#use').hidden = false; $('#nm').value = 'Larkfield Trade'; $('#nm').focus(); };
+  $('#win').addEventListener('click', async (e) => { if (!e.target.closest('#go')) return; $('#win').innerHTML = '<span class="ui-spinner" role="img" aria-label="Waiting"></span><p>Waiting for you to finish in the other window</p>'; await wait(1100); if ($('#add').open) got(); });
+  const use = () => { const id = `n${accs.length}`; accs.push({ id, name: $('#nm').value.trim() || 'Bramble Books', mail: 'trade@larkfield.example', who: $('[name=who]:checked').value === 'me' ? 'Only you' : 'Shared with Finance', c: 2, elsewhere: [], fresh: true }); ui.close('add'); const s = step(), had = s.acc; choose(id); if (!had) steps.forEach((x) => { if (x.books && !x.acc) x.acc = id; }); draw(); setTimeout(() => $('#acc').focus(), 50); };
+  $('#use').onclick = use; $('#nm').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); use(); } });
+  document.addEventListener('ui:state', () => {
+    const s = ui.state; accs = ACC(); steps = STEPS(); cur = 'inv'; also = false; if (s === 'asked-when-needed') { accs = []; steps.forEach((x) => { delete x.acc; }); } if (s === 'signed-out') accs[0].out = true; if (s === 'one-step-differs') { steps[1].acc = 'nz'; also = true; } draw();
+    if (s === 'menu-open') addEventListener('load', () => setTimeout(() => $('#acc').click(), 60)); if (s === 'adding') addEventListener('load', () => { ui.open('add'); got(); });
+  });
+})();
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 Share one link; the page plays the video, shows its text and takes comments at a moment.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-kinds.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-kinds.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Explanations, demos and bug reports for people in several places or outside the company.

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keep this change? Goes back by itself</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p { margin: 0; } h1:focus, h2:focus { outline: 0; }
+  .page { max-width: 720px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-12); } .page h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.012em; }
+  .part { padding: var(--sp-6) 0; } .part + .part { border-top: 1px solid var(--line); } .part h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .part > p { margin-top: 2px; color: var(--text-muted); text-wrap: pretty; } .part .ui-choices { margin-top: var(--sp-4); } .part .acts { margin-top: var(--sp-4); }
+  .trial { margin-top: var(--sp-5); } .trial[hidden] { display: none; }
+  .left { display: flex; align-items: center; gap: var(--sp-4); } .left .ring { position: relative; flex: none; display: grid; place-items: center; width: 72px; height: 72px; } .ring svg { position: absolute; inset: 0; width: 100%; height: 100%; rotate: -90deg; fill: none; stroke-width: 5; } .ring .t { stroke: var(--line); } .ring .v { stroke: var(--primary); } .ring b { font-size: var(--fs-24); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .left p { text-wrap: pretty; }
+  .lost { display: grid; place-content: center; justify-items: center; gap: var(--sp-2); min-height: 100vh; padding: var(--sp-6); text-align: center; background: var(--bg); } .lost[hidden] { display: none; } .lost svg { width: 40px; height: 40px; color: var(--text-muted); } .lost h1 { margin-top: var(--sp-2); font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .lost p { max-width: 44ch; color: var(--text-muted); text-wrap: pretty; } .lost b { color: var(--text); font-variant-numeric: tabular-nums; }
+  @media (max-width: 640px) { .page { padding: var(--sp-5) var(--sp-4) var(--sp-10); } .acts .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="page" id="page"><h1 tabindex="-1">Settings</h1>
+  <div class="ui-alert ui-alert--warn trial" id="trial" hidden><i data-ui-icon="clock"></i><div class="ui-alert__body"><p class="ui-alert__title">“Only from the office” is on until the next restart</p><p>The server restarts tonight at 2:00 am. If nobody keeps it, everybody can sign in from anywhere again.</p><div class="ui-row ui-row--wrap" style="margin-top:12px"><button class="ui-btn ui-btn--primary" type="button" id="t-keep">Keep it for good</button><button class="ui-btn" type="button" id="t-back">Go back now</button></div></div></div>
+  <form class="part" id="size" novalidate><h2>Display size</h2><p>For everything on this screen.</p><fieldset class="ui-choices" style="border:0;padding:0;margin-inline:0"><legend class="ui-sr">Display size</legend><div class="ui-row ui-row--wrap" style="gap:8px 24px" id="sizes"></div></fieldset><div class="acts"><button class="ui-btn">Apply</button></div></form>
+  <form class="part" id="net" novalidate><h2>Where people may sign in</h2><p>A wrong choice can lock everybody out, you too.</p><div class="ui-choices" role="radiogroup" aria-label="Where people may sign in">
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="net" value="any" checked><span>From anywhere</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="net" value="office"><span class="ui-choice__text"><span>Only from the office</span><span class="ui-small ui-muted">Network 203.0.113.0/24. You are not on it now.</span></span></label></div>
+    <div class="ui-field" style="margin-top:20px;max-width:320px"><label class="ui-label" for="until">If nobody keeps it, go back</label><span class="ui-select"><select id="until"><option value="60">After 60 seconds</option><option value="restart">At the next restart</option></select></span></div><div class="acts"><button class="ui-btn">Apply</button></div></form>
+</main>
+<section class="lost" id="lost" hidden aria-labelledby="lost-t"><i data-ui-icon="lock"></i><h1 id="lost-t" tabindex="-1">You cannot reach this page any more</h1><p>Only people in the office may sign in now, and you are not there. Do nothing: it goes back by itself in <b id="lost-n">60</b> seconds.</p></section>
+<dialog class="ui-dialog ui-dialog--sm" id="keep" data-ui-strict aria-labelledby="k-t" aria-describedby="k-p"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="k-t"></h2></div><div class="ui-dialog__body"><div class="left"><span class="ring" aria-hidden="true"><svg viewBox="0 0 72 72"><circle class="t" cx="36" cy="36" r="32"/><circle class="v" id="arc" cx="36" cy="36" r="32"/></svg><b id="n"></b></span><p id="k-p"></p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" id="back" autofocus>Go back now</button><button class="ui-btn ui-btn--primary" type="button" id="yes">Keep it</button></div></dialog>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), page = $('page'), C = 2 * Math.PI * 32, SIZES = [100, 125, 150, 175];
+  let size = 100, net = 'any', trial = null, tick;
+  $('sizes').innerHTML = SIZES.map((z) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="size" value="${z}"${z === 100 ? ' checked' : ''}><span>${z}%</span></label>`).join('');
+  /* The change is real: the page takes the new size at once. The question does not, so it can always be read and pressed. */
+  const wear = (z) => { page.style.zoom = z / 100; }, pick = (name, v) => { document.querySelector(`input[name="${name}"][value="${v}"]`).checked = true; };
+  const paint = () => { const t = trial, n = Math.max(0, Math.ceil(t.left)); $('n').textContent = n; $('lost-n').textContent = n; $('arc').style.strokeDasharray = C; $('arc').style.strokeDashoffset = C * (1 - t.left / t.all); };
+  /* try: put it on, ask, count. No answer is an answer: it goes back. The count runs on the server when the server can be lost. */
+  function start(t, left = t.all) { trial = { ...t, left }; clearInterval(tick); t.on(); paint();
+    if (t.lost) { page.hidden = true; $('lost').hidden = false; scrollTo(0, 0); $('lost-t').focus({ preventScroll: true }); } else { $('k-t').textContent = t.title; $('k-p').textContent = t.words; $('yes').textContent = t.yes; if (!$('keep').open) ui.open('keep', t.by); ui.settle($('keep')); }
+    let at = performance.now(), said = 99; tick = setInterval(() => { const now = performance.now(); if (!window.hf?.paused) trial.left -= (now - at) / 1000; at = now; paint(); const n = Math.ceil(trial.left); if ((n === 10 || n === 5) && said !== n) { said = n; ui.say(`Goes back in ${n} seconds`); } if (trial.left <= 0) end(false, true); }, 200); }
+  function end(ok, late) { if (!trial) return; const t = trial; trial = null; clearInterval(tick); if (!ok) t.off(); if ($('keep').open) ui.close('keep'); if (t.lost) { $('lost').hidden = true; page.hidden = false; } setTimeout(() => t.by.focus({ preventScroll: true }), 0); t.by.scrollIntoView({ block: 'nearest' }); if (ok) t.kept(); ui.toast(ok ? t.good : late ? t.late : t.undone, { kind: ok ? 'good' : 'info', ms: 8000 }); }
+  $('yes').onclick = () => end(true); $('back').onclick = () => end(false); $('keep').addEventListener('cancel', (e) => { e.preventDefault(); end(false); });
+  const sizeTrial = (z) => { const was = size; return { all: 15, by: $('size').querySelector('button'), title: 'Keep this display size?', words: `The screen is at ${z}% now. It goes back to ${was}% by itself.`, yes: `Keep ${z}%`, on: () => wear(z), off: () => { wear(was); pick('size', was); }, kept: () => { size = z; }, good: `Display size is ${z}%`, undone: `Back to ${was}%`, late: `Nobody kept it, so the size is ${was}% again` }; };
+  const netTrial = () => ({ all: 60, lost: true, by: $('net').querySelector('button'), on: () => { net = 'office'; }, off: () => { net = 'any'; pick('net', 'any'); }, kept: () => {}, late: 'Nobody kept it, so people can sign in from anywhere again' });
+  const untilRestart = (on) => { $('trial').hidden = !on; };
+  $('size').addEventListener('submit', (e) => { e.preventDefault(); const z = +e.target.elements.size.value; if (z === size) return ui.toast(`It is ${z}% already`); start(sizeTrial(z)); });
+  $('net').addEventListener('submit', (e) => { e.preventDefault(); const v = e.target.elements.net.value; if (v === net) return ui.toast('Nothing has changed'); if (v === 'any') { net = 'any'; untilRestart(false); return ui.toast('People can sign in from anywhere'); }
+    if ($('until').value === 'restart') { net = 'office'; untilRestart(true); $('t-keep').focus({ preventScroll: true }); $('trial').scrollIntoView({ block: 'nearest' }); return ui.say('On until the next restart, tonight at 2:00 am'); } start(netTrial()); });
+  $('t-keep').onclick = () => { untilRestart(false); page.querySelector('h1').focus({ preventScroll: true }); ui.toast('Kept. Only the office can sign in.', { kind: 'good' }); }; $('t-back').onclick = () => { net = 'any'; pick('net', 'any'); untilRestart(false); page.querySelector('h1').focus({ preventScroll: true }); ui.toast('People can sign in from anywhere again'); };
+  const s = ui.state; addEventListener('load', () => {
+    if (s === 'default') { pick('size', 125); start(sizeTrial(125), 12); } if (s === 'locked-out') { pick('net', 'office'); start(netTrial(), 41); } if (s === 'gone-back') ui.toast('Nobody kept it, so the size is 100% again', { kind: 'info', ms: 0 });
+    if (s === 'until-restart') { pick('net', 'office'); $('until').value = 'restart'; net = 'office'; untilRestart(true); } if (s === 'kept') { pick('size', 125); wear(125); size = 125; ui.toast('Display size is 125%', { kind: 'good', ms: 0 }); } });
+})();
+</script>
+</body>
+</html>

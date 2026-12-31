@@ -3,7 +3,7 @@
 
 Customers down the side, the same steps across the top. Tick where they meet.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md
 Rebuild it with the product's own components. 
 
 - Best for: The same 5 to 15 steps for many customers, new staff, shops or month ends.
@@ -106,7 +106,7 @@ No grid. A switch at the top picks Customers or Steps. Each is a list with what 
 - [Period close checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports/period-close-checklist.md) in Financial reports and ledgers: A list of checks with proof under each, and a lock on the month when all are done.
 - Alternative to [Create project from a template](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-project-creation/create-project-from-a-template.md) in Create task and create project forms: Pick a template, give one date, and every task gets its day and person before you create it.
 - Alternative to [Checklist template](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/reusable-checklist.md) in Inspections and safety checklists: Write the steps once, with a role and a day each. Start a copy and it gets real dates and people.
-- Alternative to [This person or everyone](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-rules/this-person-or-everyone.md) in Repeat and weekday pickers: Several people have the same repeating task: on saving, choose one of them or all.
+- Alternative to [Create in several projects at once](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-project-creation/copy-to-several-places.md) in Create task and create project forms: Tick the other projects while you create a task. Each gets its own copy, with its own date if needed.
 
 ## Tested by agents, not by people
 

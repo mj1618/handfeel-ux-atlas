@@ -3,7 +3,7 @@
 
 Type the addresses once, press Save these 5 as a group, and next time type its name.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/subscriber-lists.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/subscriber-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any place with a To field: mail, chats, invitations, sharing a file.

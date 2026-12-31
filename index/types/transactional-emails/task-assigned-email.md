@@ -3,7 +3,7 @@
 
 Says who gave you which task and until when, shows its text, and has one button to open it.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams where people get work from others and are not in the product all day: projects, help desks, property, field work.

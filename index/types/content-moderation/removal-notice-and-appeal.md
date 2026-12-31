@@ -3,7 +3,7 @@
 
 “Your post was removed”: which words, which rule, who decided, fix it or object.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every removal, by people or by a program.
@@ -81,5 +81,5 @@ The two ways stand below each other with wide buttons. The rest is the same.
 - [Alerts and inline messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages.md): Tell someone what happened or what needs attention, inside the page.
 - [Moderation case page](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation/moderation-case-page.md): One reported post with its thread, all reports, the person’s past and the rule beside it.
 - Alternative to [Close a thread](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation/close-a-thread.md): The thread stays readable but takes no more replies: now, on a day, or after days of silence.
+- Alternative to [Account standing with strikes and limits](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation/my-standing-and-strikes.md): A scale from good to banned, what you can do now, and each strike with its last day.
 - Alternative to [Dispute a review](https://mj1618.github.io/handfeel-ux-atlas/index/types/review-management/dispute-a-review.md) in Answering the reviews you receive: Choose the rule the review breaks, add proof, and follow the decision.
-- Alternative to [Removal reason picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/moderator-tools/removal-reason-picker.md) in Tools for a team of moderators: Pick a saved reason, change its message, and choose who sees it, before the post goes.

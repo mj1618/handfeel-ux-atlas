@@ -3,7 +3,7 @@
   "name": "Shift rosters",
   "section": "people-hr",
   "job": "Plan who works when, fill the gaps, and tell people their shifts.",
-  "summary": "Weekly grid, shifts by role, staffing demand, open shifts, sick cover and publishing.",
+  "summary": "Weekly grid, shifts by role, demand, open shifts, sick cover, rule warnings, plans made from rules, and publishing.",
   "usefulness": 50,
   "aka": [
     "staff rota",
@@ -16,7 +16,19 @@
     "shift swap",
     "shift cover",
     "roster by role",
-    "labour demand"
+    "labour demand",
+    "auto scheduling",
+    "auto roster",
+    "timetable generator",
+    "school timetable",
+    "AI timetable maker",
+    "shift generator",
+    "rest rule alert",
+    "overtime warning",
+    "break compliance",
+    "award interpretation",
+    "fatigue rules",
+    "working time rules"
   ],
   "tags": [
     "shifts",
@@ -26,7 +38,12 @@
     "wages",
     "coverage",
     "leave",
-    "publish"
+    "publish",
+    "overtime",
+    "rest",
+    "breaks",
+    "timetable",
+    "rules"
   ],
   "decide": [
     {
@@ -63,6 +80,16 @@
       "if": "The team is larger than 40, or spread over several places",
       "use": "roster-by-role",
       "because": "The number of rows follows the posts, not the people."
+    },
+    {
+      "if": "Rest, breaks or overtime are often wrong, and it shows on the payslip",
+      "use": "work-rule-warnings",
+      "because": "Each shift names the rule and the extra cost while you plan, with a change that puts it right."
+    },
+    {
+      "if": "Many people, many rules, and the first draft takes hours",
+      "use": "draft-from-rules",
+      "because": "You weigh the wishes and choose between three complete plans."
     }
   ],
   "compare": {
@@ -122,6 +149,22 @@
         "Telling only those concerned",
         "Good: one long page",
         "Low to medium: comparing two versions"
+      ],
+      "work-rule-warnings": [
+        "People",
+        "Planner",
+        "No, shows broken rules",
+        "Rest, breaks, overtime and cost",
+        "Good: warnings, then the day",
+        "Medium: rules and trying changes"
+      ],
+      "draft-from-rules": [
+        "People, or lesson times",
+        "Planner, once a week or term",
+        "Those no plan can fill",
+        "A first draft under many rules",
+        "Fair: choose, not edit",
+        "Very high: a solver"
       ]
     }
   },
@@ -146,7 +189,8 @@
     "A name left out of a list of possible people without a reason. The planner then assumes a mistake.",
     "An offered or swapped shift that belongs to nobody while people decide. It stays with the first person until another says yes.",
     "The same people always get late shifts and weekends. Show the count per person before it becomes a fight.",
-    "Taking a shift from somebody deletes the shift. The work is still there: leave it open."
+    "Taking a shift from somebody deletes the shift. The work is still there: leave it open.",
+    "A plan made by the computer without saying which wishes it broke. People find out themselves and stop trusting it."
   ],
   "usedIn": [
     "app-home-pages",
@@ -160,7 +204,8 @@
     "people-directories",
     "approvals",
     "notification-centres",
-    "calendars"
+    "calendars",
+    "rule-builders"
   ],
   "sources": [
     {
@@ -273,6 +318,46 @@
       "publisher": "Deputy",
       "howUsed": "Available, qualified and cost-aware suggestions, optional manager approval, cost shown before approving.",
       "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Overtime warnings and cost breakdown",
+      "url": "https://whatsnew.deputy.com/overtime-warnings-cost-breakdown-4qol9u",
+      "publisher": "Deputy",
+      "howUsed": "A warning in the shift, with normal and overtime cost apart, also when a shift causes overtime on another.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Working time rules: use cases",
+      "url": "https://help.planday.com/en/articles/30472-working-time-rules-use-cases",
+      "publisher": "Planday",
+      "howUsed": "Rules for hours a day and a period, days in a row and hours between shifts.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "How to use the rule checker",
+      "url": "https://help.workfeed.io/en/articles/13860240-how-to-use-the-rule-checker",
+      "publisher": "Workfeed",
+      "howUsed": "Warnings in the schedule as soon as a shift breaks a rule, with exceptions.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Score analysis",
+      "url": "https://docs.timefold.ai/employee-shift-scheduling/latest/user-guide/score-analysis",
+      "publisher": "Timefold",
+      "howUsed": "Rules that must hold and wishes with a weight; each broken one with its reason.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Timetable help",
+      "url": "https://help.edupage.org/?p=u1/u3&lang=",
+      "publisher": "aSc / EduPage",
+      "howUsed": "When no timetable is possible, rules are loosened and the program says which.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -1023,6 +1108,247 @@
         "health",
         "logistics",
         "commerce"
+      ]
+    },
+    {
+      "id": "work-rule-warnings",
+      "name": "Warnings for breaks, rest and overtime",
+      "usefulness": 43,
+      "idea": "Each shift says at once which work rule it breaks and what that costs, with a change that puts it right.",
+      "bestFor": "Planners who have to keep rest, break and overtime rules, and pay for it when they do not.",
+      "avoidWhen": "Shifts are the same every week and were checked once.",
+      "tradeoffs": {
+        "gains": [
+          "Mistakes are seen while planning, not after publishing or on the payslip",
+          "The costliest comes first, with its price",
+          "The offered change is tried on the whole week, so it does not cause the next problem"
+        ],
+        "costs": [
+          "Rules have to be set up right, for each contract",
+          "Too many small warnings are soon ignored",
+          "The best change is not always the cheapest one for people"
+        ]
+      },
+      "seenIn": [
+        "Deputy",
+        "Planday",
+        "Workfeed"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Week with a row per person; a shift that breaks a rule carries the reason: “9 h rest”, “7 h over”, “No break”",
+          "Hours under the name, marked when over",
+          "List of warnings with their extra cost, the largest first, and the sum on top",
+          "Up to two changes for each: start later, give to somebody, swap, add a break",
+          "“Keep it”, with a reason",
+          "The shift itself: person, from, to, break, and what the rules say about it now",
+          "The rules in plain words"
+        ],
+        "flow": [
+          "Plan as always. A warning appears on the shift as soon as it breaks a rule",
+          "Press the warning: the shift is found in the week",
+          "Press a change. The sum drops, and Undo brings it back",
+          "Or open the shift, try other times, and read what they mean before saving",
+          "Or keep it and say why"
+        ],
+        "behaviour": [
+          "Rest counts from the real end of the shift before, also past midnight",
+          "Overtime is put on the shift that goes over, and its cost counts only the hours over",
+          "A missing break costs the paid half hour and the extra on it",
+          "A change is only offered when it breaks no other rule, and the person is trained, free and not away",
+          "Changes that make a shift shorter come after those that do not",
+          "Warnings never stop the planner. What cannot be at all, such as two shifts at once, does",
+          "A kept warning stays in the week as a quiet mark, with its reason, and still counts in the wages"
+        ],
+        "states": [
+          "Nothing wrong: one line says that all rules are kept",
+          "One put right: less cost, with Undo",
+          "Shift open: the effect of each choice before saving",
+          "Kept on purpose: a list of its own, with reason"
+        ],
+        "keyboard": [
+          "Arrows: from shift to shift in the week",
+          "Enter: open the shift",
+          "Tab: warnings, their changes, then the week",
+          "Escape: close without saving"
+        ],
+        "phone": "The warnings come first, then seven day buttons with the number of warnings, then the shifts of that day.",
+        "a11y": [
+          "The name of each shift holds the whole warning",
+          "The line in the open shift is read out after each choice",
+          "After a change the focus goes to the number of warnings left"
+        ],
+        "copy": [
+          "Name the rule and the size: “9 h rest”, not “Violation”",
+          "A button says what it does: “Start at 8am”",
+          "“Kept on purpose”, not “Overridden”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "calendars-on-phone",
+          "how": "Warnings as a list, a press shows the day"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "notification-centres-on-watch",
+          "how": "Shift lead: “Luca has had no break”, one press to send him"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "“Who goes over 38 hours this week?”"
+        },
+        {
+          "formFactor": "chat",
+          "ref": "",
+          "how": "The planner’s channel gets one message a day with open warnings and their cost"
+        }
+      ],
+      "alternatives": [
+        "weekly-roster-grid",
+        "publish-roster-changes",
+        "draft-from-rules",
+        "time-tracking"
+      ],
+      "states": [
+        "default",
+        "shift-open",
+        "one-put-right",
+        "kept-on-purpose",
+        "nothing-wrong"
+      ],
+      "height": 880,
+      "width": "full",
+      "apps": [
+        "hr",
+        "health",
+        "logistics",
+        "commerce"
+      ]
+    },
+    {
+      "id": "draft-from-rules",
+      "name": "Timetable made from rules",
+      "usefulness": 34,
+      "idea": "Say what must hold and what would be nice. You get 3 complete plans and see which wishes each one breaks.",
+      "bestFor": "Weeks or terms with many people and rules, where a first draft by hand takes hours.",
+      "avoidWhen": "Fewer than ten people, or the rules are only in somebody’s head.",
+      "tradeoffs": {
+        "gains": [
+          "A complete first draft in seconds",
+          "Three plans with different strengths make the choice clear",
+          "Broken wishes are named, so nobody has to look for them"
+        ],
+        "costs": [
+          "Only as good as the rules that were entered",
+          "People ask why, and the plan has to give a reason",
+          "Needs a solver, which is hard to build and to test"
+        ]
+      },
+      "seenIn": [
+        "Timefold",
+        "aSc Timetables"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Shifts or lessons",
+          "Must hold: fixed rules with a lock, others with a number and a tick",
+          "Would be nice: each wish off, nice or important",
+          "Three plans as cards: what it is best at, broken wishes, cost, how much is new",
+          "What the chosen plan does not manage, by wish",
+          "The plan as a week, with the shifts in question marked",
+          "“Use this plan as draft”"
+        ],
+        "flow": [
+          "Check the rules, weigh the wishes",
+          "Make 3 plans",
+          "Compare the cards, open one",
+          "Press a broken wish to see it in the week",
+          "Press a shift to fix it, and make new plans around it",
+          "Use one as a draft and finish it by hand"
+        ],
+        "behaviour": [
+          "What must hold is never broken. A shift nobody can take stays open and is counted",
+          "When something stays open, each rule is loosened once as a trial, and those that help are offered with the result",
+          "The three plans lean to different sides: fewest broken wishes, lowest cost, closest to last time",
+          "After a change of rules the old plans stay, paler, until new ones are made",
+          "Fixed shifts stay in all new plans",
+          "The same rules give the same plans",
+          "Nothing is published. Nobody is told"
+        ],
+        "states": [
+          "Before the first plan: the rules, and one button",
+          "Working: how many of 3 are ready",
+          "No complete plan: how many stay open, and which rule would help",
+          "Rules changed: the plans are marked as old",
+          "One wish shown: only its shifts are marked",
+          "Lessons: the same page with classes, subjects and teachers",
+          "Used as draft, with Undo"
+        ],
+        "keyboard": [
+          "Arrows: from plan to plan",
+          "Tab: rules, wishes, button, plans, broken wishes, week",
+          "Enter or Space on a shift: fix it, or let it go"
+        ],
+        "phone": "Rules fold into one line on top. The plans stand below each other, then the broken wishes, then one day at a time.",
+        "a11y": [
+          "The plans are a group of radio buttons that hold their numbers in the name",
+          "Progress and the result are read out",
+          "Marked shifts are also named in the list of broken wishes"
+        ],
+        "copy": [
+          "“Must hold” and “Would be nice”, not “Hard and soft constraints”",
+          "“2 shifts find nobody under these rules”",
+          "“Most hours a week: 38 h, all filled”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Compare the three cards and choose; the week is for a larger screen"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "calendars-on-tablet",
+          "how": "Hold a shift to fix it while the plan is talked over at a table"
+        },
+        {
+          "formFactor": "chat",
+          "ref": "",
+          "how": "“Make next week like this one, but Sofia is off on Sunday” gives the same three plans"
+        },
+        {
+          "formFactor": "paper",
+          "ref": "",
+          "how": "The chosen timetable for the wall, one sheet per class"
+        }
+      ],
+      "alternatives": [
+        "weekly-roster-grid",
+        "work-rule-warnings",
+        "roster-with-staffing-demand",
+        "rule-builders"
+      ],
+      "states": [
+        "default",
+        "before-the-first-plan",
+        "one-wish-shown",
+        "rules-changed",
+        "no-complete-plan",
+        "lessons"
+      ],
+      "height": 900,
+      "width": "full",
+      "apps": [
+        "hr",
+        "health",
+        "education",
+        "logistics"
       ]
     }
   ],

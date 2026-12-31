@@ -196,10 +196,10 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Trend line on a scatter `trend-line-on-a-scatter` | element | 29 | built | `pattern-charts` | 1 of 3 | Fitted line that shows the overall direction |
 | Venn diagram `venn-diagram` | component | 29 | built | `relationship-charts` | 1 of 4 | What groups share and where they differ |
 | Benchmark report `benchmark-report` | page | 27 | built | `analytics-report-pages` | 1 of 4 | How you do against others like you |
-| Business profile insights `business-profile-insights` | page | 27 | mapped |  | 0 of 2 | How often a business was seen, called and visited |
+| Business profile insights `business-profile-insights` | page | 27 | built | `business-profiles` | 1 of 2 | How often a business was seen, called and visited |
 | Butterfly chart `butterfly-chart` | component | 27 | built | `relationship-charts` | 1 of 3 | Two groups back to back on a shared middle |
 | Channel path `channel-path` | component | 27 | built | `customer-paths` | 1 of 1 | Order of touches before buying |
-| Compliance dashboard `compliance-dashboard` | page | 27 | mapped |  | 0 of 2 | Which rules are met, what is due and the proof |
+| Compliance dashboard `compliance-dashboard` | page | 27 | built | `risk-and-compliance` | 1 of 3 | Which rules are met, what is due and the proof |
 | Event explorer `event-explorer` | screen | 27 | built | `event-tracking` | 4 of 4 | Every tracked event as it comes in, with its properties |
 | Fundraising thermometer `fundraising-thermometer` | component | 27 | built | `fundraising-pages` | 1 of 6 | Money raised towards a goal |
 | Glanceable home board `glanceable-home-board` | page | 27 | reviewed | `dashboards-on-home` | 0 of 2 | A page of small live cards you arrange, for home or phone |
@@ -222,12 +222,12 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Class progress grid `class-progress-grid` | component | 25 | built | `school-reports` | 1 of 3 | Which pupil has reached which goal |
 | Donations dashboard `donations-dashboard` | page | 25 | built | `dashboards` | 1 of 4 | Gifts, givers and campaigns, and who has lapsed |
 | Error bars `error-bars` | element | 25 | built | `chart-parts` | 1 of 3 | Margin of error on a point or bar |
-| Health measure page `health-measure-page` | screen | 25 | mapped |  | 0 of 3 | One body measure over day, week, month and year |
+| Health measure page `health-measure-page` | screen | 25 | built | `habit-and-fitness-trackers` | 1 of 3 | One body measure over day, week, month and year |
 | Key influencers `key-influencers` | component | 25 | built | `model-results` | 3 of 3 | What makes a result more or less likely |
 | Lollipop chart `lollipop-chart` | component | 25 | built | `bar-share-charts` | 1 of 3 | A lighter bar chart: thin stem with a dot at the value |
 | Net worth chart `net-worth-chart` | component | 25 | reviewed | `bank-overview-pages` | 1 of 4 | What is owned and owed over time |
 | Portfolio allocation `portfolio-allocation` | component | 25 | built | `bank-overview-pages` | 1 of 4 | How money is spread by kind, sector or country |
-| Screen time report `screen-time-report` | page | 25 | mapped |  | 0 of 2 | Time by app and day, with limits |
+| Screen time report `screen-time-report` | page | 25 | built | `habit-and-fitness-trackers` | 1 of 2 | Time by app and day, with limits |
 | Seasonality chart `seasonality-chart` | component | 25 | built | `trend-charts` | 1 of 3 | Years laid over each other by month |
 | Test results over time `test-results-over-time` | component | 25 | reviewed | `health-record-pages` | 2 of 2 | One health measure over years with its range and treatment marks |
 | Time zone of a report `time-zone-of-a-report` | element | 25 | built | `chart-controls` | 1 of 3 | Says and sets which time zone and week start the figures use |

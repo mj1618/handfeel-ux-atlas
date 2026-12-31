@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Change or cancel approved leave</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by all leave options ---- */
+  body { background: var(--surface); }
+  h1:focus, h2:focus { outline: 0; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; }
+  .h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; }
+  .h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+  .say { display: flex; gap: var(--sp-2); margin: 0; line-height: 21px; text-wrap: pretty; } .say > .ui-icon { flex: none; margin-top: 1px; } .say--good > .ui-icon { color: var(--good); } .say--warn > .ui-icon { color: var(--warn); } .say--bad > .ui-icon { color: var(--bad); }
+  button.ui-link { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 112px; } .h1 { font-size: 22px; line-height: 29px; } }
+
+  /* ---- this option ---- */
+#other { min-height: 28px; }
+  .two { display: grid; grid-template-columns: 252px minmax(0, 1fr); gap: 0 var(--sp-12); margin-top: var(--sp-6); align-items: start; }
+  .mine { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .mine li { border-bottom: 1px solid var(--line); } .mine button { display: block; width: 100%; padding: 12px; border: 0; background: none; color: var(--text); font: inherit; text-align: left; line-height: 20px; cursor: pointer; } .mine button:hover { background: var(--wash-1); } .mine button[aria-current] { background: var(--wash-accent); } .mine b { display: block; font-weight: var(--fw-medium); } .mine small { font-size: var(--fs-13); color: var(--text-muted); }
+  .main { display: grid; gap: var(--sp-6); min-width: 0; } .big { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; }
+  .split { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--sp-6) var(--sp-10); align-items: start; } .split > * { min-width: 0; }
+  .weeks { width: 100%; border-collapse: separate; border-spacing: 0 6px; table-layout: fixed; } .weeks th { padding: 0; font-size: var(--fs-12); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); text-align: center; } .weeks tbody th { text-align: left; } .weeks th:first-child { width: 52px; } .weeks td { padding: 0 2px; }
+  .weeks span.d, .weeks button { display: grid; place-items: center; width: 100%; height: 44px; font: inherit; font-variant-numeric: tabular-nums; } .weeks span.d { color: var(--text-muted); font-size: var(--fs-13); } .weeks .holiday { box-shadow: inset 0 0 0 1px var(--line); border-radius: var(--r-md); } .weeks .locked { background: var(--surface-2); border-radius: var(--r-md); color: var(--text); }
+  .weeks button { position: relative; padding: 0; border: 1px solid var(--primary); border-radius: var(--r-md); background: var(--primary); color: var(--on-primary); font-weight: var(--fw-strong); cursor: pointer; touch-action: manipulation; } .weeks button[aria-pressed="true"] { border: 1px dashed var(--line-field); background: var(--surface); color: var(--text); font-weight: var(--fw-regular); text-decoration: line-through; } .weeks button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .key { display: flex; flex-wrap: wrap; gap: 4px var(--sp-4); margin: 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .key span { display: inline-flex; align-items: center; gap: 6px; } .key i { width: 16px; height: 16px; border-radius: 4px; background: var(--primary); } .key .off i { background: none; border: 1px dashed var(--line-field); } .key .lock i { background: var(--surface-2); }
+  .quick { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-3); }
+  .calc { margin: 0; } .calc > div { display: flex; justify-content: space-between; gap: var(--sp-4); padding: 6px 0; line-height: 20px; } .calc small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .calc dd { margin: 0; font-variant-numeric: tabular-nums; white-space: nowrap; } .calc .is-sum { margin-top: 4px; padding-top: 9px; border-top: 1px solid var(--text); font-weight: var(--fw-strong); } .calc .is-sum small { font-weight: var(--fw-regular); }
+  .right { display: grid; gap: var(--sp-4); } .acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); } .acts__sum { display: none; }
+  .done { max-width: 620px; display: grid; gap: var(--sp-6); } .done .ui-row { flex-wrap: wrap; } .try { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); font-size: var(--fs-13); color: var(--text-muted); }
+  .ba { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4) var(--sp-8); margin: 0; padding: var(--sp-4) 0; border-block: 1px solid var(--line); } .ba dt { color: var(--text-muted); font-size: var(--fs-13); } .ba dd { margin: 0; line-height: 21px; } .ba b { display: block; font-size: var(--fs-16); line-height: 24px; }
+  @media (max-width: 1000px) { .split { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 860px) {
+    .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .mine { display: flex; overflow-x: auto; gap: var(--sp-2); border: 0; margin: 0 calc(-1 * var(--sp-4)); padding: 2px var(--sp-4) 6px; } .mine li { flex: 0 0 auto; border: 1px solid var(--line-press); border-radius: var(--r-md); overflow: clip; }
+    .acts:not(:empty) { position: fixed; inset: auto 0 0; z-index: 7; flex-wrap: nowrap; justify-content: space-between; padding: 10px var(--sp-4) calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--surface); } .acts__sum { display: block; min-width: 0; line-height: 19px; } .acts__sum small { display: block; font-size: var(--fs-13); color: var(--text-muted); } html { scroll-padding-bottom: 96px; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div id="ask-view">
+    <h1 class="h1">Change your leave</h1>
+    <div class="two"><nav aria-label="Your leave"><ul class="mine" id="mine"></ul></nav><section class="main" id="main" aria-labelledby="t"></section></div>
+  </div>
+  <section class="done" id="done" hidden></section>
+</main>
+<script>
+/* ---- the same people, days and rules in every option of this type ---- */
+const D = ui.date, iso = D.iso, day = D.fromIso, add = (s, n) => iso(D.addDays(day(s), n)), TODAY = iso(D.today());
+const HOLIDAYS = { '2026-12-25': 'Christmas Day', '2026-12-28': 'Boxing Day holiday', '2027-01-01': 'New Year’s Day', '2027-03-26': 'Good Friday', '2027-03-29': 'Easter Monday', '2027-05-03': 'Early May holiday', '2027-05-31': 'Spring holiday', '2027-08-30': 'Summer holiday', '2027-12-27': 'Christmas Day holiday', '2027-12-28': 'Boxing Day holiday' };
+const WEEK = [1, 2, 3, 4, 5], ME = 'priya', NEEDED = 5;
+const TEAM = [
+  { id: 'priya', name: 'Priya Raghunathan', av: 5, days: [1, 2, 3, 4] }, { id: 'aisha', name: 'Aisha Bello', av: 3, days: [2, 3, 4, 5] },
+  { id: 'daniel', name: 'Daniel Kowalczyk', av: 2, days: WEEK }, { id: 'grace', name: 'Grace Nakamura', av: 6, days: WEEK },
+  { id: 'luca', name: 'Luca Ferrante', av: 1, days: WEEK }, { id: 'meilin', name: 'Mei-Lin Hartono', av: 4, days: WEEK },
+  { id: 'sofia', name: 'Sofia Papadopoulos-Whitmore', av: 5, days: WEEK }, { id: 'tom', name: 'Tom Abernathy', av: 2, days: WEEK }];
+const AWAY = [['priya', '2026-12-21', '2026-12-23'], ['daniel', '2026-12-29', '2027-01-08'], ['luca', '2026-12-29', '2026-12-31'], ['aisha', '2026-12-29', '2026-12-30'], ['tom', '2027-01-06', '2027-01-06', 'pm'], ['meilin', '2027-01-18', '2027-01-22'], ['grace', '2027-01-25', '2027-01-29'],
+  ['priya', '2027-02-08', '2027-02-09'], ['sofia', '2027-02-15', '2027-02-19'], ['tom', '2027-02-15', '2027-02-17'], ['aisha', '2027-02-16', '2027-02-18'],
+  ['tom', '2027-03-22', '2027-03-25'], ['luca', '2027-03-30', '2027-04-09'], ['meilin', '2027-03-31', '2027-04-01'],
+  ['daniel', '2027-05-04', '2027-05-14'], ['aisha', '2027-05-25', '2027-05-28'], ['meilin', '2027-05-24', '2027-05-27'], ['tom', '2027-05-24', '2027-05-27'], ['grace', '2027-06-14', '2027-06-25'],
+  ['luca', '2027-07-19', '2027-07-30'], ['tom', '2027-07-26', '2027-08-06'], ['sofia', '2027-08-02', '2027-08-13'], ['daniel', '2027-08-10', '2027-08-13'], ['meilin', '2027-08-16', '2027-08-20'],
+  ['grace', '2027-10-18', '2027-10-22'], ['aisha', '2027-10-26', '2027-10-29'], ['tom', '2027-12-20', '2027-12-24'], ['luca', '2027-12-20', '2027-12-23'], ['sofia', '2027-12-21', '2027-12-31']]
+  .map(([who, from, to, part]) => ({ who, from, to, part }));
+const person = (id) => TEAM.find((p) => p.id === id), first = (p) => p.name.split(' ')[0], initials = (n) => n.split(/[ -]/).filter(Boolean).map((w) => w[0]).filter((c, i, a) => i === 0 || i === a.length - 1).join('');
+const dow = (s) => day(s).getDay(), free = (s) => dow(s) === 0 || dow(s) === 6, works = (p, s) => p.days.includes(dow(s)) && !HOLIDAYS[s];
+const span = (a, b) => { const out = []; for (let s = a; s <= b; s = add(s, 1)) out.push(s); return out; };
+const awayOn = (p, s, list = AWAY) => works(p, s) && list.find((l) => l.who === p.id && l.from <= s && l.to >= s);
+/* how many are in on a day; a half day away counts as in */
+const inOn = (s, list = AWAY) => TEAM.filter((p) => works(p, s) && !(awayOn(p, s, list) && !awayOn(p, s, list).part)).length;
+/* what a stretch of leave costs one person: the days that count, and why the others do not */
+const cost = (p, a, b, startHalf, endHalf, booked = AWAY) => {
+  const rows = span(a, b).map((s) => ({ s, why: HOLIDAYS[s] && !free(s) ? 'holiday' : free(s) ? 'weekend' : !works(p, s) ? 'off' : awayOn(p, s, booked) ? 'booked' : 'leave', n: 1 }));
+  rows.forEach((r, i) => { if (r.why !== 'leave') r.n = 0; else if ((i === 0 && startHalf) || (i === rows.length - 1 && endHalf)) r.n = .5; });
+  return { rows, days: rows.reduce((t, r) => t + r.n, 0) };
+};
+/* Priya's balance at the end of a day: 1.6 days on the 1st of each month; after 31 March at most 5 move into the new leave year */
+const START = 7.4, EARN = 1.6, KEEP = 5, r1 = (n) => Math.round(n * 10) / 10;
+const ledger = (to, plans = []) => {
+  const p = person(ME), mine = AWAY.filter((l) => l.who === ME).concat(plans); let bal = START; const rows = [];
+  for (let s = add(TODAY, 1); s <= to; s = add(s, 1)) {
+    if (s.slice(5) === '04-01' && bal > KEEP) { rows.push({ s, what: 'lost', n: r1(KEEP - bal), bal: KEEP }); bal = KEEP; }
+    if (s.slice(8) === '01') { bal = r1(bal + EARN); rows.push({ s, what: 'earned', n: EARN, bal }); }
+    const l = mine.find((x) => x.from <= s && x.to >= s);
+    if (l && works(p, s)) { const n = l.half || (l.startHalf && s === l.from) || (l.endHalf && s === l.to) ? .5 : 1; bal = r1(bal - n); rows.push({ s, what: 'leave', n: -n, bal, l }); }
+  }
+  return { bal, rows };
+};
+const balance = (s, plans) => ledger(s, plans).bal;
+/* words */
+const MON = (s, long) => D.MONTHS[day(s).getMonth()].slice(0, long ? 99 : 3), WD = (s) => D.DAYS[dow(s)].slice(0, 3), num = (s) => day(s).getDate();
+const say = (s, long) => `${WD(s)} ${num(s)} ${MON(s, long)}`, sayRange = (a, b, long) => a === b ? say(a, long) : `${say(a, long)} to ${say(b, long)}`;
+const shortRange = (a, b) => a === b ? `${num(a)} ${MON(a)}` : a.slice(0, 7) === b.slice(0, 7) ? `${num(a)} to ${num(b)} ${MON(b)}` : `${num(a)} ${MON(a)} to ${num(b)} ${MON(b)}`;
+const days = (n) => n === .5 ? 'half a day' : `${r1(n)} ${n === 1 ? 'day' : 'days'}`, cap = (t) => t[0].toUpperCase() + t.slice(1), minus = (n) => String(r1(n)).replace('-', '−');
+const list = (a) => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`;
+const face = (p, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${p.av}" aria-hidden="true">${initials(p.name)}</span>`;
+
+/* ---- this option ---- */
+const $ = (id) => document.getElementById(id), me = person(ME), esc = ui.escape, PAID = '2026-12-27';
+for (let i = AWAY.length; i--;) if (AWAY[i].who === ME) AWAY.splice(i, 1); // Priya's own leave is kept below, because it changes here
+const fresh = (part) => [{ id: 'mar', from: '2027-03-22', to: '2027-04-01', by: '14 December' }, { id: 'feb', from: '2027-02-08', to: '2027-02-09', by: '30 November' }, { id: 'dec', from: '2026-12-21', to: part ? '2027-01-07' : '2026-12-23', by: '9 November' }];
+let LEAVE = fresh(), cur = 'mar', back = new Set(), why = '', step = '';
+const L = () => LEAVE.find((l) => l.id === cur), gone = (l) => l.gone || [], daysOf = (l) => span(l.from, l.to).filter((s) => works(me, s) && !gone(l).includes(s)), locked = (s) => s <= PAID;
+const plans = (off) => LEAVE.flatMap((l) => daysOf(l).filter((s) => !(l.id === cur && off.has(s)))).map((s) => ({ who: ME, from: s, to: s }));
+const at = (l) => l.to, bal = (off) => balance(at(L()), plans(off)), lostBy = (off) => -r1(ledger(at(L()), plans(off)).rows.filter((r) => r.what === 'lost').reduce((t, r) => t + r.n, 0));
+const total = (l) => daysOf(l).length, sum = () => { const n = back.size, old = bal(new Set()), now = bal(back); return { n, old, now, lost: r1(lostBy(back) - lostBy(new Set())), all: n === total(L()) }; };
+const runs = (set) => { const out = []; [...set].sort().forEach((s) => { const r = out.at(-1); if (r && !span(r[1], s).slice(1, -1).some((x) => works(me, x))) r[1] = s; else out.push([s, s]); }); return list(out.map(([a, b]) => shortRange(a, b))); };
+
+function mineList() {
+  $('mine').innerHTML = LEAVE.map((l) => { const n = total(l), lock = daysOf(l).every(locked); return `<li><button type="button" data-l="${l.id}" ${l.id === cur ? 'aria-current="true"' : ''}><b>${shortRange(l.from, l.to)}</b><small>${!n ? 'Cancelled' : `${days(n)}, ${lock ? 'taken' : 'approved'}`}</small></button></li>`; }).join('');
+}
+function grid(l) {
+  const start = add(l.from, -((dow(l.from) + 6) % 7)), all = span(start, add(l.to, (7 - dow(l.to)) % 7)); let html = '';
+  for (let w = 0; w < all.length; w += 7) html += `<tr><th scope="row">${num(all[w])} ${MON(all[w])}</th>${all.slice(w, w + 7).map((s) => {
+    if (s < l.from || s > l.to) return '<td><span class="d"></span></td>'; const out = gone(l).includes(s), leave = works(me, s) && !out;
+    if (!leave) return `<td><span class="d${HOLIDAYS[s] ? ' holiday' : ''}" title="${HOLIDAYS[s] || (out ? 'Given back' : 'You do not work')}">${num(s)}<span class="ui-sr">, ${HOLIDAYS[s] || (out ? 'given back' : 'not a working day')}</span></span></td>`;
+    if (locked(s)) return `<td><span class="d locked" title="Already taken">${num(s)}<span class="ui-sr">, already taken</span></span></td>`;
+    return `<td><button type="button" data-s="${s}" aria-pressed="${back.has(s)}" aria-label="Give back ${say(s, 1)}">${num(s)}</button></td>`; }).join('')}</tr>`;
+  return `<table class="weeks"><thead><tr><th><span class="ui-sr">Week from</span></th>${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => `<th scope="col">${d}</th>`).join('')}</tr></thead><tbody>${html}</tbody></table>`;
+}
+function draw() { // the frame, once for each leave; pressing days changes only what is in fill()
+  const l = L(), open = daysOf(l).filter((s) => !locked(s)), shut = daysOf(l).filter(locked); mineList();
+  $('main').innerHTML = `<div><h2 class="big" id="t" tabindex="-1">${sayRange(l.from, l.to, 1)}</h2><p class="quiet">${days(total(l))} of annual leave, approved by Grace Nakamura on ${l.by}</p></div>`
+    + (shut.length ? `<div class="ui-alert ${open.length ? '' : 'ui-alert--warn'}">${ui.icon('lock')}<div class="ui-alert__body"><p class="ui-alert__title">${open.length ? `${shortRange(shut[0], shut.at(-1))}: too late to change here` : 'Too late to change here'}</p><p>${open.length ? 'These days are' : 'You took these days, and they are'} in the pay for 14 to 27 December. Did you work after all? Owen Lindqvist in HR can correct it.</p>${open.length ? '' : '<p style="margin-top:12px"><button class="ui-btn" type="button" id="hr">Ask Owen to correct it</button></p>'}</div></div>` : '')
+    + (open.length || !total(l) ? `<div class="split"><div><p class="p" style="margin:0 0 8px"><b>Press the days you want back</b></p>${grid(l)}<p class="key"><span><i></i>Leave</span><span class="off"><i></i>You give it back</span>${shut.length ? '<span class="lock"><i></i>Taken</span>' : ''}</p>${open.length ? '<div class="quick"><button type="button" class="ui-btn" id="all"></button></div>' : ''}</div><div class="right"><div id="calc" aria-live="polite"></div><div class="ui-field" id="why-f"><label class="ui-label" for="why">Reason <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="why" value="${esc(why)}" autocomplete="off"></div><div class="acts" data-ui-foot><span class="acts__sum" id="bar"></span><button type="button" class="ui-btn ui-btn--primary ui-btn--lg" id="send"></button></div><p class="quiet" id="goes"></p></div></div><p class="quiet">More days, or other dates? <button type="button" class="ui-link" id="other">Request the new days</button> first. This leave stays yours until they are approved.</p>` : '');
+  fill();
+}
+function fill() {
+  const l = L(), b = $('calc'); if (!b) return; const s = sum(), open = daysOf(l).filter((x) => !locked(x));
+  document.querySelectorAll('[data-s]').forEach((x) => x.setAttribute('aria-pressed', back.has(x.dataset.s)));
+  if ($('all')) $('all').textContent = back.size === open.length ? 'Keep all days' : open.length === total(l) ? `Cancel all ${days(open.length)}` : `Give back all ${open.length} that are left`;
+  $('why-f').hidden = !s.n; $('send').hidden = !open.length; $('send').disabled = !s.n; $('send').textContent = !s.n ? 'Choose days first' : s.all ? 'Ask to cancel' : `Ask for ${days(s.n)} back`;
+  $('bar').innerHTML = s.n ? `<b>${s.n === 1 ? '1 day' : `${s.n} days`} back</b><small>${s.now} left after</small>` : `<b>${days(total(l))} of leave</b><small>${s.old} left after</small>`;
+  $('goes').textContent = s.n ? 'Grace Nakamura has to agree again. Until she does, all days stay booked.' : '';
+  const when = `${num(at(l))} ${MON(at(l), 1)}`;
+  b.innerHTML = !total(l) ? '<p class="big">This leave is cancelled</p>' : !s.n ? `<p class="big">Nothing changes yet</p><p class="quiet">You have ${days(s.old)} left on ${when}.</p>`
+    : `<p class="big">${s.n === 1 ? '1 day comes' : `${s.n} days come`} back</p><p class="quiet">${runs(back)}</p><dl class="calc" style="margin-top:12px"><div><dt>Left on ${when} as booked</dt><dd>${s.old}</dd></div><div><dt>Days that come back</dt><dd>+${s.n}</dd></div>${s.lost > 0 ? `<div><dt>End on 31 March<small>at most ${KEEP} days move on</small></dt><dd>−${s.lost}</dd></div>` : ''}<div class="is-sum"><dt>Left on ${when}${s.all ? '' : `<small>and ${days(total(l) - s.n)} of leave stay</small>`}</dt><dd>${days(s.now)}</dd></div></dl>${s.lost > 0 ? `<p class="say say--warn" style="margin-top:12px">${ui.icon('alert')}<span><b>${days(s.lost)} would be lost.</b> Take them before 31 March, or keep more of this leave.</span></p>` : ''}`;
+}
+/* press a day, or press and pull over several with the mouse */
+let pull = null; const flip = (s, on) => { if (back.has(s) === on) return; on ? back.add(s) : back.delete(s); fill(); };
+$('main').addEventListener('pointerdown', (e) => { const b = e.target.closest('[data-s]'); if (!b || e.button || e.pointerType !== 'mouse') return; pull = { on: !back.has(b.dataset.s) }; flip(b.dataset.s, pull.on); });
+$('main').addEventListener('pointerover', (e) => { const b = e.target.closest('[data-s]'); if (pull && b) flip(b.dataset.s, pull.on); });
+addEventListener('pointerup', () => { if (pull) setTimeout(() => { pull = null; }); });
+$('main').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.s) { if (!pull) flip(b.dataset.s, !back.has(b.dataset.s)); }
+  if (b.id === 'all') { const open = daysOf(L()).filter((x) => !locked(x)); back = new Set(back.size === open.length ? [] : open); fill(); }
+  if (b.id === 'send') { step = 'wait'; show(true); }
+  if (b.id === 'hr') { b.outerHTML = `<span class="ui-btn ui-btn--done" id="hr-d" tabindex="-1">${ui.icon('check')}Owen has been asked</span>`; $('hr-d').focus(); ui.say('Owen has been asked'); }
+  if (b.id === 'other') ui.toast('This opens the leave request form.'); });
+$('main').addEventListener('input', (e) => { if (e.target.id === 'why') why = e.target.value; });
+$('main').addEventListener('keydown', (e) => { const b = e.target.closest('[data-s]'), d = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key]; if (!b || !d) return; e.preventDefault(); const all = [...document.querySelectorAll('[data-s]')], i = all.indexOf(b);
+  (Math.abs(d) === 1 ? all[i + d] : all.find((x) => x.dataset.s === add(b.dataset.s, d)))?.focus(); });
+$('mine').addEventListener('click', (e) => { const b = e.target.closest('[data-l]'); if (!b) return; cur = b.dataset.l; back = new Set(); draw(); document.querySelector(`[data-l="${cur}"]`).focus(); });
+
+function show(focus) { // after sending: waiting, what Grace sees, and the answer
+  const v = $('done'), l = L(), s = step && back.size ? sum() : null; $('ask-view').hidden = !!step; v.hidden = !step; if (!step) return draw();
+  const what = s?.all ? 'cancel this leave' : `give back ${days(s?.n || 0)}`, keep = new Set(daysOf(l).filter((x) => !back.has(x)));
+  if (step === 'wait') v.innerHTML = `<div><h1 class="h1" tabindex="-1">You asked to ${what}</h1><p class="quiet">Leave from ${sayRange(l.from, l.to, 1)}</p></div><ol class="ui-timeline"><li class="is-done"><span>Asked to give back ${runs(back)}</span><time>Today</time></li><li class="is-now"><b>Waiting for Grace Nakamura</b><time>All ${days(total(l))} stay booked until she answers</time></li><li class="is-next"><span>${days(s.now)} left on ${num(at(l))} ${MON(at(l), 1)}, and the team calendar shows you in</span></li></ol><div class="ui-row"><button class="ui-btn" data-go="undo">Take the request back</button></div><div class="try"><span>Try it:</span><button class="ui-btn ui-btn--sm" data-go="grace">See what Grace gets</button></div>`;
+  if (step === 'grace') v.innerHTML = `<div><h1 class="h1" tabindex="-1">Priya wants to ${s.all ? 'cancel her leave' : `give back ${days(s.n)}`}</h1><p class="quiet">You approved this leave on ${l.by}${why ? `. Reason: “${esc(why)}”` : ''}</p></div><dl class="ba"><div><dt>Approved</dt><dd><b>${days(total(l))}</b>${shortRange(l.from, l.to)}</dd></div><div><dt>Would be</dt><dd><b>${keep.size ? days(keep.size) : 'No leave'}</b>${keep.size ? runs(keep) : 'Priya works all days'}</dd></div></dl><p class="say say--good">${ui.icon('check-circle')}<span>One more person is in on ${runs(back)}. Nobody else’s leave changes.</span></p><div class="ui-row"><button class="ui-btn ui-btn--primary" data-go="yes">Agree</button><button class="ui-btn" data-go="no">Leave it as approved</button></div>`;
+  if (step === 'yes') { const n = s.now, a = back.size, all = s.all, w = runs(back); l.gone = [...gone(l), ...back]; back = new Set();
+    v.innerHTML = `<div><h1 class="h1" tabindex="-1">${all ? 'Your leave is cancelled' : `${a === 1 ? '1 day is' : `${a} days are`} yours again`}</h1><p class="quiet">Grace agreed just now</p></div><dl class="ui-dl ui-dl--start"><dt>Given back</dt><dd>${w}</dd><dt>Leave you keep</dt><dd>${all ? 'None' : `${days(total(l))}: ${runs(new Set(daysOf(l)))}`}</dd><dt>Left on ${num(at(l))} ${MON(at(l), 1)}</dt><dd>${days(n)}</dd></dl><div class="ui-row"><button class="ui-btn" data-go="list">Back to your leave</button></div>`; }
+  if (step === 'no') v.innerHTML = `<div><h1 class="h1" tabindex="-1">Your leave stays as it was</h1><p class="quiet">Grace answered just now</p></div><p class="say">${ui.icon('chat')}<span>“Luca already plans to work these days for you. Let’s talk on Tuesday.”</span></p><p class="quiet">All ${days(total(l))} from ${shortRange(l.from, l.to)} are still approved. Nothing was taken off.</p><div class="ui-row"><button class="ui-btn" data-go="list">Back to your leave</button></div>`;
+  if (focus) { v.querySelector('h1').focus({ preventScroll: true }); scrollTo(0, 0); ui.settle(v); }
+}
+$('done').addEventListener('click', (e) => { const go = e.target.closest('[data-go]')?.dataset.go; if (!go) return;
+  if (go === 'undo') { step = ''; show(); $('send').focus({ preventScroll: true }); ui.toast('Request taken back. Your leave stays as approved.'); return; }
+  if (go === 'list') { step = ''; back = new Set(); why = ''; show(); $('t').focus({ preventScroll: true }); return; }
+  step = go; show(true); });
+document.addEventListener('ui:state', () => { const n = ui.state, some = ['2027-03-30', '2027-03-31', '2027-04-01']; LEAVE = fresh(n === 'partly-taken'); cur = { 'partly-taken': 'dec', 'too-late': 'dec' }[n] || 'mar'; why = ''; step = { waiting: 'wait', 'approver-sees': 'grace', 'given-back': 'yes' }[n] || '';
+  if (step) why = 'My sister’s wedding is shorter than planned';
+  back = new Set(n === 'cancel-all' ? daysOf(LEAVE[0]) : n === 'partly-taken' ? ['2027-01-06', '2027-01-07'] : ['nothing-chosen', 'too-late'].includes(n) ? [] : some); show(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Care team of a patient</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body{background:var(--surface)}
+h1[tabindex="-1"]:focus{outline:none}
+.pb{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-6);padding:var(--sp-3) var(--sp-8);border-bottom:1px solid var(--line);background:var(--surface);position:sticky;top:0;z-index:5}
+.pb__who{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 var(--sp-3);min-width:0}.pb__who b{font-size:var(--fs-16)}
+.pb__al{display:inline-flex;align-items:center;gap:var(--sp-2);color:var(--bad);font-weight:var(--fw-medium)}
+@media(max-width:640px){.pb{padding:var(--sp-3) var(--sp-4)}}
+h2[tabindex="-1"]:focus{outline:none}
+.page{max-width:1000px;margin:0 auto;padding:var(--sp-6) var(--sp-8) 96px;display:grid;gap:var(--sp-6)}
+.page>*{min-width:0}.page p{margin:0}
+.now{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);border-radius:var(--r-lg)}
+.now>div{padding:var(--sp-5);display:grid;gap:var(--sp-3);align-content:start;min-width:0}.now>div+div{border-left:1px solid var(--line)}
+.now h2{margin:0;font-size:var(--fs-14);line-height:20px;font-weight:var(--fw-medium);color:var(--text-muted)}
+.big{display:flex;gap:var(--sp-4);align-items:center;min-width:0}.big>div{min-width:0}.big b{display:block;font-size:var(--fs-20);line-height:var(--lh-20);overflow-wrap:anywhere}
+.away{color:var(--warn);font-weight:var(--fw-medium)}
+.acts{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.grp h2{margin:0;font-size:var(--fs-16);line-height:24px}.grp h2 span{font-weight:var(--fw-regular);font-size:var(--fs-13);color:var(--text-muted);margin-left:var(--sp-2)}
+.ppl{list-style:none;margin:var(--sp-2) 0 0;padding:0}.ppl li{display:grid;grid-template-columns:36px minmax(0,1.1fr) minmax(0,1.2fr) auto;gap:var(--sp-1) var(--sp-4);align-items:center;min-height:64px;padding:var(--sp-2) 0;border-top:1px solid var(--line)}
+.ppl .st{font-size:var(--fs-13)}.ppl .st span{display:block}.for{overflow-wrap:anywhere}.ppl .acts{flex-wrap:nowrap}
+.ppl li.is-past .ui-avatar{filter:grayscale(1)}
+#need{max-width:250px}
+@media(max-width:860px){.now{grid-template-columns:minmax(0,1fr)}.now>div+div{border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:700px){.ppl li{grid-template-columns:36px minmax(0,1fr) auto;align-items:start;padding:var(--sp-3) 0}.ppl .st{grid-column:2/-1;grid-row:2}.ppl .acts{grid-column:3;grid-row:1}}
+@media(max-width:640px){.pb{padding:var(--sp-3) var(--sp-4)}.page{padding:var(--sp-5) var(--sp-4) 96px}.now>div{padding:var(--sp-4)}.now .acts .ui-btn{flex:1}#need{max-width:none;flex:1 1 100%}.ppl .acts .is-msg{display:none}}
+</style>
+</head>
+<body>
+<header class="pb" aria-label="Patient">
+  <div class="pb__who"><b>Rosalind Achterberg</b><span class="ui-muted">67, female. Born 14 Mar 1959. No. 40822</span></div>
+  <span class="pb__al"><i data-ui-icon="alert sm"></i>Allergic to penicillin</span>
+</header>
+<main class="page">
+  <div class="ui-spread"><div><h1 class="ui-title" id="h" tabindex="-1">Care team</h1><p class="ui-small ui-muted" id="sub" style="margin-top:var(--sp-1)"></p></div><button class="ui-btn" id="addb"><i data-ui-icon="user-plus"></i>Add person</button></div>
+  <section class="now" id="now" aria-label="Right now"></section>
+  <div class="ui-spread" id="bar"><div class="ui-field" id="need" style="width:100%"><label class="ui-label" for="topic">Who helps with</label><span class="ui-select"><select id="topic"></select></span></div></div>
+  <div id="list" class="ui-stack ui-stack--lg" aria-live="polite"></div>
+</main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example data, not medical advice.</footer>
+<div class="ui-menu ui-menu--sheet" id="act" popover><button class="ui-menu__item" data-do="msg"><i data-ui-icon="mail"></i><span>Write a message</span></button><button class="ui-menu__item" data-do="lead"><i data-ui-icon="star"></i><span>Put in charge</span></button><button class="ui-menu__item" data-do="hours"><i data-ui-icon="clock"></i><span>When reachable</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-do="end"><i data-ui-icon="x"></i><span>Take off the team</span></button></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="msg" data-ui-strict><form id="mf" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="m-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><div class="ui-alert ui-alert--warn" id="m-a" hidden><i data-ui-icon="clock"></i><div class="ui-alert__body"><p class="ui-alert__title" id="m-at"></p><p id="m-ap"></p></div><button class="ui-btn ui-btn--sm" type="button" id="m-sw"></button></div><p class="ui-small ui-muted">About Rosalind Achterberg, no. 40822. The message is kept in her record.</p><div class="ui-field"><label class="ui-label" for="m-x">Message</label><textarea class="ui-textarea" id="m-x" autofocus></textarea><p class="ui-error" id="m-e" hidden>Write the message first.</p></div><label class="ui-choice"><input class="ui-check" type="checkbox" id="m-u"><span class="ui-choice__text"><span>Needs an answer today</span><span class="ui-small ui-muted">Goes to the person on duty as well</span></span></label></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Send message</button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="add"><form id="adf" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title">Add a person</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="a-n">Name</label><div class="ui-combo" data-ui-combo data-ui-create="Somebody outside: “{}”" id="a-c"><div class="ui-control"><input class="ui-input" id="a-n" autofocus placeholder="Type a name" autocomplete="off"></div><div class="ui-listbox" role="listbox" aria-label="People"><div class="ui-option" role="option" data-value="Dr Yusuf Karimi"><span class="ui-two"><span>Dr Yusuf Karimi</span><small>Kidney doctor, St Brigid Hospital</small></span></div><div class="ui-option" role="option" data-value="Mei Tanaka"><span class="ui-two"><span>Mei Tanaka</span><small>Physiotherapist, this clinic</small></span></div><div class="ui-option" role="option" data-value="Samuel Brandt"><span class="ui-two"><span>Samuel Brandt</span><small>Social worker, City of Yarra</small></span></div></div></div><p class="ui-error" id="a-e" hidden>Choose or type a name.</p></div><div class="ui-field"><label class="ui-label" for="a-w">What for</label><input class="ui-input" id="a-w" placeholder="Such as kidney checks" autocomplete="off"></div><div class="ui-field"><label class="ui-label" for="a-p">Phone <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="a-p" type="tel" autocomplete="off"></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Add to the team</button></div></form></dialog>
+<script>
+const $=(s,r=document)=>r.querySelector(s),E=ui.escape,S=ui.state
+/* it is Monday 28 December, 2:41 pm. in: can be reached now; until: text beside the name */
+const T={med:'Medicines',dia:'Diabetes',hea:'Blood pressure and heart',foot:'Feet and wounds',app:'Appointments and letters',home:'Help at home'}
+let L=[
+{id:'nwo',i:'AN',c:4,n:'Dr Amara Nwosu',r:'Usual doctor',g:'clinic',f:'Everything, decides on treatment',t:['med','dia','hea'],p:'03 5550 1461',in:1,st:'Here until 6 pm'},
+{id:'sun',i:'HS',c:2,n:'Dr Henrik Sund',r:'Doctor, stands in for Dr Nwosu',g:'clinic',f:'Diabetes, twice a year',t:['dia','med'],p:'03 5550 1462',in:1,st:'On duty until 8 pm'},
+{id:'imo',i:'BO',c:3,n:'Bridget O’Hara',r:'Diabetes nurse',g:'clinic',f:'Blood sugar, injections, food',t:['dia'],p:'03 5550 1465',in:1,st:'Here until 4 pm'},
+{id:'ree',i:'JR',c:5,n:'Jonah Reeve',r:'Practice nurse',g:'clinic',f:'Wound on the left heel, Mondays and Thursdays',t:['foot'],p:'03 5550 1466',in:0,st:'Off today',nx:'Back tomorrow, 8 am',cov:'sun'},
+{id:'des',i:'FD',c:1,n:'Front desk',r:'Reception',g:'clinic',f:'Appointments, letters, interpreter',t:['app'],p:'03 5550 1460',in:1,st:'Open until 6 pm'},
+{id:'pha',i:'EP',c:6,n:'Elm Street Pharmacy',r:'Pharmacy',g:'out',f:'Weekly pill box, repeats',t:['med'],p:'03 5550 1480',in:1,st:'Open until 6 pm'},
+{id:'kow',i:'MK',c:2,n:'Dr Magdalena Kowalczyk-Whitmore',r:'Heart specialist, St Brigid Hospital',g:'out',f:'Heart check once a year, next in March',t:['hea'],p:'03 5550 1730',in:0,st:'Clinic on Wednesdays',nx:'Secretary weekdays 9 am to 1 pm'},
+{id:'pod',i:'RS',c:3,n:'Ravi Sethi',r:'Podiatrist',g:'out',f:'Feet, every 8 weeks',t:['foot','dia'],p:'03 5550 1744',in:1,st:'Reachable until 5 pm'},
+{id:'pie',i:'PA',c:5,n:'Pieter Achterberg',r:'Husband, call first',g:'home',f:'May be told everything. Speaks Dutch and English',t:['home','med','app'],p:'0491 570 157',in:1,st:'Any time'},
+{id:'ann',i:'AV',c:4,n:'Anneke Visser',r:'Daughter',g:'home',f:'Emergencies only, no test results',t:['home'],p:'0491 570 158',in:1,st:'After 5 pm'}]
+let past=[{i:'GL',c:6,n:'Dr Graham Liddell',r:'Usual doctor',f:'Retired. Dr Nwosu took over',when:'Feb 2019 to May 2025'}],lead='nwo',duty='sun',topic='',cur,pastOpen=S==='former-members'
+if(S==='away')Object.assign(L[0],{in:0,st:'On leave until 4 Jan',nx:'Dr Sund decides until then',cov:'sun'})
+if(S==='nobody-in-charge')lead=''
+if(S==='after-hours'){L.forEach(x=>{if(x.g!=='home'){x.in=0;x.st='Closed'}});Object.assign(L[0],{st:'Back tomorrow, 8 am'});L.push({id:'nit',i:'NL',c:1,n:'After-hours doctor line',r:'Reads her record',g:'out',f:'Anything that cannot wait until morning',t:Object.keys(T),p:'03 5550 1999',in:1,st:'All night, until 8 am'});duty='nit'}
+if(S==='empty'){L=[];past=[];lead='';duty=''}
+const get=id=>L.find(x=>x.id===id),G=[['clinic','At this clinic'],['out','Outside'],['home','Family and home']]
+const av=(x,size='')=>`<span class="ui-avatar ${size} ui-avatar--${x.c}" aria-hidden="true">${E(x.i)}${x.in?'<span class="ui-avatar__dot"></span>':''}</span>`
+const call=(x,p)=>`<a class="ui-btn ${p===undefined?'ui-btn--sm':p?'ui-btn--primary':''}" href="tel:${(x.p||'').replace(/ /g,'')}" data-call="${x.id}" aria-label="Call ${E(x.n)}, ${x.p}">${ui.icon('phone',p===undefined?'sm':'')}${p===undefined?'Call':x.p}</a>`
+function big(x,t,p){return `<div><h2>${t}</h2><div class="big">${av(x,'ui-avatar--lg')}<div><b>${E(x.n)}</b><p class="ui-small ${x.in?'ui-muted':'away'}">${E(x.st)}${x.in?`. ${E(x.r)}`:''}</p>${x.nx&&!x.in?`<p class="ui-small">${E(x.nx)}</p>`:''}</div></div><div class="acts">${call(x,p)}<button class="ui-btn" data-msg="${x.id}">${ui.icon('mail')}Message</button></div></div>`}
+function row(x){return `<li>${av(x)}<span class="ui-two ui-two--wrap"><span><b>${E(x.n)}</b></span><small>${E(x.r)}${x.id===lead?', in charge':''}</small></span><span class="st"><span class="for">${E(x.f||'')}</span><span class="${x.in||S==='after-hours'?'ui-muted':'away'}">${E(x.st)}${x.nx&&!x.in?`. ${E(x.nx)}`:''}</span></span><span class="acts">${x.p?call(x):''}<button class="ui-btn ui-btn--sm ui-btn--icon is-msg" data-msg="${x.id}" aria-label="Message to ${E(x.n)}">${ui.icon('mail','sm')}</button><button class="ui-btn ui-btn--sm ui-btn--ghost ui-btn--icon" data-more="${x.id}" data-ui-menu="act" data-ui-align="end" aria-label="More for ${E(x.n)}">${ui.icon('more','sm')}</button></span></li>`}
+function draw(focus){
+ const a=get(lead),b=get(duty);$('#now').hidden=$('#bar').hidden=!L.length;$('#sub').textContent=L.length?`${L.length} people. Monday 28 December, ${S==='after-hours'?'9:15 pm':'2:41 pm'}`:''
+ if(L.length)$('#now').innerHTML=(a?big(a,'In charge of her care',!!a.in&&S!=='after-hours'):`<div><h2>In charge of her care</h2><div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">Nobody is in charge</p><p>Test results have no one to go to. Choose “Put in charge” at a doctor.</p></div></div></div>`)+(b?big(b,'On duty now',!(a&&a.in)||S==='after-hours'):'')
+ const l=L.filter(x=>!topic||x.t.includes(topic)).sort((x,y)=>topic?y.in-x.in:0)
+ $('#list').innerHTML=!L.length?`<div class="ui-empty"><i data-ui-art="people"></i><h3>Nobody on the team yet</h3><p>Start with the doctor who decides. Then add everybody else who treats or helps her.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-add>Add the doctor in charge</button></div></div>`:
+  (topic?[[0,T[topic]]]:G).map(([g,t])=>{const r=l.filter(x=>!g||x.g===g);return r.length?`<section class="grp"><h2>${t}<span>${r.length}</span></h2><ul class="ppl">${r.map(row).join('')}</ul></section>`:''}).join('')+(past.length&&!topic?`<section class="grp"><button class="ui-btn ui-btn--ghost ui-btn--fold" id="pb" aria-expanded="${pastOpen}" style="margin-left:-12px">${ui.icon(pastOpen?'chevron-down':'chevron-right','sm')}No longer on the team (${past.length})</button>${pastOpen?`<ul class="ppl">${past.map(x=>`<li class="is-past">${av({...x,in:0})}<span class="ui-two ui-two--wrap"><span>${E(x.n)}</span><small>${E(x.r)}</small></span><span class="st"><span>${E(x.f)}</span><span class="ui-muted">${x.when}</span></span><span></span></li>`).join('')}</ul>`:''}</section>`:'')
+ if(focus)($(focus)||$('#h')).focus()}
+$('#topic').innerHTML=`<option value="">Everything</option>`+Object.entries(T).map(([k,t])=>`<option value="${k}">${t}</option>`).join('')
+$('#topic').onchange=e=>{topic=e.target.value;draw()}
+/* message: somebody who is away offers the person who stands in */
+function write(x,by){cur=x;$('#m-t').textContent=`Message to ${x.n}`;$('#m-e').hidden=true;const c=!x.in&&get(x.cov||duty);$('#m-a').hidden=!!x.in;$('#m-at').textContent=`${x.st}${x.nx?`. ${x.nx}`:''}`;$('#m-ap').textContent='The message waits until then.';$('#m-sw').hidden=!c||c===x;if(c)$('#m-sw').textContent=`Write to ${c.n}`;if(!$('#msg').open){$('#m-x').value='';$('#m-u').checked=false;ui.open('msg',by)}$('#m-x').focus()}
+$('#m-sw').onclick=()=>write(get(cur.cov||duty))
+$('#m-x').addEventListener('input',()=>{$('#m-e').hidden=true;$('#m-x').removeAttribute('aria-invalid')})
+$('#mf').addEventListener('submit',e=>{e.preventDefault();if(!$('#m-x').value.trim()){$('#m-e').hidden=false;$('#m-x').setAttribute('aria-invalid','true');return $('#m-x').focus()}const d=$('#m-u').checked&&cur.id!==duty&&get(duty);ui.close('msg');ui.toast(`Sent to ${cur.n}${d?` and ${d.n}`:''}`,{kind:'good'})})
+document.addEventListener('click',e=>{const t=e.target.closest('[data-call],[data-msg],[data-add],#pb');if(!t)return
+ if(t.dataset.call){e.preventDefault();const x=get(t.dataset.call);return ui.toast(`Calling ${x.n}, ${x.p}`)}
+ if(t.dataset.msg)return write(get(t.dataset.msg),t);if('add' in t.dataset)return ui.open('add',t);if(t.id==='pb'){pastOpen=!pastOpen;return draw('#pb')}
+})
+/* before the kit opens the menu */
+document.addEventListener('click',e=>{const t=e.target.closest('[data-more]');if(!t)return;cur=get(t.dataset.more);$('[data-do=lead]').hidden=cur.id===lead||cur.g!=='clinic'||!/^Dr /.test(cur.n)},true)
+$('#act').addEventListener('click',e=>{const d=e.target.closest('[data-do]')?.dataset.do;if(!d)return;const x=cur,b=$(`[data-more="${x.id}"]`);ui.hide($('#act'))
+ if(d==='msg')setTimeout(()=>write(x,b));if(d==='hours')ui.toast(`${x.n}: ${x.st}${x.nx?`. ${x.nx}`:''}`)
+ if(d==='lead'){const was=lead;lead=x.id;draw(`[data-more="${x.id}"]`);ui.toast(`${x.n} is in charge and gets her test results`,{action:'Undo',onAction(){lead=was;draw()}})}
+ if(d==='end'){const was=[L,past,lead,duty];L=L.filter(y=>y!==x);past=[{...x,when:'Until 28 Dec 2026'},...past];if(lead===x.id)lead='';if(duty===x.id)duty='';draw('#h');ui.toast(`${x.n} is off the team`,{action:'Undo',onAction(){[L,past,lead,duty]=was;draw()}})}})
+$('#addb').onclick=e=>ui.open('add',e.currentTarget)
+$('#adf').addEventListener('submit',e=>{e.preventDefault();const n=($('#a-c').uiValue||$('#a-n').value).trim();if(!n){$('#a-e').hidden=false;return $('#a-n').focus()}const o=[...document.querySelectorAll('#a-c [role=option]')].find(x=>x.dataset.value===n),r=o?$('small',o).textContent:'Added by you',id='n'+Date.now(),x={id,i:n.replace(/^Dr /,'').split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase(),c:1+n.length%6,n,r,g:L.length&&!/this clinic/.test(r)?'out':'clinic',f:$('#a-w').value.trim(),t:[],p:$('#a-p').value.trim(),in:0,st:'Hours not known yet'};if(!L.length)lead=id;L.push(x);ui.close('add');$('#a-c').uiSet('');$('#a-w').value=$('#a-p').value='';$('#a-e').hidden=true;topic='';$('#topic').value='';setTimeout(()=>draw(`[data-more="${id}"]`));ui.toast(`${n} added to the team`,{action:'Undo',onAction(){L=L.filter(y=>y!==x);if(lead===id)lead='';draw()}})})
+draw()
+if(S==='one-topic'){topic=$('#topic').value='foot';draw()}
+if(S==='write-to-someone-away')addEventListener('load',()=>write(get('ree'),$('[data-msg=ree]')))
+</script>
+</body>
+</html>

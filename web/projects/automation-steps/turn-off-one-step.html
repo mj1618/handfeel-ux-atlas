@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turn off one step of an automation</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  [hidden] { display: none !important; }
+  .page { max-width: 760px; margin: 0 auto; padding: 24px 24px 80px; } p { margin: 0; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 24px; } .try { display: flex; align-items: center; gap: 12px; min-width: 0; } .try .ui-label { white-space: nowrap; } .try .ui-select { min-width: 0; } .state { display: flex; align-items: center; gap: 8px; min-height: 36px; font-weight: var(--fw-medium); }
+  .flow { display: grid; padding-left: 48px; } .slot { position: relative; padding-bottom: 28px; } .slot:last-child { padding-bottom: 0; }
+  .slot::after { content: ""; position: absolute; left: 32px; bottom: 0; width: 1px; height: 28px; background: var(--line-field); } .slot:last-child::after { display: none; }
+  /* the work goes round a step that is off */
+  .slot.is-out::before { content: ""; position: absolute; left: -28px; top: -14px; width: 60px; height: 100%; border: 1.5px solid var(--line-field); border-right: 0; border-radius: 12px 0 0 12px; } .slot.is-out::after { height: 14px; } .slot:has(+ .is-out)::after { height: 14px; bottom: 14px; } .slot.is-out:has(+ .is-out)::after { display: none; } .slot.is-out:last-child::before { height: calc(100% + 28px); }
+  .step { position: relative; z-index: 1; display: grid; grid-template-columns: 20px minmax(0, 1fr) auto auto; gap: 4px 12px; align-items: center; min-height: 64px; padding: 10px 8px 10px 14px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); line-height: 20px; } .step > .ui-icon { color: var(--text-muted); } .step b { font-weight: var(--fw-medium); } .step small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .step.is-start { grid-template-columns: 20px minmax(0, 1fr); }
+  .is-out .step { border-style: dashed; border-color: var(--line-field); background: var(--bg); } .is-out .step b { color: var(--text-muted); font-weight: var(--fw-regular); }
+  .miss { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 6px 6px 0 0; padding-top: 8px; border-top: 1px solid var(--line); } .miss p { flex: 1 1 240px; min-width: 0; color: var(--warn); } .miss p.is-fine { color: var(--text-muted); } .miss .ui-input { flex: 1 1 200px; }
+  .pop { width: 340px; display: grid; gap: 16px; }
+  @media (max-width: 640px) { .page { padding: 16px 16px 72px; } .flow { padding-left: 24px; } .slot.is-out::before { left: -18px; width: 40px; } .slot::after { left: 22px; } .try, .try .ui-select { width: 100%; } .bar { margin-bottom: 20px; } .step { gap: 4px 8px; padding-left: 12px; } .pop { width: auto; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="bar"><p class="state" id="state" role="status"></p><div class="try"><label class="ui-label" for="try">Try with</label><span class="ui-select"><select id="try"></select></span></div></div>
+  <div class="flow" id="flow"></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="more" popover><div class="ui-menu__label" id="more-t"></div><button class="ui-menu__item" data-do="off"><i data-ui-icon="pause"></i><span id="more-off">Turn off</span><kbd>D</kbd></button><button class="ui-menu__item" data-do="rest"><i data-ui-icon="arrow-down"></i><span>Turn off this and all after it</span></button><button class="ui-menu__item" data-do="self"><i data-ui-icon="filter"></i><span id="more-self"></span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-do="del"><i data-ui-icon="trash"></i><span>Delete step</span></button></div>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui;
+  const ORDERS = [{ no: '10482', who: 'Hannah Whitlock', total: 3480, mobile: '0412 555 018' }, { no: '10481', who: 'Dev Anand', total: 212.5, mobile: '' }, { no: '10479', who: 'Oluwaseun Adeyemi-Clarke', total: 1960, mobile: '0412 555 044' }];
+  /* gives: what later steps can use. uses: what it takes from earlier ones. from: what it cannot work without */
+  const ALL = () => [
+    { id: 'start', name: 'An order is placed', icon: 'cart', sub: 'Online shop', start: true },
+    { id: 'invoice', name: 'Create an invoice', icon: 'receipt', sub: 'Bramble Books', gives: 'Invoice number' },
+    { id: 'mail', name: 'Email the customer', icon: 'mail', sub: 'Your order {no} is confirmed', uses: ['Invoice number'], self: 'Email' },
+    { id: 'text', name: 'Text the customer', icon: 'chat', sub: 'We have your order', self: 'Mobile number' },
+    { id: 'task', name: 'Create a task', icon: 'check-circle', sub: 'Pack order {no}', gives: 'Task link' },
+    { id: 'team', name: 'Tell the team in chat', icon: 'users', sub: 'New order, with the link to the task', uses: ['Task link'] },
+  ];
+  let L, order, cur;
+  const at = (id) => L.find((s) => s.id === id), snap = () => JSON.stringify(L), back = (was, id) => { L = JSON.parse(was); draw(); $(`[data-sw="${id}"]`)?.focus(); };
+  const passes = (s) => !s.off && s.auto && s.self === 'Mobile number' && !ORDERS[order].mobile;
+  const lost = (s) => (s.uses || []).map((u) => [u, L.find((x) => x.gives === u)]).filter(([, x]) => !x || x.off);
+  function draw() {
+    const o = ORDERS[order], off = L.filter((s) => s.off), gap = L.filter((s) => !s.off && lost(s).some(([u]) => !s.put?.[u]));
+    $('#state').innerHTML = off.length ? `${off.length} step${off.length === 1 ? ' is' : 's are'} off<button class="ui-btn ui-btn--sm" id="all">Turn ${off.length === 1 ? 'it' : 'all'} on</button>` : gap.length ? 'Something is missing' : 'All steps are on';
+    $('#flow').innerHTML = L.map((s) => { const pass = passes(s), out = s.off || pass, sub = s.sub.replace('{no}', `#${o.no}`), l = s.off ? [] : lost(s);
+      const line = s.off ? 'Off. Work passes it by' : pass ? `Skipped for #${o.no}: no mobile number` : s.auto ? `${sub}. Skipped by itself when ${s.self.toLowerCase()} is empty` : sub;
+      return `<section class="slot${out ? ' is-out' : ''}" data-id="${s.id}"><div class="step${s.start ? ' is-start' : ''}">${icon(s.icon)}<span><b>${s.name}</b><small>${esc(line)}</small></span>${s.start ? '' : `<input class="ui-switch" type="checkbox" role="switch" data-sw="${s.id}" aria-label="${s.name}"${s.off ? '' : ' checked'}><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui-menu="more" data-ui-align="end" data-more="${s.id}" aria-label="More for ${s.name}">${icon('more')}</button>`}
+        ${l.map(([u, x]) => `<div class="miss">${s.edit ? `<input class="ui-input" data-put="${s.id}|${u}" aria-label="${u} is instead" placeholder="Follows by separate email" value="${esc(s.put?.[u] || '')}"><button class="ui-btn ui-btn--sm" data-ok="${s.id}">Done</button>` : `<p class="${s.put?.[u] ? 'is-fine' : ''}">${s.put?.[u] ? `${u} says “${esc(s.put[u])}” while ${x ? `“${x.name}” is off` : 'nothing makes it'}` : `${u} will be empty${x ? `, because “${x.name}” is off` : ''}`}</p><button class="ui-btn ui-btn--sm" data-edit="${s.id}">${s.put?.[u] ? 'Change' : 'Put something instead'}</button>`}</div>`).join('')}</div></section>`; }).join('');
+  }
+  function turn(id, off) { const s = at(id), was = snap(); s.off = off; draw(); $(`[data-sw="${id}"]`).focus(); const hurt = L.filter((x) => !x.off && lost(x).some(([, y]) => y === s)); ui.toast(off ? `${s.name} is off${hurt.length ? `. ${hurt.length} later step${hurt.length === 1 ? ' misses' : 's miss'} something` : ''}` : `${s.name} is on again`, { action: 'Undo', onAction() { back(was, id); } }); }
+  $('#flow').addEventListener('change', (e) => { if (e.target.dataset.sw) turn(e.target.dataset.sw, !e.target.checked); });
+  $('#flow').addEventListener('input', (e) => { const p = e.target.dataset.put; if (p) { const [id, u] = p.split('|'); (at(id).put ??= {})[u] = e.target.value.trim(); } });
+  const done = (id) => { delete at(id).edit; draw(); $(`[data-edit="${id}"]`)?.focus(); };
+  $('#flow').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.edit) { at(b.dataset.edit).edit = 1; draw(); $(`[data-put^="${b.dataset.edit}|"]`).focus(); } if (b.dataset.ok) done(b.dataset.ok); });
+  $('#flow').addEventListener('keydown', (e) => { if (e.target.dataset.put && (e.key === 'Enter' || e.key === 'Escape')) { e.preventDefault(); return done(e.target.dataset.put.split('|')[0]); } const id = e.target.closest('.slot')?.dataset.id; if (e.key.toLowerCase() === 'd' && !e.metaKey && !e.ctrlKey && !e.altKey && !e.target.dataset.put && id && id !== 'start') { e.preventDefault(); turn(id, !at(id).off); } });
+  document.addEventListener('click', (e) => { const b = e.target.closest?.('[data-more]'); if (!b) return; cur = b.dataset.more; const s = at(cur); $('#more-t').textContent = s.name; $('#more-off').textContent = s.off ? 'Turn on' : 'Turn off'; $('[data-do=rest]').hidden = s === L[L.length - 1]; $('[data-do=self]').hidden = !s.self; $('#more-self').textContent = s.self ? (s.auto ? 'Do not skip by itself' : `Skip when ${s.self.toLowerCase()} is empty`) : ''; }, true);
+  $('#more').addEventListener('click', (e) => { const d = e.target.closest('[data-do]')?.dataset.do; if (!d) return; ui.hide($('#more')); const s = at(cur), was = snap(), id = cur;
+    if (d === 'off') return turn(cur, !s.off); if (d === 'rest') { L.slice(L.indexOf(s)).forEach((x) => { x.off = true; }); draw(); ui.toast(`Stops before “${s.name}”`, { action: 'Undo', onAction() { back(was, id); } }); }
+    if (d === 'self') { s.auto = !s.auto; draw(); } if (d === 'del') { L.splice(L.indexOf(s), 1); draw(); ui.toast(`${s.name} deleted`, { action: 'Undo', onAction() { back(was, id); } }); } ($(`[data-more="${id}"]`) || $('#try')).focus(); });
+  $('#state').addEventListener('click', (e) => { if (e.target.closest('#all')) { const was = snap(); L.forEach((s) => { delete s.off; }); draw(); $('#try').focus(); ui.toast('All steps are on', { action: 'Undo', onAction() { back(was, L[1].id); } }); } });
+  $('#try').innerHTML = ORDERS.map((o, i) => `<option value="${i}">#${o.no}, ${o.who}${o.mobile ? '' : ', no mobile'}</option>`).join(''); $('#try').onchange = (e) => { order = +e.target.value; draw(); };
+  document.addEventListener('ui:state', () => { const s = ui.state; L = ALL(); order = s === 'skipped-by-itself' ? 1 : 0; $('#try').value = order; at('text').auto = true; if (s !== 'all-on' && s !== 'skipped-by-itself') at('invoice').off = true; if (s === 'something-instead') at('mail').put = { 'Invoice number': 'Follows by separate email' }; if (s === 'rest-off') { L.slice(3).forEach((x) => { x.off = true; }); delete at('invoice').off; } draw(); });
+})();
+</script>
+</body>
+</html>

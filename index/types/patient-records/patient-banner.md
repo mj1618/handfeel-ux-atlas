@@ -3,7 +3,7 @@
 
 A strip that stays on top with name, birth date, number and allergies.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every screen that is about one patient: chart, medicines, orders, video visit
@@ -81,5 +81,5 @@ No picture. Name, facts and allergy on three lines, flags wrap below. When scrol
 - [Record page with highlights strip](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/summary-strip.md) in Record pages and their headers: Six key details in a strip under the title. Click one to see more or change it.
 - [Patient search box](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records/find-patient.md): One box takes a name, birth date, phone or number and warns about namesakes.
 - Alternative to [Animal patient record](https://mj1618.github.io/handfeel-ux-atlas/index/types/pet-records/animal-patient-record.md) in Pet profiles and vet records: The vet’s view: animal and warnings on top, visits below, the owner attached at the side.
+- Alternative to [Care team of a patient](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records/care-team.md): Who decides, who is on duty, and who else treats or helps this patient, each with a way to call.
 - Alternative to [Flags as badges](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists/flag-badges.md) in Patient lists: Warnings stand as badges beside the name: red to act on, amber for care, plain to know.
-- Alternative to [Allergy list](https://mj1618.github.io/handfeel-ux-atlas/index/types/vaccinations-allergies/allergy-list.md) in Vaccinations and allergies: Worst first: what it is, what happened and how bad. “None known” and “not asked” look different.

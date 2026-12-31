@@ -3,7 +3,7 @@
 
 The amount in your account, why it differs from last time, and each step from gross to net.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Everybody who gets paid, on a phone on payday. The formal payslip is one press away.
@@ -93,5 +93,5 @@ The same order in one column. The bar of a step goes under its name, over the fu
 - [Before and after comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/before-and-after.md) in Comparisons: One place at two moments; drag the divider or read the list of changes.
 - [Transaction history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/transaction-history-pages.md): Find a payment, understand what it was, and sort or prove it.
 - Alternative to [Pay correction](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs/pay-correction.md): Type what it should have been next to what was paid. The rest is worked out.
+- Alternative to [Contractors paid by invoice](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs/contractors-by-invoice.md): The invoice is written from approved hours. The contractor confirms it, and it is paid once all papers are there.
 - Alternative to [Final pay calculation](https://mj1618.github.io/handfeel-ux-atlas/index/types/offboarding/final-pay-calculation.md) in Offboarding: Set the last day, leave and notice, and see the last payment add up line by line.
-- Alternative to [Tax form with next pay beside it](https://mj1618.github.io/handfeel-ux-atlas/index/types/payroll-tax/tax-form-with-next-pay.md) in Payroll tax and booking: Change an answer and see what your next pay becomes, before you sign.

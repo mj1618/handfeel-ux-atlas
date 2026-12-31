@@ -3,7 +3,7 @@
 
 Rows are the shifts you need, by role. Press an empty one to see who can work it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Places where certain posts must be filled every day: kitchens, wards, counters, sites, events.

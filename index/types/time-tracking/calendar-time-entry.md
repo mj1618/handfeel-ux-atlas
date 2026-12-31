@@ -3,7 +3,7 @@
 
 Drag over the hours you worked. Your meetings are there already, one press logs them.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md
 Rebuild it with the product's own components. 
 
 - Best for: Consultants, designers and managers whose day is full of meetings and who fill gaps afterwards.

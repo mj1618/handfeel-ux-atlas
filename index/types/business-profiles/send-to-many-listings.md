@@ -3,7 +3,7 @@
 
 Change your details once and see which maps and directories still show the old ones.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/business-profiles.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/business-profiles.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Businesses found on several maps, directories and review sites.
@@ -81,3 +81,4 @@ Each place is a card with one line: “Old hours”, “Right” or “Live by T
 - [Connection status list](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/health-of-connections.md) in Integrations, API keys and webhooks: One row per connection: working or not, what waits, and the button that repairs it.
 - [Bulk edit branches](https://mj1618.github.io/handfeel-ux-atlas/index/types/organisation-settings/bulk-edit-branches.md) in Organisation and branch settings: Pick a setting, tick branches, and see now and after before you apply.
 - [Review suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/business-profiles/review-suggested-changes.md): Each change somebody suggested is a question, with yours and theirs side by side.
+- Alternative to [Business profile insights](https://mj1618.github.io/handfeel-ux-atlas/index/types/business-profiles/seen-called-visited.md): How often your profile was seen, which searches led there, and calls, routes and visits by weekday.

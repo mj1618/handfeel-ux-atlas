@@ -3,7 +3,7 @@
 
 Type / in a team chat, pick a command, and get an answer only you can see.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-snippets.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-snippets.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams that live in a chat and look things up in other tools

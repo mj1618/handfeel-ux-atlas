@@ -3,7 +3,7 @@
 
 Tick read, change and run for owner, group and everybody. The code 640 follows, and the other way round.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Hosting panels, file managers for servers, deployment tools and developer help pages.

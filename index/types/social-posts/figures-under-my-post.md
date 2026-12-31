@@ -3,7 +3,7 @@
 
 Only the writer sees a line with views, saves and shares. A press shows where readers came from.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/social-posts.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/social-posts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Networks and communities where people post for their business and ask: did anybody see this?

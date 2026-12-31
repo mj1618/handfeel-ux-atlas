@@ -3,7 +3,7 @@
 
 Pay and first day in large type, then Accept and sign. The whole letter is one press away.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every candidate who gets an offer by link, mostly on a phone.
@@ -82,3 +82,4 @@ Pay above first day. Accept and Ask stand in a bar at the bottom.
 - [Guided contract signing](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes/guided-contract-signing.md) in Quotes and approvals by customers: Next takes you through a contract, from one place to initial or sign to the following one.
 - [Type your signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields/type-signature.md) in Signature fields: Type your name and see it as a signature. Choose a style if you like.
 - [Job offer letter editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages/job-offer-letter-editor.md): Fill in pay and first day on the left; the letter on the right changes as you type.
+- Alternative to [Background checks of a candidate](https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages/background-checks.md): Each check in a list: agreed, running, clear or to look at. The candidate can answer first.

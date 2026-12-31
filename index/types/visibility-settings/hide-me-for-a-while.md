@@ -75,4 +75,5 @@ Times and button first, the search below. The dark box fills the width.
 - [Profile visibility levels](https://mj1618.github.io/handfeel-ux-atlas/index/types/visibility-settings/profile-visibility-levels.md): Choose who sees your profile, from everyone to only you, and look at it as a stranger.
 - [Availability menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-status/availability-menu.md) in Status and availability: Press your picture and choose Available, Busy or Do not disturb, and for how long.
 - [Action panels (single settings)](https://mj1618.github.io/handfeel-ux-atlas/index/types/action-panels.md): Explain one setting or task and let somebody do it right there.
+- Alternative to [Friends on one map](https://mj1618.github.io/handfeel-ux-atlas/index/types/location-sharing/friends-on-one-map.md) in Sharing your location: A full map with a face for each friend, the closest first below, and Pause for yourself.
 - Alternative to [Discreet mode](https://mj1618.github.io/handfeel-ux-atlas/index/types/visibility-settings/discreet-mode.md): One switch gives the app a neutral name and icon, empties its alerts and blurs private figures.

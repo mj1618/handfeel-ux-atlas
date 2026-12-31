@@ -3,8 +3,8 @@
 
 Choose a place to rent, visit or collect from, by where it is and what it offers.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-6 options, most useful first. Usefulness 57 of 100, which is how likely a normal product needs this. Also called: map with list, split map, split view search, store locator, branch finder, property search, map view, nearby search, listing map, results on a map.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: map-search-pages/homes-near-a-school.
+7 options, most useful first. Usefulness 57 of 100, which is how likely a normal product needs this. Also called: map with list, split map, split view search, store locator, branch finder, property search, map view, nearby search, listing map, results on a map, school search, homes by school, school filter, school district search, school catchment search, attendance zone, school zone map.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If visitors do not know the city, or arrive from a web search for an area: **Browse by area page** (`browse-by-area-page`). It settles "where" before "which": usual rent and minutes to the centre stand on every card. Each area can be found and linked.
 - If the real question is "how long to work", not "which suburb": **Travel-time search** (`travel-time-search`). Circles and suburb names are poor guesses at a trip. This one asks for the trip itself.
 - If people look around a neighbourhood without comparing prices, and the location is the main attraction: **Full-screen map with floating cards** (`full-screen-map-with-floating-cards`). The whole screen is place, and "Next nearby" walks from one to the next. The list is an extra press, so not for finding the cheapest.
+- If families choose the school first and the home second: **Homes in the area of a school** (`homes-near-a-school`). It draws the area of the school and shows only homes inside, with minutes on foot.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Full-screen map with floating cards | One home at a time | 1 home, widest map | Good for looking around | Swipe home to home | Press List first | High: map does everything |
 | Browse by area page | Once an area is open | 8 areas, no homes yet | Best: each area explained | Plain page, nothing to drag | Areas and homes as lists | Medium, plus writing the areas |
 | Travel-time search | Yes, with minutes per row | 4 homes and the map | Good: an address is enough | List, map behind a button | Minutes are in the list | Highest: travel times per home |
+| Homes in the area of a school | Yes, with minutes to school | 3 homes, school and map | Good: a school is enough | List, map behind a button | Minutes are in the list | High: needs school areas |
 
 ## Options
 
@@ -59,6 +61,11 @@ Choose an area first: each has a sentence, usual rent and travel time to the cen
 Say where you need to be and how fast. The map shows every place that works. Best for: Homes, jobs, schools and care chosen by the daily trip, above all for two people with two trips. Avoid when: Short stays and shops, or no reliable travel times for the region. In the test: Strong as soon as the trips are yours: every row says the minutes. For any other question the filled-in trips are in the way.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages/travel-time-search.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/map-search-pages/previews/travel-time-search.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/map-search-pages/previews/travel-time-search-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/map-search-pages/travel-time-search.html)
 
+### 7. Homes in the area of a school (`homes-near-a-school`)
+
+Pick a school. The map draws its area, and the list has only homes inside it. Best for: Home search in places where the address decides about the school. Avoid when: Schools take children from anywhere, or nobody publishes the areas.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages/homes-near-a-school.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/map-search-pages/previews/homes-near-a-school.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/map-search-pages/previews/homes-near-a-school-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/map-search-pages/homes-near-a-school.html)
+
 ## Pitfalls
 
 - The list changes while the map is only being nudged. Offer "Search this area", or let people switch on updating while they move.
@@ -74,6 +81,7 @@ Say where you need to be and how fast. The map shows every place that works. Bes
 - Straight-line distances shown as if they were a walk. Name what they are, or give minutes.
 - Describing who lives in an area. Write about streets, transport, prices and noise; in housing the rest may be against the law.
 - A card that jumps while people step through results. The next press lands on something else: keep the card still and move the map.
+- The area of a school shown as a promise. It can change every year: name the year, mark homes near the edge, and send people to the school.
 
 ## Test results
 
@@ -104,6 +112,6 @@ Goals:
 
 ## Often used with it
 
-[Appointment booking pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Property and rental listings: search and pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages.md), [Saved items and wish list pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages.md), [Card grids](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids.md), [Drawers and sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers.md), [Empty states](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md), [Search results pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages.md), [Address and place fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md), [Directory pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages.md), [Device permission prompts](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts.md), [Travel and availability results pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-results-pages.md), [Seat, desk and room finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md), [Markers, pop-ups and map controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-parts.md)
+[Appointment booking pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Property and rental listings: search and pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages.md), [Saved items and wish list pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages.md), [Card grids](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids.md), [Drawers and sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers.md), [Empty states](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md), [Search results pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages.md), [Search and pick fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md), [Address and place fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md), [Directory pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages.md), [Device permission prompts](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts.md), [Travel and availability results pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-results-pages.md), [Seat, desk and room finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md), [Markers, pop-ups and map controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-parts.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=map-search-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages.json

@@ -3,7 +3,7 @@
 
 Three large pictures with one step each, and the number always above them.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Water, gas and power: damage grows while people wait
@@ -76,3 +76,4 @@ Steps become rows with the picture on the left, all three on one screen. The bar
 
 - [Emergency call bar with waiting time](https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites/emergency-call-bar.md): A dark bar with the number, how fast they answer and when somebody can be there.
 - [Tradesperson website with urgent call first](https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites/urgent-call-first-site.md): The first screen says when somebody can be there and shows the number as one large button.
+- Alternative to [Pest control website: what did you see?](https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites/what-did-you-see.md): Press the picture that looks like it. Read how dangerous it is, what to do now and the price.

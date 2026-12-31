@@ -4,7 +4,7 @@
 Keep the most important action of a screen easy to reach with a thumb.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 69 of 100, which is how likely a normal product needs this. Also called: fab, floating action button, floating button, sticky button, sticky footer button, sticky cta, bottom action bar, mobile call to action, speed dial, primary action on mobile, add button, sticky add to cart.
+7 options, most useful first. Usefulness 69 of 100, which is how likely a normal product needs this. Also called: fab, floating action button, floating button, sticky button, sticky footer button, sticky cta, bottom action bar, mobile call to action, speed dial, primary action on mobile, add button, sticky add to cart, draggable bubble, floating bubble, movable button, draggable fab, chat head, assistive touch, snap to edge.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If it is a form or an editor with Cancel and Save, or the action is used now and then: **Button in the top bar** (`action-in-top-bar`). It stands where phone users look for Save, and the keyboard never covers it.
 - If there is a tab bar, and the same action makes sense in every part of the app: **Center button in the tab bar** (`action-in-tab-bar`). It is in the same spot on every screen, one press away.
 - If people create three to six kinds of things, about equally often: **Speed dial (FAB menu)** (`speed-dial`). One button holds them all, with words. With one clear favourite, use a button for that one.
+- If something is wanted on every screen, and any fixed corner is in the way: **Draggable floating bubble** (`bubble-you-can-drag`). People move it aside themselves, once, and it stays there.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Button in the top bar | No | No, a stretch | In words, or an icon | 1 | 1, more behind dots | No conflict |
 | Center button in the tab bar | No | Yes, both hands | Usually only a plus | 1 | 1, the same everywhere | Is part of it |
 | Speed dial (FAB menu) | Closed a little, open everything | Yes, up to four rows | Only when open | 2 | 3 to 6 | Stands above it |
+| Draggable floating bubble | Yes, but where you want | Yes, either hand | No, an icon only | 1 | 1, the same everywhere | Rests above it |
 
 ## Options
 
@@ -59,6 +61,11 @@ A filled plus in the middle of the tab bar, the same on every screen. Best for: 
 A floating plus that opens three to six named actions above it. Best for: Home screens and lists where people create several kinds of things about equally often. Avoid when: One of them is used most of the time. Then give that one its own button and put the others elsewhere.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-main-actions/speed-dial.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/phone-main-actions/previews/speed-dial.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/phone-main-actions/previews/speed-dial-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/phone-main-actions/speed-dial.html)
 
+### 7. Draggable floating bubble (`bubble-you-can-drag`)
+
+A round button you drag to either side. It stays there on every screen, or you put it away. Best for: Something wanted on every screen, where a fixed corner is always in somebody’s way: a chat, a running call, a scan, a quick note. Avoid when: The action belongs to one screen, or everybody needs to find it at once. A thing that moves is not where the help page says.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-main-actions/bubble-you-can-drag.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/phone-main-actions/previews/bubble-you-can-drag.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/phone-main-actions/previews/bubble-you-can-drag-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/phone-main-actions/bubble-you-can-drag.html)
+
 ## Pitfalls
 
 - The last row of a list can never be read or pressed, because the button stands on it: add its height plus 32 px at the end
@@ -74,6 +81,6 @@ A floating plus that opens three to six named actions above it. Best for: Home s
 
 ## Often used with it
 
-[App shells](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md), [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [My bookings and trips pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages.md), [Phone navigation](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-navigation.md), [Buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons.md), [Menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md), [Drawers and sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Tables on small screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-screen-tables.md), [Lists and feeds](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists.md), [Saving changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md), [New button and create menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-create.md), [Scroll areas, sticky parts and back to top](https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas.md), [Call bars, app badges and open-now marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-contact-marks.md), [Websites for local trades](https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites.md)
+[App shells](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md), [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [My bookings and trips pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages.md), [Phone navigation](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-navigation.md), [Buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons.md), [Menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md), [Drawers and sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Tables on small screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-screen-tables.md), [Lists and feeds](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists.md), [Saving changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md), [Chat widgets and live chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets.md), [New button and create menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-create.md), [Scroll areas, sticky parts and back to top](https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas.md), [Call bars, app badges and open-now marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-contact-marks.md), [Websites for local trades](https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=phone-main-actions. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-main-actions.json

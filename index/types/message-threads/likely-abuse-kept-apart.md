@@ -3,7 +3,7 @@
 
 Hurtful messages skip your chats. They wait covered in a folder until you choose to read them.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops, public people, councils and support teams who get insults or threats among real questions

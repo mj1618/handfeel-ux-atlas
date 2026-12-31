@@ -3,7 +3,7 @@
 
 Every record is a row. Press the pencil and it opens into fields in the same place.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/domain-settings.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/domain-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any product that hosts domains, for people who follow setup instructions.
@@ -85,3 +85,4 @@ Each record is a block: type and name on top, value below, two buttons at the ri
 - [DNS records grouped by service](https://mj1618.github.io/handfeel-ux-atlas/index/types/domain-settings/dns-by-service.md): Website, email, shop: each service is one line that says if it works and holds its records.
 - [DNS record verification](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify/copy-and-check.md) in Connecting and verifying domains, banks and email: Copy the records to your domain host, and each is checked and compared on its own.
 - [Zone file editor with change review](https://mj1618.github.io/handfeel-ux-atlas/index/types/domain-settings/zone-file-editor.md): All records as text. What will be added, changed or deleted is listed before you save.
+- Alternative to [Certificates by days left (SSL expiry list)](https://mj1618.github.io/handfeel-ux-atlas/index/types/domain-settings/certificates-by-days-left.md): Every address with the days its certificate has left. What failed to renew stands on top, with the reason.

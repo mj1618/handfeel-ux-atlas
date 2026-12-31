@@ -3,7 +3,7 @@
 
 Who she is on the left, her next free times on the right; book without leaving the page.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-profile-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-profile-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Doctors, dentists, advisers, physiotherapists, agents: anybody who can be booked online
@@ -86,4 +86,4 @@ Name and facts, then the times, then the rest. When the times are out of view a 
 - [Reviews-first profile](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-profile-pages/reviews-first-profile.md): Score, how it was made and what clients wrote; filter to cases like yours, then book.
 - Alternative to [Credentials and cases profile](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-profile-pages/credentials-and-cases-profile.md): Closed cases with their results first, then training; press “Mine is similar” to ask about one.
 - Alternative to [Choose your doctor](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinic-websites/choose-your-doctor.md) in Clinic, hospital, vet and pharmacy websites: Doctors as rows with a face, what they are good at and their next free times. Three filters.
-- Alternative to [Open for work badge](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-contact-marks/open-for-work.md) in Call bars, app badges and open-now marks: A dot, the month you can start and the places left. When full, it becomes a waiting list.
+- Alternative to [Tattoo studio website, style first, then the artist](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/style-first-then-the-person.md) in Small business website pages: Press pictures you like. The page shows who works in that style, when they are free, and sends them your idea.

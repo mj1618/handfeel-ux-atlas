@@ -43,7 +43,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Choropleth map `choropleth-map` | component | 38 | reviewed | `maps` | 1 of 5 | Areas shaded by a value |
 | Filter gallery `filter-gallery` | component | 38 | built | `image-editors` | 1 of 3 | Try looks on small copies of your own picture |
 | Focal point picker `focal-point-picker` | component | 38 | built | `image-editors` | 1 of 3 | Mark what must stay in view at every crop |
-| Search this area button `search-this-area-button` | component | 38 | reviewed | `map-search-pages` | 0 of 2 | Look again where the map was moved to |
+| Search this area button `search-this-area-button` | component | 38 | built | `map-search-pages` | 0 of 2 | Look again where the map was moved to |
 | Adjustment sliders `adjustment-sliders` | component | 37 | built | `image-editors` | 1 of 3 | Light, colour and detail one by one |
 | Align and distribute `align-and-distribute` | component | 37 | built | `design-editors` | 2 of 6 | Line things up or space them evenly |
 | Clickable picture map `clickable-picture-map` | component | 37 | reviewed | `muscle-recovery-map` | 0 of 3 | A picture whose parts can be pressed |
@@ -193,16 +193,16 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Colour blindness preview `colour-blindness-preview` | component | 26 | built | `draft-previews` | 1 of 1 | See the work as others may see it |
 | Key and button remapping `control-remapping` | component | 26 | built | `game-setup-screens` | 2 of 5 | Choose which key or button does what |
 | Design feedback from an AI `design-feedback-from-an-ai` | screen | 26 | built | `app-screen-design` | 1 of 1 | Notes on a screen about what may not work |
-| Dialogue box `dialogue-box` | component | 26 | mapped |  | 0 of 3 | What a figure says, line by line |
+| Dialogue box `dialogue-box` | component | 26 | built | `game-screens` | 1 of 3 | What a figure says, line by line |
 | Drawing scale setter `drawing-scale-setter` | component | 26 | built | `measure-on-maps-and-plans` | 1 of 1 | Say how long one line really is, so measuring works |
 | Background to draw over `drawing-underlay` | component | 26 | built | `canvas-editors` | 1 of 3 | Put a PDF plan or a captured piece of map under the drawing, to trace or mark up |
 | Element search sidebar `element-search-sidebar` | component | 26 | built | `design-editors` | 1 of 4 | Find ready pictures, shapes and stickers and drag them in |
 | Expand the picture `expand-the-picture` | component | 26 | built | `image-editors` | 1 of 1 | Drag the edges out and have the rest filled in |
-| Family locator map `family-locator-map` | page | 26 | mapped |  | 0 of 2 | Where each member is, with time |
+| Family locator map `family-locator-map` | page | 26 | built | `location-sharing` | 1 of 3 | Where each member is, with time |
 | Fill settings `fill-settings` | component | 26 | built | `fill-and-stroke-settings` | 3 of 3 | Colour, gradient, picture or pattern inside a shape |
 | Font pairing tool `font-pairing-tool` | component | 26 | built | `font-pickers` | 1 of 1 | Fonts for heading and text shown together |
 | Frames on a whiteboard `frames-on-a-whiteboard` | component | 26 | built | `canvas-editors` | 1 of 1 | Named areas that hold notes and can be shown in order |
-| Game HUD `game-hud` | screen | 26 | mapped |  | 0 of 3 | Health, map and goal over play |
+| Game HUD `game-hud` | screen | 26 | built | `game-screens` | 1 of 3 | Health, map and goal over play |
 | Game landing page `game-landing-page` | page | 26 | built | `music-and-game-websites` | 1 of 1 | Film, platforms and buy or wish list |
 | Game store page `game-store-page` | page | 26 | built | `app-listings` | 1 of 1 | Trailer, system needs, add-ons and reviews |
 | Icon set and favicon maker `icon-set-and-favicon-maker` | component | 26 | built | `export-presets` | 1 of 1 | One picture becomes all sizes an app or site needs |
@@ -281,7 +281,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Pattern editor `pattern-editor` | component | 25 | built | `design-editors` | 1 of 2 | Design a tile and see it repeat |
 | Photo calendar maker `photo-calendar-maker` | flow | 25 | built | `logo-and-card-makers` | 1 of 1 | A printed calendar with an own picture for each month |
 | Pixel art editor `pixel-art-editor` | component | 25 | built | `drawing-tools` | 1 of 2 | Colour squares one by one |
-| Plan markup with pins `plan-markup-with-pins` | screen | 25 | mapped |  | 0 of 0 | Faults and tasks pinned to a floor plan |
+| Plan markup with pins `plan-markup-with-pins` | screen | 25 | built | `inspections` | 1 of 1 | Faults and tasks pinned to a floor plan |
 | Portrait retouch `portrait-retouch` | component | 25 | built | `image-editors` | 1 of 3 | Skin, eyes and shape of a face |
 | Price map `price-map` | page | 25 | reviewed | `maps` | 1 of 1 | What homes or rents cost by area |
 | Resize constraints control `resize-constraints-control` | component | 25 | built | `app-screen-design` | 1 of 2 | Say which edges stay put when the frame changes size |

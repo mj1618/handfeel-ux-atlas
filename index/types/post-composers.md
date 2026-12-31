@@ -4,7 +4,7 @@
 Write once for many readers, see how it will look, and send it at the right time.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-11 options, most useful first. Usefulness 48 of 100, which is how likely a normal product needs this. Also called: create post, status update, compose post, social media composer, social media scheduler, social media calendar, content calendar, announcement, broadcast message, broadcast list, thread composer, sms composer, text blast, bulk sms, start a topic, new topic, new thread, ask a question, ask the community, similar topics, duplicate question check, forum post form, question form, content warning, NSFW tag, sensitive content, mature content toggle, spoiler warning, content rating, safety level, collab post, co-authored post, joint post, invite collaborator, collaboration post.
+12 options, most useful first. Usefulness 48 of 100, which is how likely a normal product needs this. Also called: create post, status update, compose post, social media composer, social media scheduler, social media calendar, content calendar, announcement, broadcast message, broadcast list, thread composer, sms composer, text blast, bulk sms, start a topic, new topic, new thread, ask a question, ask the community, similar topics, duplicate question check, forum post form, question form, content warning, NSFW tag, sensitive content, mature content toggle, spoiler warning, content rating, safety level, collab post, co-authored post, joint post, invite collaborator, collaboration post, post flair, post tag, thread prefix, topic label, required tag, post category.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -20,6 +20,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the message must arrive on any phone, within minutes: **SMS composer** (`sms-composer`). Parts and price are counted while you write, before anything is sent.
 - If posts can show injuries, nudity, violence or the end of a story: **Mark as sensitive** (`mark-as-sensitive`). The writer knows best what it shows, and sees the cover before posting. Add it to any of the others.
 - If two or more shops or people did it together: **Post with others** (`post-with-others`). One post reaches all their followers, and everybody has agreed to it.
+- If one board mixes a few kinds of posts, and readers want only some of them: **Topic label on a post** (`label-from-the-group`). One press while posting sorts the board for everybody.
 
 ## Compare
 
@@ -31,6 +32,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Cross-post composer with previews | Followers on several networks | One text, or a product | At once or later | One preview per network | Fair, previews are long | High: every network differs |
 | Social media calendar | Followers on several networks | A day | At its day and time | The week or month | Fair, a day list | High |
 | Full-screen photo post | Followers in one feed | Pictures | At once | Each picture, cropped | Made for it | Medium |
+| Topic label on a post | Members of one board | A label from a short list | At once | The label as it will stand | Good, labels wrap | Low |
 | SMS composer | Customers with a phone number | Words, few | At once or later | A phone, parts, cost | Good | Medium |
 | Thread composer | Followers in one feed | A longer text | At once or later | All posts in a row | Good | Medium |
 | Post queue with fixed times | Followers on one network | A supply of posts | At the next free time | Order, and your page | Good | Medium |
@@ -69,27 +71,32 @@ Weeks or months of posts, one row per network; drag a post to another day. Best 
 Pictures first: choose, crop, then write the caption, one step per screen. Best for: Shops, food, travel and portfolios, where the picture says most of it. Phones above all. Avoid when: Most posts are words, or people post from a desk many times a day.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/photo-post-in-steps.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/previews/photo-post-in-steps.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/previews/photo-post-in-steps-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/photo-post-in-steps.html)
 
-### 7. SMS composer (`sms-composer`)
+### 7. Topic label on a post (`label-from-the-group`)
+
+Pick one of the board’s own labels before you post. It stands on the post, and a press on it filters. Best for: Communities and staff boards where three to ten kinds of posts share one page. Avoid when: Each kind needs its own questions: use the new topic form. Or there are five posts a week.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/label-from-the-group.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/previews/label-from-the-group.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/previews/label-from-the-group-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/label-from-the-group.html)
+
+### 8. SMS composer (`sms-composer`)
 
 Counts letters, parts and price while you write a text to many people. Best for: Reminders, closures and offers that must be read soon, by people who agreed to texts. Avoid when: It is long, needs pictures or is not urgent: send an email.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/sms-composer.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/previews/sms-composer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/previews/sms-composer-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/sms-composer.html)
 
-### 8. Thread composer (`thread-composer`)
+### 9. Thread composer (`thread-composer`)
 
 Write several short posts under each other and send them as one thread. Best for: Networks and feeds with a low letter limit, and people who explain things in steps. Avoid when: Your product has no limit: a long post is easier to read.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/thread-composer.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/previews/thread-composer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/previews/thread-composer-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/thread-composer.html)
 
-### 9. Post queue with fixed times (`post-queue`)
+### 10. Post queue with fixed times (`post-queue`)
 
 Set the times once; every new post takes the next free one. Best for: One person who writes several posts at a time and wants them spread out. Avoid when: Most posts belong to a certain day, such as events and launches.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/post-queue.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/previews/post-queue.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/previews/post-queue-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/post-queue.html)
 
-### 10. Post with others (`post-with-others`)
+### 11. Post with others (`post-with-others`)
 
 Invite others while you write; once they accept, one post stands on all your profiles. Best for: Shops, makers, teams or writers who did something together and want both circles to see it. Avoid when: Somebody is only shown or thanked. Name them in the text instead.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/post-with-others.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/previews/post-with-others.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/previews/post-with-others-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/post-with-others.html)
 
-### 11. Mark as sensitive (`mark-as-sensitive`)
+### 12. Mark as sensitive (`mark-as-sensitive`)
 
 Say what the post shows before it goes out, and see the cover readers will meet. Best for: Any place where people post photos or stories in public: communities, networks, galleries, news. Avoid when: Everything posted is seen by a small team that knows it. A word in the text will do.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/mark-as-sensitive.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/previews/mark-as-sensitive.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/previews/mark-as-sensitive-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/mark-as-sensitive.html)
@@ -113,6 +120,7 @@ Say what the post shows before it goes out, and see the cover readers will meet.
 - Similar topics that cannot be brought back once closed, or that push the field away while somebody types.
 - A cover that says only “sensitive”. Say what it shows.
 - Naming partners before they have agreed, or changing the words after they did.
+- Thirty labels to choose from. People then take the first one. Keep it below ten.
 
 ## Often used with it
 

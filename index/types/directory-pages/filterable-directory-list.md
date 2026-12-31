@@ -3,7 +3,7 @@
 
 Every entry in one table, with filters at the side to make it short.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: People who compare on price, place and date, and entries that all have those facts.
@@ -100,7 +100,7 @@ A bar with "Filters 4" and the order stays on top while scrolling. Filters open 
 - [Faceted filter sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/panel-at-the-side.md) in Filters: All values are listed beside the results with counts; tick to narrow.
 - Alternative to [Template grid with filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/template-gallery-pages/template-grid-with-filters.md) in Template gallery pages: A grid of filled-in previews, with search, filters and sorting on top.
 - Alternative to [Integration directory](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/directory-and-page.md) in Integrations, API keys and webhooks: Browse or search apps, read what each may read and change, then connect.
-- Alternative to [Customer story index with filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-study-pages/story-index-with-filters.md) in Case study and customer story pages: Lists all stories as cards; filter by trade, size and use to find one like you.
+- Alternative to [People compared by price and free times](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages/people-with-free-times.md): Tutors in rows with price, short video and free times. Press a time to book a trial lesson.
 
 ## Tested by agents, not by people
 

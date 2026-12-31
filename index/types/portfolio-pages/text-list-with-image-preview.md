@@ -3,7 +3,7 @@
 
 A sortable list of project names; the picture beside it follows the row you are on.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Long careers, practices with 20 to 200 projects, writers and directors, and projects without pictures.
@@ -88,6 +88,7 @@ Nobody can point, so the picture moves into the row: 96 by 72 px at the left, th
 - [Project thumbnail grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-pages/project-thumbnail-grid.md): All projects as pictures of one size, each opening its own page.
 - [Table with side preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/index-pages/table-with-side-preview.md) in List pages (index pages): Click a row to see the record beside the table; arrow keys go to the next one.
 - [Blog list by year](https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages/dated-text-list.md) in Blog and news front pages: All posts as plain dated rows under their year, with no pictures.
+- Alternative to [Research group website, papers by question](https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-pages/papers-by-question.md): Pick a question. Under it stand the answer so far, its papers, the data, the people and open places.
 
 ## Tested by agents, not by people
 

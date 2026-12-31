@@ -3,7 +3,7 @@
 
 Three to five projects told in full on the page, each beside a large picture.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Agencies, consultants, product designers and architects, where one client is worth weeks of writing.
@@ -89,6 +89,7 @@ The picture runs from edge to edge, then name, figure, the three texts and the b
 - [Problem, solution, result case study](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-study-pages/problem-solution-result-story.md) in Case study and customer story pages: Tells one customer’s story in three parts, with a box of facts at the side.
 - [Customer story index with filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-study-pages/story-index-with-filters.md) in Case study and customer story pages: Lists all stories as cards; filter by trade, size and use to find one like you.
 - Alternative to [Skills with proof](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages/skills-with-proof.md) in Public profile pages: Press a skill to see the projects, years, reviews and people that back it up.
+- Alternative to [Research group website, papers by question](https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-pages/papers-by-question.md): Pick a question. Under it stand the answer so far, its papers, the data, the people and open places.
 
 ## Tested by agents, not by people
 

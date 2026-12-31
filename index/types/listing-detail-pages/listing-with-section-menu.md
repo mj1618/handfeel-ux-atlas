@@ -3,7 +3,7 @@
 
 One long page; a bar that stays on top jumps to pictures, facts, costs and place.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Homes and vehicles with much to tell: six or more parts, each worth a screen

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-GB" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Public register with status of each entry</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1:focus, h2:focus { outline: 0; }
+.site { display: flex; align-items: center; gap: var(--sp-3); min-height: 56px; padding: var(--sp-2) var(--sp-8); border-bottom: 1px solid var(--line); flex-wrap: wrap; } .site b { font-weight: var(--fw-strong); }
+.page { max-width: 880px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) 96px; display: grid; gap: var(--sp-6); } .page > * { min-width: 0; } p { margin: 0; text-wrap: pretty; }
+.find { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-1) var(--sp-2); align-items: end; } .find .ui-help { grid-column: 1 / -1; margin: 0; }
+h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.top { display: flex; flex-wrap: wrap; gap: var(--sp-3); justify-content: space-between; align-items: center; } .top > div { flex: 1 1 300px; min-width: 0; }
+.ent { list-style: none; margin: var(--sp-2) 0 0; padding: 0; } .ent li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: var(--sp-1) var(--sp-6); padding: var(--sp-4) 0; border-top: 1px solid var(--line); }
+.ent a { color: var(--text); font-weight: var(--fw-strong); font-size: var(--fs-16); line-height: 24px; text-decoration: none; overflow-wrap: anywhere; } .ent a::after { content: ""; position: absolute; inset: 0; } .ent a:hover { text-decoration: underline; text-underline-offset: 3px; } .ent a:focus-visible { outline: 0; } .ent a:focus-visible::after { outline: 2px solid var(--accent); border-radius: var(--r-md); }
+.st { display: grid; gap: 2px; justify-items: start; align-content: start; } .st b { display: inline-flex; gap: 6px; align-items: center; font-weight: var(--fw-strong); } .st .is-bad { color: var(--bad); } .st .is-warn { color: var(--warn); }
+.sim { border-top: 3px solid var(--line); padding-top: var(--sp-5); } .sim .ent a { font-size: var(--fs-14); font-weight: var(--fw-medium); } .sim .ent li { padding: var(--sp-3) 0; }
+.verdict { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: var(--sp-5); display: grid; gap: var(--sp-2); } .verdict .st b { font-size: var(--fs-20); line-height: 28px; } .verdict.is-bad { border-color: var(--bad); } .verdict.is-warn { border-color: var(--warn); }
+.rec { padding: var(--sp-6); font-size: var(--fs-14); } .rec h3 { margin: 0 0 var(--sp-3); font-size: var(--fs-16); } .rec dl { margin: 0; display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: var(--sp-2) var(--sp-3); } .rec dt { color: var(--text-muted); } .rec dd { margin: 0; overflow-wrap: anywhere; }
+.zero { display: grid; gap: var(--sp-4); } .zero ul { margin: 0; padding-left: 20px; display: grid; gap: var(--sp-2); }
+.end { color: var(--text-muted); font-size: var(--fs-13); }
+@media (max-width: 640px) { .site { padding: var(--sp-2) var(--sp-4); } .page { padding: var(--sp-5) var(--sp-4) 96px; } .ent li { grid-template-columns: minmax(0, 1fr); } .rec { padding: var(--sp-4); } .rec dl { grid-template-columns: 92px minmax(0, 1fr); } .top .ui-btn { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<header class="site"><span class="ui-avatar ui-avatar--square ui-avatar--sm ui-avatar--mark" aria-hidden="true">R</span><b>Register of electricians</b><span class="ui-muted">Everybody who may do electrical work</span></header>
+<main class="page">
+  <form class="find" role="search"><div class="ui-field"><label class="ui-label" for="q">Name or licence number</label><div class="ui-control ui-control--xl"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" autocomplete="off" enterkeyhint="search" aria-describedby="qh"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></div><button class="ui-btn ui-btn--primary ui-btn--xl">Search</button><p class="ui-help" id="qh">The number is surest. It stands on the licence card, such as E 48213.</p></form>
+  <div id="out" class="ui-stack ui-stack--lg"></div>
+  <p class="end">The register is updated every night, last on 28 December 2026 at 2:00 am. Example data: people, firms and numbers are invented.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="proof" aria-labelledby="pt"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="pt">Proof of this search</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><article class="ui-paper rec" id="rec"></article><p class="ui-small ui-muted">We keep this record for 7 years. Anybody with the number can check it at register.example/proof.</p></div><div class="ui-dialog__foot"><button class="ui-btn" id="cp">Copy number</button><button class="ui-btn ui-btn--primary" id="save"><i data-ui-icon="download"></i>Save as PDF</button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), E = ui.escape, S = ui.state;
+/* name, number, kind, town, status, date words, what is limited or why it ended, earlier name */
+const L = [
+  ['Daniel Marsh', 'E 48213', 'Electrician, all work', 'Northgate', 'valid', 'until 30 June 2028', '', '', 'since 1 July 2013'],
+  ['Daniel Marsh', 'E 51977', 'Electrician', 'Riverside', 'limited', 'until 31 March 2027', 'Only under supervision, no work on switchboards', '', 'since 4 April 2022'],
+  ['Daniel Marsh', 'E 30468', 'Electrician, all work', 'Port Road', 'ended', 'on 12 May 2025', 'Withdrawn after a hearing. May not do electrical work', '', 'since 9 February 2004'],
+  ['Danielle Marsh', 'E 55102', 'Electrician, all work', 'Hillcrest', 'valid', 'until 30 September 2029', '', '', 'since 2 October 2020'],
+  ['Daniel Marshall', 'E 40921', 'Electrician, all work', 'Westfield', 'valid', 'until 31 January 2028', '', '', 'since 1 February 2010'],
+  ['Daniel March', 'E 44780', 'Electrician', 'Old Market', 'ended', 'on 31 December 2024', 'Not renewed', '', 'since 3 January 2012'],
+  ['Marsh and Daughters Electrical', 'F 1184', 'Firm, 6 electricians', 'Northgate', 'valid', 'until 30 June 2027', '', '', 'since 1 July 2016'],
+  ['Aylin Demir-Whitcombe', 'E 52340', 'Electrician, all work', 'University', 'valid', 'until 30 April 2028', '', 'Aylin Demir', 'since 12 May 2019'],
+  ['Oluwaseun Adebayo', 'E 49915', 'Electrician, all work', 'Southbank', 'valid', 'until 31 August 2027', '', '', 'since 1 September 2015'],
+  ['Brightline Electrical', 'F 1420', 'Firm, 14 electricians', 'City Centre', 'limited', 'until 31 December 2026', 'No new customers until an inspection is passed', '', 'since 8 January 2018'],
+].map(([n, no, kind, town, s, d, note, was, since]) => ({ n, no, kind, town, s, d, note, was, since }));
+const ST = { valid: ['Valid', 'check-circle', ''], limited: ['Limited', 'alert', 'is-warn'], ended: ['Ended', 'x-circle', 'is-bad'] };
+const norm = (t) => t.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, ' ').trim(), numOf = (t) => (/^\s*([ef])?\s*(\d[\d ]*)$/i.exec(t) || [])[2]?.replace(/ /g, ''), key = (x) => x.no.replace(/\D/g, '');
+const far = (a, b) => { const d = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { let p = d[0]; d[0] = i; for (let j = 1; j <= b.length; j++) { const t = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, p + (a[i - 1] === b[j - 1] ? 0 : 1)); p = t; } } return d[b.length]; };
+let q = '', R = { exact: [], near: [], num: false }, page = null, down = S === 'not-answering';
+function find(t) { const no = numOf(t); if (no) return { num: true, exact: L.filter((x) => key(x) === no), near: [] };
+  const w = norm(t).split(' ').sort().join(' '), same = (n) => norm(n).split(' ').sort().join(' ') === w, exact = L.filter((x) => same(x.n) || (x.was && same(x.was)));
+  const words = norm(t).split(' '), hit = (x) => words.every((a) => norm(x.n).split(' ').some((b) => b.startsWith(a) || a.length > 3 && b.length > 3 && far(a, b) <= 2)) || (words.length > 1 && norm(x.n).split(' ').includes(words.at(-1)));
+  return { num: false, exact, near: L.filter((x) => !exact.includes(x) && hit(x)) }; }
+const status = (x, more = true) => { const [t, i, c] = ST[x.s]; return `<div class="st"><b class="${c}">${ui.icon(i, 'sm')}${t}</b><span>${x.s === 'limited' ? `Valid ${x.d}` : x.d[0].toUpperCase() + x.d.slice(1)}</span>${more && x.note ? `<span class="ui-small ui-muted">${E(x.note)}</span>` : ''}</div>`; };
+const row = (x) => `<li><div><a href="#${key(x)}" data-o="${x.no}">${E(x.n)}</a><p class="ui-num">${x.no}</p><p class="ui-small ui-muted">${E(x.kind)}, ${E(x.town)}${x.was ? `. Before: ${E(x.was)}` : ''}</p></div>${status(x)}</li>`;
+const proofB = '<button class="ui-btn" id="pr"><i data-ui-icon="receipt"></i>Proof of this search</button>';
+function draw(focus) { const o = $('#out'), n = R.exact.length; document.title = `${q || 'Search'}, Register of electricians`;
+  if (page) { const x = page; o.innerHTML = `<div><button class="ui-btn ui-btn--ghost" id="back" style="margin-left:-12px">${ui.icon('arrow-left')}Back to the results</button></div><div class="top"><div><h1 id="h" tabindex="-1">${E(x.n)}</h1><p class="ui-muted ui-num">${x.no}</p></div>${proofB}</div><section class="verdict ${ST[x.s][2]}">${status(x, false)}<p>${x.s === 'valid' ? 'May do electrical work without limits.' : `${E(x.note)}.`}</p></section><dl class="ui-dl ui-dl--start"><dt>Licence</dt><dd>${E(x.kind)}</dd><dt>Town</dt><dd>${E(x.town)}</dd><dt>On the register</dt><dd>${x.since}</dd>${x.was ? `<dt>Earlier name</dt><dd>${E(x.was)}</dd>` : ''}<dt>Checked for you</dt><dd>28 December 2026, 2:41 pm</dd></dl><p class="ui-small ui-muted">Is it the right person? Ask to see the licence card. The number on it must be ${x.no}.</p>`; }
+  else if (down) o.innerHTML = `<div class="ui-alert ui-alert--bad">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title" id="h" tabindex="-1">The register does not answer</p><p>This says nothing about ${E(q)}. Please do not take it as a no.</p></div><button class="ui-btn ui-btn--sm" id="again">Try again</button></div>`;
+  else if (!q) o.innerHTML = '<p class="ui-muted">You see who has a licence, what it allows, and until when. Ended licences stay in the register for 10 years.</p>';
+  else if (!n) o.innerHTML = `<div class="zero"><div class="top"><div><h1 id="h" tabindex="-1">${R.num ? `No licence has the number ${E(q)}` : `Nobody is called exactly “${E(q)}”`}</h1><p>In the register of 28 December 2026.</p></div>${proofB}</div><div><h2>Before you decide</h2><ul style="margin-top:var(--sp-2)"><li>${R.num ? 'Compare each digit with the card. We do not guess numbers.' : 'Ask for the licence number. Names are often shortened.'}</li><li>Licences that ended more than 10 years ago are not shown.</li><li>Somebody works without a licence? Call 03 5550 1900.</li></ul></div></div>${near()}`;
+  else o.innerHTML = `<section><div class="top"><div><h1 id="h" tabindex="-1">${R.num ? `${E(R.exact[0].no)} belongs to one entry` : n === 1 ? `1 entry for exactly “${E(q)}”` : `${n} entries for exactly “${E(q)}”`}</h1><p class="ui-muted">${n > 1 ? 'They are different people. Compare the number with the licence card.' : 'Compare the name with the licence card.'}</p></div>${proofB}</div><ul class="ent">${R.exact.map(row).join('')}</ul></section>${near()}`;
+  if (focus) { $('#h')?.focus(); scrollTo(0, 0); } }
+const near = () => R.near.length ? `<section class="sim"><h2>Similar names, not the same</h2><p class="ui-small ui-muted">Look here only if the name may be spelled wrong.</p><ul class="ent">${R.near.map(row).join('')}</ul></section>` : '';
+function search(t, focus) { q = t.trim(); $('#q').value = q; $('#q').dispatchEvent(new Event('input', { bubbles: true })); page = null; R = q ? find(q) : { exact: [], near: [] }; draw(focus); }
+$('.find').addEventListener('submit', (e) => { e.preventDefault(); search($('#q').value, true); if (!q) $('#q').focus(); });
+let no = '';
+function proof(by) { const l = page ? [page] : R.exact, w = page ? `${page.n}, ${page.no}` : q; let h = 7; for (const c of w) h = (h * 31 + c.charCodeAt(0)) % 9000; no = `RS-2026-${1000 + h}`;
+  $('#rec').innerHTML = `<h3>Register of electricians: record of a search</h3><dl><dt>Record</dt><dd>${no}</dd><dt>Made</dt><dd>28 December 2026, 2:41 pm</dd><dt>${page ? 'Entry' : 'Searched for'}</dt><dd>${E(w)}</dd><dt>Result</dt><dd>${l.length ? l.map((x) => `${x.no}, ${E(x.n)}: <b>${ST[x.s][0].toLowerCase()}</b> ${x.s === 'limited' ? `(${E(x.note.toLowerCase())}), valid ${x.d}` : x.d}`).join('<br>') : 'No exact entry'}</dd>${!page && R.near.length ? `<dt>Also shown</dt><dd>${R.near.length} similar names</dd>` : ''}</dl>`; ui.open('proof', by); }
+document.addEventListener('click', (e) => { const b = e.target.closest('button, a'); if (!b) return; if (b.dataset.o) { e.preventDefault(); page = L.find((x) => x.no === b.dataset.o); return draw(true); }
+  if (b.id === 'back') { const was = page.no; page = null; draw(); $(`[data-o="${was}"]`)?.focus(); } if (b.id === 'pr') proof(b); if (b.id === 'again') { down = false; draw(true); }
+  if (b.id === 'save') { ui.close('proof'); ui.toast(`${no}.pdf saved`, { kind: 'good' }); } if (b.id === 'cp') { navigator.clipboard?.writeText(no).catch(() => {}); ui.toast(`${no} copied`); } });
+search({ 'by-number': 'E 51977', 'nothing-found': 'Daniel Marshe', 'no-such-number': 'E 48231', 'earlier-name': 'Aylin Demir', start: '' }[S] ?? 'Daniel Marsh');
+if (S === 'entry-open' || S === 'entry-ended') { page = L[S === 'entry-open' ? 1 : 2]; draw(); }
+if (S === 'proof') addEventListener('load', () => proof($('#pr')));
+</script>
+</body>
+</html>

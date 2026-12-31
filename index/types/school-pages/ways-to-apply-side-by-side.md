@@ -3,7 +3,7 @@
 
 Online, by phone or in person next to each other, each with the time it takes.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/school-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/school-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The how to apply page of a school, office, bank or insurer
@@ -77,3 +77,4 @@ The cards stand under each other without pictures, Online first. All three fit o
 - [Can I apply, then a checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-pages/application-checklist.md): Three questions say if you may apply. Then you get a list of only your own papers.
 - [Apply by deadline](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-pages/apply-by-deadline.md): Choose when to start. Every step gets its last day, counted back from the deadline.
 - [Eligibility checker](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/eligibility-checker.md) in Checkers and calculators: Answer one question per page, then read yes or no, why, and what to do now.
+- Alternative to [Compare courses side by side](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-catalogues/courses-side-by-side.md) in Course catalogues: Up to three courses in columns: fee, length, grades you need, jobs. Hide what is the same.

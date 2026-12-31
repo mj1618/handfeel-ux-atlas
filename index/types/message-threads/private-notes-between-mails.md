@@ -3,7 +3,7 @@
 
 Write a note to yourself between two emails: a phone call, a number, a photo. Only you see it.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One person deals with long matters by email and by phone, and comes back after days.

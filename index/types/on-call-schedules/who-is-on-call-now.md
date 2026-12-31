@@ -77,3 +77,4 @@ Each team is a block: team, then person and call button side by side, then who i
 
 - [On-call shift list](https://mj1618.github.io/handfeel-ux-atlas/index/types/on-call-schedules/on-call-shift-list.md): Your next shift in large type, then all shifts by date, with a button to get cover.
 - [Staff directories and org charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories.md): Find out who somebody is, what they do, who they report to and how to reach them.
+- Alternative to [Care team of a patient](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records/care-team.md) in Patient records and visit notes: Who decides, who is on duty, and who else treats or helps this patient, each with a way to call.

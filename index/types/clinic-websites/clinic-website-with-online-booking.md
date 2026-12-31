@@ -3,7 +3,7 @@
 
 The next free times stand beside the heading; doctors, fees and the map follow below.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/clinic-websites.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/clinic-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One clinic with 2 to 20 doctors, dentists, vets or therapists

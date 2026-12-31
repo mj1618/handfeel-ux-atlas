@@ -10,23 +10,23 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## Accounting: invoices, bills, bank, reports
 
-- Screens: approvals, accounting-screen, transaction-history-pages, banking-screen, bank-overview-pages, pay-runs, stock-dashboards, working-with-suppliers
+- Screens: approvals, accounting-screen, transaction-history-pages, banking-screen, bank-overview-pages, pay-runs, automation-runs, working-with-suppliers
 - Parts: invoice-editors, chart-of-accounts, tax-returns, closing-the-books, correct-transactions, recurring-journals, group-accounts, supplier-returns
 
 ## CRM: contacts, deals, quotes
 
-- Screens: customer-profiles, support-inboxes, report-library-pages, quotes, customer-lists, crm-screen, automation-runs, insurance-agent-tools
-- Parts: pipelines, campaigns, lead-handling, sales-targets, call-centre, target-accounts, tenders, turnaround-reports
+- Screens: customer-profiles, support-inboxes, quotes, customer-lists, crm-screen, template-gallery-pages, automation-runs, insurance-agent-tools
+- Parts: pipelines, lead-handling, sales-targets, call-centre, automation-steps, target-accounts, tenders, turnaround-reports
 
 ## Help desk: inbox, tickets, help centre
 
-- Screens: help-centres, customer-profiles, support-inboxes, team-wiki-pages, help-desk-screen, content-screen, forum-home-pages, community-groups
-- Parts: kanban, returns-refunds, content-moderation, call-centre, complaints-and-warranty, on-call-schedules, repair-bookings, duplicate-records
+- Screens: help-centres, customer-profiles, support-inboxes, team-wiki-pages, help-desk-screen, content-moderation, forum-home-pages, community-groups
+- Parts: kanban, returns-refunds, call-centre, complaints-and-warranty, on-call-schedules, repair-bookings, duplicate-records, travel-claims
 
 ## Projects: tasks, boards, plans
 
 - Screens: app-home-pages, task-lists, project-home-pages, approvals, quotes, client-portal-pages, projects-screen, template-gallery-pages
-- Parts: gantt, project-settings, job-sheets, sales-targets, prioritise-ideas, job-costing, release-planning, project-responsibilities
+- Parts: project-settings, job-sheets, inspections, sales-targets, prioritise-ideas, job-costing, release-planning, project-responsibilities
 
 ## Booking: appointments, reservations, calendars
 
@@ -51,17 +51,17 @@ For somebody starting a product. These types have options made for that kind of 
 ## Content: articles, pages, media
 
 - Screens: content-screen, page-builders, video-pages, site-settings, draft-previews, streaming-homes, music-libraries, journals
-- Parts: text-editors, share-dialogs, image-editors, media-players, design-editors, rulers-and-guides, meal-planners, book-and-film-lists
+- Parts: text-editors, share-dialogs, image-editors, media-players, design-editors, seo-tools, rulers-and-guides, book-and-film-lists
 
 ## Health: patients, records, appointments
 
-- Screens: patient-forms, health-topic-pages, health-screen, medicines-and-interactions, health-record-pages, hospital-boards, home-health-readings, workout-tracking
-- Parts: patient-records, health-diaries, prescriptions, vaccinations-allergies, patient-lists, habit-and-fitness-trackers, vital-signs, medical-calculators
+- Screens: patient-forms, health-topic-pages, prescriptions, habit-and-fitness-trackers, medicines-and-interactions, health-record-pages, home-health-readings, workout-tracking
+- Parts: patient-records, health-diaries, vaccinations-allergies, patient-lists, vital-signs, diagnosis-lists, medical-calculators, admission-and-discharge
 
 ## Education: courses, lessons, students
 
-- Screens: event-pages, page-builders, video-pages, hiring, education-screen, course-home-pages, lesson-pages, encyclopedia-pages
-- Parts: share-dialogs, content-moderation, campaigns, media-players, quizzes, student-records, parent-portals, practice-exercises
+- Screens: content-moderation, page-builders, video-pages, hiring, education-screen, course-home-pages, lesson-pages, encyclopedia-pages
+- Parts: share-dialogs, campaigns, media-players, quizzes, course-builders, student-records, parent-portals, practice-exercises
 
 ## Property: listings, tenants, viewings
 

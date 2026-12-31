@@ -3,7 +3,7 @@
 
 Type the prescription number, choose a branch by when it is ready, and collect. Or ask a pharmacist.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/clinic-websites.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/clinic-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Pharmacies and chemists with regular customers and one or more branches

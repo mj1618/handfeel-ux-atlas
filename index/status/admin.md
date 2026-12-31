@@ -292,7 +292,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Emergency banner control `emergency-banner-control` | screen | 26 | built | `site-settings` | 1 of 3 | Put an urgent notice on every page, safely |
 | Mobile network and SIM settings `mobile-network` | page | 26 | mapped |  | 0 of 2 | Plans, roaming and which SIM does what |
 | Remote support session `remote-support` | screen | 26 | built | `remote-device-management` | 1 of 3 | See and steer someone's screen to help |
-| Subprocessor list `subprocessors` | page | 26 | mapped |  | 0 of 3 | Which other firms handle our customers' data |
+| Subprocessor list `subprocessors` | page | 26 | built | `policy-pages` | 1 of 3 | Which other firms handle our customers' data |
 | Unlock settings button `unlock-settings-button` | component | 26 | reviewed | `extra-checks` | 1 of 1 | Unlocks protected controls after asking for a password |
 | Validation rules settings `validation-rules-settings` | page | 26 | built | `data-validation` | 1 of 3 | Which entries are refused, and the message shown |
 | Battery and power settings `battery-settings` | page | 25 | mapped |  | 0 of 2 | What drains the battery and how to save |
@@ -306,8 +306,8 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Rename terms `custom-terminology` | component | 24 | built | `workspace-defaults` | 1 of 2 | Call things what our company calls them |
 | Installed apps list `installed-apps` | page | 24 | built | `remote-device-management` | 1 of 2 | All apps on a device with size, repair and removal |
 | Kiosk mode setup `kiosk-mode` | flow | 24 | built | `remote-device-management` | 1 of 2 | Lock a device to one app |
-| Parallel run of old and new system `parallel-run` | flow | 24 | mapped |  | 0 of 3 | Do one real period in both systems, compare the results, then stop the old one |
-| Release channel picker `release-channel-picker` | component | 24 | mapped |  | 0 of 3 | Choose how early you get new versions: stable, beta or daily, with the risk of each |
+| Parallel run of old and new system `parallel-run` | flow | 24 | built | `test-and-live-mode` | 1 of 3 | Do one real period in both systems, compare the results, then stop the old one |
+| Release channel picker `release-channel-picker` | component | 24 | built | `about-and-version` | 1 of 3 | Choose how early you get new versions: stable, beta or daily, with the risk of each |
 | Sound settings `sound-settings` | page | 24 | built | `sound-and-voice-settings` | 1 of 3 | Volume, input and output, per app or device |
 | File storage settings `storage-location` | component | 24 | built | `storage-and-backups` | 1 of 1 | Where files are kept: ours, theirs or a bucket |
 | Virus and safety scan `virus-scan` | screen | 24 | built | `data-leak-alerts` | 1 of 3 | Check a device, list what was found and mend it |

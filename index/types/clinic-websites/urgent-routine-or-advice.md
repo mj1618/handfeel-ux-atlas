@@ -3,7 +3,7 @@
 
 Three columns sorted by how soon: a time today, a day this week, or a nurse who calls back.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/clinic-websites.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/clinic-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clinics with same-day places, walk-ins or a nurse on the phone
@@ -79,6 +79,6 @@ The emergency line stays first, with the number on its own line. Then Urgent, Ro
 - [What do you need today?](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinic-websites/what-do-you-need-today.md): Eight big buttons for what patients come for: book, prescription, results, sick note and more.
 - [Symptom checklist by urgency](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-topic-pages/when-to-get-help-first.md) in Health topic pages: Tick what you have in red, amber and green lists, and one answer says where to go.
 - [Next available slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/first-free.md) in Booking pages and time slots: The next few free times as large buttons, with no calendar to search.
+- Alternative to [Waiting times by hospital](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinic-websites/wait-by-hospital.md): Choose a treatment and see how many weeks each hospital needs. Emergency rooms by the hour.
 - Alternative to [Hospital site by department](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinic-websites/find-a-department.md): Emergency and visiting hours stay on top; search an illness, body part or doctor to get floor and phone.
 - Alternative to [Vet site by animal](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinic-websites/choose-your-animal.md): Pick dog, cat or rabbit: warning signs, checks, prices and vets change, the emergency number stays.
-- Alternative to [Which care fits: four questions](https://mj1618.github.io/handfeel-ux-atlas/index/types/care-home-and-nursery-websites/which-care-fits.md) in Care home and nursery websites: Four plain questions, one at a time, end in one kind of care with a price and somebody to talk to.

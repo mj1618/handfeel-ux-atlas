@@ -3,7 +3,7 @@
 
 Two arrows and one score. The score decides the order of the answers.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/social-posts.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/social-posts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Questions with several answers, feature requests and link lists, where the best must rise.
@@ -81,3 +81,4 @@ The column stays at the left, with arrows of 44 px. Under a post use the row for
 - [Best answer first (Q&A)](https://mj1618.github.io/handfeel-ux-atlas/index/types/discussion-pages/best-answer-first.md) in Discussion and question pages: The accepted answer comes right under the question, the others follow by votes.
 - [Poll with result bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls/vote-then-bars.md) in Polls and date polls: Press an answer, then see the bars. Press another answer to change your vote.
 - [Ratings and reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings.md): Let someone say how good something was, or see what others thought and why.
+- Alternative to [Fact check under a post (community notes)](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-posts/readers-add-context.md): A short note with a source stands under the post once readers of different views found it helpful.

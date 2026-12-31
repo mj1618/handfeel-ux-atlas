@@ -3,7 +3,7 @@
 
 Your stars on other review sites, side by side; press one to read reviews. Awards below.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Anything people look up before they buy: software, shops, trades, clinics, hotels. As a small badge it fits under any main button
@@ -93,4 +93,5 @@ Cards below each other; the reviews open directly under their own card. Awards o
 - [Testimonial wall with topic filter](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections/many-voices.md): Many short quotes in columns; press a topic to read only those, problems included.
 - [Avatar stack with count](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections/faces-and-a-number.md): A few overlapping faces and one number: others already use this. Press to see who they are.
 - [As seen in: press mentions strip](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections/as-seen-in.md): A row of newspaper and podcast names, each opening its article. Two quotes and a dated list below.
+- Alternative to [Recent sales note (social proof popup)](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections/what-others-do-now.md): A short line by the price, “38 sold today”, or a small corner note that somebody just bought.
 - Alternative to [Reviews-first profile](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-profile-pages/reviews-first-profile.md) in Staff profile pages: Score, how it was made and what clients wrote; filter to cases like yours, then book.

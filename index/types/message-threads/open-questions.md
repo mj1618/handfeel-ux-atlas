@@ -3,7 +3,7 @@
 
 Questions to you stay on top of the chat until you answer them.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md
 Rebuild it with the product's own components. 
 
 A new idea of this atlas, not seen in a product yet. In other chats a question scrolls away like any line, and unread marks clear when it was seen, not when it was answered. Here a question to a named person stays in a list for both sides until it is answered, and the pair is kept. Closest: add-ons for team chats that remind about messages without a reply; they work beside the chat, not in it. It fails when it guesses wrongly, so the person who asks sees a tick before sending, and anybody can add or take off a question.

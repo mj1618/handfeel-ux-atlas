@@ -3,7 +3,7 @@
 
 Choose for each person: exact place, an area, only the city, or nothing.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/location-sharing.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/location-sharing.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Family and friend apps where sharing is always on
@@ -78,3 +78,5 @@ The map stays on top while the list scrolls below it.
 - [Privacy zone around home](https://mj1618.github.io/handfeel-ux-atlas/index/types/location-sharing/privacy-zone-around-home.md): Pull a circle around your home. Every route is cut where it enters the circle.
 - [Who can see and reach you](https://mj1618.github.io/handfeel-ux-atlas/index/types/visibility-settings.md): Decide what others see, what apps and sites may use, and who cannot reach you.
 - [Device permission prompts](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts.md): Get a yes from the browser for something the task needs, and carry on well after a no.
+- Alternative to [Friends on one map](https://mj1618.github.io/handfeel-ux-atlas/index/types/location-sharing/friends-on-one-map.md): A full map with a face for each friend, the closest first below, and Pause for yourself.
+- Alternative to [Family locator: list and map](https://mj1618.github.io/handfeel-ux-atlas/index/types/location-sharing/family-on-one-map.md): Everybody in a list with place, last seen and battery; press one and the map goes there.

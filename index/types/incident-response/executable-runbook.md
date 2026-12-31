@@ -77,5 +77,5 @@ The command wraps, Run stands below it across the full width. Folded steps keep 
 ## Also consider
 
 - [Runbook checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/incident-response/runbook-checklist.md): Steps to tick off. The current one is open and says what to do and what you should see.
-- [Automation overviews and runs](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-runs.md): See that automations work, find out why one did not, and put it right.
+- [Automation overviews and runs](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-runs.md): See that automations work, find out why one did not, put it right, and know what they save.
 - [Rewind and re-run from a step](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-run-traces/rewind-and-rerun.md) in AI run traces: Go back to one step, change it, and run on from there. Old and new answer stand side by side.

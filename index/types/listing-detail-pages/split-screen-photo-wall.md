@@ -3,7 +3,7 @@
 
 Pictures scroll on the left, details on the right; press a room on the plan to see it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Homes, cars and second-hand things chosen by eye, opened one after another from a result list

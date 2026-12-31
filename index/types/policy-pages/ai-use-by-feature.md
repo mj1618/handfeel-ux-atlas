@@ -3,7 +3,7 @@
 
 One row for each AI feature: what it does, what it sees, who checks it, and a switch.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products with three or more AI features, and customers who have to approve AI before they buy.
@@ -88,3 +88,4 @@ Each feature is a block: name and switch on one line, then "Sees" and "Checked b
 - [What this AI can and cannot do](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices/what-it-can-and-cannot-do.md) in AI warnings and limits: Two lists before the first question: what it does well, to try at once, and what it cannot do.
 - [AI disclaimer](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices/ai-disclaimer.md) in AI warnings and limits: A short line that says the AI can be wrong, and best of all names what to check.
 - [Cookies page](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages/cookies-page.md): Names every cookie by kind, with a Yes or No beside each kind and one Save button.
+- Alternative to [Companies that handle our data](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages/companies-that-handle-data.md): A table of every company that gets data: what it does, what it gets and where. New ones are named first.

@@ -3,7 +3,7 @@
 
 Give extra access until a set day or hour. It ends by itself.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md
 Rebuild it with the product's own components. 
 
 - Best for: Covering a holiday, outside helpers, busy weeks, and risky rights that are needed for minutes.
@@ -111,9 +111,9 @@ First the lists, with “Give extra access” fixed at the bottom. It opens the 
 - [Share link with expiry and password](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/link-with-limits.md) in Sharing and access: One link with an end date and a password. See how often it was opened, or turn it off.
 - [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
 - [No-access page: ask or switch account](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/not-allowed-ask.md) in Error and no-access pages: Shows who can let you in, and lets you ask or switch account right there.
+- Alternative to [Give access in steps (grant access wizard)](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/things-people-rights.md): Tick the things, the people and the rights. One sentence says what will change before you give it.
 - Alternative to [Guest list with end dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/connected-app-access/guest-list.md) in Apps and people with access: Guests have their own tab: what each can open, who invited them, and the day access ends.
 - Alternative to [Log in as a user (impersonation)](https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels/log-in-as-user.md) in Admin panels and customer accounts: See the product as that customer sees it, under a bar with a timer and a Stop button.
-- Alternative to [People who can act for me](https://mj1618.github.io/handfeel-ux-atlas/index/types/connected-app-access/people-who-act-for-me.md) in Apps and people with access: Invite a helper, tick what they may do for you, and set the day it ends.
 
 ## Tested by agents, not by people
 

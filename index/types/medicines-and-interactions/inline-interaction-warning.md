@@ -3,7 +3,7 @@
 
 Warnings stand under the medicine field: a red box, a plain line or a folded note, by danger.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Everyday prescribing and pharmacy work with many orders and mixed warnings.
@@ -82,4 +82,5 @@ Same order. Buttons wrap below the text, reasons come up as a sheet, Sign order 
 - [Blocking interaction alert](https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions/interaction-stop-dialog.md): Signing opens a dialog: do not give these together. Order something else, or give a reason.
 - [Alert box](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages/note-in-the-section.md) in Alerts and inline messages: A box above the content with an icon, a title, one line of text and an action.
 - [One-line prescription entry](https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions/one-line-prescription.md) in Prescriptions and treatment: Type “cefalexin 500 1 bd 7d”; it shows what it understood, and Enter adds it.
+- Alternative to [Checks and treatments due for this patient](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records/screening-due-now.md) in Patient records and visit notes: A card lists what is due for this patient and why. Order it, put it off, or say why not.
 - Alternative to [Drug interaction checker](https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions/interaction-checker.md): List everything you take. Every pair that clashes shows with a level and what to do.

@@ -4,7 +4,7 @@
 Keep track of what could go wrong and which rules must be met, with who does what about it.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 35 of 100, which is how likely a normal product needs this. Also called: risk matrix, risk log, risk assessment, heat map of risks, likelihood and impact, inherent and residual risk, GRC, governance risk and compliance, controls and evidence, audit checklist, audit readiness, evidence collection, ISO 27001, SOC 2.
+8 options, most useful first. Usefulness 35 of 100, which is how likely a normal product needs this. Also called: risk matrix, risk log, risk assessment, heat map of risks, likelihood and impact, inherent and residual risk, GRC, governance risk and compliance, controls and evidence, audit checklist, audit readiness, evidence collection, ISO 27001, SOC 2, document control, controlled document library, controlled documents, SOP library, procedure library, policy management, document review date, master document list, obsolete copies, read and acknowledge, compliance dashboard, controls dashboard, audit dashboard, readiness overview, compliance overview, framework progress.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people who rarely do this have to rate a risk: **Risk assessment form** (`risk-assessment-form`). Every choice says what it means, and before and after stand together.
 - If you have passed once and now papers run out: **Evidence renewals** (`proof-by-expiry`). The order is the date, so nothing expires unseen.
 - If two or more standards ask for the same things: **Controls mapped to standards** (`controls-to-standards`). One proof is added once and counts everywhere.
+- If people work by written procedures and must use the current one: **Controlled documents with review dates** (`controlled-documents`). One version is valid, its review has a date, and old copies are called back.
+- If somebody asks “Are we ready for the audit?”: **Audit readiness overview** (`ready-for-the-audit`). Rules met, dates before the audit and names stand on one page.
 
 ## Compare
 
@@ -23,7 +25,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Risk register with a matrix | What is our biggest risk? | Level | Every week | Hundreds of risks | Good, matrix behind a switch | Low |
 | Compliance checklist | Which rules do we miss? | Subject | Before an audit | About 100 rules | Very good | Low |
 | Risk assessment form | How big is this risk? | One risk only | When it is new | One at a time | Very good | Low |
+| Audit readiness overview | Are we ready? | Date, up to the audit | Weekly before an audit | About 10 rule sets | Very good | Low, on top of a checklist |
 | Risk heat map with arrows | What got worse? | Change | Every quarter | About 20 risks | Good, small cells | Medium: arrows, history |
+| Controlled documents with review dates | Which version is valid? | Next review | Every month | Hundreds of documents | Good, list then document | Medium: versions, reading lists |
 | Evidence renewals | What runs out next? | Date | Every month | Hundreds of papers | Very good | Low |
 | Controls mapped to standards | Which gap hurts most? | Gaps first | Several audits a year | About 150 rows | Fair: one standard | Medium: mapping needed |
 
@@ -44,17 +48,27 @@ Every rule with pass, fail or needs proof; open one to add the proof or say what
 One risk on one page: how big it is now, what you do about it, how big it is then. Best for: Writing down a new risk, safety assessments, and people who do this twice a year. Avoid when: Somebody has to go through thirty risks in an hour: change them in the register.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance/risk-assessment-form.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/risk-and-compliance/previews/risk-assessment-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/risk-and-compliance/previews/risk-assessment-form-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/risk-and-compliance/risk-assessment-form.html)
 
-### 4. Risk heat map with arrows (`risk-heat-map`)
+### 4. Audit readiness overview (`ready-for-the-audit`)
+
+How far each set of rules is met, what falls due before the audit, and who holds the open points. Best for: The person who answers for the audit, and the manager who asks “Are we ready?” every week. Avoid when: You are doing the work rule by rule. The compliance checklist is the page for that.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance/ready-for-the-audit.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/risk-and-compliance/previews/ready-for-the-audit.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/risk-and-compliance/previews/ready-for-the-audit-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/risk-and-compliance/ready-for-the-audit.html)
+
+### 5. Risk heat map with arrows (`risk-heat-map`)
 
 Each risk is a numbered dot on chance and harm; an arrow shows where it was last time. Best for: A quarterly talk with managers or a board: what got worse, what got better, did our work help. Avoid when: People work on single risks every day, or there are more than about twenty risks to draw.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance/risk-heat-map.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/risk-and-compliance/previews/risk-heat-map.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/risk-and-compliance/previews/risk-heat-map-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/risk-and-compliance/risk-heat-map.html)
 
-### 5. Evidence renewals (`proof-by-expiry`)
+### 6. Controlled documents with review dates (`controlled-documents`)
+
+Each procedure has one valid version, a date for its next review, and a list of who holds a copy. Best for: Procedures, policies and work instructions that people must follow and an auditor may ask for. Avoid when: Texts change every day and nobody has to prove which one counted. A shared folder or wiki is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance/controlled-documents.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/risk-and-compliance/previews/controlled-documents.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/risk-and-compliance/previews/controlled-documents-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/risk-and-compliance/controlled-documents.html)
+
+### 7. Evidence renewals (`proof-by-expiry`)
 
 All proof in the order it runs out; add the new file and it moves to its next date. Best for: Licences, certificates, insurance and regular checks that have to be renewed after you have passed once. Avoid when: You are still collecting proof for the first time.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance/proof-by-expiry.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/risk-and-compliance/previews/proof-by-expiry.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/risk-and-compliance/previews/proof-by-expiry-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/risk-and-compliance/proof-by-expiry.html)
 
-### 6. Controls mapped to standards (`controls-to-standards`)
+### 8. Controls mapped to standards (`controls-to-standards`)
 
 What you do down the side, standards across; one proof counts for every standard in its row. Best for: Software companies and others who have to meet two or more standards, such as ISO 27001 and SOC 2. Avoid when: You have one set of rules: a checklist is simpler.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance/controls-to-standards.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/risk-and-compliance/previews/controls-to-standards.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/risk-and-compliance/previews/controls-to-standards-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/risk-and-compliance/controls-to-standards.html)
@@ -69,9 +83,11 @@ What you do down the side, standards across; one proof counts for every standard
 - Red, amber and green on every row. Keep the strong colour for what is high, late or failed.
 - A register that is opened once a year. Show what moved and what is late, so there is a reason to come back.
 - “Inherent” and “residual” without an explanation. Say “if we do nothing” and “with our steps”.
+- A new version online while the old one still hangs on the wall. List the paper copies and call them back.
+- A high share of rules met while the one that fails is the one the auditor starts with. Name the failed ones beside the figure.
 
 ## Often used with it
 
-[Project management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen.md), [Admin panels and customer accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels.md), [Organisation and branch settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/organisation-settings.md), [Inspections and safety checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Company security settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-settings.md), [Asset registers](https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers.md), [Project portfolios](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-portfolios.md), [Heat maps, scatter plots, histograms and risk matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts.md), [Security weak spots](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-vulnerabilities.md), [Who does what in a project](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-responsibilities.md), [Release planning](https://mj1618.github.io/handfeel-ux-atlas/index/types/release-planning.md)
+[Project management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen.md), [Admin panels and customer accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels.md), [Organisation and branch settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/organisation-settings.md), [Inspections and safety checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Company security settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-settings.md), [Asset registers](https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers.md), [Project portfolios](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-portfolios.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md), [Printed documents and PDFs](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md), [Reminders and appointment reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Digests and briefings](https://mj1618.github.io/handfeel-ux-atlas/index/types/digests.md), [Heat maps, scatter plots, histograms and risk matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts.md), [Security weak spots](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-vulnerabilities.md), [Who does what in a project](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-responsibilities.md), [Release planning](https://mj1618.github.io/handfeel-ux-atlas/index/types/release-planning.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=risk-and-compliance. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance.json

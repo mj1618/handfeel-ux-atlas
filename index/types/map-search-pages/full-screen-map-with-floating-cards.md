@@ -3,7 +3,7 @@
 
 The map is the page. Press a price and one home opens as a card beside it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Looking around a neighbourhood, and anything where the location is the main attraction
@@ -89,6 +89,7 @@ The card docks at the bottom over the full width. Swipe it left for the next nea
 - [Map with bottom sheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages/map-with-bottom-sheet.md): The map fills the screen. Pull a sheet up from the bottom for the list.
 - [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md): Show where things are, and let someone choose, plan or compare by place.
 - Alternative to [Price pins](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-parts/price-pins.md) in Markers, pop-ups and map controls: Each pin is a label with its price, so people compare without opening.
+- Alternative to [Friends on one map](https://mj1618.github.io/handfeel-ux-atlas/index/types/location-sharing/friends-on-one-map.md) in Sharing your location: A full map with a face for each friend, the closest first below, and Pause for yourself.
 
 ## Tested by agents, not by people
 

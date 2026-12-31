@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Birthday or anniversary email</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* The mail program. Not part of the option: any reader looks about like this. */
+  body { background: var(--bg); padding: var(--sp-6) var(--sp-4); }
+  h1, h2, h3, p { margin: 0; }
+  h1:focus, h2:focus { outline: 0; }
+  .win { max-width: 780px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: clip; }
+  .bar { display: flex; align-items: center; gap: var(--sp-2); min-height: 48px; padding: 6px 10px; border-bottom: 1px solid var(--line); }
+  .bar__title { padding-left: 10px; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .bar__end { display: flex; gap: var(--sp-1); margin-left: auto; }
+  .head { padding: var(--sp-5) var(--sp-6) var(--sp-4); }
+  .head h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: pretty; overflow-wrap: anywhere; }
+  .from { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 var(--sp-3); align-items: center; margin-top: var(--sp-4); }
+  .from__who { min-width: 0; overflow-wrap: anywhere; } .from__who b { font-weight: var(--fw-strong); } .from__who small, .from time { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .from__who small { display: block; } .from time { align-self: start; padding-top: 1px; white-space: nowrap; }
+  .files { display: flex; flex-wrap: wrap; gap: var(--sp-2); padding: 0 var(--sp-6) var(--sp-4); }
+
+  /* The mail itself: one column, 600 px, nothing a mail program would drop. */
+  .area { --o-text: var(--text); --o-surface: var(--surface); --o-accent: var(--accent); --o-primary: var(--primary); --o-on: var(--on-primary); --o-bad: var(--bad); --o-warn: var(--warn); --o-good: var(--good); border-top: 1px solid var(--line); }
+  .mail { padding: var(--sp-6) var(--sp-4); background: var(--bg); color: var(--text); font-size: 16px; line-height: 25px; }
+  .mail.is-dark { --surface: color-mix(in oklab, var(--o-text) 90%, var(--o-surface)); --bg: color-mix(in oklab, var(--o-text) 97%, var(--o-surface)); --surface-2: color-mix(in oklab, var(--o-text) 82%, var(--o-surface));
+    --text: color-mix(in oklab, var(--o-surface) 94%, var(--o-text)); --text-muted: color-mix(in oklab, var(--o-surface) 72%, var(--o-text)); --line: color-mix(in oklab, var(--o-surface) 24%, var(--o-text)); --line-press: color-mix(in oklab, var(--o-surface) 42%, var(--o-text));
+    --accent: color-mix(in oklab, var(--o-accent) 34%, var(--o-surface)); --bad: color-mix(in oklab, var(--o-bad) 40%, var(--o-surface)); --warn: color-mix(in oklab, var(--o-warn) 40%, var(--o-surface)); --good: color-mix(in oklab, var(--o-good) 40%, var(--o-surface)); }
+  .sheet { max-width: 600px; margin: 0 auto; padding: 28px 40px 32px; background: var(--surface); border-radius: var(--r-md); overflow-wrap: anywhere; }
+  .sheet > * + * { margin-top: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; padding-bottom: 8px; font-size: 15px; line-height: 20px; font-weight: var(--fw-strong); }
+  .brand svg { width: 28px; height: 28px; flex: none; border-radius: 5px; background: var(--primary); color: var(--on-primary); }
+  .no-pics .brand svg { background: none; outline: 1px dashed var(--line-press); outline-offset: -1px; } .no-pics .brand svg * { display: none; }
+  .mail h2 { font-size: 24px; line-height: 31px; font-weight: var(--fw-strong); letter-spacing: -.016em; text-wrap: balance; }
+  .mail h3 { font-size: 16px; line-height: 24px; font-weight: var(--fw-strong); }
+  .mail p { text-wrap: pretty; } .mail b { font-weight: var(--fw-strong); }
+  .mail a:not(.mbtn) { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .mail p a:not(.mbtn) { padding-block: 3px; } .mail .soft { color: var(--text-muted); font-size: 14px; line-height: 21px; }
+  .mail .rule { padding-top: 16px; border-top: 1px solid var(--line); }
+  .mbtn { display: inline-block; padding: 12px 22px; border: 1px solid var(--primary); border-radius: 6px; background: var(--primary); color: var(--on-primary); font-weight: var(--fw-strong); line-height: 22px; text-align: center; text-decoration: none; }
+  .mbtn:hover { background: color-mix(in oklab, var(--primary) 88%, var(--text)); }
+  .mbtn--plain { border-color: var(--line-press); background: var(--surface); color: var(--text); } .mbtn--plain:hover { background: var(--surface-2); }
+  .mbtns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px !important; }
+  .foot { max-width: 600px; margin: 0 auto; padding: 18px 40px 4px; color: var(--text-muted); font-size: 13px; line-height: 20px; } .foot p + p { margin-top: 6px; } .foot a { display: inline-block; padding-block: 3px; }
+  .facts { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 22px; } .facts th, .facts td { padding: 9px 0; border-top: 1px solid var(--line); text-align: left; vertical-align: top; } .facts tr:last-child > * { border-bottom: 1px solid var(--line); }
+  .facts th { width: 34%; padding-right: 16px; color: var(--text-muted); font-weight: var(--fw-regular); }
+  .plain { margin: 0 auto; max-width: 680px; padding: var(--sp-2) 0; font-family: var(--font-mono); font-size: 14px; line-height: 22px; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+  /* The list of mails */
+  .inbox { margin: 0; padding: 0; list-style: none; } .inbox li + li { border-top: 1px solid var(--line); }
+  .line { display: grid; grid-template-columns: 8px minmax(0, 190px) minmax(0, 1fr) auto; gap: 0 var(--sp-3); align-items: baseline; width: 100%; padding: 13px var(--sp-5); border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .line:hover { background: var(--wash-1); } .line:focus-visible { outline-offset: -3px; }
+  .line > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .line__dot { align-self: center; height: 8px; border-radius: 50%; } .is-new .line__dot { background: var(--primary); }
+  .is-new .line__from, .is-new .line__sub b { font-weight: var(--fw-strong); } .line__sub b { font-weight: var(--fw-regular); } .line__sub span, .line time { color: var(--text-muted); } .line time { font-size: var(--fs-13); }
+
+  /* The page a link opens */
+  .addr { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: var(--r-md); background: var(--surface-2); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .addr span { min-width: 0; overflow-wrap: anywhere; color: var(--text); } .addr svg { flex: none; }
+  .site { max-width: 520px; margin: 0 auto; padding: var(--sp-6) var(--sp-5) var(--sp-12); min-height: 440px; } .site > * + * { margin-top: var(--sp-4); }
+  .site .brand { margin-bottom: var(--sp-6); } .site h2 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.016em; text-wrap: balance; } .site p { text-wrap: pretty; overflow-wrap: anywhere; } .site b { font-weight: var(--fw-strong); }
+  .site form { display: grid; gap: var(--sp-5); margin-top: var(--sp-5); } .site form .ui-btn--primary { justify-self: start; }
+  .answer { display: grid; gap: var(--sp-3); padding: var(--sp-5) var(--sp-6) var(--sp-6); border-top: 1px solid var(--line); } .answer .ui-textarea { min-height: 132px; } .answer__row { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .answer a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .sent { white-space: pre-line; overflow-wrap: anywhere; }
+
+  @media (max-width: 640px) {
+    body { padding: 0; background: var(--surface); } .win { border: 0; border-radius: 0; overflow: visible; }
+    .bar { padding: 4px 6px; } .head { padding: var(--sp-4) var(--sp-4) var(--sp-3); } .files { padding: 0 var(--sp-4) var(--sp-3); }
+    .from { grid-template-columns: auto minmax(0, 1fr); } .from time { grid-column: 2; padding: 0; white-space: normal; }
+    .mail { padding: 0 0 var(--sp-5); } .sheet { padding: 20px 20px 28px; border-radius: 0; } .foot { padding: 18px 20px 4px; } .mail h2 { font-size: 22px; line-height: 29px; }
+    .mbtn { display: block; padding: 13px 16px; } .mbtns { display: grid; } .foot a { padding: 12px 0; }
+    .plain { padding: var(--sp-4); } .site { padding: var(--sp-5) var(--sp-4) var(--sp-10); } .site form .ui-btn--primary { justify-self: stretch; }
+    .line { grid-template-columns: 8px minmax(0, 1fr) auto; padding: 12px var(--sp-4); } .line__sub { grid-column: 2 / -1; display: grid; } .line__sub > * { overflow: hidden; text-overflow: ellipsis; } .line time { grid-column: 3; grid-row: 1; }
+    .answer { padding: var(--sp-4); } .answer a { display: inline-block; padding-block: 12px; margin-block: -12px; } .addr span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  }
+
+  .pic { display: block; } .pic svg { display: block; width: 100%; height: auto; border-radius: 6px; } .pic__alt { display: none; height: 100%; padding: 14px; border: 1px dashed var(--line-press); border-radius: 6px; color: var(--text-muted); font-size: 14px; line-height: 20px; } .no-pics .pic svg { display: none; } .no-pics .pic__alt { display: block; }
+  .stop { min-height: 0; margin: -3px 0 -3px 6px; padding: 3px 0; border: 0; background: none; color: var(--accent); font: inherit; font-size: var(--fs-13); line-height: 20px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; } .stop:disabled { color: var(--text-muted); text-decoration: none; cursor: default; }
+  @media (max-width: 640px) { .stop { padding: 12px 0; margin-block: -12px; } }
+
+  /* Only this option */
+  .mail .wish { font-size: 32px; line-height: 40px; letter-spacing: -.02em; } .mail .big { margin-top: 0 !important; }
+  .names { font-weight: var(--fw-medium); } .gift { padding: 20px; border: 1px solid var(--line-press); border-radius: 8px; margin-top: 24px !important; } .gift > * + * { margin-top: 10px; } .gift .mbtns { margin-top: 16px !important; } .gift p:first-child b { font-size: 20px; line-height: 28px; }
+  .sum { width: 100%; border-collapse: collapse; } .sum th, .sum td { padding: 10px 0; border-top: 1px solid var(--line); text-align: left; vertical-align: baseline; } .sum th { width: 96px; padding-right: 16px; font-size: 24px; line-height: 30px; font-variant-numeric: tabular-nums; } .sum tr:last-child > * { border-bottom: 1px solid var(--line); }
+  .cart { margin: var(--sp-4) 0 0; } .cart div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); } .cart dt, .cart dd { margin: 0; } .cart dd { flex: none; font-variant-numeric: tabular-nums; } .cart .is-sum { font-weight: var(--fw-strong); }
+  @media (max-width: 640px) { .mail .wish { font-size: 28px; line-height: 35px; } }
+</style>
+</head>
+<body>
+<main class="win" id="win"></main>
+<div class="ui-menu" id="looks" popover aria-label="How the reader shows it"></div>
+<dialog class="ui-dialog ui-dialog--sm" id="unsub"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Unsubscribe from this sender?</h2></div><div class="ui-dialog__body"><p>Northside Office Supplies stops sending you emails of this kind.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="yes">Unsubscribe</button></div></dialog>
+<script>
+/* ---- Parts every email here is made of ---- */
+const $ = (s, el = document) => el.querySelector(s), esc = ui.escape, win = $('#win');
+const MARK = '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 20V8l12 12V8"/></svg>';
+const BRAND = `<div class="brand">${MARK}<span>Northside Office Supplies</span></div>`;
+const foot = (why) => `<div class="foot"><p>${why} ${stopLink()}</p><p>Northside Office Supplies, 14 Ferrier Lane, Geelong VIC 3220. Reply to this email or call 03 5550 0142.</p></div>`;
+const sheet = (body, why) => `<div class="sheet">${BRAND}${body}</div>${foot(why)}`;
+const link = (page, words) => `<a href="#${page}" data-go="${page}">${words}</a>`;
+const button = (page, words, plain) => `<a class="mbtn${plain ? ' mbtn--plain' : ''}" href="#${page}" data-go="${page}">${words}</a>`;
+const facts = (rows) => `<table class="facts"><tbody>${rows.map(([a, b]) => `<tr><th scope="row">${a}</th><td>${b}</td></tr>`).join('')}</tbody></table>`;
+const END = (why) => `\n\n--\n${why}\n${LIST.less ? 'Unsubscribe or get fewer' : 'Unsubscribe'}: https://northside.example/stop\n\nNorthside Office Supplies\n14 Ferrier Lane, Geelong VIC 3220\n03 5550 0142`;
+
+
+/* ---- Leaving the list: the same three ways in every marketing email ---- */
+const LIST = {};
+const stopLink = () => `${link('stop', LIST.less ? 'Unsubscribe or get fewer' : 'Unsubscribe')}`;
+const stopPage = { url: 'emails/stop', html: () => (LIST.off ? off() : `<h2>Unsubscribe from ${LIST.name}?</h2><p>For dana.whitlock@merrindental.example. You do not have to sign in.</p><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="off">Unsubscribe</button>${LIST.less ? `<button class="ui-btn ui-btn--lg" type="button" id="less">${LIST.less}</button>` : ''}</div><p class="ui-small ui-muted">Order confirmations and receipts still come.</p>`),
+  ready: (s) => { const on = (id, fn) => { const b = $(id, s); if (b) b.onclick = fn; };
+    on('#off', () => { LIST.off = true; paint(off(), stopPage.ready, true); }); on('#back', () => { LIST.off = false; paint(stopPage.html(), stopPage.ready, true); });
+    on('#less', () => paint(done('You get fewer from now on', LIST.lessDone, '<button class="ui-btn" type="button" data-go="stop">Change it again</button>'), null, true)); } };
+const off = () => done('You are unsubscribed', `You get no more ${LIST.word || LIST.name.replace(/^the /, '')} at dana.whitlock@merrindental.example. It works at once.`, '<button class="ui-btn" type="button" id="back">Undo</button>');
+
+/* ---- Pictures, drawn for the demo ---- */
+const tone = (n, p) => `color-mix(in oklab, var(--c${n}) ${p}%, var(--surface))`, ink = (p) => `color-mix(in oklab, var(--text) ${p}%, var(--surface))`;
+const at0 = (x, y, s, inner) => `<g transform="translate(${x} ${y}) scale(${s})">${inner}</g>`;
+/* Each thing stands on 0,0 and grows upwards. */
+const THING = {
+  chair: (n = 1) => `<g fill="none" stroke="${ink(58)}" stroke-width="4" stroke-linecap="round"><path d="M-27-5 0-15 27-5M0-15v13M0-15v-30"/><path d="M-41-84v20h6M41-84v20h-6" stroke-width="5"/></g><g fill="${ink(58)}"><circle cx="-28" cy="-3" r="3.6"/><circle cx="28" cy="-3" r="3.6"/><circle cy="-2.600" r="3.6"/></g><rect x="-29" y="-132" width="58" height="64" rx="12" fill="${tone(n, 62)}"/><path d="M-19-118h38M-19-104h38M-19-90h38" stroke="${tone(n, 40)}" stroke-width="3" stroke-linecap="round"/><rect x="-35" y="-61" width="70" height="16" rx="8" fill="${tone(n, 82)}"/>`,
+};
+/* A picture and its words. With pictures off, the words stand in its place. */
+const pic = (alt, inner, w = 240, h = 180, cls = '') => `<span class="pic ${cls}"><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${alt}"><rect width="${w}" height="${h}" fill="var(--surface-2)"/>${inner}</svg><span class="pic__alt" aria-hidden="true">${alt}</span></span>`;
+const thing = (name, alt, scale = 1, n, cls) => pic(alt, `<path d="M0 152h240v28H0z" fill="${ink(11)}"/>${at0(120, 154, scale, THING[name](n))}`, 240, 180, cls);
+
+
+/* ---- The option: its emails, and the pages they lead to ---- */
+Object.assign(LIST, { name: 'birthday and anniversary greetings', word: 'greetings', less: 'Only my birthday, no anniversaries', lessDone: 'One greeting a year, on 28 December.' });
+const US = { from: 'Northside Office Supplies', addr: 'hello@northside.example' };
+const BACK = '<button class="ui-btn" type="button" data-inbox>Back to the inbox</button>';
+/* A cake with one candle: never as many as the years. */
+Object.assign(THING, {
+  cake: () => `<ellipse rx="118" ry="13" cy="-4" fill="${ink(20)}"/><path d="M-92-70h184v56c0 9-184 9-184 0z" fill="${tone(2, 46)}"/><path d="M-92-74h184v16c-10 16-22 16-31 2-9 18-24 18-32 0-9 14-23 14-30 0-9 20-24 20-31 0-9 14-24 14-31 0-9 14-21 10-29-2z" fill="${tone(2, 14)}"/><path d="M-58-122H58v48H-58z" fill="${tone(2, 62)}"/><path d="M-58-126H58v14c-9 14-20 14-28 0-9 16-22 16-30 0-9 14-21 14-29 0-9 14-21 12-29 0z" fill="${tone(2, 14)}"/><path d="M-5-162H5v36H-5z" fill="${tone(1, 70)}"/><path d="M0-190c10 10 10 22 0 24-10-2-10-14 0-24z" fill="${tone(4, 88)}"/>${[-70, -36, 0, 36, 70].map((x, i) => `<circle cx="${x}" cy="-32" r="5" fill="${tone([1, 4, 5, 1, 4][i], 74)}"/>`).join('')}`,
+  bits: () => [[-240, -170, 1], [-196, -96, 4], [-150, -178, 5], [160, -176, 4], [204, -110, 1], [246, -168, 2], [-262, -60, 2], [268, -56, 5], [-176, -44, 1], [172, -46, 5]].map(([x, y, c], i) => `<rect x="${x}" y="${y}" width="16" height="7" rx="2" transform="rotate(${i * 47} ${x + 8} ${y + 3})" fill="${tone(c, 66)}"/>`).join(''),
+  boxes: () => [[-120, 1], [-60, 2], [0, 4], [60, 5], [120, 1]].map(([x, c], i) => { const h = 34 + i * 22; return `<rect x="${x - 25}" y="${-h}" width="50" height="${h}" rx="3" fill="${tone(c, 50)}"/><path d="M${x - 25} ${-h}h50v11h-50z" fill="${tone(c, 74)}"/><path d="M${x - 5} ${-h}h10v18h-10z" fill="${tone(c, 24)}"/>`; }).join(''),
+});
+const strip = (t) => t.replace(/<[^>]+>/g, '');
+const mail = (o) => ({ ...US, id: o.id, later: o.later, time: o.time, subject: o.subject, preview: o.preview, html: sheet(o.body, o.why), text: `${o.plain}${END(o.why)}` });
+const wide = (name, alt, extra = '') => pic(alt, `<path d="M0 208h600v32H0z" fill="${ink(11)}"/>${at0(300, 212, 1, extra + THING[name]())}`, 600, 240, 'big');
+const TEAM = 'Joan, Ravi, Marit, Sal, Ines, Theo and Kim';
+const MAILS = [
+  mail({ id: 'birthday', time: 'Today, 9:00 am', subject: 'Happy birthday, Dana', preview: 'From all seven of us at Northside. There is a small present inside.', why: 'You get this because you told us your birthday when you opened your account.',
+    body: `${wide('cake', 'A birthday cake with one candle', THING.bits())}<h2 class="wish">Happy birthday, Dana</h2><p>We hope somebody else makes the coffee today. Thank you for being with us.</p><p class="names">${TEAM}</p><div class="gift"><p><b>$15 from us</b></p><p>For anything in the shop. No minimum, no code: it is in your account until <b>Wednesday 31 March 2027</b>.</p><div class="mbtns">${button('gift', 'See my present')}</div></div><p class="soft">Wrong day, or rather no greetings? ${link('day', 'Change it here')}.</p>`,
+    plain: `HAPPY BIRTHDAY, DANA\n\nWe hope somebody else makes the coffee today. Thank you for being with us.\n\n${TEAM}\n\n$15 FROM US\nFor anything in the shop. No minimum, no code: it is in your account until Wednesday 31 March 2027.\n\nSee my present:\nhttps://northside.example/gift\n\nWrong day, or rather no greetings? Change it here:\nhttps://northside.example/day` }),
+  mail({ id: 'years', later: true, time: 'Today, 9:00 am', subject: 'Five years today, Dana', preview: 'Your first order was one stapler. Here is what came after.', why: 'You get this because you have been a customer since 28 December 2021.',
+    body: `${wide('boxes', 'Five boxes, each taller than the one before')}<h2 class="wish">Five years with you</h2><p>On 28 December 2021 you ordered one stapler. We still remember, because it was our first order from Geelong.</p><table class="sum"><tbody><tr><th scope="row">62</th><td>orders since then, for Merrin Dental</td></tr><tr><th scope="row">410</th><td>reams of paper, your most ordered thing</td></tr><tr><th scope="row">1</th><td>stapler. It seems to have been a good one</td></tr></tbody></table><p>Thank you for staying. Nothing to buy today, we only wanted to say so.</p><p class="names">${TEAM}</p>`,
+    plain: `FIVE YEARS WITH YOU\n\nOn 28 December 2021 you ordered one stapler. We still remember, because it was our first order from Geelong.\n\n- 62 orders since then, for Merrin Dental\n- 410 reams of paper, your most ordered thing\n- 1 stapler. It seems to have been a good one\n\nThank you for staying. Nothing to buy today, we only wanted to say so.\n\n${TEAM}` }),
+];
+const NOW = { day: '28', month: '12' };
+const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], LONG = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+const PAGES = {
+  gift: { url: 'gift', html: () => (NOW.choc ? done('Chocolates it is', 'They travel with your next order, whenever that is. The $15 are gone from your account.', '<button class="ui-btn" type="button" id="undo">I would rather have the $15</button>') : `<h2>$15 are in your account, Dana</h2><p>They come off your next order by themselves, until Wednesday 31 March 2027. What you do not use at once stays for the next one.</p><dl class="cart"><div><dt>Present for your birthday</dt><dd>$15.00</dd></div><div class="is-sum"><dt>In your account</dt><dd>$15.00</dd></div></dl><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-go="shop">Look around the shop</button><button class="ui-btn ui-btn--lg" type="button" id="choc">Send me chocolates instead</button></div>`),
+    ready: (s) => { const on = (id, v) => { const b = $(id, s); if (b) b.onclick = () => { NOW.choc = v; paint(PAGES.gift.html(), PAGES.gift.ready, true); }; }; on('#choc', true); on('#undo', false); } },
+  over: { url: 'gift', html: () => done('The present ended on 31 March', 'It was $15 for your birthday on 28 December. If you had an order in mind, write to us and we put it back once.', BACK) },
+  shop: { url: 'shop', html: () => done('The shop', 'The $15 are taken off at the end, on any order.', BACK) },
+  day: { url: 'account/birthday', html: () => `<h2>Your birthday</h2><p>We use it for one greeting a year. We never ask for the year.</p><form novalidate><div class="ui-row" style="align-items:end"><div class="ui-field" style="flex:0 1 96px"><label class="ui-label" for="dd">Day</label><input class="ui-input" id="dd" inputmode="numeric" maxlength="2" value="${NOW.day}" aria-describedby="dd-e"></div><div class="ui-field" style="flex:1 1 0;min-width:0"><label class="ui-label" for="mm">Month</label><span class="ui-select"><select id="mm">${MON.map((m, i) => `<option value="${i + 1}"${+NOW.month === i + 1 ? ' selected' : ''}>${m}</option>`).join('')}</select></span></div></div>${errorLine('dd')}<div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary ui-btn--lg">Save</button><button class="ui-btn ui-btn--lg" type="button" id="none">Remove my birthday</button></div></form>`,
+    ready: (s) => { const f = $('form', s), d = $('#dd', s), m = $('#mm', s); d.oninput = m.onchange = () => { d.removeAttribute('aria-invalid'); $('#dd-e').hidden = true; }; f.onsubmit = (e) => { e.preventDefault(); const n = +d.value; if (!Number.isInteger(n) || n < 1 || n > LONG[m.value - 1]) return problem(d, `${MON[m.value - 1]} has the days 1 to ${LONG[m.value - 1]}.`); Object.assign(NOW, { day: d.value, month: m.value }); paint(done('Saved', `We write on ${n} ${MON[m.value - 1]}${n === 29 && +m.value === 2 ? ', and on 28 February in the other years' : ''}. You have had this year’s present, so the next one comes then.`, BACK), null, true); }; $('#none', s).onclick = () => paint(done('Your birthday is removed', 'We do not keep the day, and no more greetings come. The $15 stay yours.', `<button class="ui-btn" type="button" data-go="day">Undo</button>`), null, true); } },
+};
+const DEMO = { states: { default: {}, anniversary: { mail: 'years' }, 'present-page': { page: 'gift' }, 'change-the-day': { page: 'day' }, 'present-over': { page: 'over' }, unsubscribe: { page: 'stop' } } };
+
+PAGES.stop = stopPage;
+
+/* ---- The mail program and the browser around it. A real product builds none of this. ---- */
+const OTHERS = [
+  { id: 'roster', from: 'Ines Carrow', av: 'IC', addr: 'ines.carrow@merrindental.example', time: 'Thu 24 Dec', subject: 'Front desk roster for January', preview: 'Here is the first draft. Can you look at the second week?', text: 'Hi Dana,\n\nHere is the first draft for January. Can you look at the second week? Two people have asked for the same Thursday.\n\nInes' },
+  { id: 'plumber', from: 'Bay Street Plumbing', av: 'BP', addr: 'jobs@baystreet.example', time: 'Wed 23 Dec', subject: 'Visit on 6 January confirmed', preview: 'We come between 7 and 8 am, before your first patient.', text: 'Hello,\n\nWe come on Wednesday 6 January between 7 and 8 am, before your first patient.\n\nBay Street Plumbing' },
+];
+const kept = {}; /* what was written or sent under an email, as a mail program keeps it */
+const seen = new Set(), now = { mail: null, look: 'sent', view: 'mail' };
+const LOOKS = [['sent', 'As designed'], ['dark', 'Dark, forced by the reader'], ['no-pics', 'Pictures off'], ['text', 'Plain text']].filter(([k]) => !(DEMO.looks && !DEMO.looks.includes(k)));
+const byId = (id) => [...MAILS, ...OTHERS].find((m) => m.id === id);
+const isDark = () => { const c = document.createElement('canvas').getContext('2d', { willReadFrequently: true }); c.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--surface'); c.fillRect(0, 0, 1, 1); const d = c.getImageData(0, 0, 1, 1).data; return d[0] + d[1] + d[2] < 330; };
+/* A plain-text mail: addresses become links, as every reader does. */
+const linked = (text) => esc(text).replace(/https:\/\/northside\.example\/([a-z0-9-]+)/g, (all, p) => (PAGES[p] ? `<a href="#${p}" data-go="${p}">${all}</a>` : all));
+
+function show(view, html) { now.view = view; win.innerHTML = html; }
+function arrive() { scrollTo(0, 0); $('h1, h2', win)?.focus({ preventScroll: true }); }
+
+/* Newest first, as the times on the emails say. */
+const MONTHS = ' Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec';
+const at = ({ time }) => { const d = time.match(/(\d+) ([A-Z][a-z]{2})/), h = time.match(/(\d+):(\d+) (am|pm)/); return (d ? MONTHS.indexOf(d[2]) * 1e4 + d[1] * 1e4 / 40 : 1e6) + (h ? (h[1] % 12 + (h[3] === 'pm' ? 12 : 0)) * 6 + h[2] / 10 : 0); };
+function inbox(quiet) {
+  show('inbox', `<div class="bar"><h1 class="bar__title" tabindex="-1">Inbox</h1></div><ul class="inbox">${[...MAILS.filter((m) => !m.later), ...OTHERS].sort((a, b) => at(b) - at(a)).map((m) => `<li><button class="line${seen.has(m.id) || OTHERS.includes(m) ? '' : ' is-new'}" type="button" data-open="${m.id}"><span class="line__dot">${seen.has(m.id) || OTHERS.includes(m) ? '' : '<span class="ui-sr">Unread</span>'}</span><span class="line__from">${esc(m.from)}</span><span class="line__sub"><b>${esc(m.subject)}</b> <span>${esc(m.preview)}</span></span><time>${(m.short || m.time).replace('Today, ', '').replace(/^[A-Z][a-z]{2} (?=\d)/, '')}</time></button></li>`).join('')}</ul>`);
+  if (!quiet) arrive();
+}
+
+function body(m) {
+  const plain = now.look === 'text' || !m.html;
+  return `<div class="mail${now.look === 'dark' && !isDark() ? ' is-dark' : ''}${now.look === 'no-pics' ? ' no-pics' : ''}"${plain && !m.html ? ' style="background:var(--surface)"' : ''}>${plain ? `<div class="${m.html ? 'plain' : 'letter'}">${m.html ? linked(m.text) : linked(m.text)}</div>` : m.html}</div>`;
+}
+function open(id, quiet) {
+  const m = byId(id); now.mail = m; seen.add(id);
+  if (!m.html && OTHERS.includes(m)) now.look = 'sent';
+  const menu = m.html && LOOKS.length > 1;
+  show('mail', `<div class="bar"><button class="ui-btn ui-btn--ghost" type="button" data-inbox><i data-ui-icon="arrow-left"></i>Inbox</button><div class="bar__end">
+    ${menu ? `<button class="ui-btn ui-btn--ghost" type="button" data-ui-menu="looks" data-ui-align="end"><span>View</span><i data-ui-icon="chevron-down sm"></i></button>` : ''}
+    <button class="ui-btn ui-btn--ghost" type="button" data-reply><i data-ui-icon="undo"></i>Reply</button></div></div>
+    <header class="head"><h1 tabindex="-1">${esc(m.subject)}</h1><div class="from"><span class="ui-avatar ui-avatar--${m.colour || 'mark'}">${m.av || 'N'}</span><div class="from__who"><b>${esc(m.from)}</b><small>${esc(m.addr)}${OTHERS.includes(m) ? '' : `<button class="stop" type="button" data-unsub${LIST.off ? ' disabled' : ''}>${LIST.off ? 'Unsubscribed' : 'Unsubscribe'}</button>`}</small></div><time>${m.time}</time></div></header>
+    ${m.file ? `<div class="files"><button class="ui-btn ui-btn--sm" type="button" data-go="${m.file.page}"><i data-ui-icon="paperclip sm"></i>${esc(m.file.name)}<span class="ui-muted">${m.file.size}</span></button></div>` : ''}
+    <div class="area">${body(m)}</div><div id="answer"></div>${OTHERS.includes(m) ? '' : DEMO.below || ''}`);
+  document.querySelectorAll('#looks [data-look]').forEach((b) => b.setAttribute('aria-checked', b.dataset.look === now.look));
+  const k = kept[id]; if (k) { if (k.sent) replied(k.sent, true); else reply(k.draft, true); }
+  if (!quiet) arrive();
+}
+function look(name) { now.look = name; $('.area', win).innerHTML = body(now.mail); document.querySelectorAll('#looks [data-look]').forEach((b) => b.setAttribute('aria-checked', b.dataset.look === name)); }
+
+function go(id, quiet) {
+  const p = PAGES[id]; now.page = id;
+  show('page', `<div class="bar"><button class="ui-btn ui-btn--ghost" type="button" data-back><i data-ui-icon="arrow-left"></i>Email</button><div class="addr"><i data-ui-icon="lock sm"></i><span>northside.example/${p.url || id}</span></div></div><div class="site" id="site"></div>`);
+  paint(p.html(), p.ready); if (!quiet) { arrive(); $('[data-first]', win)?.focus({ preventScroll: true }); }
+}
+/* Draws the page again after an answer, and puts the focus on its title. */
+function paint(html, ready, focus) { const s = $('#site'); now.drawn = performance.now(); s.innerHTML = `${BRAND}${html}`; s.querySelectorAll('h2').forEach((h) => { h.tabIndex = -1; }); ready?.(s); if (focus) { scrollTo(0, 0); ($('[data-first]', s) || $('h2', s))?.focus({ preventScroll: true }); } }
+const done = (title, text, more = '') => `<h2>${title}</h2><p>${text}</p>${more}`;
+const problem = (input, words) => { input.setAttribute('aria-invalid', 'true'); const e = document.getElementById(`${input.id}-e`); e.hidden = false; e.lastElementChild.textContent = words; input.focus(); };
+const errorLine = (id) => `<p class="ui-error" id="${id}-e" hidden><i data-ui-icon="alert sm"></i><span></span></p>`;
+/* The email it replaces stays in the inbox, as in real life. */
+const arriveMail = (m, change = (x) => x) => { const i = MAILS.findIndex((x) => x.id === m.id); if (i >= 0) { const id = `${m.id}-${MAILS.length}`; seen.add(id); MAILS[i] = { ...change(MAILS[i]), id }; } seen.delete(m.id); MAILS.unshift(m); };
+
+function reply(text, quiet) {
+  const m = now.mail, box = $('#answer');
+  box.innerHTML = `<form class="answer" data-ui-foot><label class="ui-label" for="reply">Reply to ${esc(m.replyTo || m.from)}</label><textarea class="ui-textarea" id="reply" aria-describedby="reply-e"></textarea>${errorLine('reply')}<div class="answer__row"><button class="ui-btn ui-btn--primary">Send</button><button class="ui-btn" type="button" data-drop>Discard</button></div></form>`;
+  const f = $('#reply'); f.value = text ?? m.draft ?? ''; f.oninput = () => { kept[m.id] = { draft: f.value }; }; if (!quiet) { f.focus(); f.setSelectionRange(0, 0); box.scrollIntoView({ block: 'nearest' }); }
+  $('form', box).onsubmit = (e) => { e.preventDefault(); const own = (m.draft ? f.value.replace(m.draft.trim(), '') : f.value).trim(); if (!own) return problem(f, 'Write your answer first.'); replied(own); };
+}
+function replied(text, quiet) {
+  kept[now.mail.id] = { sent: text };
+  const m = now.mail, box = $('#answer'), after = (DEMO.afterReply || (() => '<p class="ui-muted">It goes to our service team, who can see this email. They answer from Monday to Friday, 8 am to 5 pm.</p>'))(m, text);
+  box.innerHTML = `<div class="answer"><h2 class="ui-strong" tabindex="-1">You replied, 2:31 pm</h2><p class="sent">${esc(text)}</p>${after}</div>`;
+  if (!quiet) { $('h2', box).focus({ preventScroll: true }); box.scrollIntoView({ block: 'nearest' }); }
+}
+
+/* The mail program's own way out: one press here, no page. The sender learns it from the List-Unsubscribe header. */
+document.addEventListener('click', (e) => { if (e.target.closest('[data-unsub]')) ui.open('unsub', e.target.closest('[data-unsub]')); });
+$('#unsub').addEventListener('close', (e) => { if (e.target.returnValue !== 'yes') return; LIST.off = true; const b = $('[data-unsub]', win); b.textContent = 'Unsubscribed'; b.disabled = true; $('h1', win).focus({ preventScroll: true }); ui.toast('Unsubscribed from Northside Office Supplies', { action: 'Undo', onAction() { LIST.off = false; b.textContent = 'Unsubscribe'; b.disabled = false; } }); });
+
+/* The second half of a double press must not land on what the first one opened. */
+document.addEventListener('click', (e) => { if (e.detail > 1 && performance.now() - now.drawn < 500) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-go], [data-open], [data-inbox], [data-back], [data-reply], [data-drop], [data-look]'); if (!t) return;
+  if (t.matches('a')) e.preventDefault();
+  if (t.dataset.go) go(t.dataset.go); else if (t.dataset.open) { now.look = 'sent'; open(t.dataset.open); } else if (t.dataset.look) look(t.dataset.look);
+  else if ('inbox' in t.dataset) inbox(); else if ('back' in t.dataset) open(now.mail.id); else if ('reply' in t.dataset) { if (!$('#reply')) reply(); else $('#reply').focus(); } else { delete kept[now.mail.id]; $('#answer').innerHTML = ''; $('[data-reply]').focus(); }
+});
+document.getElementById('looks').innerHTML = LOOKS.map(([k, w]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${k === 'sent'}" data-look="${k}"><i data-ui-icon="check"></i><span>${w}</span></button>`).join('');
+
+document.addEventListener('ui:state', () => {
+  const s = ui.state, first = MAILS[0].id, set = DEMO.states[s] || {};
+  now.look = { 'plain-text': 'text', 'dark-mode': 'dark', 'pictures-off': 'no-pics' }[s] || 'sent';
+  if (s === 'inbox') { open(first, true); seen.clear(); return inbox(true); }
+  open(set.mail || first, true); set.before?.();
+  if (set.page) go(set.page, true); if (set.reply !== undefined) reply(set.reply, true); if (set.replied) replied(set.replied, true); set.after?.();
+});
+</script>
+</body>
+</html>

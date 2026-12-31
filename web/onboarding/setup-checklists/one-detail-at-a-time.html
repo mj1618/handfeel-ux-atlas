@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One question at a time, later</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); } h1, h2, p { margin: 0; } h1:focus, h2:focus { outline: 0; }
+  .pg { max-width: 860px; margin: 0 auto; padding: var(--sp-8) var(--sp-6) var(--sp-16); display: grid; gap: var(--sp-6); } .pg > * { min-width: 0; } .pg h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; } .pg h2 { font-size: var(--fs-16); line-height: 24px; }
+  .ask { padding: var(--sp-5); } .ask[hidden] { display: none; } .ask .why { margin-top: 2px; color: var(--text-muted); text-wrap: pretty; max-width: 62ch; } .ask .picks { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-4); } .ask .picks .ui-btn[aria-pressed="true"] { border-color: var(--primary); }
+  .ask .low { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); margin-top: var(--sp-4); } .ask .low p { flex: 1 1 200px; color: var(--text-muted); font-size: var(--fs-13); }
+  .ask.is-done { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); } .ask.is-done > svg { color: var(--good); flex: none; } .ask.is-done p { flex: 1 1 260px; }
+  .bills { background: var(--surface); } .bills .ui-card__head { padding-inline: var(--sp-5); } .bill { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); padding: 12px var(--sp-5); border-top: 1px solid var(--line); } .bill .ui-two { flex: 1 1 200px; } .bill .sum { min-width: 96px; text-align: right; } .bill .ui-btn { min-width: 168px; }
+  .ask2 h2 { font-size: var(--fs-16); line-height: 24px; margin-bottom: 2px; } .ask2 { width: min(360px, calc(100vw - 24px)); } .ask2 form { display: grid; gap: var(--sp-4); } .ask2 .ui-row { flex-wrap: wrap; }
+  @media (max-width: 640px) { .pg { padding: var(--sp-5) var(--sp-4) var(--sp-12); gap: var(--sp-5); } .ask, .bill { padding-inline: var(--sp-4); } .ask .picks .ui-btn { flex: 1 1 40%; } .bill .ui-btn { flex: 1 1 100%; } .bill .ui-two { flex: 1 1 150px; } }
+</style>
+</head>
+<body>
+<main class="pg"><h1 tabindex="-1">Home</h1>
+  <section class="ui-card ask" id="ask" aria-labelledby="ask-t"></section>
+  <dl class="ui-stats"><div class="ui-stat"><dt>Waiting to be paid</dt><dd>$1,840.00</dd></div><div class="ui-stat"><dt>Quotes to answer</dt><dd>3</dd></div><div class="ui-stat"><dt>Jobs this week</dt><dd>6</dd></div></dl>
+  <section class="ui-card bills" aria-labelledby="b-t"><div class="ui-card__head"><h2 class="ui-card__title" id="b-t">Waiting to be paid</h2></div><div id="bills"></div></section>
+</main>
+<div class="ui-popover ui-popover--sheet ask2" id="num" popover aria-labelledby="num-t"><form novalidate><div><h2 id="num-t" class="ui-strong">Which number should we text?</h2><p class="ui-muted">We only have your office number. This one is used for payment texts and nothing else.</p></div>
+  <div class="ui-field"><label class="ui-label" for="mob">Mobile number</label><input class="ui-input" id="mob" inputmode="tel" autocomplete="tel" aria-describedby="mob-e"><p class="ui-error" id="mob-e" hidden><i data-ui-icon="alert sm"></i><span>Write a mobile number, such as 0491 570 156</span></p></div>
+  <div class="ui-row"><button class="ui-btn ui-btn--primary">Text me</button><button class="ui-btn" type="button" id="mailme">Email me instead</button></div></form></div>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), I = ui.icon, E = ui.escape;
+  const BILLS = [['b1', 'Margaret Lindqvist', 'INV-0031, due 4 January', 640], ['b2', 'Preston Bowls Club', 'INV-0030, due 8 January', 825], ['b3', 'Osei & Daughters Joinery', 'INV-0028, due 11 January', 375]];
+  /* The question on the home page. How it is asked depends on how often it was put off. */
+  const WORK = ['Repairs', 'Lighting', 'Switchboards', 'New buildings']; let said = null, mobile = '', tell = {}, by = null;
+  const ask = $('ask'), card = (times = 0) => { ask.hidden = false; ask.className = 'ui-card ask'; ask.innerHTML = `<h2 id="ask-t" tabindex="-1">What kind of work do you do most?</h2><p class="why">You have written 12 quotes. With this, the next one starts with the lines you use most.</p>
+    <div class="picks" role="group" aria-labelledby="ask-t">${WORK.map((w) => `<button class="ui-btn" type="button" data-work="${w}">${w}</button>`).join('')}</div>
+    <div class="low"><p>${times ? 'You put this off on 26 November.' : 'One press. You can change it in Settings.'}</p><button class="ui-btn ui-btn--ghost" type="button" data-later>Not now</button>${times ? '<button class="ui-btn ui-btn--ghost" type="button" data-never>Do not ask again</button>' : ''}</div>`; };
+  const done = (w, focus = true) => { said = w; ask.hidden = false; ask.className = 'ui-card ask is-done'; ask.innerHTML = `${I('check-circle')}<p id="ask-t" tabindex="-1"><b class="ui-strong">New quotes now start with your lines for ${w.toLowerCase()}.</b></p><button class="ui-btn" type="button" data-try>Write a quote</button><button class="ui-btn ui-btn--ghost" type="button" data-change>Change</button>`; if (focus) { ask.querySelector('[data-try]').focus({ preventScroll: true }); ui.say(ask.textContent); } };
+  const leave = (words) => { ask.hidden = true; document.querySelector('h1').focus({ preventScroll: true }); ui.toast(words, { action: 'Undo', onAction() { card(ui.state === 'asked-again' ? 1 : 0); $('ask-t').focus({ preventScroll: true }); } }); };
+  ask.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (d.work) done(d.work); else if ('later' in d) leave('Fine. We ask again in 30 days at the earliest. It is also in Settings.'); else if ('never' in d) leave('We do not ask this again. It is in Settings, under Quotes.'); else if ('change' in d) { card(); ask.querySelector(`[data-work="${said}"]`).focus(); } else ui.toast(`A new quote opens, with your lines for ${said.toLowerCase()}`); });
+  /* The other way: at the action that needs the detail */
+  const row = ([id, who, what, sum]) => `<div class="bill" data-b="${id}"><span class="ui-two ui-two--wrap"><span>${E(who)}</span><small>${what}</small></span><span class="ui-num sum">${ui.money(sum)}</span><button class="ui-btn${tell[id] ? ' ui-btn--toggle' : ''}" type="button" data-tell="${id}" ${tell[id] ? 'aria-pressed="true"' : ''}>${I(tell[id] ? 'check' : 'bell', 'sm')}${tell[id] === 'mail' ? 'We email you' : tell[id] ? 'We text you' : 'Text me when paid'}</button></div>`;
+  const bills = () => { $('bills').innerHTML = BILLS.map(row).join(''); }, btn = (id) => document.querySelector(`[data-tell="${id}"]`);
+  const set = (how) => { const id = by; tell[id] = how; if (!how) delete tell[id]; bills(); btn(id).focus({ preventScroll: true }); };
+  const need = (b) => { by = b.dataset.tell; $('mob').value = mobile; $('mob').removeAttribute('aria-invalid'); $('mob-e').hidden = true; ui.show($('num'), b, { align: 'end' }); $('mob').focus({ preventScroll: true }); };
+  $('bills').addEventListener('click', (e) => { const b = e.target.closest('[data-tell]'); if (!b) return; by = b.dataset.tell; if (tell[by]) { set(null); return ui.toast('Turned off'); } if (!mobile) return need(b); set('text'); ui.toast(`We text ${mobile} when it is paid`); });
+  const good = (v) => /^(\+?61|0)4\d{8}$/.test(v.replace(/[\s()-]/g, ''));
+  $('num').querySelector('form').addEventListener('submit', (e) => { e.preventDefault(); const f = $('mob'), v = f.value.trim(); if (!good(v)) { f.setAttribute('aria-invalid', 'true'); $('mob-e').hidden = false; return f.focus(); } mobile = v; ui.hide($('num')); set('text'); ui.toast(`We text ${v} when it is paid. You are not asked for it again.`); });
+  $('mob').addEventListener('input', () => { if ($('mob').getAttribute('aria-invalid') && good($('mob').value)) { $('mob').removeAttribute('aria-invalid'); $('mob-e').hidden = true; } });
+  $('mailme').addEventListener('click', () => { ui.hide($('num')); set('mail'); ui.toast('We email you when it is paid'); });
+  const s = ui.state; bills(); card(s === 'asked-again' ? 1 : 0); if (s === 'answered') done('Lighting', false); if (s === 'put-off' || s === 'at-the-action' || s === 'number-wrong') ask.hidden = true;
+  if (s === 'put-off') addEventListener('load', () => leave('Fine. We ask again in 30 days at the earliest. It is also in Settings.'));
+  if (s === 'at-the-action' || s === 'number-wrong') addEventListener('load', () => { need(btn('b1')); if (s === 'number-wrong') { $('mob').value = '03 5550 0142'; $('num').querySelector('form').requestSubmit(); } });
+})();
+</script>
+</body>
+</html>

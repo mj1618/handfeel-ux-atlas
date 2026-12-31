@@ -75,6 +75,6 @@ Three pictures in a row to the edge. Follow is a wide button. A post comes up fr
 ## Also consider
 
 - [Feed pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds.md): See what the people, groups and websites I follow have posted, answer, and know when I am up to date.
-- [Groups and followers](https://mj1618.github.io/handfeel-ux-atlas/index/types/community-groups.md): Find a group, join it and see who is in it. See who follows whom.
+- [Groups and followers](https://mj1618.github.io/handfeel-ux-atlas/index/types/community-groups.md): Find a group, join it, meet who is in it, and arrange its page. See who follows whom.
 - [Directory pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages.md): Find the right business, app or service among many you do not know.
 - Alternative to [Mentions of your name (social listening)](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-dashboards/what-people-say-about-you.md): Set the words to watch, read what others wrote, compare with rivals, hear when it rises.

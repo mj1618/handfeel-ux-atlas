@@ -3,7 +3,7 @@
 
 Speakers wait backstage. Bring them on, show a question, start a poll, go live.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-controls.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-controls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Talks with several speakers and an audience that asks: 20 to some thousand people.

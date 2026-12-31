@@ -3,7 +3,7 @@
 
 Hear the person for 52 seconds: four questions, captions, and the next times below.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-profile-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-profile-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Therapists, coaches, tutors, family lawyers, carers: people you must get on with
@@ -80,3 +80,4 @@ The film goes from edge to edge, then controls, times in two columns, then the q
 - [Video with chapters beside it](https://mj1618.github.io/handfeel-ux-atlas/index/types/videos-in-pages/video-beside-chapters.md) in Videos inside a page: The parts of the film stand beside it with name and time; press one to start there.
 - [Video testimonial](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections/customer-video.md) in Testimonials and social proof: A customer says it on film. The quote beside it, parts to jump to, and short tall clips below.
 - [Profile with next free times](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-profile-pages/profile-with-free-times.md): Who she is on the left, her next free times on the right; book without leaving the page.
+- Alternative to [Teacher page with courses and a sample lesson](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-profile-pages/teacher-with-courses.md): Watch a one-minute lesson first, then see what she teaches, when it starts and what students say.

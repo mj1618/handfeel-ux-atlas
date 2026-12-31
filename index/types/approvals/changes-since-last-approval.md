@@ -3,7 +3,7 @@
 
 A repeat request shows only what differs from the last yes. If nothing does, it is one line.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md
 Rebuild it with the product's own components. 
 
 - Best for: Requests that come back: supplier bills, subscriptions, rent, payroll, access that is checked every quarter.
@@ -104,9 +104,9 @@ One column. In a card the difference comes first, then the table with its three 
 - [Auto-approval rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/auto-approval-rules.md) in Bills, receipts and expense claims: Set a limit for a supplier and see which past bills it would have approved.
 - [Summary of changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions/summary-of-changes.md) in Versions and suggested changes: Changes as a short list by topic, old and new value side by side, money first.
 - [Changes since your last visit](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/changes-since-last-visit.md) in Change history and audit logs: Fields that changed since you last opened the record are highlighted, with the old value.
+- Alternative to [Change or cancel approved leave](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave/change-or-cancel-approved-leave.md) in Leave and absence: Open leave that was already agreed, press the days you give back, and see what returns to you.
 - Alternative to [Only what changed since my review](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-reviews/since-my-last-review.md) in Code review pages: After an update you read only the lines that differ from the version you already read.
 - Alternative to [Commit by commit (stacked changes)](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-reviews/commit-by-commit.md) in Code review pages: A big change as small steps in order; approve each, and merge the first ones early.
-- Alternative to [Report with approval by section](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-stories/report-with-approval.md) in Data stories and written reports: Each section has a writer and an approver, and changed figures ask for approval again.
 
 ## Tested by agents, not by people
 

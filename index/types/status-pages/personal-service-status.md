@@ -86,6 +86,7 @@ One column: answer, unpaid orders with a full-width button on each, shops, servi
 - [Service status by region](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages/service-by-region-grid.md): A table with services down and regions across; only cells with trouble have colour.
 - [Alert box](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages/note-in-the-section.md) in Alerts and inline messages: A box above the content with an icon, a title, one line of text and an action.
 - [Task-first dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/what-needs-you.md) in Dashboards: A short list of things to do, each with its button. Figures come after.
+- Alternative to [Power cut map with time back](https://mj1618.github.io/handfeel-ux-atlas/index/types/emergency-and-public-works-pages/power-cut-map.md) in Emergency and public works pages: Areas without power or water, each with the time it comes back. Type your address or report a cut.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Press N on any page: a small note opens in the corner, linked to that page, and saves itself.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-snippets.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-snippets.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A thought during other work: on the phone with a customer, while checking an order

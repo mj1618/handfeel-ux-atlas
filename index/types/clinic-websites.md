@@ -4,7 +4,7 @@
 Find the right person, place or medicine, and book or order.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-9 options, most useful first. Usefulness 37 of 100, which is how likely a normal product needs this. Also called: medical clinic website, doctor website, GP practice website, clinic site, dentist website, medical website, health centre website, surgery website, primary care website, physiotherapy website, patient website, hospital website, healthcare website, find a department, hospital directory, physiotherapist website, physical therapy website, physiotherapy practice site, chiropractor website, body map, pain map, vet website, veterinary clinic website, animal hospital website, pet care website, pharmacy website, chemist website, medical store website, repeat prescription website, click and collect medicine.
+10 options, most useful first. Usefulness 37 of 100, which is how likely a normal product needs this. Also called: medical clinic website, doctor website, GP practice website, clinic site, dentist website, medical website, health centre website, surgery website, primary care website, physiotherapy website, patient website, hospital website, healthcare website, find a department, hospital directory, physiotherapist website, physical therapy website, physiotherapy practice site, chiropractor website, body map, pain map, vet website, veterinary clinic website, animal hospital website, pet care website, pharmacy website, chemist website, medical store website, repeat prescription website, click and collect medicine, hospital waiting times, waiting times for care, emergency wait times, average wait for treatment, waiting list.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If visitors know where it hurts, not what it is called: physio, chiropractor, sports clinic: **Where does it hurt** (`where-does-it-hurt`). One press on the body leads to complaints, treatment and the person who does it.
 - If the patients are animals of different kinds: **Vet site by animal** (`choose-your-animal`). Warning signs, checks, prices and vets differ for a dog and a rabbit, so ask first.
 - If people collect something: a pharmacy with branches, stock and repeat prescriptions: **Pharmacy site with refill first** (`refill-and-collect`). It answers when and where before they leave home.
+- If people may choose between hospitals and ask how long each one takes: **Waiting times by hospital** (`wait-by-hospital`). One treatment, all hospitals, shortest first, and what to do after waiting too long.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Choose your doctor | Faces and what they do | A filter or a time | 2 | Want one certain doctor | Profiles and languages |
 | Urgent, routine or advice | Urgent, routine, advice | A time or a call back | 2 | Are not sure how soon | Examples checked by a doctor |
 | New patient page | Three steps, first free times | Who it is for | 2 | Have never been here | Prices and what to bring |
+| Waiting times by hospital | Weeks for each hospital | A treatment | None, it is a letter | Wait and could go elsewhere | New numbers every week |
 | Hospital site by department | Emergency, visiting, a search field | A word in the search | None, it gives floor and phone | Must get to a place | Every move, phone and hour |
 | Vet site by animal | Dog, cat, rabbit | The animal | 3 | Bring an animal, or fear for it | Signs checked by a vet |
 | Where does it hurt | A body with eight places | The place that hurts | 3 | Feel pain, have no name for it | Texts checked by the team |
@@ -60,22 +62,27 @@ Three columns sorted by how soon: a time today, a day this week, or a nurse who 
 For people who have never been: three steps, first free times, what to bring and what it costs. Best for: A clinic that takes new patients, as a page in the menu or behind an advert. Avoid when: The clinic takes nobody new, or most visitors are patients already.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinic-websites/new-patient-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/clinic-websites/previews/new-patient-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/clinic-websites/previews/new-patient-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/clinic-websites/new-patient-page.html)
 
-### 6. Hospital site by department (`find-a-department`)
+### 6. Waiting times by hospital (`wait-by-hospital`)
+
+Choose a treatment and see how many weeks each hospital needs. Emergency rooms by the hour. Best for: Health services and hospital groups where patients may choose the place. Avoid when: One clinic, or numbers that nobody updates.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinic-websites/wait-by-hospital.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/clinic-websites/previews/wait-by-hospital.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/clinic-websites/previews/wait-by-hospital-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/clinic-websites/wait-by-hospital.html)
+
+### 7. Hospital site by department (`find-a-department`)
 
 Emergency and visiting hours stay on top; search an illness, body part or doctor to get floor and phone. Best for: Hospitals and large health centres where people have a letter, a visit or somebody to see. Avoid when: One practice with a few doctors: nobody needs a directory there.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinic-websites/find-a-department.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/clinic-websites/previews/find-a-department.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/clinic-websites/previews/find-a-department-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/clinic-websites/find-a-department.html)
 
-### 7. Vet site by animal (`choose-your-animal`)
+### 8. Vet site by animal (`choose-your-animal`)
 
 Pick dog, cat or rabbit: warning signs, checks, prices and vets change, the emergency number stays. Best for: Vets with two to five kinds of animals. Avoid when: Only one kind is treated, or only farm animals: go straight to booking.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinic-websites/choose-your-animal.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/clinic-websites/previews/choose-your-animal.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/clinic-websites/previews/choose-your-animal-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/clinic-websites/choose-your-animal.html)
 
-### 8. Where does it hurt (`where-does-it-hurt`)
+### 9. Where does it hurt (`where-does-it-hurt`)
 
 Press the place on a body: complaints, how treatment goes and who treats it, with free times. Best for: Physiotherapists, chiropractors, sports and pain clinics. Avoid when: Most complaints have no place on the body, as with a family doctor.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinic-websites/where-does-it-hurt.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/clinic-websites/previews/where-does-it-hurt.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/clinic-websites/previews/where-does-it-hurt-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/clinic-websites/where-does-it-hurt.html)
 
-### 9. Pharmacy site with refill first (`refill-and-collect`)
+### 10. Pharmacy site with refill first (`refill-and-collect`)
 
 Type the prescription number, choose a branch by when it is ready, and collect. Or ask a pharmacist. Best for: Pharmacies and chemists with regular customers and one or more branches. Avoid when: It is mostly a shop for creams and vitamins: then start with an online shop.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinic-websites/refill-and-collect.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/clinic-websites/previews/refill-and-collect.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/clinic-websites/previews/refill-and-collect-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/clinic-websites/refill-and-collect.html)
@@ -93,6 +100,7 @@ Type the prescription number, choose a branch by when it is ready, and collect. 
 - A hospital directory in the words of the hospital. People search for "kidney stones" or "knee", not for "Urology".
 - Likely complaints written as a diagnosis. Say what people come with, and when not to wait.
 - "Ready in 2 hours" at a branch that has closed or does not have the medicine.
+- One average wait for a whole hospital. It says nothing about a knee. Show it by treatment, with how long 9 in 10 wait.
 
 ## Often used with it
 

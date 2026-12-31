@@ -3,7 +3,7 @@
 
 Staff take open shifts, or swap and give away their own, without calling the planner.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams with changing shifts and part-time staff who all have the app on their phone.

@@ -3,7 +3,7 @@
 
 Pick days along the top and people down the side. Where they cross, leave is recorded in one go.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Office staff who enter leave for others: a closed week at Christmas, a training day, leave written on a paper list.

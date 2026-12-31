@@ -3,7 +3,7 @@
 
 A row of newspaper and podcast names, each opening its article. Two quotes and a dated list below.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products that papers, trade magazines or podcasts have really written about, above all while the name is still unknown

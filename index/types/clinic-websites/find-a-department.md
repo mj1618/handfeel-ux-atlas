@@ -3,7 +3,7 @@
 
 Emergency and visiting hours stay on top; search an illness, body part or doctor to get floor and phone.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/clinic-websites.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/clinic-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Hospitals and large health centres where people have a letter, a visit or somebody to see
@@ -85,3 +85,4 @@ One column. The strip has two lines and stays on top. The building stands under 
 - [Choose your doctor](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinic-websites/choose-your-doctor.md): Doctors as rows with a face, what they are good at and their next free times. Three filters.
 - [Plan your visit pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages.md): Tell people when to come, what to do, what it costs, how to get there and whether they can get in.
 - [Directory pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages.md): Find the right business, app or service among many you do not know.
+- Alternative to [Waiting times by hospital](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinic-websites/wait-by-hospital.md): Choose a treatment and see how many weeks each hospital needs. Emergency rooms by the hour.

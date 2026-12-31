@@ -3,7 +3,7 @@
 
 Every optional setup step has “Skip for now” and says what is missing until you add it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/coming-back.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/coming-back.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Setup with 3 to 6 questions where people may not have every answer at hand
@@ -75,3 +75,4 @@ The step names shrink to bars with the current name. Continue, Skip and Back sta
 - [Setup checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
 - [First-run questions and templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md): Get a new account from empty to something that fits, in a minute or two.
 - [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
+- Alternative to [One question at a time (progressive profiling)](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists/one-detail-at-a-time.md) in Setup checklists: Weeks after sign-up, a small card asks for one detail and says why. “Not now” puts it off.

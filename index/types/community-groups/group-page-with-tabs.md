@@ -3,7 +3,7 @@
 
 The group’s name and Join on top; posts, events, members and rules each in a tab.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/community-groups.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/community-groups.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any group that has posts and members, whether people come from a link or the directory
@@ -81,3 +81,4 @@ Name, then Join over the whole width, then the tabs. The right column goes: its 
 - [Private group with request to join](https://mj1618.github.io/handfeel-ux-atlas/index/types/community-groups/private-group-request.md): Outsiders see what the group is and a short form. Organisers read the answers and let people in.
 - [Groups directory](https://mj1618.github.io/handfeel-ux-atlas/index/types/community-groups/groups-directory.md): Cards with the faces of members, size and activity. Press Join on the card.
 - [Three-column social layout](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds/three-column-social-layout.md) in Feed pages: Groups at the left, the feed in the middle, events and people at the right.
+- Alternative to [Group page editor with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/community-groups/arrange-the-group-page.md): Choose picture, colour, side blocks and rules on the left; the group page changes on the right.

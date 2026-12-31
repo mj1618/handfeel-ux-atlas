@@ -3,7 +3,7 @@
   "name": "Joining a call",
   "section": "messaging",
   "job": "Get into the right call on time, with working sound and picture, and share the right thing.",
-  "summary": "Join page, app or phone, reminders, microphone, background and effects, and screen sharing, side by side.",
+  "summary": "Join page, call inside your page, app or phone, reminders, microphone, background and screen sharing.",
   "usefulness": 46,
   "aka": [
     "join meeting",
@@ -29,7 +29,17 @@
     "touch up my appearance",
     "microphone mode",
     "voice isolation",
-    "noise suppression"
+    "noise suppression",
+    "meeting embed",
+    "embedded video meeting",
+    "embed video call",
+    "video call iframe",
+    "video call widget",
+    "join before host",
+    "waiting for host",
+    "meeting room embed",
+    "join a call from a page",
+    "video consultation page"
   ],
   "tags": [
     "call",
@@ -41,7 +51,9 @@
     "calendar",
     "camera",
     "background",
-    "blur"
+    "blur",
+    "embed",
+    "website"
   ],
   "decide": [
     {
@@ -53,6 +65,11 @@
       "if": "You also have an app, or people call in by phone",
       "use": "app-browser-or-phone",
       "because": "All ways stand on one page, and a missing app is no dead end."
+    },
+    {
+      "if": "Customers book a call on your website and should stay there",
+      "use": "meeting-inside-your-page",
+      "because": "The call opens where they booked it, and only when somebody is there to talk to."
     },
     {
       "if": "People work in your app when their meeting starts",
@@ -149,6 +166,13 @@
         "A missing app, no internet",
         "Calls and types the PIN",
         "Medium: phone lines cost"
+      ],
+      "meeting-inside-your-page": [
+        "On the page of the booking",
+        "1, plus a name",
+        "Leaving your site, empty rooms",
+        "Frame from edge to edge",
+        "Low to medium: embed a service"
       ]
     }
   },
@@ -159,7 +183,8 @@
     "A camera list beside microphone and speaker",
     "Names, faces or only a number for who is already there",
     "A knock sound for the host",
-    "Which code format: numbers or words"
+    "Which code format: numbers or words",
+    "An embedded call that shrinks into the corner when the page is scrolled"
   ],
   "pitfalls": [
     "Asking for an account, or an app, from somebody who only got a link.",
@@ -172,7 +197,8 @@
     "A microphone list without a meter: names such as \"Default (High Definition Audio)\" prove nothing.",
     "Offering sound for a window when the system cannot do it, instead of saying so.",
     "Building your own picker for the screen on the web: the browser shows its own, and yours comes before it.",
-    "A background that the others see while you are still choosing. Show it to its owner first."
+    "A background that the others see while you are still choosing. Show it to its owner first.",
+    "A frame for a call without permission for camera and microphone. The browser refuses, and nobody sees why."
   ],
   "usedIn": [
     "calendars",
@@ -268,6 +294,38 @@
       "url": "https://support.microsoft.com/en-us/teams/meetings/change-your-background-in-microsoft-teams-meetings",
       "publisher": "Microsoft",
       "howUsed": "Two strengths of blur, ready-made pictures and your own, from the screen before joining.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "IFrame API",
+      "url": "https://jitsi.github.io/handbook/docs/dev-guide/dev-guide-iframe",
+      "publisher": "Jitsi",
+      "howUsed": "A meeting inside your own page: room name, size, name of the person, events for joining and leaving. Basis for meeting-inside-your-page.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Daily Prebuilt",
+      "url": "https://docs.daily.co/guides/products/prebuilt",
+      "publisher": "Daily",
+      "howUsed": "A finished call in a frame, with a Leave button and full size as settings.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Add a knocking feature to a custom video call app",
+      "url": "https://www.daily.co/blog/add-a-knocking-feature-to-a-custom-daily-video-call-app/",
+      "publisher": "Daily",
+      "howUsed": "Guests wait until the host lets them in, and the page can ask for that state.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Booking for appointments and events: Amelia",
+      "url": "https://wordpress.org/plugins/ameliabooking/",
+      "publisher": "WordPress.org",
+      "howUsed": "Booked appointments that carry their own video meeting.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1140,6 +1198,124 @@
       "width": "full",
       "apps": [
         "any"
+      ]
+    },
+    {
+      "id": "meeting-inside-your-page",
+      "name": "Video meeting embedded in your own page",
+      "usefulness": 37,
+      "idea": "The call runs in a frame on your page: write your name, and Join opens when the host is there.",
+      "bestFor": "Bookings with customers, patients or students: advice, lessons, consultations on your own site.",
+      "avoidWhen": "Calls among colleagues all day: use an app, or join-page-with-preview.",
+      "tradeoffs": {
+        "gains": [
+          "People stay on the site they know",
+          "What the call is about stands beside it",
+          "Nobody sits alone in an empty room"
+        ],
+        "costs": [
+          "A small picture, unless they press Full screen",
+          "Some company networks and browsers block it, so it needs a second way",
+          "Leaving the page ends the call"
+        ]
+      },
+      "seenIn": [
+        "Jitsi Meet (IFrame API)",
+        "Daily (Prebuilt)",
+        "Amelia booking plug-in for WordPress"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Your own page: menu, title that says what the call is about, time and host",
+          "A frame of 16 to 10 with the call. Before: your picture with microphone and camera, whether the host is there, name, one button",
+          "During: the host large, you small in a corner, a bar with Mute, Stop video, Full screen, Leave",
+          "Beside it: what you go through, a phone number if the video fails, whether it is recorded"
+        ],
+        "flow": [
+          "Open the page from the booking. The frame says “Priya is not here yet. Starts at 10:00”",
+          "Write your name while you wait. The button says “Opens when Priya is here”",
+          "She comes: “Priya is here”, the button is filled and says Join the call",
+          "Join: the call starts in the same frame. Page and text stay",
+          "Leave: the frame offers Rejoin and what comes next"
+        ],
+        "behaviour": [
+          "Your page draws the name and button and asks the meeting service whether the host is there, every few seconds or by a push",
+          "The frame needs allow=\"camera; microphone; fullscreen; display-capture\", or the browser refuses without a word",
+          "Camera and microphone are asked for here, before the call. Whoever refuses joins without them",
+          "The name is filled in for people who are signed in or come from their booking link",
+          "While waiting, the name of the browser tab changes when the host comes",
+          "Links of your page open in a new tab during a call, so that it does not end",
+          "If the frame does not answer in 8 seconds: open in a new window, or call",
+          "The page can be scrolled. The frame does not follow"
+        ],
+        "states": [
+          "Host not here yet (default). In the demo she comes six seconds after you begin to write",
+          "Host is here (?state=host-is-here)",
+          "Name missing (?state=name-missing)",
+          "In the call (?state=in-the-call)",
+          "You left: Rejoin (?state=call-over)",
+          "Blocked: new window or phone (?state=cannot-open)"
+        ],
+        "keyboard": [
+          "Tab: microphone, camera, name, Join",
+          "Enter in the name: join, once the host is there",
+          "In the call Tab goes through the bar, then back into the page"
+        ],
+        "phone": "The frame goes from edge to edge, own picture on top, name and button below. In the call the bar fills the width.",
+        "a11y": [
+          "The frame has a title: “Video call”",
+          "Whether the host is there is a status and is read out",
+          "The button that waits can be reached and says why: aria-disabled, not disabled"
+        ],
+        "copy": [
+          "“Opens when Priya is here”, not a grey “Join”",
+          "“You go straight in. Nothing to install.”",
+          "Name the host, not “the host”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same page, or the service’s app if it is installed"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "A lesson on the large screen, joined with a code"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "The reminder leads to this page, not to the meeting service"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "A phone number beside the frame"
+        }
+      ],
+      "alternatives": [
+        "join-page-with-preview",
+        "app-browser-or-phone",
+        "call-screens/video-call-with-control-bar"
+      ],
+      "states": [
+        "default",
+        "host-is-here",
+        "name-missing",
+        "in-the-call",
+        "call-over",
+        "cannot-open"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "booking",
+        "health",
+        "education",
+        "commerce"
       ]
     }
   ],

@@ -3,7 +3,7 @@
 
 The plan as a list with minutes. One button starts the next part and does its work.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-controls.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-controls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Town halls, launches and trainings with a fixed programme and somebody at the controls.

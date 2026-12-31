@@ -210,8 +210,8 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | Mode switch of a large tool `app-modes` | component | 26 | built | `windows-and-panels` | 1 of 4 | Moves between stages of work in one app, such as edit, colour and deliver |
 | Companion apps at the side `companion-apps-rail` | component | 26 | reviewed | `app-shells` | 2 of 2 | Icons at the edge that open calendar, tasks or notes |
 | Shown only to some people or times `conditional-display` | component | 26 | built | `page-builders` | 1 of 4 | Shows a part by role, date or answer |
-| Next article loads by itself `endless-next-article` | flow | 26 | mapped |  | 0 of 3 | At the end of one piece the next one follows |
-| Floating bubble `floating-bubble` | component | 26 | mapped |  | 0 of 1 | A small button people can drag around the screen edge |
+| Next article loads by itself `endless-next-article` | flow | 26 | built | `pagination` | 1 of 3 | At the end of one piece the next one follows |
+| Floating bubble `floating-bubble` | component | 26 | built | `phone-main-actions` | 1 of 1 | A small button people can drag around the screen edge |
 | Two pages that scroll together `linked-scroll` | layout | 26 | built | `file-comparison` | 1 of 5 | Compares or translates two texts side by side at the same place |
 | Pop-up of a menu bar or tray app `menu-app` | screen | 26 | mapped |  | 0 of 3 | A small window from an icon by the clock for one quick job |
 | Two apps at once `multitasking` | layout | 26 | reviewed | `offscreen-app-canvas` | 0 of 4 | Two apps share a screen, or one floats over the other |
@@ -224,13 +224,13 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | App without its frame `frameless-page` | layout | 25 | built | `standalone-web-apps` | 3 of 3 | The same page shown without menu for embedding, sharing or a wall screen |
 | Key tips `key-tips` | component | 25 | reviewed | `popovers-tooltips` | 1 of 3 | Shows a letter on every control so it can be pressed by key |
 | Preview of what was just copied `clipboard-chip` | component | 24 | mapped |  | 0 of 0 | Shows the copied text or picture to edit or send |
-| Customise the toolbar `customise-toolbar` | component | 24 | mapped |  | 0 of 4 | Choose and order the buttons you want in view |
+| Customise the toolbar `customise-toolbar` | component | 24 | built | `toolbars` | 1 of 4 | Choose and order the buttons you want in view |
 | Desktop surface `desktop` | screen | 24 | mapped |  | 0 of 3 | Files and widgets behind the windows |
 | Second screen chooser `display-chooser` | component | 24 | mapped |  | 0 of 3 | Mirror, extend or use one screen only |
 | Event app home `event-guide-home` | screen | 24 | built | `trade-fair-guides` | 3 of 3 | What is on now, what comes next, map and news |
 | Button that grows into its content `morphing-button` (for show) | component | 24 | mapped |  | 0 of 3 | A button opens in place into the form or menu it holds |
 | Recently closed `recently-closed` | component | 24 | built | `browser-tabs` | 2 of 3 | Brings back a page or tab you closed |
-| Scroll bar with markers `scrollbar-markers` | component | 24 | mapped |  | 0 of 4 | Shows where hits, changes or dates are and says where you are |
+| Scroll bar with markers `scrollbar-markers` | component | 24 | built | `scroll-areas` | 1 of 4 | Shows where hits, changes or dates are and says where you are |
 | Suggestions by time and place `suggestion-strip` | component | 24 | mapped |  | 0 of 0 | Next event, travel or weather on the first screen |
 | Tab groups `tab-groups` | component | 24 | built | `browser-tabs` | 3 of 4 | Gathers open tabs under a name and colour |
 | Overview of open tabs `tab-overview` | screen | 24 | built | `browser-tabs` | 2 of 3 | All open tabs as small pictures to pick or close |

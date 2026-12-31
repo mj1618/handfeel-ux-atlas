@@ -3,7 +3,7 @@
 
 A row per person. Type hours, overtime and extras, and the net pay beside them follows.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Hourly pay, overtime, commission: many figures that differ each time, entered by somebody who does it often.
@@ -98,3 +98,4 @@ No table. A list of people with the net pay at the right and what is different b
 - [Pay run changes review](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs/pay-run-changes-review.md): Shows only who gets a different amount than last time, by how much and why.
 - [Inline cell editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/cell-by-cell.md) in Editable tables: Looks like a normal table. Click a value to change it, and it saves itself.
 - [Spreadsheet grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/like-a-spreadsheet.md) in Editable tables: Select blocks of cells, copy, paste and drag to fill, with sums at the bottom.
+- Alternative to [Contractors paid by invoice](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs/contractors-by-invoice.md): The invoice is written from approved hours. The contractor confirms it, and it is paid once all papers are there.

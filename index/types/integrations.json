@@ -3,7 +3,7 @@
  "name": "Integrations, API keys and webhooks",
  "section": "settings",
  "job": "Connect other systems, see that they work, and repair them when they do not.",
- "summary": "Directory, status, repair, settings, databases, email to record, data map, AI assistants, API keys, webhooks.",
+ "summary": "Directory, status, repair, settings, item links, databases, email, data map, AI assistants, keys, webhooks.",
  "usefulness": 67,
  "aka": [
   "app directory",
@@ -63,7 +63,17 @@
   "data pipeline",
   "ETL builder",
   "data flow designer",
-  "impact analysis"
+  "impact analysis",
+  "link products",
+  "product mapping",
+  "item mapping",
+  "listing linking",
+  "unlinked items",
+  "unlinked listings",
+  "SKU matching",
+  "match products",
+  "package import",
+  "item matching"
  ],
  "tags": [
   "settings",
@@ -161,6 +171,11 @@
    "if": "One source feeds several steps and reports, and somebody wants to change it",
    "use": "where-the-data-goes",
    "because": "It names the results and the people before anything breaks."
+  },
+  {
+   "if": "Products arrive from another system and you have to say which of yours they are",
+   "use": "pair-items-that-arrive",
+   "because": "Sure matches go in one press, and only the doubtful ones need a look."
   }
  ],
  "compare": {
@@ -308,6 +323,14 @@
     "No, only stopped ones",
     "At the source",
     "High: needs every link"
+   ],
+   "pair-items-that-arrive": [
+    "Which of ours is this?",
+    "An item and your product",
+    "Shop and warehouse staff",
+    "No, only unlinked items",
+    "Here, per item",
+    "Medium: matching and pack sizes"
    ]
   }
  },
@@ -350,7 +373,8 @@
   "“Connection failed” for a wrong password, a closed firewall and a misspelled server alike. Name the part.",
   "A connection that quietly runs on one person’s sign-in, and stops on their last day.",
   "Collecting wishes for apps without ever answering. Say planned, or not planned and why.",
-  "Pausing or renaming a source without saying which reports live on it."
+  "Pausing or renaming a source without saying which reports live on it.",
+  "Linking by a similar name without asking. A pack of 10 is not a single one, and the stock is wrong the same day."
  ],
  "usedIn": [
   "settings-pages",
@@ -688,6 +712,22 @@
    "url": "https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-data-lineage",
    "publisher": "Microsoft",
    "howUsed": "Sources, models and reports from left to right; one artifact is highlighted with all that is related, the rest is dimmed. Basis for where-the-data-goes.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Importing packages into Distru",
+   "url": "https://help.distru.com/en/articles/3137087-step-3-importing-packages-into-distru",
+   "publisher": "Distru",
+   "howUsed": "Packages from another system wait until each has its product, and the link can be changed later. Basis for pair-items-that-arrive.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Linking listings to products",
+   "url": "https://support.sellbrite.com/en/articles/3367178-step-4-link-listings-to-sellbrite-products",
+   "publisher": "Sellbrite",
+   "howUsed": "Equal codes link by themselves, the rest is linked by hand, and new products are made only with care.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -1522,6 +1562,121 @@
    "previewPhone": "web/settings/integrations/previews/connect-an-ai-assistant-phone.jpg"
   },
   {
+   "id": "pair-items-that-arrive",
+   "name": "Link incoming items to your products",
+   "usefulness": 51,
+   "idea": "Products from another system wait in a list. Link the likely match, make a new one, or skip it.",
+   "bestFor": "Shops, wholesalers and warehouses whose products also exist in a marketplace, a shop or a supplier’s system.",
+   "avoidWhen": "Both systems use the same codes everywhere: link by code and show only what is left over.",
+   "tradeoffs": {
+    "gains": [
+     "Stock and orders follow after one press per product",
+     "Sure matches go in one press together",
+     "Differences are marked before anybody links"
+    ],
+    "costs": [
+     "A long first list when two systems start together",
+     "A wrong link sells the wrong stock until somebody notices"
+    ]
+   },
+   "seenIn": [
+    "Distru",
+    "Sellbrite"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title with the number of products that wait, and how many orders wait for them",
+     "Same barcode: sure matches, with Link all",
+     "Probably the same: names nearly alike, the differing words marked on both sides",
+     "Nothing like it here: only Make a product",
+     "Each row: arrived product with its code and price, arrow, your product with its stock, Link, and a menu",
+     "Skipped, at the end, with Bring it back"
+    ],
+    "flow": [
+     "Press Link all for those with the same barcode",
+     "Compare each likely one, look at the marked words, press Link",
+     "Not right: the menu has Choose another product, Make a new product, Skip",
+     "Make a product: name, code and price are filled in from the other system",
+     "A linked row says how many orders came in and which stock the other side now shows"
+    ],
+    "behaviour": [
+     "Order: same barcode, nearly the same name, nothing. Within a group those with waiting orders come first",
+     "Only an equal barcode counts as sure. A similar name is never linked by itself",
+     "Different pack sizes ask “1 there takes 10 of these from stock”, and the stock shown there is divided by it",
+     "A choice is remembered for all later orders",
+     "Several items may lead to one product. The search says which one is linked already",
+     "Skipped items stay skipped. Their orders stay in the other system",
+     "Undo in the row and in the message, the orders go back to waiting",
+     "After each answer the focus is on the next one that waits"
+    ],
+    "states": [
+     "default: 7 wait, 3 of them sure",
+     "some-linked: the sure ones are done",
+     "another-product: search your own products",
+     "new-product: form filled in from the other side",
+     "skipped: one is not ours",
+     "all-linked: nothing waits, with what came in"
+    ],
+    "keyboard": [
+     "Enter on Link: link, then the next row has the focus",
+     "Up and down, Enter in the search: choose a product",
+     "Escape: close the menu or window"
+    ],
+    "phone": "Each pair is one block: arrived on top, your product under it, Link at full width.",
+    "a11y": [
+     "Each button names its product: “Link Clamp desk lamp - black”",
+     "Marked words are mark elements inside the full name",
+     "The number that still waits is read out after each answer"
+    ],
+    "copy": [
+     "“11 orders wait for them”: say what depends on it",
+     "“Probably the same”, not “87% match”",
+     "“Skip, it is not ours”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Scan the barcode on the shelf to find your product for the one that arrived"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "In the warehouse: one pair at a time, large, with Link and Not this"
+    }
+   ],
+   "alternatives": [
+    "match-the-fields",
+    "compare-both-sides",
+    "imports-exports"
+   ],
+   "states": [
+    "default",
+    "some-linked",
+    "another-product",
+    "new-product",
+    "skipped",
+    "all-linked"
+   ],
+   "height": 820,
+   "width": "full",
+   "apps": [
+    "commerce",
+    "logistics",
+    "accounting"
+   ],
+   "linkedFrom": [],
+   "path": "web/settings/integrations/pair-items-that-arrive.html",
+   "preview": "web/settings/integrations/previews/pair-items-that-arrive.jpg",
+   "previewSize": [
+    1200,
+    820
+   ],
+   "previewPhone": "web/settings/integrations/previews/pair-items-that-arrive-phone.jpg"
+  },
+  {
    "id": "keys-shown-once",
    "name": "API key manager",
    "usefulness": 50,
@@ -1776,11 +1931,11 @@
      "as": "alternative"
     },
     {
-     "ref": "integrations/connect-a-sales-channel",
+     "ref": "integrations/pair-items-that-arrive",
      "as": "alternative"
     },
     {
-     "ref": "sync-setup/rule-per-field",
+     "ref": "integrations/connect-a-sales-channel",
      "as": "alternative"
     }
    ],
@@ -2435,11 +2590,11 @@
      "as": "alternative"
     },
     {
-     "ref": "sync-setup/rule-per-field",
+     "ref": "integrations/pair-items-that-arrive",
      "as": "alternative"
     },
     {
-     "ref": "sync-setup/ask-each-time",
+     "ref": "sync-setup/rule-per-field",
      "as": "alternative"
     }
    ],
@@ -2560,7 +2715,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "automation-steps/account-for-this-step",
+     "as": "alternative"
+    }
+   ],
    "path": "web/settings/integrations/whose-sign-in-it-uses.html",
    "preview": "web/settings/integrations/previews/whose-sign-in-it-uses.jpg",
    "previewSize": [

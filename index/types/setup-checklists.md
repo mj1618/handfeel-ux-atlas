@@ -3,8 +3,8 @@
 
 Help a new account do the few things that make the product useful.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: setup-checklists/profile-completeness.
-6 options, most useful first. Usefulness 77 of 100, which is how likely a normal product needs this. Also called: getting started, onboarding checklist, setup guide, quick start, activation checklist, get started card, setup assistant, launch checklist, onboarding plan, setup tasks, profile completeness, profile progress, completion meter, completeness meter, profile strength, profile completion prompt, listing completeness, percent complete, complete your profile.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: setup-checklists/profile-completeness, setup-checklists/one-detail-at-a-time.
+7 options, most useful first. Usefulness 77 of 100, which is how likely a normal product needs this. Also called: getting started, onboarding checklist, setup guide, quick start, activation checklist, get started card, setup assistant, launch checklist, onboarding plan, setup tasks, profile completeness, profile progress, completion meter, completeness meter, profile strength, profile completion prompt, listing completeness, percent complete, complete your profile, progressive profiling, ask later, just-in-time question, contextual question, gradual engagement, one question card, collect details over time.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If there are 8 to 20 tasks in clear areas, done over several days: **Setup page grouped by area** (`setup-page-by-area`). Four short lists are easier to face than one long one.
 - If a profile or listing that others look at has gaps: **Profile completeness meter** (`profile-completeness`). One number, what to add next and what it brings. For details, not for actions.
 - If your team does part of the work, or a customer sends you things: **Shared onboarding plan** (`shared-between-people`). Every task has a person and a date, so nobody waits without knowing for whom.
+- If a detail would help, but nobody needs it to start: **One question at a time (progressive profiling)** (`one-detail-at-a-time`). Ask weeks later, one at a time, when people can see what it is good for.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Setup page grouped by area | 8 to 20 | Its own page, kept in Settings | Free, by area | One person or a team | Finish later, line leads back | Good, areas fold |
 | Profile completeness meter | 5 to 10 details | Beside the profile, short on home | Free, biggest gain first | One person | “Not now” for two weeks | Good: card first |
 | Shared onboarding plan | 8 to 30 | A page both companies open | By date and dependency | Two companies | Cannot, come back by link | Fair: many rows |
+| One question at a time (progressive profiling) | 1 at a time | A card, or at an action | When its use shows up | One person | “Not now” for 30 days | Good: answers are large buttons |
 
 ## Options
 
@@ -59,6 +61,11 @@ A ring shows how much of your profile is filled in, what to add next and what th
 Every task has a person and a date, and both companies see the same page. Best for: Paid onboarding with a setup team, client onboarding, and new staff with a manager. Avoid when: One person can do everything alone in an hour. Take hr-screen/onboarding-tracker when you compare several new people at once; this one when it is one start with tasks on two sides. In the test: Clear about whose turn it is and what a delay costs. More a small project than a checklist.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists/shared-between-people.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/setup-checklists/previews/shared-between-people.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/setup-checklists/previews/shared-between-people-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/setup-checklists/shared-between-people.html)
 
+### 7. One question at a time (progressive profiling) (`one-detail-at-a-time`)
+
+Weeks after sign-up, a small card asks for one detail and says why. “Not now” puts it off. Best for: Details that make the product better but are not needed to start: kind of work, team size, a mobile number, a birthday. Avoid when: Nothing works without the detail, or the law asks for it. Then ask at sign-up, or put it on the checklist.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists/one-detail-at-a-time.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/setup-checklists/previews/one-detail-at-a-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/setup-checklists/previews/one-detail-at-a-time-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/setup-checklists/one-detail-at-a-time.html)
+
 ## Pitfalls
 
 - Ticks people set themselves. Tick a step when the thing exists, wherever it was done.
@@ -71,6 +78,7 @@ Every task has a person and a date, and both companies see the same page. Best f
 - Saying “done” while a bank or a colleague still has to answer. That is a state of its own.
 - A folded list that hides a problem. The folded line has to say that something needs a fix.
 - A percentage nobody can reach, because a part does not apply. Let people say so and count it out.
+- Asking again at the next visit after “Not now”. Keep the no for 30 days, and take the second one as final.
 
 ## Test results
 
@@ -99,6 +107,6 @@ Goals:
 
 ## Often used with it
 
-[Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Shop admin order pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen.md), [First-run questions and templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md), [Product tours, hints and what’s new](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours.md), [Empty states](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md), [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md), [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md), [Team members and invitations](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md), [Profile and account security](https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security.md), [Sidebars](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md), [Step indicators and steppers](https://mj1618.github.io/handfeel-ux-atlas/index/types/step-indicators.md), [Trial status and trial end](https://mj1618.github.io/handfeel-ux-atlas/index/types/trial-status.md), [Create a workspace or company account](https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-setup.md)
+[Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Shop admin order pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen.md), [First-run questions and templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md), [Product tours, hints and what’s new](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours.md), [Empty states](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md), [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md), [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md), [Team members and invitations](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md), [Profile and account security](https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security.md), [Sign-up and joining](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md), [Sidebars](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md), [Step indicators and steppers](https://mj1618.github.io/handfeel-ux-atlas/index/types/step-indicators.md), [Trial status and trial end](https://mj1618.github.io/handfeel-ux-atlas/index/types/trial-status.md), [Create a workspace or company account](https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-setup.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=setup-checklists. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.json

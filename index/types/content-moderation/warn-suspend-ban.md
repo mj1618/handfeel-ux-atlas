@@ -3,7 +3,7 @@
 
 Four steps as cards: what each takes away, for how long, and the message sent.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: After a removal, when the same person does it again.
@@ -80,5 +80,5 @@ Cards, length, then message, one below the other. Both buttons stay at the botto
 - [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md): Decide who may see and do what, and check that it is right.
 - [Team members and invitations](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md): See who has access, let people in, and take access away cleanly.
 - Alternative to [Close a thread](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation/close-a-thread.md): The thread stays readable but takes no more replies: now, on a day, or after days of silence.
+- Alternative to [Account standing with strikes and limits](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation/my-standing-and-strikes.md): A scale from good to banned, what you can do now, and each strike with its last day.
 - Alternative to [Removal reason picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/moderator-tools/removal-reason-picker.md) in Tools for a team of moderators: Pick a saved reason, change its message, and choose who sees it, before the post goes.
-- Alternative to [Member history page](https://mj1618.github.io/handfeel-ux-atlas/index/types/moderator-tools/member-history-page.md) in Tools for a team of moderators: Everything about one member: a sentence, the months, every step with its words, the notes.

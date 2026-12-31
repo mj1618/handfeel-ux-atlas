@@ -4,7 +4,7 @@
 Decide what to cook, today or for the whole week, and know what to buy for it.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 31 of 100, which is how likely a normal product needs this. Also called: weekly menu planner, meal plan, diet plan builder, weekly food plan, weekly menu, menu plan, dinner planner, food blog, recipe website, cycle menu, what’s in my fridge, cook with what you have, surprise me dinner.
+7 options, most useful first. Usefulness 31 of 100, which is how likely a normal product needs this. Also called: weekly menu planner, meal plan, diet plan builder, weekly food plan, weekly menu, menu plan, dinner planner, food blog, recipe website, cycle menu, what’s in my fridge, cook with what you have, surprise me dinner, pantry list, pantry inventory, pantry tracker, fridge inventory, freezer inventory, food inventory, expiry date tracker, use by dates, food waste app, kitchen stock.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people stand at the fridge and want to cook tonight: **Recipe finder by ingredients** (`recipe-finder-by-ingredients`). It starts from what is there and says the one thing that is missing.
 - If small households, busy weeks, or little food should be wasted: **Meal planner with leftovers** (`meal-planner-with-leftovers`). Cook once, eat twice: the rest gets its own meal while it is still good.
 - If schools, canteens, care homes, or families who like routine: **Rotating weekly menu** (`rotating-weekly-menu`). Plan a few weeks once. They come round again by themselves.
+- If food goes off unseen, or people buy what they still have: **What is at home** (`what-is-at-home`). The food that must go first is on top, with a dish for it. Not tested yet.
 
 ## Compare
 
@@ -25,6 +26,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Food blog by season | The season | Browses and reads | No | Publishers | Good | Medium: many pages |
 | Recipe finder by ingredients | The fridge | Low: names what is there | Only what is missing | Cooking tonight | Best: used at the fridge | Medium: ingredient data |
 | Meal planner with leftovers | What you cook | Low to medium | Not shown here | Small households | Days below each other | Medium: portions and dates |
+| What is at home | What is in the kitchen | Keep the list true | Not here, see a shared list | Wasting less | Good: scan while unpacking | Medium: dates, units, places |
 | Rotating weekly menu | Weeks planned once | High once, then none | For the current week | Canteens and routine | One week, then the others | Medium: cycle and exceptions |
 
 ## Options
@@ -54,7 +56,12 @@ Say what is in the fridge. Dishes you can cook now come first, then those missin
 Cook for more than one meal, and the rest takes the next free ones until its last day. Best for: One or two people, busy weeks, and everybody who wants to throw away less. Avoid when: A different fresh dish every day is the point.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/meal-planners/meal-planner-with-leftovers.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/meal-planners/previews/meal-planner-with-leftovers.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/meal-planners/previews/meal-planner-with-leftovers-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/meal-planners/meal-planner-with-leftovers.html)
 
-### 6. Rotating weekly menu (`rotating-weekly-menu`)
+### 6. What is at home (`what-is-at-home`)
+
+A list of the food in fridge, freezer and cupboard. What goes off first is on top, with dishes for it. Best for: Households that throw food away or buy things twice, and share one list. Avoid when: People shop every day for the same evening, or will not keep a list up to date.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/meal-planners/what-is-at-home.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/meal-planners/previews/what-is-at-home.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/meal-planners/previews/what-is-at-home-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/meal-planners/what-is-at-home.html)
+
+### 7. Rotating weekly menu (`rotating-weekly-menu`)
 
 A few planned weeks that take turns. The current one is large, the others wait below or above. Best for: Schools, canteens, care homes and childcare, and families who like a routine. Avoid when: Meals depend on offers, guests or mood.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/meal-planners/rotating-weekly-menu.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/meal-planners/previews/rotating-weekly-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/meal-planners/previews/rotating-weekly-menu-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/meal-planners/rotating-weekly-menu.html)
@@ -73,6 +80,6 @@ A few planned weeks that take turns. The current one is large, the others wait b
 
 ## Often used with it
 
-[Recipe pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/recipe-pages.md), [Categories, tags and statuses](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-lists.md), [Blog and news front pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Read later and saved things](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-reading.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Workout plans and challenges](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans.md)
+[Recipe pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/recipe-pages.md), [Categories, tags and statuses](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-lists.md), [Blog and news front pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Read later and saved things](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-reading.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Camera scanners](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture.md), [Workout plans and challenges](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=meal-planners. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/meal-planners.json

@@ -200,7 +200,7 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Questions on a field `field-queries` | section | 26 | built | `problem-reports` | 2 of 3 | Ask and settle a doubt about one answer in a form |
 | Book a set-up call `kickoff-call-step` | flow | 26 | reviewed | `calls-to-action` | 1 of 4 | Offer help from a person during set-up |
 | What changed since last time `previous-answer-compare` | component | 26 | built | `form-layouts` | 2 of 3 | Show last answers beside the new ones in a yearly or repeated form |
-| One question at a time over weeks `progressive-profiling` | component | 26 | mapped |  | 0 of 2 | Ask for a detail only when it is of use, not at sign-up |
+| One question at a time over weeks `progressive-profiling` | component | 26 | built | `setup-checklists` | 1 of 2 | Ask for a detail only when it is of use, not at sign-up |
 | Trusted recovery contacts `recovery-contact` | flow | 26 | built | `account-recovery` | 1 of 4 | Name people who can help you back in or take over later |
 | Call script with form `scripted-call-form` | screen | 26 | built | `call-centre` | 1 of 4 | Say the right words and note the answers during a call |
 | Prove your profile photo is you `selfie-badge` | flow | 26 | built | `identity-checks` | 1 of 4 | Copy a pose to earn a verified mark on a profile |

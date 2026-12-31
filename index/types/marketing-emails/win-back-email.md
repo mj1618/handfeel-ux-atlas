@@ -3,7 +3,7 @@
 
 Shows people who stopped buying their last order, with money off and one button to repeat it.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops and services people use again and again: supplies, food, bookings, plans. Also the goodbye after somebody cancels.
@@ -95,3 +95,4 @@ One column. The small pictures stay beside the names, prices at the right edge. 
 - [Letter-style newsletter](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails/letter-newsletter.md): Plain text from one person, without logo or pictures. One link, and you can reply.
 - [Renewal or cancelled email](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails/renewal-email.md) in Transactional emails: Says what renews or ends, on which day and for how much, with one button to change it.
 - [Reactivate a subscription](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscription-changes/reactivate-subscription.md) in Subscription changes: pause, renew, restore, refund: Shows what is still there from last time, then what it costs to start again.
+- Alternative to [Birthday or anniversary email](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails/birthday-greeting.md): A wish on the person’s own day, signed by people, with a small gift and nothing else to sell.

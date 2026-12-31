@@ -84,3 +84,4 @@ The bar keeps its full width. The button of a gap stands below its text when the
 
 - [Repeating field group](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/add-another-block.md) in Repeating rows and line items: The same small form repeats for each item; “Add another” adds the next.
 - [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md): Show what has happened to something, and what comes next.
+- Alternative to [Background checks of a candidate](https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages/background-checks.md) in Candidates and job offers: Each check in a list: agreed, running, clear or to look at. The candidate can answer first.

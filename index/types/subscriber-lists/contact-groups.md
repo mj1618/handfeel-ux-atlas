@@ -3,7 +3,7 @@
 
 Give a name to a set of people, add them by typing, and write to all of them at once.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/subscriber-lists.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/subscriber-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams, schools, clubs and suppliers: the same people get the same mails.

@@ -79,4 +79,4 @@ The picture of the hosts first, at full width, then name and button. Rooms one u
 
 - [Hotel website with booking bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-websites/hotel-website-with-booking-bar.md): A big picture of the hotel with a date box on it. Choose dates and every room shows its total.
 - [Room cards with prices](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-websites/room-cards-with-prices.md): One large card per kind of room: pictures, size, bed, how many it sleeps, and the price.
-- [House book for guests](https://mj1618.github.io/handfeel-ux-atlas/index/types/holiday-rental-websites/house-book-for-guests.md) in Holiday rental websites: Door code, Wi-Fi and how things work, sorted by arriving, in the house and leaving.
+- [House book for guests](https://mj1618.github.io/handfeel-ux-atlas/index/types/holiday-rental-websites/house-book-for-guests.md) in Holiday rental and campsite websites: Door code, Wi-Fi and how things work, sorted by arriving, in the house and leaving.

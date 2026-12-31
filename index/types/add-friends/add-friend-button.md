@@ -74,4 +74,4 @@ The button fills the width under the name. The note opens from the bottom.
 ## Also consider
 
 - [Friend requests list](https://mj1618.github.io/handfeel-ux-atlas/index/types/add-friends/friend-requests.md): Everybody who asked to connect, in a list. Confirm or delete each one; yours are under Sent.
-- [Groups and followers](https://mj1618.github.io/handfeel-ux-atlas/index/types/community-groups.md): Find a group, join it and see who is in it. See who follows whom.
+- [Groups and followers](https://mj1618.github.io/handfeel-ux-atlas/index/types/community-groups.md): Find a group, join it, meet who is in it, and arrange its page. See who follows whom.

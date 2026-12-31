@@ -3,7 +3,7 @@
 
 One press texts the customer who comes and when. A second press says you are late.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Everybody who drives to customers and has promised them a time.
@@ -85,3 +85,4 @@ This is a phone page. The large button is in the middle of the screen, the messa
 - [Live delivery map](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/live-until-the-door.md) in Progress and status trackers: Minutes left in large type, a moving van on a map, and how old its position is.
 - [Delay notice with choices](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/it-is-late.md) in Progress and status trackers: The new date is on top, with the reason, and you choose to wait, move or cancel.
 - [Step-by-step visit](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets/step-by-step-visit.md): The visit one step at a time: drive, before, work, parts, sign, each with one large button.
+- Alternative to [Job offer with a countdown](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets/offer-with-seconds-to-decide.md): Pay, distance and direction in large type, a ring running down, and one press to take the job.

@@ -3,7 +3,7 @@
 
 One page for one day on site: people, weather, work and trouble, begun as a copy of yesterday.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Building sites and long projects with several firms, where each day has to be proved later.

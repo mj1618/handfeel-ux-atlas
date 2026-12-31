@@ -3,7 +3,7 @@
 
 A magazine front: picked sets, new ones and the people who made them.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/template-gallery-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/template-gallery-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Large public galleries and stores with many makers, where people come for ideas or have to trust strangers

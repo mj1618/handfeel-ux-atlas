@@ -3,7 +3,7 @@
 
 Take many photos first, then sort them by area, draw on them, add a note. The report is ready.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Site visits, progress, damage and handovers, where nobody has a list of checks.
@@ -90,5 +90,6 @@ This is where the photos are taken. Two tiles in a row, no dragging: choose, the
 - [Problems only, confirmed by area](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/problems-only.md): Everything counts as fine until you report a problem; then confirm each area with one press.
 - [Bulk upload sorted into a checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/bulk-upload-sorted-into-checklist.md) in File uploads: Drop all papers at once; each goes to its place on the list, and a doubtful one asks.
 - [Photo proofing gallery](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages/choose-your-photos.md) in Client portal pages: The client marks favourites with a heart, sees how many are included, and sends the choice.
+- Alternative to [Faults pinned on a plan](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/pins-on-the-plan.md): Press the exact spot on the floor plan. Each pin is a fault with photo, trade, day and state.
 - Alternative to [Daily site log](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets/daily-site-log.md) in Job sheets: One page for one day on site: people, weather, work and trouble, begun as a copy of yesterday.
 - Alternative to [Store visit with order](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-check-in/store-visit.md) in Checking in at a customer or patient visit: Count the shelf and the order fills itself, take the photo, then check out.

@@ -4,11 +4,12 @@
 Write the same thing once, and catch a thought in a second.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: text expander, text replacement, abbreviations, canned text, mail merge, merge fields, template placeholders, bulk send from a spreadsheet, document generation, quick note, sticky notes, post-it, corner note, voice memo, slash command, chatbot commands, rich menu, ephemeral message.
+9 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: text expander, text replacement, abbreviations, canned text, mail merge, merge fields, template placeholders, bulk send from a spreadsheet, document generation, quick note, sticky notes, post-it, corner note, voice memo, slash command, chatbot commands, rich menu, ephemeral message, snippets manager, snippet library, code snippets, code templates, text templates, tab stops, fill-in fields.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
 
+- If ready texts or code differ in a few words each time: **Snippet library with gaps to fill** (`library-with-gaps`). You find them by reading, and Tab leads to every place that has to change.
 - If people type the same sentences many times a day: **Text shortcuts** (`text-shortcuts`). Three letters become the whole text, in every field.
 - If one letter goes to a few dozen people and the wording matters: **Mail merge with a preview per person** (`mail-merge`). You read each finished email before it goes.
 - If the list comes from a file, or you must know who got it: **Mail merge results table** (`merge-results-table`). Gaps, sending and results are in the same rows.
@@ -22,6 +23,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 | Option | What it saves | Start | Must be learned | For whom | Best number | On a phone |
 |---|---|---|---|---|---|---|
+| Snippet library with gaps to fill | Typing, and forgotten blanks | Search, then Enter | A little: Tab goes on | You, or a team | 10 to several hundred | Library below or as sheet |
 | Text shortcuts | Typing the same text | A short code | Yes, the codes | You, all day | 5 to 50 texts | In the keyboard |
 | Mail merge with a preview per person | Writing to each one | One text with fields | A little | Office staff | 5 to 200 people | Two tabs |
 | Slash commands for a bot | Opening another tool | Type / | Yes, that / exists | Colleagues | 5 to 20 commands | Works, slower |
@@ -33,42 +35,47 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ## Options
 
-### 1. Text shortcuts (`text-shortcuts`)
+### 1. Snippet library with gaps to fill (`library-with-gaps`)
+
+Find a ready text or code, put it in, and Tab from gap to gap. The same gap fills in everywhere. Best for: Support, sales, accounts and developers with more texts than anybody can remember. Avoid when: Five short texts, typed all day: a shortcut is quicker. Or the values are known: fill them in for people.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-snippets/library-with-gaps.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/text-snippets/previews/library-with-gaps.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/text-snippets/previews/library-with-gaps-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/text-snippets/library-with-gaps.html)
+
+### 2. Text shortcuts (`text-shortcuts`)
 
 Type a short code such as ;pay and the whole text takes its place. Best for: People who write the same sentences many times a day, in any field of a product. Avoid when: Few people write, or the texts must be found by reading: use saved replies.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-snippets/text-shortcuts.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/text-snippets/previews/text-shortcuts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/text-snippets/previews/text-shortcuts-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/text-snippets/text-shortcuts.html)
 
-### 2. Mail merge with a preview per person (`mail-merge`)
+### 3. Mail merge with a preview per person (`mail-merge`)
 
 Write once with fields; step through the customers and see each finished email. Best for: Letters and emails to 5 to 200 people where wording and tone matter. Avoid when: Hundreds of rows with gaps: start from the table.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-snippets/mail-merge.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/text-snippets/previews/mail-merge.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/text-snippets/previews/mail-merge-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/text-snippets/mail-merge.html)
 
-### 3. Slash commands for a bot (`slash-commands`)
+### 4. Slash commands for a bot (`slash-commands`)
 
 Type / in a team chat, pick a command, and get an answer only you can see. Best for: Teams that live in a chat and look things up in other tools. Avoid when: Customers and occasional users: they do not know commands.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-snippets/slash-commands.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/text-snippets/previews/slash-commands.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/text-snippets/previews/slash-commands-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/text-snippets/slash-commands.html)
 
-### 4. Mail merge results table (`merge-results-table`)
+### 5. Mail merge results table (`merge-results-table`)
 
 Every person is a row: fix gaps in the cell, untick who not to send to, watch each result. Best for: Lists from a file, many rows, and anybody who has to know who got it. Avoid when: The text itself is still being written.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-snippets/merge-results-table.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/text-snippets/previews/merge-results-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/text-snippets/previews/merge-results-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/text-snippets/merge-results-table.html)
 
-### 5. Quick note in the corner (`quick-note`)
+### 6. Quick note in the corner (`quick-note`)
 
 Press N on any page: a small note opens in the corner, linked to that page, and saves itself. Best for: A thought during other work: on the phone with a customer, while checking an order. Avoid when: Notes that others must act on: make a task or a comment.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-snippets/quick-note.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/text-snippets/previews/quick-note.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/text-snippets/previews/quick-note-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/text-snippets/quick-note.html)
 
-### 6. Bot menu under the chat (`bot-menu`)
+### 7. Bot menu under the chat (`bot-menu`)
 
 A Menu button opens six large tiles under the chat; a press asks the bot. Best for: Customers who write to a business now and then, mostly on a phone. Avoid when: Colleagues who use the bot all day: commands are faster.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-snippets/bot-menu.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/text-snippets/previews/bot-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/text-snippets/previews/bot-menu-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/text-snippets/bot-menu.html)
 
-### 7. Sticky notes (`sticky-notes`)
+### 8. Sticky notes (`sticky-notes`)
 
 Coloured notes that lie on the desktop or board; drag them, fold them, throw them away. Best for: A handful of things to keep in sight today. Avoid when: More than about ten notes, or notes that must be found again.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-snippets/sticky-notes.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/text-snippets/previews/sticky-notes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/text-snippets/previews/sticky-notes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/text-snippets/sticky-notes.html)
 
-### 8. One key keeps the screen and a voice note (`screen-and-voice-note`)
+### 9. One key keeps the screen and a voice note (`screen-and-voice-note`)
 
 Hold one key and speak: the screen as it is now and your words are kept together. Best for: Hands busy or no time to type: calls, stocktakes, checking many records. Avoid when: Open offices, confidential screens, or notes that must be exact.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-snippets/screen-and-voice-note.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/text-snippets/previews/screen-and-voice-note.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/text-snippets/previews/screen-and-voice-note-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/text-snippets/screen-and-voice-note.html)
@@ -84,9 +91,10 @@ Hold one key and speak: the screen as it is now and your words are kept together
 - A private answer that looks like a public one.
 - Bot tiles named after departments and not after questions.
 - A bot without a way to a person.
+- The same word asked for twice. A gap with the same name is filled in everywhere at once.
 
 ## Often used with it
 
-[Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md), [Inbox pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox.md), [Email campaigns and sequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md), [Notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps.md), [Conversations and threads](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md), [Message composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md), [Message and email templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-templates.md), [Prompt libraries and playgrounds](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries.md), [Launchers and command menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md)
+[Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md), [Inbox pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox.md), [Email campaigns and sequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md), [Notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps.md), [Conversations and threads](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md), [Message composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md), [Message and email templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-templates.md), [Prompt libraries and playgrounds](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries.md), [Launchers and command menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md), [Code, query and formula editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=text-snippets. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-snippets.json

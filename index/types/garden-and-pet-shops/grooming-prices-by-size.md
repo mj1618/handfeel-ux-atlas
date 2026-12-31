@@ -79,4 +79,4 @@ The dogs become four tiles to choose from, and the table a list with one price i
 
 - [Dog groomer price by breed](https://mj1618.github.io/handfeel-ux-atlas/index/types/garden-and-pet-shops/grooming-price-by-breed.md): Type the breed and see one price, how long it takes, and the next free times.
 - [Service and price list page](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/service-and-price-list-page.md) in Small business website pages: Every service with its time and price. Add one or more, see the total, then pick a time.
-- [Garage price list by job](https://mj1618.github.io/handfeel-ux-atlas/index/types/garage-and-car-dealer-websites/repair-price-list.md) in Garage and car dealer websites: Every job with its price in one list. Choose small, medium or large car, add jobs, book.
+- [Garage price list by job](https://mj1618.github.io/handfeel-ux-atlas/index/types/garage-and-car-dealer-websites/repair-price-list.md) in Garage, car dealer and car maker websites: Every job with its price in one list. Choose small, medium or large car, add jobs, book.

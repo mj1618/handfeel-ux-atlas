@@ -3,7 +3,7 @@
 
 Checks what will break, tries it on a copy, then moves, with a way back for 14 days.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/about-and-version.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/about-and-version.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Accounting, shop and database products with a large new version, own servers, and moves to another plan or system.
@@ -85,3 +85,4 @@ One column. Steps show only the present one in words, buttons across the full wi
 - [Update status with what is new](https://mj1618.github.io/handfeel-ux-atlas/index/types/about-and-version/update-status-with-whats-new.md): A headline says whether you are up to date, with one button and what the update brings.
 - [Upcoming changes by deadline](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages/upcoming-changes-by-deadline.md) in Changelog and release pages: Only changes you must act on, sorted by the day they stop working, with a checklist.
 - [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md): Bring a list of records in, or take it out, without damage or surprises.
+- Alternative to [Release channel picker (stable, early, daily)](https://mj1618.github.io/handfeel-ux-atlas/index/types/about-and-version/how-early-you-get-updates.md): Choose stable, early or daily updates. Each says how often, how risky and what happens on the way back.

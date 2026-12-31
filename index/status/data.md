@@ -188,7 +188,7 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Process flow with states `process-flow` | component | 26 | built | `status-trackers` | 1 of 2 | Steps and branches of a process, with where it stands |
 | Locked cells `protected-range` | component | 26 | built | `data-validation` | 2 of 4 | Shows and sets which cells or columns may not be changed. Hides in editable tables |
 | Split one record into two `split-record` | flow | 26 | built | `duplicate-records` | 2 of 3 | One record holds two people or matters: choose what goes to the new one and what stays |
-| Apply a template to something that exists `apply-template-to-existing` | component | 25 | mapped |  | 0 of 3 | Put a template on a task, page or project already begun, without losing what is there |
+| Apply a template to something that exists `apply-template-to-existing` | component | 25 | built | `template-gallery-pages` | 1 of 3 | Put a template on a task, page or project already begun, without losing what is there |
 | Stack of cards `card-stack` | component | 25 | reviewed | `wallet-card-stack` | 0 of 7 | A pile of cards, one in front, to flick through or fan out |
 | Cases that share the same facts `cases-that-share-facts` | component | 25 | built | `case-files` | 1 of 2 | Lists other cases or alerts with matching facts, such as the same address or number, and shows which ones |
 | Change a field's type `change-field-type` | component | 24 | built | `data-validation` | 2 of 4 | Turn text into a number, date or choice and see which values will not survive |
@@ -198,7 +198,7 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | File and folder compare `file-compare` | screen | 24 | built | `file-comparison` | 5 of 5 | Two files or folders with what is only in one or changed |
 | Picture with title as one unit `lockup` | element | 24 | built | `cards` | 1 of 4 | Picture, title and subtitle that light up and act as one |
 | List of things owned `personal-inventory` | screen | 24 | built | `home-inventory` | 4 of 4 | Things with state, value, place and papers |
-| Strength of a search match `search-match-strength` | element | 24 | mapped |  | 0 of 4 | Shows how well each found item fits the search, from strong to weak |
+| Strength of a search match `search-match-strength` | element | 24 | built | `search-results-pages` | 1 of 4 | Shows how well each found item fits the search, from strong to weak |
 | Show hidden files `show-hidden-files` | element | 24 | mapped |  | 0 of 0 | Switch system and dot files in a file list on or off |
 | Price ticker `stock-ticker` | component | 24 | built | `stock-tickers` | 3 of 6 | Live prices of shares, coins or currencies |
 | Undo a merge of records `unmerge-records` | flow | 24 | built | `duplicate-records` | 2 of 2 | Take joined records apart again and give each its own history back |

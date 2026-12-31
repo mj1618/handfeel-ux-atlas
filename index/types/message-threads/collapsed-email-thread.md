@@ -3,7 +3,7 @@
 
 Older emails fold to one line each; the newest is open to read.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md
 Rebuild it with the product's own components. 
 
 - Best for: Email with customers and suppliers: long texts, files, copies to others, days between answers.
@@ -88,6 +88,7 @@ One column to the edges. A folded email has two lines: sender with date, then th
 - [Three-pane inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/three-pane.md) in Inbox pages: Folders, message list and the open message sit side by side.
 - [Three-pane support inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes/three-pane-support-inbox.md) in Support inboxes and tickets: Waiting tickets at the left, the conversation in the middle, customer and order at the right.
 - Alternative to [Comment email you can reply to](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails/comment-email-with-reply.md) in Transactional emails: Shows the whole comment. Reply from your inbox, and the answer appears in the product.
+- Alternative to [One thread for email and chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads/one-thread-any-channel.md): Email, chat and text of one person in one line, each marked. You choose which way the answer goes.
 - Alternative to [Private notes between the emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads/private-notes-between-mails.md): Write a note to yourself between two emails: a phone call, a number, a photo. Only you see it.
 
 ## Tested by agents, not by people

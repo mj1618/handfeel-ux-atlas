@@ -3,7 +3,7 @@
 
 A second, made-up company stands beside your own; practise there and start it over any time.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/test-and-live-mode.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/test-and-live-mode.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Accounting, payroll, banking and health, where made-up records must never touch real ones.

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-AU" data-ui-toasts="top" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stop and start texts by reply</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { min-width: 0; background: var(--surface); } h1, h2, p { margin: 0; }
+  .two { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 32px 48px; align-items: start; max-width: 1120px; margin: 0 auto; padding: 28px 24px 48px; } .two > * { min-width: 0; }
+  h1, .two > section > h2 { font-size: var(--fs-16); line-height: 24px; } .two > section > p { margin-bottom: 14px; color: var(--text-muted); font-size: var(--fs-13); line-height: 19px; }
+  .phone { display: flex; flex-direction: column; height: 600px; overflow: hidden; border: 1px solid var(--line-press); border-radius: 28px; background: var(--surface); } .phone__h { padding: 14px 16px 10px; border-bottom: 1px solid var(--line); text-align: center; font-weight: var(--fw-strong); } .phone__h small { display: block; color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); }
+  .phone .ui-chat { flex: 1; min-height: 0; overflow-y: auto; padding: 14px; } .phone .ui-bubble { overflow-wrap: anywhere; } .word { font-weight: var(--fw-strong); letter-spacing: .02em; }
+  .keys { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 14px 0; border-top: 1px solid var(--line); } .phone form { display: flex; gap: 8px; padding: 10px 14px 16px; } .phone form .ui-input { flex: 1; min-width: 0; }
+  .rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .rows > li { padding: 14px 0; border-bottom: 1px solid var(--line); } .p { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 0 12px; align-items: center; } .p .ui-switch:disabled { cursor: not-allowed; } .on { display: inline-flex; align-items: center; gap: 10px; font-size: var(--fs-13); }
+  .lock { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 2px 8px; margin: 10px 0 0 48px; padding: 10px 12px; border-radius: var(--r-md); background: var(--surface-2); font-size: var(--fs-13); line-height: 19px; } .lock .ui-icon { margin-top: 1px; } .lock .ui-btn { margin-top: 8px; justify-self: start; } .lock div { min-width: 0; }
+  .plain { margin: 6px 0 0 48px; color: var(--text-muted); font-size: var(--fs-13); line-height: 19px; }
+  .send { display: grid; gap: 10px; margin-top: 24px; } .send .ui-row { flex-wrap: wrap; } .rows > li.is-now { animation: now 3s var(--ease-out); } @keyframes now { from { background: var(--wash-accent); } }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); padding: 16px 16px 40px; } .phone { height: 480px; } .lock, .plain { margin-left: 0; } .on span { display: none; } }
+</style>
+</head>
+<body>
+<main class="two">
+  <section aria-labelledby="h1"><h1 id="h1">Dana’s phone</h1><p>Answer as Dana: STOP, START or HELP</p>
+    <div class="phone"><div class="phone__h">Fernhill Homewares<small>0491 570 110</small></div><div class="ui-chat" id="chat" tabindex="0" role="log" aria-label="Texts between Fernhill and Dana"></div>
+      <div class="keys" role="group" aria-label="Words to send"><button class="ui-btn ui-btn--sm" data-say="STOP">STOP</button><button class="ui-btn ui-btn--sm" data-say="START">START</button><button class="ui-btn ui-btn--sm" data-say="HELP">HELP</button></div>
+      <form id="f"><input class="ui-input" id="t" aria-label="Text to Fernhill" placeholder="Text message" autocomplete="off"><button class="ui-btn ui-btn--lg ui-btn--icon" aria-label="Send"><i data-ui-icon="send"></i></button></form></div></section>
+  <section aria-labelledby="h2"><h2 id="h2" tabindex="-1" style="outline:0">Who gets texts</h2><p id="sum"></p><ul class="rows" id="rows"></ul>
+    <div class="send"><div class="ui-field"><label class="ui-label" for="m">Text to everybody on the list</label><textarea class="ui-textarea" id="m" rows="2">Your order can be picked up until 8 pm on Thursday. Reply STOP to end these texts.</textarea></div><div class="ui-row"><button class="ui-btn ui-btn--primary" id="go"></button><span class="ui-small ui-muted" id="who"></span></div></div></section>
+</main>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), esc = ui.escape, I = ui.icon;
+  /* by: who stopped it. "self" can only be undone by the person, "us" by the office. */
+  let P = [['Dana Whitlock', 1, '0491 570 156', '', 'Agreed at the checkout, 4 Nov 2026'], ['Tom Ashdown', 2, '0491 570 157', '', 'Agreed on paper in the shop, 12 Sep 2026'], ['Marguerite Okonkwo-Fitzgerald', 5, '0491 570 158', 'self', '2 Dec 2026, 6:12 pm'], ['Liam Cartwright', 3, '0491 570 159', 'us', '18 Dec 2026, by Nora: number changed hands']].map(([n, c, tel, by, why]) => ({ n, c, tel, by, why, id: n.split(' ')[0].toLowerCase(), first: n.split(' ')[0] }));
+  const dana = P[0], STOP = ['stop', 'end', 'quit', 'cancel', 'unsubscribe'], START = ['start', 'unstop', 'yes'], HELP = ['help', 'info'];
+  let chat = [], min = 9 * 60 + 14, hint = false, now = '', shown = 0;
+  const time = () => `${Math.floor((min / 60 + 11) % 12 + 1)}:${String(Math.floor(min % 60)).padStart(2, '0')} ${min < 720 ? 'am' : 'pm'}`;
+  const put = (me, x, key) => { chat.push({ me, x, key, t: time() }); };
+  function draw() {
+    if (!shown) $('chat').innerHTML = '<span class="ui-chat__day">Today</span>'; $('chat').insertAdjacentHTML('beforeend', chat.slice(shown).map((m) => `<div class="ui-bubble ${m.me ? 'ui-bubble--me' : ''} ${m.key ? 'word' : ''}">${esc(m.x)}</div><span class="ui-chat__meta ${m.me ? 'ui-chat__meta--me' : ''}">${m.t}</span>`).join('')); shown = chat.length; $('chat').scrollTop = $('chat').scrollHeight;
+    const on = P.filter((p) => !p.by).length; $('sum').textContent = `${on} of ${P.length} get them. Whoever stopped by reply can only start again by reply.`;
+    const a = document.activeElement?.dataset?.sw;
+    $('rows').innerHTML = P.map((p) => `<li class="${now === p.id ? 'is-now' : ''}"><div class="p"><span class="ui-avatar ui-avatar--${p.c}" aria-hidden="true">${p.n.split(' ').map((w) => w[0]).join('')}</span><span class="ui-two ui-two--wrap"><span>${p.n}</span><small>${p.tel}</small></span><label class="on"><span>${p.by ? 'Off' : 'On'}</span><input class="ui-switch" type="checkbox" role="switch" data-sw="${p.id}" ${p.by ? '' : 'checked'} ${p.by === 'self' ? `disabled aria-describedby="w-${p.id}"` : ''} aria-label="Texts to ${p.n}"></label></div>${p.by === 'self' ? `<div class="lock" id="w-${p.id}">${I('lock', 'sm')}<div><b>${p.first} stopped this by reply</b>, ${p.why}<br>Only ${p.first} can switch it on, with START to 0491 570 110.</div></div>` : `<p class="plain">${p.by ? `Switched off ${p.why}` : p.why}</p>`}${p === dana && hint && !p.by ? `<div class="lock">${I('alert', 'sm')}<div>Dana wrote something that sounds like stop, but not the word alone.<br><button class="ui-btn ui-btn--sm" id="end">Stop texts for Dana</button></div></div>` : ''}</li>`).join('');
+    if (a) document.querySelector(`[data-sw="${a}"]`)?.focus(); $('go').textContent = `Send to ${on}`; on ? $('go').removeAttribute('aria-disabled') : $('go').setAttribute('aria-disabled', 'true'); $('who').textContent = P.length - on ? `${P.length - on} left out: they do not get texts` : ''; now = '';
+  }
+  const stopped = () => { dana.by = 'self'; dana.why = `28 Dec 2026, ${time()}`; hint = false; now = 'dana'; };
+  /* Only the word alone counts, in any case, with or without a full stop. */
+  function hear(x) { const w = x.trim().toLowerCase().replace(/[.!\s]+$/, ''); min += 1; const key = [...STOP, ...START, ...HELP].includes(w); put(1, x.trim(), key);
+    if (STOP.includes(w)) { if (dana.by === 'self') return draw(); stopped(); put(0, 'Fernhill: you will get no more texts from us. Reply START if you want them again.'); ui.say('Dana gets no more texts'); }
+    else if (START.includes(w)) { if (!dana.by) { if (w === 'yes') return draw(); put(0, 'Fernhill: you already get our texts. Reply STOP to end them.'); } else { dana.by = ''; dana.why = `Started again by reply, 28 Dec 2026, ${time()}`; now = 'dana'; put(0, 'Fernhill: welcome back. You get texts about your orders again. Reply STOP to end them.'); ui.say('Dana gets texts again'); } }
+    else if (HELP.includes(w)) put(0, 'Fernhill Homewares, texts about your orders. Questions: 03 5550 0100. Reply STOP to end them.');
+    else if (!dana.by && /\b(stop|no more|unsubscribe|leave me|remove)\b/i.test(x)) hint = true;
+    draw(); }
+  $('f').addEventListener('submit', (e) => { e.preventDefault(); const x = $('t').value; if (!x.trim()) return; ui.write($('t'), ''); hear(x); });
+  document.querySelector('.keys').addEventListener('click', (e) => { const s = e.target.closest('[data-say]')?.dataset.say; if (s) hear(s); });
+  $('rows').addEventListener('change', (e) => { const p = P.find((x) => x.id === e.target.dataset.sw); if (!p) return; const was = [p.by, p.why]; if (p.by) { p.by = ''; p.why = 'Switched on by you, 28 Dec 2026'; } else { p.by = 'us'; p.why = '28 Dec 2026, by you'; } draw(); ui.toast(`Texts to ${p.first} are ${p.by ? 'off' : 'on'}`, { action: 'Undo', onAction() { [p.by, p.why] = was; draw(); } }); });
+  $('rows').addEventListener('click', (e) => { if (e.target.closest('#end')) { stopped(); dana.why = `28 Dec 2026, ${time()}, in her own words`; put(0, 'Fernhill: you will get no more texts from us. Reply START if you want them again.'); draw(); $('h2').focus({ preventScroll: true }); } });
+  $('go').onclick = () => { if ($('go').getAttribute('aria-disabled')) return; const x = $('m').value.trim(); if (!x) return $('m').focus(); const on = P.filter((p) => !p.by); min += 1; if (!dana.by) put(0, `Fernhill: ${x}`); draw(); ui.toast(`Sent to ${on.length} ${on.length === 1 ? 'person' : 'people'}${dana.by ? '. Not to Dana' : ''}`); };
+  put(0, 'Fernhill: your order 4182 is ready to pick up. Reply STOP to end these texts.');
+  const s0 = ui.state; min += 6;
+  document.addEventListener('ui:state', () => queueMicrotask(() => { const s = ui.state || s0;
+    if (s !== 'still-on' && s !== 'help' && s !== 'other-words' && s !== 'stopped-by-the-office') hear('STOP'); if (s === 'started-again') { min += 90; hear('START'); } if (s === 'help') hear('HELP'); if (s === 'other-words') hear('Can you please stop with these messages'); if (s === 'stopped-by-the-office') { dana.by = 'us'; dana.why = '28 Dec 2026, by you'; }
+    now = ''; draw(); }), { once: true });
+  draw();
+})();
+</script>
+</body>
+</html>

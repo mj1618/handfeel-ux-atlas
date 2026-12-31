@@ -3,7 +3,7 @@
 
 Somebody is off sick: pick from people ranked by rest, hours and cost, and ask them.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sick calls and late dropouts, handled by a planner or whoever runs the shift that day.

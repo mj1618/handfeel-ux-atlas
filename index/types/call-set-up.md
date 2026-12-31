@@ -4,13 +4,14 @@
 Get into the right call on time, with working sound and picture, and share the right thing.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: join meeting, meeting link, pre-join screen, green room, waiting room, lobby, join call, meeting starting soon, next meeting widget, dial in, call me, audio device picker, microphone select, choose what to share, share my screen, screen share dialog, background blur, virtual background, video effects, video call effects panel, touch up my appearance, microphone mode, voice isolation, noise suppression.
+9 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: join meeting, meeting link, pre-join screen, green room, waiting room, lobby, join call, meeting starting soon, next meeting widget, dial in, call me, audio device picker, microphone select, choose what to share, share my screen, screen share dialog, background blur, virtual background, video effects, video call effects panel, touch up my appearance, microphone mode, voice isolation, noise suppression, meeting embed, embedded video meeting, embed video call, video call iframe, video call widget, join before host, waiting for host, meeting room embed, join a call from a page, video consultation page.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
 
 - If guests open a link and should be in the call within seconds: **Join page with name and preview** (`join-page-with-preview`). One name, one button, and they see themselves before others do.
 - If you also have an app, or people call in by phone: **Choose app, browser or phone** (`app-browser-or-phone`). All ways stand on one page, and a missing app is no dead end.
+- If customers book a call on your website and should stay there: **Video meeting embedded in your own page** (`meeting-inside-your-page`). The call opens where they booked it, and only when somebody is there to talk to.
 - If people work in your app when their meeting starts: **Meeting starting soon bar** (`meeting-bar-in-the-app`). It covers nothing, stays until they join, and has one button.
 - If people are in other windows, or often a few minutes late: **Meeting notification with Join and Running late** (`notification-with-join`). It reaches them anywhere and tells the others in one more press.
 - If people have many meetings a day and plan around them: **Next meeting in the top bar** (`next-meeting-in-the-top-bar`). The time left is always in sight, and the day is one press away.
@@ -30,6 +31,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Next meeting in the top bar | Always | 2, or a shortcut | Starting something too long | Short text in the top bar | Low |
 | Video background and effects | Before and during a call | 1, after choosing | Showing your home | Picture on top, tiles below | High: cutting out a person |
 | Choose app, browser or phone | After opening the link | 1, then the join page | A missing app, no internet | Calls and types the PIN | Medium: phone lines cost |
+| Video meeting embedded in your own page | On the page of the booking | 1, plus a name | Leaving your site, empty rooms | Frame from edge to edge | Low to medium: embed a service |
 
 ## Options
 
@@ -73,6 +75,11 @@ Blur your room or put a picture behind you, and see it yourself before anybody e
 Three ways in, one below the other: this browser, the app, or a phone call. Best for: Products with an app of their own, and calls that people join from the road. Avoid when: There is only one way in: then go straight to the join page.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-set-up/app-browser-or-phone.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-set-up/previews/app-browser-or-phone.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-set-up/previews/app-browser-or-phone-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-set-up/app-browser-or-phone.html)
 
+### 9. Video meeting embedded in your own page (`meeting-inside-your-page`)
+
+The call runs in a frame on your page: write your name, and Join opens when the host is there. Best for: Bookings with customers, patients or students: advice, lessons, consultations on your own site. Avoid when: Calls among colleagues all day: use an app, or join-page-with-preview.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-set-up/meeting-inside-your-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-set-up/previews/meeting-inside-your-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-set-up/previews/meeting-inside-your-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-set-up/meeting-inside-your-page.html)
+
 ## Pitfalls
 
 - Asking for an account, or an app, from somebody who only got a link.
@@ -86,6 +93,7 @@ Three ways in, one below the other: this browser, the app, or a phone call. Best
 - Offering sound for a window when the system cannot do it, instead of saying so.
 - Building your own picker for the screen on the web: the browser shows its own, and yours comes before it.
 - A background that the others see while you are still choosing. Show it to its owner first.
+- A frame for a call without permission for camera and microphone. The browser refuses, and nobody sees why.
 
 ## Often used with it
 

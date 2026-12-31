@@ -2,8 +2,8 @@
  "id": "automation-runs",
  "name": "Automation overviews and runs",
  "section": "projects",
- "job": "See that automations work, find out why one did not, and put it right.",
- "summary": "Status list, run log, one run by step, replay of failed runs, history on a record, and backfill.",
+ "job": "See that automations work, find out why one did not, put it right, and know what they save.",
+ "summary": "Status list, run log, one run by step, replay, history on a record, backfill and time saved.",
  "usefulness": 46,
  "aka": [
   "workflow runs",
@@ -18,7 +18,11 @@
   "backfill",
   "automation dashboard",
   "scheduled jobs",
-  "automation status"
+  "automation status",
+  "hours saved",
+  "time saved metric",
+  "automation return on investment",
+  "ROI of automations"
  ],
  "tags": [
   "automation",
@@ -28,7 +32,8 @@
   "retry",
   "history",
   "schedule",
-  "backfill"
+  "backfill",
+  "time saved"
  ],
  "decide": [
   {
@@ -60,6 +65,11 @@
    "if": "A rule was wrong for weeks, or is new and older records need it too",
    "use": "backfill",
    "because": "It shows every record before and after, and asks before customers are written to."
+  },
+  {
+   "if": "Somebody asks if the automations are worth their money",
+   "use": "time-saved",
+   "because": "It turns runs into hours or dollars, from one estimate per automation."
   }
  ],
  "compare": {
@@ -119,6 +129,14 @@
     "Finished runs with wrong results",
     "Fair, for short lists",
     "High: before, after, undo"
+   ],
+   "time-saved": [
+    "Are they worth it?",
+    "All automations, by month",
+    "Any number, it only counts",
+    "Nothing, only the estimate",
+    "Good",
+    "Low, if runs are counted"
    ]
   }
  },
@@ -143,7 +161,8 @@
   "The steps were edited since. Say which version ran, and which one a replay will use.",
   "Turning off is unclear about what is on its way already. Ask, with the number.",
   "New runs push the list down while somebody reads it. Hold them back behind “2 new runs”.",
-  "Old runs vanish without a word. Write how long they are kept."
+  "Old runs vanish without a word. Write how long they are kept.",
+  "Hours saved shown to the minute without saying that they rest on an estimate."
  ],
  "usedIn": [
   "settings-pages",
@@ -161,7 +180,9 @@
   "table-filters",
   "record-pages",
   "change-history",
-  "bulk-actions"
+  "bulk-actions",
+  "stat-tiles",
+  "dashboards"
  ],
  "sources": [
   {
@@ -290,6 +311,22 @@
    "publisher": "Pipedrive",
    "howUsed": "Runs marked success, failed, pending or cannot be processed. From the survey.",
    "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Time saved",
+   "url": "https://www.tines.com/stories/docs/stories/time-saved/",
+   "publisher": "Tines",
+   "howUsed": "Entered once per story, with editable units and values. It adds up as the story runs, and each measure becomes a category of a chart on the reporting page. Basis for time-saved.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Insights",
+   "url": "https://docs.n8n.io/insights/",
+   "publisher": "n8n",
+   "howUsed": "A fixed number of minutes per run, or minutes per path taken, summed up on a dashboard. Failed runs do not add time.",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -427,6 +464,10 @@
     },
     {
      "ref": "usage-limits/less-urgent-work-waits",
+     "as": "alternative"
+    },
+    {
+     "ref": "automation-runs/time-saved",
      "as": "alternative"
     }
    ],
@@ -715,6 +756,10 @@
    "linkedFrom": [
     {
      "ref": "log-explorers/step-log",
+     "as": "alternative"
+    },
+    {
+     "ref": "automation-steps/when-this-step-fails",
      "as": "alternative"
     }
    ],
@@ -1137,6 +1182,122 @@
     765
    ],
    "previewPhone": "web/projects/automation-runs/previews/backfill-phone.jpg"
+  },
+  {
+   "id": "time-saved",
+   "name": "Time saved by automations",
+   "usefulness": 30,
+   "idea": "Enter once what one run saves. Every run adds to a total by automation and by month.",
+   "bestFor": "Teams who must show that automations are worth their price, and owners who decide what to automate next.",
+   "avoidWhen": "People ask why something failed or whether it runs: that is the list or the log. Skip it below a few dozen runs a month.",
+   "tradeoffs": {
+    "gains": [
+     "Says what automations are worth in hours, not in runs",
+     "One number per automation is all anybody has to enter",
+     "Works for months that are already over"
+    ],
+    "costs": [
+     "The number is a guess, and looks more exact than it is",
+     "Somebody has to enter it, or the total is too low",
+     "Runs must be counted by month from the first day"
+    ]
+   },
+   "seenIn": [
+    "Tines (time saved and own measures per story, reporting page)",
+    "n8n (minutes per run, or per path)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title, and Add a measure at the right",
+     "Tabs, one per measure: Time first, then own ones such as Postage",
+     "The total of the chosen month in large type. Below it what that is in working days, and the month before",
+     "Six bars, one per month, each with its value and name. The chosen one is dark",
+     "Table: automation with one sentence, One run saves (a field and “for each order”), Runs with the failed ones left out, Saved with a bar for its share",
+     "One line under the table: an estimate, times the runs that did their work"
+    ],
+    "flow": [
+     "Type 6 min beside an automation. The total, the bars and its share change at every key",
+     "Press a month: total, runs and shares are those of that month. The fields stay",
+     "Add a measure: a name, then a number with a unit, money or time. It becomes a tab with empty fields"
+    ],
+    "behaviour": [
+     "Saved = value x runs that did their work. Failed runs, and runs that had nothing to do, do not count",
+     "A value counts for all months, also past ones: it is an estimate, not a log",
+     "Name what is counted: for each order, email, list. A daily run that sends 6 emails counts 6",
+     "Time is read as 5, 5 min, 1.5 h, 1h 30, 1:30 or 90 s, and written tidily on leaving the field",
+     "No value: “Not counted”, never 0",
+     "Sorted by what is saved when the tab opens. Rows do not move while somebody types",
+     "From 8 hours a month the total is also given in working days of 8 hours"
+    ],
+    "states": [
+     "Default: six months and a total",
+     "Own measure: the same page in dollars",
+     "One month: an earlier month is chosen",
+     "Nothing entered: the number of runs already counted, and empty fields",
+     "Cannot read: the field is red with “Write it like 5 min or 1.5 h”. The last good value goes on counting",
+     "No runs: what will appear here, and the way to the automations"
+    ],
+    "keyboard": [
+     "Tab: tabs, months, then the fields",
+     "Enter in a field: the next one",
+     "Arrow keys: between the measures"
+    ],
+    "phone": "Total above the bars. Each automation is a card: name, what it saved at the right, the field below. The number of runs is left out.",
+    "a11y": [
+     "Months are buttons with month and value in their name, aria-pressed on the chosen one",
+     "The total is a status, so it is read after a change",
+     "Each field is named after its automation and what is counted"
+    ],
+    "copy": [
+     "“One run saves”, “for each order”",
+     "“so far” for the month that is not over",
+     "“About 9 working days of 8 hours”",
+     "Say that it is an estimate"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The total and six bars, then a card per automation with its field"
+    },
+    {
+     "formFactor": "tv",
+     "ref": "",
+     "how": "One figure on the office screen: hours saved this month"
+    }
+   ],
+   "alternatives": [
+    "automation-list",
+    "attention-insights/work-still-by-hand",
+    "stat-tiles/tiles-switch-the-chart"
+   ],
+   "states": [
+    "default",
+    "own-measure",
+    "one-month",
+    "nothing-entered",
+    "cannot-read",
+    "no-runs"
+   ],
+   "height": 860,
+   "width": "full",
+   "apps": [
+    "commerce",
+    "accounting",
+    "crm",
+    "support",
+    "projects"
+   ],
+   "linkedFrom": [],
+   "path": "web/projects/automation-runs/time-saved.html",
+   "preview": "web/projects/automation-runs/previews/time-saved.jpg",
+   "previewSize": [
+    1020,
+    731
+   ],
+   "previewPhone": "web/projects/automation-runs/previews/time-saved-phone.jpg"
   }
  ],
  "created": "2026-12-28",

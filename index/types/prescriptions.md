@@ -4,7 +4,7 @@
 Prescribe safely, agree on a treatment, and note how it goes.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-9 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: e-prescribing, eRx, prescription writer, prescription form, prescription print, drug order form, write a prescription, prescribing, sig builder, informed consent, procedure consent, treatment consent form, shared decision making, symptom diary, symptom tracker, pain log, pain diary, body chart, pregnancy tracker, pregnancy app, due date calculator, pregnancy wheel, antenatal record, maternity notes, prenatal record, CPOE, clinical order entry, order entry, order basket, order set, test ordering, lab orders, clinical orders.
+12 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: e-prescribing, eRx, prescription writer, prescription form, prescription print, drug order form, write a prescription, prescribing, sig builder, informed consent, procedure consent, treatment consent form, shared decision making, symptom diary, symptom tracker, pain log, pain diary, body chart, pregnancy tracker, pregnancy app, due date calculator, pregnancy wheel, antenatal record, maternity notes, prenatal record, CPOE, clinical order entry, order entry, order basket, order set, test ordering, lab orders, clinical orders, lab order form, test requisition, lab requisition, specimen labels, pharmacy queue, dispensing screen, pharmacy workbench, script queue, prescription upload, eye prescription form, lens order, lens order form, Rx upload, upload prescription.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If somebody needs the due date, or has two dates that disagree: **Due date calculator with wheel** (`due-date-wheel`). It counts from a period, a scan or a transfer, and says which date to keep.
 - If a midwife or doctor follows a pregnancy over many visits: **Antenatal record timeline** (`antenatal-record`). Every visit is in order of weeks, with the measurements and what comes next.
 - If one visit leads to tests, medicines and care together: **Order basket for tests and medicines** (`basket-of-orders`). Everything is gathered in one place, checked for doubles and signed once.
+- If customers already have a prescription, on paper or at their doctor: **Send in your prescription** (`send-in-your-prescription`). Photo, typed values, asking the doctor or sending it later: nobody has to stop the order.
+- If you are the pharmacy, and customers wait or come at a time: **Pharmacy queue: check, fill, hand over** (`pharmacy-fill-queue`). Sorted by when they come, and each one passes four steps and two people.
+- If blood or other samples are taken on the ward: **Lab tests with samples and labels** (`tests-with-tube-labels`). It works out the tubes and prints the labels only beside the right patient.
 
 ## Compare
 
@@ -32,6 +35,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Due date calculator with wheel | When is the baby due? | Parents, midwives | The due date | Type a date or turn | Seconds | Good, wheel below |
 | Antenatal record timeline | Is everything all right? | Midwives, doctors, parents | Visits by week | Add visit | A minute a visit | Good, same timeline |
 | One-line prescription entry | The same, but typed | Fast prescribers | The line you type | Enter, then sign | A few seconds | Works, needs typing |
+| Send in your prescription | How do you get my prescription? | Customers | Four ways to send it | Use this prescription | One to three minutes, once | Best place: the camera |
+| Pharmacy queue: check, fill, hand over | Which one is next? | Pharmacists, technicians | Who comes when | The next step | A minute a step | Works: list, then one |
+| Lab tests with samples and labels | Which tubes do I draw? | Nurses, doctors | Usual sets and tests | To the bedside | A minute, then the bedside | Good, one column |
 
 ## Options
 
@@ -80,6 +86,21 @@ Every visit and scan in order of weeks, what is planned below today, high values
 Type “cefalexin 500 1 bd 7d”; it shows what it understood, and Enter adds it. Best for: Hospital doctors and busy clinics, where people write many prescriptions and know the short forms. Avoid when: People prescribe rarely, or work mostly by touch.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions/one-line-prescription.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/prescriptions/previews/one-line-prescription.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/prescriptions/previews/one-line-prescription-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/prescriptions/one-line-prescription.html)
 
+### 10. Send in your prescription (`send-in-your-prescription`)
+
+You have a prescription already: photograph it, type the values, let us ask for it, or send it later. Best for: Shops for glasses, contact lenses and medicine, where the customer brings the prescription. Avoid when: The prescription reaches the shop by itself, or the customer still has to see a doctor.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions/send-in-your-prescription.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/prescriptions/previews/send-in-your-prescription.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/prescriptions/previews/send-in-your-prescription-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/prescriptions/send-in-your-prescription.html)
+
+### 11. Pharmacy queue: check, fill, hand over (`pharmacy-fill-queue`)
+
+All prescriptions by when the customer comes. Each goes through check, count, second check and hand over. Best for: Pharmacies with two or more people at work and customers who wait or come at a time. Avoid when: A single person fills a few prescriptions a day, or a hospital ward gets everything by round.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions/pharmacy-fill-queue.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/prescriptions/previews/pharmacy-fill-queue.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/prescriptions/previews/pharmacy-fill-queue-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/prescriptions/pharmacy-fill-queue.html)
+
+### 12. Lab tests with samples and labels (`tests-with-tube-labels`)
+
+Choose tests, and it says how many tubes of which colour. Labels are printed at the bedside. Best for: Wards and clinics that draw blood themselves and send it to a lab. Avoid when: The patient goes to the lab with a form, and the lab chooses the tubes.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions/tests-with-tube-labels.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/prescriptions/previews/tests-with-tube-labels.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/prescriptions/previews/tests-with-tube-labels-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/prescriptions/tests-with-tube-labels.html)
+
 ## Pitfalls
 
 - An alert for everything. When most warnings are waved through, the one that matters is too. Stop only for allergy, harm and duplicates.
@@ -93,9 +114,12 @@ Type “cefalexin 500 1 bd 7d”; it shows what it understood, and Enter adds it
 - Only offering “report later” when somebody logs a danger sign. Say who to call now, with the number as a button.
 - No way to stop a pregnancy app. After a loss, weekly messages hurt. Put “Stop following” in the first menu.
 - Using medical limits from a demo. Take them from a licensed drug database and local guidelines, and let clinicians check them.
+- Letting the person who counted also do the second check. The same eyes miss the same mistake.
+- Printing labels at the desk for several patients. That is how tubes are mixed up.
+- Guessing plus or minus on an eye prescription. Ask, with both as buttons.
 
 ## Often used with it
 
-[Patient records and visit notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md), [Health record and test result pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages.md), [Health app screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md), [Plan your visit pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages.md), [Patient registration and requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms.md), [Vaccinations and allergies](https://mj1618.github.io/handfeel-ux-atlas/index/types/vaccinations-allergies.md), [Food, mood and health diaries](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries.md), [Signature fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields.md), [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md), [Search and pick fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Reminders and appointment reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders.md), [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md), [Medicines and interaction warnings](https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions.md), [Diagnoses and medical codes](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagnosis-lists.md), [Medical calculators and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-calculators.md), [Medical notes and discharge letters](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-notes.md), [Admission, transfer and discharge](https://mj1618.github.io/handfeel-ux-atlas/index/types/admission-and-discharge.md)
+[Patient records and visit notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md), [Health record and test result pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages.md), [Health app screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md), [Plan your visit pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages.md), [Patient registration and requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms.md), [Vaccinations and allergies](https://mj1618.github.io/handfeel-ux-atlas/index/types/vaccinations-allergies.md), [Food, mood and health diaries](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries.md), [Signature fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields.md), [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md), [Search and pick fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Reminders and appointment reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders.md), [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Work queues and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md), [Medicines and interaction warnings](https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions.md), [Diagnoses and medical codes](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagnosis-lists.md), [Medical calculators and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-calculators.md), [Medical notes and discharge letters](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-notes.md), [Admission, transfer and discharge](https://mj1618.github.io/handfeel-ux-atlas/index/types/admission-and-discharge.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=prescriptions. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions.json
