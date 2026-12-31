@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-GB" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find a goods code with questions</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .ui-page :is(h1, h2, h3, p, ol, dl, dd) { margin: 0; } .ui-page { max-width: 744px; margin-inline: auto; }
+  .ans { padding: 0; list-style: none; border-top: 1px solid var(--line); } .ans li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 48px; border-bottom: 1px solid var(--line); } .ans span:first-child { color: var(--text-muted); }
+  .q { display: grid; gap: var(--sp-5); } .q h1 { font-size: 28px; line-height: 36px; letter-spacing: -.015em; }
+  .o { display: grid; gap: 8px; } .o button { display: grid; grid-template-columns: minmax(0, 1fr) 20px; gap: 2px 12px; align-items: center; min-height: 56px; padding: 10px 16px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-16); text-align: left; cursor: pointer; }
+  .o button:hover { background: var(--wash-1); } .o small { grid-column: 1; display: block; font-size: var(--fs-13); color: var(--text-muted); } .o .ui-icon { grid-column: 2; grid-row: 1 / span 2; color: var(--text-muted); } .o button:not(:has(small)) .ui-icon { grid-row: 1; } .o [aria-current] { border-color: var(--accent); background: var(--wash-accent); }
+  .code { font-size: 40px; line-height: 48px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+  .why { display: grid; gap: 8px; } .why div { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 12px; } .why dt { font-variant-numeric: tabular-nums; font-weight: var(--fw-strong); }
+  @media (max-width: 640px) { .q h1 { font-size: var(--fs-24); line-height: 32px; } .code { font-size: 32px; line-height: 40px; } .ans li { grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding: 8px 0; } .ans span { grid-column: 1; } .ans button { grid-column: 2; grid-row: 1 / 3; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <ol class="ans" id="ans" aria-label="Your answers" hidden></ol>
+  <section class="q" id="q"></section>
+  <p class="ui-small ui-muted">Codes and rates: UK Trade Tariff, December 2026, a few goods only. An example, not customs advice.</p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const hand = (a, b) => ({ q: 'Is it made by hand?', o: [['No, by machine or partly by hand', b], ['Yes, all by hand', a, 'You may be asked for a certificate from the maker']] });
+const R = (code, rate, what, steps) => ({ code, rate, what, steps });
+const BELT = [['Chapter 42', 'Things made of leather'], ['4203', 'Clothing and accessories of leather'], ['4203 30', 'Belts']], WOV = (n, m) => [['Chapter 62', 'Clothing and accessories, not knitted'], ['6214', 'Shawls and scarves'], [n, m]];
+const scarf = (n, m, t) => hand(R(`${n} 00 10`, 8, `Scarf, woven, ${t}, made by hand`, WOV(n, m)), R(`${n} 00 90`, 8, `Scarf, woven, ${t}`, WOV(n, m)));
+const T = [['Chapter 61', 'Clothing, knitted'], ['6109', 'T-shirts and vests']], CUP = (h, t) => [['Chapter 69', 'Ceramics'], [h, t]];
+const TREE = { q: 'What are you sending?', o: [
+  ['T-shirt or vest', { q: 'What is it mostly made of?', short: 'Mostly made of', how: 'Take the fibre with the largest share on the care label. 60% cotton and 40% polyester counts as cotton.', o: [['Cotton', R('6109 10 00 10', 12, 'T-shirt, knitted, of cotton', [...T, ['6109 10', 'Of cotton']])], ['Wool, polyester or other man-made fibre', R('6109 90 20 00', 12, 'T-shirt, knitted, of wool or man-made fibres', [...T, ['6109 90', 'Of other textiles']])], ['Something else', R('6109 90 90 00', 12, 'T-shirt, knitted, of other textiles', [...T, ['6109 90', 'Of other textiles']]), 'Linen, silk, bamboo']] }],
+  ['Scarf or shawl', { q: 'Is the fabric knitted or woven?', short: 'Fabric', how: 'Pull it sideways. Knitted fabric stretches and shows small loops. Woven fabric hardly gives and shows threads that cross.', o: [['Knitted or crocheted', R('6117 10 00 00', 12, 'Scarf, knitted', [['Chapter 61', 'Clothing and accessories, knitted'], ['6117', 'Other knitted accessories'], ['6117 10', 'Shawls and scarves']]), 'It stretches'], ['Woven', { q: 'What is it mostly made of?', short: 'Mostly made of', how: 'Take the fibre with the largest share on the care label.', o: [['Wool or fine animal hair', scarf('6214 20', 'Of wool', 'of wool'), 'Lambswool, cashmere, alpaca'], ['Silk', scarf('6214 10', 'Of silk', 'of silk')], ['Polyester or other synthetic fibre', scarf('6214 30', 'Of synthetic fibres', 'of synthetic fibres')]] }, 'It hardly gives']] }],
+  ['Leather belt', hand(R('4203 30 00 10', 4, 'Belt of leather, made by hand', BELT), R('4203 30 00 90', 4, 'Belt of leather', BELT))],
+  ['Leather gloves', { q: 'What are the gloves for?', short: 'Used for', o: [['Everyday wear', R('4203 29 90 00', 6, 'Gloves of leather', [...BELT.slice(0, 2), ['4203 29', 'Gloves, not for sport']])], ['Sport', R('4203 21 00 00', 8, 'Sports gloves of leather', [...BELT.slice(0, 2), ['4203 21', 'Gloves made for sport']]), 'Made for it: golf, cycling, goalkeeping'], ['Protection at work', R('4203 29 10 00', 8, 'Work gloves of leather', [...BELT.slice(0, 2), ['4203 29 10', 'Protective gloves']]), 'Welding, gardening, building']] }],
+  ['Mug, plate or bowl', { q: 'What kind of ceramic is it?', short: 'Material', how: 'Hold it to a strong light. If light comes through, it is porcelain. If not, look at a chipped edge or the bare foot: dense and grey or brown is stoneware, soft and dull is earthenware.', o: [['Stoneware', R('6912 00 23 10', 4, 'Tableware of stoneware', [...CUP('6912', 'Ceramic tableware, not porcelain'), ['6912 00 23', 'Stoneware']]), 'Heavy and dense, not see-through'], ['Porcelain or china', R('6911 10 00 90', 12, 'Tableware of porcelain', [...CUP('6911', 'Tableware of porcelain or china'), ['6911 10', 'For the table and kitchen']]), 'Thin, light shines through'], ['Earthenware', R('6912 00 25 10', 8, 'Tableware of earthenware', [...CUP('6912', 'Ceramic tableware, not porcelain'), ['6912 00 25', 'Earthenware']]), 'Lighter and softer, chips easily']] }],
+  ['Something else', { other: true }, 'Go through the whole tariff instead']] };
+const SHORT = { 'What are you sending?': 'Goods', 'Is it made by hand?': 'Made by hand' };
+let path, was, how;
+const node = (p = path) => p.reduce((n, i) => n.o[i][1], TREE);
+const count = (n) => n.code ? 1 : n.o ? n.o.reduce((s, x) => s + count(x[1]), 0) : 0;
+function draw(focus) { const n = node(); let c = TREE; const A = path.map((i) => { const r = [c.short || SHORT[c.q] || c.q, c.o[i][0]]; c = c.o[i][1]; return r; });
+  $('ans').hidden = !A.length; $('ans').innerHTML = A.map(([q, a], i) => `<li><span>${q}</span><span>${a}</span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-back="${i}" aria-label="Change ${q.toLowerCase()}">Change</button></li>`).join('');
+  $('q').innerHTML = n.code ? `<div><p class="ui-muted" id="h" tabindex="-1">Your goods code</p><p class="code">${n.code}</p><p>${n.what}</p></div><dl class="ui-dl ui-dl--rows"><div><dt>Import duty into the UK</dt><dd class="ui-num"><b>${n.rate}%</b></dd></div><div><dt>Import VAT</dt><dd class="ui-num">20%</dd></div></dl><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="use">Use this code</button><button class="ui-btn ui-btn--lg" type="button" data-ui-copy="${n.code.replace(/ /g, '')}">Copy</button></div><div class="ui-heading"><h2>Why this code</h2></div><dl class="why">${n.steps.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`
+    : n.other ? `<h1 id="h" tabindex="-1">This needs the full list</h1><p>Questions exist for the goods you send most. For anything else, search the tariff or go through it by kind of goods.</p><div><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="full">Browse the tariff</button></div>`
+    : `<h1 id="h" tabindex="-1">${n.q}</h1><div class="o" role="group" aria-labelledby="h">${n.o.map(([t, , s], i) => `<button type="button" data-i="${i}"${was?.[path.length] === i && was.slice(0, path.length).join() === path.join() ? ' aria-current="true"' : ''}><span>${t}</span>${s ? `<small>${s}</small>` : ''}${ui.icon('chevron-right')}</button>`).join('')}</div>${n.how ? `<div><button class="ui-btn ui-btn--ghost ui-btn--fold" type="button" data-ui-toggle="how" aria-expanded="${!!how}">How do I tell?</button><p id="how" class="ui-muted" style="padding:4px 12px"${how ? '' : ' hidden'}>${n.how}</p></div>` : ''}`;
+  if (focus) { $('h').focus({ preventScroll: true }); scrollTo({ top: 0 }); ui.settle($('q')); } }
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.i) { path = [...path, +b.dataset.i]; how = false; if (!was || was.slice(0, path.length).join() !== path.join()) was = null; draw(true); }
+  if (b.dataset.back) { was = was && was.length > path.length ? was : path; path = path.slice(0, +b.dataset.back); how = false; draw(true); }
+  if (b.id === 'use') { b.innerHTML = ui.icon('check') + 'Added to the product'; b.className = 'ui-btn ui-btn--done ui-btn--lg'; b.setAttribute('aria-disabled', 'true'); ui.say('Code added to the product'); }
+  if (b.id === 'full') ui.toast('Opens the tariff at the top level'); });
+document.addEventListener('ui:state', () => { path = { question: [4], result: [4, 0], 'not-listed': [5] }[ui.state] || []; how = ui.state === 'question'; was = null; draw(); });
+</script>
+</body>
+</html>

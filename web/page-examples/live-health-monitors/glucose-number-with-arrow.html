@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glucose reading with trend arrow</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* the same in every option of this type */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-6); display: grid; gap: var(--sp-4); }
+.wrap > * { min-width: 0; }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); }
+.top > :first-child { flex: 1 1 220px; min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.foot { text-align: center; padding: 0 var(--sp-4) var(--sp-6); }
+.num { font-variant-numeric: tabular-nums; font-weight: var(--fw-strong); letter-spacing: -.03em; line-height: 1; }
+canvas { display: block; width: 100%; height: 100%; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-4); } }
+.band { fill: var(--surface-2); } .ln { fill: none; stroke: var(--text); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; } .ln.is-low, .now.is-low { stroke: var(--bad); } .ln.is-high, .now.is-high { stroke: var(--warn); } .ln.is-ahead { stroke-dasharray: 2 7; } .now { fill: var(--surface); stroke: var(--text); stroke-width: 3; } .gl text { font-size: 12px; fill: var(--text-muted); font-variant-numeric: tabular-nums; } .gl { display: block; width: 100%; }
+
+/* this option */
+.wrap { max-width: 1080px; gap: var(--sp-6); }
+.main { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: var(--sp-8) var(--sp-12); align-items: center; }
+.now-side { display: grid; justify-items: center; gap: var(--sp-3); text-align: center; }
+.ring { position: relative; width: 240px; height: 240px; border-radius: 50%; border: 12px solid var(--line-press); box-sizing: border-box; display: grid; place-content: center; justify-items: center; }
+.ring .num { font-size: 84px; } .ring .u { color: var(--text-muted); }
+.ring .pt { position: absolute; inset: -12px; } .ring .pt::before { content: ""; position: absolute; right: -17px; top: 50%; margin-top: -16px; border: 16px solid transparent; border-right: 0; border-left: 22px solid var(--text); }
+.is-low .ring { border-color: var(--bad); } .is-low .ring .pt::before { border-left-color: var(--bad); } .is-low .num, .is-low .word { color: var(--bad); }
+.is-high .ring { border-color: var(--warn); } .is-high .ring .pt::before { border-left-color: var(--warn); }
+.is-none .ring { border-style: dashed; } .is-none .pt { display: none; } .is-none .num { color: var(--text-muted); }
+.word { margin: var(--sp-4) 0 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+.gbox { position: relative; border-radius: var(--r-md); touch-action: pan-y; } .gbox:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; } .gl { height: 260px; }
+.ch { display: grid; gap: var(--sp-3); min-width: 0; } .ch .bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sp-2); } .read { font-weight: var(--fw-medium); min-height: 21px; }
+.cur { position: absolute; top: 4px; bottom: 22px; width: 1px; background: var(--text); pointer-events: none; }
+.under { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4) var(--sp-12); border-top: 1px solid var(--line); padding-top: var(--sp-5); }
+.under > div { display: grid; gap: var(--sp-2); } .days { display: flex; gap: 4px; } .days i { flex: 1; height: 8px; border-radius: 4px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-press); } .days i.on { background: var(--text); box-shadow: none; } .tir { height: 8px; display: flex; gap: 2px; } .tir span { border-radius: 4px; min-width: 3px; } .tir .l { background: var(--bad); } .tir .m { background: var(--text); } .tir .h { background: var(--warn); }
+.head { display: flex; justify-content: space-between; gap: var(--sp-3); } .head b { font-weight: var(--fw-strong); }
+@media (max-width: 860px) { .main { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .ring { width: 208px; height: 208px; } .ring .num { font-size: 72px; } .word { margin-top: var(--sp-2); } .gl { height: 200px; } .under { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1 class="ui-sr">Glucose now</h1>
+  <div class="ui-alert" id="al" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title" id="al-t"></p><p id="al-p"></p></div></div>
+  <div class="main" id="main">
+    <div class="now-side"><div class="ring" id="ring"><span class="pt" id="pt"></span><span class="num" id="n"></span><button class="ui-btn ui-btn--ghost ui-btn--sm u" data-ui-menu="units"><span id="u"></span><i data-ui-icon="chevron-down sm"></i></button></div><div><p class="word" id="word"></p><p class="quiet" id="age"></p></div></div>
+    <div class="ch"><div class="bar"><span class="read ui-num" id="read"></span><span class="ui-segment" role="group" aria-label="Hours shown" id="hrs"><button aria-pressed="true" data-value="3">3 h</button><button aria-pressed="false" data-value="6">6 h</button><button aria-pressed="false" data-value="12">12 h</button><button aria-pressed="false" data-value="24">24 h</button></span></div>
+      <div class="gbox" id="box" tabindex="0" role="slider" aria-label="Look at an earlier reading" aria-valuemin="0" aria-valuemax="36" aria-valuenow="36"><svg class="gl" id="g" aria-hidden="true"></svg><span class="cur" id="cur" hidden></span></div></div>
+  </div>
+  <div class="under"><div><div class="head"><b>Sensor day <span id="sd"></span> of 10</b><span class="ui-muted" id="sl"></span></div><div class="days" id="days" aria-hidden="true"></div></div><div><div class="head"><b><span id="tir"></span> in target</b><span class="ui-muted">last 24 hours</span></div><div class="tir" id="tirb" aria-hidden="true"></div></div></div>
+</main>
+<p class="quiet foot">Example data, not medical advice. Time runs faster in this demo.</p>
+<div class="ui-menu" id="units" popover><button class="ui-menu__item" role="menuitemradio" aria-checked="true" data-u="mmol/L"><i data-ui-icon="check"></i><span>mmol/L</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-u="mg/dL"><i data-ui-icon="check"></i><span>mg/dL</span></button></div>
+<script>
+/* shared by the options of this type */
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const pad = (n) => String(n).padStart(2, '0');
+/* The clock starts at 10:42 am and is given in minutes since midnight */
+const T0 = 10 * 60 + 42;
+const clock = (min, sec) => { const m = Math.floor(((min % 1440) + 1440) % 1440), h = Math.floor(m / 60); return `${h % 12 || 12}:${pad(m % 60)}${sec === undefined ? '' : ':' + pad(sec)} ${h < 12 ? 'am' : 'pm'}`; };
+const setText = (el, t) => { if (el && el.textContent !== t) el.textContent = t; };
+/* Glucose: a reading every 5 minutes. at(minutes ago) gives mmol/L. Arrows: under 0.06 mmol/L a minute is steady, over 0.1 is quickly */
+const LOW = 4, HIGH = 10, hump = (x, m, s) => Math.exp(-((x - m) ** 2) / (2 * s * s));
+const day = (ago) => 6.3 + 3.1 * hump(ago, 150, 34) + 4.9 * hump(ago, 850, 50) + 3.2 * hump(ago, 1190, 55) - 1.7 * hump(ago, 470, 70) + .25 * Math.sin(ago / 23) + .12 * Math.sin(ago / 7);
+/* the last hour bends towards the reading of this state, with its own slope a minute */
+const series = (now, slope, upTo = 1440) => { const out = []; for (let ago = upTo; ago >= 0; ago -= 5) { const u = Math.max(0, 1 - ago / 100), k = u * u * (3 - 2 * u), line = now - slope * ago * (1 - ago / 260); out.push({ ago, v: Math.round((day(ago) * (1 - k) + line * k) * 10) / 10 }); } return out; };
+const words = (s) => Math.abs(s) < .06 ? 'Steady' : (s > 0 ? 'Rising' : 'Falling') + (Math.abs(s) > .1 ? ' quickly' : '');
+const angle = (s) => Math.abs(s) < .06 ? 0 : (s > 0 ? -1 : 1) * (Math.abs(s) > .1 ? 90 : 45);
+const arrow = (s, size = 24) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate(${angle(s)}deg);flex:none"><path d="M3 12h17M12.500 4.500 20 12l-7.500 7.500" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+let unit = 'mmol/L'; const show = (v) => unit === 'mmol/L' ? v.toFixed(1) : String(Math.round(v * 18));
+const kind = (v) => v < LOW ? 'low' : v > HIGH ? 'high' : '';
+/* Line chart: target band, line, times below. o: { minutes, ahead: [values, 5 minutes apart], w, h, axis } */
+function glucoseChart(svg, list, o) {
+  const w = o.w, h = o.h, ax = o.axis === false ? 0 : 1, L = ax * 30, B = ax * 22, R = ax ? 10 : 6, top = 6, lo = 2, hi = Math.max(12, ...list.map((p) => p.v + 1)), ahead = o.ahead || [], span = o.minutes + (o.ahead ? 30 : 0), x = (ago) => L + (w - L - R) * (o.minutes - ago) / span, y = (v) => top + (h - top - B) * (1 - (v - lo) / (hi - lo)), pts = list.filter((p) => p.ago <= o.minutes);
+  const d = (a) => a.map((p, i) => (i ? 'L' : 'M') + x(p.ago).toFixed(1) + ' ' + y(p.v).toFixed(1)).join('');
+  let s = `<rect class="band" x="${L}" y="${y(HIGH)}" width="${w - L - R}" height="${y(LOW) - y(HIGH)}"/>`;
+  if (ax) { s += [LOW, HIGH].map((v) => `<text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${unit === 'mmol/L' ? v : v * 18}</text>`).join(''); const every = o.minutes / (w < 420 ? 3 : 4); for (let a = o.minutes; a >= 0; a -= every) s += `<text x="${x(a)}" y="${h - 4}" text-anchor="${a === o.minutes ? 'start' : a === 0 && !o.ahead ? 'end' : 'middle'}">${a === 0 ? 'Now' : clock(T0 + (o.shift || 0) - a).replace(':00', '')}</text>`; }
+  s += `<path class="ln" d="${d(pts)}"/>`;
+  /* out of the target the line changes colour */
+  for (const k of ['low', 'high']) { let run = []; const flush = () => { if (run.length > 1) s += `<path class="ln is-${k}" d="${d(run)}"/>`; run = []; }; for (const p of pts) kind(p.v) === k ? run.push(p) : flush(); flush(); }
+  const end = pts[pts.length - 1]; if (ahead.length && end) s += `<path class="ln is-ahead" d="${d([end, ...ahead.map((v, i) => ({ ago: -(i + 1) * 5, v }))])}"/>`;
+  if (end && !o.old) s += `<circle class="now is-${kind(end.v)}" cx="${x(end.ago)}" cy="${y(end.v)}" r="${ax ? 5 : 4}"/>`;
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`); svg.innerHTML = s; return { x, y, pts, ago: (px) => o.minutes - (px - L) / (w - L - R) * span };
+}
+
+/* this option */
+const START = { default: [7.4, .08], low: [3.6, -.07], high: [13.2, .12], 'signal-lost': [6.8, .02], 'new-sensor': [0, 0] };
+let list, slope, age, shift, hours = 3, pick = null, map, scene;
+function start(s) { scene = START[s] ? s : 'default'; const [v, m] = START[scene]; slope = m; shift = 0; age = scene === 'signal-lost' ? 25 : 2; pick = null; list = scene === 'new-sensor' ? [] : series(v, m).map((p) => ({ ...p, ago: p.ago + age })); draw(); }
+function draw() {
+  const p = list[list.length - 1], lost = age > 10, wait = scene === 'new-sensor' && !p, k = p && !lost ? kind(p.v) : '';
+  $('main').className = 'main' + (wait || lost ? ' is-none' : k ? ' is-' + k : ''); setText($('n'), wait || lost ? '--' : show(p.v)); setText($('u'), unit); $('pt').style.transform = `rotate(${angle(slope)}deg)`;
+  setText($('word'), wait ? 'New sensor is starting' : lost ? 'No signal' : k === 'low' ? `Low, ${words(slope).toLowerCase()}` : k === 'high' ? `High, ${words(slope).toLowerCase()}` : words(slope));
+  setText($('age'), wait ? `First reading at ${clock(T0 + 24)}` : lost ? `Last reading ${show(p.v)}, ${age} minutes ago` : age < 1 ? 'Just now' : `${age} minute${age === 1 ? '' : 's'} ago`);
+  const a = $('al'), msg = k === 'low' ? ['bad', 'Take something sugary now', 'A small glass of fruit juice, for example. Look again in 10 to 15 minutes.'] : lost ? ['warn', 'Keep the phone near the sensor', 'Readings from the gap are filled in when the signal is back. Feeling unwell? Test with a finger prick.'] : null;
+  a.hidden = !msg; if (msg) { a.className = 'ui-alert ui-alert--' + msg[0]; setText($('al-t'), msg[1]); setText($('al-p'), msg[2]); }
+  const w = Math.max(280, Math.round($('box').clientWidth)), h = $('g').clientHeight || 260; map = glucoseChart($('g'), list, { minutes: hours * 60, w, h, shift, old: lost });
+  const at = pick === null ? null : map.pts[Math.min(pick, map.pts.length - 1)]; $('cur').hidden = !at; if (at) $('cur').style.left = map.x(at.ago) + 'px';
+  setText($('read'), at ? `${clock(T0 + shift - at.ago)}  ${show(at.v)}${kind(at.v) ? ', ' + kind(at.v) : ''}` : wait ? 'The graph starts with the first reading' : `Target ${show(LOW)} to ${show(HIGH)}`);
+  const b = $('box'); b.setAttribute('aria-valuemax', Math.max(0, map.pts.length - 1)); b.setAttribute('aria-valuenow', pick === null ? Math.max(0, map.pts.length - 1) : pick); b.setAttribute('aria-valuetext', $('read').textContent);
+  const sd = scene === 'new-sensor' ? 1 : 6; setText($('sd'), String(sd)); setText($('sl'), scene === 'new-sensor' ? 'change on 7 January' : 'change on 2 January'); if ($('days').children.length !== 10 || $('days').dataset.n !== String(sd)) { $('days').dataset.n = sd; $('days').innerHTML = Array.from({ length: 10 }, (_, i) => `<i${i < sd ? ' class="on"' : ''}></i>`).join(''); }
+  const all = scene === 'new-sensor' ? series(6.4, 0) : list, n = all.length, l = all.filter((q) => q.v < LOW).length, hi = all.filter((q) => q.v > HIGH).length; setText($('tir'), Math.round((n - l - hi) / n * 100) + ' %'); $('tirb').innerHTML = (l ? `<span class="l" style="flex:${l}"></span>` : '') + `<span class="m" style="flex:${n - l - hi}"></span>` + (hi ? `<span class="h" style="flex:${hi}"></span>` : '');
+}
+$('hrs').addEventListener('ui:change', (e) => { hours = +e.detail.value; pick = null; draw(); });
+$('units').onclick = (e) => { const b = e.target.closest('[data-u]'); if (!b) return; unit = b.dataset.u; draw(); };
+const box = $('box'), near = (e) => { if (!map.pts.length) return; const ago = map.ago(e.clientX - box.getBoundingClientRect().left); let best = 0; map.pts.forEach((p, i) => { if (Math.abs(p.ago - ago) < Math.abs(map.pts[best].ago - ago)) best = i; }); if (best !== pick) { pick = best; draw(); } };
+box.onpointermove = near; box.onpointerdown = near; box.onpointerleave = (e) => { if (e.pointerType === 'mouse') { pick = null; draw(); } };
+box.onkeydown = (e) => { const n = map.pts.length - 1, step = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1, PageDown: -6, PageUp: 6 }[e.key]; if (n < 0) return; if (step) pick = Math.max(0, Math.min(n, (pick === null ? n : pick) + step)); else if (e.key === 'Home') pick = 0; else if (e.key === 'End' || e.key === 'Escape') pick = null; else return; e.preventDefault(); draw(); };
+box.onblur = () => { pick = null; draw(); };
+setInterval(() => { if (hf.paused || !list.length) return; age++; shift++; list.forEach((p) => p.ago++);
+  if (scene !== 'signal-lost' && age >= 5) { const v = Math.max(3, Math.min(14.5, list[list.length - 1].v + slope * 5)); if (scene === 'default') slope *= .7; else if (scene === 'low') slope = Math.min(.09, slope + .05); else slope *= .6; list.push({ ago: 0, v: Math.round(v * 10) / 10 }); age = 0; }
+  draw(); }, 10000);
+new ResizeObserver(() => draw()).observe($('box'));
+document.addEventListener('ui:state', () => start(ui.state)); start(ui.state);
+</script>
+</body>
+</html>

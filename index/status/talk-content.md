@@ -570,7 +570,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Neighbourhood alert or request `neighbourhood-post` | flow | 23 | mapped |  | 0 of 2 | Ask or warn people who live close by |
 | Rehearse timings `rehearse-slide-timings` | flow | 23 | mapped |  | 0 of 0 | Run through the talk while the time for each slide is recorded |
 | Sleep timer `sleep-timer` | component | 23 | built | `music-podcast-players` | 1 of 1 | Stop playing after a while or at the end of a part |
-| Speaking practice `speaking-practice` | component | 23 | mapped |  | 0 of 3 | Say it and see how close it was |
+| Speaking practice `speaking-practice` | component | 23 | built | `vocabulary-and-pronunciation` | 4 of 4 | Say it and see how close it was |
 | Translation quality checks `translation-checks` | component | 23 | mapped |  | 0 of 3 | Flags lost placeholders, wrong marks and odd lengths, each can be waived |
 | Push-to-talk channel `walkie-talkie` | screen | 23 | built | `voice-rooms` | 1 of 4 | Hold to speak to a group, release to listen |
 | Word cloud of answers `word-cloud-answers` | component | 23 | mapped |  | 0 of 0 | Collect one word from everyone and show them together |
@@ -606,7 +606,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Take over a colleague's draft `take-over-a-colleagues-draft` | flow | 22 | mapped |  | 0 of 2 | Find what others left unfinished, complete and send it, while the first writer stays the author |
 | Textbook chapter `textbook-page` | layout | 22 | reviewed | `lesson-pages` | 1 of 1 | Text, figures, boxes and tasks of a chapter |
 | Translation state of a text `translation-state-of-a-text` | element | 22 | mapped |  | 0 of 3 | Shows if one text is empty, needs a look, is translated or approved |
-| Word list with strength `vocabulary-list` | screen | 22 | mapped |  | 0 of 2 | Words you learned and which are fading |
+| Word list with strength `vocabulary-list` | screen | 22 | built | `vocabulary-and-pronunciation` | 2 of 2 | Words you learned and which are fading |
 | Worksheet maker `worksheet-maker` | screen | 22 | mapped |  | 0 of 3 | Choose kind, level and number of tasks and get a sheet with answers to print |
 | Call for contributions `write-for-us` | page | 22 | mapped |  | 0 of 0 | What to send and how it is judged |
 | Writing prompt `writing-prompt` | component | 22 | built | `journals` | 1 of 3 | An idea that helps to start writing |

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machine state timeline</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p { margin: 0; }
+h1.ui-title { font-size: var(--fs-24); line-height: 32px; }
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+.page { max-width: 1240px; margin-inline: auto; gap: var(--sp-5); }
+.head { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; justify-content: space-between; }
+.chart { display: grid; gap: 6px; }
+.r { display: grid; grid-template-columns: 128px minmax(0, 1fr) 48px; gap: var(--sp-4); align-items: center; }
+.r .n { font-weight: var(--fw-medium); } .r .pc { text-align: right; font-variant-numeric: tabular-nums; }
+.track { position: relative; height: 36px; background: var(--surface-2); border-radius: 4px; }
+.seg { position: absolute; inset-block: 0; padding: 0; border: 0; border-radius: 2px; background: color-mix(in oklab, var(--good) 34%, var(--surface)); cursor: pointer; font: inherit; font-size: var(--fs-13); font-weight: var(--fw-strong); display: grid; place-items: center; overflow: hidden; }
+.seg::after { content: ''; position: absolute; inset: 0; box-shadow: inset -1px 0 0 var(--surface); }
+.seg:hover, .seg[aria-expanded=true] { filter: brightness(.92); z-index: 1; } .seg:focus-visible { z-index: 2; overflow: visible; outline: 2px solid var(--text); outline-offset: 2px; }
+.stop { background: var(--bad); color: var(--surface); } .wait { background: var(--warn); color: var(--surface); } .setup { background: color-mix(in oklab, var(--info) 55%, var(--surface)); } .none { background: repeating-linear-gradient(135deg, var(--line-press) 0 3px, var(--surface) 3px 8px); }
+.hours { position: relative; height: 20px; font-size: var(--fs-12); color: var(--text-muted); font-variant-numeric: tabular-nums; } .hours span { position: absolute; transform: translateX(-50%); white-space: nowrap; } .hours span:first-child { transform: none; } .hours .now { color: var(--text); font-weight: var(--fw-strong); }
+.key { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); margin: 0; padding: 0; list-style: none; font-size: var(--fs-13); } .key li { display: flex; align-items: center; gap: 6px; } .key i { width: 14px; height: 14px; border-radius: 3px; background: color-mix(in oklab, var(--good) 34%, var(--surface)); } .key i.stop { background: var(--bad); } .key i.wait { background: var(--warn); } .key i.setup { background: color-mix(in oklab, var(--info) 55%, var(--surface)); } .key i.none { background: repeating-linear-gradient(135deg, var(--line-press) 0 3px, var(--surface) 3px 8px); }
+.ask { list-style: none; margin: var(--sp-3) 0 0; padding: 0; border-top: 1px solid var(--line); max-width: 760px; } .ask li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: var(--sp-4); align-items: center; padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); } .ask b { font-variant-numeric: tabular-nums; }
+.why { display: grid; gap: var(--sp-2); width: 268px; max-width: 100%; } .why .rs { display: grid; gap: 2px; } .why .rs .ui-btn { justify-content: flex-start; } h2 { font-size: var(--fs-16); line-height: 24px; }
+@media (max-width: 640px) { .r { grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--sp-3); } .r .track, .r .hours { grid-column: 1 / -1; grid-row: 2; } .r .pc { grid-row: 1; grid-column: 2; } .track { height: 44px; } .chart { gap: var(--sp-3); } .ask li { gap: var(--sp-3); } .why { width: 100%; } .hours .half { display: none; } }
+</style>
+</head>
+<body>
+<main class="ui-page page"><div class="head"><h1 class="ui-title" id="h" tabindex="-1">Machines this shift</h1><span class="ui-segment" role="group" aria-label="Shift" id="shift"><button aria-pressed="true" data-value="now">This shift</button><button aria-pressed="false" data-value="before">Last shift</button></span></div>
+<div class="chart" id="chart"></div>
+<ul class="key" aria-label="Colours"><li><i></i>Running</li><li><i class="stop"></i>Stopped</li><li><i class="wait"></i>Waiting</li><li><i class="setup"></i>Changeover</li><li><i class="none"></i>No signal</li></ul>
+<section id="need"></section></main>
+<div class="ui-popover ui-popover--sheet" id="pop" popover><div class="why" id="why"></div></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date;
+/* Minutes since the shift began at 6:00 am. Now is 10:42 am. */
+const N = { run: 'Running', stop: 'Stopped', wait: 'Waiting', setup: 'Changeover', none: 'No signal' }, WHY = ['Jam', 'No material', 'Cleaning', 'Adjustment', 'Broken part', 'Break'];
+const P = (n, t) => ({ n, segs: t.split(',').map(x => { const [l, s, w] = x.split(':'); return { l: +l, s, w: w || '' }; }) });
+const DAY = { now: { end: 282, len: 480, from: 360, rows: [P('Filler 1', '68:run,9:stop:Cleaning,205:run'), P('Capper 1', '110:run,14:stop,158:run'), P('Labeller 1', '52:run,16:wait:No material,202:run,12:wait:No material'), P('Filler 2', '130:run,34:setup:Changing to 500 ml,56:run,6:stop:Adjustment,56:run'), P('Labeller 2', '140:run,22:stop:Broken part,102:run,18:setup:Changing to 500 ml'), P('Case packer 1', '74:run,5:stop:Jam,62:run,8:stop,133:run'), P('Case packer 2', '45:run,11:stop:Jam,96:run,19:stop:Jam,87:run,24:stop'), P('Palletiser', '181:run,30:setup:Changing pallet size,65:run,6:stop:Adjustment'), P('Conveyor 3', '235:run,47:none')] },
+ before: { end: 480, len: 480, from: 1320, rows: [P('Filler 1', '220:run,30:stop:Break,230:run'), P('Capper 1', '220:run,30:stop:Break,230:run'), P('Labeller 1', '90:run,12:stop:Jam,118:run,30:stop:Break,230:run'), P('Filler 2', '300:run,45:stop:Cleaning,135:run'), P('Labeller 2', '300:run,45:stop:Cleaning,135:run'), P('Case packer 1', '480:run'), P('Case packer 2', '150:run,17:stop:Jam,133:run,21:stop:Jam,159:run'), P('Palletiser', '400:run,80:wait:No material'), P('Conveyor 3', '480:run')] } };
+let which = 'now', cur; const day = () => DAY[which], clock = t => { t %= 1440; return `${(Math.floor(t / 60) + 11) % 12 + 1}:${String(t % 60).padStart(2, '0')} ${t < 720 ? 'am' : 'pm'}`; }, span = n => n < 60 ? `${n} min` : `${Math.floor(n / 60)} h${n % 60 ? ' ' + n % 60 + ' min' : ''}`;
+const start = (r, i) => r.segs.slice(0, i).reduce((a, x) => a + x.l, 0), open = () => day().rows.flatMap((r, ri) => r.segs.map((x, i) => ({ r, ri, x, i })).filter(o => o.x.s === 'stop' && !o.x.w)).sort((a, b) => b.x.l - a.x.l);
+function draw() { const d = day();
+  $('#chart').innerHTML = d.rows.map((r, ri) => { const up = Math.round(r.segs.filter(x => x.s === 'run').reduce((a, x) => a + x.l, 0) / d.end * 100); let at = 0; return `<div class="r"><span class="n">${r.n}</span><div class="track" role="group" aria-label="${r.n}, running ${up}%">${r.segs.map((x, i) => { const s = at; at += x.l; return `<button class="seg ${x.s}" data-r="${ri}" data-i="${i}" tabindex="${i === r.segs.length - 1 ? 0 : -1}" style="left:${s / d.len * 100}%;width:${x.l / d.len * 100}%" aria-label="${N[x.s]}, ${clock(d.from + s)}, ${span(x.l)}${x.w ? ', ' + x.w : x.s === 'stop' ? ', no reason yet' : ''}">${x.s === 'stop' && !x.w ? '?' : ''}</button>`; }).join('')}</div><span class="pc">${up}%</span></div>`; }).join('') + `<div class="r"><span class="n"></span><div class="hours">${[0, 2, 4, 6, 8].filter(h => which === 'before' ? h < 8 : h !== 4).map(h => `<span style="left:${h / 8 * 100}%${h === 8 ? ';transform:translateX(-100%)' : ''}">${clock(d.from + h * 60).replace(':00', '')}</span>`).join('')}${which === 'now' ? `<span class="now" style="left:${d.end / d.len * 100}%">Now, 10:42</span>` : ''}</div><span class="pc"></span></div>`;
+  const o = open(); $('#need').innerHTML = `<h2>${o.length ? `${o.length} ${o.length === 1 ? 'stop needs' : 'stops need'} a reason` : 'Every stop has a reason'}</h2>${o.length ? `<ul class="ask">${o.map(({ r, ri, x, i }) => `<li><span class="ui-two"><span>${r.n}</span><small>${clock(d.from + start(r, i))}${start(r, i) + x.l === d.end && which === 'now' ? ', still stopped' : ''}</small></span><b>${span(x.l)}</b><button class="ui-btn" data-r="${ri}" data-i="${i}">Give reason</button></li>`).join('')}</ul>` : ''}`; }
+function pop(b) { const r = day().rows[b.dataset.r], i = +b.dataset.i, x = r.segs[i], s = start(r, i), can = x.s === 'stop' || x.s === 'wait'; cur = { r, x, ri: b.dataset.r, i }; $('#pop').setAttribute('aria-label', `${r.n}, ${N[x.s]}`);
+  $('#why').innerHTML = `<div><b>${r.n}: ${N[x.s].toLowerCase()} ${span(x.l)}</b><p class="ui-small ui-muted">${clock(day().from + s)} to ${s + x.l === day().end && which === 'now' ? 'now' : clock(day().from + s + x.l)}${x.w && !can ? `<br>${x.w}` : ''}</p></div>${can ? `<div class="rs" role="group" aria-label="Reason">${WHY.map(w => `<button class="ui-btn ui-btn--ghost" aria-pressed="${w === x.w}" data-w="${w}">${ui.icon(w === x.w ? 'check' : 'circle', 'sm')}${w}</button>`).join('')}</div>` : ''}`;
+  ui.show($('#pop'), b); }
+document.addEventListener('click', e => { let b = e.target.closest('.seg, #need [data-r]'); if (b?.matches('.seg.run') && e.detail) b = near(b, e.clientX); if (b) pop(b); });
+/* A thin stop is easy to miss: a press on running time within 14 px of it means the stop. */
+const near = (b, x) => $$('.seg:not(.run)', b.parentElement).map(s => { const r = s.getBoundingClientRect(); return [Math.max(r.left - x, x - r.right, 0), s]; }).filter(d => d[0] <= 14).sort((a, c) => a[0] - c[0])[0]?.[1] || b;
+$('#pop').addEventListener('click', e => { const b = e.target.closest('[data-w]'); if (!b) return; const { x, r, ri, i } = cur, was = x.w; x.w = b.dataset.w; ui.hide($('#pop')); draw(); ($('#need [data-r]') || $(`.seg[data-r="${ri}"][data-i="${i}"]`)).focus(); ui.settle($('#need')); ui.toast(`${r.n}: ${x.w}`, { action: 'Undo', onAction() { x.w = was; draw(); } }); });
+$('#chart').addEventListener('keydown', e => { const b = e.target.closest('.seg'); if (!b) return; const r = +b.dataset.r, i = +b.dataset.i, go = (r, i) => $(`.seg[data-r="${r}"][data-i="${i}"]`); let t; if (e.key === 'ArrowLeft') t = go(r, i - 1); if (e.key === 'ArrowRight') t = go(r, i + 1); if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { const x = b.getBoundingClientRect().left + 1, d = e.key === 'ArrowUp' ? -1 : 1; t = $$(`.seg[data-r="${r + d}"]`).find(s => s.getBoundingClientRect().right > x); } if (/^Arrow/.test(e.key)) e.preventDefault(); if (t) { $$(`.seg[data-r="${t.dataset.r}"]`).forEach(s => s.tabIndex = -1); t.tabIndex = 0; t.focus(); } });
+$('#shift').addEventListener('ui:change', e => { which = e.detail.value; $('#h').textContent = which === 'now' ? 'Machines this shift' : 'Machines last shift'; draw(); });
+document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'all-explained') open().forEach(o => o.x.w = 'Jam'); if (s === 'last-shift') { which = 'before'; $('#h').textContent = 'Machines last shift'; $$('#shift button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === which)); } draw(); if (s === 'choosing-a-reason') addEventListener('load', () => setTimeout(() => pop($('#need [data-r]')), 60)); });
+</script>
+</body>
+</html>

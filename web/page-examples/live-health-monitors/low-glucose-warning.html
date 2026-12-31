@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Low glucose warning</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* the same in every option of this type */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-6); display: grid; gap: var(--sp-4); }
+.wrap > * { min-width: 0; }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); }
+.top > :first-child { flex: 1 1 220px; min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.foot { text-align: center; padding: 0 var(--sp-4) var(--sp-6); }
+.num { font-variant-numeric: tabular-nums; font-weight: var(--fw-strong); letter-spacing: -.03em; line-height: 1; }
+canvas { display: block; width: 100%; height: 100%; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-4); } }
+.band { fill: var(--surface-2); } .ln { fill: none; stroke: var(--text); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; } .ln.is-low, .now.is-low { stroke: var(--bad); } .ln.is-high, .now.is-high { stroke: var(--warn); } .ln.is-ahead { stroke-dasharray: 2 7; } .now { fill: var(--surface); stroke: var(--text); stroke-width: 3; } .gl text { font-size: 12px; fill: var(--text-muted); font-variant-numeric: tabular-nums; } .gl { display: block; width: 100%; }
+
+/* this option */
+.wrap { max-width: 640px; gap: var(--sp-5); padding-top: var(--sp-8); }
+.hd { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-2) var(--sp-5); align-items: center; padding: var(--sp-5); border-radius: var(--r-lg); background: var(--surface-2); }
+.hd h1 { margin: 0; font-size: 28px; line-height: 34px; letter-spacing: -.02em; text-wrap: balance; } .hd p { margin: var(--sp-1) 0 0; }
+.hd .v { display: flex; align-items: center; gap: var(--sp-2); } .hd .num { font-size: 60px; }
+.is-soon .hd { background: color-mix(in oklab, var(--warn) 16%, var(--surface)); } .is-low .hd { background: var(--bad); color: var(--surface); }
+.gl { height: 170px; } .todo { margin: 0; font-size: var(--fs-16); line-height: 24px; } .acts { display: grid; gap: var(--sp-3); }
+.when { display: flex; align-items: baseline; gap: var(--sp-3); margin: 0; } .when .num { font-size: 40px; }
+@media (max-width: 640px) { .wrap { padding-top: var(--sp-4); } .hd { padding: var(--sp-4); } .hd h1 { font-size: 24px; line-height: 30px; } .hd .num { font-size: 48px; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="w">
+  <div class="hd"><div><h1 id="h" tabindex="-1"></h1><p id="sub"></p></div><span class="v"><span class="num" id="n"></span><span id="arr"></span></span></div>
+  <svg class="gl" id="g" role="img"></svg>
+  <div id="what"></div>
+  <div class="acts" id="acts"></div>
+</main>
+<p class="quiet foot">Example data, not medical advice. Time runs faster in this demo.</p>
+<script>
+/* shared by the options of this type */
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const pad = (n) => String(n).padStart(2, '0');
+/* The clock starts at 10:42 am and is given in minutes since midnight */
+const T0 = 10 * 60 + 42;
+const clock = (min, sec) => { const m = Math.floor(((min % 1440) + 1440) % 1440), h = Math.floor(m / 60); return `${h % 12 || 12}:${pad(m % 60)}${sec === undefined ? '' : ':' + pad(sec)} ${h < 12 ? 'am' : 'pm'}`; };
+const setText = (el, t) => { if (el && el.textContent !== t) el.textContent = t; };
+/* Glucose: a reading every 5 minutes. at(minutes ago) gives mmol/L. Arrows: under 0.06 mmol/L a minute is steady, over 0.1 is quickly */
+const LOW = 4, HIGH = 10, hump = (x, m, s) => Math.exp(-((x - m) ** 2) / (2 * s * s));
+const day = (ago) => 6.3 + 3.1 * hump(ago, 150, 34) + 4.9 * hump(ago, 850, 50) + 3.2 * hump(ago, 1190, 55) - 1.7 * hump(ago, 470, 70) + .25 * Math.sin(ago / 23) + .12 * Math.sin(ago / 7);
+/* the last hour bends towards the reading of this state, with its own slope a minute */
+const series = (now, slope, upTo = 1440) => { const out = []; for (let ago = upTo; ago >= 0; ago -= 5) { const u = Math.max(0, 1 - ago / 100), k = u * u * (3 - 2 * u), line = now - slope * ago * (1 - ago / 260); out.push({ ago, v: Math.round((day(ago) * (1 - k) + line * k) * 10) / 10 }); } return out; };
+const words = (s) => Math.abs(s) < .06 ? 'Steady' : (s > 0 ? 'Rising' : 'Falling') + (Math.abs(s) > .1 ? ' quickly' : '');
+const angle = (s) => Math.abs(s) < .06 ? 0 : (s > 0 ? -1 : 1) * (Math.abs(s) > .1 ? 90 : 45);
+const arrow = (s, size = 24) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate(${angle(s)}deg);flex:none"><path d="M3 12h17M12.500 4.500 20 12l-7.500 7.500" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+let unit = 'mmol/L'; const show = (v) => unit === 'mmol/L' ? v.toFixed(1) : String(Math.round(v * 18));
+const kind = (v) => v < LOW ? 'low' : v > HIGH ? 'high' : '';
+/* Line chart: target band, line, times below. o: { minutes, ahead: [values, 5 minutes apart], w, h, axis } */
+function glucoseChart(svg, list, o) {
+  const w = o.w, h = o.h, ax = o.axis === false ? 0 : 1, L = ax * 30, B = ax * 22, R = ax ? 10 : 6, top = 6, lo = 2, hi = Math.max(12, ...list.map((p) => p.v + 1)), ahead = o.ahead || [], span = o.minutes + (o.ahead ? 30 : 0), x = (ago) => L + (w - L - R) * (o.minutes - ago) / span, y = (v) => top + (h - top - B) * (1 - (v - lo) / (hi - lo)), pts = list.filter((p) => p.ago <= o.minutes);
+  const d = (a) => a.map((p, i) => (i ? 'L' : 'M') + x(p.ago).toFixed(1) + ' ' + y(p.v).toFixed(1)).join('');
+  let s = `<rect class="band" x="${L}" y="${y(HIGH)}" width="${w - L - R}" height="${y(LOW) - y(HIGH)}"/>`;
+  if (ax) { s += [LOW, HIGH].map((v) => `<text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${unit === 'mmol/L' ? v : v * 18}</text>`).join(''); const every = o.minutes / (w < 420 ? 3 : 4); for (let a = o.minutes; a >= 0; a -= every) s += `<text x="${x(a)}" y="${h - 4}" text-anchor="${a === o.minutes ? 'start' : a === 0 && !o.ahead ? 'end' : 'middle'}">${a === 0 ? 'Now' : clock(T0 + (o.shift || 0) - a).replace(':00', '')}</text>`; }
+  s += `<path class="ln" d="${d(pts)}"/>`;
+  /* out of the target the line changes colour */
+  for (const k of ['low', 'high']) { let run = []; const flush = () => { if (run.length > 1) s += `<path class="ln is-${k}" d="${d(run)}"/>`; run = []; }; for (const p of pts) kind(p.v) === k ? run.push(p) : flush(); flush(); }
+  const end = pts[pts.length - 1]; if (ahead.length && end) s += `<path class="ln is-ahead" d="${d([end, ...ahead.map((v, i) => ({ ago: -(i + 1) * 5, v }))])}"/>`;
+  if (end && !o.old) s += `<circle class="now is-${kind(end.v)}" cx="${x(end.ago)}" cy="${y(end.v)}" r="${ax ? 5 : 4}"/>`;
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`); svg.innerHTML = s; return { x, y, pts, ago: (px) => o.minutes - (px - L) / (w - L - R) * span };
+}
+
+/* this option */
+/* scene: soon, low, waiting, still-low, better, off (nothing to warn about), called */
+const VIEW = {
+  soon: { v: 5.2, s: -.09, ahead: [4.7, 4.3, 3.9, 3.6, 3.4, 3.2] }, low: { v: 3.7, s: -.08, ahead: [3.4, 3.2, 3.1, 3, 3, 3] }, waiting: { v: 3.7, s: -.03 },
+  'still-low': { v: 3.6, s: .01 }, better: { v: 4.9, s: .08 }, called: { v: 3.2, s: -.07 } };
+let scene, wait = 0, quiet = 0, shift = 0, from = 'low', timer = 0;
+const btn = (id, text, main) => `<button class="ui-btn ui-btn--xl ui-btn--block${main ? ' ui-btn--primary' : ''}" id="${id}">${text}</button>`;
+function go(s, focus) {
+  scene = s; const d = VIEW[s]; if (s === 'waiting' && from === 'soon') Object.assign(d, { v: 4.8, s: -.05 });
+  $('w').className = 'wrap' + (s === 'soon' ? ' is-soon' : ['low', 'still-low', 'called'].includes(s) ? ' is-low' : '');
+  $('h').textContent = { soon: 'Low in about 15 minutes', low: 'Your glucose is low', waiting: 'Good. Now wait.', 'still-low': 'Still low', better: 'You are out of the low', called: 'We sent Priya a message' }[s];
+  $('sub').textContent = { soon: 'Falling since 10:10 am', low: `Under ${LOW} since ${clock(T0 + shift - 4)}`, waiting: `Something sugary at ${clock(T0 + shift)}`, 'still-low': '15 minutes after something sugary', better: `Over ${LOW} again since ${clock(T0 + shift - 3)}`, called: `Low for 20 minutes, and no answer here` }[s];
+  $('n').textContent = d.v.toFixed(1); $('arr').innerHTML = arrow(d.s, 36); $('arr').firstChild.setAttribute('role', 'img'); $('arr').firstChild.removeAttribute('aria-hidden'); $('arr').firstChild.setAttribute('aria-label', words(d.s));
+  $('what').innerHTML = { soon: '<p class="todo"><b>Take something sugary</b>, such as a small glass of fruit juice.</p>', low: '<p class="todo"><b>Take something sugary now</b>: a small glass of fruit juice, or 5 glucose tablets.</p>', waiting: '<p class="when"><span class="num" id="left"></span><span>until we look again</span></p>', 'still-low': '<p class="todo"><b>Take something sugary once more.</b> We look again after 10 minutes.</p>', better: '<p class="todo"><b>Now eat something that lasts</b>: a sandwich, biscuits, or your next meal if it is due.</p>', called: '<p class="todo"><b>Take something sugary now.</b> Priya Raghunathan got your reading and where you are at ' + clock(T0 + shift) + '.</p>' }[s];
+  $('acts').innerHTML = { soon: btn('ate', 'I am having something', 1) + btn('later', 'Remind me in 10 minutes'), low: btn('ate', 'I am having something', 1) + btn('call', 'Call Priya for help'), waiting: btn('undo', 'I have not had anything yet'), 'still-low': btn('ate', 'I am having something', 1) + btn('call', 'Call Priya for help'), better: btn('done', 'Close', 1), called: btn('ate', 'I am having something', 1) + btn('ok', 'Tell Priya I am fine') }[s];
+  draw(); left(); if (focus) { $('h').focus(); ui.settle($('acts')); }
+}
+function draw() { const d = VIEW[scene]; if (!d) return; const svg = $('g'); glucoseChart(svg, series(d.v, d.s, 180), { minutes: 120, w: Math.max(280, svg.clientWidth), h: 170, ahead: d.ahead, shift }); svg.setAttribute('aria-label', `Last 2 hours, now ${d.v}${d.ahead ? ', and where it is heading' : ''}`); }
+const left = () => { if ($('left')) $('left').textContent = `${wait} min`; };
+$('acts').onclick = (e) => { const id = e.target.closest('button')?.id;
+  if (id === 'ate') { from = scene; wait = scene === 'still-low' ? 10 : 15; go('waiting', 1); }
+  if (id === 'undo') go(from === 'soon' ? 'soon' : 'low', 1);
+  if (id === 'later') { quiet = 10; rest(`Next warning at ${clock(T0 + shift + 10)}`, 'Sooner if you go under 4.'); }
+  if (id === 'call') ui.toast('Calling Priya Raghunathan. Say that you are low.', { action: 'Hang up', onAction() {}, ms: 10000 });
+  if (id === 'ok') { from = 'low'; ui.toast('Priya knows that you are fine'); go('low', 1); }
+  if (id === 'done') rest('No warning right now', 'We tell you 15 minutes before the next low.');
+  if (id === 'again') go('soon', 1); };
+function rest(h, p) { scene = 'off'; $('w').className = 'wrap'; $('h').textContent = h; $('sub').textContent = p; $('what').innerHTML = ''; $('acts').innerHTML = btn('again', 'See the warning again'); $('h').focus(); }
+setInterval(() => { if (hf.paused) return; shift++;
+  if (scene === 'waiting' && --wait <= 0) go(from === 'still-low' || from === 'soon' ? 'better' : 'still-low', 1); else left();
+  if (scene === 'off' && quiet && --quiet === 0) go('low', 1); }, 2000);
+new ResizeObserver(draw).observe($('g'));
+document.addEventListener('ui:state', () => start(ui.state));
+function start(s) { shift = 0; quiet = 0; wait = 12; from = 'low'; go({ default: 'soon', 'low-now': 'low', 'no-answer': 'called' }[s] || (VIEW[s] ? s : 'soon')); }
+start(ui.state);
+</script>
+</body>
+</html>

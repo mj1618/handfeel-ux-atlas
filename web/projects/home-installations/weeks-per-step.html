@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<title>Weeks per step and who we wait for</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset { margin: 0; } ul, ol, fieldset { padding: 0; list-style: none; border: 0; min-width: 0; } p { text-wrap: pretty; } h1 { text-wrap: balance; } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  .site { border-bottom: 1px solid var(--line); } .site > div { max-width: 1104px; margin-inline: auto; padding: 0 var(--sp-8); min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); } .site b { font-size: var(--fs-16); font-weight: var(--fw-strong); } .site a { color: var(--text); text-decoration: none; padding-block: 12px; white-space: nowrap; } .site a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .wrap { max-width: 1104px; margin-inline: auto; padding: var(--sp-8); } .cols { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--sp-8) 56px; align-items: start; }
+  h1 { font-size: 34px; line-height: 40px; letter-spacing: -.02em; font-weight: var(--fw-strong); } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .lead { margin-top: var(--sp-2); font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); } .muted { color: var(--text-muted); } .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .fine { margin-top: var(--sp-10); font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .sec { margin-top: var(--sp-10); } .sec > h2 { margin-bottom: var(--sp-3); }
+  @media (max-width: 860px) { .site > div { padding: 0 var(--sp-4); } .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-10); } .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } h1 { font-size: 27px; line-height: 33px; } .lead { font-size: var(--fs-14); line-height: 21px; } .sec { margin-top: var(--sp-8); } }
+  .plan { margin-top: var(--sp-8); --name: 250px; position: relative; } .scale { position: relative; height: 24px; margin-left: var(--name); font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .scale span { position: absolute; white-space: nowrap; } .scale .t { color: var(--accent); font-weight: var(--fw-strong); transform: translateX(-50%); background: var(--surface); padding: 0 6px; z-index: 1; }
+  .rows > li { border-top: 1px solid var(--line); } .rows > li:last-child { border-bottom: 1px solid var(--line); } .rows .go { display: grid; grid-template-columns: var(--name) minmax(0, 1fr); align-items: center; width: 100%; min-height: 60px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .rows .go:hover { background: var(--wash-1); } .rows b { display: block; font-size: var(--fs-14); font-weight: var(--fw-medium); } .rows small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .is-now b { font-weight: var(--fw-strong); } .is-late small { color: var(--bad); font-weight: var(--fw-medium); }
+  .lane { position: relative; height: 60px; } .lane i { position: absolute; top: 20px; height: 20px; min-width: 8px; border-radius: 4px; } .lane .sure { background: color-mix(in oklab, var(--text) 26%, var(--surface)); } .is-now .lane .sure { background: var(--accent); } .is-next .lane .sure { background: color-mix(in oklab, var(--accent) 34%, var(--surface)); } .lane .may { border-radius: 0 4px 4px 0; background: repeating-linear-gradient(115deg, color-mix(in oklab, var(--accent) 40%, var(--surface)) 0 2px, transparent 2px 7px); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent) 45%, var(--surface)); } .lane .over { background: var(--bad); border-radius: 0 4px 4px 0; } .line { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--accent); }
+  .det { padding: var(--sp-1) 0 var(--sp-5) var(--name); display: grid; gap: var(--sp-3); justify-items: start; max-width: 860px; } .key { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); margin-top: var(--sp-3); font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .key span { display: inline-flex; align-items: center; gap: var(--sp-2); } .key i { width: 24px; height: 12px; border-radius: 3px; background: color-mix(in oklab, var(--accent) 34%, var(--surface)); } .key i + i, .key .m { background: repeating-linear-gradient(115deg, color-mix(in oklab, var(--accent) 40%, var(--surface)) 0 2px, transparent 2px 7px); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent) 45%, var(--surface)); }
+  .wait { margin-top: var(--sp-5); font-size: var(--fs-16); line-height: 24px; } .wait b { font-weight: var(--fw-strong); }
+  @media (max-width: 700px) { .plan { --name: 0px; margin-top: var(--sp-5); } .rows .go { grid-template-columns: minmax(0, 1fr); padding-top: var(--sp-3); } .lane { height: 38px; } .lane i { top: 9px; } .det { padding-bottom: var(--sp-4); } }
+</style>
+</head>
+<body>
+<header class="site"><div><b>Brightwell Solar</b><a class="num" href="tel:0355507130">(03) 5550 7130</a></div></header>
+<main class="wrap">
+  <h1 id="h"></h1><p class="lead" id="lead"></p><p class="wait" id="wait"></p>
+  <div class="plan"><div class="scale" id="scale" aria-hidden="true"></div><ol class="rows" id="rows"></ol><p class="key" id="key"><span><i></i>At least this long</span><span><i class="m"></i>Can take until here</span></p></div>
+  <p class="fine">Weeks as an example. Your council and network company have their own.</p>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date, TODAY = D.today();
+const few = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`, usd = (n) => `${n < 0 ? '−' : ''}$${Math.round(Math.abs(n)).toLocaleString('en-AU')}`, low = (t) => t[0].toLowerCase() + t.slice(1);
+const DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], dm = (d) => `${d.getDate()} ${D.MONTHS[d.getMonth()]}`, ddm = (d) => `${DAY[d.getDay()]} ${dm(d)}`, iso = D.fromIso;
+/* days each step takes, at least and at most; "sent" is when a step that runs now began */
+const late = ui.state === 'council-late', START = iso(late ? '2026-11-02' : '2026-11-23'), on = (n) => dm(D.addDays(START, n)), fitted = ui.state === 'fitted';
+const STEPS = [
+  { name: 'Survey', who: 'Brightwell Solar', from: 0, end: 8, note: `Malik Osei measured the roof and looked at the switchboard on ${on(8)}.` },
+  { name: 'Grid connection agreed', who: 'Network company', from: 14, end: 28, note: `Asked on ${on(14)}, agreed on ${on(28)}.` },
+  { name: 'Building permit', who: 'Council', from: 14, min: 21, max: 35, note: late ? `Sent on ${on(14)}. It usually takes 3 to 5 weeks. We rang on 23 December and were told: the first week of January.` : 'Sent on 7 December. It usually takes 3 to 5 weeks. After that we ring the council every second day.', remind: true },
+  { name: 'Fitting', who: 'Brightwell Solar', min: 7, max: 21, note: 'One day on your roof, at the first free date after the permit. We offer you three days.' },
+  { name: 'Inspection', who: 'Council', min: 7, max: 14, note: 'An inspector looks at the wiring. You only need to open the door.' },
+  { name: 'Permission to switch on', who: 'Network company', min: 14, max: 56, note: 'Usually 2 to 8 weeks after the inspection. We send the papers the same day, and nobody can make it faster. Leave the system off until it is there.' }];
+if (fitted) { Object.assign(STEPS[2], { end: 22, note: 'Arrived on 15 December.', remind: false }); Object.assign(STEPS[3], { end: 30, note: 'Fitted on 23 December.' }); }
+const now = Math.round((TODAY - START) / 864e5); let lo = 0, hi = 0, cur = -1, open = ui.state === 'step-open' ? 5 : -1;
+STEPS.forEach((s, i) => { if (s.end !== undefined) { if (i === 3) s.from = 23; lo = Math.max(lo, s.end); hi = Math.max(hi, s.end); return; } if (cur < 0) cur = i; s.a = s.from ?? lo; if (i === cur) { s.a = s.from ?? Math.min(now, lo); s.over = late ? now - (s.a + s.max) : 0; s.lo = Math.max(now, s.a + s.min); s.hi = late ? now + 11 : s.a + s.max; } else { s.lo = lo + s.min; s.hi = hi + s.max; s.a = lo; } lo = s.lo; hi = s.hi; });
+const from = Math.min(0, ...STEPS.map((s) => s.from ?? 0)), end = hi + 4, pc = (d) => (d - from) / (end - from) * 100, at = (d) => D.addDays(START, d), wk = (a, b) => `${Math.round(a / 7)} to ${Math.round(b / 7)} weeks`;
+const c = STEPS[cur];
+$('#h').textContent = `Switched on around ${dm(at(Math.round((lo + hi) / 2)))}`; $('#lead').textContent = `At the earliest ${dm(at(lo))}, at the latest ${dm(at(hi))}.${late ? ` That is ${c.hi - c.a - c.max} days later than planned.` : ''}`;
+$('#wait').innerHTML = `Now waiting for: <b>${c.who.replace('Council', 'the council').replace('Network', 'the network')}</b>${late ? `, <b style="color:var(--bad)">${few(c.over, 'day')} over the usual time</b>` : `, since ${dm(at(c.a))}`}`;
+let ticks = ''; for (let d = new Date(at(from).getFullYear(), at(from).getMonth() + 1, 1); (d - START) / 864e5 < end; d = D.addMonths(d, 1)) { const p = pc(Math.round((d - START) / 864e5)); if (Math.abs(p - pc(now)) > 9 && p < 92) ticks += `<span style="left:${p}%">${D.MONTHS[d.getMonth()].slice(0, 3)}</span>`; }
+$('#scale').innerHTML = `${ticks}<span class="t" style="left:${pc(now)}%">Today</span>`;
+const bar = (cls, a, b) => (b > a ? `<i class="${cls}" style="left:${pc(a)}%;width:${pc(b) - pc(a)}%"></i>` : '');
+$('#rows').innerHTML = STEPS.map((s, i) => { const done = s.end !== undefined, when = done ? `Done ${dm(at(s.end))}` : i === cur && late ? `${few(s.over, 'day')} late` : i === cur ? `By ${dm(at(s.hi))}` : wk(s.min, s.max);
+  return `<li class="${done ? 'is-done' : i === cur ? `is-now${late ? ' is-late' : ''}` : 'is-next'}"${i === cur ? ' aria-current="step"' : ''}><button class="go" aria-expanded="false" aria-controls="d${i}" data-i="${i}"><span><b>${s.name}</b><small>${s.who} · ${when}</small></span><span class="lane" aria-hidden="true">${done ? bar('sure', s.from, s.end) : i === cur && late ? bar('sure', s.a, s.a + s.max) + bar('over', s.a + s.max, now) + bar('may', now, s.hi) : bar('sure', s.a, s.lo) + bar('may', s.lo, s.hi)}<span class="line" style="left:${pc(now)}%"></span></span></button><div class="det" id="d${i}" hidden><p>${s.note}</p>${s.remind ? `<button class="ui-btn ui-btn--sm" data-tell>${late ? 'Call me when it arrives' : 'Tell me if it is late'}</button>` : ''}</div></li>`; }).join('');
+const show = (i) => { open = open === i ? -1 : i; $$('.go').forEach((b, n) => { b.setAttribute('aria-expanded', n === open); $(`#d${n}`).hidden = n !== open; }); };
+$('#rows').addEventListener('click', (e) => { const g = e.target.closest('.go'), t = e.target.closest('[data-tell]'); if (g) show(+g.dataset.i); if (t) { const on = t.getAttribute('aria-pressed') !== 'true'; t.setAttribute('aria-pressed', on); t.innerHTML = on ? `${ui.icon('check', 'sm')}${late ? 'We call you' : 'We tell you'}` : late ? 'Call me when it arrives' : 'Tell me if it is late'; } });
+if (open >= 0) { const i = open; open = -1; show(i); }
+</script>
+</body>
+</html>

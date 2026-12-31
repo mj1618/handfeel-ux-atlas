@@ -82,3 +82,4 @@ It does not stand beside the calendar. It opens from the title of the toolbar as
 - [Month with day agenda](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/month-with-day-agenda.md) in Calendars: A small month with dots; choose a day and its events are listed beside it.
 - [Calendar toolbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts/calendar-toolbar.md): One row: before, after, Today, the name of the period, and day, week or month.
 - Alternative to [Find an event](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts/find-an-event.md): Type a word, person or place. Coming and past events are listed by date; press one to jump there.
+- Alternative to [System tray and clock](https://mj1618.github.io/handfeel-ux-atlas/index/types/web-desktops/system-tray.md) in Desktops in the browser: Small signs at the edge for net, sound, battery and background programs. The clock opens a month.

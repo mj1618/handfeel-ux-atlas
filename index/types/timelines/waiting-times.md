@@ -101,6 +101,7 @@ The total stands on its own line with the parts in columns under it, four parts 
 - [Approval chain tracker](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/who-has-it-now.md) in Progress and status trackers: The steps are people: who said yes, whose turn it is and how long they have had it.
 - [Delay notice with choices](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/it-is-late.md) in Progress and status trackers: The new date is on top, with the reason, and you choose to wait, move or cancel.
 - Alternative to [Incident timeline with causes](https://mj1618.github.io/handfeel-ux-atlas/index/types/incident-response/incident-timeline-with-causes.md) in Runbooks and incident reviews: The outage is cut into stretches of time. Beside each stand its causes and what will change.
+- Alternative to [Weeks per step, and who we wait for](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-installations/weeks-per-step.md) in Home installation offers and progress: A bar per step shows the shortest and longest time, with the office that is holding it.
 
 ## Tested by agents, not by people
 

@@ -85,3 +85,4 @@ The slide stays on top while the list scrolls under it, so numbers and rows are 
 
 - [Slide editor with thumbnails](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors/thumbnail-strip-editor.md): Small slides at the left, one large slide you change by pressing on it.
 - [Presenter view](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors/presenter-view.md): The speaker sees notes, the next slide and the time. The audience screen shows only the slide.
+- Alternative to [Motion presets panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/animation-editors/motion-presets-panel.md) in Animation editors: Press a ready movement such as Slide or Pop and see it at once on your design.

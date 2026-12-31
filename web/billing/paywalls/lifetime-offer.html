@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lifetime plan</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.app, .wall, .done { max-width: 1040px; margin-inline: auto; padding: var(--sp-6) var(--sp-8) var(--sp-10); }
+.app h1, .wall h1, .done h1 { font-size: var(--fs-24); line-height: 1.25; font-weight: var(--fw-strong); margin: 0; text-wrap: balance; }
+.app-top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); margin-bottom: var(--sp-5); }
+.inv { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.inv li { display: grid; grid-template-columns: minmax(0, 1fr) 90px 110px 90px; align-items: center; gap: var(--sp-4); padding: var(--sp-3) 0; min-height: 60px; border-bottom: 1px solid var(--line); }
+.inv .ui-num { text-align: right; }
+.inv .act { justify-self: end; }
+.wall-x { display: flex; justify-content: flex-end; margin-bottom: var(--sp-2); }
+.done { max-width: 460px; text-align: center; padding-top: 14vh; display: grid; gap: var(--sp-3); justify-items: center; }
+.done .tick { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in oklab, var(--good) 14%, var(--surface)); color: var(--good); }
+.done .ui-btn { margin-top: var(--sp-3); }
+.fine { font-size: var(--fs-13); color: var(--text-muted); margin: 0; }
+.not-now { text-align: center; margin-top: var(--sp-2); }
+@media (max-width: 640px) {
+  .app, .wall, .done { padding: var(--sp-4) var(--sp-4) var(--sp-8); }
+  .app h1, .wall h1, .done h1 { font-size: 22px; }
+  .inv li { grid-template-columns: minmax(0, 1fr) auto; row-gap: var(--sp-1); }
+  .inv .st { grid-row: 2; } .inv .act { grid-row: 2; }
+}
+
+.plans { display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: var(--sp-4); margin-top: var(--sp-6); align-items: stretch; }
+.plan { display: grid; gap: var(--sp-2); align-content: start; padding: var(--sp-5); border: 1px solid var(--line-press); border-radius: var(--r-lg); cursor: pointer; }
+.plan:hover { background: var(--wash-1); }
+.plan:has(:checked) { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+.plan:has(:focus-visible) { outline: 2px solid var(--primary); outline-offset: 3px; }
+.plan .n { display: flex; gap: var(--sp-2); align-items: center; font-weight: var(--fw-strong); }
+.plan .c { font-size: var(--fs-32); line-height: 1.15; font-weight: var(--fw-strong); } .plan .c small { font-size: var(--fs-14); font-weight: var(--fw-regular); color: var(--text-muted); }
+.over { margin: var(--sp-6) 0; padding-top: var(--sp-5); border-top: 1px solid var(--line); }
+.over .h { display: flex; justify-content: space-between; gap: var(--sp-3); font-size: var(--fs-16); font-weight: var(--fw-strong); }
+.tot { display: grid; grid-template-columns: 90px 1fr 150px; gap: var(--sp-2) var(--sp-4); align-items: center; margin-top: var(--sp-4); }
+.tot i { display: block; height: 12px; border-radius: 3px; background: var(--line-field); width: var(--w); transition: width var(--dur-2) var(--ease-out); } .tot i.best { background: var(--primary); }
+.tot .v { white-space: nowrap; }
+.go { max-width: 420px; margin: 0 auto; display: grid; gap: var(--sp-2); text-align: center; }
+.own { max-width: 480px; }
+@media (max-width: 760px) { .plans { grid-template-columns: 1fr; gap: var(--sp-3); } .plan { grid-template-columns: 1fr auto; padding: var(--sp-4); } .plan .d { grid-column: 1 / -1; } .plan .c { font-size: var(--fs-24); } .plan.life { order: -1; } .tot { grid-template-columns: 70px 1fr 84px; } .tot .tag { display: block; } }
+
+</style>
+</head>
+<body>
+<main class="app" id="app" hidden>
+  <div class="app-top"><h1>Invoices</h1><span class="ui-small ui-muted" id="used">5 of 5 free invoices sent in December</span></div>
+  <ul class="inv" id="inv"></ul>
+</main>
+<main class="wall" id="wall"><div class="wall-x"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-leave aria-label="Not now, close"><i data-ui-icon="x"></i></button></div>
+  <div id="offer">
+  <h1>Send as many invoices as you like</h1>
+  <div class="plans" role="radiogroup" aria-label="How to pay for Pro" id="plans">
+    <label class="plan"><span class="n"><input class="ui-radio" type="radio" name="plan" value="month">Monthly</span><span class="c ui-num">$19 <small>a month</small></span><span class="d ui-small ui-muted">Stop any month</span></label>
+    <label class="plan"><span class="n"><input class="ui-radio" type="radio" name="plan" value="year">Yearly</span><span class="c ui-num">$190 <small>a year</small></span><span class="d ui-small ui-muted">2 months free</span></label>
+    <label class="plan life"><span class="n"><input class="ui-radio" type="radio" name="plan" value="life" checked>Lifetime</span><span class="c ui-num">$449 <small>once</small></span><span class="d ui-small ui-muted">Pro with all updates, for one business. Never renews. Card fees are extra, as on every plan.</span></label>
+  </div>
+  <section class="over" aria-label="What it costs over time">
+    <div class="h"><label for="yrs">If you use it for</label><output id="yv" class="ui-num"></output></div>
+    <input class="ui-range" type="range" id="yrs" min="1" max="6" step="1" value="3">
+    <div class="tot" id="tot"></div>
+  </section>
+  <div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="go"></button><p class="fine" id="fine"></p><p class="not-now"><button class="ui-btn ui-btn--link" data-leave>Not now, keep it as a draft</button></p></div>
+  </div>
+  <div id="owned" class="own" hidden><h1>You own Pro for life</h1><p>Bought on 6 May 2025 for $449.00. There is nothing to renew.</p><p class="ui-muted">On a new computer or phone, sign in with dana@whitlock.example and it is there.</p><button class="ui-btn ui-btn--primary" id="ownsend">Send INV-0046</button></div>
+</main>
+<main class="done" id="done" hidden>
+  <span class="tick"><i data-ui-icon="check"></i></span>
+  <h1 tabindex="-1" id="done-h">INV-0046 is sent</h1>
+  <p class="ui-muted" id="done-p" style="margin:0"></p>
+  <button class="ui-btn ui-btn--lg" id="done-b">Back to invoices</button>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const day = (n, y) => ui.date.text(ui.date.addDays(y ? ui.date.addMonths(ui.date.today(), y) : ui.date.today(), n || 0));
+const usd = n => ui.money(n);
+let sent = false;
+const INV = [['INV-0046', 'Harbour Bakery', 1240], ['INV-0045', 'Bellbird Primary School', 4290], ['INV-0044', 'Okafor and Daughters', 685.5], ['INV-0043', 'Pell Rowe Architects', 2150], ['INV-0042', 'Marlow Street Physiotherapy and Sports Rehabilitation', 940], ['INV-0041', 'Harbour Bakery', 1180]];
+function drawApp() {
+  $('inv').innerHTML = INV.map(([no, who, sum], i) => `<li><span class="ui-two"><span>${who}</span><small>${no}</small></span>
+    <span class="st"><span class="ui-status ${i || sent ? 'ui-status--done' : ''}">${i || sent ? 'Sent' : 'Draft'}</span></span><span class="ui-num">${usd(sum)}</span>
+    <span class="act">${!i && !sent ? '<button class="ui-btn ui-btn--primary" id="again">Send</button>' : ''}</span></li>`).join('');
+  $('used').textContent = sent ? 'Pro: no limit on invoices' : '5 of 5 free invoices sent in December';
+  if ($('again')) $('again').onclick = () => openWall();
+}
+function only(id) { for (const v of ['app', 'wall', 'done']) if ($(v)) $(v).hidden = v !== id; scrollTo(0, 0); }
+function finish(line) {
+  sent = true; drawApp(); $('done-p').textContent = line; only('done'); ui.settle($('done')); $('done-h').focus();
+}
+function pay(btn, line, then) {
+  if (btn.getAttribute('aria-busy') === 'true') return;
+  btn.setAttribute('aria-busy', 'true');
+  setTimeout(() => { btn.removeAttribute('aria-busy'); then ? then() : finish(line); }, 900);
+}
+$('done-b').onclick = () => { only('app'); $('app').querySelector('h1').tabIndex = -1; $('app').querySelector('h1').focus(); };
+function openWall() { only('wall'); $('wall').querySelector('h1').tabIndex = -1; $('wall').querySelector('h1').focus(); }
+function leave() { drawApp(); only('app'); ui.toast('INV-0046 is still a draft'); $('again').focus(); }
+document.querySelectorAll('[data-leave]').forEach(b => b.onclick = leave);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('wall').hidden && !document.querySelector('.ui-menu:popover-open, .ui-popover:popover-open, dialog[open]')) leave(); });
+const plan = () => $('plans').querySelector(':checked').value;
+const WORDS = { month: 'Monthly', year: 'Yearly', life: 'Lifetime' };
+$('tot').innerHTML = ['month', 'year', 'life'].map(k => `<span>${WORDS[k]}</span><i data-i="${k}"></i><span class="v"><b class="ui-num" data-v="${k}"></b> <span class="ui-small tag" data-t="${k}"></span></span>`).join('');
+function totals() {
+  const y = +$('yrs').value, t = { month: 228 * y, year: 190 * y, life: 449 }, low = Math.min(...Object.values(t)), top = 228 * 6;
+  $('yv').textContent = y === 1 ? '1 year' : `${y} years`; $('yrs').setAttribute('aria-valuetext', $('yv').textContent);
+  for (const k in t) {
+    const bar = $('tot').querySelector(`[data-i=${k}]`); bar.style.setProperty('--w', t[k] / top * 100 + '%'); bar.classList.toggle('best', t[k] === low);
+    $('tot').querySelector(`[data-v=${k}]`).textContent = '$' + t[k].toLocaleString('en-AU'); $('tot').querySelector(`[data-t=${k}]`).textContent = t[k] === low ? 'lowest' : '';
+  }
+}
+function draw() {
+  const p = plan();
+  $('go').textContent = `Pay ${{ month: '$19', year: '$190', life: '$449 once' }[p]} and send INV-0046`;
+  $('fine').textContent = p === 'life' ? 'Visa ending 4242. Money back for 30 days. GST included.' : `Visa ending 4242. Renews ${day(0, p === 'year' ? 12 : 1)}, until you cancel. GST included.`;
+}
+$('yrs').oninput = totals;
+$('plans').onchange = draw;
+$('go').onclick = () => { const p = plan(); pay($('go'), p === 'life' ? 'Pro is yours for life. $449.00 was paid once with Visa ending 4242.' : `You are on Pro. ${p === 'year' ? '$190.00' : '$19.00'} was paid with Visa ending 4242.`); };
+$('ownsend').onclick = () => finish('Pro is yours for life, so there was nothing to pay.');
+document.addEventListener('ui:state', () => {
+  const own = ui.state === 'owned'; $('offer').hidden = own; $('owned').hidden = !own;
+  const short = ui.state === 'one-year'; $('yrs').value = short ? 1 : 3; $('plans').querySelector(`[value=${short ? 'year' : 'life'}]`).checked = true; totals(); draw();
+});
+drawApp();
+</script>
+</body>
+</html>

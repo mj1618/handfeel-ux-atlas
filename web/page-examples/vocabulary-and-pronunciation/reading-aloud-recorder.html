@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading aloud recorder</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.page { max-width: 820px; margin-inline: auto; padding: 32px; display: grid; gap: 24px; }
+h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); } .top p { margin: 4px 0 0; }
+.figs { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; } .figs p { margin: 0; } .figs b { font-size: 40px; line-height: 48px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; margin-right: 8px; }
+.text { font-size: 22px; line-height: 2.1; max-width: 60ch; }
+.text p { margin: 0 0 8px; }
+.text .t { color: var(--text-muted); } .text .t.r { color: var(--text); }
+.m { position: relative; padding: 2px 1px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; line-height: 1.3; cursor: pointer; }
+.m.miss, .m.wait { padding-inline: 5px; } .m.miss { color: var(--bad); outline: 1.5px dashed currentColor; outline-offset: -1px; } .m.wrong { color: var(--bad); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.m.wait { background: color-mix(in oklab, var(--warn) 14%, var(--surface)); color: var(--warn); font-size: var(--fs-14); font-weight: var(--fw-medium); vertical-align: 3px; min-height: 26px; }
+.m:hover { background: var(--wash-2); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; padding: 0; list-style: none; font-size: var(--fs-14); } .legend .m { cursor: default; font-size: var(--fs-14); }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; } .clock { font-size: var(--fs-20); font-variant-numeric: tabular-nums; font-weight: var(--fw-strong); }
+.pop { width: 290px; } .pop p { margin: 0; } .pop b { font-size: var(--fs-20); line-height: var(--lh-20); }
+.rest { opacity: 1; color: var(--text-muted); } .note { margin: 0; }
+@media (max-width: 639px) { .page { padding: 20px 16px 104px; gap: 16px; } .text { font-size: 20px; } .bar { position: fixed; z-index: 2; inset: auto 0 0; padding: 12px 16px; background: var(--surface); border-top: 1px solid var(--line); } .bar .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="top" id="top"></div>
+  <ul class="legend" id="legend" hidden><li><span class="m wrong">word</span> said differently</li><li><span class="m miss">word</span> left out</li><li><span class="m wait">3 s</span> long pause</li></ul>
+  <div class="text" id="text" lang="es"></div>
+  <div class="ui-alert ui-alert--warn" id="trouble" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">The microphone is blocked</p><p>Allow it beside the address of this page, then press Start reading.</p></div></div>
+  <div class="bar" id="bar" data-ui-foot></div>
+  <p class="ui-small ui-muted note">Example: your microphone stays off, the reading is made up and runs four times as fast.</p>
+</main>
+<div class="ui-popover ui-popover--sheet pop" id="pop" popover aria-label="Marked word"></div>
+<script>
+const $ = id => document.getElementById(id);
+const TEXT = ['Hola, Laura:', 'Gracias por su pedido. Ya está listo en el almacén y sale mañana por la mañana. El envío es gratis y tarda dos días.', 'Le adjunto la factura. Si falta algo, puede devolver la caja sin coste. Puede llamarnos de lunes a viernes.', 'Un saludo, Marta Ferrer'];
+const WORDS = TEXT.flatMap((p, i) => p.split(' ').map(w => ({ w, p: i })));
+const find = (w, n = 0) => WORDS.map((x, i) => [x.w.replace(/[.,:]/g, ''), i]).filter(x => x[0] === w)[n][1];
+const MARKS = { [find('almacén')]: { k: 'wrong', got: 'alma-SEN with a long pause inside', tip: 'al-ma-SEN, in one go' }, [find('gratis')]: { k: 'wrong', got: 'GRAY-tis', tip: 'GRA-tis, a as in “father”' }, [find('adjunto')]: { k: 'wait', got: 'You stopped for 3 seconds before “adjunto”.', s: 3 }, [find('sin')]: { k: 'miss' }, [find('viernes')]: { k: 'wrong', got: 'VER-nes', tip: 'BYER-nes' } };
+MARKS[find('almacén')].got = 'al-ma-KEN';
+let mode = 'ready', i = 0, secs = 0, marks, timer, cur, kept = [];
+const clock = s => `${Math.floor(s / 60)}:${String(Math.round(s) % 60).padStart(2, '0')}`;
+const errors = () => Object.entries(marks).filter(([k, m]) => m.k !== 'wait' && k < i).length;
+const speed = () => Math.round((i - errors()) / secs * 60);
+function text() {
+  let n = 0;
+  $('text').innerHTML = TEXT.map(p => `<p>${p.split(' ').map(w => { const k = n++, m = mode === 'done' && k < i && marks[k], core = w.replace(/[.,:]$/, ''), tail = w.slice(core.length);
+    if (m) return m.k === 'wait' ? `<button class="m wait" data-k="${k}" lang="en" aria-label="Pause of ${m.s} seconds before ${core}">${m.s} s</button> ${w}` : `<button class="m ${m.k}" data-k="${k}" aria-label="${core}, ${m.k === 'miss' ? 'left out' : 'said differently'}">${core}</button>${tail}`;
+    return `<span class="t ${mode === 'ready' || k < i ? 'r' : ''}" data-n="${k}">${w}</span>`; }).join(' ')}</p>`).join('');
+}
+function draw() {
+  text(); const done = mode === 'done', part = done && i < WORDS.length, few = done && i < 10; $('legend').hidden = !done || few || !Object.keys(marks).some(k => k < i);
+  $('top').innerHTML = few ? '<h1 tabindex="-1">Too short to count</h1><p>Read at least the first two sentences.</p>'
+    : done ? `<h1 class="ui-sr" tabindex="-1">Your reading</h1><div class="figs"><p><b id="f">${speed()}</b>words a minute</p><p class="ui-muted">64 last week</p><p class="ui-muted">${errors() ? `${errors()} of ${i} words to look at` : `All ${i} words right`}</p></div>${part ? '<p class="ui-muted">You stopped early. Only the part you read is counted.</p>' : ''}`
+    : `<h1>${mode === 'ready' ? 'Read this email aloud' : 'Read on, we are listening'}</h1><p class="ui-muted">${mode === 'ready' ? 'At your own speed. Nobody hears it but you and your teacher.' : 'Do not go back for a slip.'}</p>`;
+  $('bar').innerHTML = mode === 'ready' ? '<button class="ui-btn ui-btn--primary ui-btn--lg" data-start><i data-ui-icon="mic"></i>Start reading</button>'
+    : mode === 'read' ? `<button class="ui-btn ui-btn--primary ui-btn--lg" data-stop><i data-ui-icon="stop"></i>I am done</button><span class="clock" id="clock" role="timer">${clock(secs)}</span>`
+    : `${few ? '' : '<button class="ui-btn ui-btn--primary ui-btn--lg" data-send>Send to Ms Ibarra</button>'}<button class="ui-btn ui-btn--lg" data-start>Read again</button>`;
+}
+function start() {
+  if (ui.state === 'no-microphone') { $('trouble').hidden = false; return; }
+  ui.hide($('pop')); mode = 'read'; i = 0; secs = 0; marks = structuredClone(MARKS); draw(); $('bar').querySelector('button').focus(); clearInterval(timer);
+  timer = setInterval(() => { secs += .5; if (secs % 1 === 0 || secs % 1 === .5) { const s = document.querySelector(`[data-n="${i}"]`); if (Math.floor(secs * 1.33) > i && s) { s.classList.add('r'); i++; } } $('clock').textContent = clock(secs); if (i >= WORDS.length) stop(); }, 125);
+}
+function stop() { clearInterval(timer); if (mode !== 'read') return; mode = 'done'; draw(); $('top').querySelector('h1').focus(); ui.settle($('bar')); if (i >= 10) ui.say(`${speed()} words a minute, ${errors()} words to look at`); }
+function speak(t) { const s = window.speechSynthesis, v = s && s.getVoices().find(v => v.localService && v.lang.startsWith('es')); if (!v) return ui.toast('This device has no Spanish voice'); s.cancel(); const u = new SpeechSynthesisUtterance(t); u.voice = v; u.lang = v.lang; u.rate = .8; s.speak(u); }
+document.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return; const d = t.dataset;
+  if ('start' in d) start(); if ('stop' in d) stop();
+  if ('send' in d) { t.classList.add('ui-btn--done'); t.classList.remove('ui-btn--primary'); t.setAttribute('aria-disabled', 'true'); t.innerHTML = ui.icon('check') + 'Sent to Ms Ibarra'; delete t.dataset.send; ui.say('Sent to Ms Ibarra'); }
+  if (d.k) { cur = +d.k; const m = marks[cur], w = WORDS[cur].w.replace(/[.,:]$/, '');
+    $('pop').innerHTML = `<b lang="es">${w}</b>${m.k === 'wrong' ? `<dl class="ui-dl ui-dl--start" style="margin:0"><dt>You said</dt><dd>${m.got}</dd><dt>Say</dt><dd>${m.tip}</dd></dl>` : `<p>${m.k === 'miss' ? 'You went past this word.' : m.got}</p>`}<div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--sm" data-say><i data-ui-icon="play"></i>Listen</button><button class="ui-btn ui-btn--sm" data-right>${m.k === 'wait' ? 'Take off' : 'I said it right'}</button></div>`;
+    ui.show($('pop'), t, { align: 'start' }); }
+  if ('say' in d) speak(WORDS[cur].w);
+  if ('right' in d) { const k = cur, old = marks[k]; delete marks[k]; ui.hide($('pop')); draw(); const f = document.querySelector('.m[data-k]') || $('bar').querySelector('button'); f.focus(); ui.toast(`Mark removed. ${speed()} words a minute.`, { action: 'Undo', onAction() { marks[k] = old; draw(); } }); }
+});
+function set() { clearInterval(timer); const s = ui.state || 'default'; marks = structuredClone(MARKS); $('trouble').hidden = s !== 'no-microphone'; mode = s === 'before-reading' || s === 'no-microphone' ? 'ready' : 'done'; i = s === 'stopped-early' ? find('dos') + 2 : WORDS.length; secs = i / 1.33; if (s === 'no-mistakes') { marks = {}; } draw(); }
+set(); document.addEventListener('ui:state', set);
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analogue stopwatch</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; } button { touch-action: manipulation; }
+  .big { min-height: 64px; padding: 0 28px; font-size: 20px; font-weight: 600; } .big svg { width: 24px; height: 24px; }
+  main { box-sizing: border-box; max-width: 980px; min-height: 100dvh; margin: 0 auto; padding: 16px; display: grid; grid-template-columns: minmax(0, 600px) minmax(0, 300px); gap: 24px 48px; align-items: center; align-content: center; justify-content: center; }
+  .dial { display: block; width: 100%; max-height: calc(100dvh - 32px); cursor: pointer; user-select: none; -webkit-user-select: none; }
+  .dial text { font-family: var(--font-ui); fill: var(--text); text-anchor: middle; dominant-baseline: central; font-variant-numeric: tabular-nums; }
+  .face { fill: var(--surface); stroke: var(--text); stroke-width: 3; } .tick { stroke: var(--text); stroke-width: 4; } .tick--s { stroke: var(--text-muted); stroke-width: 1.5; } .num { font-size: 27px; font-weight: 600; } .sub { font-size: 14px; } .sub2 { fill: none; stroke: var(--border); stroke-width: 1.5; }
+  .hand { stroke: var(--accent-2); stroke-width: 5; stroke-linecap: round; } .hub { fill: var(--accent-2); } .mhand { stroke: var(--text); stroke-width: 4; stroke-linecap: round; } .digits { font-size: 44px; font-weight: 600; }
+  .mark circle { fill: var(--primary); } .mark text { fill: var(--on-primary); font-size: 16px; font-weight: 600; } .mark path { stroke: var(--primary); stroke-width: 3; }
+  .side { display: grid; gap: 16px; } .keys { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .keys.is-one { grid-template-columns: 1fr; } .big { padding: 0 12px; }
+  .laps { margin: 0; padding: 0; list-style: none; max-height: 264px; overflow: auto; } .laps li { display: flex; justify-content: space-between; padding: 10px 4px; border-bottom: 1px solid var(--line); font-size: var(--fs-16); }
+  @media (max-width: 859px) { main { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 12px; } .dial { max-height: 56dvh; } .laps { max-height: 176px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="ui-sr">Stopwatch</h1>
+  <svg class="dial" id="dial" viewBox="-250 -250 500 500" role="img" aria-label="Stopwatch dial"></svg>
+  <div class="side"><div class="keys" id="keys"><button class="ui-btn big" id="lap" type="button"></button><button class="ui-btn ui-btn--primary big" id="go" type="button"></button></div><ol class="laps" id="rows" tabindex="0" aria-label="Laps" hidden></ol></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], p2 = n => String(n).padStart(2, '0');
+/* 83460 ms is 1:23.4. Always cut, never rounded up. d is the number of decimals */
+const clock = (ms, d = 1) => { const u = 10 ** d, t = Math.max(0, Math.floor(ms / 1000 * u + 1e-6)), s = Math.floor(t / u), h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60; return (h ? h + ':' + p2(m) : m) + ':' + p2(s % 60) + (d ? '.' + String(t % u).padStart(d, '0') : ''); };
+/* The clock keeps the moment it started and does not count ticks, so a sleeping tab cannot slow it down */
+function watch(ms = 0) { let base = ms, from = 0; const w = { on: false, at: now => base + (w.on ? now - from : 0), get ms() { return w.at(Date.now()); }, go(now = Date.now()) { if (!w.on) { from = now; w.on = true; } }, halt(now = Date.now()) { base = w.at(now); w.on = false; }, set(v) { base = v; from = Date.now(); } }; return w; }
+const typing = e => e.target.closest('input, textarea, select, dialog, [contenteditable]'), onButton = e => e.target.closest('button, a, [role=slider], [role=switch]');
+function every(fn) { const f = () => { if (!hf.paused) fn(); requestAnimationFrame(f); }; f(); }
+/* The time counts from the moment the finger goes down, not when it lifts */
+let down = 0; addEventListener('pointerdown', () => { down = Date.now(); }, true); addEventListener('keydown', () => { down = Date.now(); }, true);
+const pressed = () => Date.now() - down < 1500 ? down : Date.now();
+const xy = (sec, r, turn = 60) => { const a = sec / turn * 2 * Math.PI; return [(Math.sin(a) * r).toFixed(1), (-Math.cos(a) * r).toFixed(1)]; };
+const line = (c, s, a, b, t) => `<path class="${c}" d="M${xy(s, a, t)}L${xy(s, b, t)}"/>`;
+let ticks = ''; for (let i = 0; i < 60; i++) ticks += i % 5 ? line('tick tick--s', i, 192, 202) : line('tick', i, 184, 202) + `<text class="num" x="${xy(i, 160)[0]}" y="${xy(i, 160)[1]}">${i || 60}</text>`;
+let small = ''; for (let i = 0; i < 30; i += 5) small += line('tick tick--s', i, 41, 47, 30) + `<text class="sub" x="${xy(i, 31, 30)[0]}" y="${xy(i, 31, 30)[1]}">${i || 30}</text>`;
+$('#dial').innerHTML = `<title>Seconds on the large dial, minutes on the small one</title><circle class="face" r="206"/>${ticks}<g transform="translate(0 -74)"><circle class="sub2" r="48"/>${small}<g id="mh">${line('mhand', 0, 4, -25, 30)}</g></g><text class="digits" y="82" id="digits"></text><g id="marks"></g><g id="sh">${line('hand', 0, -34, 196)}<circle class="hub" r="9"/></g>`;
+let laps = [], w = watch();
+const fill = list => { let sum = 0; laps = list.map(x => sum += x); return sum; }, FIVE = [52400, 51150, 50870, 53220, 52010];
+function setUp(s) { if (s === 'ready') return; const n = s === 'many-laps' ? Array.from({ length: 24 }, (_, i) => 57200 + Math.round(Math.sin(i * 2.1) * 2500)) : FIVE; w.set(fill(n) + 24300); if (s !== 'stopped') w.go(); }
+function draw() { const ms = w.ms; $('#sh').setAttribute('transform', `rotate(${ms / 60000 * 360 % 360})`); $('#mh').setAttribute('transform', `rotate(${ms / 1800000 * 360 % 360})`); $('#digits').textContent = clock(ms); }
+/* A lap leaves its number on the rim, where the hand stood. The last ten stay; numbers that would touch move outwards */
+function marks() {
+  const from = Math.max(0, laps.length - 10), put = []; let h = '';
+  laps.slice(from).forEach((x, i) => { const s = x / 1000 % 60; let ring = 0; while (ring < 2 && put.some(p => p[1] === ring && Math.min(Math.abs(p[0] - s), 60 - Math.abs(p[0] - s)) < 3.6 - ring * .4)) ring++; put.push([s, ring]); const r = ring === 2 ? 128 : 219 + ring * 0 + (ring ? -36 : 0) + 6, [a, b] = xy(s, r); h += `<g class="mark">${line('', s, 200, r)}<circle cx="${a}" cy="${b}" r="14"/><text x="${a}" y="${b}">${from + i + 1}</text></g>`; });
+  $('#marks').innerHTML = h;
+}
+function face() { const zero = !w.on && !w.ms; $('#keys').classList.toggle('is-one', zero); $('#lap').hidden = zero; $('#lap').textContent = w.on ? 'Lap' : 'Reset'; $('#go').textContent = w.on ? 'Stop' : zero ? 'Start' : 'Resume'; marks(); $('#rows').hidden = !laps.length; $('#rows').innerHTML = laps.map((x, i) => `<li><span class="ui-muted">Lap ${i + 1}</span><b class="ui-num">${clock(x - (laps[i - 1] || 0), 2)}</b></li>`).reverse().join(''); }
+function lap() { const ms = w.at(pressed()); if (ms - (laps.at(-1) || 0) < 500) return; laps.push(ms); face(); $('#rows').scrollTop = 0; ui.say(`Lap ${laps.length}, ${clock(ms - (laps.at(-2) || 0))}`); }
+function toggle() { const now = pressed(); w.on ? w.halt(now) : w.go(now); face(); if (!w.on) { ui.settle($('#lap')); ui.say('Stopped at ' + clock(w.ms)); } }
+function reset() { const old = [laps, w.ms]; laps = []; w.set(0); face(); $('#go').focus(); ui.toast('Stopwatch reset', { action: 'Undo', ms: 10000, onAction() { [laps] = old; w.set(old[1]); face(); } }); }
+$('#go').onclick = toggle; $('#dial').onclick = toggle; $('#lap').onclick = () => w.on ? lap() : reset();
+addEventListener('keydown', e => { if (e.repeat || e.metaKey || e.ctrlKey) return; if (e.key === ' ' && !onButton(e)) { e.preventDefault(); toggle(); } if (e.key.toLowerCase() === 'l' && w.on) lap(); });
+setUp(ui.state); face(); every(draw);
+</script>
+</body>
+</html>

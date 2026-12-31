@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XY pad</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { --light: light-dark(var(--surface), var(--text)); --dark: light-dark(var(--text), var(--surface)); max-width: 960px; margin: 0 auto; padding: 40px 24px; display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 48px; align-items: center; } .stage > * { min-width: 0; }
+  .photo { position: relative; overflow: hidden; border-radius: var(--r-lg); isolation: isolate; } .photo svg { display: block; width: 100%; height: auto; } .tint { position: absolute; inset: 0; mix-blend-mode: soft-light; }
+  .side { display: grid; gap: 16px; }
+  .axis { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; text-align: center; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .ends { display: flex; justify-content: space-between; }
+  .pad { position: relative; aspect-ratio: 1; border-radius: var(--r-lg); border: 1px solid var(--line-field); touch-action: none; cursor: crosshair; user-select: none; -webkit-user-select: none;
+    background: linear-gradient(to bottom, color-mix(in oklab, var(--light) 78%, transparent), transparent 50%, color-mix(in oklab, var(--dark) 72%, transparent)), linear-gradient(to right, color-mix(in oklab, var(--c1) 75%, var(--light)), color-mix(in oklab, var(--dark) 16%, var(--light)) 50%, color-mix(in oklab, var(--c4) 80%, var(--light))); }
+  .pad::before, .pad::after { content: ""; position: absolute; background: color-mix(in oklab, var(--dark) 35%, transparent); } .pad::before { left: 50%; top: 0; bottom: 0; width: 1px; } .pad::after { top: 50%; left: 0; right: 0; height: 1px; }
+  .dot { position: absolute; z-index: 1; width: 32px; height: 32px; margin: -16px; border-radius: 50%; border: 4px solid var(--light); box-shadow: 0 0 0 1.5px var(--dark), 0 2px 8px color-mix(in oklab, var(--dark) 40%, transparent); pointer-events: none; }
+  .pad.is-held .dot { width: 40px; height: 40px; margin: -20px; } .pad:has(input:focus-visible) .dot { outline: 3px solid var(--accent); outline-offset: 4px; }
+  .nums { display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; align-items: end; } .nums > * { min-width: 0; } .nums .ui-input { font-variant-numeric: tabular-nums; }
+  @media (max-width: 800px) { .stage { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 16px 16px 32px; } .side { width: 100%; max-width: 340px; margin: 0 auto; } .photo svg { max-height: 210px; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <div class="photo" id="photo"><svg viewBox="0 0 520 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Product photo: a mug on a table by a window">
+    <rect width="520" height="400" style="fill:color-mix(in oklab, var(--c4) 14%, color-mix(in oklab, var(--dark) 14%, var(--light)))"/>
+    <rect x="40" y="30" width="190" height="190" style="fill:color-mix(in oklab, var(--c1) 28%, var(--light))"/><path d="M40 176c40-34 70-30 100-8s60 10 90-14v66H40z" style="fill:color-mix(in oklab, var(--c6) 50%, var(--light))"/><path d="M135 30v190M40 125h190" style="stroke:var(--light);stroke-width:8"/><rect x="40" y="30" width="190" height="190" style="fill:none;stroke:var(--light);stroke-width:12"/>
+    <rect y="272" width="520" height="128" style="fill:color-mix(in oklab, var(--c2) 42%, color-mix(in oklab, var(--dark) 26%, var(--light)))"/><path d="M0 310h520M0 356h520" style="stroke:color-mix(in oklab, var(--dark) 14%, transparent);stroke-width:2"/>
+    <ellipse cx="350" cy="334" rx="120" ry="17" style="fill:color-mix(in oklab, var(--dark) 30%, transparent)"/>
+    <path d="M392 196h26a42 42 0 0 1 0 84h-32" style="fill:none;stroke:color-mix(in oklab, var(--c1) 62%, var(--dark));stroke-width:18"/>
+    <path d="M250 160h150v128a42 42 0 0 1-42 42h-66a42 42 0 0 1-42-42z" style="fill:color-mix(in oklab, var(--c1) 66%, var(--light))"/><path d="M250 160h36v170a42 42 0 0 1-36-42z" style="fill:color-mix(in oklab, var(--c1) 34%, var(--light))"/><ellipse cx="325" cy="160" rx="75" ry="17" style="fill:color-mix(in oklab, var(--c1) 45%, var(--light))"/><ellipse cx="325" cy="163" rx="62" ry="12" style="fill:color-mix(in oklab, var(--c2) 45%, var(--dark))"/>
+    <circle cx="140" cy="316" r="33" style="fill:var(--c2)"/><path d="M140 286c2-10 8-15 16-17" style="fill:none;stroke:color-mix(in oklab, var(--c6) 60%, var(--dark));stroke-width:5;stroke-linecap:round"/></svg><div class="tint" id="tint"></div></div>
+  <div class="side">
+    <div class="axis"><span>Lighter</span>
+      <div class="pad" id="pad" role="group" aria-label="Light and warmth of the photo" aria-describedby="how"><span class="dot" id="dot"></span><input class="ui-sr" id="ix" type="range" min="-100" max="100" aria-label="Warmth"><input class="ui-sr" id="iy" type="range" min="-100" max="100" aria-orientation="vertical" aria-label="Light" tabindex="-1"></div>
+      <div class="ends"><span>Cooler</span><span>Darker</span><span>Warmer</span></div></div>
+    <p class="ui-sr" id="how">Arrow keys move the point. Left and right change warmth, up and down change light.</p>
+    <div class="nums"><div class="ui-field"><label class="ui-label" for="nx">Warmth</label><input class="ui-input" id="nx" inputmode="text" autocomplete="off"></div><div class="ui-field"><label class="ui-label" for="ny">Light</label><input class="ui-input" id="ny" inputmode="text" autocomplete="off"></div><button class="ui-btn ui-btn--lg" id="reset">Reset</button></div>
+  </div>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), S = ui.state, pad = $('pad'), I = { x: $('ix'), y: $('iy') }, N = { x: $('nx'), y: $('ny') };
+  const P = S === 'original' ? { x: 0, y: 0 } : S === 'in-the-corner' ? { x: 100, y: -100 } : { x: 45, y: 25 };
+  const say = (n) => n > 0 ? `+${n}` : n < 0 ? `−${-n}` : '0', clamp = (n) => Math.min(100, Math.max(-100, Math.round(n)));
+  function put(x, y) {
+    P.x = clamp(x); P.y = clamp(y); $('dot').style.left = `${(P.x + 100) / 2}%`; $('dot').style.top = `${(100 - P.y) / 2}%`;
+    for (const a of ['x', 'y']) { I[a].value = P[a]; I[a].setAttribute('aria-valuetext', `Warmth ${say(P.x)}, light ${say(P.y)}`); if (document.activeElement !== N[a]) N[a].value = say(P[a]); }
+    $('photo').querySelector('svg').style.filter = `brightness(${1 + P.y / (P.y > 0 ? 260 : 180)}) contrast(${1 - Math.abs(P.y) / 900})`; const t = $('tint').style; t.background = P.x < 0 ? 'var(--c1)' : 'var(--c4)'; t.opacity = Math.abs(P.x) / 110; $('reset').disabled = !P.x && !P.y;
+  }
+  const near = (n) => Math.abs(n) < 5 ? 0 : n;
+  pad.addEventListener('pointerdown', (e) => {
+    if (e.button) return; e.preventDefault(); I.x.focus({ preventScroll: true, focusVisible: false }); pad.setPointerCapture(e.pointerId); pad.classList.add('is-held'); const r = pad.getBoundingClientRect(), from = { ...P }, ac = new AbortController(), on = { signal: ac.signal };
+    /* Grabbed near the point: it keeps its distance to the finger and does not jump. */
+    const px = r.left + (P.x + 100) / 200 * r.width, py = r.top + (100 - P.y) / 200 * r.height, grab = Math.hypot(e.clientX - px, e.clientY - py) < 24, dx = grab ? px - e.clientX : 0, dy = grab ? py - e.clientY : 0;
+    const move = (m) => { let x = near((m.clientX + dx - r.left) / r.width * 200 - 100), y = near(100 - (m.clientY + dy - r.top) / r.height * 200); if (m.shiftKey) { if (Math.abs(x - from.x) > Math.abs(y - from.y)) y = from.y; else x = from.x; } put(x, y); };
+    const end = () => { ac.abort(); pad.classList.remove('is-held'); }; if (!grab) move(e);
+    pad.addEventListener('pointermove', move, on); pad.addEventListener('pointerup', end, on); pad.addEventListener('pointercancel', () => { end(); put(from.x, from.y); }, on);
+    addEventListener('keydown', (k) => { if (k.key === 'Escape') { end(); put(from.x, from.y); } }, on);
+  });
+  pad.addEventListener('dblclick', () => put(0, 0));
+  pad.addEventListener('keydown', (e) => { const s = e.shiftKey ? 10 : 1, d = { ArrowLeft: [-s, 0], ArrowRight: [s, 0], ArrowUp: [0, s], ArrowDown: [0, -s] }[e.key]; if (d) { e.preventDefault(); put(P.x + d[0], P.y + d[1]); const f = d[0] ? I.x : I.y; I.x.tabIndex = d[0] ? 0 : -1; I.y.tabIndex = d[0] ? -1 : 0; f.focus(); } else if (e.key === 'Home') { e.preventDefault(); put(0, 0); } });
+  I.x.addEventListener('input', () => put(+I.x.value, P.y)); I.y.addEventListener('input', () => put(P.x, +I.y.value));
+  for (const a of ['x', 'y']) { const f = N[a], done = () => { const n = parseFloat(f.value.replace(/[−–]/, '-').replace(',', '.')); if (!Number.isNaN(n)) a === 'x' ? put(n, P.y) : put(P.x, n); f.value = say(P[a]); };
+    f.addEventListener('focus', () => f.select()); f.addEventListener('blur', done); f.addEventListener('keydown', (e) => { if (e.key === 'Enter') { done(); f.select(); } else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); done(); const n = P[a] + (e.key === 'ArrowUp' ? 1 : -1) * (e.shiftKey ? 10 : 1); a === 'x' ? put(n, P.y) : put(P.x, n); f.value = say(P[a]); f.select(); } }); }
+  $('reset').addEventListener('click', () => { put(0, 0); ui.say('Back to the original photo'); I.x.focus({ focusVisible: false }); });
+  put(P.x, P.y);
+});
+</script>
+</body>
+</html>

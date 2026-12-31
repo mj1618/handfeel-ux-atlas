@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On-call doctor by department</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+[hidden] { display: none !important; }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 960px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); display: grid; gap: var(--sp-6); }
+.wrap > *, .stack > * { min-width: 0; }
+.stack { display: grid; gap: var(--sp-4); align-content: start; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-16); gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+.val { font-size: 40px; line-height: 46px; font-weight: var(--fw-strong); letter-spacing: -.02em; margin: 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.val small { font-size: var(--fs-16); font-weight: var(--fw-regular); letter-spacing: 0; color: var(--text-muted); }
+.bad { color: var(--bad); } .t { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.foot { padding: 0 var(--sp-4) var(--sp-6); text-align: center; color: var(--text-muted); font-size: var(--fs-13); margin: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-3); }
+@media (max-width: 640px) { .acts .ui-btn { flex: 1 1 100%; } }
+/* ---- this option ---- */
+.wrap { max-width: 860px; }
+.rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .rows > li { border-bottom: 1px solid var(--line); padding: var(--sp-3) 0; }
+.r { display: grid; grid-template-columns: 180px minmax(0, 1fr) auto; gap: var(--sp-4); align-items: center; } .r h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .r .ui-person { min-width: 0; }
+.r .ui-btn { min-width: 116px; }
+.call { margin: var(--sp-3) 0 var(--sp-2) 196px; border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: var(--sp-4); display: grid; gap: var(--sp-3); } .call p { margin: 0; } .call .big { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+.say { list-style: none; margin: 0; padding: 0; line-height: 22px; }
+@media (max-width: 700px) { .r { grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-1) var(--sp-3); } .r h2 { grid-column: 1 / -1; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); font-weight: var(--fw-regular); } .call { margin-left: 0; } .r .ui-btn { min-width: 96px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header><h1 class="h1" id="h">On call now</h1><p class="p ui-muted" id="sub">Monday 28 December, day shift</p></header>
+  <div class="ui-control ui-control--xl"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" placeholder="Department or name" aria-label="Find a department or a name" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+  <ul class="rows" id="l"></ul>
+  <div class="ui-empty" id="no" hidden><i data-ui-icon="search"></i><h2 class="h2" id="nt"></h2><p>The switchboard on 0 knows everybody.</p><div class="ui-empty__actions"><button class="ui-btn" id="cl">Show all departments</button></div></div>
+</main>
+<p class="foot">Example data, not medical advice.</p>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, S = ui.state;
+const START = 14 * 60 + 41; /* the demo opens at 2:41 pm and runs in real time */
+let later = 0; /* minutes a state is further on */
+const nowMin = () => START + later + Math.floor(performance.now() / 60000), at = (m = nowMin()) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m >= 720 ? 'pm' : 'am'}`;
+const PT = { name: 'Marion Achterberg', age: 71, born: '4 March 1955', place: 'Ward 4 East, bed 12' };
+const PEOPLE = {
+  haddad: { n: 'Dr Samir Haddad', i: 'SH', c: 1, r: 'Ward doctor, 4 East', x: '4412' }, lindqvist: { n: 'Dr Elin Lindqvist', i: 'EL', c: 2, r: 'On call, general medicine', x: '4500' }, oduya: { n: 'Dr Grace Oduya', i: 'GO', c: 4, r: 'Senior doctor in charge', x: '4501' },
+  moreau: { n: 'Dr Ines Moreau', i: 'IM', c: 5, r: 'Kidney, on call until 8:00 pm', x: '4620' }, nakamura: { n: 'Dr Paul Nakamura', i: 'PN', c: 3, r: 'Kidney, second on call', x: '4621' },
+};
+const face = (p) => `<span class="ui-avatar ui-avatar--${p.c}">${p.i}</span>`;
+
+/* ---- this option ---- */
+const p = (n, c, x, u) => ({ n, c, x, u, i: n.replace('Dr ', '').split(' ').map((w) => w[0]).join('').slice(0, 2) });
+const D = [
+  ['General medicine', 'internal', [p('Dr Elin Lindqvist', 2, '4500', 'until 8:00 pm'), p('Dr Grace Oduya', 4, '4501', 'senior')]],
+  ['Heart', 'cardiology', [p('Dr Aline Ferreira', 6, '4630', S === 'shift-change' ? 'until 3:00 pm, then Dr Kenji Sato' : 'until 8:00 pm'), p('Dr Kenji Sato', 1, '4631', 'second')]],
+  ['Kidney', 'nephrology dialysis renal', [p('Dr Ines Moreau', 5, '4620', 'until 8:00 pm'), p('Dr Paul Nakamura', 3, '4621', 'second'), p('Dr Beatriz Alcott', 2, '4622', 'senior')]],
+  ['Surgery', 'operation', [p('Dr Marcus Bell', 1, '4640', 'in theatre until about 4:00 pm'), p('Dr Hana Suzuki', 4, '4641', 'second')]],
+  ['Children', 'paediatrics', [p('Dr Olu Adebayo', 3, '4650', 'until 8:00 pm'), p('Dr Lea Brandt', 5, '4651', 'senior')]],
+  ['Mental health', 'psychiatry', [p('Dr Nora Whitfield', 6, '4660', 'until 8:00 am'), p('Dr Tariq Aziz', 2, '4661', 'senior')]],
+  ['Skin', 'dermatology', []],
+];
+let call = null; /* { d: department, k: person, st: ringing | answered | end, tries: [] } */
+const cur = () => D[call.d][2][call.k];
+function panel() {
+  const who = cur(), more = D[call.d][2][call.k + 1], tried = call.tries.length ? `<ul class="say quiet">${call.tries.map((t) => `<li>${t}</li>`).join('')}</ul>` : '';
+  if (call.st === 'end') return `<div class="call">${tried}<p class="big" tabindex="-1" data-f>Nobody in this department answered</p><p>Ask the switchboard on 0 to find somebody. For danger to life, call the emergency team on 2222.</p><div class="acts"><button class="ui-btn" data-x>Close</button></div></div>`;
+  if (call.st === 'answered') return `<div class="call"><p class="big" tabindex="-1" data-f>${who.n} answered at ${call.at}</p><p>Write what was agreed, so that the next shift knows.</p><div class="ui-field"><label class="ui-label" for="ag">What was agreed</label><input class="ui-input" id="ag" autocomplete="off" placeholder="She comes at 3:15 pm"></div><div class="acts"><button class="ui-btn ui-btn--primary" data-save>Save to the record</button><button class="ui-btn" data-x>Without a note</button></div></div>`;
+  return `<div class="call">${tried}<p class="big t" tabindex="-1" data-f>Calling ${who.x}</p><p>${who.n}. Say who you are, the patient, your question, and by when you need an answer.</p><div class="acts"><button class="ui-btn ui-btn--primary" data-yes>Answered</button><button class="ui-btn" data-no>No answer${more ? `, try ${more.n}` : ''}</button><button class="ui-btn ui-btn--ghost" data-x>Hang up</button></div></div>`;
+}
+function draw() {
+  const q = $('q').value.trim(); let n = 0;
+  $('l').innerHTML = D.map(([w, aka, ps], i) => { if (!ui.matches(`${w} ${aka} ${ps.map((x) => x.n).join(' ')}`, q)) return ''; n++; const a = ps[0], on = call?.d === i; return `<li data-d="${i}"><div class="r"><h2>${ui.mark(w, q)}</h2>${a ? `<span class="ui-person">${face(a)}<span class="ui-two ui-two--wrap"><span>${ui.mark(a.n, q)}</span><small>${a.u}</small></span></span><button class="ui-btn" data-call aria-expanded="${on}" aria-label="Call ${a.n}, ${a.x}">${ui.icon('phone', 'sm')}<span class="ui-num">${a.x}</span></button>` : `<span class="ui-two ui-two--wrap"><span>Nobody now</span><small>Back tomorrow at 8:00 am. Until then general medicine helps.</small></span><button class="ui-btn" data-gm aria-label="Call general medicine, 4500">${ui.icon('phone', 'sm')}<span class="ui-num">4500</span></button>`}</div>${on ? panel() : ''}</li>`; }).join('');
+  $('l').hidden = !n; $('no').hidden = !!n; $('nt').textContent = `No department or name like “${q}”`;
+}
+const go = (d) => { call = { d, k: 0, st: 'ringing', tries: [] }; draw(); focusIt(); }, focusIt = () => { const f = $('l').querySelector('[data-f]'); if (f) { ui.settle(f.parentElement); f.focus(); f.parentElement.scrollIntoView({ block: 'nearest' }); } };
+$('q').addEventListener('input', () => { call = null; draw(); });
+$('l').addEventListener('click', (e) => {
+  const has = (s) => e.target.closest(`[data-${s}]`), d = +e.target.closest('li')?.dataset.d;
+  if (has('call')) { if (call?.d === d) { call = null; draw(); $('l').querySelector(`[data-d="${d}"] [data-call]`).focus(); } else go(d); }
+  else if (has('gm')) { $('q').value = ''; go(0); }
+  else if (has('yes')) { call.st = 'answered'; call.at = at(); draw(); $('ag').focus(); }
+  else if (has('no')) { call.tries.push(`${at()} ${cur().n}, no answer`); D[call.d][2][call.k + 1] ? call.k++ : call.st = 'end'; draw(); focusIt(); }
+  else if (has('save') || has('x')) { const t = $('ag')?.value.trim(), dd = call.d, who = cur().n; if (has('save') && !t) return $('ag').focus(); call = null; draw(); $('l').querySelector(`[data-d="${dd}"] [data-call]`)?.focus(); if (has('save')) ui.toast(`Saved to the record: ${who}, “${t}”`); }
+});
+$('l').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.id === 'ag') { e.preventDefault(); $('l').querySelector('[data-save]').click(); } });
+$('cl').addEventListener('click', () => { $('q').value = ''; draw(); $('q').focus(); });
+if (S === 'shift-change') $('sub').textContent = 'Monday 28 December. Heart changes at 3:00 pm'; if (S === 'nothing-found') $('q').value = 'Eyes';
+if (S === 'no-answer') call = { d: 2, k: 1, st: 'ringing', tries: ['2:39 pm Dr Ines Moreau, no answer'] }; if (S === 'nobody-answers') call = { d: 2, k: 2, st: 'end', tries: ['2:32 pm Dr Ines Moreau, no answer', '2:35 pm Dr Paul Nakamura, no answer', '2:39 pm Dr Beatriz Alcott, no answer'] };
+draw();
+</script>
+</body>
+</html>

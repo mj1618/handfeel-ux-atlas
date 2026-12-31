@@ -80,3 +80,4 @@ The shape is 340 px high. Handles have a touch area of 46 px or more. Touching t
 - [Gradient editor with stops on a bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-value-fields/gradient-stop-bar.md): The gradient lies on a bar. Press it to add a colour, drag to move one, pull it off to remove.
 - [Freeform gradient with colour points](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-value-fields/gradient-colour-points.md): Click anywhere on the picture to put a colour there; the colours melt into each other.
 - [Angle dial with number](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-value-fields/angle-dial.md): Turn a small dial to point in a direction, or type the degrees beside it.
+- Alternative to [XY pad](https://mj1618.github.io/handfeel-ux-atlas/index/types/sliders-and-pads/xy-pad.md) in Sliders and pads that show the effect: Drag one point on a square: across sets one value, up and down the other.

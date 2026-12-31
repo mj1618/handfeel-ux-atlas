@@ -1,0 +1,936 @@
+{
+ "id": "customs-declarations",
+ "name": "Customs declarations, goods codes and import duty",
+ "section": "commerce-admin",
+ "job": "Send goods over a border: find the right code, declare them, and know what duty it will cost.",
+ "summary": "Customs form, tariff code finder, customs fields on products, and a duty and tax calculator.",
+ "usefulness": 23,
+ "aka": [
+  "customs declaration",
+  "commercial invoice form",
+  "customs entry",
+  "goods declaration",
+  "CN22",
+  "CN23",
+  "HS code",
+  "HS code lookup",
+  "harmonised code",
+  "commodity code finder",
+  "tariff lookup",
+  "tariff number",
+  "country of origin field",
+  "customs details of a product",
+  "customs duty calculator",
+  "landed cost calculator",
+  "customs cost estimate",
+  "import VAT"
+ ],
+ "tags": [
+  "customs",
+  "duty",
+  "tariff",
+  "export",
+  "import",
+  "shipping"
+ ],
+ "decide": [
+  {
+   "if": "A parcel goes abroad and needs its paper now",
+   "use": "customs-declaration-form",
+   "because": "The lines come from the order, and what customs would refuse is marked before you print."
+  },
+  {
+   "if": "You add products that are also sold abroad",
+   "use": "customs-fields-on-product",
+   "because": "Origin and code are entered once and fill in every form after that."
+  },
+  {
+   "if": "Somebody asks what an import will cost",
+   "use": "import-duty-calculator",
+   "because": "Goods, country and price give one sum, with its parts beside it."
+  },
+  {
+   "if": "People must be able to find any code, or check one",
+   "use": "goods-code-tree",
+   "because": "The full tariff shows the neighbours and the duty of each."
+  },
+  {
+   "if": "Senders know their goods but not tariff words",
+   "use": "goods-code-questions",
+   "because": "Plain questions about material and use lead to one code."
+  },
+  {
+   "if": "Many products have no code or origin yet",
+   "use": "customs-details-table",
+   "because": "Sure suggestions go in with one press, the rest in one column."
+  }
+ ],
+ "compare": {
+  "criteria": [
+   "Answers the question",
+   "When it is used",
+   "What you must know",
+   "Covers",
+   "Work to build"
+  ],
+  "rows": {
+   "customs-declaration-form": [
+    "What is in this parcel?",
+    "With each parcel",
+    "Little, if products are filled in",
+    "One shipment",
+    "Medium"
+   ],
+   "customs-fields-on-product": [
+    "What do forms say about this?",
+    "Once per product",
+    "Where it was made",
+    "One product",
+    "Low, plus suggestions"
+   ],
+   "import-duty-calculator": [
+    "What will it cost me?",
+    "Before buying or sending",
+    "Price and origin",
+    "One parcel, few countries",
+    "High: rates to keep up"
+   ],
+   "goods-code-tree": [
+    "Which code is it, exactly?",
+    "For new or doubtful goods",
+    "Some tariff words",
+    "Every kind of goods",
+    "Medium: open tariff data"
+   ],
+   "goods-code-questions": [
+    "Which code is it?",
+    "For new goods",
+    "What it is made of",
+    "Only goods you wrote for",
+    "High: questions to write"
+   ],
+   "customs-details-table": [
+    "Which products are not ready?",
+    "At the start, after imports",
+    "Origin of the range",
+    "The whole range",
+    "Medium"
+   ]
+  }
+ },
+ "smallVariations": [
+  "\"HS code\", \"commodity code\", \"tariff number\" or \"goods code\": use the word of the country",
+  "Six digits for sending, eight or ten for importing",
+  "Weight in grams, kilograms or pounds",
+  "Invoice number, EORI or tax number as more fields for business parcels",
+  "A photo of the product as another way to a suggested code",
+  "Currency of the sender, of the receiver, or both",
+  "A short form for small values and a long one above them",
+  "Licence or certificate fields for goods that need them"
+ ],
+ "pitfalls": [
+  "Asking for a code without a way to find one. People then guess, or type zeros.",
+  "Accepting \"gift\", \"samples\" or \"parts\" as a description. The parcel is held.",
+  "Filling in a suggested code without saying so. The sender answers for it, so a person must press.",
+  "Mixing up where goods were bought and where they were made. Duty follows where they were made.",
+  "Checking the free limit for each item. It counts for the whole parcel.",
+  "Leaving shipping out of the duty, or the duty out of the VAT. The bill is then higher than the estimate.",
+  "Showing an estimate to the penny without \"about\", and without the courier’s fee.",
+  "Hiding extra duties in the rate. Name them on their own line.",
+  "Changing codes here and not on the product, so the next parcel has the same hole."
+ ],
+ "usedIn": [
+  "shipments",
+  "order-handling",
+  "product-editors",
+  "freight-shipping"
+ ],
+ "goesWith": [
+  "shipments/duties-at-checkout",
+  "shipments/create-shipment",
+  "freight-shipping/customs-clearance",
+  "product-editors",
+  "comboboxes",
+  "line-items"
+ ],
+ "sources": [
+  {
+   "title": "Adding HS codes to your products",
+   "url": "https://help.shopify.com/en/manual/international/shipping/hs-codes",
+   "publisher": "Shopify",
+   "howUsed": "Where origin and code sit on a product, search by description, the bulk editor, a code per country, and saving codes from the label back to the product.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Tax and customs for goods sent from abroad",
+   "url": "https://www.gov.uk/goods-sent-from-abroad/tax-and-duty",
+   "publisher": "GOV.UK",
+   "howUsed": "The £135 limit, duty counted on price plus shipping and insurance, and who collects the VAT.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Finding commodity codes for imports into or exports out of the UK",
+   "url": "https://www.gov.uk/guidance/finding-commodity-codes-for-imports-or-exports",
+   "publisher": "HM Revenue & Customs",
+   "howUsed": "What a code decides, which goods are hard to classify, and that other countries share only the first digits.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "UK Trade Tariff data, heading 6109",
+   "url": "https://www.trade-tariff.service.gov.uk/api/v2/headings/6109",
+   "publisher": "UK Trade Tariff",
+   "howUsed": "Levels, codes and duty rates in the demos, read for 52 headings in chapters 42, 61, 62 and 69.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "UK Trade Tariff data, stoneware tableware",
+   "url": "https://www.trade-tariff.service.gov.uk/api/v2/commodities/6912002310",
+   "publisher": "UK Trade Tariff",
+   "howUsed": "The 4% rate, 0% with trade agreements, and the extra 36.1% on tableware from China for makers without a rate of their own.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Classifying textile apparel",
+   "url": "https://www.gov.uk/guidance/classifying-textile-apparel",
+   "publisher": "HM Revenue & Customs",
+   "howUsed": "Knitted or woven decides the chapter, which became a question with a test.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Additional commodity code flow",
+   "url": "https://github.com/alphagov/smart-answers/blob/main/app/flows/additional_commodity_code_flow.rb",
+   "publisher": "GOV.UK",
+   "howUsed": "How one question after another narrows down to a code.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Duty and GST",
+   "url": "https://www.customs.govt.nz/sending-and-receiving/duty-and-gst",
+   "publisher": "New Zealand Customs",
+   "howUsed": "A duty estimator for the public, and that the free limit counts all goods that arrive together.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Tools for shipping",
+   "url": "https://www.canadapost-postescanada.ca/cpc/en/tools.page",
+   "publisher": "Canada Post",
+   "howUsed": "Three separate tools beside each other: estimate customs costs, prepare a customs form, get a customs code.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Bulk editor for HS codes",
+   "url": "https://community.shopify.com/t/bulk-editor-for-hs-codes/720435.md",
+   "publisher": "Shopify Community",
+   "howUsed": "What goes wrong in bulk: one code per product size, no codes per country, and copied number series.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "U.S. customs forms",
+   "url": "https://www.usps.com/international/customs-forms.htm",
+   "publisher": "USPS",
+   "howUsed": "A description must say what a thing is and what it is made of, and the code follows from it.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "WooCommerce Shipping",
+   "url": "https://woocommerce.com/document/woocommerce-shipping/",
+   "publisher": "WooCommerce",
+   "howUsed": "Customs details are part of buying the label, not a separate job.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Classify",
+   "url": "https://zonos.com/docs/supply-chain/classify",
+   "publisher": "Zonos",
+   "howUsed": "Codes suggested from names, descriptions, materials and pictures.",
+   "accessed": "2026-12-31",
+   "verified": true
+  }
+ ],
+ "variants": [
+  {
+   "id": "customs-declaration-form",
+   "name": "Customs declaration form",
+   "usefulness": 26,
+   "idea": "One line per item: what it is, code, origin, value and weight. Faults show under the line.",
+   "bestFor": "Shops and offices that send parcels abroad and print the label themselves.",
+   "avoidWhen": "A broker makes the entries, or the carrier takes all data straight from the order.",
+   "tradeoffs": {
+    "gains": [
+     "Filled in from the order and the products",
+     "Vague words and missing codes are caught before the parcel leaves",
+     "The value and weight add up by themselves"
+    ],
+    "costs": [
+     "Six fields a line are a lot for a long order",
+     "Only as good as the product data behind it"
+    ]
+   },
+   "seenIn": [
+    "Shopify",
+    "USPS",
+    "WooCommerce Shipping"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title \"Customs declaration\" and one line: order, person, city, country",
+     "Lines in columns: What it is, Goods code (with a search button), Made in, Pieces, Value each, Weight each, remove",
+     "A line with a fault has the fault and a one-press repair under it",
+     "\"Add a line\"",
+     "Beside the lines: total value (24 px), weight of the goods, weight with the box, Why it is sent, the box \"Save codes to the products\"",
+     "\"See the form\" (plain) and \"Print with the label\" (filled), above it how many lines still need something"
+    ],
+    "flow": [
+     "Open it from the order. All lines are filled in from the products",
+     "Repair what is marked: \"Find it\" opens a search that already holds the description; choose a code",
+     "Check the total against the invoice",
+     "If you like, press \"See the form\" to read it as customs does",
+     "Press \"Print with the label\". The page says it is printed, where the paper goes, the number of the declaration, and that the data went to the carrier"
+    ],
+    "behaviour": [
+     "The lines come from the order: name for customs, code, origin, price paid, weight",
+     "One fault per line, the first that counts: description, code, origin, value, weight. A fault is shown at once for lines that came from the order, for a new line after the first press on Print",
+     "Words such as \"gift\", \"goods\", \"parts\", \"samples\" and \"accessories\" are refused, with a better text when the product gives one",
+     "A code has 6 to 10 digits. Six digits get their point when you leave the field",
+     "A value under the price paid is marked, with a button that puts the price back. \"Gift\" on a paid order shows a warning but does not block",
+     "Print with a fault left: nothing prints, the cursor goes to the first faulty field",
+     "With the box ticked, a code you choose here is saved to the product and filled in next time",
+     "A removed line can be brought back from the message"
+    ],
+    "states": [
+     "One code missing: red box, \"Goods code missing\", button \"Find it\"",
+     "Ready: no marks, only the filled button",
+     "Problems: vague name, price too low, origin missing, each with its own repair",
+     "Printed: title says so, number, value, \"Print again\" and \"Change it\""
+    ],
+    "keyboard": [
+     "Tab: through a line from left to right, then the next line",
+     "Enter in the code search: to the first result",
+     "Escape: closes the search and goes back to the button"
+    ],
+    "phone": "Each line becomes a block: description, then code and origin, then pieces, value and weight. The print button stays at the bottom with the number of lines to repair above it.",
+    "a11y": [
+     "Each line is a named group; each field has its label also when the column heading is hidden",
+     "A fault is tied to its field and read out",
+     "After printing, the focus is on the new title"
+    ],
+    "copy": [
+     "\"Say what it is and what it is made of\", not \"Invalid description\"",
+     "\"The customer paid £24.00. Customs compares it with the invoice.\"",
+     "\"Print with the label\", not \"Submit\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same lines as blocks; the camera reads the code from the product label"
+    },
+    {
+     "formFactor": "label printer",
+     "ref": "",
+     "how": "The declaration comes out as part of the shipping label, or as copies for the pouch"
+    },
+    {
+     "formFactor": "email",
+     "ref": "",
+     "how": "A commercial invoice as a PDF for the broker, from the same lines"
+    }
+   ],
+   "alternatives": [
+    "customs-declarations/customs-details-table",
+    "shipments/create-shipment",
+    "freight-shipping/customs-clearance"
+   ],
+   "states": [
+    "default",
+    "ready",
+    "problems",
+    "printed"
+   ],
+   "height": 720,
+   "width": "full",
+   "apps": [
+    "commerce",
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/commerce-admin/customs-declarations/customs-declaration-form.html",
+   "preview": "web/commerce-admin/customs-declarations/previews/customs-declaration-form.jpg",
+   "previewSize": [
+    1200,
+    720
+   ],
+   "previewPhone": "web/commerce-admin/customs-declarations/previews/customs-declaration-form-phone.jpg"
+  },
+  {
+   "id": "customs-fields-on-product",
+   "name": "Customs fields on the product page",
+   "usefulness": 25,
+   "idea": "Origin and goods code live on the product. Codes are suggested from the description.",
+   "bestFor": "Every shop that ships abroad: fill it in once, and each customs form is ready.",
+   "avoidWhen": "Hundreds of products are empty: start with the table.",
+   "tradeoffs": {
+    "gains": [
+     "Filled in once, used on every parcel",
+     "The code is offered, not looked up",
+     "You see how the form will read"
+    ],
+    "costs": [
+     "Somebody must know the origin of each product",
+     "A suggestion can be wrong and still look right"
+    ]
+   },
+   "seenIn": [
+    "Shopify"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "The description of the product, as it is on the page anyway",
+     "Heading \"Customs\" with a badge: Not complete, or Ready for customs",
+     "Country of origin: a list you can type in",
+     "Goods code: takes digits or a word",
+     "Up to three suggested codes, each with what it covers and the words that fit",
+     "\"Another code for one country\"",
+     "A grey box: \"On customs forms\" with the line as it will be printed",
+     "\"Save product\""
+    ],
+    "flow": [
+     "Write or open the product",
+     "If the description names a country, press \"Use Portugal\". Otherwise choose one",
+     "Press the suggested code that fits, or type a word such as \"mug\" and choose from the list",
+     "Read the line in the grey box: it is what customs sees",
+     "Save. A missing origin or code does not stop you, but the message says that customs forms will ask for it"
+    ],
+    "behaviour": [
+     "Suggestions follow the description while you type. They need a word for the thing itself (mug, scarf); a material alone suggests nothing",
+     "Best match first; \"Fits: stoneware, mug\" shows why, \"Only: mug\" warns that less fits",
+     "Nothing is filled in without a press",
+     "Suggestions go away when a code is there and come back when the field is emptied",
+     "Letters in the field search by word, digits search by the start of the code",
+     "6 to 10 digits; six digits get their point when you leave the field",
+     "A code for one country wins over the general one when a parcel goes there",
+     "A country set for the whole shop fills in new products, never old ones"
+    ],
+    "states": [
+     "Not complete: suggestions and red words in the grey box",
+     "Filled in: what the code covers stands under the field, badge \"Ready for customs\"",
+     "Codes for single countries: country, code and remove in a row",
+     "No suggestion: \"Say in the description what it is and what it is made of\"",
+     "Wrong: \"A goods code has 6 to 10 digits\""
+    ],
+    "keyboard": [
+     "Type in a list to filter, arrow keys and Enter to choose",
+     "Tab reaches each suggestion; Enter takes it and puts the cursor in the field"
+    ],
+    "phone": "One column. The words that fit go under each suggestion, and \"Save product\" fills the width.",
+    "a11y": [
+     "Suggestions are buttons that hold code and meaning",
+     "The badge and the grey box are read out when they change"
+    ],
+    "copy": [
+     "\"Where it was made, not where you bought it.\"",
+     "\"On customs forms\" with the real line, so nobody has to imagine it"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same fields in one column in the product editor"
+    },
+    {
+     "formFactor": "spreadsheet",
+     "ref": "",
+     "how": "Two columns in the product export: goods code and country of origin"
+    }
+   ],
+   "alternatives": [
+    "customs-declarations/customs-details-table",
+    "customs-declarations/goods-code-questions",
+    "product-editors/page-with-side-facts"
+   ],
+   "states": [
+    "default",
+    "filled",
+    "country-codes",
+    "no-suggestion",
+    "error"
+   ],
+   "height": 760,
+   "width": "container",
+   "apps": [
+    "commerce",
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/commerce-admin/customs-declarations/customs-fields-on-product.html",
+   "preview": "web/commerce-admin/customs-declarations/previews/customs-fields-on-product.jpg",
+   "previewSize": [
+    744,
+    761
+   ],
+   "previewPhone": "web/commerce-admin/customs-declarations/previews/customs-fields-on-product-phone.jpg"
+  },
+  {
+   "id": "import-duty-calculator",
+   "name": "Import duty and tax calculator",
+   "usefulness": 24,
+   "idea": "Say what it is, where it was made and what it costs. The sum to pay stands beside it.",
+   "bestFor": "Buyers who import now and then, and shops that tell customers what a parcel will cost.",
+   "avoidWhen": "The checkout can charge the duty itself: then show it there as part of the price.",
+   "tradeoffs": {
+    "gains": [
+     "One figure in a few seconds, without an account",
+     "Each part of the sum is explained",
+     "Shows when proof of origin saves money"
+    ],
+    "costs": [
+     "Rates must be kept up to date per country",
+     "An estimate: customs and the courier have the last word"
+    ]
+   },
+   "seenIn": [
+    "Canada Post",
+    "New Zealand Customs"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title and which country the goods arrive in",
+     "Goods line: What is it, Made in, Price of all",
+     "Under the line, only where there is a trade agreement: the box \"The seller gives proof of origin\" with the two rates",
+     "\"Add other goods in the same parcel\"",
+     "Shipping and insurance for the whole parcel",
+     "Result box: the sum to pay (40 px), then duty for each kind of goods, extra duty, import VAT, and the goods with everything"
+    ],
+    "flow": [
+     "Choose the goods and the country they were made in",
+     "Type the price of all pieces, then the shipping",
+     "Read the sum. It changes 0.3 seconds after the last key",
+     "Tick the proof of origin to see what it saves",
+     "Add more goods if they come in the same parcel: they are counted together"
+    ],
+    "behaviour": [
+     "Duty = rate × (price + this line’s share of the shipping). Shipping is shared by price",
+     "Import VAT = 20% of goods, shipping and all duty",
+     "Goods worth £135 or less in total: no duty, and the seller adds the VAT at checkout. The limit counts the whole parcel, not each line, and without shipping",
+     "Proof of origin sets the duty to 0% where an agreement says so. Without the tick, the full rate",
+     "Extra duty for certain countries is its own line, never hidden in the rate",
+     "A new line takes the country of the line before",
+     "Lines that are not filled in are left out, and the box says so",
+     "Says \"about\", and that the courier may add a fee"
+    ],
+    "states": [
+     "One item: the sum and three lines",
+     "Several goods: one duty line for each kind",
+     "Nothing to pay: £0.00 and why",
+     "Trade agreement: 0% with its reason",
+     "Empty: \"£ ?\" and what is still needed in words"
+    ],
+    "keyboard": [
+     "Tab through the line, then shipping",
+     "Letters choose in the two lists",
+     "Enter on Add puts the cursor in the new line"
+    ],
+    "phone": "The fields come first, the full sum below them. A bar at the bottom always shows the sum to pay, and \"How it adds up\" goes to the parts.",
+    "a11y": [
+     "The result is read out as a whole after a change",
+     "Each line of goods is a group with labels"
+    ],
+    "copy": [
+     "\"To pay when it arrives, about\", not \"Estimated landed cost\"",
+     "\"Goods with everything\" for the last sum"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Fields above, sum in a bar at the bottom"
+    },
+    {
+     "formFactor": "checkout",
+     "ref": "shipments/duties-at-checkout",
+     "how": "The same sum as a line in the total, paid with the order"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "\"What duty do I pay on shoes from Vietnam for 200 pounds?\" answered with one sum and its two parts"
+    }
+   ],
+   "alternatives": [
+    "shipments/duties-at-checkout",
+    "shipments/choose-when-to-pay-duties",
+    "checkers-calculators"
+   ],
+   "states": [
+    "default",
+    "several",
+    "trade-agreement",
+    "no-duty",
+    "empty"
+   ],
+   "height": 720,
+   "width": "full",
+   "apps": [
+    "commerce",
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/commerce-admin/customs-declarations/import-duty-calculator.html",
+   "preview": "web/commerce-admin/customs-declarations/previews/import-duty-calculator.jpg",
+   "previewSize": [
+    1200,
+    720
+   ],
+   "previewPhone": "web/commerce-admin/customs-declarations/previews/import-duty-calculator-phone.jpg"
+  },
+  {
+   "id": "goods-code-tree",
+   "name": "Browse the tariff",
+   "usefulness": 23,
+   "idea": "Go down from kind of goods to the exact code, or search. Duty stands beside each line.",
+   "bestFor": "People who import many kinds of goods, and anybody who must check a code.",
+   "avoidWhen": "The same few goods come back every time: questions are quicker.",
+   "tradeoffs": {
+    "gains": [
+     "Holds every code there is",
+     "You see the neighbours, so a wrong turn shows",
+     "Duty is there before you choose"
+    ],
+    "costs": [
+     "Official words are hard to read",
+     "Five or six levels to the end"
+    ]
+   },
+   "seenIn": [
+    "UK Trade Tariff",
+    "Canada Post"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title and one large search box: a word or the first digits",
+     "The way so far: each level on its own line with its number; press one to go back",
+     "One question: \"Which fits best?\"",
+     "The next level as rows: number, words, duty or its range, arrow",
+     "At the end a box: the full code and the duty in large figures, what else applies, \"Use this code\" and \"Copy\""
+    ],
+    "flow": [
+     "Type a word, or choose the kind of goods",
+     "Go down level by level; the rows above the question show where you are",
+     "At the last level the code box appears",
+     "Press \"Use this code\": it goes into the product or the declaration you came from"
+    ],
+    "behaviour": [
+     "Search looks at a line and everything above it, so \"mug porcelain\" finds the right one. Everyday words are translated: mug to tableware, jumper to jerseys",
+     "Best 8 results. Headings before single codes; each result shows the two levels above it",
+     "Digits search from the start of the code, with or without points and spaces",
+     "A row with levels under it shows the lowest and highest duty: \"4 to 8%\"",
+     "\"Other\" always says \"None of the lines above\"",
+     "Lines without a number of their own (such as \"Of cotton\") are levels too, with the number left empty",
+     "Going back never loses the search box"
+    ],
+    "states": [
+     "Start: 21 kinds of goods with their chapters",
+     "On the way: the path, then the next level",
+     "Code found: box with code and duty",
+     "Search: results with the way to them",
+     "Nothing found: a plainer word is suggested"
+    ],
+    "keyboard": [
+     "/: to the search box",
+     "Arrow down from the search box: to the first row; arrow up and down: between rows",
+     "Arrow right or Enter: one level down; arrow left: one level up, to the row you came from"
+    ],
+    "phone": "The number goes above the words in each row. The path stays above the question in small rows.",
+    "a11y": [
+     "Path is an ordered list called \"Where you are\"",
+     "After each step the question has the focus, or the first row when you use the keyboard",
+     "The number of results is read out"
+    ],
+    "copy": [
+     "\"Which fits best? Import duty stands on the right.\"",
+     "Own short words for the first two levels, official words below"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same rows, number above words"
+    },
+    {
+     "formFactor": "chat",
+     "ref": "",
+     "how": "Describe the goods, get three codes with their reasons, choose one"
+    }
+   ],
+   "alternatives": [
+    "customs-declarations/goods-code-questions",
+    "tree-tables",
+    "comboboxes"
+   ],
+   "states": [
+    "default",
+    "heading",
+    "chosen",
+    "search",
+    "none"
+   ],
+   "height": 760,
+   "width": "container",
+   "apps": [
+    "commerce",
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/commerce-admin/customs-declarations/goods-code-tree.html",
+   "preview": "web/commerce-admin/customs-declarations/previews/goods-code-tree.jpg",
+   "previewSize": [
+    744,
+    782
+   ],
+   "previewPhone": "web/commerce-admin/customs-declarations/previews/goods-code-tree-phone.jpg"
+  },
+  {
+   "id": "goods-code-questions",
+   "name": "Goods code by questions",
+   "usefulness": 22,
+   "idea": "Answer two to four plain questions, one at a time, and get the code with its reasons.",
+   "bestFor": "People who send goods now and then and do not know tariff words.",
+   "avoidWhen": "You have hundreds of kinds of goods: nobody can write questions for all.",
+   "tradeoffs": {
+    "gains": [
+     "No tariff words to learn",
+     "Says how to tell knitted from woven, or stoneware from china",
+     "The reasons can be shown to customs"
+    ],
+    "costs": [
+     "Somebody has to write and keep the questions",
+     "Covers only the goods it was made for"
+    ]
+   },
+   "seenIn": [
+    "GOV.UK smart answers"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Answers so far, each with \"Change\"",
+     "One question as the title",
+     "Two to six answers as wide buttons, some with a short hint",
+     "\"How do I tell?\" with a test you can do at the table",
+     "At the end: the code (40 px), what it covers, duty and VAT, \"Use this code\", \"Copy\", and \"Why this code\""
+    ],
+    "flow": [
+     "Choose what you are sending",
+     "Answer the next question. A press goes on at once",
+     "Not sure? Open \"How do I tell?\"",
+     "Read the code and its reasons, then use it",
+     "Wrong answer: press \"Change\" beside it. Only the questions after it come again"
+    ],
+    "behaviour": [
+     "Only questions that change the code are asked: a belt needs one, a scarf up to three",
+     "After \"Change\" the old answer is marked, and later answers stay if you choose the same again",
+     "The last answer is always \"Something else\", which opens the full tariff",
+     "No half result: before the last answer no code is shown",
+     "The next answer takes no press for half a second, so a double press does not answer twice"
+    ],
+    "states": [
+     "First question: six kinds of goods",
+     "Question with help open",
+     "Code found, with reasons",
+     "Not listed: a way to the full tariff"
+    ],
+    "keyboard": [
+     "Tab and Enter: choose an answer",
+     "After each answer the focus is on the next question"
+    ],
+    "phone": "The same, answers fill the width. Answers so far stand in two lines each with \"Change\" on the right.",
+    "a11y": [
+     "The question is the heading and names the group of answers",
+     "Each \"Change\" button names its question"
+    ],
+    "copy": [
+     "Ask about the thing, not the tariff: \"Is the fabric knitted or woven?\"",
+     "Hints describe what a hand or an eye can check: \"Pull it sideways.\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "One question a screen"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "The same questions read out one after the other"
+    }
+   ],
+   "alternatives": [
+    "customs-declarations/goods-code-tree",
+    "multi-step-forms",
+    "quizzes"
+   ],
+   "states": [
+    "default",
+    "question",
+    "result",
+    "not-listed"
+   ],
+   "height": 620,
+   "width": "container",
+   "apps": [
+    "commerce",
+    "any"
+   ],
+   "linkedFrom": [
+    {
+     "ref": "customs-declarations/customs-fields-on-product",
+     "as": "alternative"
+    }
+   ],
+   "path": "web/commerce-admin/customs-declarations/goods-code-questions.html",
+   "preview": "web/commerce-admin/customs-declarations/previews/goods-code-questions.jpg",
+   "previewSize": [
+    728,
+    529
+   ],
+   "previewPhone": "web/commerce-admin/customs-declarations/previews/goods-code-questions-phone.jpg"
+  },
+  {
+   "id": "customs-details-table",
+   "name": "Customs details in bulk",
+   "usefulness": 21,
+   "idea": "Every product without a code or origin in one table. Take the suggestions, or type down the column.",
+   "bestFor": "The first time a shop sends abroad, or after an import of products.",
+   "avoidWhen": "Only a few products are missing something: do it on their pages.",
+   "tradeoffs": {
+    "gains": [
+     "The sure codes are filled in with one press",
+     "Typing goes down the column like in a spreadsheet",
+     "Shows when you are done"
+    ],
+    "costs": [
+     "Easy to take a wrong suggestion among many",
+     "Only one code per product, none for single countries"
+    ]
+   },
+   "seenIn": [
+    "Shopify"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title and the filled button \"Use 6 suggested codes\"",
+     "Two figures that are the filter: Something missing, All products",
+     "Table: tick box, product with its material, goods code, made in",
+     "A suggested code stands grey and slanted in the empty field with \"Use\" beside it and what it covers below",
+     "With rows ticked, a bar: Made in, Same code"
+    ],
+    "flow": [
+     "Open the page: it shows only what is missing",
+     "Press \"Use 6 suggested codes\" for the sure ones",
+     "Look at the others: take the code or type one, Enter goes to the next",
+     "Tick products from one country and set \"Made in\" for all",
+     "When nothing is missing, the page says so"
+    ],
+    "behaviour": [
+     "Everything saves at once; actions on many rows can be undone from the message",
+     "Only sure suggestions count in the button. An unsure one says what to check (\"If it is knitted\") and waits for a press",
+     "A finished row stays where it is until the filter is pressed again, so nothing jumps",
+     "A missing country is red, a missing code is an empty field",
+     "A list copied from a spreadsheet and pasted into a code field fills downwards; a second column fills \"Made in\"",
+     "A wrong length is marked: \"6 to 10 digits\""
+    ],
+    "states": [
+     "Something missing: the rows to do",
+     "One left: only the unsure one",
+     "All: every product, finished ones too",
+     "Complete: \"Every product is ready for customs\""
+    ],
+    "keyboard": [
+     "Enter or arrow down: the same field one row below; Shift Enter or arrow up: one above",
+     "Enter in an empty field with a suggestion takes it and goes on",
+     "Shift click: ticks all rows in between"
+    ],
+    "phone": "Each product is a block: name on top, code and country side by side below it.",
+    "a11y": [
+     "Each field and button names its product",
+     "The figures work as tabs",
+     "Suggestions are not values: an empty field stays empty for a screen reader and \"Use 6912.00 for Stoneware mug\" says the rest"
+    ],
+    "copy": [
+     "\"Something missing\", not \"Incomplete records\"",
+     "\"Use 6 suggested codes\" with the real number"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Blocks instead of rows; one product after the other"
+    },
+    {
+     "formFactor": "spreadsheet",
+     "ref": "",
+     "how": "Export, fill in two columns, import again"
+    }
+   ],
+   "alternatives": [
+    "customs-declarations/customs-fields-on-product",
+    "editable-grids",
+    "bulk-actions/change-many-at-once"
+   ],
+   "states": [
+    "default",
+    "all",
+    "one-left",
+    "complete"
+   ],
+   "height": 760,
+   "width": "full",
+   "apps": [
+    "commerce",
+    "any"
+   ],
+   "linkedFrom": [
+    {
+     "ref": "customs-declarations/customs-declaration-form",
+     "as": "alternative"
+    }
+   ],
+   "path": "web/commerce-admin/customs-declarations/customs-details-table.html",
+   "preview": "web/commerce-admin/customs-declarations/previews/customs-details-table.jpg",
+   "previewSize": [
+    1200,
+    760
+   ],
+   "previewPhone": "web/commerce-admin/customs-declarations/previews/customs-details-table-phone.jpg"
+  }
+ ],
+ "created": "2026-12-31",
+ "linkedFrom": [],
+ "path": "web/commerce-admin/customs-declarations",
+ "doc": "index/types/customs-declarations.md",
+ "devices": [],
+ "review": null
+}

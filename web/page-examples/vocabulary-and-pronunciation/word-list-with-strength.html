@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word list with strength</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.page { max-width: 860px; margin-inline: auto; padding: 32px; display: grid; gap: 20px; }
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+.head h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); } .head p { margin: 2px 0 0; }
+.tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.tools .ui-control { flex: 1 1 200px; }
+.list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.list > li { border-bottom: 1px solid var(--line); }
+.row { display: grid; grid-template-columns: 40px minmax(0, 1.1fr) minmax(0, 1.2fr) 92px 96px 24px; align-items: center; gap: 12px; min-height: 52px; }
+.row b { font-size: var(--fs-16); font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.open { all: unset; display: contents; cursor: pointer; }
+.row:hover { background: var(--wash-1); } .row { position: relative; }
+.open::after { content: ''; position: absolute; inset: 0 0 0 48px; cursor: pointer; }
+.open:focus-visible::after { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: var(--r-md); }
+.bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; width: 80px; }
+.bars i { height: 10px; border-radius: 2px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-press); }
+.bars i.on { background: var(--text-muted); box-shadow: none; }
+.fading .bars i.on { background: var(--warn); }
+.due { font-size: var(--fs-13); color: var(--text-muted); } .fading .due { color: var(--warn); font-weight: var(--fw-strong); }
+.chev { color: var(--text-muted); transition: transform var(--dur-1); } [aria-expanded="true"] ~ .chev { transform: rotate(180deg); }
+.more { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 4px 12px 16px 52px; } .more p { flex: 1 1 260px; margin: 0; }
+.card { display: grid; gap: 8px; justify-items: center; align-content: center; min-height: 190px; text-align: center; }
+.card b { font-size: var(--fs-32); line-height: var(--lh-32); overflow-wrap: anywhere; } .card span { font-size: var(--fs-20); }
+.foot2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+@media (max-width: 639px) {
+  .page { padding: 20px 16px 32px; } .head .ui-btn { width: 100%; }
+  .row { grid-template-columns: 44px minmax(0, 1fr) 84px; gap: 0 8px; padding: 8px 0; }
+  .row > .hear { grid-row: 1 / 3; } .row b { grid-column: 2; } .row .en { grid-column: 2; grid-row: 2; color: var(--text-muted); font-size: var(--fs-13); }
+  .row .bars { grid-column: 3; grid-row: 1; } .row .due { grid-column: 3; grid-row: 2; } .chev { display: none; }
+  .more { padding: 4px 0 16px 52px; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="head"><div><h1 id="h"></h1><p class="ui-muted" id="sub"></p></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button></header>
+  <div class="tools" id="tools">
+    <span class="ui-segment" role="group" aria-label="Show" id="show"><button aria-pressed="true" data-value="all">All</button><button aria-pressed="false" data-value="fading">Fading</button><button aria-pressed="false" data-value="strong">Strong</button></span>
+    <div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" placeholder="Find a word" aria-label="Find a word"></div>
+  </div>
+  <ul class="list" id="list"></ul>
+  <div class="ui-row" id="rest"></div>
+  <div class="ui-empty" id="none" hidden></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="drill" data-ui-strict><button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dt">Practise</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Stop practising"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="card" id="card" aria-live="polite"></div></div>
+  <div class="ui-dialog__foot" id="df"></div>
+</dialog>
+<script>
+const $ = id => document.getElementById(id);
+// word, meaning, strength 0-4, days until it is due (0 or less: fading), sentence
+const BASE = `la factura|invoice|2|0|¿Me puede enviar la factura?
+el plazo|deadline|1|0|El plazo termina el viernes.
+el reembolso|refund|2|-1|El reembolso tarda cinco días.
+devolver|to return something|3|0|Quiero devolver una caja.
+adjuntar|to attach|1|-2|Voy a adjuntar el recibo.
+el proveedor|supplier|2|0|El proveedor no contesta.
+el presupuesto|quote, budget|3|0|Le envío el presupuesto hoy.
+la queja|complaint|1|0|Tenemos una queja de un cliente.
+la firma|signature|1|1|Falta la firma en la página dos.
+vencer|to fall due|1|1|La factura vence el lunes.
+el almacén|warehouse|2|2|El almacén abre a las ocho.
+el descuento|discount|2|2|¿Hay descuento por cantidad?
+el impuesto|tax|2|3|El precio incluye el impuesto.
+el envío|delivery|3|5|El envío es gratis.
+entregar|to deliver|3|5|Entregamos por la mañana.
+el recibo|receipt|3|6|Guarde el recibo, por favor.
+la cita|appointment|3|7|Tengo una cita a las diez.
+la reunión|meeting|4|11|La reunión empieza a las nueve.
+el pedido|order|4|12|El pedido llega el jueves.
+la cuenta|account, bill|4|14|¿Cuál es su número de cuenta?
+el correo electrónico de confirmación|confirmation email|4|15|¿Recibió el correo electrónico de confirmación?
+el jueves|Thursday|4|18|El pedido llega el jueves.
+pagar|to pay|4|21|¿Puedo pagar con tarjeta?
+la caja|box|4|24|Quiero devolver una caja.`.split('\n').map((l, i) => { const [es, en, s, d, ex] = l.split('|'); return { id: i, es, en, s: +s, d: +d, ex }; });
+let words, view = 'all', open = null, shown = 12, queue = [], tally;
+const DAYS = [1, 1, 3, 7, 15];
+const when = d => d <= 0 ? 'Fading' : d === 1 ? 'Tomorrow' : `In ${d} days`;
+const bars = s => `<span class="bars" role="img" aria-label="Strength ${s} of 4">${[1, 2, 3, 4].map(i => `<i class="${i <= s ? 'on' : ''}"></i>`).join('')}</span>`;
+const fading = () => words.filter(w => w.d <= 0).sort((a, b) => a.s - b.s || a.d - b.d);
+function speak(text) { const s = window.speechSynthesis, v = s && s.getVoices().find(v => v.localService && v.lang.startsWith('es')); if (!v) return ui.toast('This device has no Spanish voice'); s.cancel(); const u = new SpeechSynthesisUtterance(text); u.voice = v; u.lang = v.lang; u.rate = .85; s.speak(u); }
+function draw() {
+  const f = fading().length, none = !words.length;
+  $('h').textContent = none ? 'Your words' : f ? `${f} word${f > 1 ? 's are' : ' is'} fading` : 'Nothing is fading today';
+  const next = Math.min(...words.map(w => w.d));
+  $('sub').textContent = none ? '' : f ? `Practise ${f > 1 ? 'them' : 'it'} today and ${f > 1 ? 'they stay' : 'it stays'}. ${words.length} words in all.` : `The next one is due ${when(next).toLowerCase()}. ${words.length} words in all.`;
+  $('go').hidden = none; $('go').textContent = f ? `Practise ${f} word${f > 1 ? 's' : ''}` : 'Practise the weakest 5'; $('go').classList.toggle('ui-btn--primary', !!f);
+  const q = $('q').value, all = words.filter(w => (view === 'all' || (view === 'fading' ? w.d <= 0 : w.s === 4)) && ui.matches(w.es + ' ' + w.en, q)).sort((a, b) => (a.d <= 0 ? 0 : a.d) - (b.d <= 0 ? 0 : b.d) || a.s - b.s);
+  $('tools').hidden = none;
+  $('list').hidden = !all.length;
+  $('list').innerHTML = all.slice(0, shown).map(w => `<li><div class="row ${w.d <= 0 ? 'fading' : ''}">
+    <button class="ui-btn ui-btn--ghost ui-btn--icon hear" data-hear="${w.id}" aria-label="Hear ${ui.escape(w.es)}"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M3.5 7.8v4.4h2.8L10 15.5v-11L6.300 7.800zM13 7.500a3.600 3.600 0 0 1 0 5M15.300 5.300a6.700 6.700 0 0 1 0 9.400"/></svg></button>
+    <button class="open" data-open="${w.id}" aria-expanded="${open === w.id}"><b lang="es">${ui.mark(w.es, q)}</b></button><span class="en">${ui.mark(w.en, q)}</span>${bars(w.s)}<span class="due">${when(w.d)}</span><span class="chev">${ui.icon('chevron-down', 'sm')}</span></div>
+    ${open === w.id ? `<div class="more"><p lang="es">${w.ex}</p><button class="ui-btn ui-btn--sm" data-one="${w.id}">Practise</button><button class="ui-btn ui-btn--sm ui-btn--ghost" data-known="${w.id}">I know this for good</button></div>` : ''}</li>`).join('');
+  $('rest').innerHTML = all.length > shown ? `<button class="ui-btn" data-all>Show all ${all.length}</button>` : '';
+  $('none').hidden = !!all.length;
+  if (!all.length) $('none').innerHTML = none ? `<i data-ui-art="box"></i><h3>No words yet</h3><p>Words you meet in a lesson turn up here by themselves.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" onclick="ui.setState('default')">Start the first lesson</button></div>` : q ? `<h3>No word like “${ui.escape(q)}”</h3><div class="ui-empty__actions"><button class="ui-btn" data-clear>Clear the search</button></div>` : `<h3>${view === 'fading' ? 'Nothing is fading' : 'No strong words yet'}</h3>`;
+}
+function start(list) { queue = list.slice(); tally = { n: list.length, up: 0, back: 0 }; ui.open('drill', document.activeElement); ask(); }
+function ask() {
+  const w = queue[0], i = tally.up + tally.back + 1;
+  if (!w) {
+    $('dt').textContent = 'Done'; $('card').innerHTML = `<b>${tally.up} stronger</b><span class="ui-muted">${tally.back ? `${tally.back} ${tally.back > 1 ? 'come' : 'comes'} back tomorrow` : 'None forgotten'}</span>`;
+    $('df').innerHTML = '<button class="ui-btn ui-btn--primary" data-ui-close>Back to the list</button>'; $('df').firstChild.focus(); return;
+  }
+  $('dt').textContent = `${i} of ${tally.n}`;
+  $('card').innerHTML = `<b lang="es">${w.es}</b>`;
+  $('df').innerHTML = '<button class="ui-btn ui-btn--primary ui-btn--block" data-show>Show the meaning</button>'; $('df').firstChild.focus();
+}
+function answer(ok) {
+  const w = queue.shift();
+  if (ok) { w.s = Math.min(4, w.s + 1); w.d = DAYS[w.s] ; tally.up++; } else { w.s = 1; w.d = 1; tally.back++; }
+  draw(); ask();
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return; const d = t.dataset;
+  if (d.hear) speak(words.find(w => w.id == d.hear).es);
+  if (d.open) { open = open == d.open ? null : +d.open; draw(); document.querySelector(`[data-open="${d.open}"]`).focus(); }
+  if (d.one) start([words.find(w => w.id == d.one)]);
+  if (d.known) { const old = words, w = words.find(w => w.id == d.known); words = words.filter(x => x !== w); open = null; draw(); $('q').focus({ preventScroll: true }); ui.toast(`“${w.es}” is off the list`, { action: 'Undo', onAction() { words = old; draw(); } }); }
+  if ('all' in d) { shown = 999; draw(); }
+  if ('clear' in d) { $('q').value = ''; draw(); $('q').focus(); }
+  if ('show' in d) { const w = queue[0]; $('card').innerHTML = `<b lang="es">${w.es}</b><span>${w.en}</span><span class="ui-small ui-muted" lang="es" style="font-size:var(--fs-14)">${w.ex}</span>`; $('df').innerHTML = '<div class="foot2"><button class="ui-btn ui-btn--lg" data-no>Forgot</button><button class="ui-btn ui-btn--primary ui-btn--lg" data-yes>Knew it</button></div>'; ui.settle($('df')); $('df').querySelector('[data-yes]').focus(); }
+  if ('no' in d || 'yes' in d) { answer('yes' in d); ui.settle($('df'), 300); }
+});
+$('go').onclick = () => start(fading().length ? fading() : words.slice().sort((a, b) => a.s - b.s || a.d - b.d).slice(0, 5));
+$('q').oninput = () => { shown = 12; draw(); };
+$('show').addEventListener('ui:change', e => { view = e.detail.value; shown = 12; open = null; draw(); });
+document.addEventListener('ui:state', () => {
+  words = BASE.map(w => ({ ...w })); open = null;
+  if (ui.state === 'nothing-fading') words.forEach(w => { if (w.d <= 0) { w.s = Math.min(4, w.s + 1); w.d = DAYS[w.s]; } });
+  if (ui.state === 'empty') words = [];
+  if (ui.state === 'word-open') open = 0;
+  draw();
+});
+words = BASE.map(w => ({ ...w })); if (!ui.state || ui.state === 'default') draw();
+</script>
+</body>
+</html>

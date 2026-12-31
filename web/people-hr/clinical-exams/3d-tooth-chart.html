@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D tooth chart</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .wrap { margin: 0 auto; padding: 32px 32px 40px; }
+  .who { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin-bottom: 20px; } .who h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; } .who p { margin: 0; color: var(--text-muted); }
+  .end { margin: 24px 0 0; font-size: var(--fs-13); color: var(--text-muted); }
+  @media (max-width: 640px) { .wrap { padding: 20px 16px 32px; } }
+
+  .wrap { max-width: 1160px; } .who { margin-bottom: 12px; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 40px; align-items: start; }
+  .view { position: relative; border-radius: var(--r-lg); background: var(--surface-2); overflow: hidden; } canvas { display: block; width: 100%; height: 520px; cursor: grab; touch-action: pan-y; } canvas:active { cursor: grabbing; } canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; border-radius: var(--r-lg); }
+  .sides { display: flex; justify-content: center; margin-top: 12px; } .sides .ui-segment > button { height: 36px; padding: 0 16px; }
+  .panel h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; } .panel > p { margin: 0 0 16px; color: var(--text-muted); min-height: 20px; } .btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 24px; } .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .log { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .log button { display: flex; gap: 12px; width: 100%; min-height: 40px; align-items: center; padding: 0 4px; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .log button:hover { background: var(--wash-1); } .log b { min-width: 24px; font-variant-numeric: tabular-nums; } .log .none { padding: 12px 4px; color: var(--text-muted); }
+  @media (max-width: 900px) { .cols { grid-template-columns: minmax(0, 1fr); gap: 24px; } canvas { height: 340px; } } @media (max-width: 640px) { canvas { height: 300px; } .sides .ui-segment { width: 100%; } .sides .ui-segment > button { flex: 1; padding: 0 4px; } .btns .ui-btn, .log button { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="who"><h1>Tooth chart in 3D</h1><p>Daniel Okoro, 41</p></header>
+  <div class="cols">
+    <section><div class="view"><canvas id="cv" tabindex="0" role="img" aria-label="Model of the teeth. Arrow keys turn it. Choose a tooth from the list beside it"></canvas></div>
+      <div class="sides"><span class="ui-segment" role="group" aria-label="Look from" id="sides"><button type="button" data-value="right">Right</button><button type="button" data-value="front">Front</button><button type="button" data-value="left">Left</button><button type="button" data-value="upper">Upper</button><button type="button" data-value="lower">Lower</button></span></div></section>
+    <section class="panel"><h2 id="ttl"></h2><p id="sub" role="status"></p>
+      <div class="two"><span class="ui-select"><select id="tooth" aria-label="Tooth"></select></span><span class="ui-select"><select id="face" aria-label="Surface"></select></span></div>
+      <div class="btns" id="btns" role="group" aria-label="Mark"></div><ul class="log" id="log" aria-label="Recorded"></ul></section>
+  </div>
+  <p class="end">Example data, not medical advice.</p>
+</main>
+<script>
+  /* World (FDI) numbers as the dentist sees the mouth: the patient's right is on the left. */
+  const UP = [18, 17, 16, 15, 14, 13, 12, 11, 21, 22, 23, 24, 25, 26, 27, 28], LOW = [48, 47, 46, 45, 44, 43, 42, 41, 31, 32, 33, 34, 35, 36, 37, 38], ALLT = [...UP, ...LOW];
+  const quad = (t) => Math.floor(t / 10), pos = (t) => t % 10, upper = (t) => [1, 2, 5, 6].includes(quad(t)), right = (t) => [1, 4, 5, 8].includes(quad(t)), front = (t) => pos(t) < 4, child = (t) => quad(t) > 4;
+  const kind = (t) => (pos(t) < 3 ? 'incisor' : pos(t) === 3 ? 'canine' : child(t) || pos(t) > 5 ? 'molar' : 'premolar');
+  const title = (t) => `${upper(t) ? 'Upper' : 'Lower'} ${right(t) ? 'right' : 'left'} ${child(t) ? 'baby ' : ''}${[, 'central incisor', 'lateral incisor', 'canine', ...(child(t) ? ['first molar', 'second molar'] : ['first premolar', 'second premolar', 'first molar', 'second molar', 'wisdom tooth'])][pos(t)]}`;
+  /* The five surfaces. M and D are the sides towards and away from the middle of the mouth. */
+  const FACE = { M: 'side to the middle', O: 'chewing surface', D: 'side to the back', B: 'cheek side', L: 'tongue side' }, faceName = (t, f) => (f === 'O' && front(t) ? 'biting edge' : f === 'B' && front(t) ? 'lip side' : f === 'L' && upper(t) ? 'palate side' : FACE[f]);
+  const letter = (t, f) => (f === 'O' && front(t) ? 'I' : f === 'L' && upper(t) ? 'P' : f), order = (t, set) => ['M', 'O', 'D', 'B', 'L'].filter((f) => set.has(f)).map((f) => letter(t, f)).join('');
+  /** Which surface lies where in a drawn square: top, right, bottom, left, middle. */
+  const place = (t) => ({ top: upper(t) ? 'B' : 'L', bottom: upper(t) ? 'L' : 'B', left: right(t) ? 'D' : 'M', right: right(t) ? 'M' : 'D', mid: 'O' });
+
+  const el = (x) => document.getElementById(x), S = ui.state, KINDS = { Decay: 1, Filling: 1, Crown: 0, 'Root canal': 0, Implant: 0, Missing: 0 }, mouth = {};
+  const of = (t) => (mouth[t] ??= { faces: {}, tooth: new Set() }), VIEW = { front: [0, .12], right: [1.15, .1], left: [-1.15, .1], upper: [0, -1.45], lower: [0, 1.45] };
+  if (S !== 'empty') { Object.assign(of(16).faces, { M: 'Decay', O: 'Decay' }); Object.assign(of(26).faces, { O: 'Filling' }); of(36).tooth.add('Crown'); of(36).tooth.add('Root canal'); of(46).tooth.add('Implant'); of(48).tooth.add('Missing'); of(21).faces.B = 'Filling'; }
+  let sel = S === 'empty' ? null : 16, face = S === 'empty' ? 'O' : 'O', side = S === 'from-below' ? 'upper' : S === 'empty' ? 'front' : 'right', [yaw, pitch] = VIEW[side];
+
+  /* ---- the model: every tooth is a rounded block and one to three tapered roots, standing along an arch */
+  const SIZE = { molar: [10, 7.5, 10], premolar: [7, 8.5, 9], canine: [7.4, 10.5, 8], incisor: [7.8, 10.5, 6.2] }, model = [];
+  const arch = (d) => { let x = 0, z = 0, a = 0; const step = .25; for (let s = 0; s < d; s += step) { a = 1.42 * Math.min(1, (s / 34) ** .8); x += Math.cos(a) * step; z -= Math.sin(a) * step; } return [x, z, a]; };
+  const block = (w, h, d, thin) => { const quads = [], N = 14, M = 8, p = .55, sp = (v, e) => Math.sign(v) * Math.abs(v) ** e, pt = (i, j) => { const u = i / N * Math.PI * 2, v = (j / M - .5) * Math.PI, y = sp(Math.sin(v), p), taper = 1 - .16 * (1 - y) / 2; return [w / 2 * sp(Math.cos(v), p) * sp(Math.cos(u), .7) * taper, h / 2 * y, d / 2 * sp(Math.cos(v), p) * sp(Math.sin(u), .7) * taper * (thin ? 1 - .6 * (y + 1) / 2 : 1)]; }; for (let i = 0; i < N; i++) for (let j = 0; j < M; j++) quads.push([pt(i, j), pt(i + 1, j), pt(i + 1, j + 1), pt(i, j + 1)]); return quads; };
+  const cone = (r, len, dx, dz, lean) => { const quads = [], N = 8, M = 4, pt = (i, j) => { const k = j / M, u = i / N * Math.PI * 2, q = r * (1 - k * .82); return [dx + lean * k + Math.cos(u) * q, -len * k, dz + Math.sin(u) * q]; }; for (let i = 0; i < N; i++) for (let j = 0; j < M; j++) quads.push([pt(i, j + 1), pt(i + 1, j + 1), pt(i + 1, j), pt(i, j)]); return quads; };
+  for (const t of ALLT) {
+    const k = kind(t), scale = !upper(t) && front(t) ? (pos(t) < 3 ? .72 : .92) : 1, [w, h, d] = SIZE[k]; let along = 0; for (let i = 1; i < pos(t); i++) { const b = SIZE[kind(quad(t) * 10 + i)][0] * (!upper(t) && i < 4 ? (i < 3 ? .72 : .92) : 1); along += b; } along += w * scale / 2;
+    const [ax, az, a] = arch(along * (upper(t) ? 1 : 1.04)), sx = right(t) ? -1 : 1, up = upper(t) ? 1 : -1, len = k === 'canine' ? 16 : k === 'molar' ? 12 : 13, R = k === 'molar' ? (upper(t) ? [[-2.6, 2, -1], [2.6, 2, 1], [0, -2.6, 0]] : [[-2.4, 0, -1], [2.4, 0, 1]]) : [[0, 0, 0]];
+    const parts = [...R.map(([x, z, l]) => ({ root: true, quads: cone(k === 'molar' ? 2 : 2.6, len, x, z, l) })), { quads: block(w * scale * .97, h, d, front(t)).map((q) => q.map(([x, y, z]) => [x, y + h / 2 - 1, z])) }];
+    /* tooth space: x along the arch towards the back, y to the biting edge, z to the cheek */
+    const put = ([x, y, z]) => [sx * (ax + x * Math.cos(a) + z * Math.sin(a)), up * (h + 1.2 - y) * 1 - (up > 0 ? 0 : 0), az - x * Math.sin(a) + z * Math.cos(a)];
+    parts.forEach((p) => { const mid = [0, 0, 0]; p.quads = p.quads.map((q) => { const l = q.reduce((s, v) => [s[0] + v[0] / 4, s[1] + v[1] / 4, s[2] + v[2] / 4], [0, 0, 0]), n = [l[0] / (w * scale), (l[1] - h / 2 + 1) / h * 1.02, l[2] / d], big = [0, 1, 2].reduce((m, i) => (Math.abs(n[i]) > Math.abs(n[m]) ? i : m), 0); return { f: p.root ? null : big === 1 ? (n[1] > 0 ? 'O' : (Math.abs(n[0]) > Math.abs(n[2]) ? (n[0] > 0 ? 'D' : 'M') : n[2] > 0 ? 'B' : 'L')) : big === 0 ? (n[0] > 0 ? 'D' : 'M') : n[2] > 0 ? 'B' : 'L', v: q.map(put) }; }); p.quads.forEach((q) => q.v.forEach((v) => v.forEach((c, i) => { mid[i] += c / p.quads.length / 4; }))); p.mid = mid; p.t = t; model.push(p); });
+  }
+  const depth = model.map((p) => p.mid[2]), zMid = (Math.min(...depth) + Math.max(...depth)) / 2; /* turns about its own middle */
+
+  /* ---- drawing: back to front, only faces that look at you, one lamp beside the eye */
+  const cv = el('cv'), cx = cv.getContext('2d'); let tone = {}, hits = [], busy = 0, W = 0, H = 0;
+  const rgb = (css) => { const p = document.createElement('i'); p.style.color = css; document.body.append(p); const c = getComputedStyle(p).color; p.remove(); const n = c.match(/-?[\d.]+(e-?\d+)?/g).map(Number); return c.startsWith('color(') ? n.slice(0, 3).map((x) => x * 255) : n.slice(0, 3); };
+  function tones() { tone = { tooth: rgb('color-mix(in srgb, var(--warn) 7%, white)'), root: rgb('color-mix(in srgb, var(--warn) 24%, white)'), Decay: rgb('var(--bad)'), Filling: rgb('var(--text-muted)'), Crown: rgb('color-mix(in srgb, var(--warn) 60%, white)'), sel: rgb('var(--accent)'), line: rgb('var(--text-muted)') }; }
+  function paint() {
+    busy = 0; const dpr = Math.min(2, devicePixelRatio || 1); if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); } cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, W, H); hits = [];
+    const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch), only = side === 'upper' || side === 'lower' ? side : '', k = Math.min(W / 92, H / (only ? 74 : 62)), gap = only ? 0 : 1.5;
+    const turn = ([x, y, z], up) => { const Y = y + (up ? gap : -gap), Z = z - zMid, x1 = x * cy + Z * sy, z1 = -x * sy + Z * cy; return [x1, Y * cp - z1 * sp, Y * sp + z1 * cp]; };
+    const list = model.filter((p) => !only || upper(p.t) === (only === 'upper')).map((p) => ({ p, up: upper(p.t), z: turn(p.mid, upper(p.t))[2] })).sort((a, b) => a.z - b.z);
+    for (const { p, up } of list) {
+      const m = mouth[p.t] || { faces: {}, tooth: new Set() }, gone = m.tooth.has('Missing'), imp = m.tooth.has('Implant'), chosen = p.t === sel; if (gone && !chosen) continue;
+      const qs = []; for (const q of p.quads) { const v = q.v.map((x) => turn(x, up)), a = [v[2][0] - v[0][0], v[2][1] - v[0][1], v[2][2] - v[0][2]], b = [v[3][0] - v[1][0], v[3][1] - v[1][1], v[3][2] - v[1][2]]; let n = [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; const mid = turn(p.mid, up), c = [0, 1, 2].map((i) => (v[0][i] + v[1][i] + v[2][i] + v[3][i]) / 4 - mid[i]); if (n[0] * c[0] + n[1] * c[1] + n[2] * c[2] < 0) n = n.map((x) => -x); const l = Math.hypot(...n) || 1; if (n[2] / l < 0.001 && !p.root) continue; qs.push({ q, v, z: c[2], light: .62 + .38 * Math.max(0, (n[0] * -.35 + n[1] * .5 + n[2] * .79) / l) }); }
+      qs.sort((a, b) => a.z - b.z);
+      for (const { q, v, light } of qs) {
+        const mark = q.f && m.faces[q.f], base = p.root ? (imp ? tone.line : m.tooth.has('Root canal') ? tone.Filling : tone.root) : mark ? tone[mark] : m.tooth.has('Crown') ? tone.Crown : tone.tooth, lit = chosen && !mark && (q.f === face || p.root === undefined) ? base.map((c, i) => c + (tone.sel[i] - c) * (q.f === face ? .5 : .14)) : base;
+        cx.beginPath(); v.forEach((c, i) => { const X = W / 2 + c[0] * k, Y = H / 2 - c[1] * k; i ? cx.lineTo(X, Y) : cx.moveTo(X, Y); }); cx.closePath(); const col = `rgb(${lit.map((c) => Math.round(c * light)).join(' ')})`; if (gone) { cx.strokeStyle = `rgb(${tone.sel.map(Math.round).join(' ')})`; cx.lineWidth = .5; cx.stroke(); } else { cx.fillStyle = col; cx.strokeStyle = col; cx.lineWidth = .7; cx.fill(); cx.stroke(); }
+        hits.push([p.t, q.f, v.map((c) => [W / 2 + c[0] * k, H / 2 - c[1] * k])]);
+      }
+    }
+  }
+  const redraw = () => { busy ||= requestAnimationFrame(paint); };
+  function hit(x, y) { for (let i = hits.length - 1; i >= 0; i--) { const v = hits[i][2]; let inside = false; for (let a = 0, b = 3; a < 4; b = a++) if (v[a][1] > y !== v[b][1] > y && x < (v[b][0] - v[a][0]) * (y - v[a][1]) / (v[b][1] - v[a][1]) + v[a][0]) inside = !inside; if (inside) return hits[i]; } return null; }
+
+  /* ---- turning and pressing */
+  const mark = (s) => el('sides').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === s)));
+  let glide = 0; function look(s) { side = s; mark(s); const [y1, p1] = VIEW[s], y0 = yaw, p0 = pitch, t0 = performance.now(); cancelAnimationFrame(glide); if (hf.reducedMotion) { [yaw, pitch] = [y1, p1]; redraw(); return; } (function go() { const k = Math.min(1, (performance.now() - t0) / 320), e = 1 - (1 - k) ** 3; yaw = y0 + (y1 - y0) * e; pitch = p0 + (p1 - p0) * e; paint(); if (k < 1) glide = requestAnimationFrame(go); })(); }
+  function free() { cancelAnimationFrame(glide); mark(''); }
+  let grab = null; cv.addEventListener('pointerdown', (e) => { grab = { x: e.clientX, y: e.clientY, yaw, pitch, moved: false }; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', (e) => { if (!grab) return; const dx = e.clientX - grab.x, dy = e.clientY - grab.y; if (!grab.moved && Math.hypot(dx, dy) < 5) return; if (!grab.moved) { grab.moved = true; free(); } yaw = grab.yaw + dx * .009; pitch = Math.max(-1.5, Math.min(1.5, grab.pitch + dy * .009)); redraw(); });
+  cv.addEventListener('pointerup', (e) => { const g = grab; grab = null; if (!g || g.moved) return; const r = cv.getBoundingClientRect(), h = hit(e.clientX - r.left, e.clientY - r.top); if (h) choose(h[0], h[1] || face); }); cv.addEventListener('pointercancel', () => { grab = null; });
+  cv.addEventListener('keydown', (e) => { const d = { ArrowLeft: [-.15, 0], ArrowRight: [.15, 0], ArrowUp: [0, -.15], ArrowDown: [0, .15] }[e.key]; if (!d) return; e.preventDefault(); free(); yaw += d[0]; pitch = Math.max(-1.5, Math.min(1.5, pitch + d[1])); redraw(); });
+  el('sides').addEventListener('ui:change', (e) => look(e.detail.value));
+
+  /* ---- the panel */
+  el('tooth').innerHTML = `<option value="">Tooth</option>${ALLT.map((t) => `<option value="${t}">${t}, ${title(t).toLowerCase()}</option>`).join('')}`; el('btns').innerHTML = Object.keys(KINDS).map((k) => `<button class="ui-btn ui-btn--toggle" type="button" data-k="${k}">${k}</button>`).join('');
+  const said = (t) => { const m = mouth[t]; if (!m) return []; const out = [...m.tooth]; ['Decay', 'Filling'].forEach((k) => { const f = new Set(Object.keys(m.faces).filter((x) => m.faces[x] === k)); if (f.size) out.push(`${k} ${order(t, f)}`); }); return out; };
+  function panel() {
+    el('ttl').textContent = sel ? `${sel}, ${faceName(sel, face)}` : 'Press a tooth'; el('sub').textContent = sel ? title(sel) : 'Turn the mouth by dragging, then press the very spot.'; el('tooth').value = sel || '';
+    el('face').innerHTML = Object.keys(FACE).map((f) => `<option value="${f}">${sel ? faceName(sel, f) : FACE[f]}</option>`).join(''); el('face').value = face; el('face').disabled = !sel;
+    el('btns').querySelectorAll('button').forEach((b) => { const m = mouth[sel], k = b.dataset.k; b.disabled = !sel; b.setAttribute('aria-pressed', String(!!m && (KINDS[k] ? m.faces[face] === k : m.tooth.has(k)))); });
+    const all = ALLT.filter((t) => said(t).length); el('log').innerHTML = all.length ? all.map((t) => `<li><button type="button" data-t="${t}"><b>${t}</b><span>${said(t).join(', ')}</span></button></li>`).join('') : '<li class="none">Nothing recorded yet</li>';
+  }
+  function choose(t, f) { sel = t; face = f; panel(); redraw(); }
+  /* From the list or the menu the tooth may be on the far side: turn it into view. */
+  function show(t) { choose(t, Object.keys(mouth[t]?.faces || {})[0] || face); const s = front(t) ? 'front' : right(t) ? 'right' : 'left'; if (side !== (upper(t) ? 'upper' : 'lower')) look(s); }
+  el('tooth').addEventListener('change', (e) => (e.target.value ? show(+e.target.value) : (sel = null, panel(), redraw()))); el('face').addEventListener('change', (e) => { face = e.target.value; panel(); redraw(); });
+  el('log').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) show(+b.dataset.t); });
+  el('btns').addEventListener('click', (e) => {
+    const k = e.target.closest('button')?.dataset.k; if (!k || !sel) return; const t = sel, m = of(t), was = { faces: { ...m.faces }, tooth: new Set(m.tooth) };
+    if (KINDS[k]) { m.tooth.delete('Missing'); m.faces[face] === k ? delete m.faces[face] : (m.faces[face] = k); } else if (m.tooth.has(k)) m.tooth.delete(k); else { if (k === 'Missing') { m.tooth.clear(); m.faces = {}; } else m.tooth.delete('Missing'); m.tooth.add(k); }
+    panel(); redraw(); ui.toast(`${t}: ${said(t).join(', ') || 'nothing marked'}`, { action: 'Undo', onAction() { mouth[t] = was; panel(); redraw(); } });
+  });
+  hf.on('theme', () => { tones(); redraw(); }); new ResizeObserver(() => { W = cv.clientWidth; H = cv.clientHeight; paint(); }).observe(cv);
+  tones(); W = cv.clientWidth; H = cv.clientHeight; mark(side); panel(); paint();
+</script>
+</body>
+</html>

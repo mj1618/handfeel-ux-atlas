@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grant pipeline board</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* the same in every option of this type */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: var(--sp-8); display: grid; gap: var(--sp-5); }
+.wrap > * { min-width: 0; }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); }
+.top > :first-child { flex: 1 1 260px; min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.bad { color: var(--bad); }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-10); gap: var(--sp-4); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* this option */
+.wrap { max-width: 1320px; }
+.cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-4); align-items: stretch; }
+.col { background: var(--surface-2); border-radius: var(--r-lg); padding: var(--sp-3); display: grid; align-content: start; gap: var(--sp-3); min-height: 440px; min-width: 0; } .col.is-over { outline: 2px solid var(--accent); outline-offset: -2px; }
+.col > header { padding: var(--sp-1) var(--sp-1) 0; display: flex; justify-content: space-between; gap: var(--sp-2); }
+.card { background: var(--surface); border: 1px solid var(--line-press); border-radius: var(--r-md); padding: var(--sp-3); display: grid; gap: var(--sp-2); cursor: grab; touch-action: pan-y; min-width: 0; } .card.is-from { visibility: hidden; } .card.is-ghost { position: fixed; z-index: 20; margin: 0; pointer-events: none; box-shadow: var(--shadow); cursor: grabbing; }
+.card .hd { display: flex; gap: var(--sp-2); align-items: start; } .card .hd > div { flex: 1; min-width: 0; } .card .ui-btn { margin: -4px -4px 0 0; flex: none; }
+.name { appearance: none; background: none; border: 0; padding: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; font-weight: var(--fw-strong); overflow-wrap: anywhere; min-height: 24px; } .name:hover { text-decoration: underline; }
+.ft { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--sp-3); } .when b { font-weight: var(--fw-medium); } .when.is-late { color: var(--bad); }
+.pick { display: none; }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); } .pick { display: flex; } .col { min-height: 0; background: none; padding: 0; } .col > header { padding: 0; } .col:not(.is-shown) { display: none; } .card { cursor: default; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><h1 class="h1" id="h">Grants</h1><button class="ui-btn ui-btn--ghost" id="fin"></button></header>
+  <div class="ui-tabs pick" role="tablist" aria-label="Stage" id="pick"></div>
+  <div class="cols" id="cols"></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="to" popover></div>
+<dialog class="ui-dialog" id="done"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Finished grants</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><ul class="ui-list ui-list--flush" id="dl"></ul></div></dialog>
+<script>
+/* shared by the options of this type */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, TODAY = D.today();
+const M = D.MONTHS.map((m) => String(m).slice(0, 3)), dt = (iso) => D.fromIso(iso);
+const short = (iso) => { const d = dt(iso); return `${d.getDate()} ${M[d.getMonth()]}${d.getFullYear() === 2026 || (d.getFullYear() === 2027 && d.getMonth() < 9) ? '' : ' ' + d.getFullYear()}`; };
+const days = (iso) => Math.round((dt(iso) - TODAY) / 864e5);
+const away = (iso) => { const n = days(iso); return n < 0 ? `${-n} day${n === -1 ? '' : 's'} late` : n === 0 ? 'today' : n === 1 ? 'tomorrow' : n < 60 ? `in ${n} days` : `in ${Math.round(n / 30)} months`; };
+const dollars = (n) => '$' + Math.round(n).toLocaleString('en-AU');
+/* The grants of a youth club. Dates: apply, answer, report. The next step is the first date that is not done. */
+const STAGE = { look: 'Looking at it', write: 'Writing', sent: 'Sent', won: 'Running', closed: 'Closed', lost: 'Not this time' };
+const make = (id, name, funder, amount, stage, who, apply, answer, reports = []) => ({ id, name, funder, amount, stage, who, dates: [{ k: 'apply', t: 'Apply', d: apply, done: !['look', 'write'].includes(stage) }, { k: 'answer', t: 'Answer expected', d: answer, done: !['look', 'write', 'sent'].includes(stage) }, ...reports.map(([t, d, done]) => ({ k: 'report', t, d, done: !!done }))] });
+const DATA = () => [
+  make('hc', 'Community Grants, round 2', 'Harbour City Council', 18000, 'write', 'Imogen', '2027-01-08', '2027-03-19'),
+  make('sr', 'Get Active Fund', 'State Sport and Recreation', 32500, 'won', 'Malik', '2026-05-15', '2026-07-01', [['Halfway report', '2027-01-15'], ['Final report', '2027-07-30']]),
+  make('wf', 'Homework Clubs 2027', 'Wattle Foundation', 25000, 'write', 'Imogen', '2027-01-29', '2027-04-30'),
+  make('br', 'Branch Community Fund', 'Harbour Credit Union', 5000, 'won', 'Priya', '2026-03-31', '2026-05-12', [['Final report', '2027-02-12']]),
+  make('lt', 'Small Projects', 'Lindqvist Family Trust', 7500, 'sent', 'Malik', '2026-11-20', '2027-02-05'),
+  make('ya', 'Youth Arts and Music', 'State Arts Council', 14000, 'sent', 'Priya', '2026-12-04', '2027-02-26'),
+  make('eq', 'Equipment for Volunteers', 'Department of Communities and Social Services', 4800, 'look', 'Malik', '2027-02-17', '2027-05-14'),
+  make('kf', 'Kitchen and Food Relief', 'Prentice Foundation', 12000, 'look', 'Imogen', '2027-03-12', '2027-06-04'),
+  make('dg', 'Digital Skills for Teenagers', 'Telford Foundation', 20000, 'won', 'Imogen', '2026-08-14', '2026-10-09', [['Halfway report', '2027-04-16'], ['Final report', '2027-10-29']]),
+  make('hp', 'Holiday Programme', 'Harbour City Council', 6000, 'closed', 'Priya', '2026-02-20', '2026-04-10', [['Final report', '2026-11-27', 1]]),
+  make('gs', 'Garden and Shade', 'Greener Suburbs Fund', 9000, 'lost', 'Malik', '2026-07-31', '2026-10-23'),
+];
+let grants = DATA();
+const byId = (id) => grants.find((g) => g.id === id), nextOf = (g) => ['closed', 'lost'].includes(g.stage) ? null : g.dates.find((d) => !d.done), late = (d) => d && !d.done && d.k !== 'answer' && days(d.d) < 0;
+const byNext = (a, b) => { const x = nextOf(a), y = nextOf(b); return x && y ? x.d.localeCompare(y.d) : x ? -1 : y ? 1 : 0; };
+const copy = () => JSON.stringify(grants), back = (s) => { grants = JSON.parse(s); redraw(); };
+document.body.insertAdjacentHTML('beforeend', `<dialog class="ui-dialog ui-dialog--drawer" id="grant"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="g-h"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${ui.icon('x')}</button></div><div class="ui-dialog__body" id="g-b"></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="won" data-ui-strict><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">You got the grant</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${ui.icon('x')}</button></div><form class="ui-dialog__body ui-stack" id="won-f" novalidate><p class="p" id="won-p"></p>
+<div class="ui-field"><label class="ui-label" for="won-a">Amount in the letter</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="won-a" inputmode="numeric"></div></div>
+<div class="ui-field"><label class="ui-label" for="won-m">Halfway report due <span class="ui-label__hint">Optional</span></label><div class="ui-control" data-ui-date><input class="ui-input" id="won-m" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${ui.icon('calendar')}</button></div></div>
+<div class="ui-field"><label class="ui-label" for="won-r">Final report due</label><div class="ui-control" data-ui-date><input class="ui-input" id="won-r" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${ui.icon('calendar')}</button></div><p class="ui-error" id="won-e" hidden>${ui.icon('alert', 'sm')}<span>The date is in the letter or the agreement</span></p></div></form>
+<div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="submit" form="won-f">Save and start</button></div></dialog>`);
+let openId = null, wonId = null;
+function detail() {
+  const g = byId(openId); if (!g) return; $('g-h').textContent = g.name; const n = nextOf(g);
+  $('g-b').innerHTML = `<div class="ui-stack ui-stack--lg"><p class="p">${esc(g.funder)}, <b class="ui-num">${dollars(g.amount)}</b>. ${esc(g.who)} looks after it.</p>
+  <div class="ui-field"><label class="ui-label" for="g-s">Stage</label><span class="ui-select"><select id="g-s">${Object.entries(STAGE).map(([k, t]) => `<option value="${k}"${k === g.stage ? ' selected' : ''}>${t}</option>`).join('')}</select></span></div>
+  <div><h3 class="h2">Dates</h3><ul class="ui-list ui-list--flush">${g.dates.map((d, i) => `<li><label class="ui-list__row"><input class="ui-check" type="checkbox" data-d="${i}" ${d.done ? 'checked' : ''}><span class="ui-two"><span>${d.t}</span><small class="${late(d) ? 'bad' : ''}">${d.done ? 'Done' : away(d.d)}</small></span><span class="ui-list__end ui-num${d === n ? ' ui-strong' : ''}">${short(d.d)}</span></label></li>`).join('')}</ul></div></div>`;
+  $('g-s').onchange = (e) => { const to = e.target.value; if (to === 'won') { e.target.value = g.stage; ui.close('grant'); } move(g.id, to); if (to !== 'won') { detail(); $('g-s').focus(); } };
+  $('g-b').querySelectorAll('[data-d]').forEach((c) => c.onchange = () => { const old = copy(), d = g.dates[+c.dataset.d], i = c.dataset.d; d.done = c.checked; if (d.k === 'apply') g.stage = c.checked ? (['look', 'write'].includes(g.stage) ? 'sent' : g.stage) : 'write'; if (d.k === 'report' && c.checked && g.dates.every((x) => x.done)) g.stage = 'closed'; if (d.k === 'report' && !c.checked) g.stage = 'won'; redraw(); detail(); $('g-b').querySelector(`[data-d="${i}"]`).focus(); ui.toast(g.stage === 'closed' ? `${g.name} is closed. Every report is in.` : `${d.t}: ${c.checked ? 'done' : 'not done'}`, { action: 'Undo', onAction() { back(old); if ($('grant').open) detail(); } }); });
+}
+const openGrant = (id, by) => { openId = id; detail(); ui.open('grant', by); };
+function move(id, to) {
+  const g = byId(id); if (g.stage === to) return; if (to === 'won') { wonId = id; $('won-p').textContent = `${g.name}, ${g.funder}`; $('won-a').value = g.amount.toLocaleString('en-AU'); $('won-e').hidden = true; $('won-r').removeAttribute('aria-invalid'); ['won-m', 'won-r'].forEach((x) => $(x).closest('[data-ui-date]').uiSet('')); setTimeout(() => ui.open('won')); return; }
+  const old = copy(); g.stage = to; const n = { look: 0, write: 0, sent: 1 }[to]; if (n !== undefined) g.dates.forEach((d, i) => d.done = i < n); if (to === 'closed') g.dates.forEach((d) => d.done = true); redraw(); ui.toast(`${g.name}: ${STAGE[to].toLowerCase()}`, { action: 'Undo', onAction() { back(old); if ($('grant').open) detail(); } });
+}
+$('won-r').closest('[data-ui-date]').addEventListener('ui:change', () => { $('won-e').hidden = true; $('won-r').removeAttribute('aria-invalid'); });
+$('won-a').onchange = () => { const n = +$('won-a').value.replace(/[^\d.]/g, ''); if (n) ui.write($('won-a'), Math.round(n).toLocaleString('en-AU')); };
+$('won-f').onsubmit = (e) => { e.preventDefault(); const f = $('won-r').closest('[data-ui-date]').uiValue, m = $('won-m').closest('[data-ui-date]').uiValue; if (!f) { $('won-e').hidden = false; $('won-r').setAttribute('aria-invalid', 'true'); $('won-r').focus(); return; } const old = copy(), g = byId(wonId); g.stage = 'won'; g.amount = +$('won-a').value.replace(/[^\d.]/g, '') || g.amount; g.dates = [...g.dates.slice(0, 2).map((d) => ({ ...d, done: true })), ...(m ? [{ k: 'report', t: 'Halfway report', d: m, done: false }] : []), { k: 'report', t: 'Final report', d: f, done: false }]; ui.close('won'); redraw(); ui.toast(`${g.name} is running. The report dates are in the list.`, { kind: 'good', action: 'Undo', onAction() { back(old); } }); };
+
+/* this option */
+const COLS = ['look', 'write', 'sent', 'won']; let shown = 'write', target = null;
+const card = (g) => { const n = nextOf(g), l = late(n); return `<article class="card" data-c="${g.id}"><div class="hd"><div><button class="name" data-g="${g.id}">${esc(g.name)}</button><p class="quiet">${esc(g.funder)}</p></div><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-mv="${g.id}" data-ui-menu="to" aria-label="Move ${esc(g.name)}">${ui.icon('more')}</button></div><div class="ft"><span class="when${l ? ' is-late' : ''}"><b>${n ? (n.k === 'answer' ? 'Answer' : n.t) : 'No date'}</b> ${n ? (l ? away(n.d) : short(n.d)) : ''}</span><span class="ui-num">${dollars(g.amount)}</span></div></article>`; };
+function redraw() {
+  const sum = (l) => l.reduce((a, g) => a + g.amount, 0), run = grants.filter((g) => g.stage === 'won'), wait = grants.filter((g) => ['write', 'sent'].includes(g.stage)); $('h').textContent = grants.length ? `${dollars(sum(run))} running, ${dollars(sum(wait))} asked for` : 'No grants yet';
+  $('cols').innerHTML = COLS.map((c) => { const l = grants.filter((g) => g.stage === c).sort(byNext); return `<section class="col${c === shown ? ' is-shown' : ''}" data-col="${c}" aria-label="${STAGE[c]}"><header><h2 class="h2">${STAGE[c]} <span class="ui-count">${l.length}</span></h2><span class="ui-muted ui-num">${dollars(sum(l))}</span></header>${l.map(card).join('') || `<p class="quiet">${{ look: 'Grants you may apply for', write: 'Nothing being written', sent: 'Nothing waiting for an answer', won: 'Grants you got stand here until the last report is in' }[c]}</p>`}</section>`; }).join('');
+  if (!$('pick').children.length) $('pick').innerHTML = COLS.map((c) => `<button class="ui-tab" role="tab" data-value="${c}" aria-selected="${c === shown}">${STAGE[c]} <span class="ui-tab__n"></span></button>`).join(''); [...$('pick').children].forEach((b) => b.querySelector('span').textContent = grants.filter((g) => g.stage === b.dataset.value).length);
+  const f = grants.filter((g) => ['closed', 'lost'].includes(g.stage)); $('fin').textContent = `Finished (${f.length})`; $('dl').innerHTML = f.map((g) => `<li><span class="ui-list__row"><span class="ui-two ui-two--wrap"><span>${esc(g.name)}</span><small>${esc(g.funder)}, ${STAGE[g.stage].toLowerCase()}</small></span><span class="ui-list__end ui-num">${dollars(g.amount)}</span></span></li>`).join('') || '<li><p class="p">Nothing finished yet</p></li>';
+}
+$('fin').onclick = () => ui.open('done', $('fin'));
+$('pick').addEventListener('ui:change', (e) => { shown = e.detail.value; document.querySelectorAll('.col').forEach((c) => c.classList.toggle('is-shown', c.dataset.col === shown)); });
+const cols = $('cols');
+cols.addEventListener('click', (e) => { const b = e.target.closest('[data-g]'); if (b && !dropped) openGrant(b.dataset.g, b); });
+const fillMenu = (e) => { const b = e.target.closest('[data-mv]'); if (!b) return; target = b.dataset.mv; const g = byId(target); $('to').innerHTML = `<div class="ui-menu__label">Move to</div>` + Object.entries(STAGE).filter(([k]) => k !== g.stage).map(([k, t]) => `${k === 'closed' ? '<div class="ui-menu__sep"></div>' : ''}<button class="ui-menu__item" data-to="${k}"><span>${t}</span></button>`).join(''); };
+cols.addEventListener('pointerdown', fillMenu, true); cols.addEventListener('focusin', fillMenu);
+$('to').onclick = (e) => { const b = e.target.closest('[data-to]'); if (!b) return; const id = target; ui.hide($('to')); move(id, b.dataset.to); const again = cols.querySelector(`[data-mv="${id}"]`); if (b.dataset.to !== 'won') (again && again.offsetParent ? again : $('fin')).focus(); };
+/* drag with a mouse or pen; a finger scrolls and uses the menu */
+let drag = null, dropped = false;
+cols.addEventListener('pointerdown', (e) => { dropped = false; const c = e.target.closest('.card'); if (!c || e.button || e.pointerType === 'touch' || e.target.closest('[data-mv]') || innerWidth <= 860) return; drag = { c, x: e.clientX, y: e.clientY }; });
+addEventListener('pointermove', (e) => { if (!drag) return; const { c } = drag, dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (!drag.g) { if (Math.hypot(dx, dy) < 6) return; const r = c.getBoundingClientRect(); drag.r = r; drag.g = c.cloneNode(true); drag.g.classList.add('is-ghost'); drag.g.setAttribute('aria-hidden', 'true'); drag.g.style.width = r.width + 'px'; document.body.append(drag.g); c.classList.add('is-from'); getSelection().removeAllRanges(); } e.preventDefault(); drag.g.style.left = drag.r.left + dx + 'px'; drag.g.style.top = drag.r.top + dy + 'px'; drag.to = document.elementsFromPoint(e.clientX, e.clientY).map((x) => x.closest('.col')).find(Boolean); cols.querySelectorAll('.col').forEach((k) => k.classList.toggle('is-over', k === drag.to && !k.contains(c))); });
+const endDrag = (ok) => { if (!drag) return; const d = drag; drag = null; if (!d.g) return; d.g.remove(); d.c.classList.remove('is-from'); cols.querySelectorAll('.col').forEach((k) => k.classList.remove('is-over')); dropped = true; setTimeout(() => dropped = false, 50); if (ok && d.to) move(d.c.dataset.c, d.to.dataset.col); };
+addEventListener('pointerup', () => endDrag(true)); addEventListener('pointercancel', () => endDrag(false)); addEventListener('keydown', (e) => { if (e.key === 'Escape' && drag) endDrag(false); }); cols.addEventListener('dragstart', (e) => e.preventDefault()); cols.addEventListener('selectstart', (e) => { if (drag) e.preventDefault(); });
+function start(s) { grants = s === 'empty' ? [] : DATA(); shown = 'write'; if (s === 'report-late') { byId('sr').dates[2].d = '2026-12-18'; shown = 'won'; } $('pick').innerHTML = ''; redraw(); if (s === 'just-won') addEventListener('load', () => move('lt', 'won')); }
+document.addEventListener('ui:state', () => { if (document.readyState === 'complete') start(ui.state); }); start(ui.state);
+</script>
+</body>
+</html>

@@ -71,6 +71,7 @@ Faces two by two, shades in a row that scrolls sideways under them.
 - phone: Two faces, one above the other or side by side.
 - kiosk: A mirror at the make-up counter.
 - Equivalent to [Make-up shop with shade finder](https://mj1618.github.io/handfeel-ux-atlas/index/types/beauty-furniture-and-flower-shops/foundation-shade-finder.md) in Beauty, furniture, flower and jewellery shops: All 24 shades on one wall. Press the closest and see it vanish on a jaw beside its neighbours.
+- Equivalent to [AI portrait style grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-photo-effects/portrait-style-grid.md) in AI portraits and photo effects: One photo, and a grid shows you in every look. Press one to get four versions.
 
 ## Also consider
 

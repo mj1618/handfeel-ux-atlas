@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Energy rating scale, A to G</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+[hidden] { display: none !important; }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 960px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); display: grid; gap: var(--sp-6); }
+.wrap > *, .stack > * { min-width: 0; }
+.stack { display: grid; gap: var(--sp-4); align-content: start; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-16); gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+.g-A { --g: var(--good); } .g-B { --g: color-mix(in oklab, var(--good) 72%, var(--warn)); } .g-C { --g: color-mix(in oklab, var(--good) 38%, var(--warn)); } .g-D { --g: var(--warn); }
+.g-E { --g: color-mix(in oklab, var(--warn) 66%, var(--bad)); } .g-F { --g: color-mix(in oklab, var(--warn) 32%, var(--bad)); } .g-G { --g: var(--bad); } .g-none { --g: var(--text-muted); }
+.tag { display: inline-grid; place-items: center start; flex: none; background: var(--g); color: var(--surface); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; line-height: 1; min-width: 38px; height: 24px; padding: 0 16px 0 9px; font-size: var(--fs-14); clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%); }
+.tag--lg { height: 64px; min-width: 104px; font-size: 40px; padding: 0 36px 0 18px; clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 50%, calc(100% - 26px) 100%, 0 100%); }
+.num { display: inline-grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: var(--r-sm); background: var(--g); color: var(--surface); font-weight: var(--fw-strong); font-size: var(--fs-14); line-height: 1; }
+.num--lg { width: 64px; height: 64px; font-size: 40px; border-radius: var(--r-md); }
+.num.is-none, .tag.is-none { background: var(--surface-2); color: var(--text-muted); }
+/* ---- this option ---- */
+.wrap { max-width: 860px; }
+.scale { display: grid; grid-template-columns: minmax(0, 1fr) 96px 112px; row-gap: 4px; column-gap: var(--sp-3); align-items: center; }
+.colh { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-align: left; padding-bottom: var(--sp-1); }
+.band { appearance: none; font: inherit; border: 0; cursor: pointer; grid-column: 1; width: var(--w); min-width: 104px; height: 44px; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); padding: 0 var(--sp-3); background: var(--g); color: var(--surface); border-radius: var(--r-sm); text-align: left; font-variant-numeric: tabular-nums; }
+.band b { font-size: var(--fs-20); font-weight: var(--fw-strong); } .band span { font-size: var(--fs-13); white-space: nowrap; }
+.band:hover { filter: brightness(1.08); } .band[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--text); }
+.ptr { height: 44px; display: grid; place-items: center end; padding-right: var(--sp-4); font-size: var(--fs-20); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; color: var(--surface); background: var(--g); clip-path: polygon(20px 0, 100% 0, 100% 100%, 20px 100%, 0 50%); }
+.ptr--now { grid-column: 2; } .ptr--can { grid-column: 3; }
+.ptr--can i { grid-area: 1 / 1; }
+.limit { grid-column: 1 / -1; display: flex; align-items: center; gap: var(--sp-3); font-size: var(--fs-13); line-height: 20px; color: var(--text); } .limit::after { content: ""; flex: 1; border-top: 2px dashed var(--text); }
+.sum { display: grid; gap: var(--sp-1); }
+.what { border-top: 1px solid var(--line); padding-top: var(--sp-5); display: grid; gap: var(--sp-2); min-height: 132px; align-content: start; } .what ul { margin: 0; padding-left: 20px; line-height: 22px; }
+@media (max-width: 640px) { .scale { grid-template-columns: minmax(0, 1fr) 72px 72px; column-gap: var(--sp-2); } .band { min-width: 100px; padding: 0 var(--sp-2); } .ptr { padding-right: var(--sp-3); clip-path: polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 50%); } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="sum"><h1 class="h1" id="h"></h1><p class="p ui-muted" id="sub"></p></header>
+  <div id="chart"><div class="scale" id="scale" role="group" aria-label="Energy rating from A, very efficient, to G, inefficient"></div></div>
+  <section class="what" id="what" aria-live="polite"></section>
+  <div class="ui-empty" id="none" hidden><i data-ui-art="files"></i><h2 class="h2">No energy certificate yet</h2><p>The home needs one before it is put up for sale or rent. An assessor visits and measures it.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="ask">Ask for an assessor</button></div></div>
+</main>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, S = ui.state;
+const gbp = (n) => '£' + Math.round(n).toLocaleString('en-GB');
+/* Energy bands of homes: letter, lowest score, highest score */
+const BANDS = [['A', 92, 100], ['B', 81, 91], ['C', 69, 80], ['D', 55, 68], ['E', 39, 54], ['F', 21, 38], ['G', 1, 20]];
+const bandOf = (n) => BANDS.find(([, lo]) => n >= lo)[0];
+/* Food hygiene: number, words, colour of the grade */
+const HYG = [['Urgent improvement needed', 'G'], ['Major improvement needed', 'F'], ['Some improvement needed', 'E'], ['Generally satisfactory', 'C'], ['Good', 'B'], ['Very good', 'A']];
+const tag = (g, big) => `<span class="tag g-${g}${big ? ' tag--lg' : ''}">${g}</span>`;
+const hyg = (n, big) => `<span class="num g-${HYG[n][1]}${big ? ' num--lg' : ''}">${n}</span>`;
+
+/* ---- this option ---- */
+const HOMES = {
+  default: { now: 58, can: 82, steps: [['Insulate the walls inside', 9], ['Solar panels', 6], ['New windows at the back', 4], ['Heating controls', 3], ['Jacket for the hot water tank', 2]] },
+  'below-the-limit': { now: 34, can: 70, let: true, steps: [['Insulate the loft and walls', 19], ['New boiler', 11], ['New windows', 6]] },
+  'nothing-to-gain': { now: 93, can: 93, steps: [] },
+};
+const home = HOMES[S] || HOMES.default, now = bandOf(home.now), can = bandOf(home.can), same = home.now === home.can;
+$('h').textContent = same ? `This home is ${/[AEF]/.test(now) ? 'an' : 'a'} ${now}, as good as it gets` : `This home is ${/[AEF]/.test(now) ? 'an' : 'a'} ${now} and could be a ${can}`;
+$('sub').textContent = home.let ? '14 Alder Row, Flat 1. Too low to let: in England and Wales a rented home needs at least an E.' : same ? '14 Alder Row, Flat 9, built 2025' : '14 Alder Row, Flat 3. The average home is a D.';
+$('scale').innerHTML = `<span class="colh" style="grid-area:1/1">Score</span><span class="colh" style="grid-area:1/2">Now</span>${same ? '' : '<span class="colh" style="grid-area:1/3">Possible</span>'}` + BANDS.map(([l, lo, hi], i) => {
+  const r = i + 2 + (home.let && i > 4 ? 1 : 0);
+  return `<button class="band g-${l}" data-b="${l}" aria-pressed="false" style="grid-row:${r};--w:${34 + i * 11}%"><b>${l}</b><span>${l === 'A' ? '92+' : `${lo} to ${hi}`}</span></button>`
+    + (l === now ? `<span class="ptr ptr--now g-${l}" style="grid-row:${r}"><span class="ui-sr">Now </span>${home.now}</span>` : '')
+    + (l === can && !same ? `<span class="ptr ptr--can g-${l}" style="grid-row:${r}"><span class="ui-sr">Possible </span>${home.can}</span>` : '')
+    + (home.let && l === 'E' ? `<span class="limit" style="grid-row:${r + 1}">Lowest grade for letting</span>` : '');
+}).join('');
+/* the fewest improvements that are enough, and of those the smallest */
+function way(to) { let best = null; for (let m = 1; m < 1 << home.steps.length; m++) { const use = home.steps.filter((_, i) => m >> i & 1), n = home.now + use.reduce((a, x) => a + x[1], 0); if (n >= to && (!best || use.length < best[0].length || (use.length === best[0].length && n < best[1]))) best = [use, n]; } return best; }
+function pick(l) {
+  document.querySelectorAll('.band').forEach((b) => b.setAttribute('aria-pressed', b.dataset.b === l));
+  const [, lo, hi] = BANDS.find((b) => b[0] === l), w = way(lo), i = BANDS.findIndex((b) => b[0] === l), at = BANDS.findIndex((b) => b[0] === now);
+  $('what').innerHTML = l === now ? `<h2 class="h2">${l} is where it is now</h2><p class="p">Score ${home.now}. ${l === 'A' ? 'There is no better grade.' : `${BANDS[at - 1][1] - home.now} more points make it ${/[AEF]/.test(BANDS[at - 1][0]) ? 'an' : 'a'} ${BANDS[at - 1][0]}.`}</p>`
+    : i > at ? `<h2 class="h2">${l} is lower than now</h2><p class="p">Homes with ${lo} to ${hi} points. This one has ${home.now}.</p>`
+    : w ? `<h2 class="h2">To reach ${l}: ${lo - home.now} more points</h2><ul>${w[0].map(([t, p]) => `<li>${t}, ${p} points</li>`).join('')}</ul>`
+    : `<h2 class="h2">${l} is out of reach</h2><p class="p">It needs ${lo} points. All improvements together give ${home.can}.</p>`;
+}
+$('scale').addEventListener('click', (e) => { const b = e.target.closest('.band'); if (b) pick(b.dataset.b); });
+$('scale').addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key], all = [...document.querySelectorAll('.band')], i = all.indexOf(e.target); if (!d || i < 0) return; e.preventDefault(); all[Math.max(0, Math.min(6, i + d))].focus(); });
+pick(same ? now : home.let ? 'E' : can === 'B' ? 'C' : can);
+if (S === 'no-certificate') { $('chart').hidden = $('what').hidden = true; $('none').hidden = false; $('h').textContent = '14 Alder Row, Flat 5'; $('sub').textContent = 'Not rated'; }
+$('ask').addEventListener('click', (e) => { const b = e.currentTarget; b.className = 'ui-btn ui-btn--done'; b.setAttribute('aria-disabled', 'true'); b.innerHTML = `${ui.icon('check')}Asked. They call within 2 days`; });
+</script>
+</body>
+</html>

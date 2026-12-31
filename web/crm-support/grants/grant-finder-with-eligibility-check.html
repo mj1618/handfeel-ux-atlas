@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grant finder with eligibility check</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* the same in every option of this type */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: var(--sp-8); display: grid; gap: var(--sp-5); }
+.wrap > * { min-width: 0; }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); }
+.top > :first-child { flex: 1 1 260px; min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.bad { color: var(--bad); }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-10); gap: var(--sp-4); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* this option */
+.two { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: var(--sp-12); align-items: start; } .two > * { min-width: 0; }
+.facts > summary { display: none; } .facts .in { display: grid; gap: var(--sp-5); }
+.res { display: grid; gap: var(--sp-6); } .fit { list-style: none; margin: 0; padding: 0; } .fit li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-1) var(--sp-5); align-items: center; padding: var(--sp-4) 0; border-top: 1px solid var(--line); } .fit .amt { font-weight: var(--fw-strong); }
+.fit .do { grid-column: 2; grid-row: 1 / span 2; } .fit .meta { display: flex; flex-wrap: wrap; gap: 0 var(--sp-4); grid-column: 1; } .ask { color: var(--text); }
+.no > summary { cursor: pointer; font-weight: var(--fw-strong); padding: var(--sp-3) 0; min-height: 24px; border-top: 1px solid var(--line-press); } .no ul { list-style: none; margin: 0; padding: 0; } .no li { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); align-items: center; justify-content: space-between; padding: var(--sp-3) 0; border-top: 1px solid var(--line); } .no li > div { flex: 1 1 240px; min-width: 0; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .facts > summary { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: 44px; padding: var(--sp-2) var(--sp-3); border: 1px solid var(--line-press); border-radius: var(--r-md); cursor: pointer; } .facts > summary b { font-weight: var(--fw-medium); flex: none; } .facts[open] .in { padding-top: var(--sp-4); } }
+@media (max-width: 640px) { .fit li { grid-template-columns: minmax(0, 1fr); } .fit .do { grid-column: 1; grid-row: auto; margin-top: var(--sp-2); } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1 class="h1" id="h" role="status"></h1>
+  <div class="two">
+    <details class="facts" id="facts" open><summary><span id="sum"></span><b>Change</b></summary><form class="in" id="f">
+      <div class="ui-field"><label class="ui-label" for="who">Who is applying</label><span class="ui-select"><select id="who"><option value="">Choose</option><option value="club">Not-for-profit club</option><option value="charity">Registered charity</option><option value="school">School</option><option value="person">One person</option><option value="business">Business</option></select></span></div>
+      <div class="ui-field"><label class="ui-label" for="where">Where the project is</label><span class="ui-select"><select id="where"><option value="">Choose</option><option value="harbour">Harbour City</option><option value="state">Elsewhere in the state</option><option value="out">Another state</option></select></span></div>
+      <div class="ui-field"><label class="ui-label" for="what">What it is for</label><span class="ui-select"><select id="what"><option value="">Choose</option><option value="youth">Young people and learning</option><option value="sport">Sport and health</option><option value="arts">Arts and music</option><option value="gear">Equipment</option><option value="food">Food and kitchens</option></select></span></div>
+      <div class="ui-field"><label class="ui-label" for="amt">How much you need</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="amt" inputmode="numeric" autocomplete="off"></div></div>
+      <div class="ui-field"><span class="ui-label" id="ins-l">Public liability insurance</span><span class="ui-segment" role="group" aria-labelledby="ins-l" id="ins" style="justify-self:start"><button type="button" aria-pressed="false" data-value="yes">Yes</button><button type="button" aria-pressed="false" data-value="no">No</button></span></div>
+      <button class="ui-btn ui-btn--ghost" type="button" id="clear" style="justify-self:start">Clear answers</button></form></details>
+    <div class="res"><ul class="fit" id="fit"></ul><div id="zero" hidden></div><details class="no" id="no"><summary id="no-h"></summary><ul id="no-l"></ul></details></div>
+  </div>
+</main>
+<script>
+/* shared by the options of this type */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, TODAY = D.today();
+const M = D.MONTHS.map((m) => String(m).slice(0, 3)), dt = (iso) => D.fromIso(iso);
+const short = (iso) => { const d = dt(iso); return `${d.getDate()} ${M[d.getMonth()]}${d.getFullYear() === 2026 || (d.getFullYear() === 2027 && d.getMonth() < 9) ? '' : ' ' + d.getFullYear()}`; };
+const days = (iso) => Math.round((dt(iso) - TODAY) / 864e5);
+const away = (iso) => { const n = days(iso); return n < 0 ? `${-n} day${n === -1 ? '' : 's'} late` : n === 0 ? 'today' : n === 1 ? 'tomorrow' : n < 60 ? `in ${n} days` : `in ${Math.round(n / 30)} months`; };
+const dollars = (n) => '$' + Math.round(n).toLocaleString('en-AU');
+
+/* this option */
+const WHO = { club: 'Not-for-profit club', charity: 'Registered charity', school: 'School', person: 'One person', business: 'Business' }, WHERE = { harbour: 'Harbour City', state: 'elsewhere in the state', out: 'another state' }, WHAT = { youth: 'young people', sport: 'sport', arts: 'arts', gear: 'equipment', food: 'food' };
+const OPEN = [
+  { id: 'hc', n: 'Community Grants, round 2', f: 'Harbour City Council', min: 1000, max: 20000, close: '2027-01-08', who: ['club', 'charity', 'school'], where: ['harbour'], ins: 1, t: 'Projects that bring people in the city together' },
+  { id: 'wf', n: 'Homework Clubs 2027', f: 'Wattle Foundation', min: 5000, max: 25000, close: '2027-01-29', who: ['club', 'charity'], what: ['youth'], t: 'Tutors, rooms and books for after-school groups' },
+  { id: 'cu', n: 'Branch Community Fund', f: 'Harbour Credit Union', min: 500, max: 5000, close: '2027-01-31', who: ['club', 'charity', 'school'], where: ['harbour'], t: 'Small sums with a one-page form' },
+  { id: 'eq', n: 'Equipment for Volunteers', f: 'Department of Communities and Social Services', min: 1000, max: 5000, close: '2027-02-17', who: ['club', 'charity'], what: ['gear', 'food', 'sport'], where: ['harbour', 'state'], t: 'Tools, laptops and furniture that volunteers use' },
+  { id: 'ds', n: 'Digital Skills for Teenagers', f: 'Telford Foundation', min: 10000, max: 40000, close: '2027-02-26', who: ['charity'], what: ['youth'], t: 'Courses in coding, media and money' },
+  { id: 'ga', n: 'Get Active Fund', f: 'State Sport and Recreation', min: 10000, max: 35000, close: '2027-03-05', who: ['club', 'school'], what: ['sport', 'youth'], where: ['harbour', 'state'], ins: 1, t: 'Regular sport for people under 25' },
+  { id: 'kf', n: 'Kitchen and Food Relief', f: 'Prentice Foundation', min: 2000, max: 15000, close: '2027-03-12', who: ['charity', 'club'], what: ['food'], t: 'Community kitchens and shared meals' },
+  { id: 'aa', n: 'First Steps for Artists', f: 'State Arts Council', min: 1000, max: 8000, close: '2027-03-19', who: ['person'], what: ['arts'], where: ['harbour', 'state'], t: 'One new work by one artist' },
+];
+let a = {}; const small = matchMedia('(max-width: 860px)'), list = (l) => l.length < 2 ? l[0] : l.slice(0, -1).join(', ') + ' or ' + l[l.length - 1];
+/* a reason somebody cannot get it, and the one change that would help */
+function check(g) { const no = [], ask = []; const low = (o, k) => o[k][0].toLowerCase() + o[k].slice(1);
+  a.who ? g.who.includes(a.who) || no.push([`Only for: ${list(g.who.map((k) => low(WHO, k)))}`]) : ask.push('who applies'); if (g.where) a.where ? g.where.includes(a.where) || no.push([g.where.length === 1 ? 'Only for projects in Harbour City' : 'Only for projects in the state']) : ask.push('where it is'); if (g.what) a.what ? g.what.includes(a.what) || no.push([`Only for ${list(g.what.map((k) => WHAT[k]))}`]) : ask.push('what it is for');
+  if (a.amt) { if (a.amt > g.max) no.push([`Gives up to ${dollars(g.max)}`, 'amt', g.max]); else if (a.amt < g.min) no.push([`Gives ${dollars(g.min)} or more`, 'amt', g.min]); } if (g.ins) a.ins ? a.ins === 'yes' || no.push(['Needs public liability insurance']) : ask.push('insurance'); return { no, ask }; }
+function draw() {
+  const all = OPEN.map((g) => ({ g, ...check(g) })).sort((x, y) => x.g.close.localeCompare(y.g.close)), fit = all.filter((x) => !x.no.length), no = all.filter((x) => x.no.length).sort((x, y) => x.no.length - y.no.length || x.g.close.localeCompare(y.g.close)), any = Object.values(a).some(Boolean), every = ['who', 'where', 'what', 'amt', 'ins'].every((k) => a[k]);
+  setH(!any ? `${OPEN.length} grants are open. Which can you get?` : fit.length ? `You can apply for ${fit.length} of ${OPEN.length} grants` + (every ? '' : ' so far') : 'No open grant fits right now');
+  $('fit').innerHTML = fit.map(({ g, ask }, i) => `<li><div><h2 class="h2">${g.n}</h2><p class="p ui-muted">${g.t}</p></div><div class="meta"><span class="amt ui-num">${dollars(g.min)} to ${dollars(g.max)}</span><span class="ui-num">Closes ${short(g.close)}, ${away(g.close)}</span><span class="ui-muted">${g.f}</span>${any && ask.length ? `<span class="ask">Depends on ${list(ask).replace(' or ', ' and ')}</span>` : ''}</div><button class="ui-btn do${every && i === 0 ? ' ui-btn--primary' : ''}" data-go="${g.id}">Start application</button></li>`).join('');
+  $('zero').hidden = !!fit.length; $('fit').hidden = !fit.length; $('zero').innerHTML = `<p class="p">The nearest ones and what stands in the way are below.</p><p style="margin:12px 0 0"><button class="ui-btn ui-btn--primary" id="tell">Email me when one fits</button></p>`; if (!fit.length) { $('no').open = true; $('tell').onclick = () => { $('tell').outerHTML = '<span class="ui-btn ui-btn--done" role="status">We will email you</span>'; }; }
+  $('no').hidden = !no.length; $('no-h').textContent = `${no.length} not for you, and why`; $('no-l').innerHTML = no.map(({ g, no: r }) => `<li><div><b class="ui-strong">${g.n}</b><p class="p ui-muted">${r.map((x) => x[0]).join('. ')}</p></div>${r.length === 1 && r[0][1] ? `<button class="ui-btn ui-btn--sm" data-amt="${r[0][2]}">Ask for ${dollars(r[0][2])} instead</button>` : ''}</li>`).join('');
+  $('sum').textContent = any ? [a.who && WHO[a.who], a.where && WHERE[a.where], a.what && WHAT[a.what], a.amt && dollars(a.amt), a.ins && (a.ins === 'yes' ? 'insured' : 'not insured')].filter(Boolean).join(', ') : 'Answer five questions'; $('clear').hidden = !any;
+}
+const setH = (t) => { if ($('h').textContent !== t) $('h').textContent = t; };
+const fill = () => { for (const k of ['who', 'where', 'what']) $(k).value = a[k] || ''; $('amt').value = a.amt ? a.amt.toLocaleString('en-AU') : ''; [...$('ins').children].forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === a.ins))); };
+for (const k of ['who', 'where', 'what']) $(k).onchange = () => { a[k] = $(k).value; draw(); };
+$('amt').oninput = () => { a.amt = +$('amt').value.replace(/[^\d]/g, '') || 0; draw(); }; $('amt').onchange = () => { if (a.amt) ui.write($('amt'), a.amt.toLocaleString('en-AU')); }; $('ins').addEventListener('ui:change', (e) => { a.ins = e.detail.value; draw(); });
+$('f').onsubmit = (e) => e.preventDefault(); $('clear').onclick = () => { const old = { ...a }; a = {}; fill(); draw(); $('who').focus(); ui.toast('Answers cleared', { action: 'Undo', onAction() { a = old; fill(); draw(); } }); };
+$('no-l').onclick = (e) => { const b = e.target.closest('[data-amt]'); if (!b) return; const old = a.amt; a.amt = +b.dataset.amt; fill(); draw(); $('no-h').focus(); ui.toast(`Now asking for ${dollars(a.amt)}`, { action: 'Undo', onAction() { a.amt = old; fill(); draw(); } }); };
+$('fit').onclick = (e) => { const b = e.target.closest('[data-go]'); if (!b) return; const g = OPEN.find((x) => x.id === b.dataset.go); b.classList.remove('ui-btn--primary'); b.classList.add('ui-btn--done'); b.innerHTML = ui.icon('check') + 'Started'; b.setAttribute('aria-disabled', 'true'); ui.toast(`Application to ${g.f} started. Your answers are already in it.`); };
+const fold = () => { $('facts').open = !small.matches || !a.who; }; small.onchange = fold; $('facts').querySelector('summary').addEventListener('click', (e) => { if (!small.matches) e.preventDefault(); });
+function start(s) { a = s === 'nothing-answered' ? {} : s === 'none-fits' ? { who: 'business', where: 'state', what: 'youth', amt: 12000, ins: 'no' } : { who: 'club', where: 'harbour', what: 'youth', amt: 12000, ins: 'yes' }; if (s === 'some-answers') a = { who: 'club', what: 'youth' }; $('no').open = false; fill(); draw(); fold(); }
+document.addEventListener('ui:state', () => start(ui.state)); start(ui.state);
+</script>
+</body>
+</html>

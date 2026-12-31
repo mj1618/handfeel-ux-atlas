@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion presets panel</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; } main > * { min-width: 0; } [hidden] { display: none !important; } button { touch-action: manipulation; }
+  .stage { position: relative; container: stage / size; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--r-lg); background: var(--primary); color: var(--on-primary); user-select: none; -webkit-user-select: none; }
+  .th { position: absolute; padding: 0; border: 0; background: none; color: inherit; font: inherit; line-height: 1; white-space: nowrap; cursor: pointer; will-change: transform; } .th span { display: inline-block; white-space: pre; } .th:focus-visible { outline: 2px solid var(--on-primary); outline-offset: 4px; } .th.is-on { outline: 2px dashed var(--on-primary); outline-offset: 5px; }
+  .th--pic { right: 7cqw; bottom: 0; width: 34cqw; height: 50cqw; } .th--pic svg { display: block; width: 100%; height: 100%; }
+  .th--head { left: 6cqw; top: 13cqw; font-size: 9.6cqw; font-weight: 700; letter-spacing: -.035em; } .th--tag { right: 5cqw; top: 5cqw; width: 14cqw; height: 14cqw; border-radius: 50%; background: var(--accent-2); color: var(--on-accent-2); font-size: 4.8cqw; font-weight: 700; } .th--btn { left: 6cqw; top: 31cqw; padding: 2.4cqw 3.6cqw; border-radius: 1.4cqw; background: var(--on-primary); color: var(--primary); font-size: 3.4cqw; font-weight: 600; }
+  main { box-sizing: border-box; max-width: 1180px; min-height: 100dvh; margin: 0 auto; padding: 24px 16px; display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 40px; align-content: center; align-items: center; }
+  .left { display: grid; gap: 16px; } .bar { display: flex; align-items: center; justify-content: center; }
+  .panel { display: grid; gap: 20px; } .panel h2 { margin: 0; font-size: var(--fs-20); } .who { display: grid; grid-template-columns: repeat(4, 1fr); } .who button { height: 40px; padding: 0 4px; }
+  .set { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; } .m { display: grid; gap: 6px; justify-items: center; padding: 10px 2px 8px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-13); cursor: pointer; overflow: hidden; } .m:hover { background: var(--wash-1); } .m[aria-pressed=true] { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); background: color-mix(in oklab, var(--primary) 9%, var(--surface)); font-weight: 600; } .m:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .m i { display: grid; place-items: center; width: 100%; height: 34px; } .m b { width: 22px; height: 22px; border-radius: 6px; background: var(--primary); } .m[data-p=none] b { background: none; border: 2px solid var(--line-field); box-sizing: border-box; border-radius: 50%; }
+  .opt { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; } .opt .ui-segment button { height: 36px; } .opt > .ui-segment button svg { width: 18px; height: 18px; }
+  @media (max-width: 859px) { main { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 16px; padding: 0 16px 24px; } .left { position: sticky; top: 0; z-index: 3; background: var(--bg); padding: 12px 0; gap: 10px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="left"><div class="stage" id="stage"></div><div class="bar"><button class="ui-btn ui-btn--primary ui-btn--lg" id="play" type="button"><i data-ui-icon="play"></i>Play all</button></div></div>
+  <div class="panel"><h1 class="ui-sr">Animate the banner</h1>
+    <span class="ui-segment who" role="group" aria-label="What to animate" id="who"></span>
+    <div class="set" id="set" role="group" aria-label="Movement"></div>
+    <div class="opts"><div class="opt"><span>Speed</span><span class="ui-segment" role="group" aria-label="Speed" id="speed"><button type="button" aria-pressed="false" data-value="1.3">Slow</button><button type="button" aria-pressed="true" data-value="0.7">Normal</button><button type="button" aria-pressed="false" data-value="0.35">Fast</button></span></div>
+    <div class="opt"><span>Starts</span><span class="ui-segment" role="group" aria-label="Starts" id="when"><button type="button" aria-pressed="false" data-value="with">With the last</button><button type="button" aria-pressed="true" data-value="after">After it</button></span></div>
+    <div class="opt" id="o-dir"><span>Comes from</span><span class="ui-segment" role="group" aria-label="Comes from" id="dir"><button type="button" aria-pressed="true" data-value="left" aria-label="Left"><i data-ui-icon="arrow-right"></i></button><button type="button" aria-pressed="false" data-value="right" aria-label="Right"><i data-ui-icon="arrow-left"></i></button><button type="button" aria-pressed="false" data-value="top" aria-label="Top"><i data-ui-icon="arrow-down"></i></button><button type="button" aria-pressed="false" data-value="bottom" aria-label="Bottom"><i data-ui-icon="arrow-up"></i></button></span></div>
+    <div class="opt" id="o-by"><span>Text moves</span><span class="ui-segment" role="group" aria-label="Text moves" id="by"><button type="button" aria-pressed="true" data-value="whole">Whole</button><button type="button" aria-pressed="false" data-value="word">By word</button><button type="button" aria-pressed="false" data-value="letter">By letter</button></span></div></div>
+  </div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], clamp = (v, a, b) => Math.min(b, Math.max(a, v)), r1 = v => Math.round(v * 10) / 10, r2 = v => Math.round(v * 100) / 100;
+const THINGS = [['pic', 'Lamp'], ['head', 'Heading'], ['tag', 'Price'], ['btn', 'Button']], NAME = Object.fromEntries(THINGS), LAMP = '<svg viewBox="0 0 340 500" aria-hidden="true"><g fill="currentColor"><path d="M92 210H248L304 60Q306 50 296 50H44Q34 50 36 60z" transform="translate(0 30)"/><path d="M164 240h12v218h-12z"/><path d="M96 470q0-22 74-22t74 22v6H96z"/><path d="M30 476h280v4H30z" opacity=".5"/></g><path d="M100 252H240L330 470H10z" fill="currentColor" opacity=".13"/></svg>';
+/* the banner: four things on a stage */
+function stage(el, on) { el.innerHTML = THINGS.map(([k, n]) => `<button class="th th--${k}" type="button" data-k="${k}" aria-label="${n}">${k === 'pic' ? LAMP : k === 'head' ? 'Winter sale' : k === 'tag' ? '−30%' : 'Shop lamps'}</button>`).join(''); if (on) el.addEventListener('click', e => { const b = e.target.closest('.th'); if (b) on(b.dataset.k); }); return Object.fromEntries(THINGS.map(([k]) => [k, $(`[data-k="${k}"]`, el)])); }
+const put = (el, m) => { el.style.transform = `translate(${m.x || 0}cqw, ${m.y || 0}cqh) rotate(${m.r || 0}deg) scale(${m.s ?? 1})`; el.style.opacity = clamp(m.o ?? 1, 0, 1); };
+/* cubic-bezier(x1, y1, x2, y2): find the place on the curve for x, give its height */
+const bez = (x1, y1, x2, y2) => x => { if (x <= 0) return 0; if (x >= 1) return 1; let a = 0, b = 1, u = x; for (let i = 0; i < 24; i++) { u = (a + b) / 2; const c = 3 * u * (1 - u) ** 2 * x1 + 3 * u * u * (1 - u) * x2 + u ** 3; c < x ? a = u : b = u; } return 3 * u * (1 - u) ** 2 * y1 + 3 * u * u * (1 - u) * y2 + u ** 3; };
+/* plays from t to len; draw(t) shows one moment */
+function player(len, draw, face = () => { }) { let last = 0; const P = { t: 0, on: false, loop: false, len, to(t) { P.t = clamp(t, 0, P.len); draw(P.t); }, play(from) { if (from !== undefined) P.t = from; else if (P.t >= P.len - .01) P.t = 0; P.on = true; last = performance.now(); face(); requestAnimationFrame(run); }, stop() { P.on = false; face(); }, toggle() { P.on ? P.stop() : P.play(); } };
+  function run(now) { if (!P.on) return; if (!hf.paused) P.t += Math.max(0, now - last) / 1000; last = now; if (P.t >= P.len) { if (P.loop) P.t %= P.len; else { P.t = P.len; P.on = false; } } draw(P.t); if (P.on) requestAnimationFrame(run); else face(); } return P; }
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const typing = e => e.target.closest('input:not([type=range]):not([type=checkbox]), textarea, select');
+/* a drag with mouse, pen or finger. start gives back the move function */
+function drags(root, sel, start, again) { root.addEventListener('pointerdown', e => { const el = e.target.closest(sel); if (!el || e.button) return; const move = start(el, e); if (!move) return; const x0 = e.clientX, y0 = e.clientY; let went = false; const mv = ev => { if (ev.pointerId !== e.pointerId) return; if (!went && Math.hypot(ev.clientX - x0, ev.clientY - y0) < 3) return; went = true; move(ev.clientX - x0, ev.clientY - y0, ev); }, up = ev => { if (ev.pointerId !== e.pointerId) return; removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); move.end && move.end(went); /* a part that was drawn again has lost the focus to the press */ const f = again && $(again); if (f && document.activeElement === document.body) f.focus({ preventScroll: true }); }; addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', up); }); }
+/* undo: mark() before a change */
+function history_(get, set) { const past = [], ahead = [], face = () => { $('#undo').disabled = !past.length; $('#redo').disabled = !ahead.length; }; const H = { mark() { const s = JSON.stringify(get()); if (past.at(-1) !== s) past.push(s); ahead.length = 0; face(); }, drop() { past.pop(); face(); }, go(a, b) { if (!a.length) return; b.push(JSON.stringify(get())); set(JSON.parse(a.pop())); face(); } }; $('#undo').onclick = () => H.go(past, ahead); $('#redo').onclick = () => H.go(ahead, past); face(); return H; }
+const playIcon = on => on ? '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 4.5h3v11h-3zM11.5 4.5h3v11h-3z" fill="currentColor" stroke="none"/></svg>' : ui.icon('play');
+const out = bez(.16, 1, .3, 1), back = bez(.34, 1.56, .64, 1), bounce = x => { const n = 7.5625, d = 2.75; return x < 1 / d ? n * x * x : x < 2 / d ? n * (x -= 1.5 / d) * x + .75 : x < 2.5 / d ? n * (x -= 2.25 / d) * x + .9375 : n * (x -= 2.625 / d) * x + .984375; };
+const FROM = { left: [-1, 0], right: [1, 0], top: [0, -1], bottom: [0, 1] };
+/* a movement says where a thing is at p, from 0 (not there) to 1 (in place). far is how far it travels */
+const MOVES = { none: ['None', () => ({})], fade: ['Fade', p => ({ o: p })], slide: ['Slide', (p, d, far) => ({ x: FROM[d][0] * far * (1 - out(p)), y: FROM[d][1] * far * (1 - out(p)), o: Math.min(1, p * 4) }), 1], wipe: ['Wipe', (p, d) => ({ clip: [d, 1 - out(p)] }), 1], pop: ['Pop', p => ({ s: Math.max(0, back(p)), o: Math.min(1, p * 5) })], grow: ['Grow', p => ({ s: .6 + .4 * out(p), o: out(p) })], drop: ['Drop', (p, d, far) => ({ y: -far * (1 - bounce(p)), o: Math.min(1, p * 8) })], spin: ['Spin', p => ({ r: -180 * (1 - out(p)), s: out(p), o: Math.min(1, p * 3) })] };
+const show = (el, m) => { put(el, m); const c = m.clip; el.style.clipPath = c ? `inset(${c[0] === 'bottom' ? c[1] * 100 : 0}% ${c[0] === 'left' ? c[1] * 100 : 0}% ${c[0] === 'top' ? c[1] * 100 : 0}% ${c[0] === 'right' ? c[1] * 100 : 0}%)` : ''; };
+const mk = (p, dir = 'left', by = 'whole', when = 'after', speed = .7) => ({ p, dir, by, when, speed });
+const cfg = ui.state === 'nothing-yet' ? { pic: mk('none'), head: mk('none'), tag: mk('none'), btn: mk('none') } : { pic: mk('slide', 'bottom'), head: mk('slide', 'left', ui.state === 'by-letter' ? 'letter' : 'whole'), tag: mk('pop', 'left', 'whole', 'after', .35), btn: mk('fade', 'left', 'whole', 'with') };
+let sel = 'head'; const el = stage($('#stage'), k => { choose(k); P.play(time()[k].a); });
+/* words and letters for the text; the whole thing for the rest */
+function pieces(k) { const c = cfg[k], text = k === 'head' ? 'Winter sale' : 'Shop lamps', want = k === 'pic' || k === 'tag' || c.by === 'whole' ? '' : c.by; if ((el[k].dataset.by || '') !== want) { el[k].dataset.by = want; put(el[k], {}); el[k].style.clipPath = ''; if (want) el[k].innerHTML = (want === 'word' ? text.split(/(?= )/) : [...text]).map(x => `<span aria-hidden="true">${x}</span>`).join(''); else if (k === 'head' || k === 'btn') el[k].textContent = text; } return want ? [...el[k].children] : [el[k]]; }
+/* the parts of one text follow each other within 60 % of the time */
+function time() { let end = 0, prev = 0; const o = {}; for (const [k] of THINGS) { const c = cfg[k]; if (c.p === 'none') { o[k] = { a: 0, len: 0 }; continue; } const a = c.when === 'after' ? end : prev, len = c.speed; o[k] = { a, len }; prev = a; end = Math.max(end, a + len); } o.end = Math.max(end, .01); return o; }
+function draw(t) { const T = time(); for (const [k] of THINGS) { const c = cfg[k], ps = pieces(k), n = ps.length, L = T[k].len, one = n > 1 ? L * .4 : L, gap = n > 1 ? L * .6 / (n - 1) * 1.6 : 0; ps.forEach((x, i) => show(x, MOVES[c.p][1](L ? clamp((t - T[k].a - i * gap) / one, 0, 1) : 1, c.dir, n > 1 ? 12 : 60))); } }
+const P = player(1, draw, () => { P.len = Math.max(...THINGS.map(([k]) => time()[k].a + time()[k].len * 1.6), .01); });
+function play(from) { P.len = Math.max(...THINGS.map(([k]) => time()[k].a + time()[k].len * 1.6), .01); P.play(from); }
+$('#who').innerHTML = THINGS.map(([k, n]) => `<button type="button" aria-pressed="false" data-value="${k}">${n}</button>`).join('');
+$('#set').innerHTML = Object.entries(MOVES).map(([k, m]) => `<button class="m" type="button" data-p="${k}" aria-pressed="false"><i aria-hidden="true"><b></b></i>${m[0]}</button>`).join('');
+const press = (id, v) => $$(`#${id} button`).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.value === String(v))));
+function choose(k) { sel = k; const c = cfg[k]; press('who', k); press('speed', c.speed); press('when', c.when); press('dir', c.dir); press('by', c.by); $$('.m').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === c.p)); $$('.th').forEach(b => b.classList.toggle('is-on', b.dataset.k === k)); const no = c.p === 'none'; ['speed', 'when'].forEach(i => $('#' + i).parentNode.style.visibility = no || i === 'when' && k === 'pic' ? 'hidden' : ''); $('#o-dir').hidden = !MOVES[c.p][2]; $('#o-by').hidden = no || k === 'pic' || k === 'tag'; }
+function change(o) { Object.assign(cfg[sel], o); choose(sel); play(time()[sel].a); }
+$('#who').addEventListener('ui:change', e => choose(e.detail.value)); $('#set').onclick = e => { const b = e.target.closest('.m'); if (b) change({ p: b.dataset.p }); };
+$('#speed').addEventListener('ui:change', e => change({ speed: +e.detail.value })); $('#when').addEventListener('ui:change', e => change({ when: e.detail.value })); $('#dir').addEventListener('ui:change', e => change({ dir: e.detail.value })); $('#by').addEventListener('ui:change', e => change({ by: e.detail.value }));
+/* pointing at a movement shows it on its tile, before anything changes */
+function peek(e) { const b = e.target.closest('.m'); if (!b || still) return; const box = $('b', b), m = MOVES[b.dataset.p][1], t0 = performance.now(); b.run = t0; (function f(now) { const p = clamp((now - t0) / 700, 0, 1), s = m(p, cfg[sel].dir, 40); if (b.run !== t0) return; box.style.transform = `translate(${s.x || 0}px, ${s.y || 0}px) rotate(${s.r || 0}deg) scale(${s.s ?? 1})`; box.style.opacity = s.o ?? 1; box.style.clipPath = s.clip ? `inset(0 ${s.clip[1] * 100}% 0 0)` : ''; if (p < 1) requestAnimationFrame(f); })(t0); }
+$$('.m').forEach(b => { b.addEventListener('pointerenter', peek); b.addEventListener('focus', peek); });
+$('#play').onclick = () => play(0); choose(sel); draw(99);
+</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantity in boxes or pallets</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 1120px; margin: 0 auto; padding: 40px 32px; }
+  .cap { margin: 0 0 16px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  @media (max-width: 640px) { .stage { padding: 24px 16px; } }
+
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; } .three > section { min-width: 0; }
+  h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .sold { margin: 0 0 12px; }
+  .qty { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 8px; }
+  .qty .ui-input { height: 56px; font-size: var(--fs-24); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .qty select { height: 56px; font-size: var(--fs-16); }
+  .is { margin: 16px 0 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .also { margin: 2px 0 0; color: var(--text-muted); } .fix { margin-top: 12px; display: grid; gap: 8px; justify-items: start; } .fix p { margin: 0; } .fix .ui-row { gap: 8px; }
+  .cost { display: flex; justify-content: space-between; gap: 12px; margin: 16px 0 0; padding-top: 12px; border-top: 1px solid var(--line); }
+  @media (max-width: 900px) { .three { grid-template-columns: minmax(0, 1fr); gap: 40px; } }
+</style>
+</head>
+<body>
+<main class="stage three">
+  <section><h2 class="cap">Fills whole packs</h2><div id="a"></div></section>
+  <section><h2 class="cap">Does not fill a box</h2><div id="b"></div></section>
+  <section><h2 class="cap">Far more than usual</h2><div id="c"></div></section>
+</main>
+<script>
+  const fmt = (n) => n.toLocaleString('en-AU'), some = (n, [one, many]) => `${fmt(n)} ${n === 1 ? one : many}`;
+  /** Packs from small to large: [singular, plural, how many of the smallest]. "step" is the smallest pack the supplier sells. */
+  function line(host, { name, packs, step, price, qty, unit, usual }) {
+    const id = host.id, base = packs[0], pack = packs[step]; let calm = 0;
+    host.innerHTML = `<div role="group" aria-label="${name}"><h3>${name}</h3><p class="sold ui-small ui-muted">Sold in full ${pack[1]} of ${pack[2]}</p>
+      <div class="qty"><input class="ui-input" id="${id}n" inputmode="numeric" autocomplete="off" aria-label="Quantity" aria-describedby="${id}m"><span class="ui-select"><select id="${id}u" aria-label="Unit">${packs.map((p, i) => `<option value="${i}">${p[1]}</option>`).join('')}</select></span></div>
+      <div id="${id}m"><p class="is"></p><p class="also"></p></div><div class="fix" hidden></div><p class="cost" hidden><span class="ui-muted">$${price.toFixed(2)} a ${base[0]}</span><b class="ui-num"></b></p></div>`;
+    const n = document.getElementById(`${id}n`), u = document.getElementById(`${id}u`), is = host.querySelector('.is'), also = host.querySelector('.also'), fix = host.querySelector('.fix'), cost = host.querySelector('.cost');
+    const total = () => { const t = n.value.trim().replace(/[ ,](?=\d{3}\b)/g, ''); return t === '' ? null : /^\d+$/.test(t) ? t * packs[u.value][2] : NaN; };
+    /** 2,016 cans → "1 pallet and 4 boxes": largest pack first, nothing that is 0. */
+    const split = (t) => { const out = []; for (let i = packs.length - 1; i >= 0; i--) { const k = Math.floor(t / packs[i][2]); if (k) out.push(some(k, packs[i])); t -= k * packs[i][2]; } return out.length > 1 ? `${out.slice(0, -1).join(', ')} and ${out.at(-1)}` : out[0]; };
+    const ask = (words, acts) => { fix.hidden = false; fix.innerHTML = `<p>${words}</p><div class="ui-row ui-row--wrap">${acts.map(([l], i) => `<button class="ui-btn" type="button" data-i="${i}">${l}</button>`).join('')}</div>`; fix.onclick = (e) => { const b = e.target.closest('button'); if (b) { acts[b.dataset.i][1](); draw(); n.focus(); } }; };
+    const put = (count, i) => { u.value = i; ui.write(n, String(count)); };
+    function draw() {
+      const t = total(), bad = Number.isNaN(t), i = +u.value; fix.hidden = true; fix.onclick = null; cost.hidden = !t;
+      bad ? n.setAttribute('aria-invalid', 'true') : n.removeAttribute('aria-invalid');
+      if (bad) { is.textContent = 'Whole numbers only'; also.textContent = `For half a pack, order it in ${base[1]}`; return; }
+      if (!t) { is.textContent = '–'; also.textContent = packs.slice(1).map((p, k) => `1 ${p[0]} = ${some(p[2] / packs[k][2], packs[k])}`).join(', '); return; }
+      const parts = split(t); is.textContent = i ? some(t, base) : parts === some(t, base) ? some(t, base) : parts;
+      also.textContent = i && parts !== some(+n.value.replace(/[ ,]/g, ''), packs[i]) ? parts : i > 1 ? some(t / packs[i - 1][2], packs[i - 1]) : i ? `${fmt(pack[2])} in each ${pack[0]}` : some(t, base);
+      if (also.textContent === is.textContent) also.textContent = '';
+      cost.querySelector('b').textContent = ui.money(t * price);
+      const over = t % pack[2];
+      if (over) { const up = Math.ceil(t / pack[2]), down = up - 1; ask(`The last ${pack[0]} would hold only ${some(over, base)}.`, [...(down ? [[`${some(down, pack)} (${fmt(down * pack[2])})`, () => put(down, step)]] : []), [`${some(up, pack)} (${fmt(up * pack[2])})`, () => put(up, step)]]); }
+      else if (usual && t > usual * 10 && calm !== t) { const lower = +n.value.replace(/[ ,]/g, ''); ask(`You usually order ${some(usual / pack[2], pack)}. This is ${fmt(Math.round(t / usual))} times as much.`, [...(i > step ? [[`I meant ${some(lower, pack)}`, () => put(lower, step)]] : []), ['It is right', () => { calm = t; }]]); }
+    }
+    n.addEventListener('input', () => { draw(); }); u.addEventListener('change', () => { draw(); ui.say(is.textContent); }); n.addEventListener('focus', () => n.select());
+    n.addEventListener('change', () => ui.say(`${is.textContent}. ${fix.hidden ? '' : fix.querySelector('p').textContent}`));
+    n.value = qty; u.value = unit; draw();
+  }
+  const S = ui.state, can = [['can', 'cans', 1], ['box', 'boxes', 24], ['pallet', 'pallets', 1920]], none = S === 'empty';
+  line(document.getElementById('a'), { name: 'Sparkling water, 330 ml', packs: can, step: 1, price: .62, qty: none ? '' : S === 'mixed-packs' ? '2,016' : S === 'half-a-pack' ? '1.5' : '3', unit: S === 'mixed-packs' ? 0 : 2 });
+  line(document.getElementById('b'), { name: 'Paper cups, 250 ml', packs: [['cup', 'cups', 1], ['sleeve', 'sleeves', 50], ['box', 'boxes', 1000]], step: 1, price: .09, qty: none ? '' : '320', unit: 0 });
+  line(document.getElementById('c'), { name: 'Cleaning cloths', packs: [['cloth', 'cloths', 1], ['box', 'boxes', 40], ['pallet', 'pallets', 1600]], step: 1, price: 1.15, qty: none ? '' : '3', unit: 2, usual: 120 });
+</script>
+</body>
+</html>

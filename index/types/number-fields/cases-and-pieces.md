@@ -77,6 +77,7 @@ The two steppers stay side by side when they fit, else below each other. The num
 - phone: The same two counters; scanning the code on a case adds one case, on a piece one piece.
 - handheld scanner: Scan the case or the piece. The screen shows cases, pieces and the total.
 - voice: "Three cases and eight." The answer: "44 mugs, right?".
+- Equivalent to [Quantity in boxes or pallets](https://mj1618.github.io/handfeel-ux-atlas/index/types/unit-converters/quantity-in-boxes-or-pallets.md) in Unit converters: Order 3 pallets and read 5,760 cans below. It says when a box would not be full.
 
 ## Also consider
 

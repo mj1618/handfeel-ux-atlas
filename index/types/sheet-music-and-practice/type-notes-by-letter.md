@@ -73,3 +73,4 @@ The same keys fill the lower part of the screen, 48 px high, without the small k
 
 - [Score editor with note palette](https://mj1618.github.io/handfeel-ux-atlas/index/types/sheet-music-and-practice/click-on-the-staff.md): Choose a note length above, then press the line or space where the note goes.
 - [Play notes in on a piano keyboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/sheet-music-and-practice/play-it-in.md): Press Record, play after four clicks, and the notes write themselves. Tidy the rhythm after.
+- Alternative to [List of notes with exact values](https://mj1618.github.io/handfeel-ux-atlas/index/types/beat-and-song-makers/note-event-list.md) in Beat and song makers: Every note as a row: start, note, length, strength. Type the value, or list only the odd ones.

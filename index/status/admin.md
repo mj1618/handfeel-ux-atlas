@@ -43,7 +43,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Connected service status `connection-status` | component | 60 | reviewed | `integrations` | 1 of 2 | Is the link working, when did it last sync, and how to repair it |
 | Download my data `data-export-request` | flow | 60 | reviewed | `privacy-choices` | 1 of 2 | Ask for a copy of everything held about me and collect it later |
 | Approve new members `member-approval` | flow | 60 | built | `team-members` | 1 of 4 | Let people in one by one |
-| Paywall `paywall` | screen | 60 | built | `plan-pickers` `usage-limits` | 0 of 18 | Ask for payment before going on, with a clear way back |
+| Paywall `paywall` | screen | 60 | built | `plan-pickers` `usage-limits` `paywalls` | 1 of 19 | Ask for payment before going on, with a clear way back |
 | Seats and licences `seats` | component | 60 | built | `seats-licences` | 5 of 5 | Buy, give out and take back paid places |
 | Settings dialog `settings-dialog` | component | 60 | reviewed | `settings-pages` | 1 of 3 | Change settings without leaving the page |
 | API keys `api-keys` | page | 59 | reviewed | `integrations` | 1 of 9 | Give a program access with few rights, and replace or stop it |
@@ -322,7 +322,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Display settings `display-arrangement` | page | 22 | mapped |  | 0 of 2 | Resolution, brightness and how screens sit together |
 | Exception to a rule with an end date `exception-with-expiry` | flow | 22 | mapped |  | 0 of 3 | Accept a risk or allow a breach of policy for now: reason, who agreed, until when |
 | Hotspot settings `hotspot` | component | 22 | built | `wifi-and-vpn` | 1 of 2 | Share my connection with a name and password |
-| Lifetime offer `lifetime-offer` | component | 22 | mapped |  | 0 of 1 | Pay once instead of every month |
+| Lifetime offer `lifetime-offer` | component | 22 | built | `paywalls` | 1 of 1 | Pay once instead of every month |
 | Things without an owner `ownerless-records` | screen | 22 | mapped |  | 0 of 3 | Groups, automations and files whose owner has left: find each a new one |
 | Theme and accent settings of the system `personalisation-page` | page | 22 | reviewed | `profile-security` | 1 of 4 | Colours, icons and cursor of a device |
 | Policy text generator `policy-generator` | flow | 22 | mapped |  | 0 of 1 | Answer questions and get a privacy or terms text |
@@ -330,7 +330,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Records retention schedule `records-retention` | screen | 22 | mapped |  | 0 of 0 | Which papers are kept how long, then destroyed |
 | Report-only mode for a rule `rule-report-only-mode` | component | 22 | built | `device-access-rules` | 1 of 4 | A rule runs on real cases and only notes what it would have done |
 | Update rollout in waves `staged-rollout` | page | 22 | built | `experiments-rollouts` | 0 of 2 | Give an update to a few first and stop if it breaks |
-| Trial switch on a paywall `trial-switch-on-a-paywall` | component | 22 | mapped |  | 0 of 0 | Turns the trial on and shows the price after |
+| Trial switch on a paywall `trial-switch-on-a-paywall` | component | 22 | built | `paywalls` | 1 of 1 | Turns the trial on and shows the price after |
 | Update history `update-history` | page | 22 | built | `releases` | 1 of 2 | Past updates, with a way back |
 | Ask for more time `ask-for-more-time` | flow | 21 | mapped |  | 0 of 1 | Child asks, parent answers |
 | Add to voice assistant `assistant-shortcut-setup` | flow | 21 | mapped |  | 0 of 2 | Turn an action of the app into a phrase or phone shortcut |

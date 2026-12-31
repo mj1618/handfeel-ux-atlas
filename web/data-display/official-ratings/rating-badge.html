@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rating badge</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+[hidden] { display: none !important; }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 960px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); display: grid; gap: var(--sp-6); }
+.wrap > *, .stack > * { min-width: 0; }
+.stack { display: grid; gap: var(--sp-4); align-content: start; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-16); gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+.g-A { --g: var(--good); } .g-B { --g: color-mix(in oklab, var(--good) 72%, var(--warn)); } .g-C { --g: color-mix(in oklab, var(--good) 38%, var(--warn)); } .g-D { --g: var(--warn); }
+.g-E { --g: color-mix(in oklab, var(--warn) 66%, var(--bad)); } .g-F { --g: color-mix(in oklab, var(--warn) 32%, var(--bad)); } .g-G { --g: var(--bad); } .g-none { --g: var(--text-muted); }
+.tag { display: inline-grid; place-items: center start; flex: none; background: var(--g); color: var(--surface); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; line-height: 1; min-width: 38px; height: 24px; padding: 0 16px 0 9px; font-size: var(--fs-14); clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%); }
+.tag--lg { height: 64px; min-width: 104px; font-size: 40px; padding: 0 36px 0 18px; clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 50%, calc(100% - 26px) 100%, 0 100%); }
+.num { display: inline-grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: var(--r-sm); background: var(--g); color: var(--surface); font-weight: var(--fw-strong); font-size: var(--fs-14); line-height: 1; }
+.num--lg { width: 64px; height: 64px; font-size: 40px; border-radius: var(--r-md); }
+.num.is-none, .tag.is-none { background: var(--surface-2); color: var(--text-muted); }
+/* ---- this option ---- */
+.big { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-8); }
+.cap { margin: 0 0 var(--sp-3); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); font-weight: var(--fw-regular); }
+.badge { appearance: none; font: inherit; color: inherit; text-align: left; background: none; border: 1px solid var(--line-press); border-radius: var(--r-md); cursor: pointer; display: inline-flex; align-items: center; gap: var(--sp-2); padding: 5px 10px 5px 5px; min-height: 36px; max-width: 100%; line-height: 20px; }
+.badge:hover { background: var(--wash-1); } .badge[aria-expanded="true"] { background: var(--wash-2); }
+.badge--lg { display: grid; gap: var(--sp-4); width: 100%; padding: var(--sp-5); justify-items: start; align-content: space-between; min-height: 196px; border-radius: var(--r-lg); }
+.badge--lg b { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .badge--lg small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+.strip { display: flex; align-items: center; gap: 2px; } .strip i { font-style: normal; display: grid; place-items: center; width: 24px; height: 28px; background: var(--surface-2); color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-medium); }
+.strip i:first-child { border-radius: var(--r-sm) 0 0 var(--r-sm); } .strip i:last-child { border-radius: 0 var(--r-sm) var(--r-sm) 0; } .strip i.on { width: 48px; height: 64px; border-radius: var(--r-md); background: var(--g); color: var(--surface); font-size: 40px; font-weight: var(--fw-strong); }
+.rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .rows li { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-2) 0; border-bottom: 1px solid var(--line); min-height: 60px; } .rows .ui-two { flex: 1; }
+.set { display: flex; flex-wrap: wrap; gap: var(--sp-3); }
+#why { width: min(340px, calc(100vw - 32px)); } #why .stack { gap: var(--sp-3); }
+@media (max-width: 760px) { .big { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .badge--lg { min-height: 0; } .badge { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1 class="ui-sr">Rating badges</h1>
+  <div class="big" id="big"></div>
+  <div class="ui-cols" style="--min:300px;--gap:32px">
+    <section><h2 class="cap">Small, in a list</h2><ul class="rows" id="rows"></ul></section>
+    <section><h2 class="cap">Without a valid rating</h2><div class="set" id="none"></div></section>
+  </div>
+</main>
+<div class="ui-popover" id="why" popover aria-label="What this rating means"><div class="stack" id="whyin"></div></div>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, S = ui.state;
+const gbp = (n) => '£' + Math.round(n).toLocaleString('en-GB');
+/* Energy bands of homes: letter, lowest score, highest score */
+const BANDS = [['A', 92, 100], ['B', 81, 91], ['C', 69, 80], ['D', 55, 68], ['E', 39, 54], ['F', 21, 38], ['G', 1, 20]];
+const bandOf = (n) => BANDS.find(([, lo]) => n >= lo)[0];
+/* Food hygiene: number, words, colour of the grade */
+const HYG = [['Urgent improvement needed', 'G'], ['Major improvement needed', 'F'], ['Some improvement needed', 'E'], ['Generally satisfactory', 'C'], ['Good', 'B'], ['Very good', 'A']];
+const tag = (g, big) => `<span class="tag g-${g}${big ? ' tag--lg' : ''}">${g}</span>`;
+const hyg = (n, big) => `<span class="num g-${HYG[n][1]}${big ? ' num--lg' : ''}">${n}</span>`;
+
+/* ---- this option ---- */
+const low = S === 'lowest';
+const E = low ? 'G' : 'D', H = low ? 0 : 4, N = low ? 'E' : 'B';
+const INFO = {
+  energy: { t: `Energy class ${E}`, d: low ? 'The lowest of 7 classes. It uses far more power than others of its size.' : 'The middle of 7 classes. A uses the least power, G the most.', r: [['Uses', low ? '412 kWh a year' : '207 kWh a year'], ['Rated by', 'The maker, on the EU scale'], ['Label since', 'March 2021']] },
+  hygiene: { t: `Hygiene rating ${H} of 5`, d: low ? 'The inspector found that urgent improvement is needed. The rating covers hygiene, not how the food tastes.' : 'Hygiene standards are good. The rating covers hygiene, not how the food tastes.', r: [['Inspected', '14 October 2026'], ['Rated by', 'The local council']] },
+  nutri: { t: `Nutrition grade ${N}`, d: low ? 'The lowest of 5 grades: a lot of sugar, salt or fat for its kind.' : 'The second best of 5 grades. Compare it only with foods of the same kind.', r: [['Counted per', '100 g'], ['Rated by', 'The maker, on a public formula']] },
+  home: { t: 'Energy rating C', d: 'Better than the average home, which is a D.', r: [['Score', '72 of 100'], ['Valid until', '2 May 2033']] },
+  cafe: { t: 'Hygiene rating 5 of 5', d: 'Hygiene standards are very good.', r: [['Inspected', '3 September 2026'], ['Rated by', 'The local council']] },
+  shop: { t: 'Hygiene rating 1 of 5', d: 'Major improvement is needed.', r: [['Inspected', '9 November 2026'], ['Rated by', 'The local council']] },
+  wait: { t: 'Not rated yet', d: 'A new business. It gets a rating after the first inspection. This is not a bad sign.', r: [['Opened', '1 December 2026']] },
+  old: { t: 'Certificate has run out', d: 'It was a D. Certificates for homes are valid for 10 years, so the home needs a new one before it is sold or let.', r: [['Ran out', '19 August 2026']] },
+  scale: { t: 'A++ on the old scale', d: 'It cannot be compared with today’s A to G. The same fridge can be a D or lower now.', r: [['Label from', '2019']] },
+  appeal: { t: 'Rating under review', d: 'The business has asked the council to look again. No rating is shown until that is decided.', r: [['Asked on', '11 December 2026']] },
+};
+const b = (k, inner, big) => `<button class="badge${big ? ' badge--lg' : ''}" data-why="${k}" data-ui-popover="why">${inner}</button>`;
+const strip = (all, on) => `<span class="strip" aria-hidden="true">${[...all].map((x) => `<i class="g-${x === 'E' && all.length === 5 ? 'G' : x}${x === on ? ' on' : ''}">${x}</i>`).join('')}</span>`;
+const grey = (t, w, c = 'num') => `<span class="${c} is-none" aria-hidden="true">${t}</span><span>${w}</span>`;
+$('big').innerHTML = `<section><h2 class="cap">Letter in an arrow</h2>${b('energy', `<span>${tag(E, 1)}</span><span><b>Energy class ${E}</b><small>A is best, G is worst</small></span>`, 1)}</section>
+<section><h2 class="cap">Number and word</h2>${b('hygiene', `<span>${hyg(H, 1)}</span><span><b>${H ? 'Good' : 'Urgent improvement needed'}</b><small>Hygiene rating, ${H} of 5</small></span>`, 1)}</section>
+<section><h2 class="cap">Whole scale, one letter marked</h2>${b('nutri', `${strip('ABCDE', N)}<span><b>Nutrition grade ${N}</b><small>${low ? 'Lowest' : 'Second best'} of 5</small></span>`, 1)}</section>`;
+$('rows').innerHTML = [['14 Alder Row, Flat 3', '2 bedrooms, £1,250 a month', 'home', `${tag('C')}<span>Energy</span>`], ['Alder Row Kitchen', 'Café, 40 m away', 'cafe', `${hyg(5)}<span>Hygiene</span>`], ['Corner Grill and Late Night Takeaway', 'Takeaway, 120 m away', 'shop', `${hyg(1)}<span>Hygiene</span>`]].map(([n, s, k, i]) => `<li><span class="ui-two ui-two--wrap"><span>${n}</span><small>${s}</small></span>${b(k, i)}</li>`).join('');
+$('none').innerHTML = b('wait', grey('–', 'Not rated yet')) + b('old', grey('D', 'Ran out in August', 'tag')) + b('scale', grey('A++', 'Old scale', 'tag')) + b('appeal', grey('?', 'Under review'));
+document.addEventListener('click', (e) => { const k = e.target.closest('[data-why]')?.dataset.why; if (!k) return; const i = INFO[k]; $('whyin').innerHTML = `<h2 class="h2">${i.t}</h2><p class="p">${i.d}</p><dl class="ui-dl ui-dl--start">${i.r.map(([a, c]) => `<dt>${a}</dt><dd>${c}</dd>`).join('')}</dl>`; }, true);
+if (S === 'meaning-open') addEventListener('load', () => document.querySelector('[data-why="hygiene"]').click());
+</script>
+</body>
+</html>

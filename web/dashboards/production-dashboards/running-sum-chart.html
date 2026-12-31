@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Running sum chart</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.page { max-width: 1040px; margin-inline: auto; padding: 32px; display: grid; gap: 20px; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: 12px 24px; } .top > div { min-width: 0; flex: 1 1 320px; } .top h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); } .top p { margin: 4px 0 0; }
+.plot { position: relative; min-width: 0; border-radius: var(--r-md); } .plot:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.plot svg { display: block; width: 100%; overflow: visible; cursor: pointer; touch-action: pan-y; }
+.plot text { font-size: 13px; fill: var(--text-muted); font-variant-numeric: tabular-nums; } .plot .h { font-weight: 600; fill: var(--text); font-size: 14px; }
+.mid { stroke: var(--line-field); } .lim { stroke: var(--bad); stroke-dasharray: 6 4; fill: none; } .plot .limt { fill: var(--bad); }
+.ln { fill: none; stroke: color-mix(in oklab, var(--text) 55%, var(--surface)); stroke-width: 1.5; stroke-linejoin: round; } .pt { fill: color-mix(in oklab, var(--text) 70%, var(--surface)); } .pt.out { fill: var(--bad); }
+.halo { fill: none; stroke: var(--bad); stroke-width: 2; } .band { fill: color-mix(in oklab, var(--warn) 14%, var(--surface)); } .cur { stroke: var(--text); stroke-width: 1; } .sel { fill: none; stroke: var(--text); stroke-width: 2; }
+.info { display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: baseline; min-height: 48px; margin: 0; padding: 12px 16px; border-radius: var(--r-md); background: var(--surface-2); } .info b { font-size: var(--fs-16); }
+.sumup { stroke: var(--accent); stroke-width: 2.5; fill: none; stroke-linejoin: round; } .area { fill: color-mix(in oklab, var(--accent) 12%, var(--surface)); } .sumup.over { stroke: var(--bad); } .down { stroke: color-mix(in oklab, var(--text) 45%, var(--surface)); stroke-width: 1.5; fill: none; }
+.start { stroke: var(--text); stroke-width: 1.5; } .plot .st { fill: var(--text); font-weight: 600; } .fixline { stroke: var(--good); stroke-width: 2; }
+.tool { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+@media (max-width: 639px) { .page { padding: 20px 16px 32px; gap: 16px; } .top > .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="top"><div><h1 id="h"></h1><p class="ui-muted" id="sub"></p></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="fix">Line adjusted, start again</button></header>
+  <div class="plot" id="plot" tabindex="0" role="slider" aria-label="Samples" aria-valuemin="1"><svg id="svg" aria-hidden="true"></svg></div>
+  <p class="info" id="info"></p>
+  <div class="tool"><span id="tl">Smallest shift worth catching</span><span class="ui-segment" role="group" aria-labelledby="tl" id="shift"><button aria-pressed="false" data-value="0.1">0.1 mm</button><button aria-pressed="true" data-value="0.2">0.2 mm</button><button aria-pressed="false" data-value="0.4">0.4 mm</button></span></div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const time = m => { const t = 360 + m, h = Math.floor(t / 60), k = t % 60; return `${h > 12 ? h - 12 : h}:${String(k).padStart(2, '0')} ${h >= 12 ? 'pm' : 'am'}`; };
+// move along the points: arrows, Home, End, a press or a drag
+function pickable(el, count, x, at, set) {
+  const to = i => set(Math.max(0, Math.min(count() - 1, i)));
+  el.addEventListener('keydown', e => { const k = { ArrowRight: at() + 1, ArrowLeft: at() - 1, Home: 0, End: count() - 1 }[e.key]; if (k === undefined) return; e.preventDefault(); to(k); });
+  const near = e => { const px = e.clientX - el.getBoundingClientRect().left; let b = 0; for (let i = 1; i < count(); i++) if (Math.abs(x(i) - px) < Math.abs(x(b) - px)) b = i; to(b); };
+  let down = false; el.addEventListener('pointerdown', e => { down = true; near(e); }); addEventListener('pointerup', () => down = false); addEventListener('pointercancel', () => down = false); el.addEventListener('pointermove', e => { if (down) near(e); });
+}
+// box height in mm, five boxes every 20 minutes, with the break from 10:00 to 10:30
+const RAW = [[119.9,121.1,119.9,119.7,119.6],[119.4,120.1,119.5,120.6,119.6],[119.6,120,120.2,120.6,119.5],[119.9,119.9,120.2,120.7,120.2],[120.3,119.3,120.2,119.6,119.6],[119.6,120.7,120.2,120.2,119.4],[119.8,120.2,119.4,120.4,119.7],[120.6,119.7,120.1,120.1,120.1],[120.4,120.4,120.1,119.7,119.6],[119.9,119.7,119.3,119.4,120.8],[120.5,120,120,119.9,120],[120.3,120,120.3,119.9,119.1],[120.2,120.2,120.3,119.5,120.1],[119.2,119.8,120.3,120.8,120.6],[120.1,119.7,121.1,119.8,120.6],[119.7,120.1,120.8,120.1,120.3],[120.2,120.6,120.6,120.5,119.7],[120,119.9,120.6,120.1,120.6],[119.8,120.6,120.8,120.7,119.9],[120.8,120.3,120.2,119.6,120.7],[120.2,120.5,120.4,120.6,121.8],[120.2,120.3,120.4,120.7,120.5],[120.4,120.4,120.3,120.3,121]];
+const START = RAW.map((v, i) => ({ t: i < 12 ? i * 20 : 270 + (i - 12) * 20, v }));
+const mean = v => v.reduce((a, b) => a + b, 0) / v.length, range = v => Math.max(...v) - Math.min(...v);
+const MID = 120, UP = 120.6, LOW = 119.4, H0 = .8;
+let d, at, shift = .2, resets, X = () => 0;
+const f2 = n => n.toFixed(2);
+// up and down sums: what each average is off the target, less half the shift worth catching, never under zero
+function sums() { let u = 0, l = 0, zero = 0, zl = 0; return d.map((p, i) => { if (resets.includes(i)) { u = l = 0; zero = zl = i; } const m = +(mean(p.v) - MID).toFixed(3), k = shift / 2; u = Math.max(0, u + m - k); l = Math.max(0, l - m - k); if (u < .0005) { u = 0; zero = i + 1; } if (l < .0005) { l = 0; zl = i + 1; } return { u, l, zero, zl }; }); }
+function draw() {
+  const W = $('plot').clientWidth, small = W < 560, L = small ? 0 : 118, R = 14, S = sums(), H1 = small ? 230 : 260, H2 = small ? 84 : 96, y0 = 26 + H1 + 54, H = y0 + H2 + 24, hi = Math.max(1.1, ...S.map(s => s.u)) + .1, lo = -Math.max(1.0, ...S.map(s => s.l + .1));
+  X = i => L + 8 + i * (W - L - R - 8) / Math.max(1, d.length - 1); const y = v => 26 + H1 - (v - lo) / (hi - lo) * H1, z = v => y0 + H2 - (v - 119.2) / (120.9 - 119.2) * H2;
+  const last = resets.length ? resets.at(-1) : 0, sig = S.findIndex((s, i) => i >= last && (s.u > H0 || s.l > H0)), start = sig < 0 ? -1 : S[sig].u > H0 ? S[sig].zero : S[sig].zl, up = sig >= 0 && S[sig].u > H0, plain = d.findIndex((p, i) => i >= last && (mean(p.v) > UP || mean(p.v) < LOW));
+  const lab = (t, yy, c) => small ? (c ? `<text x="2" y="${yy - 5}" class="${c}">${t}</text>` : '') : `<text x="0" y="${yy + 4}" class="${c || ''}">${t}</text>`, ln = (yy, c) => `<line class="${c}" x1="${L}" x2="${W}" y1="${yy}" y2="${yy}"/>`;
+  const pts = (k, sg, a = 0, b = d.length) => S.slice(a, b).map((s, i) => `${X(i + a)},${y(sg * s[k])}`).join(' ');
+  let h = `<text class="h" x="0" y="12">Distance from 120 mm, added up</text>`;
+  if (start >= 0) h += `<rect class="band" x="${X(start)}" width="${X(d.length - 1) - X(start) + 8}" y="26" height="${y0 + H2 - 26}"/>`;
+  h += `<polygon class="area" points="${X(0)},${y(0)} ${pts('u', 1)} ${X(d.length - 1)},${y(0)}"/>` + ln(y(H0), 'lim') + ln(y(0), 'mid') + ln(y(-H0), 'lim') + lab('Limit, too high', y(H0), 'limt') + lab('On target', y(0)) + lab('Limit, too low', y(-H0), 'limt');
+  h += `<line class="cur" x1="${X(at)}" x2="${X(at)}" y1="26" y2="${y0 + H2}"/><polyline class="down" points="${pts('l', -1)}"/><polyline class="sumup" points="${pts('u', 1)}"/>`;
+  if (sig >= 0) h += `<polyline class="sumup over" points="${pts(up ? 'u' : 'l', up ? 1 : -1, Math.max(0, sig - 1))}"/>`;
+  if (sig >= 0) { const c = y(up ? S[sig].u : -S[sig].l); h += `<circle class="pt out" cx="${X(sig)}" cy="${c}" r="6"/><circle class="halo" cx="${X(sig)}" cy="${c}" r="11"/>`;
+    const right = X(start) > W * .55; h += `<line class="start" x1="${X(start)}" x2="${X(start)}" y1="26" y2="${y0 + H2}"/><text class="st" x="${X(start) + (small || right ? -6 : 6)}" y="${up ? 42 : 26 + H1 - 8}" text-anchor="${small || right ? 'end' : 'start'}">Drift began ${time(d[start].t)}</text>`; }
+  resets.forEach(r => { if (r < d.length) h += `<line class="fixline" x1="${X(r)}" x2="${X(r)}" y1="26" y2="${y0 + H2}"/><text class="st" x="${X(r) - 6}" y="${y(-H0) + 20}" text-anchor="end">Adjusted</text>`; });
+  h += `<text class="h" x="0" y="${y0 - 14}">Average of each sample, mm</text>` + ln(z(UP), 'lim') + ln(z(MID), 'mid') + ln(z(LOW), 'lim') + (small ? '' : lab('Upper 120.6', z(UP), 'limt') + lab('Lower 119.4', z(LOW), 'limt')) + `<polyline class="ln" points="${d.map((p, i) => X(i) + ',' + z(mean(p.v))).join(' ')}"/>`;
+  d.forEach((p, i) => h += `<circle class="pt ${mean(p.v) > UP || mean(p.v) < LOW ? 'out' : ''}" cx="${X(i)}" cy="${z(mean(p.v))}" r="${i === at ? 5 : 3}"/>`);
+  h += `<circle class="sel" cx="${X(at)}" cy="${y(S[at].u >= S[at].l ? S[at].u : -S[at].l)}" r="${at === sig ? 15 : 7}"/>`;
+  const step = small ? 6 : 3; d.forEach((p, i) => { if (i % step === 0 && i < d.length - 1) h += `<text x="${X(i)}" y="${H - 4}" text-anchor="${i ? 'middle' : 'start'}">${time(p.t).replace(/ .m/, '')}</text>`; });
+  $('svg').setAttribute('height', H); $('svg').setAttribute('viewBox', `0 0 ${W} ${H}`); $('svg').innerHTML = h;
+  const p = d[at], s = S[at], v = s.u >= s.l ? s.u : s.l, side = v === 0 ? 'on target' : `${f2(v)} mm too ${s.u >= s.l ? 'high' : 'low'}, added up`;
+  $('info').innerHTML = `<b>${time(p.t)}</b><span>Average <b>${f2(mean(p.v))}</b> mm</span><span>${v ? `<b>${f2(v)}</b> mm too ${s.u >= s.l ? 'high' : 'low'}, added up` : 'Nothing added up'}</span><span class="ui-muted">Limit ${f2(H0)}</span>`;
+  $('plot').setAttribute('aria-valuemax', d.length); $('plot').setAttribute('aria-valuenow', at + 1); $('plot').setAttribute('aria-valuetext', `${time(p.t)}: average ${f2(mean(p.v))} mm, ${side}`);
+  const off = sig < 0 ? 0 : Math.abs(mean(d.slice(start).map(p => mean(p.v))) - MID);
+  $('h').textContent = sig < 0 ? (resets.length ? 'Started again, on target' : 'No drift') : `Boxes have been too ${up ? 'high' : 'low'} since ${time(d[start].t)}`;
+  $('sub').textContent = sig < 0 ? `Line 2, early shift, Monday 28 December. ${d.length} samples of five boxes.` : `About ${f2(off)} mm on average. Noticed at ${time(d[sig].t)}${plain > sig ? `, ${d[plain].t - d[sig].t} minutes before an average broke its limit` : ''}.`;
+  $('fix').hidden = sig < 0;
+}
+pickable($('plot'), () => d.length, i => X(i), () => at, i => { at = i; draw(); });
+$('shift').addEventListener('ui:change', e => { shift = +e.detail.value; draw(); });
+$('fix').onclick = () => { const old = { d, resets, at }; resets = [...resets, d.length]; d = [...d, { t: d.at(-1).t + 20, v: [120.1, 119.8, 120.3, 119.7, 120.2] }, { t: d.at(-1).t + 40, v: [119.6, 120.2, 119.9, 120.4, 119.8] }]; at = d.length - 1; draw(); $('plot').focus(); ui.toast('The sum starts at zero again. Two samples since.', { action: 'Undo', onAction() { ({ d, resets, at } = old); draw(); } }); };
+function set() { const s = ui.state; resets = []; d = structuredClone(START); shift = .2; if (s === 'no-drift') d = d.slice(0, 16); if (s === 'too-low') d = d.map(p => ({ t: p.t, v: p.v.map(x => +(240 - x).toFixed(1)) })); if (s === 'adjusted') { at = 0; $('fix').onclick(); ui.toast.clear(); document.activeElement.blur(); } else at = s === 'no-drift' ? 15 : 18; draw(); }
+set(); document.addEventListener('ui:state', set); new ResizeObserver(() => draw()).observe($('plot'));
+</script>
+</body>
+</html>

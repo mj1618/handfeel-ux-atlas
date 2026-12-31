@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cups to grams by ingredient</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 1120px; margin: 0 auto; padding: 40px 32px; }
+  .cap { margin: 0 0 16px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  @media (max-width: 640px) { .stage { padding: 24px 16px; } }
+
+  .stage { max-width: 760px; }
+  .conv { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 12px; align-items: end; margin-top: 20px; }
+  .conv .ui-control .ui-input.ui-input { height: 78px; font-size: 36px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; min-width: 0; } .conv .ui-control { height: 80px; } .conv .ui-select { flex: none; width: 92px; margin-right: 8px; }
+  .conv .ui-select select { height: 44px; padding: 0 28px 0 12px; border: 0; border-radius: var(--r-md); background: var(--surface-2); color: var(--text); font: inherit; font-size: var(--fs-16); cursor: pointer; } .conv select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .eq { height: 80px; display: grid; place-items: center; font-size: var(--fs-24); color: var(--text-muted); }
+  #m { margin: 8px 0 0; min-height: 20px; }
+  .spoons { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
+  .spoons button { display: grid; gap: 2px; width: 100%; min-height: 64px; padding: 10px 6px; border: 0; border-right: 1px solid var(--line); background: none; color: var(--text); font: inherit; text-align: center; cursor: pointer; } .spoons li:last-child button { border-right: 0; } .spoons button:hover { background: var(--wash-1); } .spoons button:focus-visible { outline-offset: -3px; }
+  .spoons b { font-size: var(--fs-16); font-variant-numeric: tabular-nums; } .spoons span { font-size: var(--fs-13); color: var(--text-muted); }
+  .cup { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 24px; }
+  @media (max-width: 640px) { .conv { grid-template-columns: minmax(0, 1fr); gap: 0; } .eq { height: 36px; } .spoons { grid-template-columns: repeat(3, minmax(0, 1fr)); } .spoons li:nth-child(3n) button { border-right: 0; } .spoons li:nth-child(-n+3) button { border-bottom: 1px solid var(--line); } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <div class="ui-field"><label class="ui-label" for="what">Ingredient</label>
+    <div class="ui-combo" data-ui-combo id="combo"><div class="ui-control"><input class="ui-input" id="what" placeholder="Flour, butter, honey"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show ingredients"><i data-ui-icon="up-down sm"></i></button></div><div class="ui-listbox" role="listbox" aria-label="Ingredients" id="list"></div></div></div>
+  <div class="conv">
+    <div class="ui-field"><label class="ui-label" for="v">By volume</label><div class="ui-control"><input class="ui-input" id="v" inputmode="text" autocomplete="off" aria-describedby="m"><span class="ui-select"><select id="vu" aria-label="Cups or spoons"><option value="1">cups</option><option value="16">tbsp</option><option value="48">tsp</option></select></span></div></div>
+    <span class="eq" aria-hidden="true">=</span>
+    <div class="ui-field"><label class="ui-label" for="g">By weight</label><div class="ui-control"><input class="ui-input" id="g" inputmode="decimal" autocomplete="off" aria-describedby="m"><span class="ui-select"><select id="gu" aria-label="Grams or ounces"><option value="1">g</option><option value="28.3495">oz</option></select></span></div></div>
+  </div>
+  <p class="ui-small ui-muted" id="m"></p>
+  <ul class="spoons" id="spoons" aria-label="Usual amounts"></ul>
+  <div class="cup"><span id="cl">Size of the cup</span><span class="ui-segment" role="group" aria-labelledby="cl" id="cup"><button type="button" aria-pressed="true" data-value="240">US, 240 ml</button><button type="button" aria-pressed="false" data-value="250">Metric, 250 ml</button></span></div>
+</main>
+<script>
+  /** Reads 1,250 and 1.5 and 1,5 and 1/2 and 1 1/2 and 1½. Empty is null, anything else NaN. */
+  const VULGAR = { '¼': '1/4', '½': '1/2', '¾': '3/4', '⅓': '1/3', '⅔': '2/3', '⅛': '1/8', '⅜': '3/8', '⅝': '5/8', '⅞': '7/8' };
+  function read(text) {
+    let s = text.trim().replace(/[¼½¾⅓⅔⅛⅜⅝⅞]/g, (c) => ` ${VULGAR[c]}`).trim().replace(/−/g, '-'); if (!s) return null;
+    const f = s.match(/^(?:(\d+)\s+)?(\d+)\s*\/\s*(\d+)$/); if (f) return +f[3] ? +(f[1] || 0) + f[2] / f[3] : NaN;
+    if (/^-?\d{1,3}([, ]\d{3})+(\.\d+)?$/.test(s)) s = s.replace(/[, ]/g, ''); else s = s.replace(/^(-?\d*),(\d+)$/, '$1.$2');
+    return /^-?(\d+\.?\d*|\.\d+)$/.test(s) ? +s : NaN;
+  }
+
+  /** Cook's fractions: 1.52 is 1 ½, .34 is ⅓. Finer than an eighth nobody can measure. */
+  const PARTS = [[0, ''], [1 / 8, '⅛'], [1 / 4, '¼'], [1 / 3, '⅓'], [3 / 8, '⅜'], [1 / 2, '½'], [5 / 8, '⅝'], [2 / 3, '⅔'], [3 / 4, '¾'], [7 / 8, '⅞'], [1, '']];
+  const cook = (x) => { let w = Math.floor(x + 1e-9); const p = PARTS.reduce((a, b) => (Math.abs(b[0] - (x - w)) < Math.abs(a[0] - (x - w)) ? b : a)); if (p[0] === 1) w++; return [w || '', p[1]].filter(Boolean).join(' ') || '0'; };
+
+  /* Grams in one US cup, with how it goes into the cup where that changes the weight. */
+  const FOOD = [['Plain flour', 120, 'spooned in, not packed', 'all-purpose flour white'], ['Wholemeal flour', 113, 'spooned in, not packed', 'whole wheat'], ['Almond flour', 96, '', 'ground almonds'], ['White sugar', 198, '', 'granulated caster'], ['Brown sugar', 213, 'pressed down', 'light dark'], ['Icing sugar', 113, 'not sifted', 'powdered confectioners'], ['Butter', 226, '', ''], ['Vegetable oil', 198, '', ''], ['Milk', 227, '', ''], ['Water', 227, '', ''], ['Yoghurt', 227, '', 'yogurt'], ['Honey', 336, '', ''], ['Maple syrup', 312, '', ''], ['Cocoa powder', 84, '', 'unsweetened'], ['Chocolate chips', 170, '', ''], ['Rolled oats', 89, '', 'old-fashioned porridge'], ['Long grain rice, dry', 198, '', ''], ['Walnuts, chopped', 113, '', 'nuts'], ['Cornflour', 112, '', 'cornstarch']];
+  const el = (x) => document.getElementById(x), S = ui.state, v = el('v'), g = el('g'), vu = el('vu'), gu = el('gu'), m = el('m'), combo = el('combo');
+  let food = S === 'no-ingredient' ? null : FOOD[S === 'from-grams' ? 6 : 0], ml = 240, lead = S === 'from-grams' ? 'g' : 'v';
+  el('list').innerHTML = FOOD.map((f) => `<div class="ui-option" role="option" data-value="${f[0]}" data-words="${f[3]}" aria-selected="${f === food}"><span class="ui-option__text">${f[0]}${f[3] ? `<span class="ui-sr"> ${f[3]}</span>` : ''}</span><span class="ui-option__end">${f[1]} g a cup</span></div>`).join('');
+  el('list').querySelectorAll('.ui-option').forEach((o, i) => { o.dataset.label = FOOD[i][0]; });
+  const grams = (cups) => cups * food[1] * ml / 240, show = (x) => (x < 10 ? Math.round(x * 2) / 2 : Math.round(x)).toLocaleString('en-AU'), oz = (x) => (Math.round(x * 10) / 10).toLocaleString('en-AU');
+  function work(leaving) {
+    const from = lead === 'v' ? v : g, to = lead === 'v' ? g : v, n = read(from.value), bad = n !== null && !(n >= 0);
+    [v, g].forEach((x) => (bad && leaving && x === from ? x.setAttribute('aria-invalid', 'true') : x.removeAttribute('aria-invalid')));
+    m.className = bad && leaving ? 'ui-error' : 'ui-small ui-muted';
+    if (!food) { to.value = ''; m.textContent = 'Choose the ingredient first: a cup of honey weighs three times as much as a cup of flour'; }
+    else if (bad || n === null) { to.value = ''; m.textContent = bad && leaving ? 'Type an amount, such as 1 1/2 or 0.75' : ''; }
+    else if (lead === 'v') { const x = grams(n / vu.value); to.value = gu.value === '1' ? show(x) : oz(x / gu.value); }
+    else { const x = n * gu.value / grams(1) * vu.value; to.value = x > 0 && x < 1 / 16 ? '0' : cook(x); if (to.value === '0' && n) m.textContent = 'Less than you can measure. Try spoons'; }
+    if (food && !bad && !(m.textContent.startsWith('Less') && lead === 'g' && to.value === '0' && n)) m.textContent = food[2] ? `${food[0]}, ${food[2]}` : '';
+    const set = [['¼ cup', 1 / 4, 1], ['⅓ cup', 1 / 3, 1], ['½ cup', 1 / 2, 1], ['1 cup', 1, 1], ['1 tbsp', 1, 16], ['1 tsp', 1, 48]], list = el('spoons');
+    list.hidden = !food; if (!food) return;
+    if (!list.children.length) list.innerHTML = set.map(([l, a, u]) => `<li><button type="button" data-a="${l.split(' ')[0]}" data-u="${u}"><b></b><span>${l}</span></button></li>`).join('');
+    list.querySelectorAll('b').forEach((b, i) => { const x = grams(set[i][1] / set[i][2]); b.textContent = gu.value === '1' ? `${show(x)} g` : `${oz(x / gu.value)} oz`; });
+  }
+  v.addEventListener('input', () => { lead = 'v'; work(false); }); g.addEventListener('input', () => { lead = 'g'; work(false); });
+  [v, g].forEach((x) => { x.addEventListener('change', () => work(true)); x.addEventListener('focus', () => x.select()); x.addEventListener('keydown', (e) => { if (e.key === 'Enter') { work(true); x.select(); } }); });
+  vu.addEventListener('change', () => { work(true); }); gu.addEventListener('change', () => { work(true); });
+  el('spoons').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; lead = 'v'; vu.value = b.dataset.u; ui.write(v, b.dataset.a); work(true); ui.say(`${v.value} ${vu.selectedOptions[0].textContent} is ${g.value} ${gu.selectedOptions[0].textContent}`); });
+  el('cup').addEventListener('ui:change', (e) => { ml = +e.detail.value; work(true); });
+  combo.addEventListener('ui:change', (e) => { food = FOOD.find((f) => f[0] === e.detail.value) || null; work(true); });
+  if (S === 'from-grams') g.value = '250'; else v.value = '1 ½';
+  if (S === 'metric-cup') { ml = 250; el('cup').querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', String(i === 1))); }
+  work(true);
+</script>
+</body>
+</html>

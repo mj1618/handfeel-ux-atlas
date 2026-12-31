@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upgrade dialog</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.app, .wall, .done { max-width: 1040px; margin-inline: auto; padding: var(--sp-6) var(--sp-8) var(--sp-10); }
+.app h1, .wall h1, .done h1 { font-size: var(--fs-24); line-height: 1.25; font-weight: var(--fw-strong); margin: 0; text-wrap: balance; }
+.app-top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); margin-bottom: var(--sp-5); }
+.inv { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.inv li { display: grid; grid-template-columns: minmax(0, 1fr) 90px 110px 90px; align-items: center; gap: var(--sp-4); padding: var(--sp-3) 0; min-height: 60px; border-bottom: 1px solid var(--line); }
+.inv .ui-num { text-align: right; }
+.inv .act { justify-self: end; }
+.wall-x { display: flex; justify-content: flex-end; margin-bottom: var(--sp-2); }
+.done { max-width: 460px; text-align: center; padding-top: 14vh; display: grid; gap: var(--sp-3); justify-items: center; }
+.done .tick { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in oklab, var(--good) 14%, var(--surface)); color: var(--good); }
+.done .ui-btn { margin-top: var(--sp-3); }
+.fine { font-size: var(--fs-13); color: var(--text-muted); margin: 0; }
+.not-now { text-align: center; margin-top: var(--sp-2); }
+@media (max-width: 640px) {
+  .app, .wall, .done { padding: var(--sp-4) var(--sp-4) var(--sp-8); }
+  .app h1, .wall h1, .done h1 { font-size: 22px; }
+  .inv li { grid-template-columns: minmax(0, 1fr) auto; row-gap: var(--sp-1); }
+  .inv .st { grid-row: 2; } .inv .act { grid-row: 2; }
+}
+
+.gets { list-style: none; margin: 0 0 var(--sp-5); padding: 0; display: grid; gap: var(--sp-2); }
+.gets li { display: flex; gap: var(--sp-2); align-items: flex-start; }
+.gets .ui-icon { margin-top: 2px; color: var(--text-muted); flex: none; }
+.len .ui-choice { align-items: center; }
+.len b { margin-left: auto; font-size: var(--fs-16); }
+.paywith { margin-top: var(--sp-4); }
+#wall .ui-dialog__foot { display: grid; gap: var(--sp-2); }
+#wall .ui-dialog__foot .fine { text-align: center; }
+#pw .ui-dialog__foot { grid-template-columns: minmax(0, 1fr); justify-content: stretch; }
+#pw .ui-dialog__foot .ui-btn { width: 100%; margin: 0; }
+#pw h2:focus { outline: none; }
+.ask { display: flex; gap: var(--sp-3); align-items: center; }
+
+</style>
+</head>
+<body>
+<main class="app" id="app">
+  <div class="app-top"><h1>Invoices</h1><span class="ui-small ui-muted" id="used">5 of 5 free invoices sent in December</span></div>
+  <ul class="inv" id="inv"></ul>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="pw" aria-labelledby="pw-h">
+  <button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="pw-h" tabindex="-1" autofocus>Send more than 5 invoices a month</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Not now, close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body">
+    <ul class="gets"><li><i data-ui-icon="check sm"></i>As many invoices as you like</li><li><i data-ui-icon="check sm"></i>Reminders when a customer pays late</li><li><i data-ui-icon="check sm"></i>Card payments on the invoice</li></ul>
+    <div id="buy">
+      <div class="ui-choices ui-choices--list len" role="radiogroup" aria-label="Pay for Pro">
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="len" value="year" checked><span class="ui-choice__text"><span>Yearly</span><span class="ui-small ui-muted">2 months free</span></span><b class="ui-num">$190</b></label>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="len" value="month"><span class="ui-choice__text"><span>Monthly</span><span class="ui-small ui-muted">Stop any month</span></span><b class="ui-num">$19</b></label></div>
+      <div class="ui-field paywith"><label class="ui-label" for="card">Pay with</label><span class="ui-select"><select id="card"><option>Visa ending 4242</option><option>Mastercard ending 5519</option></select></span><p class="ui-error" id="card-e" hidden><i data-ui-icon="alert sm"></i><span>The bank said no to Visa ending 4242. Nothing was charged. Try your other card.</span></p></div>
+    </div>
+    <div id="ask" hidden><div class="ask"><span class="ui-avatar ui-avatar--3">DW</span><p style="margin:0">Dana Whitlock pays for this account. She gets one email with your question and the price.</p></div></div>
+  </div>
+  <div class="ui-dialog__foot" style="display:grid;gap:var(--sp-2)"><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="go"></button><p class="fine" id="fine" style="text-align:center"></p></div>
+</dialog>
+<main class="done" id="done" hidden>
+  <span class="tick"><i data-ui-icon="check"></i></span>
+  <h1 tabindex="-1" id="done-h">INV-0046 is sent</h1>
+  <p class="ui-muted" id="done-p" style="margin:0"></p>
+  <button class="ui-btn ui-btn--lg" id="done-b">Back to invoices</button>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const day = (n, y) => ui.date.text(ui.date.addDays(y ? ui.date.addMonths(ui.date.today(), y) : ui.date.today(), n || 0));
+const usd = n => ui.money(n);
+let sent = false;
+const INV = [['INV-0046', 'Harbour Bakery', 1240], ['INV-0045', 'Bellbird Primary School', 4290], ['INV-0044', 'Okafor and Daughters', 685.5], ['INV-0043', 'Pell Rowe Architects', 2150], ['INV-0042', 'Marlow Street Physiotherapy and Sports Rehabilitation', 940], ['INV-0041', 'Harbour Bakery', 1180]];
+function drawApp() {
+  $('inv').innerHTML = INV.map(([no, who, sum], i) => `<li><span class="ui-two"><span>${who}</span><small>${no}</small></span>
+    <span class="st"><span class="ui-status ${i || sent ? 'ui-status--done' : ''}">${i || sent ? 'Sent' : 'Draft'}</span></span><span class="ui-num">${usd(sum)}</span>
+    <span class="act">${!i && !sent ? '<button class="ui-btn ui-btn--primary" id="again">Send</button>' : ''}</span></li>`).join('');
+  $('used').textContent = sent ? 'Pro: no limit on invoices' : '5 of 5 free invoices sent in December';
+  if ($('again')) $('again').onclick = () => openWall();
+}
+function only(id) { for (const v of ['app', 'wall', 'done']) if ($(v)) $(v).hidden = v !== id; scrollTo(0, 0); }
+function finish(line) {
+  sent = true; drawApp(); $('done-p').textContent = line; only('done'); ui.settle($('done')); $('done-h').focus();
+}
+function pay(btn, line, then) {
+  if (btn.getAttribute('aria-busy') === 'true') return;
+  btn.setAttribute('aria-busy', 'true');
+  setTimeout(() => { btn.removeAttribute('aria-busy'); then ? then() : finish(line); }, 900);
+}
+$('done-b').onclick = () => { only('app'); $('app').querySelector('h1').tabIndex = -1; $('app').querySelector('h1').focus(); };
+const dlg = $('pw');
+let member = false, decline = false, asked = false;
+const len = () => dlg.querySelector('[name=len]:checked').value;
+function draw() {
+  $('buy').hidden = member; $('ask').hidden = !member;
+  if (member) {
+    $('go').textContent = asked ? 'Dana was asked today' : 'Ask Dana to upgrade'; $('go').classList.toggle('ui-btn--done', asked); $('go').setAttribute('aria-disabled', asked);
+    $('fine').textContent = 'INV-0046 waits as a draft and is not lost.'; return;
+  }
+  const y = len() === 'year';
+  $('go').textContent = `Pay ${y ? '$190' : '$19'} and send INV-0046`;
+  $('fine').textContent = `Renews at ${y ? '$190 on ' + day(0, 12) : '$19 on ' + day(0, 1)}, until you cancel. GST included.`;
+}
+dlg.addEventListener('change', e => { if (e.target.id === 'card') { $('card-e').hidden = true; e.target.removeAttribute('aria-invalid'); decline = false; } draw(); });
+function openWall() { draw(); ui.open('pw', $('again')); }
+$('go').onclick = () => {
+  if (member) { if (!asked) { asked = true; draw(); ui.say('Dana was asked'); } return; }
+  const sum = len() === 'year' ? '$190.00' : '$19.00', card = $('card').value;
+  pay($('go'), '', () => {
+    if (decline) return showDecline();
+    dlg.returnValue = ''; paidNow = true; ui.close('pw'); finish(`You are on Pro. ${sum} was paid with ${card}.`);
+  });
+};
+let paidNow = false;
+function showDecline() { $('card-e').hidden = false; $('card').setAttribute('aria-invalid', 'true'); $('card').setAttribute('aria-describedby', 'card-e'); $('card').focus(); }
+dlg.addEventListener('close', () => { if (!paidNow) ui.toast('INV-0046 is still a draft'); });
+document.addEventListener('ui:state', () => {
+  member = ui.state === 'member'; decline = ui.state === 'card-declined'; $('card-e').hidden = true; $('card').removeAttribute('aria-invalid'); drawApp();
+  if (ui.state === 'closed') { if (dlg.open) { paidNow = true; ui.close('pw'); paidNow = false; } return; }
+  requestAnimationFrame(() => { if (!dlg.open) openWall(); draw(); if (decline) showDecline(); });
+});
+drawApp();
+</script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consult request form</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+[hidden] { display: none !important; }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 960px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); display: grid; gap: var(--sp-6); }
+.wrap > *, .stack > * { min-width: 0; }
+.stack { display: grid; gap: var(--sp-4); align-content: start; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-16); gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+.val { font-size: 40px; line-height: 46px; font-weight: var(--fw-strong); letter-spacing: -.02em; margin: 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.val small { font-size: var(--fs-16); font-weight: var(--fw-regular); letter-spacing: 0; color: var(--text-muted); }
+.bad { color: var(--bad); } .t { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.foot { padding: 0 var(--sp-4) var(--sp-6); text-align: center; color: var(--text-muted); font-size: var(--fs-13); margin: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-3); }
+@media (max-width: 640px) { .acts .ui-btn { flex: 1 1 100%; } }
+/* ---- this option ---- */
+.wrap { max-width: 720px; }
+.oncall { display: flex; gap: var(--sp-3); align-items: center; margin-top: var(--sp-2); } .oncall .ui-two { flex: 1; min-width: 0; }
+.now { display: grid; gap: var(--sp-4); } .facts { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .facts label { padding: var(--sp-2) 0; border-bottom: 1px solid var(--line); min-height: 44px; display: flex; align-items: center; gap: var(--sp-3); cursor: pointer; }
+#qn { min-height: 76px; field-sizing: content; }
+.ui-timeline small { color: var(--text-muted); }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header><h1 class="h1" id="h" tabindex="-1">Ask for a consult</h1><p class="p ui-muted">Marion Achterberg, 71. Ward 4 East, bed 12</p></header>
+  <form id="f" class="stack" style="gap:var(--sp-6)" novalidate>
+    <div><div class="ui-field"><label class="ui-label" for="dep">Ask which department</label><span class="ui-select"><select id="dep"><option value="kidney">Kidney</option><option value="heart">Heart</option><option value="surgery">Surgery</option><option value="skin">Skin</option></select></span></div><div class="oncall" id="oc" role="status"></div></div>
+    <div class="ui-field"><label class="ui-label" for="qn">Your question</label><textarea class="ui-textarea" id="qn" aria-describedby="qh qe"></textarea><p class="ui-help" id="qh">One question they can answer. The history comes with the record.</p><p class="ui-error" id="qe" hidden><i data-ui-icon="alert sm"></i><span>Write what you want to know. Without a question they have to call you first.</span></p></div>
+    <div class="ui-field"><span class="ui-label" id="hs">How soon</span><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="hs">
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="s" value="now"><span class="ui-choice__text"><span>Right now</span><span class="ui-small ui-muted">They call back within 15 minutes</span></span></label>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="s" value="today" checked><span class="ui-choice__text"><span>Urgent</span><span class="ui-small ui-muted">They call back within 30 minutes</span></span></label>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="s" value="day"><span class="ui-choice__text"><span>By tomorrow</span><span class="ui-small ui-muted">On their next round</span></span></label></div></div>
+    <div class="ui-field"><span class="ui-label" id="wt">What you need</span><div class="ui-row ui-row--wrap" role="radiogroup" aria-labelledby="wt" style="gap:4px 24px"><label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="see" checked><span>See the patient</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="advice"><span>Advice is enough</span></label></div></div>
+    <div class="ui-field" style="max-width:240px"><label class="ui-label" for="cb">Call me back on</label><input class="ui-input" id="cb" inputmode="tel" value="4412" aria-describedby="ce"><p class="ui-error" id="ce" hidden><i data-ui-icon="alert sm"></i><span>They need a number to call</span></p></div>
+    <details class="ui-accordion"><summary id="att">Sent with it: 3 of 4 from the record</summary><ul class="facts" id="fx"></ul></details>
+    <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Send request</button></div>
+  </form>
+  <section id="sent" class="now" hidden><ol class="ui-timeline" id="tl"></ol><div><h2 class="h2">You asked</h2><p class="p" id="sq"></p></div><div class="acts"><button class="ui-btn" id="chg">Change the question</button><button class="ui-btn ui-btn--danger-quiet" id="can">Take the request back</button></div></section>
+</main>
+<p class="foot">Example data, not medical advice.</p>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, S = ui.state;
+const START = 14 * 60 + 41; /* the demo opens at 2:41 pm and runs in real time */
+let later = 0; /* minutes a state is further on */
+const nowMin = () => START + later + Math.floor(performance.now() / 60000), at = (m = nowMin()) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m >= 720 ? 'pm' : 'am'}`;
+const PT = { name: 'Marion Achterberg', age: 71, born: '4 March 1955', place: 'Ward 4 East, bed 12' };
+const PEOPLE = {
+  haddad: { n: 'Dr Samir Haddad', i: 'SH', c: 1, r: 'Ward doctor, 4 East', x: '4412' }, lindqvist: { n: 'Dr Elin Lindqvist', i: 'EL', c: 2, r: 'On call, general medicine', x: '4500' }, oduya: { n: 'Dr Grace Oduya', i: 'GO', c: 4, r: 'Senior doctor in charge', x: '4501' },
+  moreau: { n: 'Dr Ines Moreau', i: 'IM', c: 5, r: 'Kidney, on call until 8:00 pm', x: '4620' }, nakamura: { n: 'Dr Paul Nakamura', i: 'PN', c: 3, r: 'Kidney, second on call', x: '4621' },
+};
+const face = (p) => `<span class="ui-avatar ui-avatar--${p.c}">${p.i}</span>`;
+
+/* ---- this option ---- */
+const DEP = { kidney: ['moreau', 'On call until 8:00 pm'], heart: [{ n: 'Dr Aline Ferreira', i: 'AF', c: 6, x: '4630' }, 'On call until 8:00 pm'], surgery: [{ n: 'Dr Marcus Bell', i: 'MB', c: 1, x: '4640' }, 'On call until 7:00 am. In theatre until about 4:00 pm'], skin: null };
+const FACTS = [['Blood results of the last 3 days', 1], ['Medicine list', 1], ['Heart tracing, today 1:30 pm', 1], ['Last discharge letter', 0]];
+const DRAFT = 'Potassium is 6.8 and rising, and she passes little urine. Does she need dialysis today?';
+$('fx').innerHTML = FACTS.map(([t, on]) => `<li><label><input class="ui-check" type="checkbox"${on ? ' checked' : ''}><span>${t}</span></label></li>`).join('');
+$('fx').addEventListener('change', () => { const n = $('fx').querySelectorAll(':checked').length; $('att').textContent = `Sent with it: ${n} of 4 from the record`; });
+const doc = () => { const d = DEP[$('dep').value]; return d && { ...(typeof d[0] === 'string' ? PEOPLE[d[0]] : d[0]), until: d[1] }; }, soon = () => document.querySelector('[name=s]:checked').value;
+function who() {
+  const d = doc(); $('oc').innerHTML = d ? `${face(d)}<span class="ui-two ui-two--wrap"><span>${d.n}</span><small>${d.until}</small></span><span class="t">${d.x}</span>` : `<span class="ui-avatar ui-avatar--none">${ui.icon('user', 'sm')}</span><span class="ui-two ui-two--wrap"><span>Nobody is on call now</span><small>Your request is read tomorrow at 8:00 am. If it cannot wait, ask general medicine on 4500.</small></span>`;
+  $('go').textContent = soon() === 'now' && d ? `Send, and call ${d.x} now` : 'Send request';
+}
+$('dep').addEventListener('change', who); $('f').addEventListener('change', who);
+$('qn').addEventListener('input', () => { $('qe').hidden = true; $('qn').removeAttribute('aria-invalid'); }); $('cb').addEventListener('input', () => { $('ce').hidden = true; $('cb').removeAttribute('aria-invalid'); });
+function send() {
+  const d = doc(), s = soon(), m = nowMin(), first = d ? d.n : 'the skin department'; $('f').hidden = true; $('sent').hidden = false;
+  $('h').textContent = `Sent to ${first}`; $('sq').textContent = $('qn').value.trim();
+  const due = !d || s === 'day' ? 'Answer by tomorrow' : `Calls you on ${$('cb').value.trim()} by ${at(m + (s === 'now' ? 15 : 30))}`;
+  $('tl').innerHTML = `<li class="is-done"><span>Sent</span><time>${at(m)}</time></li><li class="is-now"><b>Not opened yet</b><time>${!d ? 'Read tomorrow at 8:00 am' : s === 'now' ? `Call ${d.x} as well. A message can be missed` : s === 'day' ? 'No alert tonight' : `At ${at(m + 15)} it goes to the second on call too`}</time></li><li class="is-next"><span>${due}</span></li><li class="is-next"><span>${document.querySelector('[name=w]:checked').value === 'see' ? 'Sees her and writes the answer' : 'Writes the answer'}</span></li>`;
+}
+$('f').addEventListener('submit', (e) => { e.preventDefault(); const q = $('qn').value.trim().length < 8, c = !$('cb').value.trim(); $('qe').hidden = !q; $('ce').hidden = !c; q ? $('qn').setAttribute('aria-invalid', 'true') : $('qn').removeAttribute('aria-invalid'); c ? $('cb').setAttribute('aria-invalid', 'true') : $('cb').removeAttribute('aria-invalid'); if (q) return $('qn').focus(); if (c) return $('cb').focus(); send(); ui.settle($('sent')); $('h').focus(); scrollTo(0, 0); });
+const again = (t) => { $('f').hidden = false; $('sent').hidden = true; $('h').textContent = 'Ask for a consult'; $('qn').focus(); if (t) ui.toast(t); };
+$('chg').addEventListener('click', () => again()); $('can').addEventListener('click', () => again('Request taken back. Your text is still here.'));
+if (S !== 'question-missing') $('qn').value = DRAFT; if (S === 'right-now') document.querySelector('[value=now]').checked = true; if (S === 'nobody-on-call') $('dep').value = 'skin';
+who(); if (S === 'sent') send(); if (S === 'question-missing') { $('qe').hidden = false; $('qn').setAttribute('aria-invalid', 'true'); }
+</script>
+</body>
+</html>

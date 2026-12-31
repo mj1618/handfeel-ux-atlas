@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-11-20">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overtime request</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  h1, h2, h3, p, ul, ol, fieldset { margin: 0; } ul, ol, fieldset { padding: 0; border: 0; list-style: none; } p { text-wrap: pretty; } .muted { color: var(--text-muted); }
+  .pg { width: min(1120px, 100% - 64px); margin: 0 auto; padding: 32px 0 48px; } h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.012em; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  @media (max-width: 860px) { .pg { width: calc(100% - 32px); padding: 20px 0 40px; } h1 { font-size: 22px; line-height: 28px; } }
+  .pg { max-width: 920px; } .two { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 24px 56px; align-items: start; margin-top: 20px; } form { display: grid; gap: 20px; } .t2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } .day { position: relative; height: 36px; border-radius: var(--r-md); background: var(--surface-2); margin: 0 0 22px; } .day i { position: absolute; top: 0; bottom: 0; background: color-mix(in oklab, var(--text-muted) 34%, var(--surface)); } .day i.x { background: var(--primary); } .day span { position: absolute; top: 40px; font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); transform: translateX(-50%); white-space: nowrap; } .day span.x { color: var(--text); font-weight: var(--fw-strong); }
+  .big { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .side { display: grid; gap: 4px; } .side .ui-progress { margin: 16px 0 4px; } .over { color: var(--bad); font-weight: var(--fw-medium); } .mine { margin-top: 40px; } .mine li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; padding: 12px 0; border-top: 1px solid var(--line); align-items: center; } .mine small { color: var(--text-muted); font-size: var(--fs-13); grid-column: 1; } .mine .e { grid-row: 1 / 3; grid-column: 2; } .note { margin-top: 32px; font-size: var(--fs-12); color: var(--text-muted); }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } form .ui-btn--primary { width: 100%; } .side { order: -1; grid-template-columns: auto 1fr; align-items: center; column-gap: 12px; } .side > * { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<main class="pg"><h1 id="t" tabindex="-1">Ask for overtime</h1>
+  <div class="two" id="ed"><form id="f" novalidate>
+    <div class="ui-field"><label class="ui-label" for="d">Day</label><div class="ui-control" data-ui-date id="dd"><input class="ui-input" id="d" data-value="2026-11-24" data-min="2026-11-20" data-max="2026-12-18"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+    <div><div class="day" id="day" role="img"></div><div class="t2"><div class="ui-field"><label class="ui-label" for="a">From</label><div class="ui-combo" data-ui-time="30" data-min="5am" data-max="10pm" id="ta"><div class="ui-control"><input class="ui-input" id="a" data-value="3:30 pm" autocomplete="off"></div><div class="ui-listbox" role="listbox" aria-label="From"></div></div></div><div class="ui-field"><label class="ui-label" for="b">Until</label><div class="ui-combo" data-ui-time="30" data-min="5am" data-max="10pm" id="tb"><div class="ui-control"><input class="ui-input" id="b" data-value="6:00 pm" autocomplete="off"></div><div class="ui-listbox" role="listbox" aria-label="Until"></div></div></div></div><p class="ui-error" id="te" hidden style="margin-top:6px"><i data-ui-icon="alert sm"></i><span id="tx"></span></p></div>
+    <div class="ui-field"><label class="ui-label" for="w">What for?</label><input class="ui-input" id="w" maxlength="120"><p class="ui-error" id="we" hidden><i data-ui-icon="alert sm"></i><span>Say what needs the extra time</span></p></div>
+    <div class="ui-field"><span class="ui-label" id="gl">You get</span><span class="ui-segment" role="group" aria-labelledby="gl" id="g" style="justify-self:start"><button type="button" data-value="pay" aria-pressed="true">Pay</button><button type="button" data-value="off" aria-pressed="false">Time off later</button></span></div>
+    <button class="ui-btn ui-btn--primary ui-btn--lg" id="go" style="justify-self:start"></button></form>
+    <aside class="side"><span class="big" id="big"></span><span id="get"></span><progress class="ui-progress ui-progress--thick" id="pr" max="45" aria-label="Your week"></progress><span id="wk" class="ui-small"></span></aside></div>
+  <section class="mine"><h2 style="margin-bottom:8px">Your requests</h2><ul id="mine"></ul><p class="muted" id="nm" hidden>You have not asked for overtime yet.</p></section><p class="note">Example pay rules, not legal advice.</p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), hrs = (n) => `${+n.toFixed(2)}`, say = ui.say;
+const CREW = { owen: ['Owen Walsh', 'Labourer', 38], luis: ['Luis Ferreira', 'Carpenter', 46], priya: ['Priya Nair', 'Electrician', 52], tom: ['Tom Becker', 'Apprentice', 27], mei: ['Mei Tan', 'Plasterer', 45], aisha: ['Aisha Rahman', 'Painter', 42], jakub: ['Jakub Nowakowski', 'Carpenter', 46] };
+const first = (k) => CREW[k][0].split(' ')[0], face = (k, c = '') => `<span class="ui-avatar ${c} ui-avatar--${Object.keys(CREW).indexOf(k) % 6 + 1}" aria-hidden="true">${CREW[k][0].split(' ').map((w) => w[0]).join('')}</span>`;
+const clock = (m) => `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`, mins = (t) => { const x = /^(\d+):(\d+) (am|pm)$/.exec(t || ''); return x ? (x[1] % 12 + (x[3] === 'pm' ? 12 : 0)) * 60 + +x[2] : null; };
+const RATE = 38, PLAN = 38, MAX = 45, S = [420, 930]; let kind = 'pay', list, id = 9, cur = null;
+const DONE = [{ id: 1, d: '2026-11-19', a: 930, b: 1050, w: 'Deliver plasterboard', st: 'less', h: 1.5 }, { id: 2, d: '2026-11-12', a: 930, b: 1020, w: 'Clear level 4 for the inspection', st: 'yes' }, { id: 3, d: '2026-11-05', a: 930, b: 1080, w: 'Tidy the store room', st: 'no', why: 'This can wait until Monday.' }];
+const v = () => { const a = mins($('ta').uiValue ?? '3:30 pm'), b = mins($('tb').uiValue ?? '6:00 pm'); return { a, b, h: a == null || b == null ? 0 : (b - a) / 60 }; }, date = () => $('dd').uiValue ?? '2026-11-24', dn = (s, o = { weekday: 'long', day: 'numeric', month: 'long' }) => ui.date.fromIso(s).toLocaleDateString('en-AU', o), hw = (n) => `${hrs(n)} ${n === 1 ? 'hour' : 'hours'}`;
+const X = (m) => (m - 300) / 1020 * 100;
+function issue() { const { a, b, h } = v(); if (!h && h !== 0) return ''; if (a == null || b == null) return 'Enter both times'; if (h <= 0) return 'The end has to be after the start'; if (a < S[1] && b > S[0]) return `You already work ${clock(S[0])} to ${clock(S[1])}. Choose a time before or after.`; return ''; }
+const over = () => PLAN + v().h > MAX, weekend = () => { const n = ui.date.fromIso(date() || '2026-11-24').getDay(); return !n || n === 6; };
+function draw() {
+  const { a, b, h } = v(), H = Math.max(0, h), bad = weekend() ? '' : issue(); $('te').hidden = !bad; $('tx').textContent = bad; const pay = H * RATE * 1.5;
+  $('day').innerHTML = `${weekend() ? '' : `<i style="left:${X(S[0])}%;width:${X(S[1]) - X(S[0])}%"></i><span style="left:${X(S[0])}%">${clock(S[0])}</span>`}${H ? `<i class="x" style="left:${X(a)}%;width:${X(b) - X(a)}%"></i><span style="left:${X(a)}%">${clock(a)}</span><span class="x" style="left:${Math.min(93, X(b))}%">${clock(b)}</span>` : ''}`; $('day').setAttribute('aria-label', `${weekend() ? 'No shift' : 'Shift 7:00 am to 3:30 pm'}, overtime ${a == null ? '' : clock(a)} to ${b == null ? '' : clock(b)}`);
+  $('big').textContent = `+ ${hw(H)}`; $('get').textContent = kind === 'pay' ? `About ${ui.money(pay)} before tax, at 1.5 times your rate` : `${hw(H * 1.5)} off later, at 1.5 times`; $('pr').value = Math.min(MAX, PLAN + H); $('pr').className = `ui-progress ui-progress--thick ${over() ? 'ui-progress--bad' : ''}`; $('wk').innerHTML = over() ? `<span class="over">${hrs(PLAN + H - MAX)} hours over the limit of ${MAX} a week</span>` : `Your week: ${hrs(PLAN + H)} of at most ${MAX} hours`; $('go').textContent = cur ? 'Send the change' : `Ask Dana for ${hw(H)}`; $('go').disabled = over() || !H || !!bad;
+}
+const ST = { wait: ['Waiting', 'ui-status--part'], yes: ['Approved', 'ui-status--done'], less: ['Approved', 'ui-status--done'], no: ['Declined', 'ui-status--stopped'] };
+function mine() { $('mine').innerHTML = list.map((r) => { const n = (r.b - r.a) / 60; return `<li><span><b>${hw(r.h || n)}</b>, ${dn(r.d, { weekday: 'short', day: 'numeric', month: 'short' })}${r.st === 'less' ? `, you asked for ${hrs(n)}` : ''}</span><small>${ui.escape(r.st === 'no' ? `Dana: “${r.why}”` : r.w)}</small><span class="e ui-row"><span class="ui-status ${ST[r.st][1]}">${ST[r.st][0]}</span>${r.st === 'wait' ? `<button class="ui-btn ui-btn--sm" data-x="${r.id}" aria-label="Take back the request for ${dn(r.d)}">Take back</button>` : ''}</span></li>`; }).join(''); $('nm').hidden = list.length > 0; }
+$('f').addEventListener('ui:change', (e) => { if (e.target.closest('#g')) kind = e.detail.value; draw(); }); $('w').oninput = () => { $('we').hidden = true; $('w').removeAttribute('aria-invalid'); };
+$('f').onsubmit = (e) => { e.preventDefault(); if (document.activeElement.closest('[data-ui-time], [data-ui-date]')) document.activeElement.blur(); if ($('go').disabled) return; if (!$('w').value.trim()) { $('we').hidden = false; $('w').setAttribute('aria-invalid', 'true'); return $('w').focus(); } const { a, b, h } = v(); list.unshift({ id: ++id, d: date(), a, b, w: $('w').value.trim(), st: 'wait' }); $('w').value = ''; mine(); $('t').focus(); ui.toast(`Dana was asked for ${hw(h)} on ${dn(date())}`, { kind: 'good' }); };
+$('mine').onclick = (e) => { const b = e.target.closest('[data-x]'); if (!b) return; const old = list; list = list.filter((r) => r.id !== +b.dataset.x); mine(); $('t').focus(); ui.toast('Request taken back', { action: 'Undo', onAction() { list = old; mine(); } }); };
+document.addEventListener('ui:state', () => { const st = ui.state; list = st === 'first-time' ? [] : [...DONE]; if (st === 'waiting') list.unshift({ id: 8, d: '2026-11-24', a: 930, b: 1080, w: 'Finish the ceiling in the meeting room', st: 'wait' }); $('w').value = st === 'waiting' ? '' : 'Finish the ceiling in the meeting room'; mine(); draw(); setTimeout(() => { if (st === 'over-the-limit') { $('ta').uiSet('3:30 pm'); $('tb').uiSet('10:00 pm'); $('ta').uiSet('2:30 pm'); $('dd').uiSet('2026-11-28'); } if (st === 'time-off') { kind = 'off'; $('g').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === 'off')); } if (st === 'during-the-shift') $('ta').uiSet('2:00 pm'); draw(); }, 60); });
+</script>
+</body>
+</html>

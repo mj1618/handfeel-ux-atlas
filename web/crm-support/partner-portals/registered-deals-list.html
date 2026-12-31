@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-GB" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registered deals with status</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .ui-page :is(h1, h2, h3, p, ol, dl, dd) { margin: 0; } .ui-page { max-width: 1120px; margin-inline: auto; } .ui-table tbody tr[data-i] { cursor: pointer; } .ui-table .nm { border: 0; padding: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; font-weight: var(--fw-medium); min-height: 28px; }
+  .soon { color: var(--warn); } .ui-table td { height: 60px; } .dr { display: grid; gap: var(--sp-6); align-content: start; } .ask { display: grid; gap: 12px; }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Your deals</h1></div><div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" type="button" id="reg"><i data-ui-icon="plus"></i>Register a deal</button></div></header>
+  <div id="has" class="ui-stack ui-stack--lg"><div class="ui-figs" role="tablist" aria-label="Deals" id="figs"></div>
+    <div class="ui-tablewrap" id="p"><table class="ui-table ui-table--reflow"><thead><tr><th>Customer</th><th>Status</th><th>What is next</th><th class="is-num">Value</th></tr></thead><tbody id="rows"></tbody></table></div></div>
+  <div class="ui-empty" id="empty" hidden><i data-ui-art="files"></i><h3>No deals registered yet</h3><p>Register a customer you are talking to. Nobody else can claim them for 90 days.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" type="button" id="reg2">Register a deal</button></div></div>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="d" aria-labelledby="dt"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body dr" id="db"></div><div class="ui-dialog__foot" id="df"></div></dialog>
+<script>
+const $ = (id) => document.getElementById(id), E = ui.escape, gbp = (n) => ui.money(n, '£').replace('.00', '');
+const D = [
+  { n: 'Pellrowe Foods', s: 'ending', v: 18400, until: 'Sat 2 January', left: 5, nx: 'Extend it, or others may claim it', t: [['Registered', '2 October'], ['Approved', '4 October, for 90 days']], who: 'Priya Raghunathan' },
+  { n: 'Harrow Street Goods', s: 'question', v: 6200, nx: 'Leila asked something', q: 'They have a shop in Bristol and one in Bath. Is the deal for both?', t: [['Registered', '21 December'], ['Leila Haddad asked a question', 'Today, 10:12 am']], who: 'Margaux Oyelaran' },
+  { n: 'Calloway & Sons Builders Merchants', s: 'waiting', v: 11900, nx: 'Answer by Wed 30 December', t: [['Registered', '23 December']], who: 'Tom Calloway' },
+  { n: 'Northside Veterinary Supplies', s: 'on', v: 9650, until: 'Sun 14 February', left: 48, nx: 'Order expected in January', t: [['Registered', '13 November'], ['Approved', '16 November, for 90 days']], who: 'Dr Ines Falk' },
+  { n: 'St Aidan’s Hospital Trust, central stores', s: 'on', v: 42000, until: 'Wed 3 March', left: 65, nx: 'Order expected in March', t: [['Registered', '1 December'], ['Approved', '3 December, for 90 days']], who: 'Samuel Adeyemi' },
+  { n: 'Merrin Coffee', s: 'declined', v: 3800, nx: 'Another partner was earlier', why: 'Another partner registered Merrin Coffee on 30 November. It becomes free on 28 February if they do not win it.', t: [['Registered', '9 December'], ['Declined', '10 December']], who: 'Jo Merrin' },
+  { n: 'Tidewell Marine', s: 'expired', v: 5100, nx: 'Free to register again', t: [['Registered', '2 September'], ['Approved', '3 September'], ['Protection ended', '2 December']], who: 'Hanne Lind' },
+  { n: 'Oakhurst Garden Centres', s: 'won', v: 14300, nx: '£1,430 extra margin', t: [['Registered', '14 October'], ['Approved', '15 October'], ['Won', '11 December']], who: 'Grace Oakhurst' }];
+const S = { ending: ['Ends in 5 days', 'ui-badge ui-badge--warn'], question: ['Needs an answer', 'ui-badge ui-badge--warn'], waiting: ['Being checked', 'ui-status ui-status--part'], on: ['Protected', 'ui-status ui-status--done ui-status--good'], declined: ['Declined', 'ui-status ui-status--stopped'], expired: ['Ended', 'ui-status ui-status--stopped'], won: ['Won', 'ui-status ui-status--done'], lost: ['Lost', 'ui-status ui-status--stopped'] };
+const V = { all: ['All', () => 1], you: ['Need you', (d) => ['ending', 'question'].includes(d.s)], wait: ['Being checked', (d) => d.s === 'waiting'], on: ['Protected', (d) => ['on', 'ending'].includes(d.s)], end: ['Finished', (d) => ['won', 'lost', 'declined', 'expired'].includes(d.s)] };
+let L, view = 'all', cur;
+const label = (d) => d.s === 'on' || d.s === 'ending' && d.left > 14 ? `Protected` : S[d.s][0];
+function draw() { const empty = !L.length; $('has').hidden = empty; $('empty').hidden = !empty; $('reg').hidden = empty;
+  if (!$('figs').children.length) $('figs').innerHTML = Object.entries(V).map(([k, v]) => `<button class="ui-fig" role="tab" data-value="${k}" aria-controls="p"${k === 'all' ? ' aria-selected="true"' : ''}><b></b><span>${v[0]}</span></button>`).join('');
+  Object.entries(V).forEach(([k, v]) => { $('figs').querySelector(`[data-value=${k}] b`).textContent = L.filter(v[1]).length; });
+  const r = L.filter(V[view][1]); $('rows').innerHTML = r.map((d) => `<tr data-i="${L.indexOf(d)}"><td data-m="title"><button class="nm" type="button" aria-haspopup="dialog">${E(d.n)}</button></td><td data-m="status"><span class="${S[d.s][1]}">${label(d)}</span>${d.s === 'on' ? ` <span class="ui-small ui-muted">until ${d.until.replace(/^\w+ /, '')}</span>` : ''}</td><td data-m="meta" class="ui-muted">${E(d.nx)}</td><td class="is-num" data-m="end">${gbp(d.v)}</td></tr>`).join('') || `<tr><td colspan="4" data-m="title" class="ui-muted">No deals here</td></tr>`; }
+function open(i, by) { cur = L[i]; body(); ui.open('d', by); }
+function body() { const d = cur; $('dt').textContent = d.n; const now = { waiting: ['Fieldstock checks it', 'Answer by Wed 30 December'], question: ['Your answer', 'The check goes on after it'], on: ['Protected', `Until ${d.until}, ${d.left} days left`], ending: ['Protected', `Until ${d.until}, ${d.left} days left`] }[d.s];
+  $('db').innerHTML = `${d.s === 'question' ? `<div class="ask"><p><b>Leila Haddad:</b> ${E(d.q)}</p><div class="ui-field"><label class="ui-label" for="an">Your answer</label><textarea class="ui-textarea" id="an" rows="3"></textarea></div></div>` : ''}${d.why ? `<p>${d.why}</p>` : ''}<ol class="ui-timeline">${d.t.map(([a, b]) => `<li class="is-done"><span>${a}</span><time>${b}</time></li>`).join('')}${now ? `<li class="is-now"><b>${now[0]}</b><time>${now[1]}</time></li>` : ''}</ol><dl class="ui-dl ui-dl--rows"><div><dt>Value</dt><dd class="ui-num">${gbp(d.v)}</dd></div><div><dt>Contact there</dt><dd>${d.who}</dd></div></dl>`;
+  const b = (k, t, c = '') => `<button class="ui-btn ${c}" type="button" data-a="${k}">${t}</button>`;
+  $('df').innerHTML = { question: b('answer', 'Send answer', 'ui-btn--primary'), ending: b('lost', 'Lost', 'ui-btn--ghost is-start') + b('won', 'Won') + b('extend', 'Extend by 30 days', 'ui-btn--primary'), on: b('lost', 'Lost', 'ui-btn--ghost is-start') + b('won', 'Mark as won', 'ui-btn--primary'), waiting: b('back', 'Take it back'), declined: b('watch', 'Tell me when it is free', 'ui-btn--primary'), expired: b('again', 'Register again', 'ui-btn--primary') }[d.s] || ''; $('df').hidden = !$('df').innerHTML; }
+const today = 'Today, 2:41 pm';
+$('df').addEventListener('click', (e) => { const b = e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a, d = cur, was = structuredClone(d), at = L.indexOf(d); let say;
+  if (a === 'answer') { if (!$('an').value.trim()) { $('an').setAttribute('aria-invalid', 'true'); $('an').focus(); return; } Object.assign(d, { s: 'waiting', nx: 'Answer by Thu 31 December' }); d.t.push(['You answered', today]); say = 'Answer sent to Leila'; }
+  if (a === 'extend') { Object.assign(d, { s: 'on', until: 'Mon 1 February', left: 35, nx: 'Protection extended' }); d.t.push(['Extended by 30 days', today]); say = `${d.n} is yours until 1 February`; }
+  if (a === 'won') { Object.assign(d, { s: 'won', nx: `${gbp(d.v / 10)} extra margin` }); d.t.push(['Won', today]); say = `${d.n} won`; }
+  if (a === 'lost') { Object.assign(d, { s: 'lost', nx: 'Free for others' }); d.t.push(['Lost', today]); say = `${d.n} marked as lost`; }
+  if (a === 'again') { Object.assign(d, { s: 'waiting', nx: 'Answer by Thu 31 December' }); d.t.push(['Registered again', today]); say = `${d.n} registered again`; }
+  if (a === 'watch') { d.nx = 'We will write when it is free'; say = 'We will write to you when it is free'; }
+  if (a === 'back') { L.splice(at, 1); say = `${d.n} taken back`; }
+  ui.close('d'); draw(); ui.settle($('rows')); setTimeout(() => ($('rows').querySelector(`[data-i="${Math.min(at, L.length - 1)}"] .nm`) || $('reg')).focus(), 40);
+  ui.toast(say, { action: 'Undo', onAction() { if (a === 'back') L.splice(at, 0, was); else L[at] = was; draw(); } }); });
+$('rows').addEventListener('click', (e) => { const r = e.target.closest('tr[data-i]'); if (r) open(+r.dataset.i, r.querySelector('.nm')); });
+$('figs').addEventListener('ui:change', (e) => { view = e.detail.value; draw(); }); $('reg').onclick = $('reg2').onclick = () => ui.toast('Opens the deal registration form');
+document.addEventListener('ui:state', () => { L = ui.state === 'empty' ? [] : structuredClone(D); draw(); const o = { 'open-deal': 0, question: 1, declined: 5 }[ui.state]; if (o !== undefined) addEventListener('load', () => open(o, $('rows').querySelector(`[data-i="${o}"] .nm`))); });
+</script>
+</body>
+</html>

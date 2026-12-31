@@ -36,12 +36,14 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - in-between-pages (Open in app and leaving; interstitial): text-links, quick-contact-marks, menus, dialogs
 - closed-or-not-eligible-pages (deadline passed; no longer accepting responses): checkers-calculators, multi-step-forms
 - health-record-pages (test results; medical history): timelines, trend-charts, description-lists, small-screen-tables, imports-exports, share-dialogs
+- web-desktops (browser desktop; taskbar): windows-and-panels, standalone-web-apps, launchers
 - windows-and-panels (split view; side by side): side-panels, list-and-detail, launchers, tabs, saved-views, menus
 - game-results (level complete; victory screen): game-setup-screens, badges-and-streaks
 - game-screens (hud; heads-up display): keyboard-focus, quizzes, badges-and-streaks
 - home-health-readings (blood pressure log; HBPM): trend-charts, reminders, number-fields, stat-tiles
 - standalone-web-apps (Web apps without the browser around them; PWA window): back-and-history, share-dialogs
 - workout-tracking (Start, follow and finish a workout; run tracker): workout-plans, maps, year-in-review, social-posts
+- browser-warning-pages (Connection error and unsafe site warnings; this site can't be reached): in-between-pages, saving-changes, blocked-by-the-browser, sync-presence
 
 ## Settings
 
@@ -71,6 +73,9 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - booking-reports (utilisation report; fill rate): team-schedulers, event-editors, queues-check-in, date-ranges
 - daily-operations-dashboards (Clinic and restaurant dashboards; health care dashboard): rosters, till-and-table, queues-check-in, date-ranges
 - school-reports (school admin dashboard; student performance report): student-records, stat-tiles, trend-charts
+- heating-controls (temperature programme; thermostat schedule): repeat-rules, indoor-maps, alert-watch
+- equipment-status (machine status board; shop floor dashboard): production-orders, servers-and-services, asset-registers, parking-and-charging, court-and-equipment-booking
+- production-dashboards (OEE dashboard; overall equipment effectiveness): stat-tiles, trend-charts, bar-share-charts, chart-legends-tooltips
 
 ## Marketing pages
 
@@ -122,7 +127,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - goals-pages (Goals and project progress; OKR): gantt, kanban, budgets-forecasts, bar-share-charts, stat-tiles
 - property-screen (Property: homes, rents and repairs; rental management): list-and-detail, kanban, triage-queues, getting-paid, status-trackers, record-pages, maps, payment-fields
 - project-portfolios (portfolio of projects; programme overview): gantt, hours-reports, table-filters
-- habit-and-fitness-trackers (health tracker; daily habits): health-diaries, trend-charts, reminders, stat-tiles, number-fields
+- habit-and-fitness-trackers (health tracker; daily habits): health-diaries, trend-charts, reminders, stat-tiles, number-fields, sliders-and-pads
 - risk-and-compliance (heat map of risks; likelihood and impact): inspections, change-history, security-settings, asset-registers, versions-suggestions, printed-documents, reminders, digests
 - fleet-vehicles (Company vehicles and fuel; vehicle page): maps, expense-logs, asset-registers, inspections, company-cards
 
@@ -165,6 +170,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - design-system-sites (component docs; component library site): component-previews, design-tokens-and-styles, colour-pickers
 - page-layout-and-typesetting (desktop publishing; DTP): font-pickers, page-setup, rulers-and-guides, paragraph-formatting, printed-documents, export-presets, design-tokens-and-styles
 - encyclopedia-pages (reference entry; species page): pan-and-zoom, library-catalogues, sync-presence
+- licence-and-certificate-checks (verify a document; license lookup): search-boxes, identity-checks, connect-and-verify, signature-requests, status-labels, imports-exports
 
 ## Forms
 

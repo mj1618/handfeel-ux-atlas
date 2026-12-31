@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check a licence by its number</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.reg { display: flex; align-items: center; gap: 10px; padding: 14px 32px; border-bottom: 1px solid var(--line); font-weight: 600; } .reg .ui-icon { color: var(--primary); } .reg .end { margin-left: auto; font-weight: 400; }
+.pg { max-width: 720px; margin: 0 auto; padding: 32px 32px 48px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; } .pg h1 { margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; } .pg p { margin: 0; }
+.vd { --v: var(--good); display: flex; gap: 16px; align-items: center; padding: 20px; border-radius: var(--r-lg); background: color-mix(in oklab, var(--v) 12%, var(--surface)); border: 1px solid color-mix(in oklab, var(--v) 45%, var(--surface)); } .vd.bad { --v: var(--bad); } .vd.soon { --v: var(--warn); } .vd.none { --v: var(--text-muted); }
+.vd .mk { flex: none; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--v); color: var(--surface); } .vd .mk .ui-icon { width: 30px; height: 30px; stroke-width: 2.400; } .vd h2 { margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; } .vd p { margin: 2px 0 0; }
+.face { width: 88px; height: 104px; border-radius: var(--r-md); flex: none; background: var(--surface-2); display: block; } .who { display: flex; gap: 20px; align-items: flex-start; } .who > div { flex: 1; min-width: 0; } .who h3 { margin: 0 0 8px; font-size: 20px; line-height: 28px; font-weight: 600; }
+.ex { font-size: 13px; line-height: 20px; color: var(--text-muted); } .ex button { padding: 4px 0; }
+@media (max-width: 640px) { .reg { padding: 12px 16px; } .pg { padding: 20px 16px 32px; gap: 20px; } .vd { padding: 16px; gap: 12px; } .vd h2 { font-size: 20px; line-height: 26px; } .vd .mk { width: 44px; height: 44px; } .who { gap: 14px; } .face { width: 72px; height: 86px; } }
+.ask { display: grid; gap: 6px; } .ask .in { display: flex; gap: 8px; } .ask .ui-input { flex: 1; min-width: 0; font-size: 20px; font-variant-numeric: tabular-nums; }
+#out { display: grid; gap: 24px; } .cmp { border: 0; margin: 0; padding: 0; } .cmp legend { font-size: 16px; line-height: 24px; font-weight: 600; padding: 0; margin-bottom: 8px; } .foot { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; }
+.idc { display: flex; gap: 16px; align-items: center; } .idc svg { width: 220px; max-width: 50%; height: auto; flex: none; } .near { display: grid; gap: 8px; }
+</style>
+</head>
+<body>
+<header class="reg"><i data-ui-icon="shield"></i>Trade licence register</header>
+<main class="pg">
+  <h1>Check a licence</h1>
+  <form class="ask ui-field" id="f" novalidate><label class="ui-label" for="no">Licence number</label><div class="in"><input class="ui-input ui-input--xl" id="no" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="EL-000000" aria-describedby="er"><button class="ui-btn ui-btn--primary ui-btn--xl">Check</button></div><p class="ui-error" id="er" hidden></p></form>
+  <section id="out" aria-label="Result"></section>
+  <p class="ex">Invented register. Try <span id="ex"></span></p>
+</main>
+<script>
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)], esc = ui.escape;
+const D = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${ui.date.MONTHS[m - 1]} ${y}`; }, TODAY = '2026-12-28', NOW = '28 December 2026, 2:14 pm';
+const days = (iso) => Math.round((Date.parse(iso) - Date.parse(TODAY)) / 864e5);
+/* an invented public register */
+const REC = [
+  { no: 'EL-204817', name: 'Dana Whitlock', kind: 'Electrician', may: 'All electrical work in homes and shops', from: '2023-08-15', to: '2028-08-14', place: 'Harrow Vale', firm: 'Brightwire Electrical', h: ['--c5', 1] },
+  { no: 'EL-198350', name: 'Marek Nowicki', kind: 'Electrician', may: 'All electrical work in homes and shops', from: '2022-01-11', to: '2027-01-10', place: 'Port Ellery', firm: 'Brightwire Electrical', h: ['--c4', 0] },
+  { no: 'EL-176204', name: 'Priya Raman', kind: 'Electrician', may: 'All electrical work in homes and shops', from: '2021-10-01', to: '2026-09-30', place: 'Harrow Vale', firm: 'Raman and Sons', h: ['--text', 1] },
+  { no: 'EL-211940', name: 'Tom Achterberg', kind: 'Electrical contractor', may: 'Run an electrical business and sign off work', from: '2024-03-02', to: '2029-03-01', stop: '2026-11-03', place: 'Kilmore East', firm: 'Achterberg Power', h: ['--c1', 0] },
+  { no: 'EL-204871', name: 'Colin Fraser', kind: 'Electrician', may: 'All electrical work in homes and shops', from: '2023-08-20', to: '2028-08-19', place: 'Lower Tamsin', firm: '', h: ['--c6', 0] },
+  { no: 'EL-221506', name: 'Dana Whitlock', kind: 'Apprentice', may: 'Only with a licensed electrician present', from: '2026-02-02', to: '2030-02-01', place: 'Kilmore East', firm: 'Achterberg Power', h: ['--c4', 1], limited: true },
+  { no: 'EL-190033', name: 'Danae Whitcombe', kind: 'Electrician', may: 'All electrical work in homes and shops', from: '2022-06-01', to: '2027-05-31', place: 'Port Ellery', firm: 'Whitcombe Lighting', h: ['--text', 1] },
+  { no: 'EL-187712', name: 'Hassan El-Amin', kind: 'Electrical contractor', may: 'Run an electrical business and sign off work', from: '2024-05-05', to: '2029-05-04', place: 'Harrow Vale', firm: 'El-Amin Electrical Services', h: ['--text', 0] },
+  { no: 'EL-215580', name: 'Bridget O’Shaughnessy', kind: 'Electrician', may: 'All electrical work in homes and shops', from: '2025-02-10', to: '2030-02-09', place: 'Lower Tamsin', firm: 'Brightwire Electrical', h: ['--c5', 1] },
+  { no: 'EL-168801', name: 'George Whitlock', kind: 'Electrician', may: 'All electrical work in homes and shops', from: '2020-04-01', to: '2025-03-31', place: 'Harrow Vale', firm: '', h: ['--text-muted', 0] },
+];
+const rec = (no) => REC.find((r) => r.no === no), I = (n, c = '') => ui.icon(n, c);
+function state(r) {
+  if (r.stop) return { k: 'bad', word: 'Suspended', head: `Suspended since ${D(r.stop)}`, line: 'May not do electrical work now.' };
+  const d = days(r.to);
+  if (d < 0) return { k: 'bad', word: 'Expired', head: `Expired on ${D(r.to)}`, line: 'May not do electrical work until it is renewed.' };
+  if (d <= 30) return { k: 'soon', word: 'Ends soon', head: `Valid until ${D(r.to)}`, line: `Ends in ${d} days. Ask if it is being renewed.` };
+  return { k: 'ok', word: 'Valid', head: `Valid until ${D(r.to)}`, line: r.limited ? 'Limited: may work only with a licensed electrician present.' : 'This licence is real and in force.' };
+}
+const vd = (s, extra = '') => `<div class="vd ${s.k}" ${extra}><span class="mk">${I(s.k === 'ok' ? 'check' : s.k === 'soon' ? 'clock' : s.k === 'none' ? 'search' : 'x')}</span><div><h2 tabindex="-1">${s.head}</h2><p>${s.line}</p></div></div>`;
+const badge = (r) => { const s = state(r); return `<span class="ui-badge ui-badge--${{ ok: 'good', soon: 'warn', bad: 'bad' }[s.k]}">${s.word}</span>`; };
+const face = (r) => `<svg class="face" viewBox="0 0 88 104" role="img" aria-label="Photo of ${esc(r.name)}"><path style="fill:var(--primary)" d="M10 104c0-24 14-34 34-34s34 10 34 34z"/><path style="fill:color-mix(in oklab, var(${r.h[0]}) 72%, var(--text))" d="${r.h[1] ? 'M20 72V40c0-18 10-28 24-28s24 10 24 28v32z' : 'M22 42c0-18 8-28 22-28s22 10 22 28l-4 6H26z'}"/><path style="fill:color-mix(in oklab, var(--c4) 38%, var(--surface))" d="M36 60h16v14q-8 8-16 0z"/><ellipse style="fill:color-mix(in oklab, var(--c4) 28%, var(--surface))" cx="44" cy="46" rx="17" ry="20"/><path style="fill:color-mix(in oklab, var(${r.h[0]}) 72%, var(--text))" d="M26 40c2-16 10-20 18-20s16 4 18 20c-8-2-14-6-18-10-4 4-10 8-18 10z"/><g style="fill:var(--text)"><circle cx="37" cy="47" r="2"/><circle cx="51" cy="47" r="2"/></g><path style="fill:none;stroke:var(--text);stroke-width:2;stroke-linecap:round" d="M38 56q6 4 12 0"/></svg>`;
+/* EL 204 817, el204817 and 204817 are all the same number; O and l typed for 0 and 1 are put right */
+const tidy = (t) => { const s = t.toUpperCase().replace(/[\s.–-]/g, '').replace(/^EL/, '').replace(/O/g, '0').replace(/[IL]/g, '1'); return /^\d{6}$/.test(s) ? 'EL-' + s : ''; };
+const off = (a, b) => { const x = [...a].map((c, i) => c === b[i] ? -1 : i).filter((i) => i >= 0); return x.length === 1 || (x.length === 2 && a[x[0]] === b[x[1]] && a[x[1]] === b[x[0]]); };
+const no = $('#no'), out = $('#out'); let shown = '';
+$('#ex').innerHTML = [['EL-204817', 'valid'], ['EL-198350', 'ends soon'], ['EL-176204', 'expired'], ['EL-211940', 'suspended'], ['EL-204818', 'no such number']].map(([n, w]) => `<button class="ui-link" type="button" data-n="${n}">${w}</button>`).join(' &nbsp;');
+const start = () => { shown = ''; out.innerHTML = `<div class="idc"><svg viewBox="0 0 220 136" role="img" aria-label="On the card the number is at the top right"><rect x="1" y="1" width="218" height="134" rx="12" style="fill:var(--surface-2);stroke:var(--line-press)"/><rect x="16" y="44" width="48" height="60" rx="6" style="fill:color-mix(in oklab, var(--primary) 30%, var(--surface))"/><g style="fill:var(--line-press)"><rect x="16" y="18" width="70" height="8" rx="4"/><rect x="78" y="52" width="100" height="8" rx="4"/><rect x="78" y="70" width="76" height="8" rx="4"/><rect x="78" y="88" width="88" height="8" rx="4"/></g><rect x="112" y="10" width="96" height="26" rx="8" style="fill:var(--surface);stroke:var(--primary);stroke-width:2.500"/><text x="160" y="28" text-anchor="middle" style="fill:var(--text);font:600 14px var(--font-ui)">EL-000000</text></svg><p>The number is on the front of the card, at the top right. You also find it on quotes and invoices.</p></div>`; };
+function bad(t) { $('#er').hidden = !t; $('#er').innerHTML = t ? `${I('alert', 'sm')}<span>${t}</span>` : ''; t ? no.setAttribute('aria-invalid', 'true') : no.removeAttribute('aria-invalid'); }
+function check(focus) {
+  const n = tidy(no.value); if (!no.value.trim()) { start(); bad('Type the number from the card'); no.focus(); return; }
+  if (!n) { bad('A licence number has 6 digits, such as EL-204817'); no.focus(); return; }
+  bad(''); if (no.value !== n) ui.write(no, n); shown = n; const r = rec(n);
+  if (!r) {
+    const near = REC.filter((x) => off(x.no, n));
+    out.innerHTML = `${vd({ k: 'bad', head: 'No licence has this number', line: 'Look at the card once more. Two digits are easily swapped.' })}${near.length ? `<div class="near"><p>One digit away from yours:</p><ul class="ui-list">${near.map((x) => `<li><button class="ui-list__row" type="button" data-n="${x.no}" style="width:100%"><span class="ui-two"><span class="ui-num">${x.no}</span><small>${esc(x.name)}, ${x.kind.toLowerCase()}</small></span><span class="ui-list__end">${I('chevron-right', 'sm')}</span></button></li>`).join('')}</ul></div>` : ''}<p>Still nothing? Search by name, and do not let the work begin before you have found the person.</p>`;
+  } else {
+    const s = state(r);
+    out.innerHTML = `${vd(s)}<div class="who">${face(r)}<div><h3>${esc(r.name)}</h3><dl class="ui-dl ui-dl--start"><dt>Licence</dt><dd>${r.kind}</dd><dt>May do</dt><dd>${r.may}</dd>${r.firm ? `<dt>Works for</dt><dd>${esc(r.firm)}</dd>` : ''}</dl></div></div>
+    <fieldset class="cmp"><legend>Is this the person in front of you?</legend><div class="foot"><div class="ui-row"><button class="ui-btn ui-btn--lg" type="button" id="yes">Yes, save proof</button><button class="ui-btn ui-btn--lg" type="button" id="nope">No, something differs</button></div><span class="ex">Checked ${NOW}</span></div></fieldset><div id="more" aria-live="polite"></div>`;
+  }
+  if (focus) $('.vd h2').focus({ preventScroll: true });
+}
+$('#f').addEventListener('submit', (e) => { e.preventDefault(); check(true); });
+no.addEventListener('input', () => { if (!$('#er').hidden) bad(''); if (shown && tidy(no.value) !== shown) start(); });
+document.addEventListener('click', (e) => {
+  const n = e.target.closest('[data-n]'); if (n) { no.value = n.dataset.n; check(true); scrollTo(0, 0); }
+  if (e.target.closest('#yes')) { const r = rec(shown), s = state(r); $('#more').innerHTML = `<div class="ui-alert ui-alert--info">${I('receipt')}<div class="ui-alert__body"><p class="ui-alert__title">Proof CHK-7F2K-9034</p><p>${r.no}, ${esc(r.name)}, ${s.word.toLowerCase()}, checked ${NOW}.</p></div><button class="ui-btn ui-btn--sm" data-ui-copy="CHK-7F2K-9034: ${r.no}, ${esc(r.name)}, ${s.word.toLowerCase()}, checked ${NOW}">Copy</button></div>`; $('#more').scrollIntoView({ block: 'nearest' }); }
+  if (e.target.closest('#nope')) { $('#more').innerHTML = `<div class="ui-alert ui-alert--bad">${I('alert')}<div class="ui-alert__body"><p class="ui-alert__title">Then this card may belong to somebody else</p><p>Ask for photo ID. If the name or face still differs, do not let the work begin.</p></div><button class="ui-btn ui-btn--sm" id="tell">Report it</button></div>`; $('#more').scrollIntoView({ block: 'nearest' }); }
+  if (e.target.closest('#tell')) { $('#more').innerHTML = `<div class="ui-alert ui-alert--good">${I('check-circle')}<div class="ui-alert__body"><p>Reported with the number and the time. The register looks at it within 2 working days.</p></div></div>`; }
+});
+const first = { default: 'EL-204817', 'ends-soon': 'EL-198350', expired: 'EL-176204', suspended: 'EL-211940', 'not-found': 'EL-204818' }[ui.state];
+if (first) { no.value = first; check(); } else start();
+</script>
+</body>
+</html>

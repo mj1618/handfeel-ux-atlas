@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pack size set-up</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 1120px; margin: 0 auto; padding: 40px 32px; }
+  .cap { margin: 0 0 16px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  @media (max-width: 640px) { .stage { padding: 24px 16px; } }
+
+  .stage { max-width: 880px; }
+  .head h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; } .head p { margin: 0 0 20px; }
+  .packs { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .packs li { display: grid; grid-template-columns: 24px minmax(0, 1.2fr) auto minmax(72px, .7fr) minmax(0, 1.2fr) minmax(0, 1.1fr) 40px; gap: 12px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .packs .ui-input { height: 44px; font-size: var(--fs-16); } .packs select { height: 44px; font-size: var(--fs-16); } .packs input.num { text-align: right; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .packs .tot { text-align: right; font-size: var(--fs-20); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; } .packs .tot small { font-size: var(--fs-14); font-weight: var(--fw-regular); color: var(--text-muted); }
+  .packs .same { grid-column: 3 / 6; color: var(--text-muted); } .packs .ui-error { grid-column: 2 / -1; margin: 0; }
+  .packs .note { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; } .packs .note p { margin: 0; flex: 1 1 280px; }
+  .add { margin-top: 12px; }
+  .use { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 28px; }
+  .try { margin: 28px 0 0; padding-top: 16px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; } .try .ui-input { width: 112px; } .try b { font-variant-numeric: tabular-nums; }
+  @media (max-width: 640px) {
+    .packs li { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 44px; gap: 8px; } .packs .n { display: none; } .packs .name { grid-column: 1 / 3; grid-row: 1; } .packs .rm { grid-column: 3; grid-row: 1; } .packs .eq { display: none; }
+    .packs .num { grid-column: 1; } .packs .of { grid-column: 2 / 4; } .packs .tot { grid-column: 1 / -1; text-align: left; font-size: var(--fs-16); } .packs .same { grid-column: 1 / -1; } .packs .ui-error, .packs .note { grid-column: 1 / -1; }
+    .use { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+</head>
+<body>
+<main class="stage">
+  <div class="head"><h2>Pack sizes</h2><p class="ui-muted">Sparkling water, 330 ml</p></div>
+  <ol class="packs" id="packs"></ol>
+  <button class="ui-btn add" type="button" id="add"><i data-ui-icon="plus"></i>Add a pack size</button>
+  <div class="use"><div class="ui-field"><label class="ui-label" for="buy">Bought in</label><span class="ui-select"><select id="buy"></select></span></div><div class="ui-field"><label class="ui-label" for="sell">Sold in</label><span class="ui-select"><select id="sell"></select></span></div></div>
+  <div class="try"><label for="t">Try it:</label><input class="ui-input ui-input--num" id="t" inputmode="numeric" value="5000" autocomplete="off"><span id="tu"></span><span id="to" aria-live="polite"></span></div>
+</main>
+<script>
+  const el = (x) => document.getElementById(x), S = ui.state, fmt = (n) => n.toLocaleString('en-AU');
+  /* Smallest first. "of" is the id of the smaller pack it holds, never one below it in the list. */
+  let next = 4, packs = [{ id: 1, name: 'can' }, { id: 2, name: 'box', n: '24', of: 1, was: '24', orders: 3 }, { id: 3, name: 'pallet', n: '80', of: 2, was: '80', orders: 0 }], buy = 3, sell = 2;
+  if (S === 'only-singles') { packs = packs.slice(0, 1); buy = sell = 1; } if (S === 'in-use') packs[1].n = '20'; if (S === 'error') { packs[2].n = '0'; packs.push({ id: 4, name: '', n: '', of: 3, touched: true }); packs[2].touched = true; next = 5; }
+  const by = (id) => packs.find((p) => p.id === id), many = (w, n) => { const [a, b] = w.split(/ of (.*)/s); return n === 1 ? w : `${a}${/(x|s|ch|sh)$/.test(a) ? 'es' : 's'}${b ? ` of ${b}` : ''}`; };
+  const good = (p) => p.of === undefined || (/^\d+$/.test(p.n) && +p.n > 0), each = (p) => (p.of === undefined ? 1 : good(p) ? +p.n * each(by(p.of)) : NaN);
+  const word = (p) => p.name.trim() || 'pack';
+  function row(p) {
+    const li = document.createElement('li'); li.dataset.id = p.id; const i = packs.indexOf(p);
+    li.innerHTML = `<span class="n ui-muted">${i ? '1' : ''}</span><input class="ui-input name" aria-label="Name of ${i ? 'the pack' : 'one piece'}" value="${ui.escape(p.name)}" placeholder="Name, such as box">${i ? `<span class="eq">=</span><input class="ui-input num" inputmode="numeric" autocomplete="off" aria-label="How many it holds" value="${p.n}"><span class="ui-select of"><select aria-label="Of what"></select></span><span class="tot"></span><button class="ui-btn ui-btn--ghost ui-btn--icon rm" type="button"><i data-ui-icon="x sm"></i></button>` : '<span class="same">The smallest piece. Stock is counted in this.</span>'}`;
+    return li;
+  }
+  const items = () => [...el('packs').children];
+  /** Writes only what follows from the fields. The fields themselves stay, so undo and the cursor survive. */
+  function refresh() {
+    items().forEach((li) => {
+      const p = by(+li.dataset.id), i = packs.indexOf(p); if (!i) return;
+      const sel = li.querySelector('select'), opts = packs.slice(0, i).map((q) => `<option value="${q.id}">${ui.escape(many(word(q), 2))}</option>`).join(''); if (sel.innerHTML !== opts) sel.innerHTML = opts; sel.value = p.of;
+      const t = each(p); li.querySelector('.tot').innerHTML = p.of === packs[0].id && !Number.isNaN(t) ? '' : Number.isNaN(t) ? '<small>–</small>' : `${fmt(t)} <small>${ui.escape(many(word(packs[0]), t))}</small>`; li.querySelector('.rm').setAttribute('aria-label', `Remove ${word(p)}`);
+      const twin = packs.find((q) => q !== p && q.name.trim() && q.name.trim().toLowerCase() === p.name.trim().toLowerCase());
+      const err = !p.touched ? '' : !p.name.trim() ? 'Give the pack a name' : twin ? `There is a ${word(p)} already. Add the size, such as ${word(p)} of 12` : !good(p) ? `How many ${many(word(by(p.of)), 2)} are in one ${word(p)}? Use a whole number from 1` : '';
+      let e = li.querySelector('.ui-error'); if (err && !e) { e = document.createElement('p'); e.className = 'ui-error'; li.append(e); } if (e) err ? (e.textContent = err) : e.remove();
+      const nm = li.querySelector('.name'); err && (twin || !p.name.trim()) ? nm.setAttribute('aria-invalid', 'true') : nm.removeAttribute('aria-invalid'); li.querySelector('.num').removeAttribute('aria-invalid'); if (err && !good(p)) li.querySelector('.num').setAttribute('aria-invalid', 'true');
+      const clash = p.orders && good(p) && p.n !== p.was && !err; let note = li.querySelector('.note');
+      if (clash && !note) { note = document.createElement('div'); note.className = 'note'; note.innerHTML = '<p></p><button class="ui-btn" type="button" data-new></button><button class="ui-btn" type="button" data-back></button>'; li.append(note); }
+      if (note) { if (!clash) note.remove(); else { note.querySelector('p').textContent = `${p.orders} open orders use a ${word(p)} of ${p.was}. They would change too.`; note.querySelector('[data-new]').textContent = `Add “${word(p)} of ${p.n}” instead`; note.querySelector('[data-back]').textContent = `Back to ${p.was}`; } }
+    });
+    [['buy', buy], ['sell', sell]].forEach(([k, v]) => { const s = el(k), o = packs.map((p) => `<option value="${p.id}">${ui.escape(many(word(p), 2))}</option>`).join(''); if (s.innerHTML !== o) s.innerHTML = o; s.value = v; });
+    el('tu').textContent = `${many(word(packs[0]), 2)} =`; const raw = el('t').value.replace(/[ ,]/g, ''); let t = /^\d+$/.test(raw) ? +raw : 0; const out = [];
+    if (packs.every(good)) [...packs].sort((a, b) => each(b) - each(a)).forEach((p) => { const k = Math.floor(t / each(p)); if (k) out.push(`${fmt(k)} ${many(word(p), k)}`); t -= k * each(p); });
+    el('to').innerHTML = out.length ? `<b>${ui.escape(out.length > 1 ? `${out.slice(0, -1).join(', ')} and ${out.at(-1)}` : out[0])}</b>` : '<span class="ui-muted">–</span>';
+  }
+  const draw = () => { el('packs').replaceChildren(...packs.map(row)); ui.enhance(el('packs')); refresh(); };
+  function add(p) { packs.push(p); const li = row(p); el('packs').append(li); ui.enhance(li); refresh(); return li; }
+  el('packs').addEventListener('input', (e) => { const p = by(+e.target.closest('li').dataset.id); if (e.target.matches('.name')) p.name = e.target.value; else if (e.target.matches('.num')) p.n = e.target.value.trim(); else p.of = +e.target.value; refresh(); });
+  el('packs').addEventListener('focusout', (e) => { const li = e.target.closest('li'), p = li && by(+li.dataset.id); if (p && !li.contains(e.relatedTarget) && document.hasFocus()) { p.touched = true; setTimeout(refresh, 250); } });
+  el('packs').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; const li = b.closest('li'), p = by(+li.dataset.id);
+    if (b.matches('[data-back]')) { ui.write(li.querySelector('.num'), p.was); p.n = p.was; refresh(); li.querySelector('.num').focus(); return; }
+    if (b.matches('[data-new]')) { const n = p.n; p.n = p.was; li.querySelector('.num').value = p.was; add({ id: next++, name: `${word(p)} of ${n}`, n, of: p.of }).querySelector('.name').focus(); return; }
+    const inside = packs.filter((q) => q.of === p.id), was = packs.slice(), before = [buy, sell];
+    if (inside.length || p.orders) { ui.toast(inside.length ? `${word(inside[0])[0].toUpperCase()}${word(inside[0]).slice(1)} is counted in ${many(word(p), 2)}. Change that first` : `${p.orders} open orders use this pack`, { kind: 'warn' }); return; }
+    packs = packs.filter((q) => q !== p); if (buy === p.id) buy = packs.at(-1).id; if (sell === p.id) sell = packs.at(-1).id; draw(); el('add').focus();
+    ui.toast(`${word(p)[0].toUpperCase()}${word(p).slice(1)} removed`, { action: 'Undo', onAction() { packs = was; [buy, sell] = before; draw(); } });
+  });
+  el('add').addEventListener('click', () => add({ id: next++, name: '', n: '', of: packs.at(-1).id }).querySelector('.name').focus());
+  el('buy').addEventListener('change', (e) => { buy = +e.target.value; }); el('sell').addEventListener('change', (e) => { sell = +e.target.value; }); el('t').addEventListener('input', refresh);
+  draw();
+</script>
+</body>
+</html>

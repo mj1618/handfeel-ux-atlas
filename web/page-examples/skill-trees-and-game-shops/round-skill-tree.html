@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Round skill tree with zoom</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* the frame around every screen of the game */
+body { background: var(--bg); }
+.g { min-height: 100dvh; display: flex; flex-direction: column; background: var(--surface); }
+.g-head { display: flex; align-items: center; gap: var(--sp-4); padding: 14px 32px; border-bottom: 1px solid var(--line); }
+.g-head h1 { margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; }
+.g-head .end { margin-left: auto; display: flex; align-items: center; gap: var(--sp-3); }
+.g-have { display: flex; align-items: center; gap: 8px; font-size: 16px; line-height: 24px; white-space: nowrap; }
+.g-have b { font-size: 24px; line-height: 32px; font-variant-numeric: tabular-nums; }
+.g-body { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 340px; min-height: 0; }
+.g-side { border-left: 1px solid var(--line); padding: 28px; display: flex; flex-direction: column; gap: var(--sp-4); min-width: 0; }
+.g-side h2 { margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; }
+.g-side p { margin: 0; }
+.gi { width: 1em; height: 1em; font-size: 28px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+@media (max-width: 860px) {
+  .g-head { padding: 10px 16px; position: sticky; top: 0; z-index: 5; background: var(--surface); }
+  .g-body { display: flex; flex-direction: column; }
+  .g-main { flex: 1; min-width: 0; }
+  .g-side { position: sticky; bottom: 0; z-index: 6; border-left: 0; border-top: 1px solid var(--line); background: var(--surface-float); padding: 14px 16px 16px; gap: 10px; box-shadow: var(--shadow); }
+}
+@media (max-width: 480px) { .g-head h1 { font-size: 20px; } .g-have { font-size: 14px; gap: 6px; } }
+.g { height: 100dvh; min-height: 640px; } .g-main { position: relative; overflow: hidden; background: var(--surface-2); touch-action: none; cursor: grab; } .g-main.drag { cursor: grabbing; }
+.world { position: absolute; left: 0; top: 0; width: 1200px; height: 1200px; transform-origin: 0 0; } .world > svg { position: absolute; inset: 0; pointer-events: none; }
+.world line { stroke: var(--line-field); stroke-width: 3; } .world line.on { stroke: var(--primary); stroke-width: 6; } .world line.way { stroke: var(--primary); stroke-width: 6; stroke-dasharray: 4 9; stroke-linecap: round; }
+.world .lab { position: absolute; transform: translate(-50%, -50%); font-size: 24px; line-height: 30px; font-weight: 600; color: var(--text-muted); pointer-events: none; }
+.pn { position: absolute; width: 48px; height: 48px; margin: -24px 0 0 -24px; padding: 0; border: 2px solid var(--line-field); border-radius: 50%; background: var(--surface); color: var(--text-muted); display: grid; place-items: center; cursor: pointer; }
+.pn .gi { font-size: 24px; } .pn.mid { width: 68px; height: 68px; margin: -34px 0 0 -34px; border-width: 3px; } .pn.mid .gi { font-size: 34px; } .pn.big { width: 88px; height: 88px; margin: -44px 0 0 -44px; border-width: 4px; border-radius: 26px; } .pn.big .gi { font-size: 46px; }
+.pn.has { background: var(--primary); border-color: var(--primary); color: var(--on-primary); } .pn.way { border-color: var(--primary); color: var(--primary); }
+.pn[aria-pressed="true"] { box-shadow: 0 0 0 4px var(--surface-2), 0 0 0 9px var(--text); } .finding .pn:not(.hit) { background: var(--surface-2); border-color: var(--line); } .finding .pn.has:not(.hit) { color: var(--text-muted); } .pn.hit { box-shadow: 0 0 0 4px var(--surface-2), 0 0 0 9px var(--warn); }
+.start { position: absolute; left: 600px; top: 600px; transform: translate(-50%, -50%); width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; background: var(--strong); color: var(--on-strong); font-size: 16px; line-height: 20px; font-weight: 600; text-align: center; }
+.zoom { position: absolute; left: 16px; bottom: 16px; display: flex; gap: 4px; } .zoom .ui-btn { background: var(--surface); }
+.find { width: 240px; } .way-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; } .way-list li { display: flex; gap: 10px; align-items: center; } .way-list .gi { font-size: 20px; color: var(--primary); } .way-list li.over { color: var(--text-muted); } .way-list li.over .gi { color: inherit; }
+@media (max-width: 860px) { .g-head { flex-wrap: wrap; gap: 8px 12px; } .find { width: auto; order: 3; flex: 1 1 100%; } .g-main { min-height: 260px; } .way-list { grid-template-columns: 1fr 1fr; gap: 4px 12px; font-size: 13px; } .way-list li { gap: 6px; } .g-side p.ui-muted { font-size: 13px; } }
+</style>
+</head>
+<body>
+<main class="g">
+  <header class="g-head"><h1>Passive skills</h1><div class="ui-control find"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" placeholder="Find health, speed" aria-label="Find a skill" data-ui-key="/"></div><div class="end"><span class="g-have" id="have" aria-live="polite"></span></div></header>
+  <div class="g-body">
+    <div class="g-main" id="stage" role="group" aria-label="Skill map"><div class="world" id="world"></div>
+      <div class="zoom"><button class="ui-btn ui-btn--icon" id="out" aria-label="Zoom out"><i data-ui-icon="minus"></i></button><button class="ui-btn ui-btn--icon" id="in" aria-label="Zoom in"><i data-ui-icon="plus"></i></button><button class="ui-btn" id="fit">Show all</button></div></div>
+    <section class="g-side" id="side" aria-label="Chosen skill" data-ui-foot></section>
+  </div>
+</main>
+<script>
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
+const n1 = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const GI = {
+  target: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".6"/>',
+  arrow: '<path d="M4 20 19 5M12.500 4.500H19.500V11.500M4 16v4h4"/>',
+  twin: '<path d="M3 16 13 6M8.500 5H14v5.500M10 21 20 11M15.500 10H21v5.500"/>',
+  heavy: '<path d="M12 3v11M7 9.500l5 5 5-5M4 20.500h16"/>',
+  rain: '<path d="M6 3v9M3.500 9.500 6 12l2.500-2.500M12 8v10M9.500 15.500 12 18l2.500-2.500M18 3v9M15.500 9.500 18 12l2.500-2.500"/>',
+  drop: '<path d="M12 3c4 5 6.500 8 6.500 11.500a6.500 6.500 0 0 1-13 0C5.500 11 8 8 12 3z"/>',
+  trap: '<path d="M3 14c0 4 4 6 9 6s9-2 9-6M3 14l3 2 2-4 2.500 4.500L12 12l1.500 4.500L16 12l2 4 3-2M12 4v4"/>',
+  leaf: '<path d="M5 19C4 9 10 4 20 4c0 10-5 16-15 15zM5 19 14 10"/>',
+  boot: '<path d="M8 3h6v9l5 2.500c1.500.8 2 2 2 4.500H8zM8 15.500h4"/>',
+  heart: '<path d="M12 20C5 15.500 3 12 3 8.800A4.600 4.600 0 0 1 12 7a4.600 4.600 0 0 1 9 1.800C21 12 19 15.500 12 20z"/>',
+  eye: '<path d="M2.500 12C5 7.500 8 5.500 12 5.500s7 2 9.500 6.500c-2.500 4.500-5.500 6.500-9.500 6.500S5 16.500 2.500 12z"/><circle cx="12" cy="12" r="2.800"/>',
+  flame: '<path d="M12 3c1 4 6 6 6 11.500A6 6 0 0 1 6 14.500C6 12 7.500 11 8 9c1.500.5 2 1.500 2.500 2.500C12 9 12.500 6 12 3z"/>',
+  wind: '<path d="M3 9h11a3 3 0 1 0-3-3M3 13h15a3 3 0 1 1-3 3M3 17h7a2 2 0 1 1-2 2"/>',
+  shield: '<path d="M12 3l8 3v6c0 5-3.500 7.500-8 9-4.500-1.500-8-4-8-9V6z"/>',
+  moon: '<path d="M19.500 14.500A8.500 8.500 0 0 1 9.500 4.500a8.500 8.500 0 1 0 10 10z"/>',
+  bolt: '<path d="M13 3 5 13.500h6L10 21l8-10.500h-6z"/>',
+  star: '<path d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L12 16.900l-5.200 2.800 1-5.900L3.500 9.700l5.900-.8z"/>',
+  hand: '<path d="M8 12V6a1.500 1.500 0 0 1 3 0v4-5.500a1.500 1.500 0 0 1 3 0V10 6a1.500 1.500 0 0 1 3 0v8c0 4-2 6.500-5.500 6.500S6.500 18.500 5 15.500L3.800 13c.8-1.500 2.400-1 4.200 1.500"/>',
+  mask: '<path d="M4 6c5 2 11 2 16 0 0 8-3 13-8 13S4 14 4 6zM7.500 11c1.500-1 2.500-.5 3.500.8M16.500 11c-1.500-1-2.500-.5-3.500.8"/>',
+  coin: '<circle cx="12" cy="12" r="8.500"/><path d="M12 8v8M9.500 9.500h4M9.500 14.500h5"/>',
+  gem: '<path d="M7 4h10l4 5.500L12 21 3 9.500zM3 9.500h18M9 9.500 12 21l3-11.500L12 4z"/>',
+};
+const gi = (k, cls = '') => `<svg class="gi ${cls}" viewBox="0 0 24 24" aria-hidden="true">${GI[k]}</svg>`;
+/* arrow keys go to the nearest one in that direction */
+function arrows(box, sel, then) {
+  box.addEventListener('keydown', (e) => {
+    const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key], from = e.target.closest(sel);
+    if (!d || !from || e.altKey || e.ctrlKey || e.metaKey) return;
+    e.preventDefault();
+    const mid = (el) => { const r = el.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }, [x, y] = mid(from);
+    const near = $$(sel, box).filter((el) => el !== from && el.offsetParent).map((el) => { const [a, b] = mid(el), on = (a - x) * d[0] + (b - y) * d[1], off = Math.abs((a - x) * d[1]) + Math.abs((b - y) * d[0]); return { el, on, k: on + off * 2 }; }).filter((n) => n.on > 6).sort((a, b) => a.k - b.k)[0];
+    if (near) { near.el.focus(); then?.(near.el); }
+  });
+}
+const SEC = [
+  { k: 'Damage', i: 'arrow', s: '+4% damage', m: ['Straight flight', '+15% damage to the first enemy hit'], b: ['Twin shot', 'Every arrow hits twice, but you walk 20% slower'] },
+  { k: 'Speed', i: 'boot', s: '+3% speed', m: ['Runner', 'Running costs no breath for 3 seconds'], b: ['Never still', 'You shoot while running, but arrows do 25% less'] },
+  { k: 'Hiding', i: 'moon', s: '+4% hiding', m: ['Dark corner', 'Hidden after 1 second instead of 2'], b: ['Ghost', 'First arrow from hiding does 3 times the damage. You have 30 less health'] },
+  { k: 'Luck', i: 'star', s: '+3% lucky hits', m: ['Good eye', 'Chests hold one thing more'], b: ['All or nothing', 'Lucky hits do 4 times the damage, others 20% less'] },
+  { k: 'Health', i: 'heart', s: '+12 health', m: ['Tough', 'Potions heal 20% more'], b: ['Second life', 'Once a fight you get up again, but potions work half as fast'] },
+  { k: 'Armour', i: 'shield', s: '+5 armour', m: ['Padded', 'Falls do half the damage'], b: ['Stone skin', 'You take 40% less damage, but cannot roll'] },
+];
+const N = [], E = [], P = (r, deg) => [600 + r * Math.cos((deg - 90) * Math.PI / 180), 600 + r * Math.sin((deg - 90) * Math.PI / 180)];
+SEC.forEach((s, i) => {
+  const a = i * 60, put = (id, r, d, z) => { const [x, y] = P(r, a + d); N.push({ id: id + i, x, y, z, i: s.i, k: s.k, name: z ? s[z === 1 ? 'm' : 'b'][0] : s.s, says: z ? s[z === 1 ? 'm' : 'b'][1] : '' }); };
+  put('a', 130, 0, 0); put('b', 255, -15, 0); put('c', 255, 15, 0); put('d', 385, -19, 0); put('e', 385, 0, 1); put('f', 385, 19, 0); put('g', 510, 0, 2);
+  E.push(['s', 'a' + i], ['a' + i, 'b' + i], ['a' + i, 'c' + i], ['b' + i, 'd' + i], ['c' + i, 'f' + i], ['d' + i, 'e' + i], ['e' + i, 'f' + i], ['e' + i, 'g' + i], ['c' + i, 'b' + (i + 1) % 6]);
+});
+const nd = (id) => id === 's' ? { id, x: 600, y: 600 } : N.find((n) => n.id === id), near = (id) => E.flatMap(([a, b]) => a === id ? [b] : b === id ? [a] : []);
+let has = new Set(['a0', 'c0', 'b1']), points = 4, sel = 'g1';
+if (ui.state === 'too-far') { points = 2; sel = 'g2'; }
+if (ui.state === 'no-points') { points = 0; sel = 'd1'; }
+/* shortest way from anything you have to the goal */
+function route(id) { if (has.has(id)) return []; const from = new Map(), q = ['s', ...has]; q.forEach((x) => from.set(x, null)); while (q.length) { const x = q.shift(); if (x === id) break; for (const y of near(x)) if (!from.has(y)) { from.set(y, x); q.push(y); } } const out = []; for (let x = id; x && x !== 's' && !has.has(x); x = from.get(x)) out.unshift(x); return out; }
+const whole = (set) => { const seen = new Set(['s']), q = ['s']; while (q.length) for (const y of near(q.shift())) if (set.has(y) && !seen.has(y)) { seen.add(y); q.push(y); } return seen.size === set.size + 1; };
+$('#world').innerHTML = `<svg viewBox="0 0 1200 1200" width="1200" height="1200" aria-hidden="true">${E.map(([a, b]) => { const A = nd(a), B = nd(b); return `<line data-l="${a}-${b}" x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}"/>`; }).join('')}</svg><span class="start">You</span>${SEC.map((s, i) => { const [x, y] = P(312, i * 60); return `<span class="lab" style="left:${x}px;top:${y}px">${s.k}</span>`; }).join('')}${N.map((n) => `<button class="pn ${['', 'mid', 'big'][n.z]}" type="button" data-id="${n.id}" style="left:${n.x}px;top:${n.y}px">${gi(n.i)}</button>`).join('')}`;
+/* camera */
+const stage = $('#stage'); let z = .6, ox = 0, oy = 0;
+const minZ = () => Math.min(stage.clientWidth, stage.clientHeight) / 1130, lim = (v) => Math.max(Math.min(minZ(), .6), Math.min(1.5, v));
+const look = () => { const w = stage.clientWidth, h = stage.clientHeight, s = 1200 * z; ox = Math.min(w / 2 - 80 * z, Math.max(w / 2 - s + 80 * z, ox)); oy = Math.min(h / 2 - 80 * z, Math.max(h / 2 - s + 80 * z, oy)); $('#world').style.transform = `translate(${ox}px, ${oy}px) scale(${z})`; };
+const zoom = (v, x = stage.clientWidth / 2, y = stage.clientHeight / 2) => { const k = lim(v) / z; ox = x - (x - ox) * k; oy = y - (y - oy) * k; z *= k; look(); };
+const centre = (x, y) => { ox = stage.clientWidth / 2 - x * z; oy = stage.clientHeight / 2 - y * z; look(); };
+const fit = () => { z = minZ(); centre(600, 600); };
+const show = (id) => { const n = nd(id), x = ox + n.x * z, y = oy + n.y * z, m = 60; if (x < m || y < m || x > stage.clientWidth - m || y > stage.clientHeight - m) centre(n.x, n.y); };
+function draw() {
+  const way = route(sel); $('#have').innerHTML = `<b>${points}</b> ${points === 1 ? 'point' : 'points'}`;
+  $$('.pn').forEach((el) => { const n = nd(el.dataset.id), h = has.has(n.id); el.classList.toggle('has', h); el.classList.toggle('way', way.includes(n.id)); el.setAttribute('aria-pressed', n.id === sel); el.tabIndex = n.id === sel ? 0 : -1; el.setAttribute('aria-label', `${n.name}${n.z ? '' : ', ' + n.k}, ${h ? 'learned' : 'not learned'}`); });
+  $$('.world line').forEach((l) => { const [a, b] = l.dataset.l.split('-'), on = (x) => x === 's' || has.has(x); const both = [a, b].every((x) => on(x) || way.includes(x)), order = [...way], step = order.some((x, k) => { const p = k ? order[k - 1] : null; return (x === a || x === b) && (p ? (a === p || b === p) : on(x === a ? b : a)); }); let first = way[0]; const joins = near(first || '').filter(on)[0]; l.setAttribute('class', on(a) && on(b) ? 'on' : both && step && (way.includes(a) && way.includes(b) || (a === joins && b === first) || (b === joins && a === first)) ? 'way' : ''); });
+  side(way);
+}
+function side(way) {
+  const n = nd(sel), kept = $('#side').contains(document.activeElement), can = Math.min(points, way.length); let end;
+  const list = way.length > 1 ? `<ol class="way-list" aria-label="On the way">${way.map((w, k) => `<li class="${k >= points ? 'over' : ''}">${gi(nd(w).i)}<span>${nd(w).name}</span></li>`).join('')}</ol>` : '';
+  if (!way.length) { const s = new Set(has); s.delete(sel); end = whole(s) ? '<button class="ui-btn ui-btn--lg" id="back">Take it back</button>' : '<p class="ui-muted">Others hang on this one. Take those back first.</p>'; }
+  else if (!points) end = '<p>You have no points left. You get one at level 13.</p>';
+  else end = `${can < way.length ? `<p>You have ${n1(points, 'point')}, it takes ${way.length}.</p>` : ''}<button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="take">${can < way.length ? `Take the first ${can > 1 ? can : 'one'}` : way.length > 1 ? `Take this way, ${way.length} points` : 'Take it, 1 point'}</button>`;
+  $('#side').innerHTML = `<h2>${n.name}</h2>${n.says ? `<p>${n.says}.</p>` : ''}${list}${end}`;
+  $('#take')?.addEventListener('click', take); $('#back')?.addEventListener('click', () => { const undo = keep(); has.delete(sel); points++; draw(); ui.toast(`${n.name} taken back`, { action: 'Undo', onAction: undo }); });
+  if (kept) ($('#side button') || $('.pn[tabindex="0"]')).focus();
+}
+const keep = () => { const h = new Set(has), p = points; return () => { has = h; points = p; draw(); }; };
+function take() { const way = route(sel).slice(0, points); if (!way.length) return; const undo = keep(); way.forEach((w) => has.add(w)); points -= way.length; draw(); ui.toast(way.length > 1 ? `${way.length} skills learned` : `${nd(way[0]).name} learned`, { kind: 'good', action: 'Undo', onAction: undo }); }
+/* drag, wheel, two fingers */
+const at = new Map(); let moved = 0, gap = 0;
+stage.addEventListener('pointerdown', (e) => { if (e.target.closest('.zoom')) return; at.set(e.pointerId, [e.clientX, e.clientY]); if (at.size === 1) moved = 0; gap = 0; });
+addEventListener('pointermove', (e) => {
+  const was = at.get(e.pointerId); if (!was) return; const dx = e.clientX - was[0], dy = e.clientY - was[1]; at.set(e.pointerId, [e.clientX, e.clientY]); moved += Math.abs(dx) + Math.abs(dy);
+  if (at.size === 1 && moved > 6) { stage.classList.add('drag'); ox += dx; oy += dy; look(); }
+  if (at.size === 2) { moved = 99; const [a, b] = [...at.values()], g = Math.hypot(a[0] - b[0], a[1] - b[1]), r = stage.getBoundingClientRect(); if (gap) zoom(z * g / gap, (a[0] + b[0]) / 2 - r.left, (a[1] + b[1]) / 2 - r.top); gap = g; }
+});
+const up = (e) => { at.delete(e.pointerId); gap = 0; if (!at.size) stage.classList.remove('drag'); }; addEventListener('pointerup', up); addEventListener('pointercancel', up);
+stage.addEventListener('wheel', (e) => { e.preventDefault(); const r = stage.getBoundingClientRect(); zoom(z * Math.exp(-e.deltaY * .0016), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
+stage.addEventListener('click', (e) => { const b = e.target.closest('.pn'); if (b && (moved <= 6 || e.detail === 0)) { sel = b.dataset.id; draw(); } });
+stage.addEventListener('scroll', () => { stage.scrollTop = stage.scrollLeft = 0; });
+arrows($('#world'), '.pn', (el) => { sel = el.dataset.id; draw(); show(sel); });
+$('#world').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.repeat && e.target.dataset.id === sel) { e.preventDefault(); take(); } if (e.key === '+' || e.key === '=') zoom(z * 1.25); if (e.key === '-') zoom(z / 1.25); });
+$('#in').onclick = () => zoom(z * 1.3); $('#out').onclick = () => zoom(z / 1.3); $('#fit').onclick = fit;
+/* search marks, Enter goes to the closest */
+const hits = () => { const q = $('#find').value.trim(); return q ? N.filter((n) => ui.matches(`${n.name} ${n.k} ${n.says}`, q)) : []; };
+$('#find').addEventListener('input', () => { const q = $('#find').value.trim(), h = hits(); $('#world').classList.toggle('finding', !!q); $$('.pn').forEach((el) => el.classList.toggle('hit', h.some((n) => n.id === el.dataset.id))); if (q) ui.say(n1(h.length, 'skill')); });
+$('#find').addEventListener('keydown', (e) => { if (e.key !== 'Enter') return; const h = hits().filter((n) => !has.has(n.id)).sort((a, b) => route(a.id).length - route(b.id).length)[0]; if (!h) return ui.toast(`No skill with “${$('#find').value.trim()}” left`, { replace: true }); sel = h.id; draw(); show(sel); });
+draw();
+const first = () => { fit(); if (stage.clientWidth < 700) { z = .72; const n = nd('e1'); centre(n.x * .72 + 168, n.y * .72 + 168); } }; first(); let w0 = innerWidth; addEventListener('resize', () => { if (innerWidth !== w0) { w0 = innerWidth; first(); } else look(); });
+if (ui.state === 'search') { $('#find').value = 'health'; $('#find').dispatchEvent(new Event('input', { bubbles: true })); }
+</script>
+</body>
+</html>

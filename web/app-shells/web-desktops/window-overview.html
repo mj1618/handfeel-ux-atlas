@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Window overview</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* the desktop and its windows: the same in every option of this type */
+html, body { height: 100%; }
+body { margin: 0; display: flex; flex-direction: column; height: 100dvh; overflow: hidden; background: var(--surface); }
+.desk { position: relative; flex: 1; min-height: 0; overflow: hidden; background: color-mix(in oklab, var(--accent) 16%, var(--surface-2)); isolation: isolate; }
+.paper { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.paper .a { fill: color-mix(in oklab, var(--accent) 24%, var(--surface-2)); } .paper .b { fill: color-mix(in oklab, var(--accent) 34%, var(--surface-2)); }
+.win { position: absolute; display: flex; flex-direction: column; background: var(--surface-float); border: 1px solid var(--line-press); border-radius: var(--r-lg); box-shadow: var(--shadow); overflow: hidden; min-width: 0; }
+.win.is-max { inset: 0 !important; width: auto !important; height: auto !important; border-radius: 0; border-width: 0; }
+.win:focus { outline: none; }
+.win__bar { display: flex; align-items: center; gap: var(--sp-2); height: 40px; padding: 0 var(--sp-1) 0 var(--sp-3); flex: none; background: var(--surface-2); color: var(--text-muted); touch-action: none; user-select: none; cursor: default; }
+.win.is-front .win__bar { background: var(--surface-float); color: var(--text); border-bottom: 1px solid var(--line); }
+.win__bar b { flex: 1; min-width: 0; font-weight: var(--fw-medium); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.win__bar .ui-btn { width: 32px; height: 32px; min-height: 0; padding: 0; }
+.win__body { flex: 1; min-height: 0; overflow: auto; background: var(--surface-float); }
+.win__grip { position: absolute; right: 0; bottom: 0; width: 16px; height: 16px; cursor: nwse-resize; touch-action: none; }
+.app-i { display: inline-grid; place-items: center; width: var(--i, 20px); height: var(--i, 20px); border-radius: 22%; background: color-mix(in oklab, var(--t) 82%, var(--text)); color: var(--surface); flex: none; }
+.app-i svg { width: 62%; height: 62%; }
+.rows { list-style: none; margin: 0; padding: 0 var(--sp-4); }
+.rows li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; padding: var(--sp-2) 0; border-bottom: 1px solid var(--line); min-height: 48px; }
+.rows .ui-num { font-variant-numeric: tabular-nums; }
+.docs { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: var(--sp-3); padding: var(--sp-4); margin: 0; list-style: none; text-align: center; font-size: var(--fs-13); }
+.docs svg { width: 32px; height: 32px; display: block; margin: 0 auto var(--sp-1); color: var(--text-muted); } .docs li { overflow-wrap: anywhere; }
+.note { display: block; width: 100%; height: 100%; border: 0; padding: var(--sp-4); resize: none; font: inherit; line-height: 1.6; background: none; color: inherit; } .note:focus { outline: none; }
+.rep { padding: var(--sp-4); } .rep b { display: block; font-size: var(--fs-24); } .rep svg { width: 100%; height: 120px; margin-top: var(--sp-3); color: var(--primary); }
+.shot { position: relative; text-align: left; line-height: 1.45; overflow: hidden; background: var(--surface-float); border-radius: var(--r-md); border: 1px solid var(--line-press); flex: none; }
+.shot > div { position: absolute; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; }
+.shot .win__body { height: 100%; overflow: hidden; }
+@media (max-width: 700px) {
+  .win { inset: 0 !important; width: auto !important; height: auto !important; border-radius: 0; border-width: 0; }
+  .win__grip, .win [data-w=max] { display: none; } .win__bar { height: 48px; } .win__bar .ui-btn { width: 44px; height: 44px; }
+}
+
+.top { display: flex; align-items: center; gap: var(--sp-1); height: 40px; flex: none; padding: 0 var(--sp-2); background: var(--surface-float); border-bottom: 1px solid var(--line); position: relative; z-index: 60; }
+.top .ui-btn { height: 32px; min-height: 0; } .top .gap { flex: 1; }
+@media (max-width: 700px) { .top { height: 52px; } .top .ui-btn { height: 44px; } }
+
+.ov { position: absolute; inset: 0; z-index: 80; background: color-mix(in oklab, var(--accent) 12%, var(--surface-2)); display: flex; flex-direction: column; } .ov[hidden] { display: none; }
+.dks { display: flex; gap: var(--sp-3); padding: var(--sp-4) var(--sp-5) 0; justify-content: safe center; overflow-x: auto; flex: none; }
+.dkb { flex: none; width: 148px; border: 0; background: none; font: inherit; font-size: var(--fs-13); color: inherit; padding: 0; cursor: pointer; display: grid; gap: var(--sp-1); text-align: center; border-radius: var(--r-md); }
+.dkb .mini { position: relative; height: 76px; border-radius: var(--r-md); background: color-mix(in oklab, var(--accent) 24%, var(--surface-2)); border: 1px solid var(--line-press); overflow: hidden; display: grid; place-items: center; } .dkb .mini i { position: absolute; background: var(--surface-float); border: 1px solid var(--line-press); border-radius: 2px; }
+.dkb[aria-current=true] .mini { outline: 3px solid var(--primary); outline-offset: -1px; } .dkb.is-target .mini { outline: 3px dashed var(--primary); outline-offset: -1px; } .dkb:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+.find { width: min(360px, calc(100% - 32px)); margin: var(--sp-4) auto 0; flex: none; }
+.spread { flex: 1; min-height: 0; overflow: auto; display: flex; flex-wrap: wrap; gap: var(--sp-6) var(--sp-8); align-content: safe center; justify-content: center; padding: var(--sp-4) var(--sp-6) var(--sp-6); }
+.ow { position: relative; touch-action: pan-y; } .ow__b { border: 0; background: none; padding: 0; font: inherit; color: inherit; cursor: pointer; display: grid; justify-items: center; gap: var(--sp-2); border-radius: var(--r-md); } .ow .shot { box-shadow: var(--shadow); } .ow__b:hover .shot, .ow__b:focus-visible .shot { outline: 3px solid var(--primary); } .ow__b:focus { outline: none; }
+.ow .cap { display: flex; gap: var(--sp-2); align-items: center; font-weight: 500; max-width: 260px; } .ow .cap span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ow .x { position: absolute; right: -12px; top: -12px; border-radius: 50%; width: 32px; height: 32px; min-height: 0; padding: 0; background: var(--surface-float); border: 1px solid var(--line-press); } .ow.is-drag { z-index: 5; pointer-events: none; }
+.corner { position: absolute; left: 0; top: 0; width: 3px; height: 3px; z-index: 61; } .none { align-self: center; text-align: center; }
+@media (max-width: 700px) { .spread { gap: var(--sp-5) var(--sp-3); padding-inline: var(--sp-3); align-content: start; } .ow .x { width: 44px; height: 44px; top: -8px; right: -4px; } .dks { justify-content: flex-start; padding-inline: var(--sp-3); } .dkb { width: 112px; } .dkb .mini { height: 56px; } .ow .cap { max-width: 150px; font-size: var(--fs-13); } }
+
+</style>
+</head>
+<body>
+<div class="top"><button class="ui-btn ui-btn--ghost" id="ovb" aria-expanded="false" data-ui-tip="Alt O"><i data-ui-icon="grid"></i>Overview</button><b id="now" class="ui-truncate" style="margin-inline:auto"></b><span class="ui-small ui-num" style="padding-right:var(--sp-2)">9:41 am</span></div><main class="desk" id="desk" aria-label="Desktop"><svg class="paper" viewBox="0 0 1200 700" preserveAspectRatio="none" aria-hidden="true"><path class="a" d="M0 470C220 380 380 560 640 470S1010 330 1200 420V700H0Z"/><path class="b" d="M0 590C260 520 470 650 720 580S1060 500 1200 550V700H0Z"/></svg><span class="corner" id="corner"></span><section class="ov" id="ov" hidden aria-label="Window overview"><div class="dks" id="dks" role="group" aria-label="Desktops"></div><input class="ui-input find" id="find" type="search" placeholder="Find a window" aria-label="Find a window"><div class="spread" id="spread"></div></section></main>
+<script>
+const $ = id => document.getElementById(id), desk = $('desk'), phone = () => innerWidth <= 700;
+const L = rows => () => `<ul class="rows">${rows.map(([a, b, c]) => `<li><span class="ui-two"><span>${a}</span><small>${b}</small></span><span class="ui-num">${c || ''}</span></li>`).join('')}</ul>`;
+const APPS = {
+  files: ['Files', 'folder', 1, () => `<ul class="docs">${['Price list 2027.pdf', 'Staff roster.xlsx', 'Harbour Bakery quote.docx', 'Logo.png', 'Insurance 2026.pdf', 'Stocktake December.xlsx'].map(n => `<li>${ui.icon(/png/.test(n) ? 'image' : 'file')}${n}</li>`).join('')}</ul>`],
+  mail: ['Mail', 'mail', 2, L([['Bellbird Primary School', 'Can you deliver on Tuesday?', '9:12 am'], ['Joel Abara', 'Photos of the damaged box', '8:47 am'], ['Marlow Street Physiotherapy', 'Order 1084: one more please', 'Yesterday'], ['Pell Rowe Architects', 'Thanks for the quick quote', 'Yesterday']])],
+  orders: ['Orders', 'box', 3, L([['Harbour Bakery', '#1086, to pack', '$1,240.00'], ['Bellbird Primary School', '#1085, to pack', '$4,290.00'], ['Marlow Street Physiotherapy', '#1084, sent', '$940.00'], ['Okafor and Daughters', '#1083, sent', '$685.50'], ['Pell Rowe Architects', '#1082, sent', '$2,150.00']])],
+  invoices: ['Invoices', 'receipt', 4, L([['Bellbird Primary School', 'INV-0045, due 8 Jan', '$4,290.00'], ['Harbour Bakery', 'INV-0041, paid', '$1,180.00'], ['Okafor and Daughters', 'INV-0040, paid', '$310.00']])],
+  calendar: ['Calendar', 'calendar', 5, L([['Stocktake with Priya', 'Storeroom', '10:00 am'], ['Call Harbour Bakery', 'About the standing order', '11:30 am'], ['Courier pick-up', '6 boxes', '3:15 pm']])],
+  notes: ['Notes', 'edit', 6, w => `<textarea class="note" aria-label="${ui.escape(w.title)}">${ui.escape(w.text || '')}</textarea>`],
+  customers: ['Customers', 'users', 1, L([['Bellbird Primary School', 'Imogen Kerr', '14 orders'], ['Harbour Bakery', 'Joel Abara', '52 orders'], ['Okafor and Daughters', 'Ruth Okafor', '9 orders']])],
+  reports: ['Reports', 'chart', 3, () => `<div class="rep">Sales this week<b class="ui-num">$9,305.50</b><svg viewBox="0 0 280 120" preserveAspectRatio="none" aria-hidden="true">${[52, 70, 44, 96, 110, 38, 20].map((h, i) => `<rect x="${i * 40 + 6}" y="${120 - h}" width="28" height="${h}" fill="currentColor"/>`).join('')}</svg></div>`],
+  tasks: ['Tasks', 'list-check', 2, L([['Pack order 1086', 'Today'], ['Send the 2027 price list', 'Wednesday'], ['Order more tape', 'Friday']])],
+  products: ['Products', 'tag', 5, L([['Oak shelf, 90 cm', 'SH-090', '34 left'], ['Wall hook, brass', 'HK-012', '210 left'], ['Desk lamp', 'LP-004', '6 left']])],
+  suppliers: ['Suppliers', 'truck', 4, L([['Northside Timber', 'Pays in 30 days', '$2,400.00'], ['Brightline Lamps', 'Pays in 14 days', '$860.00']])],
+  settings: ['Settings', 'settings', 6, L([['Language', 'English (Australia)'], ['Time zone', 'Sydney'], ['Storage', '41 of 100 GB used']])]
+};
+const appIcon = (a, size) => `<span class="app-i" style="--t:var(--c${APPS[a][2]});${size ? `--i:${size}px` : ''}" aria-hidden="true">${ui.icon(APPS[a][1])}</span>`;
+const D = {
+  wins: [], n: 0,               // wins: the one used last comes first
+  tell() { D.paint(); document.dispatchEvent(new CustomEvent('desk')); },
+  shown: () => D.wins.filter(w => !w.min && !w.away), front: () => D.wins.find(w => !w.min && !w.away),
+  of: app => D.wins.filter(w => w.app === app),
+  open(app, o = {}) {
+    const id = 'w' + ++D.n, k = D.n % 6;
+    const w = Object.assign({ id, app, title: APPS[app][0], x: 60 + k * 46, y: 26 + k * 34, w: 440, h: 300 }, o);
+    const el = w.el = document.createElement('section'); el.className = 'win'; el.tabIndex = -1; el.setAttribute('aria-label', w.title);
+    el.innerHTML = `<div class="win__bar">${appIcon(app)}<b>${ui.escape(w.title)}</b><button class="ui-btn ui-btn--ghost" data-w="min" aria-label="Minimise ${ui.escape(w.title)}">${ui.icon('minus', 'sm')}</button><button class="ui-btn ui-btn--ghost" data-w="max" aria-label="Maximise ${ui.escape(w.title)}">${ui.icon('maximize', 'sm')}</button><button class="ui-btn ui-btn--ghost" data-w="close" aria-label="Close ${ui.escape(w.title)}">${ui.icon('x', 'sm')}</button></div><div class="win__body">${APPS[app][3](w)}</div><span class="win__grip"></span>`;
+    Object.assign(el.style, { left: w.x + 'px', top: w.y + 'px', width: w.w + 'px', height: w.h + 'px' });
+    el.addEventListener('pointerdown', () => { if (D.front() !== w) D.focus(w, false); }, true);
+    el.addEventListener('click', e => { const b = e.target.closest('[data-w]'); if (b) D[b.dataset.w](w); });
+    el.addEventListener('input', e => { if (e.target.matches('.note')) { w.text = e.target.value; if (!w.dirty) { w.dirty = true; D.tell(); } } });
+    const bar = el.querySelector('.win__bar'); bar.ondblclick = e => { if (!e.target.closest('button') && !phone()) D.max(w); };
+    D.pull(bar, w, (dx, dy, s) => { w.x = Math.max(80 - w.w, Math.min(desk.clientWidth - 80, s.x + dx)); w.y = Math.max(0, Math.min(desk.clientHeight - 40, s.y + dy)); el.style.left = w.x + 'px'; el.style.top = w.y + 'px'; });
+    D.pull(el.querySelector('.win__grip'), w, (dx, dy, s) => { w.w = Math.max(260, s.w + dx); w.h = Math.max(160, s.h + dy); el.style.width = w.w + 'px'; el.style.height = w.h + 'px'; });
+    desk.append(el); D.wins.unshift(w); if (!o.quiet) D.focus(w); else D.tell(); return w;
+  },
+  pull(grip, w, move) {
+    grip.addEventListener('pointerdown', e => {
+      if (e.target.closest('button') || e.button || phone() || w.big) return;
+      const s = { x: w.x, y: w.y, w: w.w, h: w.h }; grip.setPointerCapture(e.pointerId);
+      const go = m => move(m.clientX - e.clientX, m.clientY - e.clientY, s), end = () => { grip.removeEventListener('pointermove', go); };
+      grip.addEventListener('pointermove', go); grip.addEventListener('pointerup', end, { once: true }); grip.addEventListener('pointercancel', end, { once: true });
+    });
+  },
+  paint() { const f = D.front(); D.wins.forEach((w, i) => { w.el.style.zIndex = 50 - i; w.el.style.display = w.min || w.away ? 'none' : ''; w.el.classList.toggle('is-front', w === f); w.el.classList.toggle('is-max', !!w.big); }); },
+  focus(w, grab = true) { w.min = false; D.wins = [w, ...D.wins.filter(x => x !== w)]; D.tell(); if (grab) (w.el.querySelector('.note') || w.el).focus({ preventScroll: true }); },
+  min(w) { w.min = true; D.wins = [...D.wins.filter(x => x !== w), w]; D.tell(); const f = D.front(); if (f) f.el.focus({ preventScroll: true }); document.dispatchEvent(new CustomEvent('desk-min', { detail: w })); },
+  max(w) { w.big = !w.big; D.tell(); },
+  close(w, quiet) {
+    D.wins = D.wins.filter(x => x !== w); w.el.remove(); D.tell(); const f = D.front(); if (f && !quiet) f.el.focus({ preventScroll: true });
+    if (!quiet) ui.toast(`Closed ${w.title}`, { action: 'Undo', onAction: () => { desk.append(w.el); D.focus(w); } });
+  },
+  clear() { D.wins.forEach(w => w.el.remove()); D.wins = []; D.n = 0; D.tell(); },
+  // a small live picture of a window
+  shot(w, maxW, maxH) {
+    const W = phone() ? desk.clientWidth : w.w, H = (phone() ? 360 : w.h) - 40, k = Math.min(maxW / W, maxH / H), box = document.createElement('span'), copy = document.createElement('div');
+    const body = w.el.querySelector('.win__body').cloneNode(true); body.querySelectorAll('[id]').forEach(x => x.removeAttribute('id'));
+    const from = w.el.querySelector('.note'), to = body.querySelector('.note'); if (to) { const p = document.createElement('div'); p.className = 'note'; p.style.whiteSpace = 'pre-wrap'; p.textContent = from.value; to.replaceWith(p); }
+    copy.append(body); copy.inert = true; copy.style.cssText = `width:${W}px;height:${H}px;transform:scale(${k})`;
+    box.className = 'shot'; box.setAttribute('aria-hidden', 'true'); box.style.cssText = `display:block;width:${Math.round(W * k)}px;height:${Math.round(H * k)}px`; box.append(copy); return box;
+  }
+};
+const QUOTE = 'Quote for Bellbird Primary School\n\n24 oak shelves, 90 cm\n24 pairs of brackets\nDelivery on a Tuesday, before 8 am\n\nAsk Priya about the discount.';
+function usual() {
+  D.clear();
+  const wide = desk.clientWidth, s = Math.min(1, wide / 1240);
+  D.open('reports', { quiet: 1, x: 690 * s, y: 40, w: 400, h: 270 });
+  D.open('orders', { quiet: 1, x: 70 * s, y: 34, w: 470, h: 330 });
+  D.open('notes', { quiet: 1, x: 420 * s, y: 150, w: 430, h: 300, title: 'Quote for Bellbird', text: QUOTE });
+}
+const ov = $('ov'), spread = $('spread'), dks = $('dks'), find = $('find');
+let desks = [], cur = 0;
+const here = d => D.wins.filter(w => w.desk === d);
+function sort() { D.wins.forEach(w => w.away = w.desk !== cur); $('now').textContent = desks[cur]; D.paint(); }
+function minis() { dks.replaceChildren(...desks.map((n, d) => { const b = document.createElement('button'); b.className = 'dkb'; b.dataset.d = d; b.setAttribute('aria-current', d === cur); b.innerHTML = `<span class="mini">${here(d).slice().reverse().map(w => `<i style="left:${Math.min(80, w.x / 12)}%;top:${Math.min(70, w.y / 6)}%;width:${w.w / 12}%;height:${w.h / 6}%"></i>`).join('')}</span><span>${ui.escape(n)}</span>`; b.setAttribute('aria-label', `${n}, ${here(d).length} windows`); b.onclick = () => { cur = d; sort(); draw(); dks.children[d].focus(); }; return b; }),
+  (() => { const b = document.createElement('button'); b.className = 'dkb'; b.dataset.d = 'new'; b.innerHTML = `<span class="mini">${ui.icon('plus')}</span><span>New desktop</span>`; b.onclick = () => { fresh(); sort(); draw(); dks.children[cur].focus(); }; return b; })()); }
+function fresh() { desks.push('Desktop ' + (desks.length + 1)); cur = desks.length - 1; }
+function draw(fly) {
+  minis(); const s = find.value.trim(), l = s ? D.wins.filter(w => ui.matches(w.title + ' ' + APPS[w.app][0], s)) : here(cur), W = spread.clientWidth, n = l.length;
+  const cols = phone() ? 2 : n <= 2 ? n : n <= 6 ? 3 : n <= 8 ? 4 : 5, rows = Math.ceil(n / cols) || 1, mw = phone() ? (W - 40) / 2 : Math.min(380, (W - 48) / cols - 34), mh = phone() ? 170 : Math.max(110, (spread.clientHeight - 60) / rows - 62);
+  spread.replaceChildren(...l.map(w => { const o = document.createElement('div'); o.className = 'ow'; o.dataset.w = w.id; const b = document.createElement('button'); b.className = 'ow__b'; b.append(D.shot(w, mw, mh)); b.insertAdjacentHTML('beforeend', `<span class="cap">${appIcon(w.app)}<span>${ui.escape(w.title)}</span></span>` + (s && w.desk !== cur ? `<span class="ui-small ui-muted">${ui.escape(desks[w.desk])}</span>` : '')); b.onclick = () => { if (!moved) pick(w); }; 
+    const x = document.createElement('button'); x.className = 'ui-btn x'; x.setAttribute('aria-label', 'Close ' + w.title); x.innerHTML = ui.icon('x', 'sm'); x.onclick = () => { const i = [...spread.children].indexOf(o); D.close(w, true); draw(); (spread.querySelectorAll('.ow__b')[Math.max(0, i - 1)] || $('ovb')).focus(); ui.toast(`Closed ${w.title}`, { action: 'Undo', onAction: () => { desk.append(w.el); D.wins.unshift(w); sort(); draw(); } }); };
+    o.append(b, x); pull(o, w); return o; }));
+  if (!n) { const p = document.createElement('p'); p.className = 'none ui-muted'; p.textContent = s ? `No window is called “${s}”.` : 'No windows on this desktop. Drag one here.'; spread.append(p); }
+  if (fly && !matchMedia('(prefers-reduced-motion: reduce)').matches) l.forEach(w => { const p = spread.querySelector(`[data-w=${w.id}] .shot`), a = w.el.getBoundingClientRect(), z = p.getBoundingClientRect(); if (a.width) p.animate([{ transformOrigin: '0 0', transform: `translate(${a.left - z.left}px, ${a.top - z.top}px) scale(${a.width / z.width}, ${a.height / z.height})` }, { transformOrigin: '0 0', transform: 'none' }], { duration: 240, easing: 'cubic-bezier(.2,.8,.2,1)' }); });
+}
+let moved = false;
+function pull(o, w) { o.addEventListener('pointerdown', e => { if (e.button || e.target.closest('.x') || e.pointerType === 'touch') return; moved = false; let over = null; const x0 = e.clientX, y0 = e.clientY;
+  const go = m => { const dx = m.clientX - x0, dy = m.clientY - y0; if (!moved && Math.hypot(dx, dy) < 8) return; moved = true; o.classList.add('is-drag'); o.style.transform = `translate(${dx}px, ${dy}px) scale(.6)`; over?.classList.remove('is-target'); over = document.elementFromPoint(m.clientX, m.clientY)?.closest('.dkb'); over?.classList.add('is-target'); };
+  const up = () => { removeEventListener('pointermove', go); removeEventListener('pointerup', up); if (!moved) return; if (over) move(w, over.dataset.d); else draw(); setTimeout(() => moved = false); }; addEventListener('pointermove', go); addEventListener('pointerup', up); }); }
+function move(w, d) { const back = cur, old = w.desk; if (d === 'new') { fresh(); d = desks.length - 1; cur = back; } if (+d === old) return draw(); w.desk = +d; sort(); draw(); ui.toast(`${w.title} is on ${desks[d]}`, { action: 'Undo', onAction: () => { w.desk = old; sort(); draw(); } }); }
+function pick(w) { cur = w.desk; sort(); hide(false); D.focus(w); }
+function show() { find.value = ''; ov.hidden = false; $('ovb').setAttribute('aria-expanded', 'true'); draw(true); (spread.querySelector('.ow__b') || find).focus({ preventScroll: true }); }
+function hide(back = true) { ov.hidden = true; $('ovb').setAttribute('aria-expanded', 'false'); if (back) $('ovb').focus(); }
+$('ovb').onclick = () => ov.hidden ? show() : hide(); $('corner').onpointerenter = () => { if (ov.hidden) show(); };
+find.oninput = () => draw(); spread.onclick = e => { if (e.target === spread) hide(); };
+document.addEventListener('keydown', e => {
+  if (e.altKey && e.code === 'KeyO') { e.preventDefault(); ov.hidden ? show() : hide(); return; } if (ov.hidden) return;
+  const all = [...spread.querySelectorAll('.ow__b')], i = all.indexOf(document.activeElement);
+  if (e.key === 'Escape') { if (find.value) { find.value = ''; draw(); find.focus(); } else hide(); }
+  else if (e.key === 'Enter' && e.target === find && all[0]) all[0].click();
+  else if (e.key === 'ArrowDown' && e.target === find) { e.preventDefault(); all[0]?.focus(); }
+  else if (i >= 0 && e.key.startsWith('Arrow')) { e.preventDefault(); const r = all[i].getBoundingClientRect(), v = /Up|Down/.test(e.key), s = /Right|Down/.test(e.key) ? 1 : -1; const m = all.filter(b => b !== all[i]).map(b => { const z = b.getBoundingClientRect(), dx = z.left + z.width / 2 - r.left - r.width / 2, dy = z.top - r.top; return [b, (v ? dy : dx) * s, Math.abs(v ? dx : dy)]; }).filter(z => z[1] > 20).sort((a, b) => a[1] + a[2] * 3 - b[1] - b[2] * 3)[0]; if (m) m[0].focus(); else if (v && s < 0) find.focus(); }
+  else if (i >= 0 && /^[1-9]$/.test(e.key) && e.shiftKey === false && desks[e.key - 1]) move(D.wins.find(w => w.id === all[i].parentNode.dataset.w), e.key - 1);
+  else if (i >= 0 && e.key === 'Delete') all[i].parentNode.querySelector('.x').click();
+  else if (i >= 0 && e.key.length === 1 && e.key !== ' ' && !e.metaKey && !e.ctrlKey && !e.altKey) find.focus();
+});
+document.addEventListener('desk', () => { D.wins.forEach(w => { if (w.desk === undefined) w.desk = cur; }); });
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (!ov.hidden) draw(); }, 120); });
+document.addEventListener('ui:state', () => { const s = ui.state; desks = ['Orders and packing', 'Quotes']; cur = 0; D.clear(); D.open('reports', { quiet: 1, x: 640, y: 40, w: 400, h: 270 }); D.open('customers', { quiet: 1, x: 90, y: 260, w: 420, h: 260 }); D.open('mail', { quiet: 1, x: 460, y: 240, w: 430, h: 280 }); D.open('orders', { quiet: 1, x: 70, y: 40, w: 470, h: 330 }); cur = 1; D.wins.forEach(w => w.desk = 0); D.open('files', { quiet: 1, x: 520, y: 60, w: 440, h: 280 }); D.open('notes', { quiet: 1, x: 80, y: 60, w: 430, h: 300, title: 'Quote for Bellbird', text: QUOTE }); cur = 0;
+  if (s === 'many') ['invoices', 'calendar', 'tasks', 'products', 'suppliers', 'settings', 'files', 'notes'].forEach(a => D.open(a, { quiet: 1 })); if (s === 'nothing-open') D.clear(); sort(); if (s === 'closed') hide(false); else { show(); if (s === 'searching') { find.value = 'quote'; draw(); find.focus(); } } });
+</script>
+</body>
+</html>

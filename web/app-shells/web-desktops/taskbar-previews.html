@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taskbar with window previews</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* the desktop and its windows: the same in every option of this type */
+html, body { height: 100%; }
+body { margin: 0; display: flex; flex-direction: column; height: 100dvh; overflow: hidden; background: var(--surface); }
+.desk { position: relative; flex: 1; min-height: 0; overflow: hidden; background: color-mix(in oklab, var(--accent) 16%, var(--surface-2)); isolation: isolate; }
+.paper { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.paper .a { fill: color-mix(in oklab, var(--accent) 24%, var(--surface-2)); } .paper .b { fill: color-mix(in oklab, var(--accent) 34%, var(--surface-2)); }
+.win { position: absolute; display: flex; flex-direction: column; background: var(--surface-float); border: 1px solid var(--line-press); border-radius: var(--r-lg); box-shadow: var(--shadow); overflow: hidden; min-width: 0; }
+.win.is-max { inset: 0 !important; width: auto !important; height: auto !important; border-radius: 0; border-width: 0; }
+.win:focus { outline: none; }
+.win__bar { display: flex; align-items: center; gap: var(--sp-2); height: 40px; padding: 0 var(--sp-1) 0 var(--sp-3); flex: none; background: var(--surface-2); color: var(--text-muted); touch-action: none; user-select: none; cursor: default; }
+.win.is-front .win__bar { background: var(--surface-float); color: var(--text); border-bottom: 1px solid var(--line); }
+.win__bar b { flex: 1; min-width: 0; font-weight: var(--fw-medium); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.win__bar .ui-btn { width: 32px; height: 32px; min-height: 0; padding: 0; }
+.win__body { flex: 1; min-height: 0; overflow: auto; background: var(--surface-float); }
+.win__grip { position: absolute; right: 0; bottom: 0; width: 16px; height: 16px; cursor: nwse-resize; touch-action: none; }
+.app-i { display: inline-grid; place-items: center; width: var(--i, 20px); height: var(--i, 20px); border-radius: 22%; background: color-mix(in oklab, var(--t) 82%, var(--text)); color: var(--surface); flex: none; }
+.app-i svg { width: 62%; height: 62%; }
+.rows { list-style: none; margin: 0; padding: 0 var(--sp-4); }
+.rows li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; padding: var(--sp-2) 0; border-bottom: 1px solid var(--line); min-height: 48px; }
+.rows .ui-num { font-variant-numeric: tabular-nums; }
+.docs { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: var(--sp-3); padding: var(--sp-4); margin: 0; list-style: none; text-align: center; font-size: var(--fs-13); }
+.docs svg { width: 32px; height: 32px; display: block; margin: 0 auto var(--sp-1); color: var(--text-muted); } .docs li { overflow-wrap: anywhere; }
+.note { display: block; width: 100%; height: 100%; border: 0; padding: var(--sp-4); resize: none; font: inherit; line-height: 1.6; background: none; color: inherit; } .note:focus { outline: none; }
+.rep { padding: var(--sp-4); } .rep b { display: block; font-size: var(--fs-24); } .rep svg { width: 100%; height: 120px; margin-top: var(--sp-3); color: var(--primary); }
+.shot { position: relative; text-align: left; line-height: 1.45; overflow: hidden; background: var(--surface-float); border-radius: var(--r-md); border: 1px solid var(--line-press); flex: none; }
+.shot > div { position: absolute; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; }
+.shot .win__body { height: 100%; overflow: hidden; }
+@media (max-width: 700px) {
+  .win { inset: 0 !important; width: auto !important; height: auto !important; border-radius: 0; border-width: 0; }
+  .win__grip, .win [data-w=max] { display: none; } .win__bar { height: 48px; } .win__bar .ui-btn { width: 44px; height: 44px; }
+}
+
+html { --bar-bottom: 56px; }
+.bar { display: flex; align-items: center; gap: var(--sp-1); height: 56px; flex: none; padding: 0 var(--sp-2); background: var(--surface-float); border-top: 1px solid var(--line); position: relative; z-index: 60; }
+.bar__apps { display: flex; gap: var(--sp-1); flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; height: 100%; align-items: center; }
+.tb { position: relative; width: 46px; height: 46px; flex: none; display: grid; place-items: center; border: 0; background: none; border-radius: var(--r-md); cursor: pointer; color: inherit; padding: 0; }
+.tb:hover { background: var(--wash-1); } .tb.is-front { background: var(--wash-2); } .tb:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+.tb::after { content: ''; position: absolute; bottom: 2px; height: 3px; border-radius: 2px; background: var(--text-muted); width: 0; }
+.tb.is-open::after { width: 8px; } .tb.is-many::after { width: 18px; } .tb.is-front::after { width: 22px; background: var(--primary); }
+.clock { font-size: var(--fs-13); text-align: right; line-height: 1.3; padding: 0 var(--sp-2); white-space: nowrap; }
+
+.prev { position: absolute; bottom: 64px; left: 0; z-index: 70; display: flex; gap: var(--sp-2); padding: var(--sp-2); background: var(--surface-float); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow); max-width: calc(100% - 16px); overflow-x: auto; }
+.prev[hidden] { display: none; }
+.pv { position: relative; flex: none; width: 236px; border-radius: var(--r-md); padding: var(--sp-2); }
+.pv:hover, .pv:focus-within { background: var(--wash-1); }
+.pv__go { display: block; width: 100%; border: 0; background: none; font: inherit; color: inherit; text-align: left; padding: 0; cursor: pointer; } .pv__go:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; border-radius: 2px; }
+.pv__t { display: flex; align-items: center; gap: var(--sp-2); height: 32px; padding-right: 32px; } .pv__t span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pv__pic { height: 146px; display: grid; place-items: center; }
+.pv .x { position: absolute; top: 8px; right: 6px; width: 32px; height: 32px; min-height: 0; padding: 0; }
+.desk.is-peek .win { visibility: hidden; } .desk.is-peek .win.is-peeked { visibility: visible; display: flex !important; }
+.showd { width: 24px; align-self: stretch; border: 0; border-left: 1px solid var(--line-press); background: none; margin-right: calc(var(--sp-2) * -1); cursor: pointer; padding: 0; } .showd:hover { background: var(--wash-2); }
+.none { position: absolute; inset: 0; display: grid; place-content: center; }
+@media (max-width: 700px) { .prev { left: 8px !important; right: 8px; flex-direction: column; max-height: 60vh; overflow: auto; } .pv { width: auto; } .pv__pic { height: 110px; justify-content: start; } .pv .x { width: 44px; height: 44px; top: 2px; } .pv__t { height: 40px; } .showd { width: 44px; } .clock { display: none; } }
+
+</style>
+</head>
+<body>
+<main class="desk" id="desk" aria-label="Desktop"><svg class="paper" viewBox="0 0 1200 700" preserveAspectRatio="none" aria-hidden="true"><path class="a" d="M0 470C220 380 380 560 640 470S1010 330 1200 420V700H0Z"/><path class="b" d="M0 590C260 520 470 650 720 580S1060 500 1200 550V700H0Z"/></svg></main>
+<div class="bar" id="bar" data-ui-foot><div class="bar__apps" id="apps" role="toolbar" aria-label="Taskbar"></div><div class="clock"><b>9:41 am</b><br>28 Dec 2026</div><button class="showd" id="showd" aria-label="Show desktop"></button></div><div class="prev" id="prev" hidden role="group"></div><script>
+const $ = id => document.getElementById(id), desk = $('desk'), phone = () => innerWidth <= 700;
+const L = rows => () => `<ul class="rows">${rows.map(([a, b, c]) => `<li><span class="ui-two"><span>${a}</span><small>${b}</small></span><span class="ui-num">${c || ''}</span></li>`).join('')}</ul>`;
+const APPS = {
+  files: ['Files', 'folder', 1, () => `<ul class="docs">${['Price list 2027.pdf', 'Staff roster.xlsx', 'Harbour Bakery quote.docx', 'Logo.png', 'Insurance 2026.pdf', 'Stocktake December.xlsx'].map(n => `<li>${ui.icon(/png/.test(n) ? 'image' : 'file')}${n}</li>`).join('')}</ul>`],
+  mail: ['Mail', 'mail', 2, L([['Bellbird Primary School', 'Can you deliver on Tuesday?', '9:12 am'], ['Joel Abara', 'Photos of the damaged box', '8:47 am'], ['Marlow Street Physiotherapy', 'Order 1084: one more please', 'Yesterday'], ['Pell Rowe Architects', 'Thanks for the quick quote', 'Yesterday']])],
+  orders: ['Orders', 'box', 3, L([['Harbour Bakery', '#1086, to pack', '$1,240.00'], ['Bellbird Primary School', '#1085, to pack', '$4,290.00'], ['Marlow Street Physiotherapy', '#1084, sent', '$940.00'], ['Okafor and Daughters', '#1083, sent', '$685.50'], ['Pell Rowe Architects', '#1082, sent', '$2,150.00']])],
+  invoices: ['Invoices', 'receipt', 4, L([['Bellbird Primary School', 'INV-0045, due 8 Jan', '$4,290.00'], ['Harbour Bakery', 'INV-0041, paid', '$1,180.00'], ['Okafor and Daughters', 'INV-0040, paid', '$310.00']])],
+  calendar: ['Calendar', 'calendar', 5, L([['Stocktake with Priya', 'Storeroom', '10:00 am'], ['Call Harbour Bakery', 'About the standing order', '11:30 am'], ['Courier pick-up', '6 boxes', '3:15 pm']])],
+  notes: ['Notes', 'edit', 6, w => `<textarea class="note" aria-label="${ui.escape(w.title)}">${ui.escape(w.text || '')}</textarea>`],
+  customers: ['Customers', 'users', 1, L([['Bellbird Primary School', 'Imogen Kerr', '14 orders'], ['Harbour Bakery', 'Joel Abara', '52 orders'], ['Okafor and Daughters', 'Ruth Okafor', '9 orders']])],
+  reports: ['Reports', 'chart', 3, () => `<div class="rep">Sales this week<b class="ui-num">$9,305.50</b><svg viewBox="0 0 280 120" preserveAspectRatio="none" aria-hidden="true">${[52, 70, 44, 96, 110, 38, 20].map((h, i) => `<rect x="${i * 40 + 6}" y="${120 - h}" width="28" height="${h}" fill="currentColor"/>`).join('')}</svg></div>`],
+  tasks: ['Tasks', 'list-check', 2, L([['Pack order 1086', 'Today'], ['Send the 2027 price list', 'Wednesday'], ['Order more tape', 'Friday']])],
+  products: ['Products', 'tag', 5, L([['Oak shelf, 90 cm', 'SH-090', '34 left'], ['Wall hook, brass', 'HK-012', '210 left'], ['Desk lamp', 'LP-004', '6 left']])],
+  suppliers: ['Suppliers', 'truck', 4, L([['Northside Timber', 'Pays in 30 days', '$2,400.00'], ['Brightline Lamps', 'Pays in 14 days', '$860.00']])],
+  settings: ['Settings', 'settings', 6, L([['Language', 'English (Australia)'], ['Time zone', 'Sydney'], ['Storage', '41 of 100 GB used']])]
+};
+const appIcon = (a, size) => `<span class="app-i" style="--t:var(--c${APPS[a][2]});${size ? `--i:${size}px` : ''}" aria-hidden="true">${ui.icon(APPS[a][1])}</span>`;
+const D = {
+  wins: [], n: 0,               // wins: the one used last comes first
+  tell() { D.paint(); document.dispatchEvent(new CustomEvent('desk')); },
+  shown: () => D.wins.filter(w => !w.min && !w.away), front: () => D.wins.find(w => !w.min && !w.away),
+  of: app => D.wins.filter(w => w.app === app),
+  open(app, o = {}) {
+    const id = 'w' + ++D.n, k = D.n % 6;
+    const w = Object.assign({ id, app, title: APPS[app][0], x: 60 + k * 46, y: 26 + k * 34, w: 440, h: 300 }, o);
+    const el = w.el = document.createElement('section'); el.className = 'win'; el.tabIndex = -1; el.setAttribute('aria-label', w.title);
+    el.innerHTML = `<div class="win__bar">${appIcon(app)}<b>${ui.escape(w.title)}</b><button class="ui-btn ui-btn--ghost" data-w="min" aria-label="Minimise ${ui.escape(w.title)}">${ui.icon('minus', 'sm')}</button><button class="ui-btn ui-btn--ghost" data-w="max" aria-label="Maximise ${ui.escape(w.title)}">${ui.icon('maximize', 'sm')}</button><button class="ui-btn ui-btn--ghost" data-w="close" aria-label="Close ${ui.escape(w.title)}">${ui.icon('x', 'sm')}</button></div><div class="win__body">${APPS[app][3](w)}</div><span class="win__grip"></span>`;
+    Object.assign(el.style, { left: w.x + 'px', top: w.y + 'px', width: w.w + 'px', height: w.h + 'px' });
+    el.addEventListener('pointerdown', () => { if (D.front() !== w) D.focus(w, false); }, true);
+    el.addEventListener('click', e => { const b = e.target.closest('[data-w]'); if (b) D[b.dataset.w](w); });
+    el.addEventListener('input', e => { if (e.target.matches('.note')) { w.text = e.target.value; if (!w.dirty) { w.dirty = true; D.tell(); } } });
+    const bar = el.querySelector('.win__bar'); bar.ondblclick = e => { if (!e.target.closest('button') && !phone()) D.max(w); };
+    D.pull(bar, w, (dx, dy, s) => { w.x = Math.max(80 - w.w, Math.min(desk.clientWidth - 80, s.x + dx)); w.y = Math.max(0, Math.min(desk.clientHeight - 40, s.y + dy)); el.style.left = w.x + 'px'; el.style.top = w.y + 'px'; });
+    D.pull(el.querySelector('.win__grip'), w, (dx, dy, s) => { w.w = Math.max(260, s.w + dx); w.h = Math.max(160, s.h + dy); el.style.width = w.w + 'px'; el.style.height = w.h + 'px'; });
+    desk.append(el); D.wins.unshift(w); if (!o.quiet) D.focus(w); else D.tell(); return w;
+  },
+  pull(grip, w, move) {
+    grip.addEventListener('pointerdown', e => {
+      if (e.target.closest('button') || e.button || phone() || w.big) return;
+      const s = { x: w.x, y: w.y, w: w.w, h: w.h }; grip.setPointerCapture(e.pointerId);
+      const go = m => move(m.clientX - e.clientX, m.clientY - e.clientY, s), end = () => { grip.removeEventListener('pointermove', go); };
+      grip.addEventListener('pointermove', go); grip.addEventListener('pointerup', end, { once: true }); grip.addEventListener('pointercancel', end, { once: true });
+    });
+  },
+  paint() { const f = D.front(); D.wins.forEach((w, i) => { w.el.style.zIndex = 50 - i; w.el.style.display = w.min || w.away ? 'none' : ''; w.el.classList.toggle('is-front', w === f); w.el.classList.toggle('is-max', !!w.big); }); },
+  focus(w, grab = true) { w.min = false; D.wins = [w, ...D.wins.filter(x => x !== w)]; D.tell(); if (grab) (w.el.querySelector('.note') || w.el).focus({ preventScroll: true }); },
+  min(w) { w.min = true; D.wins = [...D.wins.filter(x => x !== w), w]; D.tell(); const f = D.front(); if (f) f.el.focus({ preventScroll: true }); document.dispatchEvent(new CustomEvent('desk-min', { detail: w })); },
+  max(w) { w.big = !w.big; D.tell(); },
+  close(w, quiet) {
+    D.wins = D.wins.filter(x => x !== w); w.el.remove(); D.tell(); const f = D.front(); if (f && !quiet) f.el.focus({ preventScroll: true });
+    if (!quiet) ui.toast(`Closed ${w.title}`, { action: 'Undo', onAction: () => { desk.append(w.el); D.focus(w); } });
+  },
+  clear() { D.wins.forEach(w => w.el.remove()); D.wins = []; D.n = 0; D.tell(); },
+  // a small live picture of a window
+  shot(w, maxW, maxH) {
+    const W = phone() ? desk.clientWidth : w.w, H = (phone() ? 360 : w.h) - 40, k = Math.min(maxW / W, maxH / H), box = document.createElement('span'), copy = document.createElement('div');
+    const body = w.el.querySelector('.win__body').cloneNode(true); body.querySelectorAll('[id]').forEach(x => x.removeAttribute('id'));
+    const from = w.el.querySelector('.note'), to = body.querySelector('.note'); if (to) { const p = document.createElement('div'); p.className = 'note'; p.style.whiteSpace = 'pre-wrap'; p.textContent = from.value; to.replaceWith(p); }
+    copy.append(body); copy.inert = true; copy.style.cssText = `width:${W}px;height:${H}px;transform:scale(${k})`;
+    box.className = 'shot'; box.setAttribute('aria-hidden', 'true'); box.style.cssText = `display:block;width:${Math.round(W * k)}px;height:${Math.round(H * k)}px`; box.append(copy); return box;
+  }
+};
+const QUOTE = 'Quote for Bellbird Primary School\n\n24 oak shelves, 90 cm\n24 pairs of brackets\nDelivery on a Tuesday, before 8 am\n\nAsk Priya about the discount.';
+function usual() {
+  D.clear();
+  const wide = desk.clientWidth, s = Math.min(1, wide / 1240);
+  D.open('reports', { quiet: 1, x: 690 * s, y: 40, w: 400, h: 270 });
+  D.open('orders', { quiet: 1, x: 70 * s, y: 34, w: 470, h: 330 });
+  D.open('notes', { quiet: 1, x: 420 * s, y: 150, w: 430, h: 300, title: 'Quote for Bellbird', text: QUOTE });
+}
+
+function syncBar(box, pins, press) {
+  const list = [...pins, ...new Set(D.wins.map(w => w.app).filter(a => !pins.includes(a)).reverse())];
+  box.querySelectorAll('.tb').forEach(b => { if (!list.includes(b.dataset.app)) b.remove(); });
+  list.forEach((a, i) => {
+    let b = box.querySelector(`[data-app=${a}]`);
+    if (!b) { b = document.createElement('button'); b.className = 'tb'; b.dataset.app = a; b.innerHTML = appIcon(a, 30); b.onclick = () => press(a, b); box.append(b); }
+    if (box.children[i] !== b) box.insertBefore(b, box.children[i]);
+    const n = D.of(a).length, f = D.front();
+    b.classList.toggle('is-open', n > 0); b.classList.toggle('is-many', n > 1); b.classList.toggle('is-front', !!f && f.app === a);
+    b.setAttribute('aria-label', APPS[a][0] + (n ? n > 1 ? `, ${n} windows` : ', open' : ''));
+  });
+}
+function plainPress(a) { const [w] = D.of(a); if (!w) D.open(a); else if (w === D.front()) D.min(w); else D.focus(w); }
+function rove(box, sel) { box.addEventListener('keydown', e => { const all = [...box.querySelectorAll(sel)], i = all.indexOf(document.activeElement); if (i < 0) return; const n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: all.length - 1 }[e.key]; if (n === undefined) return; e.preventDefault(); all[(n + all.length) % all.length].focus(); }); }
+const PINS = ['files', 'mail', 'orders', 'calendar', 'invoices', 'notes'], prev = $('prev'), bar = $('apps');
+let app = null, t = 0, held = false;
+function press(a, b) {
+  const n = D.of(a).length; clearTimeout(t);
+  if (n > 1) { if (app === a && held) hide(); else show(a, b, true); return; }
+  hide(); plainPress(a);
+}
+function show(a, b, hold) {
+  const list = D.of(a); if (!list.length) return hide();
+  app = a; held = !!hold; prev.hidden = false; prev.setAttribute('aria-label', APPS[a][0] + ' windows');
+  prev.replaceChildren(...list.map(w => {
+    const d = document.createElement('div'); d.className = 'pv';
+    d.innerHTML = `<button class="pv__go"><span class="pv__t">${appIcon(a)}<span>${ui.escape(w.title)}</span></span><span class="pv__pic"></span></button><button class="ui-btn ui-btn--ghost x" aria-label="Close ${ui.escape(w.title)}">${ui.icon('x', 'sm')}</button>`;
+    d.querySelector('.pv__pic').append(D.shot(w, 218, 144));
+    const go = d.querySelector('.pv__go');
+    go.onmouseenter = go.onfocus = () => peek(w); go.onmouseleave = go.onblur = () => peek();
+    go.onclick = () => { hide(); D.focus(w); };
+    d.querySelector('.x').onclick = () => { peek(); D.close(w); if (D.of(a).length) { show(a, b, held); prev.querySelector('.pv__go').focus(); } else { hide(); b.focus(); } };
+    return d;
+  }));
+  const r = b.getBoundingClientRect(); prev.style.left = Math.max(8, Math.min(innerWidth - prev.offsetWidth - 8, r.left + r.width / 2 - prev.offsetWidth / 2)) + 'px';
+}
+function hide() { clearTimeout(t); prev.hidden = true; app = null; held = false; peek(); }
+function peek(w) { desk.classList.toggle('is-peek', !!w); D.wins.forEach(x => x.el.classList.toggle('is-peeked', x === w)); }
+bar.addEventListener('pointerover', e => { const b = e.target.closest('.tb'); if (!b || e.pointerType === 'touch') return; clearTimeout(t); if (held) return; t = setTimeout(() => show(b.dataset.app, b), app ? 60 : 350); });
+for (const el of [bar, prev]) el.addEventListener('pointerleave', e => { clearTimeout(t); if (e.pointerType !== 'touch' && !held) t = setTimeout(hide, 280); });
+prev.addEventListener('pointerenter', () => clearTimeout(t));
+rove(bar, '.tb'); rove(prev, '.pv__go');
+bar.addEventListener('keydown', e => { const b = e.target.closest('.tb'); if (b && e.key === 'ArrowUp' && D.of(b.dataset.app).length) { e.preventDefault(); show(b.dataset.app, b, true); prev.querySelector('.pv__go').focus(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !prev.hidden) { const a = app; hide(); bar.querySelector(`[data-app=${a}]`)?.focus(); } });
+document.addEventListener('pointerdown', e => { if (!prev.hidden && !e.target.closest('#prev, .tb')) hide(); });
+let before = null;
+$('showd').onclick = () => { hide(); if (D.shown().length) { before = D.shown(); before.forEach(w => w.min = true); D.tell(); } else if (before) { [...before].reverse().forEach(w => { if (D.wins.includes(w)) { w.min = false; D.wins = [w, ...D.wins.filter(x => x !== w)]; } }); before = null; D.tell(); } $('showd').setAttribute('aria-label', D.shown().length ? 'Show desktop' : 'Bring the windows back'); };
+document.addEventListener('desk', () => syncBar(bar, PINS, press));
+document.addEventListener('ui:state', () => {
+  hide(); usual(); const s = ui.state;
+  D.open('notes', { quiet: 1, x: 130, y: 210, w: 400, h: 250, title: 'Call with Harbour Bakery', text: 'Standing order from January\n\n40 boxes every Monday\nInvoice at the end of the month' });
+  D.open('notes', { quiet: 1, x: 330, y: 90, w: 420, h: 280, title: 'Holiday opening hours', text: 'Closed 1 January\nOpen again 2 January, 9 am' }); 
+  if (s === 'many') ['files', 'mail', 'calendar', 'invoices', 'customers', 'tasks', 'products', 'suppliers', 'settings', 'orders', 'orders'].forEach((a, i) => D.open(a, { quiet: 1, title: APPS[a][0] + (i > 8 ? ` ${i - 7}` : '') }));
+  if (s === 'nothing-open') D.clear();
+  if (s === 'default') requestAnimationFrame(() => show('notes', bar.querySelector('[data-app=notes]'), true));
+});
+</script>
+</body>
+</html>

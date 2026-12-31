@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find your employer and switch pay</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p { margin: 0; }
+h1.ui-title { font-size: var(--fs-24); line-height: 32px; }
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+.page { max-width: 520px; margin-inline: auto; }
+.step { display: grid; gap: var(--sp-5); }
+.hits { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
+.hits .ui-option { min-height: 56px; border-radius: 0; margin: 0; padding-inline: var(--sp-4); }
+.hits .ui-option + .ui-option { border-top: 1px solid var(--line); }
+.hits .ui-listbox__label { padding: var(--sp-3) var(--sp-4) var(--sp-1); }
+.none { padding: var(--sp-5) var(--sp-4); display: grid; gap: var(--sp-3); justify-items: start; }
+.other { border: 1px solid var(--line-field); border-radius: var(--r-lg); overflow: hidden; }
+.other__top { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4); background: var(--surface-2); border-bottom: 1px solid var(--line); min-width: 0; }
+.other__body { padding: var(--sp-5) var(--sp-4); display: grid; gap: var(--sp-5); }
+.big { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.amount { width: 160px; margin-left: 28px; }
+.ui-steps { margin: 0; }
+[data-step=done] > .ui-icon { width: 40px; height: 40px; color: var(--good); }
+.back { justify-self: start; margin-left: calc(var(--sp-3) * -1); }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+<button class="ui-btn ui-btn--ghost back" id="back" hidden><i data-ui-icon="arrow-left"></i>Back</button>
+<section class="step" data-step="find"><h1 class="ui-title" tabindex="-1">Who pays you?</h1>
+  <div class="ui-field"><label class="ui-label" for="q">Employer or payroll provider</label><div class="ui-control ui-control--xl"><i data-ui-icon="search"></i><input class="ui-input ui-input--xl" id="q" type="search" role="combobox" aria-expanded="true" aria-controls="hits" autocomplete="off" placeholder="Search by name"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></div>
+  <div class="hits"><div class="ui-listbox" id="hits" role="listbox" aria-label="Employers and providers"></div><div class="none" id="none" hidden><p id="none-t"></p><button class="ui-btn" type="button" id="byhand">Give payroll my account numbers</button></div></div></section>
+<section class="step" data-step="numbers" hidden><h1 class="ui-title" tabindex="-1">Give payroll these numbers</h1><dl class="ui-dl ui-dl--rows"><div><dt>BSB</dt><dd class="ui-num"><b>000-214</b></dd></div><div><dt>Account number</dt><dd class="ui-num"><b>5521 4471</b></dd></div><div><dt>Account name</dt><dd><b>Priya Raghunathan</b></dd></div></dl><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" data-ui-copy="BSB 000-214, account 55214471, Priya Raghunathan">Copy all three</button></section>
+<section class="step" data-step="login" hidden><h1 class="ui-title" tabindex="-1" id="login-h"></h1>
+  <form class="other" id="lf" novalidate><div class="other__top"><i data-ui-icon="lock sm"></i><span class="ui-two"><span id="prov"></span><small id="url"></small></span></div>
+  <div class="other__body"><div class="ui-field"><label class="ui-label" for="uid">Work email or employee number</label><input class="ui-input" id="uid" autocomplete="off" aria-describedby="uid-e"><p class="ui-help" id="uid-e" hidden></p></div>
+  <div class="ui-field"><label class="ui-label" for="pw">Password</label><div class="ui-control"><input class="ui-input" id="pw" type="password" autocomplete="off" aria-describedby="pw-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-reveal="pw" aria-label="Show password"><i data-ui-icon="eye"></i></button></div><p class="ui-help" id="pw-e" hidden></p></div>
+  <button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="go">Sign in</button></div></form>
+  <p class="ui-small ui-muted">You sign in with your payroll provider. Your bank does not see the password.</p></section>
+<section class="step" data-step="amount" hidden><h1 class="ui-title" tabindex="-1">How much should come here?</h1>
+  <form id="af" class="step" novalidate><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="How much">
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="all" checked><span class="ui-choice__text"><span>All of my pay</span><span class="ui-small ui-muted">About $2,840.00 every second Thursday</span></span></label>
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="part"><span class="ui-choice__text"><span>A fixed amount</span><span class="ui-small ui-muted">The rest stays with Harbour Credit ··2093</span></span></label></div>
+    <div class="ui-field" id="pb" hidden><label class="ui-label" for="amt">Amount each pay</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="amt" inputmode="decimal" autocomplete="off" aria-describedby="amt-e"></div><p class="ui-help" id="amt-e" hidden></p></div>
+    <dl class="ui-dl ui-dl--rows"><div><dt>Now goes to</dt><dd>Harbour Credit ··2093</dd></div><div><dt>Will go to</dt><dd><b>Everyday ··4471</b></dd></div></dl>
+    <button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="sw">Switch my pay</button></form></section>
+<section class="step" data-step="done" hidden><i class="tick" data-ui-icon="check-circle"></i><h1 class="ui-title" tabindex="-1">Your pay is switched</h1><p id="done-p"></p>
+  <ol class="ui-timeline"><li class="is-done"><span id="tl1"></span><time>Today</time></li><li class="is-next"><span>First pay arrives here</span><time>Thu 7 Jan, or the pay after it</time></li></ol>
+  <p class="ui-small ui-muted">Keep your old account open until then.</p></section>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date;
+const m = n => ui.money(n), num = s => { const t = String(s).replace(/[$,\s]/g, ''); return /^\d*\.?\d+$/.test(t) ? Math.round(t * 100) / 100 : NaN; };
+const day = d => `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`;
+const wrong = (input, text) => { const p = document.getElementById(input.id + '-e'); if (text) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid'); p.className = text ? 'ui-error' : 'ui-help'; p.textContent = text || p.dataset.help || ''; p.hidden = !p.textContent; };
+const ALL = [['Northgate Health', 'Paid through Paywell', 'Paywell'], ['Paywell', 'Payroll provider', 'Paywell'], ['Brightline Payroll', 'Payroll provider', 'Brightline Payroll'], ['Halden Foods', 'Paid through Brightline Payroll', 'Brightline Payroll'], ['Department of Education and Early Childhood Development', 'Signs in on its own site', 'Department of Education'], ['Northside Hardware', 'Paid through Clockwork HR', 'Clockwork HR'], ['Clockwork HR', 'Payroll provider', 'Clockwork HR'], ['Ferris and Lowe Accountants', 'Paid through Paywell', 'Paywell']];
+let pick = ALL[0], step = 'find';
+const ORDER = ['find', 'login', 'amount', 'done'];
+function show(s, focus = true) { step = s; $$('[data-step]').forEach(x => x.hidden = x.dataset.step !== s); $('#back').hidden = s === 'find' || s === 'done'; const sec = $(`[data-step=${s}]`); if (focus) { (s === 'find' ? $('#q') : s === 'login' ? $('#uid') : sec.querySelector('h1')).focus(); ui.settle(sec); } }
+const nav = ui.listbox($('#q'), $('#hits'), { first: true, pick(o) { choose(ALL[o.dataset.i]); } });
+function hits() { const q = $('#q').value.trim(), list = q ? ALL.filter(a => ui.matches(a[0], q)) : [ALL[1], ALL[2], ALL[6]];
+  $('#hits').innerHTML = (q ? '' : '<div class="ui-listbox__label">Common payroll providers</div>') + list.map(a => `<div class="ui-option" role="option" data-i="${ALL.indexOf(a)}"><span class="ui-avatar ui-avatar--square">${esc(a[0].slice(0, 1))}</span><span class="ui-two ui-two--wrap"><span>${ui.mark(a[0], q)}</span><small>${esc(a[1])}</small></span></div>`).join('');
+  $('#hits').hidden = !list.length; $('#none').hidden = !!list.length; $('#none-t').textContent = `“${q}” is not on the list. Payroll can still pay you here.`; nav.refresh(); if (!list.length) ui.say('Not on the list'); }
+$('#q').addEventListener('input', hits);
+function choose(a) { pick = a; $('#login-h').textContent = `Sign in to ${a[2]}`; $('#prov').textContent = a[2]; $('#url').textContent = a[2].toLowerCase().replace(/[^a-z]+/g, '') + '.example'; $('#uid').value = $('#pw').value = ''; wrong($('#uid')); wrong($('#pw')); show('login'); }
+$('#back').onclick = () => show(step === 'numbers' ? 'find' : ORDER[ORDER.indexOf(step) - 1]);
+$('#byhand').onclick = () => show('numbers');
+$('#lf').addEventListener('input', e => wrong(e.target));
+$('#lf').onsubmit = e => { e.preventDefault(); const u = $('#uid').value.trim(), p = $('#pw').value; wrong($('#uid'), u ? '' : 'Write your work email or employee number'); wrong($('#pw'), p ? '' : 'Write your password'); if (!u) return $('#uid').focus(); if (!p) return $('#pw').focus();
+  const b = $('#go'); b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); if (step !== 'login') return; if (p.length < 4) { wrong($('#pw'), `${pick[2]} did not accept this. Check the password and try again.`); $('#pw').focus(); return; } $('#pw').value = ''; show('amount'); }, 900); };
+$('#af').addEventListener('change', e => { if (e.target.name !== 'how') return; $('#pb').hidden = e.target.value === 'all'; if (e.target.value === 'part') $('#amt').focus(); });
+$('#amt').oninput = () => wrong($('#amt'));
+$('#af').onsubmit = e => { e.preventDefault(); const part = $('[name=how]:checked').value === 'part', v = num($('#amt').value); if (part && !(v > 0)) { wrong($('#amt'), 'Write an amount, such as 500'); return $('#amt').focus(); } if (part && v > 2840) { wrong($('#amt'), 'Your usual pay is $2,840.00. Choose all of it instead.'); return $('#amt').focus(); }
+  const b = $('#sw'); b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); done(part ? v : 0); show('done'); }, 1100); };
+function done(v) { $('#done-p').textContent = `${v ? m(v) + ' of each pay' : 'All of your pay'} from ${pick[0]} will go to Everyday ··4471.`; $('#tl1').textContent = `${pick[2]} has the new account`; }
+document.addEventListener('ui:state', () => { const s = ui.state;
+  if (s === 'results') $('#q').value = 'north'; if (s === 'not-found') $('#q').value = 'Corner Bakery'; hits();
+  if (s === 'sign-in' || s === 'wrong-password') { choose(ALL[0]); if (s === 'wrong-password') { $('#uid').value = 'priya@northgate.example'; wrong($('#pw'), 'Paywell did not accept this. Check the password and try again.'); } }
+  if (s === 'how-much') show('amount', false); if (s === 'switched') { done(0); show('done', false); } });
+</script>
+</body>
+</html>

@@ -65,6 +65,6 @@ The film goes round and round. Arrows or a swipe change only the tune under it. 
 
 ## Often used with it
 
-[Video editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors.md), [Publishing a video or live stream](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing.md), [Course builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-builders.md), [Video titles and caption styles](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-titles-and-captions.md), [Sound editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-editing.md)
+[Video editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors.md), [Publishing a video or live stream](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing.md), [Course builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-builders.md), [Video titles and caption styles](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-titles-and-captions.md), [Sound editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-editing.md), [Clip speed and transitions](https://mj1618.github.io/handfeel-ux-atlas/index/types/clip-speed-and-transitions.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=music-and-voice-for-videos. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/music-and-voice-for-videos.json

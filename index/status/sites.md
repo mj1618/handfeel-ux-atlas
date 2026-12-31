@@ -250,7 +250,7 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Sitemap page `sitemap-page` | page | 35 | reviewed | `index-pages` | 1 of 5 | Every page of a site as an ordered list |
 | Student or start-up offer page `special-group-offer-page` | page | 35 | built | `plan-pickers` | 1 of 2 | Special terms for one group and how to prove you belong |
 | Campaign microsite `campaign-microsite` | page | 34 | built | `quiz-and-campaign-pages` | 3 of 3 | Short-lived site for one idea or promotion |
-| Reviews beside a price `community-quotes-price-wall` | section | 34 | mapped |  | 0 of 2 | Quotes, stars and counts near an offer that asks for money |
+| Reviews beside a price `community-quotes-price-wall` | section | 34 | built | `paywalls` | 2 of 2 | Quotes, stars and counts near an offer that asks for money |
 | Dentist website `dentist-website` | page | 34 | built | `clinic-websites` | 3 of 4 | Whole site: treatments, prices, team, emergency, booking |
 | Car repair garage website `garage-website` | page | 34 | built | `garage-and-car-dealer-websites` | 3 of 3 | Whole site: jobs, prices, booking by plate |
 | Grocery shop website `grocery-website` | page | 34 | built | `shop-home-designs` | 2 of 2 | Aisles, basket, delivery slots |
@@ -462,9 +462,9 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Tag cloud `tag-cloud` | component | 24 | built | `pattern-charts` | 1 of 7 | Words sized by how often they are used |
 | Diversity and inclusion page `diversity-page` | page | 23 | reviewed | `about-pages` | 1 of 2 | How a firm includes people, with figures |
 | Funeral home website `funeral-home-website` | page | 23 | mapped |  | 0 of 3 | Whole site: help now, services, costs, notices |
-| Hostel website `hostel-website` | page | 23 | mapped |  | 0 of 2 | Whole site: beds, kitchen, events, booking |
+| Hostel website `hostel-website` | page | 23 | built | `hostel-and-student-housing-websites` | 2 of 2 | Whole site: beds, kitchen, events, booking |
 | Page preloader `page-preloader` (for show) | screen | 23 | mapped |  | 0 of 8 | Covers a site once while it loads, as an opening |
-| Student housing website `student-housing-website` | page | 23 | mapped |  | 0 of 2 | Rooms, prices, place, applying |
+| Student housing website `student-housing-website` | page | 23 | built | `hostel-and-student-housing-websites` | 3 of 3 | Rooms, prices, place, applying |
 | Full-screen slideshow with titles `titles-slideshow` (for show) | section | 23 | mapped |  | 0 of 3 | Large pictures and titles that change together |
 | Tyre shop website `tyre-shop-website` | page | 23 | mapped |  | 0 of 1 | Find tyres by car, then a fitting time |
 | Trade union and professional body website `union-website` | page | 23 | mapped |  | 0 of 2 | Whole site: joining, benefits, member area |

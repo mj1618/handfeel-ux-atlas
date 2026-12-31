@@ -78,3 +78,4 @@ The camera fills the width at the top, frames scroll sideways right under it, th
 - [Camera scanners](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture.md): Point the camera at something printed and have the form filled in.
 - [Product picture galleries](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-galleries.md): See a product from all sides before buying it.
 - [Shade compare](https://mj1618.github.io/handfeel-ux-atlas/index/types/virtual-try-on/shade-compare.md): The same face up to four times, each in another lipstick, foundation or hair colour.
+- Alternative to [AI portrait style grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-photo-effects/portrait-style-grid.md) in AI portraits and photo effects: One photo, and a grid shows you in every look. Press one to get four versions.

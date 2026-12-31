@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-07-13">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>List of times with copy day</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .state { margin: 0; line-height: 36px; font-size: var(--fs-16); } .head { display: flex; flex-wrap: wrap; align-items: end; gap: 8px 24px; } .head .ui-select { min-width: 200px; }
+  .sets { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 20px; align-items: start; } .set { min-width: 0; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); } .set h2 { margin: 0 0 12px; font-size: var(--fs-16); display: flex; justify-content: space-between; gap: 8px; align-items: center; min-height: 32px; }
+  .days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-bottom: 12px; } .days button { height: 40px; padding: 0; border: 1px solid var(--line-press); border-radius: 20px; background: none; color: inherit; font: inherit; font-weight: var(--fw-medium); cursor: pointer; } .days [aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+  .row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 8px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line); } .row .ui-stepper > .ui-input.ui-input { width: 44px; } .row:last-of-type { border-bottom: 1px solid var(--line); margin-bottom: 12px; }
+  @media (max-width: 640px) { .set { padding: 16px; } .from { display: none; } .row .ui-stepper > .ui-input.ui-input { width: 34px; } .row { grid-template-columns: minmax(0, 1fr) auto auto; } .days button { height: 44px; border-radius: 22px; } .head .ui-field { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Heating</h1></div></header>
+  <div class="head"><div class="ui-field"><label class="ui-label" for="room">Room</label><span class="ui-select"><select id="room"><option>Open office</option><option>Training room</option></select></span></div><p class="state" id="state"></p></div>
+  <div id="fault" class="ui-alert ui-alert--bad" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">4° too cold since 9:12 am</p><p>Air unit 2 has stopped. Changing the times will not help.</p></div></div>
+  <div class="sets" id="sets"></div>
+</main>
+<div class="ui-popover" id="copy" popover style="width:260px;padding:16px"><h2 id="copyh" style="margin:0 0 8px;font-size:var(--fs-14)"></h2><div class="ui-choices" id="to"></div><button class="ui-btn ui-btn--primary" id="docopy" style="width:100%;margin-top:12px"></button></div>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  if (matchMedia('(max-width: 640px)').matches) document.documentElement.dataset.uiToasts = 'top';
+  const $ = (id) => document.getElementById(id), S = ui.state, DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], NOW = 640;
+  const clock = (m) => m >= 1440 ? 'midnight' : `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`, deg = (n) => `${n % 1 ? n.toFixed(1) : n}°`;
+  const row = (m, t) => ({ m, t }), work = () => [row(390, 21), row(1080, 17)], one = (days, rows) => ({ days, rows });
+  const START = () => S === 'every-day-the-same' ? [one([0, 1, 2, 3, 4, 5, 6], work())] : S === 'every-day-different' ? DAYS.map((_, i) => one([i], i < 5 ? [row(390 + i * 15, 21), row(1080 - i * 30, 17)] : [row(540, i === 5 ? 20 : 16)])) : [one([0, 1, 2, 3, 4], work()), one([5], [row(540, 20), row(780, 16)]), one([6], [row(0, 16)])];
+  const ROOMS = [START(), START()]; let r = S === 'not-heating' ? 1 : 0, copying = 0; const A = () => ROOMS[r], keep = () => structuredClone(A()), undo = (text, was) => { const k = r; ui.toast(text, { action: 'Undo', onAction() { ROOMS[k] = was; draw(); } }); };
+  const title = (d) => { if (d.length === 7) return 'Every day'; const run = d.every((x, i) => !i || x === d[i - 1] + 1); return d.length > 2 && run ? `${DAYS[d[0]]} to ${DAYS[d.at(-1)]}` : d.length > 3 ? d.map((x) => DAYS[x].slice(0, 3)).join(', ') : d.map((x) => DAYS[x]).join(' and ').replace(/ and (?=.* and )/g, ', '); };
+  $('room').selectedIndex = r;
+  function draw(focus) {
+    A().forEach((s) => { s.days.sort((a, b) => a - b); s.rows.sort((a, b) => a.m - b.m); }); A().sort((a, b) => a.days[0] - b.days[0]);
+    const mon = A().find((s) => s.days.includes(0)).rows, sun = A().find((s) => s.days.includes(6)).rows, goal = mon.filter((x) => x.m <= NOW).at(-1)?.t ?? sun.at(-1).t; $('state').textContent = `${r ? '17°' : '21.1°'} now, set to ${deg(goal)}`; $('fault').hidden = !r;
+    $('sets').innerHTML = A().map((s, i) => { const t = title(s.days); return `<section class="set" aria-label="${t}"><h2><span>${t}</span>${s.days.length < 7 ? `<button class="ui-btn ui-btn--sm" data-copy="${i}" id="c${i}" aria-haspopup="dialog">Copy</button>` : ''}</h2><div class="days" role="group" aria-label="Days with these times">${DAYS.map((d, n) => `<button id="d${i}-${n}" data-day="${i}-${n}" aria-pressed="${s.days.includes(n)}" aria-label="${d}">${d[0]}</button>`).join('')}</div>` +
+      s.rows.map((x, k) => { let o = ''; for (let m = 0; m < 1440; m += 15) if (m === x.m || !s.rows.some((q) => q.m === m)) o += `<option value="${m}" ${m === x.m ? 'selected' : ''}>${clock(m)}</option>`; const at = `${i}-${k}`; return `<div class="row"><span class="from">From</span><span class="ui-select"><select id="m${at}" data-m="${at}" aria-label="Start time ${k + 1}">${o}</select></span><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-by="${at}|-0.5" aria-label="Cooler from ${clock(x.m)}">${ui.icon('minus', 'sm')}</button><input class="ui-input" id="t${at}" data-t="${at}" inputmode="decimal" value="${deg(x.t)}" aria-label="Temperature from ${clock(x.m)}"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-by="${at}|0.5" aria-label="Warmer from ${clock(x.m)}">${ui.icon('plus', 'sm')}</button></div><button class="ui-btn ui-btn--ghost ui-btn--icon" data-gone="${at}" aria-label="Remove ${clock(x.m)}" ${s.rows.length < 2 ? 'disabled' : ''}>${ui.icon('x', 'sm')}</button></div>`; }).join('') + `<button class="ui-btn ui-btn--sm" data-add="${i}" id="a${i}">Add a time</button></section>`; }).join('');
+    if (focus) $(focus)?.focus({ focusVisible: false });
+  }
+  const at = (key) => { const [i, k] = key.split('-').map(Number); return [A()[i], k, i]; }, warm = (t) => Math.min(26, Math.max(5, Math.round(t * 2) / 2));
+  $('sets').addEventListener('change', (e) => { const f = e.target; if (f.dataset.m) { const [s, k] = at(f.dataset.m), x = s.rows[k]; x.m = +f.value; s.rows.sort((a, b) => a.m - b.m); draw(`m${A().indexOf(s)}-${s.rows.indexOf(x)}`); } else if (f.dataset.t) { const [s, k] = at(f.dataset.t), n = parseFloat(f.value.replace(',', '.')); if (!Number.isNaN(n)) s.rows[k].t = warm(n); f.value = deg(s.rows[k].t); } });
+  $('sets').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const D = b.dataset;
+    if (D.by) { const [key, by] = D.by.split('|'), [s, k] = at(key); s.rows[k].t = warm(s.rows[k].t + +by); $(`t${key}`).value = deg(s.rows[k].t); ui.say(deg(s.rows[k].t)); }
+    else if (D.gone) { const was = keep(), [s, k, i] = at(D.gone), [x] = s.rows.splice(k, 1); draw(`a${i}`); undo(`${clock(x.m)} removed`, was); }
+    else if (D.add) { const s = A()[+D.add], l = s.rows.at(-1).m, m = l <= 1320 ? l + 60 : s.rows[0].m >= 60 ? s.rows[0].m - 60 : Array.from({ length: 96 }, (_, n) => n * 15).find((n) => !s.rows.some((x) => x.m === n)); const x = row(m, s.rows.at(-1).t); s.rows.push(x); draw(); $(`m${A().indexOf(s)}-${s.rows.indexOf(x)}`).focus(); }
+    else if (D.copy) openCopy(+D.copy, b);
+    else if (D.day) { const was = keep(), [s, d] = at(D.day), has = s.days.includes(d); if (has && s.days.length === 1) { ui.toast(`${DAYS[d]} already has its own times`); return; } A().forEach((q) => { q.days = q.days.filter((n) => n !== d); }); let home = s; if (has) { home = one([d], structuredClone(s.rows)); A().push(home); } else s.days.push(d); ROOMS[r] = A().filter((q) => q.days.length); draw(); $(`d${A().indexOf(home)}-${d}`).focus({ focusVisible: false }); undo(has ? `${DAYS[d]} has its own times now` : `${DAYS[d]} now follows ${title(home.days)}`, was); } });
+  const picked = () => [...$('to').querySelectorAll(':checked')].map((c) => +c.value), label = () => { const n = picked().length; $('docopy').textContent = n ? `Copy to ${n} ${n === 1 ? 'day' : 'days'}` : 'Choose a day'; $('docopy').disabled = !n; }; $('to').addEventListener('change', label);
+  function openCopy(i, by) { copying = i; const s = A()[i]; $('copyh').textContent = `Copy these times to`; $('to').innerHTML = DAYS.map((n, d) => s.days.includes(d) ? '' : `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${d}"><span>${n}</span></label>`).join(''); label(); ui.show($('copy'), by, { align: 'end' }); $('to').querySelector('input').focus({ focusVisible: false }); }
+  $('docopy').addEventListener('click', () => { const was = keep(), to = picked(), s = A()[copying]; A().forEach((q) => { if (q !== s) q.days = q.days.filter((d) => !to.includes(d)); }); s.days.push(...to); ROOMS[r] = A().filter((q) => q.days.length); ui.hide($('copy')); draw(); undo(`Copied to ${to.length} ${to.length === 1 ? 'day' : 'days'}`, was); });
+  $('room').addEventListener('change', () => { r = $('room').selectedIndex; draw(); }); draw();
+});
+</script>
+</body>
+</html>

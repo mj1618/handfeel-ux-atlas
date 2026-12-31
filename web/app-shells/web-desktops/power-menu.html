@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power menu</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* the desktop and its windows: the same in every option of this type */
+html, body { height: 100%; }
+body { margin: 0; display: flex; flex-direction: column; height: 100dvh; overflow: hidden; background: var(--surface); }
+.desk { position: relative; flex: 1; min-height: 0; overflow: hidden; background: color-mix(in oklab, var(--accent) 16%, var(--surface-2)); isolation: isolate; }
+.paper { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.paper .a { fill: color-mix(in oklab, var(--accent) 24%, var(--surface-2)); } .paper .b { fill: color-mix(in oklab, var(--accent) 34%, var(--surface-2)); }
+.win { position: absolute; display: flex; flex-direction: column; background: var(--surface-float); border: 1px solid var(--line-press); border-radius: var(--r-lg); box-shadow: var(--shadow); overflow: hidden; min-width: 0; }
+.win.is-max { inset: 0 !important; width: auto !important; height: auto !important; border-radius: 0; border-width: 0; }
+.win:focus { outline: none; }
+.win__bar { display: flex; align-items: center; gap: var(--sp-2); height: 40px; padding: 0 var(--sp-1) 0 var(--sp-3); flex: none; background: var(--surface-2); color: var(--text-muted); touch-action: none; user-select: none; cursor: default; }
+.win.is-front .win__bar { background: var(--surface-float); color: var(--text); border-bottom: 1px solid var(--line); }
+.win__bar b { flex: 1; min-width: 0; font-weight: var(--fw-medium); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.win__bar .ui-btn { width: 32px; height: 32px; min-height: 0; padding: 0; }
+.win__body { flex: 1; min-height: 0; overflow: auto; background: var(--surface-float); }
+.win__grip { position: absolute; right: 0; bottom: 0; width: 16px; height: 16px; cursor: nwse-resize; touch-action: none; }
+.app-i { display: inline-grid; place-items: center; width: var(--i, 20px); height: var(--i, 20px); border-radius: 22%; background: color-mix(in oklab, var(--t) 82%, var(--text)); color: var(--surface); flex: none; }
+.app-i svg { width: 62%; height: 62%; }
+.rows { list-style: none; margin: 0; padding: 0 var(--sp-4); }
+.rows li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; padding: var(--sp-2) 0; border-bottom: 1px solid var(--line); min-height: 48px; }
+.rows .ui-num { font-variant-numeric: tabular-nums; }
+.docs { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: var(--sp-3); padding: var(--sp-4); margin: 0; list-style: none; text-align: center; font-size: var(--fs-13); }
+.docs svg { width: 32px; height: 32px; display: block; margin: 0 auto var(--sp-1); color: var(--text-muted); } .docs li { overflow-wrap: anywhere; }
+.note { display: block; width: 100%; height: 100%; border: 0; padding: var(--sp-4); resize: none; font: inherit; line-height: 1.6; background: none; color: inherit; } .note:focus { outline: none; }
+.rep { padding: var(--sp-4); } .rep b { display: block; font-size: var(--fs-24); } .rep svg { width: 100%; height: 120px; margin-top: var(--sp-3); color: var(--primary); }
+.shot { position: relative; text-align: left; line-height: 1.45; overflow: hidden; background: var(--surface-float); border-radius: var(--r-md); border: 1px solid var(--line-press); flex: none; }
+.shot > div { position: absolute; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; }
+.shot .win__body { height: 100%; overflow: hidden; }
+@media (max-width: 700px) {
+  .win { inset: 0 !important; width: auto !important; height: auto !important; border-radius: 0; border-width: 0; }
+  .win__grip, .win [data-w=max] { display: none; } .win__bar { height: 48px; } .win__bar .ui-btn { width: 44px; height: 44px; }
+}
+
+.top { display: flex; align-items: center; gap: var(--sp-1); height: 40px; flex: none; padding: 0 var(--sp-2); background: var(--surface-float); border-bottom: 1px solid var(--line); position: relative; z-index: 60; }
+.top .ui-btn { height: 32px; min-height: 0; } .top .gap { flex: 1; }
+@media (max-width: 700px) { .top { height: 52px; } .top .ui-btn { height: 44px; } }
+
+.pm { width: 300px; max-width: calc(100vw - 16px); } .pm .ui-person { padding: var(--sp-1) 0 var(--sp-4); }
+.pw { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); } .pw button { height: 84px; display: grid; place-items: center; align-content: center; gap: var(--sp-2); border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface-float); color: inherit; font: inherit; font-weight: 500; cursor: pointer; } .pw button:hover { background: var(--wash-1); } .pw button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.work { list-style: none; margin: var(--sp-3) 0 0; padding: 0; } .work li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; min-height: 56px; border-top: 1px solid var(--line); }
+.count { font-size: 40px; font-weight: 600; line-height: 1; } .ring { display: flex; align-items: center; gap: var(--sp-4); }
+.cover { position: fixed; inset: 0; z-index: 200; display: grid; place-content: center; justify-items: center; gap: var(--sp-3); text-align: center; background: var(--surface); padding: var(--sp-4); } .cover[hidden] { display: none; } .cover .t { font-size: 64px; font-weight: 600; line-height: 1; } .cover p { margin: 0; } .cover.is-dark { background: var(--strong); color: var(--on-strong); }
+.spin { width: 28px; height: 28px; border-radius: 50%; border: 3px solid var(--line-press); border-top-color: var(--text); animation: sp 900ms linear infinite; } @keyframes sp { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) { .spin { animation-duration: 4s; } }
+#ask .ui-dialog__foot { flex-wrap: wrap; }
+
+</style>
+</head>
+<body>
+<div class="top"><b style="padding-left:var(--sp-2)">Harrow Street Supplies</b><span class="gap"></span><span class="ui-small ui-num">9:41 am</span><button class="ui-btn ui-btn--ghost ui-btn--icon" id="pwb" aria-label="Power" data-ui-tip="Power" data-ui-tip-side="bottom" data-ui-popover="pm" data-ui-align="end"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 3v7M6 5.300a6.500 6.500 0 1 0 8 0"/></svg></button></div><main class="desk" id="desk" aria-label="Desktop"><svg class="paper" viewBox="0 0 1200 700" preserveAspectRatio="none" aria-hidden="true"><path class="a" d="M0 470C220 380 380 560 640 470S1010 330 1200 420V700H0Z"/><path class="b" d="M0 590C260 520 470 650 720 580S1060 500 1200 550V700H0Z"/></svg></main>
+
+<div class="ui-popover pm" id="pm" popover aria-label="Power"><span class="ui-person"><span class="ui-avatar ui-avatar--3">DW</span><span class="ui-two"><span>Dana Whitlock</span><small>Signed in since 8:02 am</small></span></span>
+<div class="pw" id="pw"><button data-p="lock"><i data-ui-icon="lock"></i>Lock</button><button data-p="sleep"><i data-ui-icon="moon"></i>Sleep</button><button data-p="restart"><i data-ui-icon="refresh"></i>Restart</button><button data-p="off"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 3v7M6 5.300a6.500 6.500 0 1 0 8 0"/></svg>Shut down</button></div>
+<button class="ui-btn ui-btn--ghost ui-btn--block" style="margin-top:var(--sp-2)" data-p="out" id="outb"><i data-ui-icon="logout"></i>Log out</button></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="ask"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ask-t"></h2></div><div class="ui-dialog__body" id="ask-b"></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close id="stay" autofocus>Cancel</button><button class="ui-btn ui-btn--danger-quiet" id="lose" hidden></button><button class="ui-btn ui-btn--primary" id="yes"></button></div></dialog>
+<div class="cover" id="cover" hidden></div><script>
+const $ = id => document.getElementById(id), desk = $('desk'), phone = () => innerWidth <= 700;
+const L = rows => () => `<ul class="rows">${rows.map(([a, b, c]) => `<li><span class="ui-two"><span>${a}</span><small>${b}</small></span><span class="ui-num">${c || ''}</span></li>`).join('')}</ul>`;
+const APPS = {
+  files: ['Files', 'folder', 1, () => `<ul class="docs">${['Price list 2027.pdf', 'Staff roster.xlsx', 'Harbour Bakery quote.docx', 'Logo.png', 'Insurance 2026.pdf', 'Stocktake December.xlsx'].map(n => `<li>${ui.icon(/png/.test(n) ? 'image' : 'file')}${n}</li>`).join('')}</ul>`],
+  mail: ['Mail', 'mail', 2, L([['Bellbird Primary School', 'Can you deliver on Tuesday?', '9:12 am'], ['Joel Abara', 'Photos of the damaged box', '8:47 am'], ['Marlow Street Physiotherapy', 'Order 1084: one more please', 'Yesterday'], ['Pell Rowe Architects', 'Thanks for the quick quote', 'Yesterday']])],
+  orders: ['Orders', 'box', 3, L([['Harbour Bakery', '#1086, to pack', '$1,240.00'], ['Bellbird Primary School', '#1085, to pack', '$4,290.00'], ['Marlow Street Physiotherapy', '#1084, sent', '$940.00'], ['Okafor and Daughters', '#1083, sent', '$685.50'], ['Pell Rowe Architects', '#1082, sent', '$2,150.00']])],
+  invoices: ['Invoices', 'receipt', 4, L([['Bellbird Primary School', 'INV-0045, due 8 Jan', '$4,290.00'], ['Harbour Bakery', 'INV-0041, paid', '$1,180.00'], ['Okafor and Daughters', 'INV-0040, paid', '$310.00']])],
+  calendar: ['Calendar', 'calendar', 5, L([['Stocktake with Priya', 'Storeroom', '10:00 am'], ['Call Harbour Bakery', 'About the standing order', '11:30 am'], ['Courier pick-up', '6 boxes', '3:15 pm']])],
+  notes: ['Notes', 'edit', 6, w => `<textarea class="note" aria-label="${ui.escape(w.title)}">${ui.escape(w.text || '')}</textarea>`],
+  customers: ['Customers', 'users', 1, L([['Bellbird Primary School', 'Imogen Kerr', '14 orders'], ['Harbour Bakery', 'Joel Abara', '52 orders'], ['Okafor and Daughters', 'Ruth Okafor', '9 orders']])],
+  reports: ['Reports', 'chart', 3, () => `<div class="rep">Sales this week<b class="ui-num">$9,305.50</b><svg viewBox="0 0 280 120" preserveAspectRatio="none" aria-hidden="true">${[52, 70, 44, 96, 110, 38, 20].map((h, i) => `<rect x="${i * 40 + 6}" y="${120 - h}" width="28" height="${h}" fill="currentColor"/>`).join('')}</svg></div>`],
+  tasks: ['Tasks', 'list-check', 2, L([['Pack order 1086', 'Today'], ['Send the 2027 price list', 'Wednesday'], ['Order more tape', 'Friday']])],
+  products: ['Products', 'tag', 5, L([['Oak shelf, 90 cm', 'SH-090', '34 left'], ['Wall hook, brass', 'HK-012', '210 left'], ['Desk lamp', 'LP-004', '6 left']])],
+  suppliers: ['Suppliers', 'truck', 4, L([['Northside Timber', 'Pays in 30 days', '$2,400.00'], ['Brightline Lamps', 'Pays in 14 days', '$860.00']])],
+  settings: ['Settings', 'settings', 6, L([['Language', 'English (Australia)'], ['Time zone', 'Sydney'], ['Storage', '41 of 100 GB used']])]
+};
+const appIcon = (a, size) => `<span class="app-i" style="--t:var(--c${APPS[a][2]});${size ? `--i:${size}px` : ''}" aria-hidden="true">${ui.icon(APPS[a][1])}</span>`;
+const D = {
+  wins: [], n: 0,               // wins: the one used last comes first
+  tell() { D.paint(); document.dispatchEvent(new CustomEvent('desk')); },
+  shown: () => D.wins.filter(w => !w.min && !w.away), front: () => D.wins.find(w => !w.min && !w.away),
+  of: app => D.wins.filter(w => w.app === app),
+  open(app, o = {}) {
+    const id = 'w' + ++D.n, k = D.n % 6;
+    const w = Object.assign({ id, app, title: APPS[app][0], x: 60 + k * 46, y: 26 + k * 34, w: 440, h: 300 }, o);
+    const el = w.el = document.createElement('section'); el.className = 'win'; el.tabIndex = -1; el.setAttribute('aria-label', w.title);
+    el.innerHTML = `<div class="win__bar">${appIcon(app)}<b>${ui.escape(w.title)}</b><button class="ui-btn ui-btn--ghost" data-w="min" aria-label="Minimise ${ui.escape(w.title)}">${ui.icon('minus', 'sm')}</button><button class="ui-btn ui-btn--ghost" data-w="max" aria-label="Maximise ${ui.escape(w.title)}">${ui.icon('maximize', 'sm')}</button><button class="ui-btn ui-btn--ghost" data-w="close" aria-label="Close ${ui.escape(w.title)}">${ui.icon('x', 'sm')}</button></div><div class="win__body">${APPS[app][3](w)}</div><span class="win__grip"></span>`;
+    Object.assign(el.style, { left: w.x + 'px', top: w.y + 'px', width: w.w + 'px', height: w.h + 'px' });
+    el.addEventListener('pointerdown', () => { if (D.front() !== w) D.focus(w, false); }, true);
+    el.addEventListener('click', e => { const b = e.target.closest('[data-w]'); if (b) D[b.dataset.w](w); });
+    el.addEventListener('input', e => { if (e.target.matches('.note')) { w.text = e.target.value; if (!w.dirty) { w.dirty = true; D.tell(); } } });
+    const bar = el.querySelector('.win__bar'); bar.ondblclick = e => { if (!e.target.closest('button') && !phone()) D.max(w); };
+    D.pull(bar, w, (dx, dy, s) => { w.x = Math.max(80 - w.w, Math.min(desk.clientWidth - 80, s.x + dx)); w.y = Math.max(0, Math.min(desk.clientHeight - 40, s.y + dy)); el.style.left = w.x + 'px'; el.style.top = w.y + 'px'; });
+    D.pull(el.querySelector('.win__grip'), w, (dx, dy, s) => { w.w = Math.max(260, s.w + dx); w.h = Math.max(160, s.h + dy); el.style.width = w.w + 'px'; el.style.height = w.h + 'px'; });
+    desk.append(el); D.wins.unshift(w); if (!o.quiet) D.focus(w); else D.tell(); return w;
+  },
+  pull(grip, w, move) {
+    grip.addEventListener('pointerdown', e => {
+      if (e.target.closest('button') || e.button || phone() || w.big) return;
+      const s = { x: w.x, y: w.y, w: w.w, h: w.h }; grip.setPointerCapture(e.pointerId);
+      const go = m => move(m.clientX - e.clientX, m.clientY - e.clientY, s), end = () => { grip.removeEventListener('pointermove', go); };
+      grip.addEventListener('pointermove', go); grip.addEventListener('pointerup', end, { once: true }); grip.addEventListener('pointercancel', end, { once: true });
+    });
+  },
+  paint() { const f = D.front(); D.wins.forEach((w, i) => { w.el.style.zIndex = 50 - i; w.el.style.display = w.min || w.away ? 'none' : ''; w.el.classList.toggle('is-front', w === f); w.el.classList.toggle('is-max', !!w.big); }); },
+  focus(w, grab = true) { w.min = false; D.wins = [w, ...D.wins.filter(x => x !== w)]; D.tell(); if (grab) (w.el.querySelector('.note') || w.el).focus({ preventScroll: true }); },
+  min(w) { w.min = true; D.wins = [...D.wins.filter(x => x !== w), w]; D.tell(); const f = D.front(); if (f) f.el.focus({ preventScroll: true }); document.dispatchEvent(new CustomEvent('desk-min', { detail: w })); },
+  max(w) { w.big = !w.big; D.tell(); },
+  close(w, quiet) {
+    D.wins = D.wins.filter(x => x !== w); w.el.remove(); D.tell(); const f = D.front(); if (f && !quiet) f.el.focus({ preventScroll: true });
+    if (!quiet) ui.toast(`Closed ${w.title}`, { action: 'Undo', onAction: () => { desk.append(w.el); D.focus(w); } });
+  },
+  clear() { D.wins.forEach(w => w.el.remove()); D.wins = []; D.n = 0; D.tell(); },
+  // a small live picture of a window
+  shot(w, maxW, maxH) {
+    const W = phone() ? desk.clientWidth : w.w, H = (phone() ? 360 : w.h) - 40, k = Math.min(maxW / W, maxH / H), box = document.createElement('span'), copy = document.createElement('div');
+    const body = w.el.querySelector('.win__body').cloneNode(true); body.querySelectorAll('[id]').forEach(x => x.removeAttribute('id'));
+    const from = w.el.querySelector('.note'), to = body.querySelector('.note'); if (to) { const p = document.createElement('div'); p.className = 'note'; p.style.whiteSpace = 'pre-wrap'; p.textContent = from.value; to.replaceWith(p); }
+    copy.append(body); copy.inert = true; copy.style.cssText = `width:${W}px;height:${H}px;transform:scale(${k})`;
+    box.className = 'shot'; box.setAttribute('aria-hidden', 'true'); box.style.cssText = `display:block;width:${Math.round(W * k)}px;height:${Math.round(H * k)}px`; box.append(copy); return box;
+  }
+};
+const QUOTE = 'Quote for Bellbird Primary School\n\n24 oak shelves, 90 cm\n24 pairs of brackets\nDelivery on a Tuesday, before 8 am\n\nAsk Priya about the discount.';
+function usual() {
+  D.clear();
+  const wide = desk.clientWidth, s = Math.min(1, wide / 1240);
+  D.open('reports', { quiet: 1, x: 690 * s, y: 40, w: 400, h: 270 });
+  D.open('orders', { quiet: 1, x: 70 * s, y: 34, w: 470, h: 330 });
+  D.open('notes', { quiet: 1, x: 420 * s, y: 150, w: 430, h: 300, title: 'Quote for Bellbird', text: QUOTE });
+}
+const ask = $('ask'), cover = $('cover');
+const VERB = { restart: ['Restart', 'Restarting', 'restarts'], off: ['Shut down', 'Shutting down', 'shuts down'], out: ['Log out', 'Logging out', 'logs you out'] };
+let what = 'off', left = 60, tick = 0, backup = false;
+const open = () => D.wins.filter(w => w.dirty), busy = () => open().length + (backup ? 1 : 0);
+document.addEventListener('click', e => { const p = e.target.closest('[data-p]')?.dataset.p; if (!p) return; ui.hide($('pm')); if (p === 'lock' || p === 'sleep') away(p); else question(p); });
+function question(p) { what = p; left = 60; draw(); if (!ask.open) ui.open('ask', $('pwb')); clearInterval(tick); if (!busy()) tick = setInterval(count, 1000); $('stay').focus(); }
+function draw() {
+  const [go, , does] = VERB[what], n = busy();
+  $('ask-t').textContent = n ? open().length ? `${open().length} ${open().length > 1 ? 'documents are' : 'document is'} not saved` : 'A backup is still running' : `${go} now?`;
+  $('ask-b').innerHTML = n ? `<p style="margin:0">Nothing ${what === 'out' ? 'closes' : 'is switched off'} until you decide.</p><ul class="work">${open().map(w => `<li>${appIcon(w.app, 24)}<span class="ui-two"><span>${ui.escape(w.title)}</span><small>${w.note || 'Changed just now'}</small></span><button class="ui-btn ui-btn--sm" data-save="${w.id}">Save</button></li>`).join('')}${backup ? `<li>${ui.icon('cloud')}<span class="ui-two"><span>Backup</span><small>64%, about 4 minutes left</small></span><button class="ui-btn ui-btn--sm" id="bstop">Stop it</button></li>` : ''}</ul>`
+    : `<div class="ring"><span class="count ui-num" id="left">${left}</span><p style="margin:0">Everything is saved. The computer ${does} by itself in <span id="left2">${left}</span> seconds.</p></div>`;
+  $('yes').textContent = n && open().length ? backup ? 'Save all' : `Save all and ${go.toLowerCase()}` : go; $('yes').hidden = n > 0 && !open().length; $('lose').hidden = !n; $('lose').textContent = open().length ? `${go} without saving` : `${go} anyway`; $('yes').setAttribute('data-ok', '');
+}
+function count() { left--; if (left <= 0) return run(); $('left').textContent = left; $('left2').textContent = left; if (left === 30 || left === 10) ui.say(left + ' seconds left'); }
+$('ask-b').onclick = e => { const id = e.target.closest('[data-save]')?.dataset.save; if (id) { const w = D.wins.find(z => z.id === id); w.dirty = false; ui.say(w.title + ' saved'); } else if (e.target.closest('#bstop')) backup = false; else return; if (busy()) { draw(); ($('ask-b').querySelector('button') || $('stay')).focus(); } else { question(what); ui.settle($('ask').querySelector('.ui-dialog__foot')); } };
+$('yes').onclick = () => { open().forEach(w => w.dirty = false); if (backup) { draw(); $('stay').focus(); return; } run(); }; $('lose').onclick = () => run();
+ask.addEventListener('close', () => clearInterval(tick));
+function run() { clearInterval(tick); ui.close('ask'); backup = false; cover.className = 'cover'; cover.hidden = false; cover.innerHTML = `<span class="spin"></span><p role="status">${VERB[what][1]}</p>`; const p = what; setTimeout(() => { if (p === 'restart') return back(true); D.clear(); cover.className = 'cover is-dark'; cover.innerHTML = `<p style="font-size:var(--fs-20)">${p === 'off' ? 'The computer is off' : 'You are logged out'}</p><button class="ui-btn ui-btn--lg">${p === 'off' ? 'Turn it on' : 'Log in as Dana'}</button>`; cover.querySelector('button').onclick = () => back(true); cover.querySelector('button').focus(); }, 1400); }
+function away(p) { cover.hidden = false; cover.className = 'cover' + (p === 'sleep' ? ' is-dark' : ''); cover.innerHTML = `<span class="t ui-num">9:41</span><p>Monday 28 December</p><p>${p === 'sleep' ? 'Asleep. Your windows stay open.' : 'Locked. Dana Whitlock'}</p><button class="ui-btn ui-btn--lg" style="margin-top:var(--sp-4)">${p === 'sleep' ? 'Wake up' : 'Unlock'}</button>`; cover.querySelector('button').onclick = () => back(false); cover.querySelector('button').focus(); }
+function back(fresh) { cover.hidden = true; if (fresh) { usual(); ui.toast('Your 3 windows are open again'); } $('pwb').focus(); }
+document.addEventListener('ui:state', () => { const s = ui.state; clearInterval(tick); if (ask.open) ui.close('ask'); cover.hidden = true; usual(); backup = s === 'open-work';
+  const w = D.of('notes')[0]; w.dirty = s !== 'countdown'; w.note = 'Changed 2 minutes ago'; if (s === 'open-work') { const m = D.open('mail', { quiet: 1, x: 200, y: 200, w: 420, h: 270, title: 'Reply to Bellbird Primary School' }); m.dirty = true; m.note = 'Draft, changed at 9:12 am'; }
+  if (s === 'default') setTimeout(() => ui.show($('pm'), $('pwb'), { align: 'end' }), 60); if (s === 'open-work' || s === 'countdown') requestAnimationFrame(() => question('off')); if (s === 'locked') away('lock'); });
+</script>
+</body>
+</html>

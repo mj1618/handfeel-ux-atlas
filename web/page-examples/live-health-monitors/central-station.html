@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Central monitoring station</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* the same in every option of this type */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-6); display: grid; gap: var(--sp-4); }
+.wrap > * { min-width: 0; }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); }
+.top > :first-child { flex: 1 1 220px; min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.foot { text-align: center; padding: 0 var(--sp-4) var(--sp-6); }
+.num { font-variant-numeric: tabular-nums; font-weight: var(--fw-strong); letter-spacing: -.03em; line-height: 1; }
+canvas { display: block; width: 100%; height: 100%; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-4); } }
+.band { fill: var(--surface-2); } .ln { fill: none; stroke: var(--text); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; } .ln.is-low, .now.is-low { stroke: var(--bad); } .ln.is-high, .now.is-high { stroke: var(--warn); } .ln.is-ahead { stroke-dasharray: 2 7; } .now { fill: var(--surface); stroke: var(--text); stroke-width: 3; } .gl text { font-size: 12px; fill: var(--text-muted); font-variant-numeric: tabular-nums; } .gl { display: block; width: 100%; }
+
+/* this option */
+.wrap { max-width: 1560px; }
+.beds { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: var(--sp-3); margin: 0; padding: 0; list-style: none; }
+.b { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; display: grid; grid-template-rows: 44px 60px auto; min-width: 0; position: relative; }
+.b.is-bad { border-color: var(--bad); box-shadow: 0 0 0 2px var(--bad); }
+.b .hd { display: flex; align-items: center; gap: var(--sp-2); padding: 0 var(--sp-2) 0 var(--sp-3); } .b.is-bad .hd { background: var(--bad); color: var(--surface); } .b.is-going .hd { background: color-mix(in oklab, var(--bad) 12%, var(--surface)); color: var(--text); }
+.name { appearance: none; border: 0; background: none; font: inherit; color: inherit; text-align: left; padding: 0; min-width: 0; flex: 1; min-height: 36px; cursor: pointer; } .name::after { content: ""; position: absolute; inset: 0; border-radius: var(--r-lg); } .name:focus-visible { outline: 0; } .name:focus-visible::after { outline: 2px solid var(--accent); outline-offset: -3px; } .b:not(.is-bad):hover { background: var(--wash-1); }
+.hd .ui-btn { position: relative; flex: none; }
+.w { overflow: hidden; padding: 0 var(--sp-3); color: var(--text-muted); min-width: 0; }
+.vals { display: grid; grid-template-columns: repeat(3, 1fr); padding: 0 var(--sp-3) var(--sp-3); margin: 0; } .vals div { min-width: 0; } .vals dt { font-size: var(--fs-12); color: var(--text-muted); } .vals dd { margin: 0; font-size: 28px; } .vals .is-bad dd { color: var(--bad); }
+.none { grid-row: 2 / 4; padding: var(--sp-3); margin: 0; color: var(--text-muted); }
+.big { display: grid; grid-template-columns: minmax(0, 1fr) 150px; align-items: center; border-bottom: 1px solid var(--line); height: 104px; gap: var(--sp-4); grid-template-rows: minmax(0, 1fr); } .big .w { height: 100%; padding: 0; } .big .num { font-size: 48px; } .big .is-bad { color: var(--bad); }
+@media (max-width: 640px) { #clock { display: none; } .beds { grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); } .b { grid-template-rows: 48px auto; } .b .w { display: none; } .vals dd { font-size: 24px; } .none { grid-row: 2; } .big { grid-template-columns: minmax(0, 1fr) 96px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><div><h1 class="h1" id="h" role="status"></h1></div><span class="ui-muted">Ward 3 East</span><span class="ui-num ui-muted" id="clock"></span></header>
+  <ul class="beds" id="beds"></ul>
+</main>
+<p class="quiet foot">Example data, not medical advice.</p>
+<dialog class="ui-dialog ui-dialog--lg ui-dialog--sheet" id="one"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="one-h"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="one-b"></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Back to all beds</button><button class="ui-btn ui-btn--primary" id="one-go">I am going</button></div></dialog>
+<script>
+/* shared by the options of this type */
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const pad = (n) => String(n).padStart(2, '0');
+/* The clock starts at 10:42 am and is given in minutes since midnight */
+const T0 = 10 * 60 + 42;
+const clock = (min, sec) => { const m = Math.floor(((min % 1440) + 1440) % 1440), h = Math.floor(m / 60); return `${h % 12 || 12}:${pad(m % 60)}${sec === undefined ? '' : ':' + pad(sec)} ${h < 12 ? 'am' : 'pm'}`; };
+const setText = (el, t) => { if (el && el.textContent !== t) el.textContent = t; };
+/* Waves: one value for every pixel, drawn again behind a gap that sweeps from left to right */
+const bump = (x, m, s) => Math.exp(-((x - m) ** 2) / (2 * s * s));
+const SHAPE = {
+  hr: (p) => .12 * bump(p, .16, .028) - .1 * bump(p, .272, .008) + bump(p, .3, .011) - .24 * bump(p, .33, .011) + .24 * bump(p, .56, .045),
+  spo2: (p) => .92 * bump(p, .24, .1) + .42 * bump(p, .5, .11) + .1 * bump(p, .75, .12),
+  resp: (p) => .5 - .46 * Math.cos(2 * Math.PI * Math.min(1, p * 1.12)),
+};
+const waves = [];
+function wave(canvas, kind, rate, speed) { /* rate(): beats or breaths a minute, 0 for no signal */
+  const w = { canvas, kind, rate, speed: speed || 120, x: 0, phase: Math.random(), buf: [], W: 0, H: 0, colour: '' };
+  const step = () => { const r = w.rate(); if (!r) return null; w.phase = (w.phase + r / 60 / w.speed) % 1; return SHAPE[kind](w.phase); };
+  w.size = () => {
+    const b = canvas.getBoundingClientRect(), W = Math.round(b.width), H = Math.round(b.height), d = Math.min(2, devicePixelRatio || 1);
+    if (!W || (W === w.W && H === w.H)) return;
+    w.W = W; w.H = H; canvas.width = W * d; canvas.height = H * d; canvas.getContext('2d').setTransform(d, 0, 0, d, 0, 0);
+    w.fill();
+  };
+  w.fill = () => { w.buf = []; w.x = Math.round(w.W * .72); for (let i = 0; i < w.W; i++) w.buf[(w.x + i) % w.W] = step(); w.draw(); };
+  w.move = (dt) => { let n = Math.min(60, dt * w.speed + (w.rest || 0)); w.rest = n % 1; for (n = Math.floor(n); n > 0; n--) { w.buf[w.x] = step(); w.x = (w.x + 1) % (w.W || 1); } w.draw(); };
+  w.draw = () => {
+    const c = canvas.getContext('2d'), top = 8, room = w.H - 16, y = (v) => top + room * (1 - (kind === 'hr' ? (v + .25) / 1.27 : v / 1.05));
+    c.clearRect(0, 0, w.W, w.H); c.strokeStyle = w.colour || (w.colour = getComputedStyle(canvas).color); c.lineWidth = 2; c.lineJoin = 'round';
+    let on = false; c.beginPath();
+    for (let i = 0; i < w.W; i++) { const gap = !still() && (i - w.x + w.W) % w.W < 16, v = w.buf[i]; if (gap || v === null || v === undefined) { on = false; continue; } if (on) c.lineTo(i, y(v)); else c.moveTo(i, y(v)); on = true; }
+    c.stroke();
+    if (w.buf.includes(null)) { c.setLineDash([3, 7]); c.beginPath(); on = false; for (let i = 0; i < w.W; i++) { if (w.buf[i] === null) { if (on) c.lineTo(i, w.H / 2); else c.moveTo(i, w.H / 2); on = true; } else on = false; } c.stroke(); c.setLineDash([]); }
+  };
+  waves.push(w); return w;
+}
+const still = () => !!(window.hf && hf.reducedMotion);
+const inks = () => waves.forEach((w) => { w.colour = ''; if (w.W) w.draw(); });
+if (window.hf) hf.on('theme', () => requestAnimationFrame(inks));
+let last = 0;
+function frame(t) { const dt = Math.min(.1, (t - last) / 1000); last = t; for (const w of waves) if (w.canvas.isConnected && w.canvas.offsetParent) { w.size(); if (w.W && !still() && !hf.paused) w.move(dt); } requestAnimationFrame(frame); }
+addEventListener('load', () => requestAnimationFrame(frame));
+
+/* this option */
+const NAMES = ['Aroha Ngata', 'Dilnoza Karimova', 'Peter Vandenberg', 'Walter Okonkwo-Hale', '', 'Imelda Fitzgerald-Santos', 'Margit Solheim', 'Tomasz Zielinski', 'Lucy Wu', 'Hassan El-Amin', 'Joan Prendergast', 'Ravi Subramaniam'];
+const LIM = { hr: [50, 110, 'Heart rate'], spo2: [92, 100, 'Oxygen'], resp: [8, 24, 'Breaths'] }; let beds, sec = 0, open = null, small = matchMedia('(max-width: 640px)');
+const wrong = (b) => b.name && !b.off ? Object.keys(LIM).find((k) => b.v[k] < LIM[k][0] || b.v[k] > LIM[k][1]) : undefined;
+const why = (b) => { const k = wrong(b), low = b.v[k] < LIM[k][0]; return `${LIM[k][2]} ${b.v[k]}, ${low ? 'under ' + LIM[k][0] : 'over ' + LIM[k][1]}`; };
+function start(s) {
+  sec = 0; beds = NAMES.map((name, i) => ({ n: i + 1, name, base: { hr: 61 + (i * 11) % 31, spo2: 95 + i % 4, resp: 13 + (i * 5) % 7 }, going: 0 }));
+  if (s !== 'quiet') beds[6].base = { hr: 106, spo2: 86, resp: 23 }; if (s === 'two-alarms') beds[1].base.hr = 128; if (s === 'somebody-going') beds[6].going = 1; if (s === 'bed-offline') { beds[6].base = { hr: 78, spo2: 96, resp: 15 }; beds[8].off = true; }
+  beds.forEach((b) => b.v = { ...b.base });
+  waves.length = 0; $('beds').innerHTML = beds.map((b) => `<li class="b" data-n="${b.n}"><div class="hd"><button class="name"><span class="ui-truncate" style="display:block"></span></button><button class="ui-btn ui-btn--sm go" hidden>I am going</button></div>${b.name && !b.off ? `<div class="w"><canvas aria-hidden="true"></canvas></div><dl class="vals">${['hr', 'spo2', 'resp'].map((k) => `<div data-k="${k}"><dt>${k === 'hr' ? 'Heart' : LIM[k][2]}</dt><dd class="num"></dd></div>`).join('')}</dl>` : `<p class="none">${b.off ? 'No connection since 10:39 am. The monitor at the bed still works.' : 'Empty bed'}</p>`}</li>`).join('');
+  beds.forEach((b) => { const el = li(b), c = el.querySelector('canvas'); if (c) wave(c, 'hr', () => b.v.hr, 60); el.querySelector('.name').disabled = !b.name; el.querySelector('.name').onclick = () => show(b); el.querySelector('.go').onclick = () => go(b); }); draw();
+}
+const li = (b) => $('beds').querySelector(`[data-n="${b.n}"]`);
+function draw() {
+  setText($('clock'), clock(T0 + sec / 60)); const need = beds.filter((b) => wrong(b) && !b.going), going = beds.filter((b) => wrong(b) && b.going), off = beds.filter((b) => b.off);
+  setText($('h'), need.length ? `Bed ${need.map((b) => b.n).join(' and bed ')} need${need.length > 1 ? '' : 's'} somebody now` : going.length ? `You are going to bed ${going.map((b) => b.n).join(' and ')}` : off.length ? `Bed ${off[0].n} is not connected` : 'All beds within their limits');
+  beds.forEach((b) => { const el = li(b), w = wrong(b); el.classList.toggle('is-bad', !!w); el.classList.toggle('is-going', !!w && !!b.going); setText(el.querySelector('.name span'), w ? `${b.n}  ${why(b)}` : `${b.n}  ${b.name || 'Free'}`); el.querySelector('.name').setAttribute('aria-label', `Bed ${b.n}, ${b.name || 'free'}${w ? ', ' + why(b) : ''}`); const g = el.querySelector('.go'); g.hidden = !w || !!b.going; g.setAttribute('aria-label', `I am going to bed ${b.n}`);
+    el.querySelectorAll('[data-k]').forEach((d) => { const k = d.dataset.k; d.classList.toggle('is-bad', k === w); setText(d.querySelector('dd'), String(b.v[k])); }); });
+  if (open) { const w = wrong(open); document.querySelectorAll('#one-b [data-k]').forEach((d) => { setText(d, String(open.v[d.dataset.k])); d.classList.toggle('is-bad', d.dataset.k === w); }); $('one-go').hidden = !w || !!open.going; }
+  sort();
+}
+/* On a phone the beds that need somebody come first; on a wide screen every bed keeps its place */
+let sorted = ''; function sort() { const want = [...beds].sort((a, b) => small.matches ? (!!wrong(b)) - (!!wrong(a)) || a.n - b.n : a.n - b.n), key = want.map((b) => b.n).join(); if (key === sorted) return; sorted = key; const f = document.activeElement; want.forEach((b) => $('beds').append(li(b))); if (f && f !== document.activeElement && f.isConnected) f.focus({ preventScroll: true }); }
+small.onchange = () => draw();
+function go(b) { b.going = 1; draw(); ui.close('one'); li(b).querySelector('.name').focus({ preventScroll: true }); ui.toast(`Everybody sees that you are going to bed ${b.n}`, { action: 'Undo', onAction() { b.going = 0; draw(); } }); }
+function show(b) { open = b; $('one-h').textContent = `Bed ${b.n}, ${b.name}`; $('one-b').innerHTML = b.off ? '<p>No connection since 10:39 am. Look at the monitor at the bed, and check its network cable.</p>' : Object.keys(LIM).map((k) => `<div class="big"><div class="w"><canvas data-w="${k}" aria-hidden="true"></canvas></div><div><div class="quiet">${LIM[k][2]}</div><span class="num" data-k="${k}"></span></div></div>`).join(''); $('one-b').querySelectorAll('canvas').forEach((c) => wave(c, c.dataset.w, () => c.dataset.w === 'resp' ? b.v.resp : b.v.hr, c.dataset.w === 'resp' ? 50 : 110)); draw(); ui.open('one', li(b).querySelector('.name')); }
+$('one').addEventListener('close', () => { open = null; for (let i = waves.length - 1; i >= 0; i--) if ($('one').contains(waves[i].canvas)) waves.splice(i, 1); });
+$('one-go').onclick = () => go(open);
+setInterval(() => { if (hf.paused) return; sec++; if (sec % 2 === 0) { beds.forEach((b) => { if (!b.name || b.off) return; if (b.going && sec % 6 === 0 && b.base.spo2 < 95 && ++b.going > 3) { b.base.spo2++; if (b.base.hr > 84) b.base.hr -= 3; } for (const k in LIM) b.v[k] = Math.min(k === 'spo2' ? 100 : 999, Math.round(b.base[k] + (Math.random() - .5) * (k === 'spo2' ? .9 : 3))); if (!wrong(b)) b.going = 0; }); draw(); } }, 1000);
+document.addEventListener('ui:state', () => { if (document.readyState === 'complete') start(ui.state); }); start(ui.state);
+</script>
+</body>
+</html>

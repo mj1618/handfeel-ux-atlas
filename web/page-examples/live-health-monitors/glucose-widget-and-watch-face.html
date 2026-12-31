@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glucose widget and watch face</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* the same in every option of this type */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-6); display: grid; gap: var(--sp-4); }
+.wrap > * { min-width: 0; }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); }
+.top > :first-child { flex: 1 1 220px; min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.foot { text-align: center; padding: 0 var(--sp-4) var(--sp-6); }
+.num { font-variant-numeric: tabular-nums; font-weight: var(--fw-strong); letter-spacing: -.03em; line-height: 1; }
+canvas { display: block; width: 100%; height: 100%; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-4); } }
+.band { fill: var(--surface-2); } .ln { fill: none; stroke: var(--text); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; } .ln.is-low, .now.is-low { stroke: var(--bad); } .ln.is-high, .now.is-high { stroke: var(--warn); } .ln.is-ahead { stroke-dasharray: 2 7; } .now { fill: var(--surface); stroke: var(--text); stroke-width: 3; } .gl text { font-size: 12px; fill: var(--text-muted); font-variant-numeric: tabular-nums; } .gl { display: block; width: 100%; }
+
+/* this option */
+.wrap { max-width: 1040px; gap: var(--sp-6); padding-top: var(--sp-8); }
+.set { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: var(--sp-10) var(--sp-12); align-items: start; justify-items: center; }
+.col { display: grid; gap: var(--sp-6); width: 100%; } figure { margin: 0; display: grid; gap: var(--sp-2); justify-items: center; min-width: 0; } figcaption { color: var(--text-muted); font-size: var(--fs-13); }
+.g { appearance: none; border: 0; font: inherit; color: inherit; cursor: pointer; text-align: left; } .g:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.watch { width: 268px; height: 324px; border-radius: 68px; background: var(--strong); color: var(--on-strong); border: 10px solid var(--line-press); padding: 26px 24px; box-sizing: border-box; display: grid; grid-template-rows: auto auto minmax(0, 1fr); gap: var(--sp-2); justify-items: center; }
+.watch .tm { font-size: 34px; font-weight: var(--fw-strong); letter-spacing: -.02em; line-height: 1.1; } .watch .big { display: flex; align-items: center; gap: var(--sp-2); } .watch .num { font-size: 72px; } .watch .gl { height: 74px; align-self: end; } .watch .ln { stroke: var(--on-strong); } .watch .band { fill: color-mix(in oklab, var(--on-strong) 18%, var(--strong)); } .watch .now { fill: var(--strong); stroke: var(--on-strong); } .watch .ago { font-size: var(--fs-14); }
+.home { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: var(--sp-5); width: 100%; } .home figure { align-content: start; }
+.card { width: 100%; height: 170px; box-sizing: border-box; border-radius: 26px; background: var(--surface); border: 1px solid var(--line-press); box-shadow: var(--shadow); padding: var(--sp-4); display: grid; }
+.sm { grid-template-rows: auto 1fr auto; } .sm .num { font-size: 58px; } .val { display: flex; align-items: center; gap: var(--sp-2); } .st { font-weight: var(--fw-medium); }
+.wide { grid-template-columns: 116px minmax(0, 1fr); gap: var(--sp-4); } .wide > span:first-child { display: grid; align-content: space-between; } .wide .num { font-size: 44px; } .wide .gl { height: 136px; }
+.lock { width: 100%; box-sizing: border-box; border-radius: 26px; background: var(--strong); color: var(--on-strong); padding: var(--sp-4) var(--sp-5); display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); min-height: 76px; } .lock .tm { font-size: 32px; font-weight: var(--fw-strong); letter-spacing: -.02em; white-space: nowrap; } .lock .val { font-size: var(--fs-14); text-align: right; flex-wrap: wrap; justify-content: flex-end; } .lock .num { font-size: 32px; }
+.is-low .card, .is-low .lk { background: var(--bad); color: var(--surface); border-color: var(--bad); } .is-low .card .quiet { color: inherit; } .is-low .card .ln, .is-low .card .now { stroke: var(--surface); } .is-low .card .now { fill: var(--bad); } .is-low .card .band { fill: color-mix(in oklab, var(--surface) 22%, var(--bad)); }
+.is-low .watch .big { background: var(--bad); color: var(--surface); border-radius: 20px; padding: 2px 12px; } .watch .ln.is-low, .watch .now.is-low { stroke: var(--on-strong); }
+.lk { border-radius: 14px; padding: 4px 10px; }
+@media (max-width: 860px) { .set { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .col { order: -1; } }
+@media (max-width: 640px) { .wrap { padding-top: var(--sp-4); } .home { grid-template-columns: minmax(0, 1fr); } .home figure:first-child .card { width: 170px; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="w">
+  <h1 class="ui-sr">Glucose on the home screen, lock screen and watch</h1>
+  <div class="set">
+    <figure><button class="g watch" data-open aria-describedby="c1"><span class="tm" data-time></span><span class="big"><span class="num" data-n></span><span data-a></span></span><svg class="gl" data-g="180" aria-hidden="true"></svg></button><figcaption id="c1">Watch face</figcaption></figure>
+    <div class="col">
+      <div class="home">
+        <figure><button class="g card sm" data-open aria-describedby="c2"><span class="st" data-word></span><span class="val"><span class="num" data-n></span><span data-a></span></span><span class="quiet" data-age></span></button><figcaption id="c2">Small widget</figcaption></figure>
+        <figure><button class="g card wide" data-open aria-describedby="c3"><span><span class="st" data-word></span><span class="val"><span class="num" data-n></span><span data-a></span></span><span class="quiet" data-age></span></span><svg class="gl" data-g="180" aria-hidden="true"></svg></button><figcaption id="c3">Wide widget with 3 hours</figcaption></figure>
+      </div>
+      <figure><button class="g lock" data-open aria-describedby="c4"><span class="tm" data-time></span><span class="val lk" id="lock"></span></button><figcaption id="c4">Lock screen</figcaption></figure>
+      <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="hide" checked><span class="ui-choice__text"><span>Show the number on the lock screen</span><span class="ui-small ui-muted">Off: others see only that there is a reading. A low always shows.</span></span></label>
+    </div>
+  </div>
+</main>
+<p class="quiet foot">Example data, not medical advice. Time runs faster in this demo.</p>
+<dialog class="ui-dialog ui-dialog--sheet" id="app"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="app-h"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><svg class="gl" id="app-g" style="height:220px" role="img" aria-label="Glucose over the last 6 hours"></svg><p class="quiet" id="app-p"></p></div></dialog>
+<script>
+/* shared by the options of this type */
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const pad = (n) => String(n).padStart(2, '0');
+/* The clock starts at 10:42 am and is given in minutes since midnight */
+const T0 = 10 * 60 + 42;
+const clock = (min, sec) => { const m = Math.floor(((min % 1440) + 1440) % 1440), h = Math.floor(m / 60); return `${h % 12 || 12}:${pad(m % 60)}${sec === undefined ? '' : ':' + pad(sec)} ${h < 12 ? 'am' : 'pm'}`; };
+const setText = (el, t) => { if (el && el.textContent !== t) el.textContent = t; };
+/* Glucose: a reading every 5 minutes. at(minutes ago) gives mmol/L. Arrows: under 0.06 mmol/L a minute is steady, over 0.1 is quickly */
+const LOW = 4, HIGH = 10, hump = (x, m, s) => Math.exp(-((x - m) ** 2) / (2 * s * s));
+const day = (ago) => 6.3 + 3.1 * hump(ago, 150, 34) + 4.9 * hump(ago, 850, 50) + 3.2 * hump(ago, 1190, 55) - 1.7 * hump(ago, 470, 70) + .25 * Math.sin(ago / 23) + .12 * Math.sin(ago / 7);
+/* the last hour bends towards the reading of this state, with its own slope a minute */
+const series = (now, slope, upTo = 1440) => { const out = []; for (let ago = upTo; ago >= 0; ago -= 5) { const u = Math.max(0, 1 - ago / 100), k = u * u * (3 - 2 * u), line = now - slope * ago * (1 - ago / 260); out.push({ ago, v: Math.round((day(ago) * (1 - k) + line * k) * 10) / 10 }); } return out; };
+const words = (s) => Math.abs(s) < .06 ? 'Steady' : (s > 0 ? 'Rising' : 'Falling') + (Math.abs(s) > .1 ? ' quickly' : '');
+const angle = (s) => Math.abs(s) < .06 ? 0 : (s > 0 ? -1 : 1) * (Math.abs(s) > .1 ? 90 : 45);
+const arrow = (s, size = 24) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate(${angle(s)}deg);flex:none"><path d="M3 12h17M12.500 4.500 20 12l-7.500 7.500" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+let unit = 'mmol/L'; const show = (v) => unit === 'mmol/L' ? v.toFixed(1) : String(Math.round(v * 18));
+const kind = (v) => v < LOW ? 'low' : v > HIGH ? 'high' : '';
+/* Line chart: target band, line, times below. o: { minutes, ahead: [values, 5 minutes apart], w, h, axis } */
+function glucoseChart(svg, list, o) {
+  const w = o.w, h = o.h, ax = o.axis === false ? 0 : 1, L = ax * 30, B = ax * 22, R = ax ? 10 : 6, top = 6, lo = 2, hi = Math.max(12, ...list.map((p) => p.v + 1)), ahead = o.ahead || [], span = o.minutes + (o.ahead ? 30 : 0), x = (ago) => L + (w - L - R) * (o.minutes - ago) / span, y = (v) => top + (h - top - B) * (1 - (v - lo) / (hi - lo)), pts = list.filter((p) => p.ago <= o.minutes);
+  const d = (a) => a.map((p, i) => (i ? 'L' : 'M') + x(p.ago).toFixed(1) + ' ' + y(p.v).toFixed(1)).join('');
+  let s = `<rect class="band" x="${L}" y="${y(HIGH)}" width="${w - L - R}" height="${y(LOW) - y(HIGH)}"/>`;
+  if (ax) { s += [LOW, HIGH].map((v) => `<text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${unit === 'mmol/L' ? v : v * 18}</text>`).join(''); const every = o.minutes / (w < 420 ? 3 : 4); for (let a = o.minutes; a >= 0; a -= every) s += `<text x="${x(a)}" y="${h - 4}" text-anchor="${a === o.minutes ? 'start' : a === 0 && !o.ahead ? 'end' : 'middle'}">${a === 0 ? 'Now' : clock(T0 + (o.shift || 0) - a).replace(':00', '')}</text>`; }
+  s += `<path class="ln" d="${d(pts)}"/>`;
+  /* out of the target the line changes colour */
+  for (const k of ['low', 'high']) { let run = []; const flush = () => { if (run.length > 1) s += `<path class="ln is-${k}" d="${d(run)}"/>`; run = []; }; for (const p of pts) kind(p.v) === k ? run.push(p) : flush(); flush(); }
+  const end = pts[pts.length - 1]; if (ahead.length && end) s += `<path class="ln is-ahead" d="${d([end, ...ahead.map((v, i) => ({ ago: -(i + 1) * 5, v }))])}"/>`;
+  if (end && !o.old) s += `<circle class="now is-${kind(end.v)}" cx="${x(end.ago)}" cy="${y(end.v)}" r="${ax ? 5 : 4}"/>`;
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`); svg.innerHTML = s; return { x, y, pts, ago: (px) => o.minutes - (px - L) / (w - L - R) * span };
+}
+
+/* this option */
+const all = (s, f) => document.querySelectorAll(s).forEach(f); let list, slope, age, shift, scene;
+function start(s) { scene = s; const [v, m, a] = { low: [3.6, -.07, 1], 'old-reading': [6.8, .02, 22] }[s] || [7.4, .08, 2]; slope = m; age = a; shift = 0; $('hide').checked = s !== 'hidden-on-lock-screen'; list = series(v, m, 360).map((p) => ({ ...p, ago: p.ago + a })); draw(); }
+function draw() {
+  const p = list[list.length - 1], old = age > 10, k = old ? '' : kind(p.v), n = old ? '--' : show(p.v), word = old ? 'No signal' : k === 'low' ? 'Low' : k === 'high' ? 'High' : words(slope), ago = old ? `${show(p.v)} at ${clock(T0 + shift - age)}` : age < 1 ? 'Just now' : `${age} min ago`;
+  $('w').classList.toggle('is-low', k === 'low'); all('[data-time]', (e) => setText(e, clock(T0 + shift).replace(/ .m/, ''))); all('[data-n]', (e) => setText(e, n)); all('[data-word]', (e) => setText(e, word)); all('[data-age]', (e) => setText(e, ago));
+  all('[data-a]', (e) => e.innerHTML = old ? '' : arrow(slope, e.closest('.watch') ? 40 : 30)); all('[data-g]', (e) => { const r = e.getBoundingClientRect(); if (r.width) glucoseChart(e, list, { minutes: 180, w: Math.round(r.width), h: Math.round(r.height), axis: false, old }); });
+  const seen = $('hide').checked || k === 'low', t = seen ? `<span>${old ? 'No signal' : k === 'low' ? 'Low' : 'Glucose'}</span><span class="num">${n}</span>${old ? '' : arrow(slope, 26)}` : '<span>Glucose: open to see</span>'; if ($('lock').innerHTML !== t) $('lock').innerHTML = t;
+  all('[data-open]', (b) => b.setAttribute('aria-label', b.classList.contains('lock') && !seen ? 'Glucose, open to see' : old ? `Glucose, no signal, last ${ago}` : `Glucose ${n}, ${words(slope).toLowerCase()}, ${ago}`)); if ($('app').open) app();
+}
+function app() { const p = list[list.length - 1], old = age > 10; setText($('app-h'), old ? `No signal. ${show(p.v)} at ${clock(T0 + shift - age)}` : `${show(p.v)} mmol/L, ${words(slope).toLowerCase()}`); setText($('app-p'), `Target ${show(LOW)} to ${show(HIGH)}. A press on any widget opens the app here.`); glucoseChart($('app-g'), list, { minutes: 360, w: Math.max(260, $('app-g').clientWidth), h: 220, shift, old }); }
+all('[data-open]', (b) => b.onclick = () => { ui.open('app', b); app(); }); $('hide').onchange = draw;
+setInterval(() => { if (hf.paused) return; age++; shift++; list.forEach((p) => p.ago++); if (scene !== 'old-reading' && age >= 5) { slope = scene === 'low' ? Math.min(.09, slope + .05) : slope * .7; list.push({ ago: 0, v: Math.round((list[list.length - 1].v + slope * 5) * 10) / 10 }); age = 0; } draw(); }, 10000);
+new ResizeObserver(draw).observe($('w')); document.addEventListener('ui:state', () => start(ui.state)); start(ui.state);
+</script>
+</body>
+</html>

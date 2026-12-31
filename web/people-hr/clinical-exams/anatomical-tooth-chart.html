@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anatomical tooth chart</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .wrap { margin: 0 auto; padding: 32px 32px 40px; }
+  .who { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin-bottom: 20px; } .who h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; } .who p { margin: 0; color: var(--text-muted); }
+  .end { margin: 24px 0 0; font-size: var(--fs-13); color: var(--text-muted); }
+  @media (max-width: 640px) { .wrap { padding: 20px 16px 32px; } }
+
+  .halves { display: none; }
+  @media (max-width: 700px) { .halves { display: inline-flex; width: 100%; margin-bottom: 12px; } .halves > button { flex: 1; height: 40px !important; } [data-half="r"] .is-left, [data-half="l"] .is-right { display: none !important; } }
+
+  .wrap { max-width: 1160px; } .who { margin-bottom: 12px; }
+  .jaw { display: flex; } .half { flex: 1 1 0; display: flex; min-width: 0; } .half.is-left { margin-left: 6px; padding-left: 6px; border-left: 1px solid var(--line); }
+  .t { position: relative; flex: var(--w) 1 0; min-width: 0; display: grid; justify-items: center; padding: 4px 0; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; cursor: pointer; } .t:hover { background: var(--wash-1); } .t[aria-pressed="true"] { background: var(--wash-accent); box-shadow: inset 0 0 0 2px var(--accent); }
+  .t svg { display: block; width: 100%; height: auto; } .t b { font-size: var(--fs-13); line-height: 20px; font-variant-numeric: tabular-nums; font-weight: var(--fw-medium); } .jaws { display: grid; gap: 8px; }
+  .enamel { fill: var(--surface); stroke: var(--line-field); stroke-width: 1.2; } .root { fill: var(--surface-2); stroke: var(--line-field); stroke-width: 1.2; } .groove { fill: none; stroke: var(--line-press); stroke-width: 1; }
+  .has { fill: var(--text-muted); } .plan { fill: var(--accent); } .bad { fill: var(--bad); } .ln-has { stroke: var(--text-muted); } .ln-plan { stroke: var(--accent); } .ghost * { fill: none !important; stroke: var(--line-press) !important; stroke-dasharray: 3 3; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 12px 0 0; padding: 0; list-style: none; font-size: var(--fs-13); color: var(--text-muted); } .legend li { display: inline-flex; align-items: center; gap: 8px; } .legend i { width: 12px; height: 12px; border-radius: 3px; }
+  .under { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 48px; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--line); } .under h2 { margin: 0 0 12px; font-size: var(--fs-20); line-height: 28px; } .under h2 small { font-size: var(--fs-14); font-weight: var(--fw-regular); color: var(--text-muted); }
+  .do { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 20px; align-items: start; } .pick { width: 116px; height: 116px; display: block; } .pick path { fill: var(--surface); stroke: var(--line-press); stroke-width: 1; cursor: pointer; } .pick path:hover { fill: var(--wash-2); } .pick path[aria-pressed="true"] { fill: var(--primary); } .pick path:focus-visible { outline: none; stroke: var(--accent); stroke-width: 3; } .pick text { pointer-events: none; text-anchor: middle; dominant-baseline: central; font-size: 15px; font-weight: 600; fill: var(--text); } .pick path[aria-pressed="true"] + text { fill: var(--on-primary); }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; } .when { margin-bottom: 12px; } .msg { margin: 10px 0 0; min-height: 20px; }
+  .none { color: var(--text-muted); margin: 0; } .log { margin: 0; padding: 0; list-style: none; } .log li { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto auto; gap: 8px; align-items: center; min-height: 40px; border-bottom: 1px solid var(--line); } .log b { font-variant-numeric: tabular-nums; }
+  @media (max-width: 860px) { .under { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
+  @media (max-width: 700px) { .half.is-left { margin: 0; padding: 0; border: 0; } .btns .ui-btn { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="who"><h1>Tooth chart</h1><p>Daniel Okoro, 41</p></header>
+  <span class="ui-segment halves" role="group" aria-label="Side of the mouth" id="halves"><button type="button" data-value="r" aria-pressed="true">Patient’s right</button><button type="button" data-value="l" aria-pressed="false">Patient’s left</button></span>
+  <div class="jaws" id="jaws" data-half="r" role="group" aria-label="Teeth. Arrow keys move from tooth to tooth"></div>
+  <ul class="legend"><li><i style="background:var(--bad)"></i>Decay</li><li><i style="background:var(--accent)"></i>Planned</li><li><i style="background:var(--text-muted)"></i>Done before</li></ul>
+  <div class="under"><section id="tool" aria-live="polite"></section><section><h2>Recorded</h2><ul class="log" id="log"></ul></section></div>
+  <p class="end">Example data, not medical advice.</p>
+</main>
+<script>
+  /* World (FDI) numbers as the dentist sees the mouth: the patient's right is on the left. */
+  const UP = [18, 17, 16, 15, 14, 13, 12, 11, 21, 22, 23, 24, 25, 26, 27, 28], LOW = [48, 47, 46, 45, 44, 43, 42, 41, 31, 32, 33, 34, 35, 36, 37, 38], ALLT = [...UP, ...LOW];
+  const quad = (t) => Math.floor(t / 10), pos = (t) => t % 10, upper = (t) => [1, 2, 5, 6].includes(quad(t)), right = (t) => [1, 4, 5, 8].includes(quad(t)), front = (t) => pos(t) < 4, child = (t) => quad(t) > 4;
+  const kind = (t) => (pos(t) < 3 ? 'incisor' : pos(t) === 3 ? 'canine' : child(t) || pos(t) > 5 ? 'molar' : 'premolar');
+  const title = (t) => `${upper(t) ? 'Upper' : 'Lower'} ${right(t) ? 'right' : 'left'} ${child(t) ? 'baby ' : ''}${[, 'central incisor', 'lateral incisor', 'canine', ...(child(t) ? ['first molar', 'second molar'] : ['first premolar', 'second premolar', 'first molar', 'second molar', 'wisdom tooth'])][pos(t)]}`;
+  /* The five surfaces. M and D are the sides towards and away from the middle of the mouth. */
+  const FACE = { M: 'side to the middle', O: 'chewing surface', D: 'side to the back', B: 'cheek side', L: 'tongue side' }, faceName = (t, f) => (f === 'O' && front(t) ? 'biting edge' : f === 'B' && front(t) ? 'lip side' : f === 'L' && upper(t) ? 'palate side' : FACE[f]);
+  const letter = (t, f) => (f === 'O' && front(t) ? 'I' : f === 'L' && upper(t) ? 'P' : f), order = (t, set) => ['M', 'O', 'D', 'B', 'L'].filter((f) => set.has(f)).map((f) => letter(t, f)).join('');
+  /** Which surface lies where in a drawn square: top, right, bottom, left, middle. */
+  const place = (t) => ({ top: upper(t) ? 'B' : 'L', bottom: upper(t) ? 'L' : 'B', left: right(t) ? 'D' : 'M', right: right(t) ? 'M' : 'D', mid: 'O' });
+
+  const el = (x) => document.getElementById(x), S = ui.state, W = { molar: 46, premolar: 34, canine: 33, incisor: 32 };
+  /* tooth -> finding -> { when: 'has' | 'plan', faces } */
+  const mouth = {}, note = (t, what, when, faces = '') => { (mouth[t] ??= {})[what] = { when, faces: new Set(faces) }; };
+  if (S !== 'empty') { note(16, 'Decay', 'plan', 'MO'); note(26, 'Filling', 'has', 'OD'); note(36, 'Crown', 'has'); note(36, 'Root canal', 'has'); note(46, 'Implant', 'plan'); note(46, 'Missing', 'has'); note(48, 'Missing', 'has'); note(11, 'Filling', 'plan', 'D'); }
+  let picked = S === 'empty' ? [] : S === 'several-teeth' ? [14, 15, 16] : [16], faces = new Set(), when = 'plan', last = picked[0] || 18;
+
+  /** One tooth from the side, roots up; lower teeth are turned over. */
+  function sideView(t) {
+    const w = W[kind(t)], k = kind(t), m = mouth[t] || {}, X = (f) => (f * w).toFixed(1), gone = m.Missing && !m.Implant, c = m.Crown;
+    const finger = (a, b, tip, y) => `M${X(a)} 62C${X(a)} 40 ${X(tip - .06)} ${y + 16} ${X(tip)} ${y}C${X(tip + .08)} ${y + 16} ${X(b)} 40 ${X(b)} 62Z`;
+    const roots = { incisor: [[.3, .7, .5, 8]], canine: [[.28, .72, .5, 0]], premolar: upper(t) && pos(t) === 4 ? [[.24, .5, .32, 10], [.5, .76, .68, 10]] : [[.28, .72, .5, 6]], molar: upper(t) ? [[.16, .42, .16, 12], [.36, .64, .5, 6], [.58, .84, .84, 12]] : [[.16, .5, .24, 8], [.5, .84, .76, 8]] }[k];
+    const crown = { incisor: `M${X(.3)} 60C${X(.06)} 68 ${X(.08)} 88 ${X(.1)} 98Q${X(.5)} 102 ${X(.9)} 98C${X(.92)} 88 ${X(.94)} 68 ${X(.7)} 60Q${X(.5)} 53 ${X(.3)} 60Z`, canine: `M${X(.28)} 60C${X(.02)} 68 ${X(.06)} 80 ${X(.12)} 88L${X(.5)} 103L${X(.88)} 88C${X(.94)} 80 ${X(.98)} 68 ${X(.72)} 60Q${X(.5)} 53 ${X(.28)} 60Z`, premolar: `M${X(.24)} 60C${X(.03)} 68 ${X(.03)} 84 ${X(.1)} 92Q${X(.3)} 102 ${X(.5)} 95Q${X(.7)} 102 ${X(.9)} 92C${X(.97)} 84 ${X(.97)} 68 ${X(.76)} 60Q${X(.5)} 53 ${X(.24)} 60Z`, molar: `M${X(.14)} 60C${X(0.01)} 68 ${X(.02)} 85 ${X(.07)} 93Q${X(.21)} 102 ${X(.35)} 95Q${X(.5)} 101 ${X(.65)} 95Q${X(.79)} 102 ${X(.93)} 93C${X(.98)} 85 ${X(.99)} 68 ${X(.86)} 60Q${X(.5)} 52 ${X(.14)} 60Z` }[k];
+    const screw = m.Implant && `<path class="${m.Implant.when}" d="M${X(.36)} 60H${X(.64)}L${X(.56)} 14Q${X(.5)} 8 ${X(.44)} 14Z"/><path class="groove" style="stroke:var(--surface)" d="${[22, 30, 38, 46, 54].map((y) => `M${X(.34)} ${y + 3}L${X(.66)} ${y - 2}`).join('')}"/>`;
+    const canal = m['Root canal'] && `<path fill="none" stroke-width="3" stroke-linecap="round" class="ln-${m['Root canal'].when}" d="${roots.map(([a, b, tip, y]) => `M${X((a + b) / 2)} 64Q${X((a + b) / 2)} 40 ${X(tip)} ${y + 8}`).join('')}"/>`;
+    const body = `${screw || roots.map((r) => `<path class="root" d="${finger(...r)}"/>`).join('')}${canal || ''}<path class="enamel" ${c ? `style="fill:var(--${c.when === 'plan' ? 'accent' : 'text-muted'})"` : ''} d="${crown}"/>${m.Implant && !c ? '' : ''}`;
+    return `<g class="${gone ? 'ghost' : ''}" ${upper(t) ? '' : 'transform="matrix(1 0 0 -1 0 104)"'}>${body}</g>`;
+  }
+  /** The same tooth from above, cut into five surfaces. Filled ones take the colour of the finding. */
+  function topView(t) {
+    const w = W[kind(t)], m = mouth[t] || {}, h = front(t) ? 20 : 30, p = place(t), a = w * .06, b = w * .94, i = w * .28, j = w * .72, y0 = 1, y1 = h - 1, u = h * .3, v = h * .7, id = `c${t}`;
+    const z = { top: `M${a} ${y0}H${b}L${j} ${u}H${i}Z`, bottom: `M${a} ${y1}H${b}L${j} ${v}H${i}Z`, left: `M${a} ${y0}L${i} ${u}V${v}L${a} ${y1}Z`, right: `M${b} ${y0}L${j} ${u}V${v}L${b} ${y1}Z`, mid: `M${i} ${u}H${j}V${v}H${i}Z` };
+    const cls = (f) => (m.Crown ? m.Crown.when : m.Decay?.faces.has(f) ? 'bad' : m.Filling?.faces.has(f) ? m.Filling.when : 'enamel');
+    if (m.Missing && !m.Implant) return `<g class="ghost"><rect class="enamel" x="${a}" y="${y0}" width="${b - a}" height="${h - 2}" rx="${h * .36}"/></g>`;
+    return `<clipPath id="${id}"><rect x="${a}" y="${y0}" width="${b - a}" height="${h - 2}" rx="${h * .36}"/></clipPath><g clip-path="url(#${id})">${Object.entries(z).map(([k, d]) => `<path class="${cls(p[k])}" style="stroke:none" d="${d}"/>`).join('')}<path class="groove" d="M${a} ${y0}L${i} ${u}H${j}L${b} ${y0}M${a} ${y1}L${i} ${v}H${j}L${b} ${y1}M${i} ${u}V${v}M${j} ${u}V${v}"/></g><rect class="enamel" style="fill:none" x="${a}" y="${y0}" width="${b - a}" height="${h - 2}" rx="${h * .36}"/>`;
+  }
+  const lines = (t) => Object.entries(mouth[t] || {}).map(([w, x]) => `${w}${x.faces.size ? ` ${order(t, x.faces)}` : ''}${w === 'Missing' ? '' : w === 'Decay' ? '' : x.when === 'plan' ? ', planned' : ', done before'}`);
+  function svg(t) { const w = W[kind(t)], h = 30; return upper(t) ? `<svg viewBox="0 0 ${w} 142" aria-hidden="true">${sideView(t)}<g transform="translate(0 ${front(t) ? 113 : 109})">${topView(t)}</g></svg>` : `<svg viewBox="0 0 ${w} 142" aria-hidden="true"><g transform="translate(0 ${front(t) ? 5 : 2})">${topView(t)}</g><g transform="translate(0 36)">${sideView(t)}</g></svg>`; }
+  function chart() {
+    const half = (list, side) => `<div class="half ${side}">${list.map((t) => `<button class="t" type="button" data-t="${t}" style="--w:${W[kind(t)]}"></button>`).join('')}</div>`;
+    el('jaws').innerHTML = [UP, LOW].map((r) => `<div class="jaw">${half(r.slice(0, 8), 'is-right')}${half(r.slice(8), 'is-left')}</div>`).join(''); ALLT.forEach(draw);
+  }
+  function draw(t) { const b = el('jaws').querySelector(`[data-t="${t}"]`); b.innerHTML = upper(t) ? `<b>${t}</b>${svg(t)}` : `${svg(t)}<b>${t}</b>`; b.setAttribute('aria-pressed', String(picked.includes(t))); b.tabIndex = t === last ? 0 : -1; b.setAttribute('aria-label', `${t}, ${title(t)}${lines(t).length ? `: ${lines(t).join('; ')}` : ''}`); }
+  const marks = () => el('jaws').querySelectorAll('.t').forEach((b) => { const t = +b.dataset.t; b.setAttribute('aria-pressed', String(picked.includes(t))); b.tabIndex = t === last ? 0 : -1; });
+  const KINDS = ['Decay', 'Filling', 'Crown', 'Root canal', 'Implant', 'Missing'], NEEDS = ['Decay', 'Filling'];
+  function tool() {
+    if (!picked.length) { el('tool').innerHTML = '<h2>Press a tooth</h2><p class="none">Shift and press for several.</p>'; return; }
+    const t = picked[0], one = picked.length === 1, p = place(t), q = [['top', 'M2 2H114L82 34H34Z', 58, 18], ['right', 'M114 2V114L82 82V34Z', 98, 58], ['bottom', 'M2 114H114L82 82H34Z', 58, 98], ['left', 'M2 2V114L34 82V34Z', 18, 58], ['mid', 'M34 34H82V82H34Z', 58, 58]];
+    el('tool').innerHTML = `<h2>${one ? `${t} <small>${title(t)}</small>` : `${picked.length} teeth <small>${picked.join(', ')}</small>`}</h2><div class="do"><svg class="pick" viewBox="0 0 116 116" role="group" aria-label="Surfaces">${q.map(([k, d, x, y]) => `<path d="${d}" tabindex="0" role="button" data-f="${p[k]}" aria-label="${letter(t, p[k])}, ${faceName(t, p[k])}"/><text x="${x}" y="${y}">${letter(t, p[k])}</text>`).join('')}</svg>
+      <div><span class="ui-segment when" role="group" aria-label="When"><button type="button" data-value="plan">Planned</button><button type="button" data-value="has">Done before</button></span><div class="btns">${KINDS.map((k) => `<button class="ui-btn ui-btn--toggle" type="button" data-k="${k}">${k}</button>`).join('')}</div></div></div><p class="msg ui-small ui-muted" id="msg">Decay and filling need a surface.</p>`; toolMarks();
+  }
+  function toolMarks() { el('tool').querySelectorAll('[data-f]').forEach((x) => x.setAttribute('aria-pressed', String(faces.has(x.dataset.f)))); el('tool').querySelectorAll('.when button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.value === when))); el('tool').querySelectorAll('[data-k]').forEach((x) => x.setAttribute('aria-pressed', String(picked.every((t) => mouth[t]?.[x.dataset.k])))); }
+  function log() { const all = ALLT.flatMap((t) => Object.keys(mouth[t] || {}).map((w, i) => [t, w, lines(t)[i]])); el('log').innerHTML = all.length ? all.map(([t, w, l]) => `<li><b>${t}</b><span>${l}</span><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-t="${t}" data-w="${w}" aria-label="Remove ${w} on ${t}">${ui.icon('x', 'sm')}</button></li>`).join('') : '<li style="border:0;display:block" class="none">Nothing yet</li>'; }
+  const copy = () => Object.fromEntries(Object.entries(mouth).map(([t, m]) => [t, Object.fromEntries(Object.entries(m).map(([k, x]) => [k, { when: x.when, faces: new Set(x.faces) }]))]));
+  function change(words, fn) { const was = copy(); fn(); ALLT.forEach(draw); log(); toolMarks(); ui.toast(words, { action: 'Undo', onAction() { Object.keys(mouth).forEach((k) => delete mouth[k]); Object.assign(mouth, was); ALLT.forEach(draw); log(); toolMarks(); } }); }
+  function choose(t, more) { last = t; picked = more ? (picked.includes(t) ? picked.filter((x) => x !== t) : [...picked, t]) : picked.length === 1 && picked[0] === t ? [] : [t]; faces = new Set(); marks(); tool(); }
+  el('jaws').addEventListener('click', (e) => { const b = e.target.closest('.t'); if (b) choose(+b.dataset.t, e.shiftKey || e.metaKey || e.ctrlKey); });
+  el('jaws').addEventListener('keydown', (e) => { const b = e.target.closest('.t'); if (!b) return; const t = +b.dataset.t, row = upper(t) ? UP : LOW, i = row.indexOf(t), to = { ArrowLeft: row[i - 1], ArrowRight: row[i + 1], ArrowDown: LOW[i], ArrowUp: UP[i], Home: row[0], End: row[15] }[e.key]; if (!to) return; e.preventDefault(); half(right(to) ? 'r' : 'l'); last = to; marks(); el('jaws').querySelector(`[data-t="${to}"]`).focus(); });
+  function half(h) { el('jaws').dataset.half = h; el('halves').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === h))); }
+  el('halves').addEventListener('ui:change', (e) => half(e.detail.value));
+  const face = (e) => { const f = e.target.closest('[data-f]'); if (!f) return false; faces.has(f.dataset.f) ? faces.delete(f.dataset.f) : faces.add(f.dataset.f); toolMarks(); el('msg').className = 'msg ui-small ui-muted'; el('msg').textContent = faces.size ? `${order(picked[0], faces)}: ${[...faces].map((x) => faceName(picked[0], x)).join(', ')}` : 'Decay and filling need a surface.'; return true; };
+  el('tool').addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && face(e)) e.preventDefault(); });
+  el('tool').addEventListener('ui:change', (e) => { when = e.detail.value; });
+  el('tool').addEventListener('click', (e) => {
+    if (face(e)) return; const k = e.target.closest('[data-k]')?.dataset.k; if (!k) return; const off = picked.every((t) => mouth[t]?.[k]) && (!NEEDS.includes(k) || !faces.size);
+    if (!off && NEEDS.includes(k) && !faces.size) { el('msg').className = 'msg ui-error'; el('msg').textContent = `Press a surface first, then ${k}`; el('tool').querySelector('.pick').scrollIntoView({ block: 'nearest' }); return; }
+    const on = [...picked], fs = [...faces]; faces = new Set(); el('msg').className = 'msg ui-small ui-muted'; el('msg').textContent = 'Decay and filling need a surface.';
+    change(off ? `${k} removed from ${on.join(', ')}` : `${k} on ${on.join(', ')}`, () => on.forEach((t) => { const m = (mouth[t] ??= {}); if (off) delete m[k]; else { if (k === 'Missing') Object.keys(m).forEach((x) => delete m[x]); else if (k !== 'Implant') delete m.Missing; if (k === 'Implant') { delete m['Root canal']; delete m.Decay; delete m.Filling; m.Missing = { when: 'has', faces: new Set() }; } m[k] = { when, faces: new Set(NEEDS.includes(k) ? fs : []) }; } }));
+  });
+  el('log').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const { t, w } = b.dataset; change(`${w} removed from ${t}`, () => { delete mouth[t][w]; }); el('log').querySelector('button')?.focus(); });
+  chart(); tool(); log();
+</script>
+</body>
+</html>

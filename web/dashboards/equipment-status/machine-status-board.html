@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machine status board</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p { margin: 0; }
+h1.ui-title { font-size: var(--fs-24); line-height: 32px; }
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+.page { max-width: 1240px; margin-inline: auto; gap: var(--sp-5); }
+.head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); justify-content: space-between; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 256px), 1fr)); gap: var(--sp-3); margin: 0; padding: 0; list-style: none; }
+.tile { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: space-between; gap: 2px var(--sp-3); width: 100%; min-height: 132px; padding: var(--sp-4); border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: var(--text); text-align: left; font: inherit; cursor: pointer; }
+.tile:hover { box-shadow: inset 0 0 0 999px var(--wash-1); }
+.tile .n { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.tile .st { display: flex; gap: 6px; align-items: center; font-weight: var(--fw-medium); white-space: nowrap; }
+.tile .t { grid-column: 1 / -1; font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.tile .w { grid-column: 1 / -1; min-height: 20px; }
+.tile.stop { background: var(--bad); border-color: var(--bad); color: var(--surface); }
+.tile.wait { background: color-mix(in oklab, var(--warn) 16%, var(--surface)); border-color: var(--warn); }
+.tile.setup { background: color-mix(in oklab, var(--info) 12%, var(--surface)); border-color: var(--info); }
+.tile.none { border-style: dashed; border-color: var(--line-field); }
+.tile.run .t { font-weight: var(--fw-regular); }
+.tile.run .st .ui-icon { color: var(--good); }
+.group { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); margin-bottom: var(--sp-3); }
+.dl { display: grid; gap: var(--sp-5); } .state { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .state.stop { color: var(--bad); } .state.wait { color: var(--warn); }
+@media (max-width: 640px) { .tiles { grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); } .tile { min-height: 0; grid-template-columns: minmax(0, 1fr) auto; } .tile .t { grid-column: 2; grid-row: 2; justify-self: end; font-size: var(--fs-20); line-height: 24px; } .tile .w { grid-column: 1; grid-row: 2; } .tile .st { justify-self: end; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+<div class="head"><h1 class="ui-title" id="h" tabindex="-1">Machines</h1><span class="ui-segment" role="group" aria-label="Order" id="order"><button aria-pressed="true" data-value="worst">Stopped first</button><button aria-pressed="false" data-value="line">By line</button></span></div>
+<div class="ui-figs" role="tablist" aria-label="Status" id="figs"></div>
+<div id="board" class="ui-stack ui-stack--lg"></div>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="one" aria-labelledby="one-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="one-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="dl" id="one-b"></div></div><div class="ui-dialog__foot" id="one-f"></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date;
+const S = { stop: ['Stopped', 'alert', 0], none: ['No signal', 'offline', 1], wait: ['Waiting', 'clock', 2], setup: ['Changeover', 'settings', 3], run: ['Running', 'play', 4] };
+const M = [['Filler 1', 'Line 1', 'run', 214, '', 96], ['Capper 1', 'Line 1', 'run', 96, '', 91], ['Labeller 1', 'Line 1', 'wait', 12, 'Out of labels', 84], ['Checkweigher', 'Line 1', 'run', 214, '', 98], ['Filler 2', 'Line 2', 'run', 62, '', 88], ['Capper 2', 'Line 2', 'run', 62, '', 87], ['Labeller 2', 'Line 2', 'setup', 18, 'Changing to 500 ml', 79], ['Case packer 2', 'Line 2', 'stop', 24, 'Carton jam', 71], ['Case packer 1', 'Packing', 'run', 141, '', 90], ['Palletiser', 'Packing', 'stop', 6, 'Safety door open', 93], ['Wrapper', 'Packing', 'run', 38, '', 85], ['Conveyor 3', 'Packing', 'none', 47, 'Sensor is offline', 0]].map(([n, line, s, min, why, up], id) => ({ id, n, line, s, min, why, up, who: '' }));
+const NOW = 642, T0 = performance.now(), gone = () => Math.floor((performance.now() - T0) / 6e4), mins = x => x.min + gone();
+const span = n => n < 60 ? `${n} min` : `${Math.floor(n / 60)} h ${n % 60 ? n % 60 + ' min' : ''}`.trim();
+const clock = t => `${(Math.floor(t / 60) + 11) % 12 + 1}:${String(t % 60).padStart(2, '0')} ${t < 720 ? 'am' : 'pm'}`;
+const worst = (a, b) => S[a.s][2] - S[b.s][2] || mins(b) - mins(a);
+
+let L = M, only = 'all', order = 'worst', cur;
+const G = [['all', 'All machines'], ['stop', 'Stopped'], ['wait', 'Waiting'], ['setup', 'Changeover'], ['run', 'Running'], ['none', 'No signal']];
+const note = x => x.who ? `${x.who} is on it` : x.why;
+const tile = x => `<li><button class="tile ${x.s}" data-id="${x.id}"><span class="n">${esc(x.n)}</span><span class="st">${ui.icon(S[x.s][1], 'sm')}${S[x.s][0]}</span><span class="t">${span(mins(x))}</span><span class="w">${esc(note(x))}</span></button></li>`;
+function figs() { $('#figs').innerHTML = G.map(([k, n]) => [k, n, k === 'all' ? L.length : L.filter(x => x.s === k).length]).filter(([k, , c]) => c || k === 'all' || k === 'stop').map(([k, n, c]) => `<button class="ui-fig ${k === 'stop' && c ? 'ui-fig--bad' : ''}" role="tab" data-value="${k}" aria-selected="${k === only}"><b>${c}</b><span>${n}</span></button>`).join(''); }
+function board() { const list = L.filter(x => only === 'all' || x.s === only), ul = l => `<ul class="tiles">${l.map(tile).join('')}</ul>`;
+  $('#board').innerHTML = !list.length ? `<p class="ui-muted">No machine is ${S[only][0].toLowerCase()} now.</p>` : order === 'worst' ? ul([...list].sort(worst)) : [...new Set(list.map(x => x.line))].map(n => `<section><h2 class="group">${n}</h2>${ul(list.filter(x => x.line === n))}</section>`).join(''); }
+const draw = () => { figs(); board(); };
+function one() { const x = cur, bad = x.s === 'stop' || x.s === 'wait' || x.s === 'none'; $('#one-t').textContent = x.n; $('#one-b').innerHTML = `<div><p class="state ${x.s}">${S[x.s][0]} for ${span(mins(x))}</p><p class="ui-muted">Since ${clock((NOW - x.min + 1440) % 1440)}</p></div><dl class="ui-dl ui-dl--rows">${x.why ? `<div><dt>Reason</dt><dd>${esc(x.why)}</dd></div>` : ''}<div><dt>Where</dt><dd>${x.line}</dd></div>${x.up ? `<div><dt>Running this shift</dt><dd>${x.up}%</dd></div>` : ''}${bad ? `<div><dt>On it</dt><dd>${x.who || 'Nobody yet'}</dd></div>` : ''}</dl>`;
+  $('#one-f').innerHTML = !bad ? '<button class="ui-btn" data-ui-close>Close</button>' : x.who ? '<button class="ui-btn" data-do="drop">Hand it back</button><button class="ui-btn ui-btn--primary" data-do="run">It runs again</button>' : '<button class="ui-btn" data-do="call">Call maintenance</button><button class="ui-btn ui-btn--primary" data-do="me">I am on it</button>'; }
+$('#board').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (!b) return; cur = L.find(x => x.id == b.dataset.id); one(); ui.open('one', b); });
+$('#one-f').addEventListener('click', e => { const k = e.target.closest('[data-do]')?.dataset.do, x = cur; if (!k) return; const was = { ...x }, undo = { action: 'Undo', onAction() { Object.assign(x, was); draw(); } };
+  if (k === 'me' || k === 'call') { x.who = k === 'me' ? 'Malik' : 'Maintenance'; if (k === 'call') { x.who = ''; x.why = `${was.why}. Maintenance called`; } } if (k === 'drop') x.who = ''; if (k === 'run') Object.assign(x, { s: 'run', min: -gone(), why: '', who: '' }); draw(); ui.close('one'); ui.toast({ me: `You are on ${x.n}`, call: `Maintenance called for ${x.n}`, drop: `${x.n} is open again`, run: `${x.n} is running` }[k], undo); });
+$('#figs').addEventListener('ui:change', e => { only = e.detail.value; board(); }); $('#order').addEventListener('ui:change', e => { order = e.detail.value; board(); });
+setInterval(() => { $$('#board .tile').forEach(t => { const s = span(mins(L.find(x => x.id == t.dataset.id))), el = $('.t', t); if (el.textContent !== s) el.textContent = s; }); }, 5000);
+document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'all-running') M.forEach((x, i) => { if (x.s !== 'run') Object.assign(x, { s: 'run', min: 9 + i * 7, why: '' }); }); if (s === 'somebody-is-on-it') M[7].who = 'Malik'; if (s === 'by-line') { order = 'line'; $$('#order button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === 'line')); }
+  if (s === 'sixty-machines') L = Array.from({ length: 60 }, (_, i) => ({ ...M[i % 12], id: i, n: `${M[i % 12].n.replace(/ \d$/, '')} ${Math.floor(i / 12) * 2 + (/2$/.test(M[i % 12].n) ? 2 : 1)}`, line: `Line ${Math.floor(i / 6) + 1}`, s: i < 12 || M[i % 12].s === 'wait' ? M[i % 12].s : 'run', why: i < 12 || M[i % 12].s === 'wait' ? M[i % 12].why : '', min: M[i % 12].min + Math.floor(i / 12) * 3 }));
+  draw(); if (s === 'details') { cur = M[7]; one(); addEventListener('load', () => ui.open('one')); } });
+</script>
+</body>
+</html>

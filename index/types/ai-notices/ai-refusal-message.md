@@ -75,6 +75,7 @@ Same text; long buttons wrap, the person’s button goes under the name.
 - voice: “I can’t help with that. Shall I put you through to Maya?”.
 - kiosk: “Please ask at the counter”, with a button that calls somebody.
 - watch: One sentence and “Ask on your phone”.
+- Equivalent to [Face swap](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-photo-effects/face-swap.md) in AI portraits and photo effects: Every face in a picture gets a number. Say whose face goes there, and press Swap.
 
 ## Also consider
 

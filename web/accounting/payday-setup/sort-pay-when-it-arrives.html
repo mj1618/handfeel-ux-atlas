@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sort pay when it arrives</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p { margin: 0; }
+h1.ui-title { font-size: var(--fs-24); line-height: 32px; }
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+.page { max-width: 480px; margin-inline: auto; }
+.got { display: flex; gap: var(--sp-3); align-items: center; }
+.big { display: grid; justify-items: center; gap: 2px; text-align: center; padding-block: var(--sp-4); }
+.big b { font-size: 44px; line-height: 52px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.big.over b { color: var(--bad); }
+.pots { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.pots li { display: grid; grid-template-columns: minmax(0, 1fr) 148px; gap: var(--sp-3); align-items: center; padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); }
+.extra { display: grid; gap: var(--sp-3); padding: var(--sp-4); background: var(--surface-2); border-radius: var(--r-md); }
+.pots .up { color: var(--good); font-variant-numeric: tabular-nums; }
+form { display: grid; gap: var(--sp-5); }
+.after { display: grid; gap: var(--sp-5); }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+<h1 class="ui-title" id="h" tabindex="-1">Your pay is here</h1>
+<p id="from"></p>
+<form id="f" novalidate>
+  <div class="extra" id="extra" hidden><p id="extra-t"></p><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--sm" type="button" data-x="save">Add it to Savings</button><button class="ui-btn ui-btn--sm" type="button" data-x="">Keep it to spend</button></div></div>
+  <div class="big" id="big" role="status"><b id="left"></b><span id="left-t">left to spend</span></div>
+  <ul class="pots" id="pots"></ul>
+  <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="auto"><span class="ui-choice__text"><span>Do this by itself next time</span><span class="ui-small ui-muted">If the pay is about the same</span></span></label>
+  <button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="go"></button>
+</form>
+<section class="after" id="after" hidden><ul class="pots" id="sum"></ul><p id="next"></p><div class="ui-row ui-row--wrap"><button class="ui-btn" id="undo"><i data-ui-icon="undo"></i>Put it all back</button></div></section>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date;
+const m = n => ui.money(n), num = s => { const t = String(s).replace(/[$,\s]/g, ''); return /^\d*\.?\d+$/.test(t) ? Math.round(t * 100) / 100 : NaN; };
+const day = d => `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`;
+const wrong = (input, text) => { const p = document.getElementById(input.id + '-e'); if (text) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid'); p.className = text ? 'ui-error' : 'ui-help'; p.textContent = text || p.dataset.help || ''; p.hidden = !p.textContent; };
+let pay = 2840, P = [{ id: 'bills', n: 'Rent and bills', has: 215.4, v: '1240' }, { id: 'save', n: 'Savings', has: 6120, v: '300' }, { id: 'hol', n: 'Holiday', has: 850, v: '150' }], done = false;
+const val = p => p.v.trim() === '' ? 0 : num(p.v), sum = () => P.reduce((a, p) => a + (val(p) || 0), 0), left = () => Math.round((pay - sum()) * 100) / 100;
+function draw() { $('#pots').innerHTML = P.map(p => `<li><label class="ui-two" for="i-${p.id}"><span>${p.n}</span><small>${m(p.has)} now</small></label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="i-${p.id}" inputmode="decimal" autocomplete="off" placeholder="0" value="${esc(p.v)}"></div></li>`).join(''); figures(); }
+function figures() { const l = left(), s = sum(); $('#left').textContent = m(Math.abs(l)); $('#left-t').textContent = l < 0 ? 'too much. Take some off below.' : 'left to spend'; $('#big').classList.toggle('over', l < 0); $('#go').textContent = s ? `Move ${m(s)}` : 'Keep it all to spend'; }
+$('#pots').addEventListener('input', e => { const p = P.find(x => 'i-' + x.id === e.target.id); p.v = e.target.value; e.target.removeAttribute('aria-invalid'); figures(); });
+$('#extra').onclick = e => { const b = e.target.closest('[data-x]'); if (!b) return; if (b.dataset.x) { const p = P[1]; p.v = String((val(p) || 0) + pay - 2840); ui.write($('#i-save'), p.v); figures(); $('#i-save').focus(); } else $('#go').focus(); $('#extra').hidden = true; };
+$('#f').onsubmit = e => { e.preventDefault(); const bad = P.find(p => isNaN(val(p))); if (bad) { const i = $('#i-' + bad.id); i.setAttribute('aria-invalid', 'true'); i.focus(); $('#left-t').textContent = `Write a number for ${bad.n}`; return; } if (left() < 0) { const big = P.reduce((a, p) => val(p) > val(a) ? p : a); $('#i-' + big.id).focus(); return ui.say(`${m(-left())} too much`); } finish(); $('#h').focus(); };
+function finish() { $('#f').hidden = true; $('#after').hidden = false; $('#extra').hidden = true; const moved = P.filter(p => val(p) > 0); $('#h').textContent = moved.length ? 'Pay sorted' : 'Kept to spend'; $('#from').textContent = `${m(left())} is left to spend until your next pay.`; $('#sum').innerHTML = moved.map(p => `<li><span class="ui-two"><span>${p.n}</span><small>${m(p.has + val(p))} now</small></span><b class="up" style="text-align:right">+${m(val(p))}</b></li>`).join(''); $('#sum').hidden = !moved.length; $('#next').textContent = $('#auto').checked ? 'Next time this happens by itself, and you get a message. If your pay is more than $50 different, we ask first.' : 'We ask again when your next pay arrives, with these amounts filled in.'; $('#undo').hidden = !moved.length; ui.settle($('#after')); }
+function start() { $('#f').hidden = false; $('#after').hidden = true; $('#h').textContent = 'Your pay is here'; $('#from').innerHTML = `<b>${m(pay)}</b> from Northgate Health. How do you want to share it out?`; }
+$('#undo').onclick = () => { start(); figures(); $('#h').focus(); ui.toast('All of it is back in Everyday'); };
+document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'first-time') P.forEach(p => p.v = ''); if (s === 'too-much') P[1].v = '1600'; if (s === 'more-than-usual') { pay = 3410; $('#extra').hidden = false; $('#extra-t').innerHTML = 'That is <b>$570.00 more</b> than usual.'; } start(); draw(); if (s === 'sorted') finish(); if (s === 'sorted-by-itself') { $('#auto').checked = true; finish(); } });
+</script>
+</body>
+</html>

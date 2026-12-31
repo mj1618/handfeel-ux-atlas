@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App dock</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* the desktop and its windows: the same in every option of this type */
+html, body { height: 100%; }
+body { margin: 0; display: flex; flex-direction: column; height: 100dvh; overflow: hidden; background: var(--surface); }
+.desk { position: relative; flex: 1; min-height: 0; overflow: hidden; background: color-mix(in oklab, var(--accent) 16%, var(--surface-2)); isolation: isolate; }
+.paper { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.paper .a { fill: color-mix(in oklab, var(--accent) 24%, var(--surface-2)); } .paper .b { fill: color-mix(in oklab, var(--accent) 34%, var(--surface-2)); }
+.win { position: absolute; display: flex; flex-direction: column; background: var(--surface-float); border: 1px solid var(--line-press); border-radius: var(--r-lg); box-shadow: var(--shadow); overflow: hidden; min-width: 0; }
+.win.is-max { inset: 0 !important; width: auto !important; height: auto !important; border-radius: 0; border-width: 0; }
+.win:focus { outline: none; }
+.win__bar { display: flex; align-items: center; gap: var(--sp-2); height: 40px; padding: 0 var(--sp-1) 0 var(--sp-3); flex: none; background: var(--surface-2); color: var(--text-muted); touch-action: none; user-select: none; cursor: default; }
+.win.is-front .win__bar { background: var(--surface-float); color: var(--text); border-bottom: 1px solid var(--line); }
+.win__bar b { flex: 1; min-width: 0; font-weight: var(--fw-medium); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.win__bar .ui-btn { width: 32px; height: 32px; min-height: 0; padding: 0; }
+.win__body { flex: 1; min-height: 0; overflow: auto; background: var(--surface-float); }
+.win__grip { position: absolute; right: 0; bottom: 0; width: 16px; height: 16px; cursor: nwse-resize; touch-action: none; }
+.app-i { display: inline-grid; place-items: center; width: var(--i, 20px); height: var(--i, 20px); border-radius: 22%; background: color-mix(in oklab, var(--t) 82%, var(--text)); color: var(--surface); flex: none; }
+.app-i svg { width: 62%; height: 62%; }
+.rows { list-style: none; margin: 0; padding: 0 var(--sp-4); }
+.rows li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; padding: var(--sp-2) 0; border-bottom: 1px solid var(--line); min-height: 48px; }
+.rows .ui-num { font-variant-numeric: tabular-nums; }
+.docs { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: var(--sp-3); padding: var(--sp-4); margin: 0; list-style: none; text-align: center; font-size: var(--fs-13); }
+.docs svg { width: 32px; height: 32px; display: block; margin: 0 auto var(--sp-1); color: var(--text-muted); } .docs li { overflow-wrap: anywhere; }
+.note { display: block; width: 100%; height: 100%; border: 0; padding: var(--sp-4); resize: none; font: inherit; line-height: 1.6; background: none; color: inherit; } .note:focus { outline: none; }
+.rep { padding: var(--sp-4); } .rep b { display: block; font-size: var(--fs-24); } .rep svg { width: 100%; height: 120px; margin-top: var(--sp-3); color: var(--primary); }
+.shot { position: relative; text-align: left; line-height: 1.45; overflow: hidden; background: var(--surface-float); border-radius: var(--r-md); border: 1px solid var(--line-press); flex: none; }
+.shot > div { position: absolute; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; }
+.shot .win__body { height: 100%; overflow: hidden; }
+@media (max-width: 700px) {
+  .win { inset: 0 !important; width: auto !important; height: auto !important; border-radius: 0; border-width: 0; }
+  .win__grip, .win [data-w=max] { display: none; } .win__bar { height: 48px; } .win__bar .ui-btn { width: 44px; height: 44px; }
+}
+
+html { --bar-bottom: 90px; }
+.dock { position: absolute; z-index: 60; left: 50%; bottom: 10px; transform: translateX(-50%); display: flex; align-items: flex-end; gap: 6px; padding: 8px 10px; background: color-mix(in oklab, var(--surface-float) 92%, var(--accent)); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); transition: translate var(--dur-2) var(--ease-out); max-width: calc(100% - 16px); }
+.dk { position: relative; border: 0; background: none; padding: 0 0 8px; cursor: pointer; color: inherit; flex: none; font: inherit; line-height: 0; border-radius: 12px; }
+.dk .app-i { width: calc(48px * var(--s, 1)); height: calc(48px * var(--s, 1)); transition: width 70ms linear, height 70ms linear; }
+.dk:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.dk.is-open::after { content: ''; position: absolute; left: 50%; bottom: 0; width: 5px; height: 5px; margin-left: -2.500px; border-radius: 50%; background: var(--text); }
+.dk .nm { position: absolute; left: 50%; bottom: calc(100% + 8px); translate: -50% 0; padding: 4px 10px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); font-size: var(--fs-13); line-height: 1.4; white-space: nowrap; display: none; pointer-events: none; }
+.dk:hover .nm, .dk:focus-visible .nm { display: block; }
+.dk.is-starting .app-i { animation: hop 420ms var(--ease-out) 1; } @keyframes hop { 40% { transform: translateY(-16px); } }
+.dk .shot { height: 48px !important; border-radius: 6px; } .cut { width: 1px; align-self: stretch; background: var(--line-press); margin: 4px 4px 12px; flex: none; }
+.dk .badge { position: absolute; right: -4px; bottom: 6px; } .dk .badge .app-i { width: 20px; height: 20px; }
+.dock.is-left { left: 10px; bottom: auto; top: 50%; transform: translateY(-50%); flex-direction: column; align-items: flex-start; } .is-left .dk { padding: 0 0 0 8px; } .is-left .dk.is-open::after { left: 0; bottom: 50%; margin: 0 0 -2.500px; } .is-left .dk .nm { left: calc(100% + 10px); bottom: 50%; translate: 0 50%; } .is-left .cut { width: auto; height: 1px; margin: 4px 4px 4px 12px; }
+.dock.is-away { translate: 0 calc(100% + 12px); } .dock.is-left.is-away { translate: calc(-100% - 14px) 0; }
+.edge { position: absolute; z-index: 59; left: 0; right: 0; bottom: 0; height: 14px; border: 0; background: none; padding: 0; display: grid; place-items: center; } .edge::after { content: ''; width: 120px; height: 4px; border-radius: 2px; background: var(--text-muted); } .edge.is-left { right: auto; top: 0; height: auto; width: 14px; } .edge.is-left::after { width: 4px; height: 120px; } .edge[hidden] { display: none; }
+.opt { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 22%; border: 1px solid var(--line-press); } .opt svg { width: 22px; height: 22px; }
+@media (max-width: 700px) { .win { bottom: 86px !important; } .dock { bottom: 0; left: 0; right: 0; max-width: none; transform: none; border-radius: 0; border-width: 1px 0 0; justify-content: space-between; height: 86px; padding: 8px 12px; align-items: flex-start; } .dk { display: grid; justify-items: center; width: 56px; } .dk .nm { display: block; position: static; translate: none; background: none; color: var(--text); padding: 4px 0 0; font-size: 12px; } .dk .app-i { width: 44px; height: 44px; } .dk.is-open::after { bottom: 2px; } .cut, .dk.is-mini, .opt-b, .dk.is-more { display: none; } }
+
+</style>
+</head>
+<body>
+<main class="desk" id="desk" aria-label="Desktop"><svg class="paper" viewBox="0 0 1200 700" preserveAspectRatio="none" aria-hidden="true"><path class="a" d="M0 470C220 380 380 560 640 470S1010 330 1200 420V700H0Z"/><path class="b" d="M0 590C260 520 470 650 720 580S1060 500 1200 550V700H0Z"/></svg><button class="edge" id="edge" hidden aria-label="Show the dock"></button><nav class="dock" id="dock" aria-label="Dock"></nav></main>
+<div class="ui-menu ui-menu--sheet" id="opts" popover><button class="ui-menu__item" role="menuitemcheckbox" data-o="grow"><i data-ui-icon="check"></i><span>Grow under the pointer</span></button><button class="ui-menu__item" role="menuitemcheckbox" data-o="away"><i data-ui-icon="check"></i><span>Hide by itself</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item" role="menuitemradio" data-o="bottom"><i data-ui-icon="check"></i><span>At the bottom</span></button><button class="ui-menu__item" role="menuitemradio" data-o="left"><i data-ui-icon="check"></i><span>On the left</span></button></div><script>
+const $ = id => document.getElementById(id), desk = $('desk'), phone = () => innerWidth <= 700;
+const L = rows => () => `<ul class="rows">${rows.map(([a, b, c]) => `<li><span class="ui-two"><span>${a}</span><small>${b}</small></span><span class="ui-num">${c || ''}</span></li>`).join('')}</ul>`;
+const APPS = {
+  files: ['Files', 'folder', 1, () => `<ul class="docs">${['Price list 2027.pdf', 'Staff roster.xlsx', 'Harbour Bakery quote.docx', 'Logo.png', 'Insurance 2026.pdf', 'Stocktake December.xlsx'].map(n => `<li>${ui.icon(/png/.test(n) ? 'image' : 'file')}${n}</li>`).join('')}</ul>`],
+  mail: ['Mail', 'mail', 2, L([['Bellbird Primary School', 'Can you deliver on Tuesday?', '9:12 am'], ['Joel Abara', 'Photos of the damaged box', '8:47 am'], ['Marlow Street Physiotherapy', 'Order 1084: one more please', 'Yesterday'], ['Pell Rowe Architects', 'Thanks for the quick quote', 'Yesterday']])],
+  orders: ['Orders', 'box', 3, L([['Harbour Bakery', '#1086, to pack', '$1,240.00'], ['Bellbird Primary School', '#1085, to pack', '$4,290.00'], ['Marlow Street Physiotherapy', '#1084, sent', '$940.00'], ['Okafor and Daughters', '#1083, sent', '$685.50'], ['Pell Rowe Architects', '#1082, sent', '$2,150.00']])],
+  invoices: ['Invoices', 'receipt', 4, L([['Bellbird Primary School', 'INV-0045, due 8 Jan', '$4,290.00'], ['Harbour Bakery', 'INV-0041, paid', '$1,180.00'], ['Okafor and Daughters', 'INV-0040, paid', '$310.00']])],
+  calendar: ['Calendar', 'calendar', 5, L([['Stocktake with Priya', 'Storeroom', '10:00 am'], ['Call Harbour Bakery', 'About the standing order', '11:30 am'], ['Courier pick-up', '6 boxes', '3:15 pm']])],
+  notes: ['Notes', 'edit', 6, w => `<textarea class="note" aria-label="${ui.escape(w.title)}">${ui.escape(w.text || '')}</textarea>`],
+  customers: ['Customers', 'users', 1, L([['Bellbird Primary School', 'Imogen Kerr', '14 orders'], ['Harbour Bakery', 'Joel Abara', '52 orders'], ['Okafor and Daughters', 'Ruth Okafor', '9 orders']])],
+  reports: ['Reports', 'chart', 3, () => `<div class="rep">Sales this week<b class="ui-num">$9,305.50</b><svg viewBox="0 0 280 120" preserveAspectRatio="none" aria-hidden="true">${[52, 70, 44, 96, 110, 38, 20].map((h, i) => `<rect x="${i * 40 + 6}" y="${120 - h}" width="28" height="${h}" fill="currentColor"/>`).join('')}</svg></div>`],
+  tasks: ['Tasks', 'list-check', 2, L([['Pack order 1086', 'Today'], ['Send the 2027 price list', 'Wednesday'], ['Order more tape', 'Friday']])],
+  products: ['Products', 'tag', 5, L([['Oak shelf, 90 cm', 'SH-090', '34 left'], ['Wall hook, brass', 'HK-012', '210 left'], ['Desk lamp', 'LP-004', '6 left']])],
+  suppliers: ['Suppliers', 'truck', 4, L([['Northside Timber', 'Pays in 30 days', '$2,400.00'], ['Brightline Lamps', 'Pays in 14 days', '$860.00']])],
+  settings: ['Settings', 'settings', 6, L([['Language', 'English (Australia)'], ['Time zone', 'Sydney'], ['Storage', '41 of 100 GB used']])]
+};
+const appIcon = (a, size) => `<span class="app-i" style="--t:var(--c${APPS[a][2]});${size ? `--i:${size}px` : ''}" aria-hidden="true">${ui.icon(APPS[a][1])}</span>`;
+const D = {
+  wins: [], n: 0,               // wins: the one used last comes first
+  tell() { D.paint(); document.dispatchEvent(new CustomEvent('desk')); },
+  shown: () => D.wins.filter(w => !w.min && !w.away), front: () => D.wins.find(w => !w.min && !w.away),
+  of: app => D.wins.filter(w => w.app === app),
+  open(app, o = {}) {
+    const id = 'w' + ++D.n, k = D.n % 6;
+    const w = Object.assign({ id, app, title: APPS[app][0], x: 60 + k * 46, y: 26 + k * 34, w: 440, h: 300 }, o);
+    const el = w.el = document.createElement('section'); el.className = 'win'; el.tabIndex = -1; el.setAttribute('aria-label', w.title);
+    el.innerHTML = `<div class="win__bar">${appIcon(app)}<b>${ui.escape(w.title)}</b><button class="ui-btn ui-btn--ghost" data-w="min" aria-label="Minimise ${ui.escape(w.title)}">${ui.icon('minus', 'sm')}</button><button class="ui-btn ui-btn--ghost" data-w="max" aria-label="Maximise ${ui.escape(w.title)}">${ui.icon('maximize', 'sm')}</button><button class="ui-btn ui-btn--ghost" data-w="close" aria-label="Close ${ui.escape(w.title)}">${ui.icon('x', 'sm')}</button></div><div class="win__body">${APPS[app][3](w)}</div><span class="win__grip"></span>`;
+    Object.assign(el.style, { left: w.x + 'px', top: w.y + 'px', width: w.w + 'px', height: w.h + 'px' });
+    el.addEventListener('pointerdown', () => { if (D.front() !== w) D.focus(w, false); }, true);
+    el.addEventListener('click', e => { const b = e.target.closest('[data-w]'); if (b) D[b.dataset.w](w); });
+    el.addEventListener('input', e => { if (e.target.matches('.note')) { w.text = e.target.value; if (!w.dirty) { w.dirty = true; D.tell(); } } });
+    const bar = el.querySelector('.win__bar'); bar.ondblclick = e => { if (!e.target.closest('button') && !phone()) D.max(w); };
+    D.pull(bar, w, (dx, dy, s) => { w.x = Math.max(80 - w.w, Math.min(desk.clientWidth - 80, s.x + dx)); w.y = Math.max(0, Math.min(desk.clientHeight - 40, s.y + dy)); el.style.left = w.x + 'px'; el.style.top = w.y + 'px'; });
+    D.pull(el.querySelector('.win__grip'), w, (dx, dy, s) => { w.w = Math.max(260, s.w + dx); w.h = Math.max(160, s.h + dy); el.style.width = w.w + 'px'; el.style.height = w.h + 'px'; });
+    desk.append(el); D.wins.unshift(w); if (!o.quiet) D.focus(w); else D.tell(); return w;
+  },
+  pull(grip, w, move) {
+    grip.addEventListener('pointerdown', e => {
+      if (e.target.closest('button') || e.button || phone() || w.big) return;
+      const s = { x: w.x, y: w.y, w: w.w, h: w.h }; grip.setPointerCapture(e.pointerId);
+      const go = m => move(m.clientX - e.clientX, m.clientY - e.clientY, s), end = () => { grip.removeEventListener('pointermove', go); };
+      grip.addEventListener('pointermove', go); grip.addEventListener('pointerup', end, { once: true }); grip.addEventListener('pointercancel', end, { once: true });
+    });
+  },
+  paint() { const f = D.front(); D.wins.forEach((w, i) => { w.el.style.zIndex = 50 - i; w.el.style.display = w.min || w.away ? 'none' : ''; w.el.classList.toggle('is-front', w === f); w.el.classList.toggle('is-max', !!w.big); }); },
+  focus(w, grab = true) { w.min = false; D.wins = [w, ...D.wins.filter(x => x !== w)]; D.tell(); if (grab) (w.el.querySelector('.note') || w.el).focus({ preventScroll: true }); },
+  min(w) { w.min = true; D.wins = [...D.wins.filter(x => x !== w), w]; D.tell(); const f = D.front(); if (f) f.el.focus({ preventScroll: true }); document.dispatchEvent(new CustomEvent('desk-min', { detail: w })); },
+  max(w) { w.big = !w.big; D.tell(); },
+  close(w, quiet) {
+    D.wins = D.wins.filter(x => x !== w); w.el.remove(); D.tell(); const f = D.front(); if (f && !quiet) f.el.focus({ preventScroll: true });
+    if (!quiet) ui.toast(`Closed ${w.title}`, { action: 'Undo', onAction: () => { desk.append(w.el); D.focus(w); } });
+  },
+  clear() { D.wins.forEach(w => w.el.remove()); D.wins = []; D.n = 0; D.tell(); },
+  // a small live picture of a window
+  shot(w, maxW, maxH) {
+    const W = phone() ? desk.clientWidth : w.w, H = (phone() ? 360 : w.h) - 40, k = Math.min(maxW / W, maxH / H), box = document.createElement('span'), copy = document.createElement('div');
+    const body = w.el.querySelector('.win__body').cloneNode(true); body.querySelectorAll('[id]').forEach(x => x.removeAttribute('id'));
+    const from = w.el.querySelector('.note'), to = body.querySelector('.note'); if (to) { const p = document.createElement('div'); p.className = 'note'; p.style.whiteSpace = 'pre-wrap'; p.textContent = from.value; to.replaceWith(p); }
+    copy.append(body); copy.inert = true; copy.style.cssText = `width:${W}px;height:${H}px;transform:scale(${k})`;
+    box.className = 'shot'; box.setAttribute('aria-hidden', 'true'); box.style.cssText = `display:block;width:${Math.round(W * k)}px;height:${Math.round(H * k)}px`; box.append(copy); return box;
+  }
+};
+const QUOTE = 'Quote for Bellbird Primary School\n\n24 oak shelves, 90 cm\n24 pairs of brackets\nDelivery on a Tuesday, before 8 am\n\nAsk Priya about the discount.';
+function usual() {
+  D.clear();
+  const wide = desk.clientWidth, s = Math.min(1, wide / 1240);
+  D.open('reports', { quiet: 1, x: 690 * s, y: 40, w: 400, h: 270 });
+  D.open('orders', { quiet: 1, x: 70 * s, y: 34, w: 470, h: 330 });
+  D.open('notes', { quiet: 1, x: 420 * s, y: 150, w: 430, h: 300, title: 'Quote for Bellbird', text: QUOTE });
+}
+const dock = $('dock'), edge = $('edge'), KEEP = ['files', 'mail', 'orders', 'invoices', 'calendar', 'notes', 'reports'];
+let set = { grow: true, away: false, left: false }, t = 0;
+function press(a, b) { const [w] = D.of(a); if (!w) { b.classList.add('is-starting'); setTimeout(() => { b.classList.remove('is-starting'); D.open(a); }, 420); } else if (w === D.front() && D.of(a).length > 1) D.focus(D.of(a).at(-1)); else D.focus(w); }
+const btn = (cls, name, html, go, key) => { const b = document.createElement('button'); b.className = 'dk ' + cls; b.dataset.k = key; b.setAttribute('aria-label', name); b.innerHTML = `${html}<span class="nm" aria-hidden="true">${ui.escape(name)}</span>`; b.onclick = () => go(b); return b; };
+function draw() {
+  const had = document.activeElement?.closest?.('.dk')?.dataset.k, more = [...new Set(D.wins.map(w => w.app))].filter(a => !KEEP.includes(a)), mini = D.wins.filter(w => w.min).reverse(), kids = [];
+  for (const a of [...KEEP, ...more]) { const b = btn((D.of(a).length ? 'is-open' : '') + (more.includes(a) || KEEP.indexOf(a) > 4 ? ' is-more' : ''), APPS[a][0], appIcon(a), x => press(a, x), a); if (D.of(a).length) b.setAttribute('aria-label', APPS[a][0] + ', open'); kids.push(b); }
+  const cut = document.createElement('span'); cut.className = 'cut'; kids.push(cut);
+  for (const w of mini) { const b = btn('is-mini', w.title, '', () => D.focus(w), w.id); b.prepend(D.shot(w, 76, 48)); b.insertAdjacentHTML('beforeend', `<span class="badge">${appIcon(w.app, 20)}</span>`); b.setAttribute('aria-label', w.title + ', minimised'); kids.push(b); }
+  const o = btn('opt-b', 'Dock settings', `<span class="opt">${ui.icon('settings')}</span>`, x => ui.show($('opts'), x, { side: set.left ? 'right' : 'top', align: 'center' }), 'opt'); kids.push(o);
+  dock.replaceChildren(...kids); if (had) dock.querySelector(`[data-k="${had}"]`)?.focus({ preventScroll: true });
+  dock.classList.toggle('is-left', set.left && !phone()); edge.classList.toggle('is-left', set.left); edge.hidden = !set.away || phone();
+  dock.classList.toggle('is-away', set.away && !phone() && !dock.matches(':hover, :focus-within') && !dock.dataset.in);
+  for (const b of $('opts').querySelectorAll('[data-o]')) b.setAttribute('aria-checked', { grow: set.grow, away: set.away, left: set.left, bottom: !set.left }[b.dataset.o]);
+}
+dock.addEventListener('pointermove', e => { if (!set.grow || e.pointerType === 'touch' || phone()) return; const v = set.left ? e.clientY : e.clientX; dock.querySelectorAll('.dk').forEach(b => { const r = b.getBoundingClientRect(), d = Math.abs(v - (set.left ? r.top + r.height / 2 : r.left + r.width / 2)); b.style.setProperty('--s', (1 + 0.6 * Math.max(0, 1 - d / 130) ** 1.5).toFixed(3)); }); });
+const come = () => { clearTimeout(t); dock.dataset.in = 1; dock.classList.remove('is-away'); }, leave = () => { clearTimeout(t); t = setTimeout(() => { delete dock.dataset.in; if (set.away && !phone() && !dock.matches(':hover, :focus-within') && !$('opts').matches(':popover-open')) dock.classList.add('is-away'); }, 500); };
+edge.addEventListener('pointerenter', come); edge.onclick = () => { come(); dock.querySelector('.dk').focus(); }; dock.addEventListener('pointerenter', come); dock.addEventListener('focusin', come); dock.addEventListener('focusout', leave);
+dock.addEventListener('pointerleave', () => { dock.querySelectorAll('.dk').forEach(b => b.style.removeProperty('--s')); leave(); });
+dock.addEventListener('keydown', e => { const all = [...dock.querySelectorAll('.dk')], i = all.indexOf(document.activeElement), n = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: all.length - 1 }[e.key]; if (n !== undefined) { e.preventDefault(); all[(n + all.length) % all.length].focus(); } if (e.key === 'Escape') { const f = D.front(); f ? f.el.focus() : document.activeElement.blur(); } });
+document.addEventListener('keydown', e => { if (e.altKey && e.code === 'KeyD') { e.preventDefault(); come(); dock.querySelector('.dk').focus(); } });
+$('opts').onclick = e => { const o = e.target.closest('[data-o]')?.dataset.o; if (!o) return; if (o === 'left' || o === 'bottom') set.left = o === 'left'; else set[o] = !set[o]; ui.hide($('opts')); draw(); if (o === 'away' && set.away) { setTimeout(() => { const f = D.front(); f ? f.el.focus({ preventScroll: true }) : document.activeElement.blur(); leave(); }, 30); } };
+desk.addEventListener('contextmenu', e => { if (e.target.closest('.dock')) { e.preventDefault(); ui.show($('opts'), dock, { at: { x: e.clientX, y: e.clientY } }); } });
+document.addEventListener('desk', draw); addEventListener('resize', draw);
+document.addEventListener('ui:state', () => { set = { grow: true, away: ui.state === 'hides-itself', left: ui.state === 'on-the-left' }; delete dock.dataset.in; usual(); const r = D.of('reports')[0]; r.min = true; if (ui.state === 'nothing-open') D.clear(); D.tell(); draw(); if (ui.state === 'default' && !phone()) { const b = [...dock.querySelectorAll('.dk')], at = 2; b.forEach((x, i) => { const s = 1 + 0.6 * Math.max(0, 1 - Math.abs(i - at) * 60 / 130) ** 1.5; x.style.setProperty('--s', s); }); b[at].querySelector('.nm').style.display = 'block'; dock.addEventListener('pointerenter', () => b[at].querySelector('.nm').style.removeProperty('display'), { once: true }); } });
+</script>
+</body>
+</html>

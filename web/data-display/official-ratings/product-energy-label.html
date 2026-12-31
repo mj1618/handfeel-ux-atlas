@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Energy label on a product</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+[hidden] { display: none !important; }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 960px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); display: grid; gap: var(--sp-6); }
+.wrap > *, .stack > * { min-width: 0; }
+.stack { display: grid; gap: var(--sp-4); align-content: start; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-16); gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+.g-A { --g: var(--good); } .g-B { --g: color-mix(in oklab, var(--good) 72%, var(--warn)); } .g-C { --g: color-mix(in oklab, var(--good) 38%, var(--warn)); } .g-D { --g: var(--warn); }
+.g-E { --g: color-mix(in oklab, var(--warn) 66%, var(--bad)); } .g-F { --g: color-mix(in oklab, var(--warn) 32%, var(--bad)); } .g-G { --g: var(--bad); } .g-none { --g: var(--text-muted); }
+.tag { display: inline-grid; place-items: center start; flex: none; background: var(--g); color: var(--surface); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; line-height: 1; min-width: 38px; height: 24px; padding: 0 16px 0 9px; font-size: var(--fs-14); clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%); }
+.tag--lg { height: 64px; min-width: 104px; font-size: 40px; padding: 0 36px 0 18px; clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 50%, calc(100% - 26px) 100%, 0 100%); }
+.num { display: inline-grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: var(--r-sm); background: var(--g); color: var(--surface); font-weight: var(--fw-strong); font-size: var(--fs-14); line-height: 1; }
+.num--lg { width: 64px; height: 64px; font-size: 40px; border-radius: var(--r-md); }
+.num.is-none, .tag.is-none { background: var(--surface-2); color: var(--text-muted); }
+/* ---- this option ---- */
+.wrap { max-width: 1040px; }
+.set { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-5); align-items: end; } .set .ui-field { width: 150px; }
+.cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-5); }
+.card { border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-5); display: grid; gap: var(--sp-4); align-content: start; }
+.card svg { width: 56px; height: 112px; justify-self: center; color: var(--text-muted); }
+.lab { appearance: none; font: inherit; color: inherit; background: none; border: 1px solid var(--line-press); border-radius: var(--r-md); padding: 6px 12px 6px 6px; display: flex; align-items: center; gap: var(--sp-3); cursor: pointer; justify-self: start; min-height: 44px; text-align: left; } .lab:hover { background: var(--wash-1); }
+.lab .tag { height: 32px; min-width: 52px; font-size: var(--fs-20); padding: 0 20px 0 10px; clip-path: polygon(0 0, calc(100% - 13px) 0, 100% 50%, calc(100% - 13px) 100%, 0 100%); }
+.cost b { display: block; font-size: var(--fs-20); line-height: 28px; font-variant-numeric: tabular-nums; }
+.cost .ui-badge { margin-top: var(--sp-1); }
+.sheet { border: 2px solid var(--text); border-radius: var(--r-md); padding: var(--sp-4); display: grid; gap: var(--sp-4); }
+.sheet .bars { display: grid; grid-template-columns: minmax(0, 1fr) auto; row-gap: 3px; align-items: center; } .bars .tag { height: 26px; width: var(--w); } .bars .mine { grid-column: 2; background: var(--text); color: var(--surface); height: 40px; min-width: 72px; display: grid; place-items: center end; padding-right: 14px; font-size: var(--fs-24); font-weight: var(--fw-strong); line-height: 1; clip-path: polygon(18px 0, 100% 0, 100% 100%, 18px 100%, 0 50%); margin-block: -7px; }
+.kwh { margin: 0; text-align: center; border-block: 1px solid var(--line); padding: var(--sp-3) 0; } .kwh b { font-size: var(--fs-32); line-height: 38px; font-variant-numeric: tabular-nums; }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; margin: 0; } .facts dt { font-size: var(--fs-13); color: var(--text-muted); } .facts dd { margin: 0; font-weight: var(--fw-strong); }
+@media (max-width: 760px) { .cards { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); } .card { grid-template-columns: 48px minmax(0, 1fr); gap: var(--sp-3) var(--sp-4); padding: var(--sp-4); } .card svg { grid-row: 1 / 4; width: 44px; height: 88px; align-self: start; } .set .ui-field { flex: 1 1 130px; width: auto; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="ui-spread" style="align-items:end"><div><h1 class="h1">Fridge freezers</h1><p class="p ui-muted">Lowest total cost first: price plus power</p></div>
+    <div class="set"><div class="ui-field"><label class="ui-label" for="rate">Your power price</label><div class="ui-control"><input class="ui-input ui-input--num" id="rate" inputmode="decimal" value="27" aria-describedby="re"><span class="ui-control__affix">p per kWh</span></div></div>
+      <div class="ui-field"><label class="ui-label" for="yrs">You keep it</label><span class="ui-select"><select id="yrs"><option value="5">5 years</option><option value="8">8 years</option><option value="12" selected>12 years</option><option value="15">15 years</option></select></span></div></div></header>
+  <p class="ui-error" id="re" hidden><i data-ui-icon="alert sm"></i><span>Type the pence per kWh from your bill, such as 27</span></p>
+  <ul class="cards" id="cards"></ul>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="label" aria-labelledby="lt"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="lt">Energy label</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body stack" id="lb"></div></dialog>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, S = ui.state;
+const gbp = (n) => '£' + Math.round(n).toLocaleString('en-GB');
+/* Energy bands of homes: letter, lowest score, highest score */
+const BANDS = [['A', 92, 100], ['B', 81, 91], ['C', 69, 80], ['D', 55, 68], ['E', 39, 54], ['F', 21, 38], ['G', 1, 20]];
+const bandOf = (n) => BANDS.find(([, lo]) => n >= lo)[0];
+/* Food hygiene: number, words, colour of the grade */
+const HYG = [['Urgent improvement needed', 'G'], ['Major improvement needed', 'F'], ['Some improvement needed', 'E'], ['Generally satisfactory', 'C'], ['Good', 'B'], ['Very good', 'A']];
+const tag = (g, big) => `<span class="tag g-${g}${big ? ' tag--lg' : ''}">${g}</span>`;
+const hyg = (n, big) => `<span class="num g-${HYG[n][1]}${big ? ' num--lg' : ''}">${n}</span>`;
+
+/* ---- this option ---- */
+const P = [
+  { id: 'n', name: 'Norrby 340', price: 899, g: 'C', kwh: 160, l: 341, db: 34 },
+  { id: 'v', name: 'Velden Frost 330', price: 629, g: 'E', kwh: 250, l: 332, db: 38 },
+  { id: 'h', name: 'Halden Slim 300', price: 449, g: 'F', kwh: 310, l: 303, db: 41 },
+];
+if (S === 'old-or-missing-label') { P[1] = { ...P[1], g: '', note: 'No label yet', why: 'The maker has not sent a label for this model. Ask in the shop before you buy.', kwh: 0 }; P[2] = { ...P[2], g: '', note: 'A+ on the old scale', why: 'Old labels went up to A+++. They cannot be compared with A to G of today. The use per year still can.' }; }
+const pic = '<svg viewBox="0 0 56 112" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="3" width="46" height="102" rx="5"/><path d="M5 66h46M13 24v24M13 74v14M12 105v5M44 105v5"/></svg>';
+$('cards').innerHTML = P.map((p) => `<li class="card" data-id="${p.id}">${pic}<div><h2 class="h2">${p.name}</h2><p class="p ui-num">${gbp(p.price)} <span class="ui-muted">· ${p.l} litres</span></p></div>
+  <button class="lab" data-lab="${p.id}">${p.g ? tag(p.g) : '<span class="tag is-none" aria-hidden="true">?</span>'}<span class="ui-two ui-two--wrap"><span>${p.g ? `Class ${p.g}` : p.note}</span><small>${p.g ? 'A to G. See label' : 'What this means'}</small></span></button>
+  <div class="cost"><b data-y></b><span class="ui-muted" data-t></span><div><span class="ui-badge ui-badge--good" data-best hidden>Lowest total cost</span></div></div></li>`).join('');
+const card = (id) => $('cards').querySelector(`[data-id="${id}"]`);
+function rate() { const v = Number($('rate').value.trim().replace(',', '.').replace(/p$/, '')); return v > 0 && v < 200 ? v / 100 : NaN; }
+function figures(move) {
+  const r = rate(), y = +$('yrs').value; if (Number.isNaN(r)) return;
+  const all = P.map((p) => ({ ...p, year: p.kwh * r, total: p.kwh ? p.price + p.kwh * r * y : Infinity })).sort((a, b) => a.total - b.total);
+  all.forEach((p, i) => { const c = card(p.id); c.querySelector('[data-y]').textContent = p.kwh ? `${gbp(p.year)} a year to run` : 'Running cost not known'; c.querySelector('[data-t]').textContent = p.kwh ? `${gbp(p.total)} in ${y} years, with the price` : ''; c.querySelector('[data-best]').hidden = i > 0; if (move) $('cards').append(c); });
+}
+$('rate').addEventListener('input', () => { if (rate()) { $('re').hidden = true; $('rate').removeAttribute('aria-invalid'); } figures(); });
+$('rate').addEventListener('change', () => { const bad = Number.isNaN(rate()); $('re').hidden = !bad; bad ? $('rate').setAttribute('aria-invalid', 'true') : $('rate').removeAttribute('aria-invalid'); figures(true); });
+$('yrs').addEventListener('change', () => figures(true));
+function label(id) {
+  const p = P.find((x) => x.id === id); $('lt').textContent = p.name;
+  $('lb').innerHTML = p.g ? `<div class="sheet"><div class="bars" role="img" aria-label="Class ${p.g} on a scale from A to G">${[...'ABCDEFG'].map((l, i) => `<span class="tag g-${l}" style="grid-row:${i + 1};--w:${30 + i * 10}%">${l}</span>${l === p.g ? `<span class="mine" style="grid-row:${i + 1}">${l}</span>` : ''}`).join('')}</div>
+    <p class="kwh"><b>${p.kwh}</b> kWh a year</p><dl class="facts"><div><dt>Fridge</dt><dd>${Math.round(p.l * .7)} L</dd></div><div><dt>Freezer</dt><dd>${p.l - Math.round(p.l * .7)} L</dd></div><div><dt>Noise</dt><dd>${p.db} dB</dd></div></dl></div>
+    <p class="p">${p.g === 'C' ? 'A good class for this size. Few fridges are an A or B.' : `Uses ${p.kwh - 160} kWh a year more than the C model here.`}</p>` : `<p class="p">${p.why}</p>${p.kwh ? `<p class="p"><b>${p.kwh} kWh a year</b></p>` : ''}`;
+  ui.open('label');
+}
+$('cards').addEventListener('click', (e) => { const b = e.target.closest('[data-lab]'); if (b) label(b.dataset.lab); });
+figures(true);
+if (S === 'label-open') addEventListener('load', () => card('v').querySelector('.lab').click());
+if (S === 'price-not-readable') { $('rate').value = 'cheap'; $('rate').dispatchEvent(new Event('change', { bubbles: true })); }
+</script>
+</body>
+</html>

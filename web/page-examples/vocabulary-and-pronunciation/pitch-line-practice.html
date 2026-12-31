@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pitch line over the speaker's</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.page { max-width: 860px; margin-inline: auto; padding: 32px; display: grid; gap: 20px; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: 12px 24px; }
+h1 { margin: 0; font-size: var(--fs-24); line-height: 1.35; } .en { margin: 2px 0 0; }
+.verdict { margin: 0; min-height: 56px; } .verdict b { display: block; font-size: var(--fs-20); line-height: var(--lh-20); } .verdict span { color: var(--text-muted); }
+.plot { position: relative; padding-left: 40px; }
+.plot > span { position: absolute; left: 0; color: var(--text-muted); font-size: var(--fs-13); } .plot > .hi { top: 8px; } .plot > .lo { bottom: 48px; }
+.plot svg { display: block; width: 100%; height: 280px; overflow: visible; }
+.plot path { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.model { stroke: color-mix(in oklab, var(--accent) 26%, var(--surface)); stroke-width: 26; }
+.me { stroke: var(--text); stroke-width: 4; } .me.off { stroke: var(--bad); stroke-width: 6; }
+.grid { stroke: var(--line); vector-effect: non-scaling-stroke; }
+.syl { display: grid; margin: 4px 0 0; } .syl span { text-align: center; font-size: var(--fs-16); line-height: 32px; border-radius: var(--r-md); min-width: 0; } .syl .strong { font-weight: var(--fw-strong); }
+.syl .off { color: var(--bad); font-weight: var(--fw-strong); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.dot { position: absolute; width: 14px; height: 14px; margin: -7px; border-radius: 50%; background: var(--text); box-shadow: 0 0 0 3px var(--surface); pointer-events: none; }
+.key { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; padding: 0; list-style: none; font-size: var(--fs-13); color: var(--text-muted); } .key li { display: flex; align-items: center; gap: 8px; }
+.key i { width: 28px; height: 12px; border-radius: 6px; background: color-mix(in oklab, var(--accent) 26%, var(--surface)); } .key .k2 { height: 4px; background: var(--text); }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; } .note { margin: 0; }
+@media (max-width: 639px) { .page { padding: 20px 16px 32px; gap: 16px; } .plot { padding-left: 0; } .plot > .hi { top: -4px; } .plot > .lo { display: none; } .plot svg { height: 220px; } .model { stroke-width: 20; } .syl span { font-size: var(--fs-14); }
+  .acts .ui-btn { flex: 1; } .acts .ui-btn--primary { flex: 1 0 100%; } .top .ui-segment { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="top"><div><h1 id="t"></h1><p class="ui-muted en" id="en"></p></div>
+    <span class="ui-segment" role="group" aria-label="Say it as" id="kind"><button aria-pressed="true" data-value="ask">As a question</button><button aria-pressed="false" data-value="tell">As a statement</button></span></div>
+  <p class="verdict" id="v" role="status"></p>
+  <div><div class="plot" id="plot"><span class="hi">High</span><span class="lo">Low</span><svg id="svg" viewBox="0 0 1000 100" preserveAspectRatio="none" role="img"></svg><div class="syl" id="syl"></div><i class="dot" id="dot" hidden></i></div></div>
+  <ul class="key"><li><i></i>Marta</li><li id="k2"><i class="k2"></i>You, moved to the height of Marta’s voice</li></ul>
+  <div class="ui-alert ui-alert--warn" id="trouble" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title" id="tt"></p><p id="tx"></p></div></div>
+  <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="rec" data-ui-key="r"><i data-ui-icon="mic"></i><span></span></button><button class="ui-btn ui-btn--lg" id="pm" data-ui-key="1"><i data-ui-icon="play"></i>Hear Marta</button><button class="ui-btn ui-btn--lg" id="py" data-ui-key="2"><i data-ui-icon="play"></i>Hear yourself</button></div>
+  <p class="ui-small ui-muted note">Example: your microphone stays off. The page hums the tunes, and your tries are made up.</p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+// one syllable: [text, seconds, start height, end height, stressed]. Heights 0 low to 1 high, inside the voice of who speaks.
+const X = {
+  ask: { t: '¿Me puede enviar la factura?', en: 'Can you send me the invoice?', lang: 'es', who: 'Marta',
+    m: [['me', .15, .42, .46], ['pue', .19, .5, .62, 1], ['de', .14, .58, .52], ['en', .15, .48, .46], ['viar', .24, .5, .6, 1], ['la', .13, .5, .44], ['fac', .19, .4, .36], ['tu', .22, .34, .5, 1], ['ra', .26, .62, .98]],
+    tries: [{ y: [.4, .48, .62, .7, .6, .52, .46, .5, .62, .64, .52, .46, .42, .38, .42, .44, .34, .16], b: 'Go up at the end', s: 'Your voice falls on “ra”, so it sounds like a statement.' },
+      { y: [.42, .46, .54, .62, .58, .5, .46, .46, .52, .6, .5, .44, .4, .36, .36, .46, .54, .72], b: 'Higher on the last “ra”', s: 'It goes up now, but only half as far as Marta.' },
+      { y: [.4, .46, .5, .6, .6, .52, .46, .47, .52, .6, .5, .46, .4, .38, .36, .5, .62, .94], b: 'That is a question', s: 'Your line stays with Marta’s to the end.' }] },
+  tell: { t: 'Me puede enviar la factura.', en: 'You can send me the invoice.', lang: 'es', who: 'Marta',
+    m: [['me', .15, .5, .56], ['pue', .19, .66, .8, 1], ['de', .14, .74, .66], ['en', .15, .6, .56], ['viar', .24, .58, .62, 1], ['la', .13, .5, .44], ['fac', .19, .42, .4], ['tu', .22, .44, .3, 1], ['ra', .26, .2, .06]],
+    tries: [{ y: [.5, .54, .6, .74, .7, .62, .58, .56, .58, .62, .5, .46, .42, .42, .46, .52, .6, .72], b: 'Come down at the end', s: 'Your voice goes up on “tu” and “ra”, so it sounds like a question.' },
+      { y: [.5, .55, .64, .78, .74, .64, .6, .55, .58, .6, .5, .45, .42, .4, .42, .3, .22, .1], b: 'That is a statement', s: 'Your line stays with Marta’s to the end.' }] },
+  tones: { t: '发票 fāpiào', en: 'Invoice, in Mandarin. First tone, then fourth tone.', lang: 'zh', who: 'Lin',
+    m: [['fā', .42, .86, .86, 1], ['piào', .38, .98, .08, 1]],
+    tries: [{ y: [.42, .72, .72, .46], b: 'Start high and stay there on “fā”', s: 'You begin low and climb, which is the second tone. Then let “piào” drop all the way.' },
+      { y: [.84, .84, .92, .4], b: 'Let “piào” drop further', s: '“fā” is level and high now. The fourth tone ends at the bottom of your voice.' },
+      { y: [.86, .85, .97, .1], b: 'Both tones are right', s: 'Level and high, then a full drop.' }] } };
+let kind = 'ask', tr = -1, busy = false, run = 0, ctx, osc;
+const x = () => X[kind], T = () => x().m.reduce((a, s) => a + s[1], 0);
+const heights = who => who === 'm' ? x().m.flatMap(s => [s[2], s[3]]) : x().tries[tr].y;
+// points: a little inside both ends of each syllable, eased between
+function pts(h) { let t = 0; const o = [], L = T(); x().m.forEach((s, i) => { o.push([(t + s[1] * .12) / L, h[i * 2]], [(t + s[1] * .88) / L, h[i * 2 + 1]]); t += s[1]; }); return o; }
+const lin = (p, u) => { if (u <= p[0][0]) return p[0][1]; for (let i = 1; i < p.length; i++) if (u <= p[i][0]) return p[i - 1][1] + (p[i][1] - p[i - 1][1]) * (u - p[i - 1][0]) / (p[i][0] - p[i - 1][0]); return p.at(-1)[1]; };
+// a voice glides: average over a short stretch, shorter towards both ends
+function at(p, u) { const r = Math.min(.035, Math.max(0, u - p[0][0]), Math.max(0, p.at(-1)[0] - u)); let s = 0; for (let k = -4; k <= 4; k++) s += lin(p, u + r * k / 4); return s / 9; }
+const Y = h => 94 - h * 88;
+function path(p, a, b) { let d = ''; const n = Math.max(2, Math.round((b - a) * 120)); for (let i = 0; i <= n; i++) { const u = a + (b - a) * i / n; d += `${i ? 'L' : 'M'}${(u * 1000).toFixed(1)} ${Y(at(p, u)).toFixed(1)}`; } return d; }
+function offs() { if (tr < 0) return []; const m = heights('m'), y = heights('y'); return x().m.map((s, i) => Math.max(Math.abs(m[i * 2] - y[i * 2]), Math.abs(m[i * 2 + 1] - y[i * 2 + 1])) > .2); }
+function draw(upto) {
+  const e = x(), off = upto == null ? offs() : [], m = pts(heights('m')); let t = 0, h = '';
+  e.m.forEach((s, i) => { if (i) h += `<line class="grid" x1="${t / T() * 1000}" x2="${t / T() * 1000}" y1="0" y2="100"/>`; t += s[1]; });
+  h += `<path class="model" d="${path(m, m[0][0], m.at(-1)[0])}"/>`;
+  if (tr >= 0) { const y = pts(heights('y')), a = y[0][0], b = y.at(-1)[0]; h += `<path class="me" d="${path(y, a, upto == null ? b : Math.max(a + .001, Math.min(b, upto)))}"/>`;
+    let q = 0; e.m.forEach((s, i) => { const u = q / T(), w = (q + s[1]) / T(); if (off[i]) h += `<path class="me off" d="${path(y, Math.max(a, u), Math.min(b, w))}"/>`; q += s[1]; }); }
+  $('svg').innerHTML = h;
+  if (upto != null) return;
+  $('t').textContent = e.t; $('t').lang = e.lang; $('en').textContent = e.en; $('kind').hidden = kind === 'tones';
+  $('syl').lang = e.lang; $('syl').style.gridTemplateColumns = e.m.map(s => `minmax(0, ${s[1]}fr)`).join(' ');
+  $('syl').innerHTML = e.m.map((s, i) => `<span class="${s[4] ? 'strong' : ''} ${off[i] ? 'off' : ''}">${s[0]}</span>`).join('');
+  $('v').innerHTML = tr < 0 ? `<b>Follow the thick line with your voice</b><span>${kind === 'ask' ? 'A question goes up at the end.' : kind === 'tell' ? 'A statement comes down at the end.' : 'Level first, then a sharp drop.'}</span>` : `<b>${e.tries[tr].b}</b><span>${e.tries[tr].s}</span>`;
+  $('svg').setAttribute('aria-label', tr < 0 ? `Pitch of ${e.who}` : `Pitch of ${e.who} and you. ${off.some(Boolean) ? 'Different on ' + e.m.filter((s, i) => off[i]).map(s => s[0]).join(', ') : 'Together all the way'}`);
+  $('k2').hidden = $('py').hidden = tr < 0; document.querySelector('.key li').lastChild.textContent = e.who; $('k2').lastChild.textContent = `You, moved to the height of ${e.who}’s voice`; $('pm').lastChild.textContent = `Hear ${e.who}`;
+  $('rec').querySelector('span').textContent = tr < 0 ? 'Say it' : 'Say it again';
+}
+function dot(u, h) { const s = $('svg'), d = $('dot'); d.hidden = false; d.style.left = s.offsetLeft + u * s.clientWidth + 'px'; d.style.top = s.offsetTop + Y(h) / 100 * s.clientHeight + 'px'; }
+function halt() { run++; try { osc && osc.stop(); } catch {} osc = null; $('dot').hidden = true; }
+function follow(p, secs, each, end) { const me = run, t0 = performance.now(); (function step() { if (me !== run) return; const u = (performance.now() - t0) / 1000 / secs; if (u >= 1) { $('dot').hidden = true; return end && end(); } dot(u, at(p, u)); each && each(u); requestAnimationFrame(step); })(); }
+function hear(who) {
+  halt(); ctx ||= new (window.AudioContext || window.webkitAudioContext)(); ctx.resume();
+  const p = pts(heights(who)), L = T() * 1.25, base = who === 'm' ? 165 : 105, o = osc = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain(), t0 = ctx.currentTime + .02;
+  o.type = 'triangle'; f.type = 'lowpass'; f.frequency.value = 1100; o.connect(f).connect(g).connect(ctx.destination);
+  for (let i = 0; i <= 60; i++) o.frequency.linearRampToValueAtTime(base * 2 ** at(p, i / 60), t0 + i / 60 * L);
+  let q = 0; g.gain.setValueAtTime(.001, t0); x().m.forEach(s => { const a = t0 + q / T() * L, d = s[1] / T() * L; g.gain.linearRampToValueAtTime(s[4] ? .3 : .18, a + d * .3); g.gain.linearRampToValueAtTime(.05, a + d); q += s[1]; }); g.gain.linearRampToValueAtTime(.0001, t0 + L + .05);
+  o.start(t0); o.stop(t0 + L + .08); follow(p, L);
+}
+function trouble(a, b) { $('trouble').hidden = !a; if (a) { $('tt').textContent = a; $('tx').textContent = b; } }
+const BLOCKED = ['The microphone is blocked', 'Allow it beside the address of this page, then press Say it again.'], NOISE = ['Too much noise to find your voice', 'Go somewhere quieter or use a headset. This did not count as a try.'];
+$('rec').onclick = () => {
+  if (busy) return; trouble();
+  if (ui.state === 'no-microphone') return trouble(...BLOCKED);
+  halt(); const old = tr; busy = true; tr = Math.min(tr + 1, x().tries.length - 1); $('rec').setAttribute('aria-disabled', 'true'); $('rec').querySelector('span').textContent = 'Listening'; $('v').innerHTML = '<b>Speak now</b><span>The line follows your voice.</span>';
+  document.querySelectorAll('.syl .off').forEach(s => s.classList.remove('off'));
+  follow(pts(heights('y')), T() * 1.5, u => draw(u), () => { busy = false; $('rec').removeAttribute('aria-disabled'); if (ui.state === 'too-noisy') { tr = old; draw(); return trouble(...NOISE); } draw(); });
+};
+$('pm').onclick = () => busy || hear('m'); $('py').onclick = () => busy || hear('y');
+$('kind').addEventListener('ui:change', e => { halt(); busy = false; $('rec').removeAttribute('aria-disabled'); kind = e.detail.value; tr = -1; trouble(); draw(); });
+function set() { halt(); busy = false; $('rec').removeAttribute('aria-disabled'); const s = ui.state || 'default'; kind = s === 'tones' ? 'tones' : 'ask'; tr = s === 'default' || s === 'tones' ? 0 : s === 'matches' ? 2 : -1; draw(); trouble(...(s === 'no-microphone' ? BLOCKED : s === 'too-noisy' ? NOISE : [])); }
+set(); document.addEventListener('ui:state', set);
+</script>
+</body>
+</html>

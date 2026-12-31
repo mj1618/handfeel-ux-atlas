@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Words saved while reading</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.page { max-width: 1080px; margin-inline: auto; padding: 32px; display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px 48px; align-items: start; }
+.tabs { display: none; }
+.mail h1 { margin: 0 0 4px; font-size: var(--fs-24); line-height: var(--lh-24); } .mail > p { margin: 0 0 20px; }
+.text { font-size: 19px; line-height: 2; max-width: 62ch; } .text p { margin: 0 0 14px; }
+.w { padding: 2px 1px; margin: 0; border: 0; border-radius: 4px; background: none; color: inherit; font: inherit; line-height: 1.4; cursor: pointer; }
+.w.l1 { padding-inline: 9px; margin-inline: -8px; } .w.l2 { padding-inline: 6px; margin-inline: -5px; }
+.w:hover { background: var(--wash-2); }
+.w.s1 { background: color-mix(in oklab, var(--accent) 24%, var(--surface)); }
+.w.s2 { background: color-mix(in oklab, var(--accent) 18%, var(--surface)); }
+.w.s3 { background: color-mix(in oklab, var(--accent) 8%, var(--surface)); }
+.w.s1, .w.s2, .w.s3 { box-shadow: inset 0 -2px 0 var(--accent); }
+.w[aria-expanded="true"] { outline: 2px solid var(--accent); outline-offset: 1px; }
+.side { display: grid; gap: 12px; min-width: 0; } .side h2 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); }
+.saved { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.saved li { border-bottom: 1px solid var(--line); }
+.saved button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; width: 100%; padding: 10px 4px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.saved button:hover { background: var(--wash-1); } .saved .new button { background: var(--wash-accent); }
+.saved small { grid-column: 1 / -1; color: var(--text-muted); font-size: var(--fs-13); line-height: 1.45; } .saved small b { color: var(--text); }
+.bars { display: grid; grid-template-columns: repeat(4, 14px); gap: 3px; align-items: center; }
+.bars i { height: 8px; border-radius: 2px; box-shadow: inset 0 0 0 1px var(--line-press); } .bars i.on { background: var(--accent); box-shadow: none; }
+.pop { width: 300px; } .pop:popover-open { display: grid; gap: 12px; } .pop__h { margin-bottom: 4px; display: flex; justify-content: space-between; gap: 12px; align-items: start; } .pop__h b { font-size: var(--fs-20); line-height: var(--lh-20); } .pop p { margin: 0; }
+.levels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.levels button { min-height: 44px; padding: 4px 2px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface-float); color: inherit; font: inherit; font-size: var(--fs-13); cursor: pointer; }
+.levels button[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); border-color: transparent; }
+.card { display: grid; gap: 12px; align-content: center; min-height: 170px; text-align: center; font-size: var(--fs-20); line-height: 1.5; } .card p { margin: 0; }
+.gap { display: inline-block; min-width: 90px; border-bottom: 2px solid var(--text); font-weight: var(--fw-strong); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+@media (max-width: 859px) {
+  .page { grid-template-columns: minmax(0, 1fr); padding: 16px 16px 40px; gap: 16px; } .tabs { display: block; } .tabs .ui-segment { display: flex; } .tabs button { flex: 1; }
+  [data-view="read"] .side, [data-view="words"] .mail { display: none; } .text { font-size: 18px; }
+}
+</style>
+</head>
+<body>
+<main class="page" id="page" data-view="read">
+  <div class="tabs"><span class="ui-segment" role="group" aria-label="View" id="tabs"><button aria-pressed="true" data-value="read">Read</button><button aria-pressed="false" data-value="words" id="tw">Words</button></span></div>
+  <article class="mail"><h1 lang="es">Su pedido sale mañana</h1><p class="ui-muted">Press a word you do not know.</p><div class="text" id="text" lang="es"></div></article>
+  <aside class="side" aria-label="Saved words"><div class="ui-spread"><h2 id="count"></h2><button class="ui-btn" id="go">Practise</button></div><ul class="saved" id="saved"></ul>
+    <p class="ui-muted" id="none" hidden>Nothing saved yet. The words you save keep the sentence you found them in.</p></aside>
+</main>
+<div class="ui-popover ui-popover--sheet pop" id="pop" popover aria-label="Word"></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="drill" data-ui-strict><button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dt">Practise</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Stop practising"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="card" id="card" aria-live="polite"></div></div><div class="ui-dialog__foot" id="df"></div></dialog>
+<script>
+const $ = id => document.getElementById(id);
+const TEXT = [['Hola, Laura:'], ['Gracias por su pedido.', 'Ya está listo en el almacén y sale mañana por la mañana.', 'El envío es gratis y tarda dos días.'], ['Le adjunto la factura.', 'Si falta algo, puede devolver la caja sin coste.'], ['Un saludo,', 'Marta Ferrer']];
+const DICT = Object.fromEntries(`hola:hello|gracias:thank you|por:for, in|su:your|pedido:order|ya:already|está:is|listo:ready|en:in|el:the|almacén:warehouse|y:and|sale:leaves|mañana:tomorrow, morning|la:the|envío:delivery|es:is|gratis:free|tarda:takes (time)|dos:two|días:days|le:to you|adjunto:I attach|factura:invoice|si:if|falta:is missing|algo:something|puede:you can|devolver:to return something|caja:box|sin:without|coste:cost|un:a|saludo:greeting, regards`.split('|').map(x => x.split(':')));
+const NAMES = ['laura', 'marta', 'ferrer'], LEVEL = ['', 'New', 'Seen', 'Nearly', 'Known'];
+const START = { pedido: { s: 3, x: 0 }, almacén: { s: 1, x: 1 }, tarda: { s: 1, x: 2 }, factura: { s: 2, x: 3 } };
+const SENT = TEXT.flat().filter(s => s.split(' ').length > 2);
+let saved, fresh = '', cur = null, queue = [], tally;
+const key = w => w.toLowerCase().replace(/[.,:]/g, '');
+const short = k => k.length < 3 ? 'l' + k.length : '';
+const cls = k => saved[k] && saved[k].s < 4 ? 's' + saved[k].s : '';
+$('text').innerHTML = TEXT.map(p => `<p>${p.map(s => { const x = SENT.indexOf(s); return s.split(' ').map(w => { const k = key(w), core = w.replace(/[.,:]$/, ''), tail = w.slice(core.length); return NAMES.includes(k) ? w : `<button class="w ${short(k)}" data-w="${k}" data-x="${x}" aria-haspopup="dialog" aria-expanded="false">${core}</button>${tail}`; }).join(' '); }).join(p.length === 2 && p[0].endsWith(',') ? '<br>' : ' ')}</p>`).join('');
+const bars = s => `<span class="bars" role="img" aria-label="Strength ${s} of 4">${[1, 2, 3, 4].map(i => `<i class="${i <= s ? 'on' : ''}"></i>`).join('')}</span>`;
+const mark = (s, k, by) => s.split(' ').map(w => key(w) === k ? by(w.replace(/[.,:]$/, '')) + (/[.,:]$/.test(w) ? w.slice(-1) : '') : w).join(' ');
+function draw() {
+  document.querySelectorAll('.w').forEach(b => { const k = b.dataset.w, c = `w ${short(k)} ${cls(k)}`.trim(); if (b.className !== c) b.className = c; b.setAttribute('aria-label', b.textContent + (saved[k] ? `, saved, ${LEVEL[saved[k].s]}` : '')); });
+  const ks = Object.keys(saved).sort((a, b) => (b === fresh) - (a === fresh) || saved[a].s - saved[b].s);
+  $('count').textContent = ks.length ? `${ks.length} saved word${ks.length > 1 ? 's' : ''}` : 'Saved words'; $('tw').textContent = ks.length ? `Words (${ks.length})` : 'Words';
+  $('saved').innerHTML = ks.map(k => `<li class="${k === fresh ? 'new' : ''}"><button data-find="${k}"><span><b lang="es">${k}</b> <span class="ui-muted">${DICT[k]}</span></span>${bars(saved[k].s)}<small lang="es">${mark(SENT[saved[k].x], k, w => `<b>${w}</b>`)}</small></button></li>`).join('');
+  $('saved').hidden = !ks.length; $('none').hidden = !!ks.length; $('go').hidden = !ks.some(k => saved[k].s < 4);
+}
+function speak(t) { const s = window.speechSynthesis, v = s && s.getVoices().find(v => v.localService && v.lang.startsWith('es')); if (!v) return ui.toast('This device has no Spanish voice'); s.cancel(); const u = new SpeechSynthesisUtterance(t); u.voice = v; u.lang = v.lang; u.rate = .85; s.speak(u); }
+function pop() {
+  const k = cur.dataset.w, e = saved[k];
+  $('pop').innerHTML = `<div class="pop__h"><div><b lang="es">${k}</b><p>${DICT[k]}</p></div><button class="ui-btn ui-btn--sm" data-say><i data-ui-icon="play"></i>Listen</button></div>` + (e
+    ? `<div><p class="ui-small ui-muted" style="margin-bottom:6px">How well do you know it?</p><div class="levels" role="group" aria-label="How well do you know it?">${[1, 2, 3, 4].map(i => `<button data-level="${i}" aria-pressed="${e.s === i}">${LEVEL[i]}</button>`).join('')}</div></div><button class="ui-btn ui-btn--ghost ui-btn--sm" data-remove style="justify-self:start">Take off my words</button>`
+    : `<button class="ui-btn ui-btn--primary ui-btn--block" data-save autofocus>Save word</button>`);
+}
+$('pop').addEventListener('toggle', e => { if (e.newState === 'closed') document.querySelectorAll('.w[aria-expanded="true"]').forEach(b => b.setAttribute('aria-expanded', 'false')); });
+document.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return; const d = t.dataset;
+  if (d.w) { cur = t; pop(); ui.show($('pop'), t, { align: 'start' }); t.setAttribute('aria-expanded', 'true'); }
+  const k = cur && cur.dataset.w;
+  if ('say' in d) speak(k);
+  if ('save' in d) { saved[k] = { s: 1, x: Math.max(0, +cur.dataset.x) }; fresh = k; draw(); ui.hide($('pop')); cur.focus(); ui.toast(`Saved “${k}” with its sentence`, { action: 'Undo', onAction() { delete saved[k]; draw(); } }); }
+  if (d.level) { saved[k].s = +d.level; draw(); pop(); $('pop').querySelector(`[data-level="${d.level}"]`).focus(); }
+  if ('remove' in d) { const old = saved[k]; delete saved[k]; draw(); ui.hide($('pop')); cur.focus(); ui.toast(`“${k}” is off your words`, { action: 'Undo', onAction() { saved[k] = old; draw(); } }); }
+  if (d.find) { view('read'); const b = document.querySelector(`.w[data-w="${d.find}"][data-x="${saved[d.find].x}"]`); b.scrollIntoView({ block: 'center' }); cur = b; pop(); ui.show($('pop'), b, { align: 'start' }); b.setAttribute('aria-expanded', 'true'); }
+  if ('show' in d) { const q = queue[0]; $('card').innerHTML = `<p lang="es">${mark(SENT[saved[q].x], q, w => `<span class="gap">${w}</span>`)}</p><p class="ui-muted">${DICT[q]}</p>`; $('df').innerHTML = '<div class="two"><button class="ui-btn ui-btn--lg" data-no>Forgot</button><button class="ui-btn ui-btn--primary ui-btn--lg" data-yes>Knew it</button></div>'; ui.settle($('df')); $('df').querySelector('[data-yes]').focus(); }
+  if ('yes' in d || 'no' in d) { const q = queue.shift(); saved[q].s = 'yes' in d ? Math.min(4, saved[q].s + 1) : 1; tally.done++; if ('yes' in d) tally.up++; draw(); ask(); ui.settle($('df'), 300); }
+});
+function ask() {
+  const q = queue[0];
+  if (!q) { $('dt').textContent = 'Done'; $('card').innerHTML = `<p><b>${tally.up} of ${tally.n} stronger</b></p><p class="ui-muted">Their marks in the text are lighter now.</p>`; $('df').innerHTML = '<button class="ui-btn ui-btn--primary" data-ui-close>Back to reading</button>'; $('df').firstChild.focus(); return; }
+  $('dt').textContent = `Which word is missing? ${tally.done + 1} of ${tally.n}`;
+  $('card').innerHTML = `<p lang="es">${mark(SENT[saved[q].x], q, () => '<span class="gap"><span class="ui-sr" lang="en">missing word</span>&nbsp;</span>')}</p><p class="ui-muted">${DICT[q]}</p>`;
+  $('df').innerHTML = '<button class="ui-btn ui-btn--primary ui-btn--block" data-show>Show the word</button>'; $('df').firstChild.focus();
+}
+$('go').onclick = () => { queue = Object.keys(saved).filter(k => saved[k].s < 4).sort((a, b) => saved[a].s - saved[b].s); tally = { n: queue.length, done: 0, up: 0 }; fresh = ''; ui.open('drill', $('go')); ask(); };
+function view(v) { $('page').dataset.view = v; $('tabs').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === v)); }
+$('tabs').addEventListener('ui:change', e => view(e.detail.value));
+function set() {
+  saved = ui.state === 'nothing-saved' ? {} : structuredClone(START); fresh = ''; draw();
+  if (ui.state === 'word-list') view('words');
+}
+set(); document.addEventListener('ui:state', set);
+window.addEventListener('load', () => { if (ui.state === 'word-open') setTimeout(() => document.querySelector('.w[data-w="gratis"]').click(), 60); });
+</script>
+</body>
+</html>

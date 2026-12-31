@@ -72,6 +72,7 @@ Address first, then the order with the total and Pay. The line is never hidden b
 
 - phone: The same line inside the pay sheet of the phone, before the fingerprint.
 - kiosk: In shops for tourists: the tax to claim back instead of the tax to pay.
+- Equivalent to [Import duty and tax calculator](https://mj1618.github.io/handfeel-ux-atlas/index/types/customs-declarations/import-duty-calculator.md) in Customs declarations, goods codes and import duty: Say what it is, where it was made and what it costs. The sum to pay stands beside it.
 
 ## Also consider
 

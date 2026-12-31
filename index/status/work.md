@@ -315,12 +315,12 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Work stage path `value-stream` | component | 24 | reviewed | `timelines` | 1 of 2 | Stages with the time spent in each |
 | Weekly review `weekly-review` | flow | 24 | built | `day-and-week-planning` | 3 of 5 | Goes through open lists step by step to clean up and plan |
 | Cumulative flow chart `cumulative-flow` | component | 23 | mapped |  | 0 of 3 | Work by state over time, to see where it piles up |
-| Interval timer `interval-timer` | screen | 23 | mapped |  | 0 of 6 | Work and rest rounds with colour and sound |
+| Interval timer `interval-timer` | screen | 23 | built | `timers-and-stopwatches` | 5 of 6 | Work and rest rounds with colour and sound |
 | Parent evening booking `parent-evening` | flow | 23 | mapped |  | 0 of 2 | Slots with each teacher without clashes |
 | Compare plans `plan-scenarios` | component | 23 | mapped |  | 0 of 3 | Try another plan without touching the real one |
 | Proposal from idea to decision `proposal-lifecycle` | flow | 23 | mapped |  | 0 of 2 | A numbered draft is discussed in the open, then a named person accepts, defers or rejects it |
 | Schedule builder for events `session-planner` | screen | 23 | mapped |  | 0 of 2 | Drag talks into rooms and times and see clashes |
-| Stopwatch `stopwatch` | component | 23 | mapped |  | 0 of 2 | Counts up, with laps |
+| Stopwatch `stopwatch` | component | 23 | built | `timers-and-stopwatches` | 3 of 3 | Counts up, with laps |
 | Session template with overbooking `clinic-session-template` | component | 22 | mapped |  | 0 of 2 | Sets which slots open when, for which visit type, and how many extra |
 | One-to-one meetings at an event `event-meeting-slots` | flow | 22 | mapped |  | 0 of 2 | Ask people for a meeting, get a slot and a table |
 | Group activity organiser `group-activity` | screen | 22 | mapped |  | 0 of 2 | Time, meeting place, route and who joins |

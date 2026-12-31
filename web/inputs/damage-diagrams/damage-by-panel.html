@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<title>Damage by panel</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  .wrap { width: 100%; max-width: 1104px; margin-inline: auto; padding: var(--sp-8); } .hd { margin-bottom: var(--sp-5); } .hd h1 { font-size: var(--fs-24); line-height: 32px; } .hd p { color: var(--text-muted); }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 304px; gap: var(--sp-8); align-items: start; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .pad { display: block; width: 100%; cursor: crosshair; border-radius: var(--r-md); touch-action: manipulation; user-select: none; -webkit-user-select: none; } .pad:focus { outline: 0; } .pad:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; } .pad svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .view { position: relative; min-width: 0; } .cross { display: none; pointer-events: none; stroke: var(--accent); stroke-width: 1.500; fill: none; } .pad:focus-visible .cross { display: block; } .is-locked .pad { cursor: default; }
+  .pin { position: absolute; z-index: 1; width: 26px; height: 26px; margin: -13px 0 0 -13px; padding: 0; display: grid; place-items: center; border: 2px solid var(--surface); border-radius: 50%; background: var(--bad); color: var(--surface); font: var(--fw-strong) 12px/1 var(--font-ui); cursor: pointer; touch-action: none; }
+  .pin::after { content: ""; position: absolute; inset: -10px; border-radius: 50%; } .pin.is-on { box-shadow: 0 0 0 3px var(--bad); z-index: 2; } .pin:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .pin--flat { position: static; margin: 0; flex: none; cursor: inherit; border: 0; } .pin--flat::after { content: none; }
+  .bar { display: none; }
+  @media (max-width: 860px) { html { --bar-bottom: 76px; } .wrap { padding: var(--sp-5) var(--sp-4) 104px; } .hd { margin-bottom: var(--sp-4); } .hd h1 { font-size: 22px; line-height: 28px; } .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+    .bar { position: fixed; inset: auto 0 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4); background: var(--surface); border-top: 1px solid var(--line); } .only-wide { display: none !important; } }
+  .car path, .car circle { stroke: color-mix(in oklab, var(--text) 62%, var(--surface)); stroke-width: 1.300; fill: none; vector-effect: non-scaling-stroke; } .car .p { fill: var(--surface); } .car .g { fill: var(--surface-2); } .car .t { fill: color-mix(in oklab, var(--text) 16%, var(--surface)); } .car .l { fill: color-mix(in oklab, var(--text) 7%, var(--surface)); } .car .o { stroke-width: 2; stroke: color-mix(in oklab, var(--text) 80%, var(--surface)); }
+  .views { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); gap: var(--sp-6) var(--sp-5); } .views .view { grid-column: span 12; } .views .v-front, .views .v-rear { grid-column: span 6; } .views .v-roof { grid-column: span 12; } .view h3 { font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-medium); color: var(--text-muted); text-align: center; margin-top: var(--sp-2); }
+  .v-roof { order: 4; } .v-front { order: 3; } .v-rear { order: 5; } .v-front, .v-rear { align-self: end; }
+  @media (max-width: 640px) { .views { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5) var(--sp-4); } .views .view, .views .v-roof { grid-column: 1 / -1; } .views .v-front, .views .v-rear { grid-column: span 1; order: 3; } }
+  .part { cursor: pointer; outline: 0; } .part:hover > * { fill: color-mix(in oklab, var(--text) 12%, var(--surface)); } .part:focus-visible > * { stroke: var(--accent); stroke-width: 3; } .part.is-1 > * { fill: color-mix(in oklab, var(--bad) 22%, var(--surface)); } .part.is-2 > * { fill: color-mix(in oklab, var(--bad) 52%, var(--surface)); } .part.is-3 > * { fill: var(--bad); }
+  .part.is-on > * { stroke: var(--accent); stroke-width: 3; }
+  .key { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); margin-top: var(--sp-6); font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); justify-content: center; } .key span { display: inline-flex; align-items: center; gap: var(--sp-2); }
+  .sw { flex: none; width: 16px; height: 16px; border-radius: 4px; border: 1px solid color-mix(in oklab, var(--text) 40%, var(--surface)); } .sw--1 { background: color-mix(in oklab, var(--bad) 22%, var(--surface)); } .sw--2 { background: color-mix(in oklab, var(--bad) 52%, var(--surface)); } .sw--3 { background: var(--bad); }
+  .rows { margin: var(--sp-3) 0 var(--sp-4); border-bottom: 1px solid var(--line); } .rows li { border-top: 1px solid var(--line); } .rows button { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 2px var(--sp-3); align-items: center; width: 100%; min-height: 56px; padding: var(--sp-2) 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .rows b { font-weight: var(--fw-medium); } .rows button:hover b { text-decoration: underline; text-underline-offset: 3px; } .rows small { grid-column: 2; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .none { color: var(--text-muted); margin: var(--sp-2) 0 var(--sp-5); } aside .ui-field { margin-bottom: var(--sp-5); }
+  @media (min-width: 641px) { #pop { width: 336px; } } #pop form { display: grid; gap: var(--sp-4); } .what { display: flex; flex-wrap: wrap; gap: 6px; border: 0; margin: 0; padding: 0; } .what legend, .how legend { padding: 0; margin-bottom: var(--sp-2); font-weight: var(--fw-medium); } .how { border: 0; margin: 0; padding: 0; } .how .ui-choice { padding-block: 6px; } .foot { display: flex; justify-content: space-between; gap: var(--sp-2); }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hd"><h1>Which parts are damaged?</h1><p>White hatchback, KLM 482</p></header>
+  <div class="cols"><div><div class="views" id="views"></div><p class="key"><span><i class="sw sw--1"></i>Polish out</span><span><i class="sw sw--2"></i>Repair and paint</span><span><i class="sw sw--3"></i>Replace</span></p></div>
+    <aside><h2 id="n" aria-live="polite"></h2><div id="side"></div>
+      <div class="ui-field"><label class="ui-label" for="more">Or choose from a list</label><span class="ui-select"><select id="more"><option value="">Choose a part</option></select></span></div>
+      <button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block only-wide" data-save></button></aside></div>
+</main>
+<div class="bar"><b id="n2"></b><button class="ui-btn ui-btn--primary ui-btn--lg" data-save></button></div>
+<div class="ui-popover ui-popover--sheet" id="pop" popover aria-labelledby="pt"><form id="f"><h2 id="pt"></h2>
+  <fieldset class="what"><legend>What do you see?</legend><span id="kinds" class="ui-row ui-row--wrap" style="gap:6px"></span></fieldset>
+  <fieldset class="how"><legend>What does it need?</legend><div class="ui-choices" id="hows"></div></fieldset><p class="ui-error" id="err" hidden><i data-ui-icon="alert sm"></i><span></span></p>
+  <div class="foot"><button class="ui-btn ui-btn--ghost ui-btn--danger-quiet" type="button" id="clear">Not damaged</button><button class="ui-btn ui-btn--primary">Done</button></div></form></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const few = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`, cap = (t) => t[0].toUpperCase() + t.slice(1), low = (t) => t[0].toLowerCase() + t.slice(1);
+const phone = matchMedia('(max-width: 860px)');
+/* a drawing to press on: pointer, or arrow keys and Enter. at(x, y) in the units of the drawing; draw(x1, y1, x2, y2) after a drag */
+function pressable(pad, { at, draw, say, locked = () => false }) {
+  const svg = $('svg', pad), { width: w, height: h } = svg.viewBox.baseVal; let x = w / 2, y = h / 2, from = null;
+  svg.insertAdjacentHTML('beforeend', '<g class="cross"><circle r="9"/><path d="M-15 0H-4M4 0H15M0 -15V-4M0 4V15"/></g>'); const cross = $('.cross', svg);
+  const point = (e) => { const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse()); return [Math.max(0, Math.min(w, p.x)), Math.max(0, Math.min(h, p.y))]; };
+  const move = () => cross.setAttribute('transform', `translate(${x} ${y})`); move();
+  if (draw) { pad.style.touchAction = 'none';
+    pad.addEventListener('pointerdown', (e) => { if (locked() || e.button) return; from = point(e); pad.setPointerCapture(e.pointerId); });
+    pad.addEventListener('pointermove', (e) => { if (from) draw(...from, ...point(e), false); });
+    pad.addEventListener('pointerup', (e) => { if (!from) return; const [a, b] = from, [c, d] = point(e); from = null; if (Math.hypot(c - a, d - b) < 6) { draw(null); at(c, d, e); } else draw(a, b, c, d, true, e); });
+    pad.addEventListener('pointercancel', () => { from = null; draw(null); });
+  } else pad.addEventListener('click', (e) => { if (!locked()) at(...point(e), e); });
+  pad.addEventListener('keydown', (e) => { if (locked() || e.ctrlKey || e.metaKey || e.altKey) return;
+    const s = e.shiftKey ? 20 : 5, d = { ArrowLeft: [-s, 0], ArrowRight: [s, 0], ArrowUp: [0, -s], ArrowDown: [0, s] }[e.key];
+    if (d) { e.preventDefault(); x = Math.max(0, Math.min(w, x + d[0])); y = Math.max(0, Math.min(h, y + d[1])); move(); ui.say(say(x, y) || 'Beside it'); }
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); at(x, y, e); } });
+}
+/* a pin can be dragged to correct it; a press without moving selects it */
+function pinDrag(pin, view, { moved, done }) {
+  let start = null, far = false; const svg = $('svg', view), { width: w, height: h } = svg.viewBox.baseVal;
+  pin.addEventListener('pointerdown', (e) => { if (e.button) return; start = [e.clientX, e.clientY]; far = false; pin.setPointerCapture(e.pointerId); });
+  pin.addEventListener('pointermove', (e) => { if (!start) return; if (!far && Math.hypot(e.clientX - start[0], e.clientY - start[1]) < 5) return; far = true;
+    const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse()); if (moved(p.x, p.y)) { pin.style.left = `${p.x / w * 100}%`; pin.style.top = `${p.y / h * 100}%`; } });
+  pin.addEventListener('pointerup', () => { if (start && far) done(); start = null; }); pin.addEventListener('pointercancel', () => { if (start && far) done(); start = null; });
+  pin.addEventListener('click', (e) => { if (far) { e.stopImmediatePropagation(); far = false; } }, true);
+}
+/* the car: four drawings; the right side is the left one mirrored. A part is [id, name, path, look]; @ becomes the side */
+const SIDE = { w: 400, h: 142, body: 'M18 98C15 84 20 74 36 70L98 60C118 40 142 23 174 19L262 17C300 17 330 33 350 58C368 62 380 70 381 84V102C381 108 377 111 370 111H30C20 111 18 105 18 98Z', parts: [
+  ['@-wing-f', '@ front wing', 'M0 0H112V120H0Z'], ['bumper-f', 'Front bumper', 'M0 84H58L68 120H0Z'], ['@-light-f', '@ headlight', 'M14 78L50 69L58 79L14 90Z', 'l'],
+  ['@-door-f', '@ front door', 'M112 40H210V103H112Z'], ['@-door-r', '@ rear door', 'M210 20H292V62C292 84 284 90 280 103H210Z'], ['@-wing-r', '@ rear wing', 'M292 20H400V120H280V103C284 90 292 84 292 62Z'],
+  ['bumper-r', 'Rear bumper', 'M350 88H400V120H336Z'], ['@-light-r', '@ tail light', 'M360 60L386 84L366 86Z', 'l'], ['@-sill', '@ sill', 'M112 103H288V120H112Z'], ['roof', 'Roof', 'M112 60C130 40 150 31 174 29L262 27C292 27 316 40 332 60L380 0H112Z'],
+  ['@-window-f', '@ front window', 'M114 60C130 42 148 32 174 30L206 29V60Z', 'g'], ['@-window-r', '@ rear side window', 'M214 29L262 28C292 28 314 40 328 58L214 60Z', 'g']],
+  extra: '<path d="M184 71H202M262 71H280"/>', wheels: [['@-wheel-f', '@ front wheel', 98], ['@-wheel-r', '@ rear wheel', 318]] };
+const VIEWS = {
+  left: { ...SIDE, title: 'Left side', side: 'Left' }, right: { ...SIDE, title: 'Right side', side: 'Right', flip: true },
+  roof: { w: 400, h: 172, title: 'From above', body: 'M34 34C70 17 336 15 364 30C385 46 385 126 364 142C336 157 70 155 34 138C14 118 14 54 34 34Z', parts: [
+    ['bonnet', 'Bonnet', 'M30 0H140V172H30Z'], ['bumper-f', 'Front bumper', 'M0 0H48C32 50 32 122 48 172H0Z'], ['tailgate', 'Tailgate', 'M300 0H370V172H300Z'], ['bumper-r', 'Rear bumper', 'M352 0H400V172H352C366 122 366 50 352 0Z'],
+    ['roof', 'Roof', 'M126 0H312V172H126Z'], ['windscreen', 'Windscreen', 'M124 30C112 60 112 112 124 142L160 128C153 100 153 72 160 44Z', 'g'], ['rear-window', 'Rear window', 'M316 38C325 62 325 110 316 134L290 124C295 100 295 72 290 48Z', 'g'],
+    ['Right-glass', 'Right windows', 'M134 27C190 22 260 22 306 32L284 43C240 40 200 40 168 42Z', 'g'], ['Left-glass', 'Left windows', 'M134 145C190 150 260 150 306 140L284 129C240 132 200 132 168 130Z', 'g']], extra: '<path d="M54 52C84 46 100 46 114 48M54 120C84 126 100 126 114 124"/>', wheels: [] },
+  front: { w: 184, h: 150, title: 'Front', body: 'M24 122L20 88C20 74 27 67 36 62L49 32C53 24 60 21 68 20C84 18 100 18 116 20C124 21 131 24 135 32L148 62C157 67 164 74 164 88L160 122Z', tyres: 'M28 116H50V138H28ZM134 116H156V138H134Z', parts: [
+    ['bonnet', 'Bonnet', 'M0 58H184V84H0Z'], ['bumper-f', 'Front bumper', 'M0 84H184V130H0Z'], ['roof', 'Roof', 'M0 0H184V60H0Z'], ['windscreen', 'Windscreen', 'M46 60L56 36C59 30 63 28 70 27H114C121 28 125 30 128 36L138 60Z', 'g'],
+    ['Right-light-f', 'Right headlight', 'M22 76L54 80L48 94L20 90Z', 'l'], ['Left-light-f', 'Left headlight', 'M162 76L130 80L136 94L164 90Z', 'l']], extra: '<path d="M66 84H118L114 94H70ZM72 102H112V112H72Z"/>', wheels: [] },
+  rear: { w: 184, h: 150, title: 'Rear', body: 'M24 122L20 88C20 74 27 67 36 62L49 32C53 24 60 21 68 20C84 18 100 18 116 20C124 21 131 24 135 32L148 62C157 67 164 74 164 88L160 122Z', tyres: 'M28 116H50V138H28ZM134 116H156V138H134Z', parts: [
+    ['tailgate', 'Tailgate', 'M0 0H184V98H0Z'], ['bumper-r', 'Rear bumper', 'M0 98H184V130H0Z'], ['rear-window', 'Rear window', 'M50 60L58 38C60 32 64 30 70 29H114C120 30 124 32 126 38L134 60Z', 'g'],
+    ['Left-light-r', 'Left tail light', 'M22 72L48 70L46 90L20 90Z', 'l'], ['Right-light-r', 'Right tail light', 'M162 72L136 70L138 90L164 90Z', 'l']], extra: '<path d="M72 78H112V90H72ZM84 68H100"/>', wheels: [] } };
+const fit = (t, v) => t.replace('@', v.side);
+/* wrap(id, name, shape) lets a page make a part pressable */
+function carSvg(key, wrap) {
+  const v = VIEWS[key], put = wrap || ((id, name, shape) => shape), part = ([id, name, d, look = 'p']) => put(fit(id, v), fit(name, v), `<path class="${look}" data-part="${fit(id, v)}" data-name="${fit(name, v)}" d="${d}"/>`);
+  return `<svg class="car" viewBox="0 0 ${v.w} ${v.h}" ${wrap ? 'role="group"' : 'aria-hidden="true"'}><defs><clipPath id="c-${key}"><path d="${v.body}"/></clipPath></defs><g${v.flip ? ` transform="translate(${v.w} 0) scale(-1 1)"` : ''}>${v.tyres ? `<path class="t" d="${v.tyres}"/>` : ''}<g clip-path="url(#c-${key})">${v.parts.map(part).join('')}</g><path class="o" data-body d="${v.body}" pointer-events="none"/><g pointer-events="none">${v.extra}</g>
+    ${v.wheels.map(([id, name, x]) => put(fit(id, v), fit(name, v), `<circle class="t" data-part="${fit(id, v)}" data-name="${fit(name, v)}" cx="${x}" cy="111" r="25"/><circle class="l" cx="${x}" cy="111" r="14" pointer-events="none"/>`)).join('')}</g></svg>`;
+}
+/* which part lies under a point, or nothing beside the car */
+function partAt(svg, key, x, y) {
+  const v = VIEWS[key], p = { x: v.flip ? v.w - x : x, y }, hit = (el) => el.isPointInFill(p) && el.dataset.name;
+  for (const c of $$('circle[data-part]', svg)) if (hit(c)) return c.dataset.name;
+  return $('[data-body]', svg).isPointInFill(p) ? $$('path[data-part]', svg).reverse().map(hit).find(Boolean) : '';
+}
+const HOW = ['', 'Polish out', 'Repair and paint', 'Replace'], WHAT = ['Scratched', 'Dented', 'Chipped', 'Cracked', 'Missing'], MORE = [['seat-f', 'Front seats'], ['seat-r', 'Rear seats'], ['dash', 'Dashboard'], ['boot', 'Boot floor'], ['mirror-l', 'Left mirror'], ['mirror-r', 'Right mirror'], ['key', 'Key'], ['under', 'Underneath']];
+let on = null, by = null, state = { 'Left-door-f': { name: 'Left front door', what: ['Scratched', 'Dented'], how: 2 }, 'bumper-f': { name: 'Front bumper', what: ['Scratched'], how: 1 }, 'Left-light-f': { name: 'Left headlight', what: ['Cracked'], how: 3 } };
+if (ui.state === 'no-damage') state = {};
+const NAMES = Object.fromEntries(MORE), pop = $('#pop');
+$('#views').innerHTML = ['left', 'right', 'front', 'roof', 'rear'].map((k) => `<div class="view v-${k}">${carSvg(k, (id, name, shape) => { NAMES[id] = name; return `<g class="part" role="button" tabindex="-1" data-id="${id}" data-view="${k}">${shape}</g>`; })}<h3>${VIEWS[k].title}</h3></div>`).join('');
+const opts = (list) => list.map(([id, n]) => `<option value="${id}">${n}</option>`).join('');
+$('#more').insertAdjacentHTML('beforeend', `<optgroup label="Not on the drawing">${opts(MORE)}</optgroup><optgroup label="On the drawing">${opts(Object.entries(NAMES).filter(([id]) => !MORE.some(([m]) => m === id)).sort((a, b) => a[1].localeCompare(b[1])))}</optgroup>`);
+$('#kinds').innerHTML = WHAT.map((w) => `<button type="button" class="ui-btn ui-btn--sm ui-btn--toggle" data-ui-press aria-pressed="false" data-w="${w}">${w}</button>`).join('');
+$('#hows').innerHTML = [1, 2, 3].map((n) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="${n}"><span class="ui-row"><i class="sw sw--${n}"></i>${HOW[n]}</span></label>`).join('');
+const parts = $$('.part'), text = (s) => `${cap(s.what.join(', ').toLowerCase())}. ${HOW[s.how]}`;
+/* one stop with Tab per view; arrow keys go to the nearest part in that direction */
+$$('.view').forEach((v) => { $('.part', v).setAttribute('tabindex', 0); });
+function draw() {
+  parts.forEach((p) => { const s = state[p.dataset.id]; p.classList.remove('is-1', 'is-2', 'is-3', 'is-on'); if (s) p.classList.add(`is-${s.how}`); if (p.dataset.id === on) p.classList.add('is-on'); p.setAttribute('aria-label', `${NAMES[p.dataset.id]}${s ? `. ${text(s)}` : ''}`); });
+  const all = Object.entries(state).sort((a, b) => b[1].how - a[1].how), n = all.length, t = n ? few(n, 'damaged part') : 'No damage'; $('#n').textContent = $('#n2').textContent = t;
+  $('#side').innerHTML = n ? `<ul class="rows">${all.map(([id, s]) => `<li><button data-row="${id}"><i class="sw sw--${s.how}"></i><b>${s.name}</b><small>${text(s)}</small></button></li>`).join('')}</ul>` : '<p class="none">Press a part of the car.</p>';
+  $$('[data-save]').forEach((b) => { b.textContent = n ? 'Save report' : 'Save: no damage'; }); }
+function open(id, el) { on = id; by = el; const s = state[id]; $('#pt').textContent = NAMES[id]; $$('[data-w]').forEach((b) => b.setAttribute('aria-pressed', !!s?.what.includes(b.dataset.w))); $$('[name=how]').forEach((r) => { r.checked = +r.value === s?.how; }); $('#clear').hidden = !s; $('#err').hidden = true; draw();
+  if (el.dataset.row) by = $(`[data-row="${id}"]`); ui.show(pop, by, { side: 'bottom' }); $('[data-w]').focus({ preventScroll: true }); }
+const back = () => { const id = on; ui.hide(pop); on = null; draw(); const el = by?.dataset.row ? $(`[data-row="${id}"]`) || parts.find((p) => p.dataset.id === id) : by; el?.focus({ preventScroll: true }); };
+pop.addEventListener('toggle', (e) => { if (e.newState === 'closed' && on) { on = null; draw(); } });
+$('#views').addEventListener('click', (e) => { const p = e.target.closest('.part'); if (p) open(p.dataset.id, p); });
+$('#views').addEventListener('keydown', (e) => { const p = e.target.closest('.part'); if (!p) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(p.dataset.id, p); }
+  const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!d) return; e.preventDefault();
+  const mid = (q) => { const r = q.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }, [x, y] = mid(p);
+  const best = $$('.part', p.closest('.view')).filter((q) => q !== p).map((q) => { const [a, b] = mid(q), f = (a - x) * d[0] + (b - y) * d[1]; return { q, f, s: f + 2 * Math.abs((a - x) * d[1] + (b - y) * d[0]) }; }).filter((o) => o.f > 2).sort((a, b) => a.s - b.s)[0];
+  if (best) { p.setAttribute('tabindex', -1); best.q.setAttribute('tabindex', 0); best.q.focus({ preventScroll: true }); } });
+$('#side').addEventListener('click', (e) => { const b = e.target.closest('[data-row]'); if (b) open(b.dataset.row, b); });
+$('#more').addEventListener('change', (e) => { const id = e.target.value; e.target.value = ''; if (id) open(id, e.target); });
+$('#f').addEventListener('submit', (e) => { e.preventDefault(); const what = $$('[data-w][aria-pressed="true"]').map((b) => b.dataset.w), how = +$('[name=how]:checked')?.value || 0;
+  if (!what.length || !how) { $('#err span').textContent = what.length ? 'Say what it needs' : 'Say what you see'; $('#err').hidden = false; (what.length ? $('[name=how]') : $('[data-w]')).focus(); return; }
+  state[on] = { name: NAMES[on], what, how }; const n = NAMES[on]; back(); ui.say(`${n} saved`); });
+$('#clear').addEventListener('click', () => { const id = on, was = state[id]; delete state[id]; back(); ui.toast(`${was.name} is not damaged`, { action: 'Undo', onAction() { state[id] = was; draw(); } }); });
+$$('[data-save]').forEach((b) => b.addEventListener('click', () => { const n = Object.keys(state).length; ui.toast(n ? `Report saved with ${few(n, 'part')}. All others are undamaged` : 'Report saved: no damage', { kind: 'good' }); }));
+draw(); if (ui.state === 'part-open') addEventListener('load', () => setTimeout(() => open('Left-door-f', parts.find((p) => p.dataset.id === 'Left-door-f')), 60));
+</script>
+</body>
+</html>

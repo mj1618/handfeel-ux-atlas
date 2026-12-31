@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-GB" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Approve or decline registered deals</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .ui-page :is(h1, h2, h3, p, ul, dl, dd) { margin: 0; } .ui-page { max-width: 1200px; margin-inline: auto; } .two { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: var(--sp-10); align-items: start; }
+  .q { padding: 0; list-style: none; border-top: 1px solid var(--line); } .q button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; width: 100%; padding: 12px; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .q button:hover { background: var(--wash-1); } .q [aria-current] { background: var(--wash-accent); } .q small { font-size: var(--fs-13); color: var(--text-muted); grid-column: 1 / -1; } .q small.late { color: var(--bad); }
+  .det { display: grid; gap: var(--sp-6); min-width: 0; } .det h2 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.01em; }
+  .cmp { width: 100%; border-collapse: collapse; } .cmp :is(th, td) { padding: 10px 12px 10px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; } .cmp thead th { font-weight: var(--fw-strong); } .cmp tbody th { width: 130px; font-weight: var(--fw-regular); color: var(--text-muted); } .cmp .same { background: color-mix(in oklab, var(--warn) 12%, transparent); box-shadow: -6px 0 0 color-mix(in oklab, var(--warn) 12%, transparent); }
+  .act { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .al { color: var(--warn); font-weight: var(--fw-medium); display: flex; gap: 8px; align-items: center; } .ok { display: flex; gap: 8px; align-items: center; } .ok .ui-icon { color: var(--good); } .back { display: none; justify-self: start; }
+  @media (max-width: 859px) { .two { grid-template-columns: minmax(0, 1fr); } .two.is-open > :first-child, .two:not(.is-open) > .det, .two.is-open ~ * { display: none; } .back { display: inline-flex; } .q [aria-current] { background: none; } .act { position: sticky; bottom: 0; padding: 12px 0; background: var(--bg); border-top: 1px solid var(--line); } .act .ui-btn { flex: 1; } .cmp tbody th { width: 84px; } .cmp :is(th, td) { font-size: var(--fs-13); padding-right: 8px; } .is-open-page .ui-pagehead { display: none; } }
+</style>
+</head>
+<body>
+<main class="ui-page" id="pg">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="h" tabindex="-1"></h1></div></header>
+  <div class="two" id="two"><ul class="q" id="q" aria-label="Deals to answer"></ul><section class="det" id="det" aria-live="polite"></section></div>
+  <div class="ui-empty" id="none" hidden><i data-ui-art="done"></i><h3>Every partner has an answer</h3><p>New registrations appear here. You get an email in the morning when there are any.</p></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="no" aria-labelledby="nt"><button class="ui-sheet__grip" type="button"></button><form method="dialog"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="nt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><div class="ui-choices" role="radiogroup" aria-label="Reason" id="why"></div><div class="ui-field"><label class="ui-label" for="msg" id="ml">What the partner reads</label><textarea class="ui-textarea" id="msg" rows="3"></textarea><p class="ui-error" id="me" hidden><i data-ui-icon="alert sm"></i><span>Write a sentence to the partner</span></p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="submit" id="ng"></button></div></form></dialog>
+<script>
+const $ = (id) => document.getElementById(id), E = ui.escape, gbp = (n) => ui.money(n, '£').replace('.00', '');
+const D = [
+  { n: 'Calloway & Sons Builders Merchants', by: 'Brightwater IT', v: 11900, due: 'Answer due today', late: 1, web: 'calloway.example', person: 'Tom Calloway, owner', did: 'Demo on site on 15 December, asked for a price', on: '23 December', c: { t: 'Another partner registered this customer earlier', by: 'Kestrel Systems', n: 'Calloway Builders Merchants Ltd', web: 'calloway.example', person: 'Ruth Bell, buyer', did: 'Sent a price list', on: '16 November', v: 9000, st: 'Approved until 14 February' } },
+  { n: 'Harrow Street Goods', by: 'Brightwater IT', v: 6200, due: 'Due tomorrow', web: 'harrowstreet.example', person: 'Margaux Oyelaran, operations', did: 'Demo on 15 December, wants to start in February', on: '21 December' },
+  { n: 'Meridian Opticians', by: 'Oakline Solutions', v: 8750, due: 'Due Wednesday', web: 'meridian.example', person: 'Yusuf Rahman, IT lead', did: 'Call on 18 December, four branches', on: '24 December', c: { t: 'Your own sales team spoke to them', by: 'Fieldstock, Ben Archer', n: 'Meridian Opticians', web: 'meridian.example', person: 'No contact since', did: 'One email in March, no reply', on: '9 March', v: 0, st: 'Closed, no interest' } },
+  { n: 'Lowther Print', by: 'Kestrel Systems', v: 3100, due: 'Due Thursday', web: 'lowther.example', person: 'Ann Lowther, owner', did: 'Met at a trade fair', on: '24 December' }];
+const WHY = { no: [['Another partner was earlier', (d) => `Another partner registered ${d.n} before you. It becomes free if they do not win it by ${d.c?.st.split('until ')[1] || 'the end of their protection'}.`], ['We are in talks ourselves', (d) => `We are already in talks with ${d.n}. Leila will call you about installation and training.`], ['Too early', (d) => `Register ${d.n} again after a first meeting or demo.`]], ask: [['Which sites it is for', () => 'Which sites or branches is this deal for?'], ['Who decides there', () => 'Who decides about it, and have you met them?'], ['Something else', () => '']] };
+let L, cur, mode, open1;
+function draw(focus) { const n = L.length; $('two').hidden = !n; $('none').hidden = !!n; $('h').textContent = n ? `${n} ${n === 1 ? 'deal waits' : 'deals wait'} for an answer` : 'Nothing to answer'; if (!n) { $('two').classList.remove('is-open'); $('pg').classList.remove('is-open-page'); if (focus) $('h').focus(); return; } cur = Math.min(cur, n - 1);
+  $('q').innerHTML = L.map((d, i) => `<li><button type="button" data-i="${i}"${i === cur ? ' aria-current="true"' : ''}><span>${E(d.n)}</span><span class="ui-num">${gbp(d.v)}</span><small${d.late ? ' class="late"' : ''}>${d.by}, ${d.due[0].toLowerCase() + d.due.slice(1)}</small></button></li>`).join('');
+  $('two').classList.toggle('is-open', open1); $('pg').classList.toggle('is-open-page', open1); detail(); if (focus) { ui.settle($('det')); const t = document.querySelector(innerWidth < 860 && !open1 ? '#q button' : '#dh'); t?.focus({ preventScroll: true }); } }
+function detail() { const d = L[cur], c = d.c, r = (k, a, b, same) => `<tr><th scope="row">${k}</th><td${same ? ' class="same"' : ''}>${a}</td>${c ? `<td${same ? ' class="same"' : ''}>${b}</td>` : ''}</tr>`;
+  $('det').innerHTML = `<button class="ui-btn ui-btn--ghost back" type="button" id="bk">${ui.icon('chevron-left', 'sm')}All deals</button><div><h2 id="dh" tabindex="-1">${E(d.n)}</h2><p class="ui-muted">${d.by} asks for 90 days of protection</p></div>${c ? `<p class="al">${ui.icon('alert')}${c.t}</p>` : `<p class="ok">${ui.icon('check-circle')}Nobody else is working on this customer</p>`}
+  <table class="cmp">${c ? `<thead><tr><td></td><th scope="col">This request</th><th scope="col">Already there</th></tr></thead>` : ''}<tbody>${r('Company', E(d.n), c && E(c.n))}${r('Web address', d.web, c?.web, c)}${r('From', d.by, c?.by)}${r('Registered', d.on, c?.on)}${r('Contact', d.person, c?.person)}${r('Done so far', d.did, c?.did)}${r('Value', gbp(d.v), c?.v ? gbp(c.v) : 'None')}${c ? r('State', 'Waiting', c.st) : ''}</tbody></table>
+  <div class="act"><button class="ui-btn${c && c.st.startsWith('Approved') ? '' : ' ui-btn--primary'}" type="button" data-a="yes">Approve</button><button class="ui-btn${c && c.st.startsWith('Approved') ? ' ui-btn--primary' : ''}" type="button" data-a="no">Decline</button><button class="ui-btn ui-btn--ghost" type="button" data-a="ask">Ask the partner</button></div>`; }
+function answer(say) { const at = cur, d = L[at], wasOpen = open1; L = L.filter((x) => x !== d); open1 = false; draw(true); ui.toast(say, { ms: 10000, action: 'Undo', onAction() { L.splice(at, 0, d); cur = at; open1 = wasOpen; draw(true); } }); }
+function ask(m, by) { mode = m; const d = L[cur]; $('nt').textContent = m === 'no' ? `Decline ${d.n}` : `Ask ${d.by}`; $('ng').textContent = m === 'no' ? 'Decline deal' : 'Send question'; $('ml').textContent = m === 'no' ? 'What the partner reads' : 'Your question'; $('me').hidden = true; $('msg').removeAttribute('aria-invalid');
+  const s = m === 'no' ? d.c ? (d.c.by.startsWith('Fieldstock') ? 1 : 0) : 2 : 0; $('why').innerHTML = WHY[m].map((w, i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="${i}"${i === s ? ' checked' : ''}><span>${w[0]}</span></label>`).join(''); $('msg').value = WHY[m][s][1](d); ui.open('no', by); }
+$('why').addEventListener('change', (e) => { ui.write($('msg'), WHY[mode][+e.target.value][1](L[cur])); if (!$('msg').value) $('msg').focus(); });
+$('no').querySelector('form').addEventListener('submit', (e) => { if (!$('msg').value.trim()) { e.preventDefault(); $('me').hidden = false; $('msg').setAttribute('aria-invalid', 'true'); $('msg').focus(); return; } const d = L[cur]; setTimeout(() => answer(mode === 'no' ? `${d.n} declined, ${d.by} was told why` : `Question sent to ${d.by}`), 40); });
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.i) { cur = +b.dataset.i; open1 = true; draw(true); if (innerWidth < 860) scrollTo(0, 0); } if (b.id === 'bk') { open1 = false; draw(); $('q').querySelector('[aria-current]').focus(); }
+  if (b.dataset.a === 'yes') { const d = L[cur]; answer(`${d.n} is protected for ${d.by} until 28 March`); } else if (b.dataset.a) ask(b.dataset.a, b); });
+document.addEventListener('ui:state', () => { L = ui.state === 'all-answered' ? [] : [...D]; cur = { 'no-conflict': 1, 'own-sales-team': 2 }[ui.state] || 0; open1 = ui.state !== 'default'; draw(); });
+</script>
+</body>
+</html>

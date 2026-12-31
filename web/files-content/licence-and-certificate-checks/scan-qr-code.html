@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scan the QR code on a card</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.reg { display: flex; align-items: center; gap: 10px; padding: 14px 32px; border-bottom: 1px solid var(--line); font-weight: 600; } .reg .ui-icon { color: var(--primary); } .reg .end { margin-left: auto; font-weight: 400; }
+.pg { max-width: 720px; margin: 0 auto; padding: 32px 32px 48px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; } .pg h1 { margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; } .pg p { margin: 0; }
+.vd { --v: var(--good); display: flex; gap: 16px; align-items: center; padding: 20px; border-radius: var(--r-lg); background: color-mix(in oklab, var(--v) 12%, var(--surface)); border: 1px solid color-mix(in oklab, var(--v) 45%, var(--surface)); } .vd.bad { --v: var(--bad); } .vd.soon { --v: var(--warn); } .vd.none { --v: var(--text-muted); }
+.vd .mk { flex: none; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--v); color: var(--surface); } .vd .mk .ui-icon { width: 30px; height: 30px; stroke-width: 2.400; } .vd h2 { margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; } .vd p { margin: 2px 0 0; }
+.face { width: 88px; height: 104px; border-radius: var(--r-md); flex: none; background: var(--surface-2); display: block; } .who { display: flex; gap: 20px; align-items: flex-start; } .who > div { flex: 1; min-width: 0; } .who h3 { margin: 0 0 8px; font-size: 20px; line-height: 28px; font-weight: 600; }
+.ex { font-size: 13px; line-height: 20px; color: var(--text-muted); } .ex button { padding: 4px 0; }
+@media (max-width: 640px) { .reg { padding: 12px 16px; } .pg { padding: 20px 16px 32px; gap: 20px; } .vd { padding: 16px; gap: 12px; } .vd h2 { font-size: 20px; line-height: 26px; } .vd .mk { width: 44px; height: 44px; } .who { gap: 14px; } .face { width: 72px; height: 86px; } }
+.sc { min-height: 100dvh; display: grid; grid-template-columns: minmax(0, 1fr) 460px; } .cam { position: relative; background: var(--strong); overflow: hidden; display: grid; place-items: center; min-height: 420px; }
+.cam .hint { position: absolute; left: 0; right: 0; top: 24px; text-align: center; color: var(--on-strong); font-size: 16px; line-height: 24px; font-weight: 600; } .frame { position: relative; width: min(300px, 62vw); aspect-ratio: 1; }
+.frame > i { position: absolute; width: 44px; height: 44px; border: 5px solid var(--on-strong); z-index: 2; transition: border-color var(--dur-2); } .frame > i:nth-child(1) { left: 0; top: 0; border-right: 0; border-bottom: 0; border-radius: 14px 0 0; } .frame > i:nth-child(2) { right: 0; top: 0; border-left: 0; border-bottom: 0; border-radius: 0 14px 0 0; } .frame > i:nth-child(3) { left: 0; bottom: 0; border-right: 0; border-top: 0; border-radius: 0 0 0 14px; } .frame > i:nth-child(4) { right: 0; bottom: 0; border-left: 0; border-top: 0; border-radius: 0 0 14px; }
+.held { position: absolute; left: 50%; top: 50%; width: 440px; margin: -138px 0 0 -276px; transform: rotate(-3deg); transition: transform var(--dur-3) var(--ease-out); } .held.away { transform: translateY(700px) rotate(-14deg); } .held svg { display: block; width: 100%; height: auto; }
+.cam .under { position: absolute; left: 16px; right: 16px; bottom: 20px; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; } .cam .ui-btn { background: var(--surface); color: var(--text); }
+.res { padding: 28px; display: flex; flex-direction: column; gap: 20px; border-left: 1px solid var(--line); } .res p { margin: 0; } .res .face { width: 112px; height: 132px; } .res .vd { padding: 24px 20px; } .full { font-size: 16px; line-height: 24px; }
+.log { margin-top: auto; } .log h2 { margin: 0 0 4px; font-size: 14px; line-height: 20px; font-weight: 600; } .log ul { margin: 0; padding: 0; list-style: none; } .log li { display: flex; gap: 8px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line); } .log time { margin-left: auto; color: var(--text-muted); font-size: 13px; }
+@media (max-width: 860px) { .sc { grid-template-columns: minmax(0, 1fr); grid-template-rows: 380px auto; } .cam { min-height: 0; } .held { width: 340px; margin: -107px 0 0 -213px; } .frame { width: 220px; } .res { border: 0; padding: 16px; gap: 16px; } .res .face { width: 84px; height: 100px; } .cam .hint { top: 14px; } .cam .under { bottom: 12px; } }
+</style>
+</head>
+<body>
+<main class="sc">
+  <h1 class="ui-sr">Scan a licence card</h1>
+  <section class="cam" id="cam" aria-label="Camera"></section>
+  <section class="res" id="res" aria-label="Result"></section>
+</main>
+<script>
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)], esc = ui.escape;
+const D = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${ui.date.MONTHS[m - 1]} ${y}`; }, TODAY = '2026-12-28', NOW = '28 December 2026, 2:14 pm';
+const days = (iso) => Math.round((Date.parse(iso) - Date.parse(TODAY)) / 864e5);
+/* an invented public register */
+const REC = [
+  { no: 'EL-204817', name: 'Dana Whitlock', kind: 'Electrician', may: 'All electrical work in homes and shops', from: '2023-08-15', to: '2028-08-14', place: 'Harrow Vale', firm: 'Brightwire Electrical', h: ['--c5', 1] },
+  { no: 'EL-198350', name: 'Marek Nowicki', kind: 'Electrician', may: 'All electrical work in homes and shops', from: '2022-01-11', to: '2027-01-10', place: 'Port Ellery', firm: 'Brightwire Electrical', h: ['--c4', 0] },
+  { no: 'EL-176204', name: 'Priya Raman', kind: 'Electrician', may: 'All electrical work in homes and shops', from: '2021-10-01', to: '2026-09-30', place: 'Harrow Vale', firm: 'Raman and Sons', h: ['--text', 1] },
+  { no: 'EL-211940', name: 'Tom Achterberg', kind: 'Electrical contractor', may: 'Run an electrical business and sign off work', from: '2024-03-02', to: '2029-03-01', stop: '2026-11-03', place: 'Kilmore East', firm: 'Achterberg Power', h: ['--c1', 0] },
+  { no: 'EL-204871', name: 'Colin Fraser', kind: 'Electrician', may: 'All electrical work in homes and shops', from: '2023-08-20', to: '2028-08-19', place: 'Lower Tamsin', firm: '', h: ['--c6', 0] },
+  { no: 'EL-221506', name: 'Dana Whitlock', kind: 'Apprentice', may: 'Only with a licensed electrician present', from: '2026-02-02', to: '2030-02-01', place: 'Kilmore East', firm: 'Achterberg Power', h: ['--c4', 1], limited: true },
+  { no: 'EL-190033', name: 'Danae Whitcombe', kind: 'Electrician', may: 'All electrical work in homes and shops', from: '2022-06-01', to: '2027-05-31', place: 'Port Ellery', firm: 'Whitcombe Lighting', h: ['--text', 1] },
+  { no: 'EL-187712', name: 'Hassan El-Amin', kind: 'Electrical contractor', may: 'Run an electrical business and sign off work', from: '2024-05-05', to: '2029-05-04', place: 'Harrow Vale', firm: 'El-Amin Electrical Services', h: ['--text', 0] },
+  { no: 'EL-215580', name: 'Bridget O’Shaughnessy', kind: 'Electrician', may: 'All electrical work in homes and shops', from: '2025-02-10', to: '2030-02-09', place: 'Lower Tamsin', firm: 'Brightwire Electrical', h: ['--c5', 1] },
+  { no: 'EL-168801', name: 'George Whitlock', kind: 'Electrician', may: 'All electrical work in homes and shops', from: '2020-04-01', to: '2025-03-31', place: 'Harrow Vale', firm: '', h: ['--text-muted', 0] },
+];
+const rec = (no) => REC.find((r) => r.no === no), I = (n, c = '') => ui.icon(n, c);
+function state(r) {
+  if (r.stop) return { k: 'bad', word: 'Suspended', head: `Suspended since ${D(r.stop)}`, line: 'May not do electrical work now.' };
+  const d = days(r.to);
+  if (d < 0) return { k: 'bad', word: 'Expired', head: `Expired on ${D(r.to)}`, line: 'May not do electrical work until it is renewed.' };
+  if (d <= 30) return { k: 'soon', word: 'Ends soon', head: `Valid until ${D(r.to)}`, line: `Ends in ${d} days. Ask if it is being renewed.` };
+  return { k: 'ok', word: 'Valid', head: `Valid until ${D(r.to)}`, line: r.limited ? 'Limited: may work only with a licensed electrician present.' : 'This licence is real and in force.' };
+}
+const vd = (s, extra = '') => `<div class="vd ${s.k}" ${extra}><span class="mk">${I(s.k === 'ok' ? 'check' : s.k === 'soon' ? 'clock' : s.k === 'none' ? 'search' : 'x')}</span><div><h2 tabindex="-1">${s.head}</h2><p>${s.line}</p></div></div>`;
+const badge = (r) => { const s = state(r); return `<span class="ui-badge ui-badge--${{ ok: 'good', soon: 'warn', bad: 'bad' }[s.k]}">${s.word}</span>`; };
+const face = (r) => `<svg class="face" viewBox="0 0 88 104" role="img" aria-label="Photo of ${esc(r.name)}"><path style="fill:var(--primary)" d="M10 104c0-24 14-34 34-34s34 10 34 34z"/><path style="fill:color-mix(in oklab, var(${r.h[0]}) 72%, var(--text))" d="${r.h[1] ? 'M20 72V40c0-18 10-28 24-28s24 10 24 28v32z' : 'M22 42c0-18 8-28 22-28s22 10 22 28l-4 6H26z'}"/><path style="fill:color-mix(in oklab, var(--c4) 38%, var(--surface))" d="M36 60h16v14q-8 8-16 0z"/><ellipse style="fill:color-mix(in oklab, var(--c4) 28%, var(--surface))" cx="44" cy="46" rx="17" ry="20"/><path style="fill:color-mix(in oklab, var(${r.h[0]}) 72%, var(--text))" d="M26 40c2-16 10-20 18-20s16 4 18 20c-8-2-14-6-18-10-4 4-10 8-18 10z"/><g style="fill:var(--text)"><circle cx="37" cy="47" r="2"/><circle cx="51" cy="47" r="2"/></g><path style="fill:none;stroke:var(--text);stroke-width:2;stroke-linecap:round" d="M38 56q6 4 12 0"/></svg>`;
+/* EL 204 817, el204817 and 204817 are all the same number; O and l typed for 0 and 1 are put right */
+const tidy = (t) => { const s = t.toUpperCase().replace(/[\s.–-]/g, '').replace(/^EL/, '').replace(/O/g, '0').replace(/[IL]/g, '1'); return /^\d{6}$/.test(s) ? 'EL-' + s : ''; };
+const off = (a, b) => { const x = [...a].map((c, i) => c === b[i] ? -1 : i).filter((i) => i >= 0); return x.length === 1 || (x.length === 2 && a[x[0]] === b[x[1]] && a[x[1]] === b[x[0]]); };
+/* the pictures from the camera are drawn: no real camera is opened here */
+const QUEUE = ['EL-204817', 'EL-198350', 'EL-176204', 'fake', 'EL-211940']; let k = 0, busy = null; const log = [];
+if (ui.state === 'expired') k = 2; if (ui.state === 'not-our-code') k = 3;
+function qr(seed) { let s = seed, o = ''; const eye = (x, y) => `<path d="M${x} ${y}h7v7h-7zM${x + 1} ${y + 1}v5h5v-5zM${x + 2} ${y + 2}h3v3h-3z" fill-rule="evenodd"/>`; for (let y = 0; y < 21; y++) for (let x = 0; x < 21; x++) { s = (s * 1103515245 + 12345) % 2147483648; if ((x < 8 && y < 8) || (x > 12 && y < 8) || (x < 8 && y > 12)) continue; if (s / 2147483648 > .52) o += `M${x} ${y}h1v1h-1z`; } return `<g style="fill:var(--text)">${eye(0, 0)}${eye(14, 0)}${eye(0, 14)}<path d="${o}"/></g>`; }
+function card(id) { const r = rec(id) || { no: 'EL-240118', name: 'Rick Dawes', kind: 'Electrician', h: ['--c4', 0] }; return `<svg viewBox="0 0 440 276" aria-hidden="true"><rect width="440" height="276" rx="20" style="fill:var(--surface)"/><rect width="440" height="52" rx="20" style="fill:var(--primary)"/><rect y="30" width="440" height="22" style="fill:var(--primary)"/><text x="24" y="34" style="fill:var(--on-primary);font:600 18px var(--font-ui)">Trade licence</text><g transform="translate(182 70) scale(8.900)">${qr(id.length * 7 + id.charCodeAt(id.length - 1))}</g><g style="fill:var(--text);font:600 17px var(--font-ui)"><text x="24" y="216">${r.name.split(' ')[0]}</text><text x="24" y="238">${r.name.split(' ').slice(1).join(' ')}</text></g><text x="24" y="260" style="fill:var(--text-muted);font:14px var(--font-ui)">${r.no}</text><svg x="24" y="72" width="100" height="118" viewBox="0 0 88 104">${face(r).replace(/^<svg[^>]*>|<\/svg>$/g, '')}</svg></svg>`; }
+function cam() {
+  if (ui.state === 'no-camera') { $('#cam').innerHTML = `<div style="max-width:340px;padding:24px;text-align:center;color:var(--on-strong)">${I('eye-off')}<p style="margin:12px 0 16px">The camera is blocked for this page. Allow it in the address bar of your browser, or type the number.</p><button class="ui-btn" id="again">Try again</button></div>`; return; }
+  $('#cam').innerHTML = `<div class="frame"><div class="held away" id="held">${card(QUEUE[k])}</div><i></i><i></i><i></i><i></i></div><p class="hint" id="hint">Hold the code in the frame</p><div class="under"><button class="ui-btn ui-btn--lg" id="next">Next card</button></div>`;
+  $('.frame').insertBefore($('#held'), $('.frame').firstChild); const f = $$('.frame > i'); ['left:0;top:0;border-width:5px 0 0 5px;border-radius:14px 0 0', 'right:0;left:auto;top:0;border-width:5px 5px 0 0;border-radius:0 14px 0 0', 'left:0;top:auto;bottom:0;border-width:0 0 5px 5px;border-radius:0 0 0 14px', 'left:auto;right:0;top:auto;bottom:0;border-width:0 5px 5px 0;border-radius:0 0 14px'].forEach((c, i) => { f[i].style.cssText = c + ';border-style:solid'; });
+}
+const typeIt = ui.state === 'no-camera' ? '<form class="ui-field" id="tf" novalidate><label class="ui-label" for="tn">Licence number</label><div class="ui-row"><input class="ui-input" id="tn" placeholder="EL-000000" autocomplete="off" style="flex:1;min-width:0"><button class="ui-btn ui-btn--primary ui-btn--lg">Check</button></div></form>' : '<form class="ui-field" id="tf" novalidate><label class="ui-label" for="tn">Or type the number</label><div class="ui-row"><input class="ui-input" id="tn" placeholder="EL-000000" autocomplete="off" style="flex:1;min-width:0"><button class="ui-btn ui-btn--lg">Check</button></div></form>';
+function wait() { $('#res').innerHTML = `${vd(ui.state === 'no-camera' ? { k: 'none', head: 'Type the number instead', line: 'It is on the front of the card.' } : { k: 'none', head: 'Waiting for a card', line: 'The answer shows here as soon as the code is read.' })}${typeIt}${logs()}`; }
+const logs = () => log.length ? `<div class="log"><h2>${log.length} checked</h2><ul>${log.slice(0, 3).map((l) => `<li>${l.name}<span class="ui-badge ui-badge--${l.c}">${l.w}</span><time>${l.t}</time></li>`).join('')}</ul></div>` : '';
+function result(id) {
+  const r = rec(id), t = `2:${String(14 + log.length).padStart(2, '0')} pm`;
+  if (!r) { log.unshift({ name: 'Unknown card', c: 'bad', w: 'Not ours', t }); $('#res').innerHTML = `${vd({ k: 'bad', head: 'This is not our code', line: 'It leads to licence-ok.example, not to the register.' })}<p class="full">The card may be copied or made up. Do not open the address. Ask for photo ID and check the number by hand.</p>${typeIt}${logs()}`; }
+  else { const s = state(r); log.unshift({ name: esc(r.name), c: { ok: 'good', soon: 'warn', bad: 'bad' }[s.k], w: s.word, t }); $('#res').innerHTML = `${vd(s)}<div class="who">${face(r)}<div class="full"><h3>${esc(r.name)}</h3><p>${r.kind}</p><p class="ui-num">${r.no}</p></div></div><p class="full">${s.k === 'bad' ? '<b>Do not let the work begin.</b>' : 'Compare the photo with the person.'}</p>${logs()}`; }
+  ui.say($('.vd').innerText); if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(r && state(r).k !== 'bad' ? 40 : [80, 60, 80]);
+}
+function scan(quick) {
+  clearTimeout(busy); if (ui.state === 'no-camera') { wait(); return; } const id = QUEUE[k % QUEUE.length]; $('#hint').textContent = 'Hold the code in the frame'; $$('.frame > i').forEach((i) => { i.style.borderColor = ''; });
+  const read = () => { $('#hint').textContent = 'Read'; $$('.frame > i').forEach((i) => { i.style.borderColor = 'color-mix(in oklab, var(--good) 55%, var(--on-strong))'; }); result(id); };
+  if (quick) { $('#held').style.transition = 'none'; $('#held').classList.remove('away'); read(); return; } wait(); $('#held').innerHTML = card(id); requestAnimationFrame(() => setTimeout(() => $('#held').classList.remove('away'), 60)); busy = setTimeout(read, 1100);
+}
+$('#cam').addEventListener('click', (e) => { if (e.target.closest('#next')) { $('#held').style.transition = ''; $('#held').classList.add('away'); k++; k %= QUEUE.length; clearTimeout(busy); busy = setTimeout(() => scan(), 300); } if (e.target.closest('#again')) ui.toast('The camera is still blocked', { replace: true }); });
+$('#res').addEventListener('submit', (e) => { e.preventDefault(); const i = $('#tn'), n = tidy(i.value), r = rec(n); if (!n) { i.setAttribute('aria-invalid', 'true'); i.focus(); ui.toast('A licence number has 6 digits', { replace: true }); return; } if (!r) { $('.vd', $('#res')).outerHTML = vd({ k: 'bad', head: 'No licence has this number', line: 'Look at the card once more.' }); return; } clearTimeout(busy); result(n); });
+cam(); if (ui.state === 'waiting') { wait(); $('#held').classList.add('away'); } else scan(true);
+</script>
+</body>
+</html>

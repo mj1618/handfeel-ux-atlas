@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fill slider</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 960px; margin: 0 auto; padding: 32px 24px 40px; display: grid; gap: 36px; }
+  .main { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 48px; align-items: center; } .main > * { min-width: 0; }
+  .pic { --light: light-dark(var(--surface), var(--text)); --dark: light-dark(var(--text), var(--surface)); display: block; width: 100%; height: auto; border-radius: var(--r-lg); }
+  .bars { display: flex; gap: 32px; justify-content: center; }
+  .one { display: grid; gap: 10px; justify-items: center; width: 112px; } .one h2 { margin: 0; font-size: var(--fs-14); font-weight: var(--fw-medium); }
+  .one output { font-size: var(--fs-24); line-height: 28px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .fill { --v: 0; position: relative; overflow: hidden; border-radius: 26px; background: var(--wash-3); touch-action: none; cursor: ns-resize; user-select: none; -webkit-user-select: none; }
+  .fill.is-v { width: 104px; height: 288px; } .fill.is-h { width: 100%; height: 48px; border-radius: 14px; cursor: ew-resize; touch-action: pan-y; }
+  .fill__level { position: absolute; inset: 0; background: var(--primary); transition: translate var(--dur-1) var(--ease-out); } .is-v .fill__level { translate: 0 calc(100% - var(--v) * 1%); } .is-h .fill__level { translate: calc(var(--v) * 1% - 100%) 0; }
+  .fill.is-held .fill__level { transition: none; }
+  .fill .ui-icon { position: absolute; color: var(--text); pointer-events: none; } .is-v .ui-icon { left: 50%; bottom: 20px; width: 28px; height: 28px; margin-left: -14px; } .is-h .ui-icon { left: 14px; top: 14px; }
+  .fill.is-over .ui-icon { color: var(--on-primary); }
+  .fill:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .fill__cuts { position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to right, transparent 0 calc(20% - 3px), var(--surface) calc(20% - 3px) 20%); }
+  .fill.is-off { cursor: not-allowed; border: 1px dashed var(--line-field); background: none; } .fill.is-off .fill__level { display: none; } .fill.is-off .ui-icon { color: var(--text-muted); }
+  .forms { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 24px 32px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .form { display: grid; gap: 8px; align-content: start; } .form p { margin: 0; display: flex; justify-content: space-between; gap: 12px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .form output { font-variant-numeric: tabular-nums; color: var(--text); }
+  @media (max-width: 760px) { .stage { padding: 16px 16px 32px; gap: 28px; } .main { grid-template-columns: minmax(0, 1fr); gap: 20px; } .fill.is-v { height: 240px; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <div class="main">
+    <svg class="pic" viewBox="0 0 560 380" role="img" aria-label="A meeting room. The lamp and the speaker follow the two sliders.">
+      <defs><radialGradient id="glow" cx="50%" cy="38%" r="50%"><stop offset="0" style="stop-color:var(--light);stop-opacity:.95"/><stop offset="1" style="stop-color:var(--light);stop-opacity:0"/></radialGradient></defs>
+      <rect width="560" height="380" style="fill:color-mix(in oklab, var(--c4) 24%, var(--light))"/><rect y="292" width="560" height="88" style="fill:color-mix(in oklab, var(--c2) 38%, var(--light))"/>
+      <rect x="44" y="66" width="112" height="130" rx="4" style="fill:color-mix(in oklab, var(--c3) 45%, var(--dark))"/><path d="M100 66v130M44 131h112" style="stroke:var(--light);stroke-width:5"/><rect x="44" y="66" width="112" height="130" rx="4" style="fill:none;stroke:var(--light);stroke-width:6"/>
+      <path d="M128 276h260l10 14H118z" style="fill:color-mix(in oklab, var(--c2) 60%, var(--dark))"/><path d="M146 290v62M370 290v62" style="stroke:color-mix(in oklab, var(--c2) 40%, var(--dark));stroke-width:9"/>
+      <rect x="222" y="246" width="74" height="30" rx="3" style="fill:color-mix(in oklab, var(--c1) 60%, var(--dark))"/>
+      <rect x="452" y="196" width="66" height="112" rx="8" style="fill:color-mix(in oklab, var(--dark) 84%, var(--light))"/><circle cx="485" cy="224" r="12" style="fill:color-mix(in oklab, var(--light) 45%, var(--dark))"/><circle cx="485" cy="268" r="23" style="fill:color-mix(in oklab, var(--light) 45%, var(--dark))"/>
+      <rect id="dim" width="560" height="380" style="fill:color-mix(in oklab, var(--c3) 22%, var(--dark))"/>
+      <ellipse id="pool" cx="258" cy="190" rx="250" ry="190" fill="url(#glow)"/>
+      <path d="M258 0v84" style="stroke:var(--dark);stroke-width:4"/><path d="M206 126c4-28 24-44 52-44s48 16 52 44z" style="fill:var(--dark)"/><ellipse id="bulb" cx="258" cy="127" rx="30" ry="9" style="fill:var(--light)"/>
+      <g id="waves" style="fill:none;stroke:var(--c2);stroke-width:6;stroke-linecap:round"><path d="M438 246a28 28 0 0 0 0 44"/><path d="M420 230a50 50 0 0 0 0 76"/><path d="M402 214a72 72 0 0 0 0 108"/><path d="M384 198a94 94 0 0 0 0 140"/></g>
+    </svg>
+    <div class="bars" id="bars"></div>
+  </div>
+  <section class="forms" aria-label="Other forms" id="forms"></section>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), S = ui.state, all = {};
+  /* One bar: a real range input for keyboard and screen reader, a large surface for the hand. */
+  function make(o) {
+    const el = document.createElement('div'); el.className = `fill ${o.h ? 'is-h' : 'is-v'}${o.off ? ' is-off' : ''}`;
+    el.innerHTML = `<div class="fill__level"></div>${o.step === 20 ? '<div class="fill__cuts"></div>' : ''}<span class="ic"></span><input class="ui-sr" type="range" min="0" max="100" step="${o.step || 1}" aria-label="${o.name}" ${o.h ? '' : 'aria-orientation="vertical"'} ${o.off ? 'disabled' : ''}>`;
+    const input = el.querySelector('input'), bar = { v: o.v, last: o.v || 50, el }; let icon = '';
+    const text = () => o.off ? 'Not connected' : bar.v === 0 ? o.zero : o.step === 20 ? `${bar.v / 20} of 5` : `${bar.v}%`;
+    bar.set = (v) => { bar.v = Math.min(100, Math.max(0, Math.round(v / (o.step || 1)) * (o.step || 1))); if (bar.v) bar.last = bar.v; el.style.setProperty('--v', bar.v); el.classList.toggle('is-over', bar.v > (o.h ? 14 : 13)); input.value = bar.v; input.setAttribute('aria-valuetext', text());
+      const i = bar.v ? o.icon : o.none; if (i !== icon) { icon = i; el.querySelector('.ic').innerHTML = DRAW[i] || ui.icon(i); } bar.out.textContent = text(); bar.after?.(); };
+    input.addEventListener('input', () => bar.set(+input.value));
+    input.addEventListener('keydown', (e) => { const d = { PageUp: 10, PageDown: -10 }[e.key] || (e.shiftKey && { ArrowUp: 10, ArrowRight: 10, ArrowDown: -10, ArrowLeft: -10 }[e.key]); if (d) { e.preventDefault(); bar.set(bar.v + d); } });
+    if (!o.off) el.addEventListener('pointerdown', (e) => {
+      if (e.button) return; e.preventDefault(); input.focus({ preventScroll: true, focusVisible: false }); el.setPointerCapture(e.pointerId);
+      const r = el.getBoundingClientRect(), from = bar.v, x = e.clientX, y = e.clientY; let moved = false; const stop = new AbortController(), on = { signal: stop.signal };
+      el.addEventListener('pointermove', (m) => { const d = o.h ? (m.clientX - x) / r.width : (y - m.clientY) / r.height; if (!moved && Math.abs(o.h ? m.clientX - x : m.clientY - y) < 4) return; moved = true; el.classList.add('is-held'); bar.set(from + d * 100); }, on);
+      const end = () => { stop.abort(); el.classList.remove('is-held'); };
+      el.addEventListener('pointerup', () => { end(); if (!moved) bar.set((o.h ? (x - r.left) / r.width : (r.bottom - y) / r.height) * 100); }, on);
+      el.addEventListener('pointercancel', () => { end(); bar.set(from); }, on);
+      addEventListener('keydown', (k) => { if (k.key === 'Escape') { end(); bar.set(from); } }, on);
+    });
+    return bar;
+  }
+  const svg = (d) => `<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5h3L10 4v12l-4-3.5H3z"/>${d}</svg>`;
+  const DRAW = { loud: svg('<path d="M13 7.5a3.5 3.5 0 0 1 0 5M15.5 5a7 7 0 0 1 0 10"/>'), mute: svg('<path d="M13.5 8l4 4M17.5 8l-4 4"/>') };
+  const quiet = S === 'off-and-muted', full = S === 'full';
+  for (const o of [{ id: 'light', name: 'Brightness', v: quiet ? 0 : full ? 100 : 70, icon: 'sun', none: 'moon', zero: 'Off', act: ['Turn off', 'Turn on'] }, { id: 'sound', name: 'Volume', v: quiet ? 0 : full ? 100 : 40, icon: 'loud', none: 'mute', zero: 'Muted', act: ['Mute', 'Unmute'], off: S === 'speaker-not-connected' }]) {
+    if (o.off) o.v = 0; const box = document.createElement('div'), bar = make(o); box.className = 'one'; box.innerHTML = `<h2>${o.name}</h2><output></output><button class="ui-btn"></button>`; bar.out = box.querySelector('output'); const b = box.querySelector('button'); b.before(bar.el);
+    if (o.off) { bar.out.style.cssText = 'font-size:var(--fs-13);line-height:28px;font-weight:var(--fw-regular);white-space:nowrap'; b.textContent = 'Connect'; b.onclick = () => { location.search = ''; }; }
+    else b.onclick = () => { const had = bar.v; bar.set(had ? 0 : bar.last); ui.say(`${o.name} ${bar.out.textContent}`); };
+    bar.after = () => { if (!o.off && b.textContent !== o.act[bar.v ? 0 : 1]) b.textContent = o.act[bar.v ? 0 : 1]; draw(); }; all[o.id] = bar; $('bars').append(box);
+  }
+  function draw() { if (!all.light || !all.sound) return; const l = all.light.v / 100, s = S === 'speaker-not-connected' ? 0 : all.sound.v; $('dim').style.opacity = .82 * (1 - l) ** 1.2; $('pool').style.opacity = l * .8; $('bulb').style.opacity = l ? .4 + l * .6 : .12; [...$('waves').children].forEach((w, i) => { w.style.opacity = Math.min(1, Math.max(0, (s - i * 25) / 25)); }); }
+  for (const o of [{ name: 'Lying down, for a menu', label: 'Volume, small', v: 60, icon: 'loud', none: 'mute', zero: 'Muted', h: true }, { name: 'In five steps', label: 'Lamp in five steps', v: 60, icon: 'sun', none: 'moon', zero: 'Off', h: true, step: 20 }, { name: 'Not available', label: 'Volume of the speaker in the hall', v: 0, icon: 'loud', none: 'mute', zero: '', h: true, off: true }]) {
+    const f = document.createElement('div'), bar = make({ ...o, name: o.label }); f.className = 'form'; f.innerHTML = `<p><span>${o.name}</span><output></output></p>`; bar.out = f.querySelector('output'); f.append(bar.el); $('forms').append(f); bar.set(o.v);
+  }
+  all.light.set(all.light.v); all.sound.set(all.sound.v);
+});
+</script>
+</body>
+</html>

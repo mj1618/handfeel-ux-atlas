@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rating lookup</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+[hidden] { display: none !important; }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 960px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); display: grid; gap: var(--sp-6); }
+.wrap > *, .stack > * { min-width: 0; }
+.stack { display: grid; gap: var(--sp-4); align-content: start; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-16); gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+.g-A { --g: var(--good); } .g-B { --g: color-mix(in oklab, var(--good) 72%, var(--warn)); } .g-C { --g: color-mix(in oklab, var(--good) 38%, var(--warn)); } .g-D { --g: var(--warn); }
+.g-E { --g: color-mix(in oklab, var(--warn) 66%, var(--bad)); } .g-F { --g: color-mix(in oklab, var(--warn) 32%, var(--bad)); } .g-G { --g: var(--bad); } .g-none { --g: var(--text-muted); }
+.tag { display: inline-grid; place-items: center start; flex: none; background: var(--g); color: var(--surface); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; line-height: 1; min-width: 38px; height: 24px; padding: 0 16px 0 9px; font-size: var(--fs-14); clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%); }
+.tag--lg { height: 64px; min-width: 104px; font-size: 40px; padding: 0 36px 0 18px; clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 50%, calc(100% - 26px) 100%, 0 100%); }
+.num { display: inline-grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: var(--r-sm); background: var(--g); color: var(--surface); font-weight: var(--fw-strong); font-size: var(--fs-14); line-height: 1; }
+.num--lg { width: 64px; height: 64px; font-size: 40px; border-radius: var(--r-md); }
+.num.is-none, .tag.is-none { background: var(--surface-2); color: var(--text-muted); }
+/* ---- this option ---- */
+.wrap { max-width: 760px; }
+.find { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-2); } .find .ui-field { grid-column: 1 / -1; display: contents; } .find label, .find .ui-help, .find .ui-error { grid-column: 1 / -1; }
+.hits { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .hits > li { border-bottom: 1px solid var(--line); }
+.hit { appearance: none; font: inherit; color: inherit; background: none; border: 0; width: 100%; text-align: left; cursor: pointer; display: grid; grid-template-columns: 52px minmax(0, 1fr) 20px; gap: var(--sp-3); align-items: center; padding: var(--sp-3) 0; min-height: 68px; } .hit:hover { background: var(--wash-1); }
+.hit .tag, .hit .num { height: 36px; font-size: var(--fs-20); } .hit .num { width: 40px; } .hit .tag { min-width: 50px; } .hit .ui-icon { transition: transform var(--dur-1); } .hit[aria-expanded="true"] .ui-icon { transform: rotate(180deg); }
+.more { padding: 0 0 var(--sp-4) 64px; }
+.bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-3); align-items: center; }
+@media (max-width: 560px) { .find { grid-template-columns: minmax(0, 1fr); } .more { padding-left: 0; } }
+@media (prefers-reduced-motion: reduce) { .hit .ui-icon { transition: none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1 class="h1">Look up an official rating</h1>
+  <form class="find" id="f" role="search" novalidate><div class="ui-field"><label class="ui-label" for="q">Address, postcode, business name or certificate number</label><div class="ui-control ui-control--xl"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" autocomplete="off" aria-describedby="qh qe"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></div><button class="ui-btn ui-btn--primary ui-btn--xl">Search</button><p class="ui-help" id="qh">For example Alder Row, AB4 7RT or Alder Row Kitchen</p><p class="ui-error" id="qe" hidden><i data-ui-icon="alert sm"></i><span>Type at least 3 letters or numbers</span></p></form>
+  <section id="out" hidden class="stack"><div class="bar"><h2 class="h2" id="c" tabindex="-1"></h2><span class="ui-segment" role="group" aria-label="Show" id="kind"><button aria-pressed="true" data-value="all">All</button><button aria-pressed="false" data-value="home">Homes</button><button aria-pressed="false" data-value="food">Food</button></span></div>
+    <ul class="hits" id="l"></ul><button class="ui-btn" id="mo" style="justify-self:start" hidden></button></section>
+  <div id="ld" hidden aria-hidden="true" class="stack"><span class="ui-skel" style="width:40%"></span><span class="ui-skel" style="height:56px"></span><span class="ui-skel" style="height:56px"></span><span class="ui-skel" style="height:56px"></span></div>
+  <section id="no" hidden class="stack"><h2 class="h2" id="nh"></h2><ul class="p" style="padding-left:20px;margin:0;line-height:24px"><li>Try only the street, or the first half of the postcode</li><li>A business that works from a home address shows only half a postcode</li><li>A home that was not sold or let for many years may have no certificate</li></ul></section>
+  <div class="ui-alert ui-alert--bad" id="er" hidden><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">The search did not work</p><p>The register did not answer. What you typed is still here.</p></div><button class="ui-btn ui-btn--sm" id="ag">Try again</button></div>
+</main>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, S = ui.state;
+const gbp = (n) => '£' + Math.round(n).toLocaleString('en-GB');
+/* Energy bands of homes: letter, lowest score, highest score */
+const BANDS = [['A', 92, 100], ['B', 81, 91], ['C', 69, 80], ['D', 55, 68], ['E', 39, 54], ['F', 21, 38], ['G', 1, 20]];
+const bandOf = (n) => BANDS.find(([, lo]) => n >= lo)[0];
+/* Food hygiene: number, words, colour of the grade */
+const HYG = [['Urgent improvement needed', 'G'], ['Major improvement needed', 'F'], ['Some improvement needed', 'E'], ['Generally satisfactory', 'C'], ['Good', 'B'], ['Very good', 'A']];
+const tag = (g, big) => `<span class="tag g-${g}${big ? ' tag--lg' : ''}">${g}</span>`;
+const hyg = (n, big) => `<span class="num g-${HYG[n][1]}${big ? ' num--lg' : ''}">${n}</span>`;
+
+/* ---- this option ---- */
+const D = [
+  ['food', 5, 'Alder Row Kitchen', '14 Alder Row, AB4 7RT', 'Inspected 3 September 2026'], ['food', 1, 'Corner Grill and Late Night Takeaway', '2 Alder Row, AB4 7RT', 'Inspected 9 November 2026'], ['food', null, 'Fern and Daughter Bakery', '20 Alder Row, AB4 7RT', 'Not inspected yet', 'Opened 1 December 2026'],
+  ...['B|81|2031', 'E|47|2028', 'D|58|2034', 'D|61|2029', 'C|72|2033', 'F|34|2027', 'C|70|2030', 'D|55|2032', 'A|93|2035'].map((x, i) => { const [g, p, y] = x.split('|'); return ['home', g, `14 Alder Row, Flat ${i + 1}`, 'AB4 7RT', `Valid until 14 March ${y}`, `Score ${p} of 100`, `0380-2741-99${10 + i}-6605`]; }),
+  ['home', 'D', '16 Alder Row', 'AB4 7RT', 'Ran out 2 May 2025', 'Was a D. A new certificate is needed before it is sold or let', '0380-2741-9930-6605', 1],
+  ...Array.from({ length: 34 }, (_, i) => ['home', 'CDDECDBE'[i % 8], `${2 * i + 1} Alderbridge Lane`, 'AB4 2QP', `Valid until 2 June ${2027 + i % 9}`, `Score ${{ B: 83, C: 71, D: 60, E: 45 }['CDDECDBE'[i % 8]]} of 100`, `0412-1180-44${10 + i}-7201`]),
+].map(([k, g, n, a, d, x, no, old]) => ({ k, g, n, a, d, x, no, old }));
+const PAGE = 8; let hits = [], shown = PAGE, kind = 'all', fail = S === 'failed';
+const mark = (h) => h.g === null ? '<span class="num is-none" aria-hidden="true">–</span>' : h.old ? `<span class="tag is-none">${h.g}</span>` : h.k === 'food' ? hyg(h.g) : tag(h.g);
+const word = (h) => h.g === null ? 'Not rated yet' : h.k === 'food' ? `Hygiene: ${HYG[h.g][0].toLowerCase()}` : h.old ? 'Energy: certificate has run out' : `Energy: ${h.g}`;
+const row = (h, i) => `<li><button class="hit" aria-expanded="false" data-ui-toggle="m${i}">${mark(h)}<span class="ui-two ui-two--wrap"><span>${ui.mark(h.n, $('q').value)}</span><small>${word(h)} · ${h.a}</small></span>${ui.icon('chevron-down', 'sm')}</button><div class="more p" id="m${i}" hidden>${h.d}${h.x ? `<br>${h.x}` : ''}${h.no ? `<br><span class="ui-num">Certificate ${h.no}</span> <button class="ui-btn ui-btn--sm" data-ui-copy="${h.no}">Copy number</button>` : ''}</div></li>`;
+const view = () => hits.filter((h) => kind === 'all' || h.k === kind);
+function draw() {
+  const v = view(); $('l').innerHTML = v.slice(0, shown).map(row).join(''); const left = v.length - shown;
+  $('c').textContent = v.length === 1 ? '1 result' : v.length ? `${v.length} results` : `No ${kind === 'food' ? 'food businesses' : 'homes'} among them`; $('mo').hidden = left <= 0; $('mo').textContent = `Show ${Math.min(left, PAGE)} more`;
+}
+let t; function search(now) {
+  const q = $('q').value.trim(), short = q.replace(/\W/g, '').length < 3; $('qe').hidden = !short; $('qh').hidden = short; short ? $('q').setAttribute('aria-invalid', 'true') : $('q').removeAttribute('aria-invalid');
+  for (const i of ['out', 'no', 'er', 'ld']) $(i).hidden = true; if (short) return now || $('q').focus();
+  $('ld').hidden = false; clearTimeout(t); const go = () => {
+    $('ld').hidden = true; if (fail) { $('er').hidden = false; return; }
+    hits = D.filter((h) => ui.matches(`${h.n} ${h.a} ${h.a.replace(' ', '')} ${h.no || ''}`, q)); shown = PAGE; kind = 'all'; for (const b of $('kind').children) b.setAttribute('aria-pressed', b.dataset.value === 'all');
+    if (!hits.length) { $('nh').textContent = `Nothing found for “${q}”`; $('no').hidden = false; ui.say('Nothing found'); return; }
+    $('out').hidden = false; $('kind').hidden = new Set(hits.map((h) => h.k)).size < 2; draw(); if (hits.length === 1) $('l').querySelector('.hit').setAttribute('aria-expanded', 'true'), $('m0').hidden = false; if (!now) ui.say($('c').textContent);
+  }; now ? go() : t = setTimeout(go, 350);
+}
+$('f').addEventListener('submit', (e) => { e.preventDefault(); search(); });
+$('kind').addEventListener('ui:change', (e) => { kind = e.detail.value; shown = PAGE; draw(); });
+$('mo').addEventListener('click', () => { const n = shown; shown += PAGE; draw(); $('l').children[n]?.querySelector('.hit').focus(); });
+$('ag').addEventListener('click', () => { fail = false; search(); });
+const Q = { default: '14 Alder Row', failed: '14 Alder Row', 'nothing-found': 'Elder Road 9', 'one-certificate': '0380-2741-9912-6605', many: 'Alder' }[S];
+if (Q) { $('q').value = Q; search(true); }
+if (S === 'loading') { $('q').value = 'Alder'; $('ld').hidden = false; }
+</script>
+</body>
+</html>

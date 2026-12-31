@@ -70,6 +70,7 @@ Name and mark above, box below at full width. The button stays at the bottom.
 
 - phone: The same rows, stacked.
 - voice: Without a screen: it says each part, you say “normal” or what differs.
+- Equivalent to [Physical exam form (all normal, then exceptions)](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinical-exams/physical-exam-form.md) in Physical exam forms and tooth charts: One row per body part: Normal or Abnormal. Mark what is wrong, then all others normal in one press.
 
 ## Also consider
 

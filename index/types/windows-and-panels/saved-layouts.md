@@ -85,3 +85,4 @@ The tabs stay on top. A layout decides which panels stand in the row at the bott
 - [Dockable panels](https://mj1618.github.io/handfeel-ux-atlas/index/types/windows-and-panels/dockable-panels.md): Drag any panel by its name; shaded places show where it will dock, stack as a tab or float.
 - [Saved view tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views/views-as-tabs.md) in Saved views and columns: Saved views stand as tabs above the table. A dot marks one you changed.
 - [Split view (two tabs side by side)](https://mj1618.github.io/handfeel-ux-atlas/index/types/windows-and-panels/split-tabs.md): Drag a tab to the side, or press Split, and two open items stand next to each other.
+- Alternative to [Window overview](https://mj1618.github.io/handfeel-ux-atlas/index/types/web-desktops/window-overview.md) in Desktops in the browser: One press lays all open windows side by side. Pick one, search, or move it to another desktop.

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bedside patient monitor</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* the same in every option of this type */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-6); display: grid; gap: var(--sp-4); }
+.wrap > * { min-width: 0; }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); }
+.top > :first-child { flex: 1 1 220px; min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.foot { text-align: center; padding: 0 var(--sp-4) var(--sp-6); }
+.num { font-variant-numeric: tabular-nums; font-weight: var(--fw-strong); letter-spacing: -.03em; line-height: 1; }
+canvas { display: block; width: 100%; height: 100%; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-4); } }
+.band { fill: var(--surface-2); } .ln { fill: none; stroke: var(--text); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; } .ln.is-low, .now.is-low { stroke: var(--bad); } .ln.is-high, .now.is-high { stroke: var(--warn); } .ln.is-ahead { stroke-dasharray: 2 7; } .now { fill: var(--surface); stroke: var(--text); stroke-width: 3; } .gl text { font-size: 12px; fill: var(--text-muted); font-variant-numeric: tabular-nums; } .gl { display: block; width: 100%; }
+
+/* this option */
+.line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-4); min-height: 56px; padding: var(--sp-2) var(--sp-4); border-radius: var(--r-md); background: var(--surface-2); }
+.line p { margin: 0; flex: 1 1 200px; min-width: 0; } .line b { font-weight: var(--fw-strong); }
+.line.is-bad { background: var(--bad); color: var(--surface); } .line.is-bad b { font-size: var(--fs-16); }
+.line.is-warn { background: color-mix(in oklab, var(--warn) 14%, var(--surface)); }
+.rows { border-top: 1px solid var(--line); }
+.r { display: grid; grid-template-columns: minmax(0, 1fr) 260px; grid-template-rows: minmax(0, 1fr); gap: var(--sp-4); height: 132px; border-bottom: 1px solid var(--line); }
+.w { overflow: hidden; min-width: 0; padding: var(--sp-2) 0; } .w--hr { color: var(--c6); } .w--spo2 { color: var(--c1); } .w--resp { color: var(--c2); }
+.v { appearance: none; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; gap: var(--sp-1) var(--sp-3); padding: var(--sp-2) var(--sp-4); border-radius: var(--r-md); margin: var(--sp-2) 0; }
+.v:hover { background: var(--wash-1); } .v .lab { font-weight: var(--fw-medium); grid-column: 1 / -1; } .v .num { font-size: 60px; } .v .lim { align-self: center; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; text-align: right; display: grid; }
+.v.is-bad { background: var(--bad); color: var(--surface); } .v.is-bad .lim { color: inherit; } .v.is-off .num { color: var(--text-muted); }
+.slow { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-6); } .slow > div { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); } .slow .num { font-size: 32px; } .slow .lab { font-weight: var(--fw-medium); } .slow .t { flex: 1 1 130px; }
+.trend { width: 100%; height: 150px; display: block; } .trend path { fill: none; stroke: var(--text); stroke-width: 2; } .trend line { stroke: var(--bad); stroke-dasharray: 4 4; } .trend text { font-size: 12px; fill: var(--text-muted); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); margin-top: var(--sp-4); }
+@media (max-width: 640px) { .r { grid-template-columns: minmax(0, 1fr) 146px; height: 112px; gap: var(--sp-2); } .v { padding: var(--sp-2); gap: 2px var(--sp-1); } .v .num { font-size: 46px; } .v .lim { font-size: 12px; } .slow { grid-template-columns: 1fr; gap: var(--sp-3); } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><div><h1 class="h1">Bed 4, Walter Okonkwo-Hale</h1></div><span class="ui-num ui-muted" id="clock"></span><button class="ui-btn" id="sound"></button></header>
+  <div class="line" id="line"><p id="msg" role="status"></p><button class="ui-btn ui-btn--sm" id="act" hidden></button></div>
+  <div class="rows" id="rows"></div>
+  <div class="slow">
+    <div><span class="t"><span class="lab">Blood pressure</span><br><span class="quiet" id="bp-t">10:30 am, next at 11:00 am</span></span><span class="num" id="bp">128/76</span><button class="ui-btn ui-btn--sm" id="cuff">Measure now</button></div>
+    <div><span class="t"><span class="lab">Temperature</span><br><span class="quiet">10:15 am</span></span><span class="num">37.9 °C</span></div>
+  </div>
+</main>
+<p class="quiet foot">Example data, not medical advice. This demo makes no sound.</p>
+<dialog class="ui-dialog" id="lim"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="lim-h"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><svg class="trend" id="trend" viewBox="0 0 430 150" preserveAspectRatio="none" role="img"></svg><p class="quiet" id="trend-t"></p>
+    <div class="two"><div class="ui-field"><label class="ui-label" for="lo">Alarm below</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="Lower"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="lo" type="number"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="Higher"><i data-ui-icon="plus sm"></i></button></div></div>
+    <div class="ui-field" id="hi-f"><label class="ui-label" for="hi">Alarm above</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="Lower"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="hi" type="number"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="Higher"><i data-ui-icon="plus sm"></i></button></div></div></div>
+    <p class="ui-error" id="lim-e" hidden><i data-ui-icon="alert sm"></i><span>Below has to be the smaller number</span></p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="lim-ok">Set limits</button></div></dialog>
+<script>
+/* shared by the options of this type */
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const pad = (n) => String(n).padStart(2, '0');
+/* The clock starts at 10:42 am and is given in minutes since midnight */
+const T0 = 10 * 60 + 42;
+const clock = (min, sec) => { const m = Math.floor(((min % 1440) + 1440) % 1440), h = Math.floor(m / 60); return `${h % 12 || 12}:${pad(m % 60)}${sec === undefined ? '' : ':' + pad(sec)} ${h < 12 ? 'am' : 'pm'}`; };
+const setText = (el, t) => { if (el && el.textContent !== t) el.textContent = t; };
+/* Waves: one value for every pixel, drawn again behind a gap that sweeps from left to right */
+const bump = (x, m, s) => Math.exp(-((x - m) ** 2) / (2 * s * s));
+const SHAPE = {
+  hr: (p) => .12 * bump(p, .16, .028) - .1 * bump(p, .272, .008) + bump(p, .3, .011) - .24 * bump(p, .33, .011) + .24 * bump(p, .56, .045),
+  spo2: (p) => .92 * bump(p, .24, .1) + .42 * bump(p, .5, .11) + .1 * bump(p, .75, .12),
+  resp: (p) => .5 - .46 * Math.cos(2 * Math.PI * Math.min(1, p * 1.12)),
+};
+const waves = [];
+function wave(canvas, kind, rate, speed) { /* rate(): beats or breaths a minute, 0 for no signal */
+  const w = { canvas, kind, rate, speed: speed || 120, x: 0, phase: Math.random(), buf: [], W: 0, H: 0, colour: '' };
+  const step = () => { const r = w.rate(); if (!r) return null; w.phase = (w.phase + r / 60 / w.speed) % 1; return SHAPE[kind](w.phase); };
+  w.size = () => {
+    const b = canvas.getBoundingClientRect(), W = Math.round(b.width), H = Math.round(b.height), d = Math.min(2, devicePixelRatio || 1);
+    if (!W || (W === w.W && H === w.H)) return;
+    w.W = W; w.H = H; canvas.width = W * d; canvas.height = H * d; canvas.getContext('2d').setTransform(d, 0, 0, d, 0, 0);
+    w.fill();
+  };
+  w.fill = () => { w.buf = []; w.x = Math.round(w.W * .72); for (let i = 0; i < w.W; i++) w.buf[(w.x + i) % w.W] = step(); w.draw(); };
+  w.move = (dt) => { let n = Math.min(60, dt * w.speed + (w.rest || 0)); w.rest = n % 1; for (n = Math.floor(n); n > 0; n--) { w.buf[w.x] = step(); w.x = (w.x + 1) % (w.W || 1); } w.draw(); };
+  w.draw = () => {
+    const c = canvas.getContext('2d'), top = 8, room = w.H - 16, y = (v) => top + room * (1 - (kind === 'hr' ? (v + .25) / 1.27 : v / 1.05));
+    c.clearRect(0, 0, w.W, w.H); c.strokeStyle = w.colour || (w.colour = getComputedStyle(canvas).color); c.lineWidth = 2; c.lineJoin = 'round';
+    let on = false; c.beginPath();
+    for (let i = 0; i < w.W; i++) { const gap = !still() && (i - w.x + w.W) % w.W < 16, v = w.buf[i]; if (gap || v === null || v === undefined) { on = false; continue; } if (on) c.lineTo(i, y(v)); else c.moveTo(i, y(v)); on = true; }
+    c.stroke();
+    if (w.buf.includes(null)) { c.setLineDash([3, 7]); c.beginPath(); on = false; for (let i = 0; i < w.W; i++) { if (w.buf[i] === null) { if (on) c.lineTo(i, w.H / 2); else c.moveTo(i, w.H / 2); on = true; } else on = false; } c.stroke(); c.setLineDash([]); }
+  };
+  waves.push(w); return w;
+}
+const still = () => !!(window.hf && hf.reducedMotion);
+const inks = () => waves.forEach((w) => { w.colour = ''; if (w.W) w.draw(); });
+if (window.hf) hf.on('theme', () => requestAnimationFrame(inks));
+let last = 0;
+function frame(t) { const dt = Math.min(.1, (t - last) / 1000); last = t; for (const w of waves) if (w.canvas.isConnected && w.canvas.offsetParent) { w.size(); if (w.W && !still() && !hf.paused) w.move(dt); } requestAnimationFrame(frame); }
+addEventListener('load', () => requestAnimationFrame(frame));
+
+/* this option */
+const S = { hr: { name: 'Heart rate', unit: 'beats a minute', v: 84, lo: 50, hi: 110, min: 20, max: 250 }, spo2: { name: 'Oxygen', unit: '%', v: 95, lo: 92, hi: 100, min: 50, max: 100 }, resp: { name: 'Breaths', unit: 'a minute', v: 18, lo: 8, hi: 24, min: 0, max: 80 } };
+let sec = 0, base, off, was, pausedTill, since, lowest, edit, scene;
+const now = () => clock(T0 + sec / 60, sec % 60);
+$('rows').innerHTML = Object.entries(S).map(([k, s]) => `<div class="r"><div class="w w--${k}"><canvas data-w="${k}" role="img" aria-label="Wave of ${s.name.toLowerCase()}"></canvas></div><button class="v" id="v-${k}"><span class="lab">${s.name}</span><span class="num" id="n-${k}"></span><span class="lim" id="l-${k}"></span></button></div>`).join('');
+document.querySelectorAll('[data-w]').forEach((c) => { const k = c.dataset.w; S[k].wave = wave(c, k, () => off === k ? 0 : k === 'resp' ? S.resp.v : S.hr.v, k === 'resp' ? 60 : 130); });
+const bad = (k) => off !== k && (S[k].v < S[k].lo || S[k].v > S[k].hi);
+function start(state) {
+  scene = state; sec = 0; base = { hr: 84, spo2: 95, resp: 18 }; off = null; was = null; pausedTill = 0; since = null; lowest = null;
+  if (state === 'oxygen-low' || state === 'sound-paused') { base = { hr: 104, spo2: 88, resp: 23 }; since = -20; lowest = 88; }
+  if (state === 'sound-paused') pausedTill = 120;
+  if (state === 'sensor-off') off = 'spo2';
+  if (state === 'was-low') was = { low: 87, secs: 40, at: T0 - 3 };
+  for (const k in S) S[k].v = base[k];
+  waves.forEach((w) => { if (w.W) w.fill(); }); draw();
+}
+function draw() {
+  setText($('clock'), now());
+  for (const k in S) { const s = S[k], b = bad(k), o = off === k; $('v-' + k).className = 'v' + (b ? ' is-bad' : o ? ' is-off' : ''); setText($('n-' + k), o ? '--' : String(s.v)); const l = o ? '<span>no</span><span>reading</span>' : `<span>${k === 'spo2' ? '%' : s.hi}</span><span>${s.lo}</span>`; if ($('l-' + k).innerHTML !== l) $('l-' + k).innerHTML = l; const nm = o ? `${s.name}: no reading. Change limits` : `${s.name} ${s.v} ${s.unit}, ${b ? 'outside' : 'within'} ${s.lo} to ${s.hi}. Change limits`; if ($('v-' + k).getAttribute('aria-label') !== nm) $('v-' + k).setAttribute('aria-label', nm); }
+  const b = Object.keys(S).find(bad), quiet = pausedTill > sec; let cls = '', msg = 'All readings are within their limits', act = '';
+  if (b) { cls = ' is-bad'; const s = S[b], low = s.v < s.lo; msg = `<b>${s.name} ${low ? 'low' : 'high'}</b>, ${low ? 'under ' + s.lo : 'over ' + s.hi} since ${clock(T0 + since / 60, ((since % 60) + 60) % 60)}`; act = quiet ? '' : 'Pause sound 2 min'; }
+  else if (off) { cls = ' is-warn'; msg = `<b>Oxygen sensor is off the finger</b>. No reading since 10:41 am`; act = 'Sensor is back on'; }
+  else if (was) { cls = ' is-warn'; msg = `<b>Oxygen was low</b> for ${was.secs} seconds at ${clock(was.at)}, lowest ${was.low} %. Now ${S.spo2.v} %`; act = 'Seen'; }
+  $('line').className = 'line' + cls; if ($('msg').innerHTML !== msg) $('msg').innerHTML = msg; $('act').hidden = !act; if (act) setText($('act'), act);
+  const left = pausedTill - sec, t = quiet ? `${ui.icon('bell-off')}Sound back in ${Math.floor(left / 60)}:${pad(left % 60)}` : `${ui.icon('bell')}Sound on`; if ($('sound').dataset.t !== t) { $('sound').innerHTML = t; $('sound').dataset.t = t; }
+}
+const pause = (on) => { pausedTill = on ? sec + 120 : 0; draw(); ui.say(on ? 'Sound paused for 2 minutes' : 'Sound on'); };
+$('sound').onclick = () => pause(pausedTill <= sec);
+$('act').onclick = () => { if (Object.keys(S).some(bad)) { pause(true); $('sound').focus(); } else if (off) { off = null; draw(); $('v-spo2').focus(); } else { was = null; draw(); $('v-spo2').focus(); } };
+setInterval(() => { if (hf.paused) return; sec++;
+  if (sec % 2 === 0) for (const k in S) { const n = Math.round(base[k] + (Math.random() - .5) * (k === 'spo2' ? 1 : 3)); S[k].v = Math.min(S[k].max, n); }
+  if (scene === 'oxygen-low' && sec > 30 && base.spo2 < 95 && sec % 3 === 0) { base.spo2++; base.hr -= 2; if (base.resp > 18) base.resp--; }
+  const b = Object.keys(S).find(bad); if (b && since === null) { since = sec; lowest = 999; pausedTill = 0; } if (b === 'spo2') lowest = Math.min(lowest, S.spo2.v);
+  if (!b && since !== null) { if (lowest < 100) was = { low: lowest, secs: sec - since, at: T0 + since / 60 }; since = null; pausedTill = 0; }
+  draw(); }, 1000);
+$('cuff').onclick = () => { const b = $('cuff'); b.setAttribute('aria-busy', 'true'); setText($('bp-t'), 'The cuff is filling'); setTimeout(() => { b.removeAttribute('aria-busy'); setText($('bp'), '126/74'); setText($('bp-t'), clock(T0 + sec / 60) + ', next at 11:00 am'); ui.say('Blood pressure 126 over 74'); }, 3000); };
+function trend() { const s = S[edit], lo = +$('lo').value, hi = +$('hi').value, vals = Array.from({ length: 31 }, (_, i) => i > 27 ? s.v + (30 - i) * (edit === 'spo2' ? 1 : -2) : Math.round((edit === 'spo2' ? 95 : edit === 'hr' ? 82 : 17) + Math.sin(i * 1.3) * (edit === 'hr' ? 4 : 1))), a = Math.min(lo, ...vals) - 3, b = Math.max(hi, ...vals) + 3, y = (v) => 142 - (v - a) / (b - a) * 134;
+  $('trend').innerHTML = `<path d="M${vals.map((v, i) => `${(i * 430 / 30).toFixed(1)} ${y(v).toFixed(1)}`).join('L')}" vector-effect="non-scaling-stroke"/><line x1="0" x2="430" y1="${y(lo)}" y2="${y(lo)}"/>${edit === 'spo2' ? '' : `<line x1="0" x2="430" y1="${y(hi)}" y2="${y(hi)}"/>`}`; $('trend').setAttribute('aria-label', `Last 30 minutes, from ${Math.min(...vals)} to ${Math.max(...vals)}`); setText($('trend-t'), `Last 30 minutes. The dashed line${edit === 'spo2' ? ' is the limit' : 's are the limits'}.`); }
+Object.keys(S).forEach((k) => $('v-' + k).onclick = () => { edit = k; const s = S[k]; $('lim-h').textContent = `${s.name}: when to alarm`; for (const id of ['lo', 'hi']) { $(id).min = s.min; $(id).max = s.max; $(id).value = s[id]; } $('hi-f').hidden = k === 'spo2'; $('lim-e').hidden = true; trend(); ui.open('lim', $('v-' + k)); });
+$('lo').oninput = $('hi').oninput = () => { $('lim-e').hidden = true; trend(); };
+$('lim-ok').onclick = () => { const s = S[edit], lo = +$('lo').value, hi = +$('hi').value; if (!(lo < hi)) { $('lim-e').hidden = false; return; } const old = [s.lo, s.hi]; s.lo = lo; s.hi = hi; ui.close('lim'); since = bad(edit) ? sec : null; draw(); ui.toast(`${s.name}: alarm below ${lo}${edit === 'spo2' ? '' : ` or above ${hi}`}`, { action: 'Undo', onAction() { [s.lo, s.hi] = old; draw(); } }); };
+document.addEventListener('ui:state', () => start(ui.state)); start(ui.state);
+</script>
+</body>
+</html>

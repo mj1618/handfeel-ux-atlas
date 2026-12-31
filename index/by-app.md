@@ -21,7 +21,7 @@ For somebody starting a product. These types have options made for that kind of 
 ## Help desk: inbox, tickets, help centre
 
 - Screens: help-centres, customer-profiles, support-inboxes, team-wiki-pages, help-desk-screen, content-moderation, forum-home-pages, community-groups
-- Parts: kanban, returns-refunds, call-centre, complaints-and-warranty, on-call-schedules, repair-bookings, duplicate-records, travel-claims
+- Parts: kanban, returns-refunds, call-centre, complaints-and-warranty, on-call-schedules, repair-bookings, duplicate-records, damage-diagrams
 
 ## Projects: tasks, boards, plans
 
@@ -36,39 +36,39 @@ For somebody starting a product. These types have options made for that kind of 
 ## Banking: accounts, payments, cards
 
 - Screens: faq-pages, contact-pages, accounting-screen, transaction-history-pages, banking-screen, bank-overview-pages, rewards-referrals, selling-forms
-- Parts: company-cards, send-money, savings-goals, scheduled-payments, account-top-ups, bank-card-help, start-investing, loans-and-credit-scores
+- Parts: send-money, savings-goals, scheduled-payments, account-top-ups, bank-card-help, start-investing, loans-and-credit-scores, payday-setup
 
 ## HR: staff, leave, rosters, pay
 
 - Screens: team-wiki-pages, pay-runs, hiring, hr-screen, job-board-pages, course-home-pages, candidate-pages, attendance
-- Parts: leave, performance-reviews, staff-news, quizzes, payroll-tax, staff-training, practice-exercises, salary-bands-and-raises
+- Parts: leave, performance-reviews, staff-news, quizzes, payroll-tax, staff-training, salary-bands-and-raises, timesheet-corrections
 
 ## Analytics: reports, charts, metrics
 
-- Screens: dashboards, dashboard-designs, docs-pages, analytics-report-pages, report-library-pages, analytics-screen, social-dashboards, daily-operations-dashboards
+- Screens: dashboard-designs, docs-pages, analytics-report-pages, report-library-pages, analytics-screen, social-dashboards, daily-operations-dashboards, equipment-status
 - Parts: data-tables, trend-charts, share-dialogs, funnel-retention-charts, session-replays, customer-paths, dashboard-filters, ad-spending
 
 ## Content: articles, pages, media
 
 - Screens: content-screen, page-builders, video-pages, site-settings, draft-previews, streaming-homes, music-libraries, journals
-- Parts: text-editors, share-dialogs, image-editors, media-players, design-editors, seo-tools, rulers-and-guides, book-and-film-lists
+- Parts: share-dialogs, image-editors, design-editors, rulers-and-guides, book-and-film-lists, ai-photo-effects, clip-speed-and-transitions, animation-editors
 
 ## Health: patients, records, appointments
 
 - Screens: patient-forms, health-topic-pages, prescriptions, habit-and-fitness-trackers, medicines-and-interactions, health-record-pages, home-health-readings, workout-tracking
-- Parts: patient-records, health-diaries, vaccinations-allergies, patient-lists, vital-signs, diagnosis-lists, medical-calculators, admission-and-discharge
+- Parts: patient-records, health-diaries, vaccinations-allergies, patient-lists, vital-signs, diagnosis-lists, medical-calculators, urgent-results-and-consults
 
 ## Education: courses, lessons, students
 
 - Screens: content-moderation, page-builders, video-pages, hiring, education-screen, course-home-pages, lesson-pages, encyclopedia-pages
-- Parts: share-dialogs, campaigns, media-players, quizzes, course-builders, student-records, parent-portals, practice-exercises
+- Parts: share-dialogs, media-players, quizzes, student-records, parent-portals, practice-exercises, vocabulary-and-pronunciation, beat-and-song-makers
 
 ## Property: listings, tenants, viewings
 
 - Screens: project-home-pages, file-viewers, quotes, saved-items-pages, map-search-pages, listing-detail-pages, review-management, property-screen
-- Parts: getting-paid, inspections, job-sheets, place-facts-and-photos, letting-a-home, selling-a-home, hotel-housekeeping-and-guests, hotel-rates-and-rooms
+- Parts: getting-paid, inspections, job-sheets, letting-a-home, selling-a-home, hotel-housekeeping-and-guests, hotel-rates-and-rooms, official-ratings
 
 ## Logistics: shipments, routes, warehouse
 
-- Screens: order-handling, my-bookings-pages, availability-results-pages, stock-dashboards, logistics-screen, working-with-suppliers, phone-keys, expiring-and-blocked-stock
+- Screens: order-handling, availability-results-pages, stock-dashboards, logistics-screen, working-with-suppliers, phone-keys, expiring-and-blocked-stock, equipment-status
 - Parts: stock-control, purchase-requests, inspections, parcel-tracking, sending-parcels, freight-shipping, production-orders, hire-shop-admin

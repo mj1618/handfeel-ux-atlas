@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speak and get scored</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.page { max-width: 680px; margin-inline: auto; padding: 48px 24px 40px; display: grid; gap: 24px; text-align: center; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.lead { margin: 0; min-height: 28px; font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); text-wrap: balance; }
+.said { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 6px; margin: 0; }
+.word { display: grid; justify-items: center; gap: 2px; padding: 4px 6px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; cursor: pointer; }
+.word b { font-size: clamp(26px, 6.4vw, 38px); line-height: 1.25; font-weight: var(--fw-strong); letter-spacing: -.01em; border-bottom: 4px solid transparent; }
+.word small { min-height: 18px; font-size: var(--fs-13); line-height: 18px; }
+.word:hover { background: var(--wash-1); }
+.word[aria-pressed="true"] { background: var(--wash-2); }
+.word.ok { color: var(--good); }
+.word.near { color: var(--warn); } .word.near b { border-bottom: 4px dotted currentColor; }
+.word.off { color: var(--bad); } .word.off b { border-bottom-color: currentColor; }
+.means { margin: -12px 0 0; }
+.listen { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+.fix { display: grid; gap: 16px; padding: 20px; border-radius: var(--r-lg); background: var(--surface-2); text-align: left; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0; }
+.pair div { min-width: 0; } .pair dt { color: var(--text-muted); font-size: var(--fs-13); }
+.pair dd { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); overflow-wrap: anywhere; }
+.pair mark { padding: 0; background: none; color: inherit; font-weight: var(--fw-strong); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.fix p { margin: 0; }
+.mic { display: grid; justify-items: center; gap: 10px; }
+.mic__btn { display: grid; place-items: center; width: 84px; height: 84px; padding: 0; border: 0; border-radius: 50%; background: var(--primary); color: var(--on-primary); cursor: pointer; }
+.mic__btn svg { width: 32px; height: 32px; }
+.mic__btn[data-on] { background: var(--bad); color: var(--surface); }
+.mic__btn[aria-disabled="true"] { background: var(--surface-2); color: var(--text-muted); cursor: default; }
+.bars { display: flex; align-items: center; justify-content: center; gap: 4px; height: 36px; }
+.bars i { width: 4px; height: 6px; border-radius: 2px; background: var(--bad); transition: height 90ms linear; }
+.next { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+.note { margin: 0; }
+@media (max-width: 639px) { .page { padding: 20px 16px 32px; gap: 20px; } .fix { padding: 16px; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <h1 class="ui-sr">Speaking practice</h1>
+  <p class="lead" id="lead" role="status">Say it in Spanish</p>
+  <div>
+    <div class="said" id="said" role="group" aria-label="The sentence, press a word to hear it"></div>
+    <p class="ui-muted means" id="means" style="margin-top:4px"></p>
+  </div>
+  <div class="listen" id="listen">
+    <button class="ui-btn" id="hear" data-ui-key="l"><i data-ui-icon="play"></i>Listen</button>
+    <button class="ui-btn" id="slow">Slowly</button>
+  </div>
+  <p class="ui-small ui-muted note" id="silent" hidden>This device has no Spanish voice, so you will not hear the example.</p>
+  <section class="fix" id="fix" aria-label="How to say it" hidden></section>
+  <div class="ui-alert ui-alert--warn" id="trouble" style="text-align:left" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title" id="tt"></p><p id="tx"></p></div></div>
+  <div class="mic" id="mic">
+    <div class="bars" id="bars" aria-hidden="true" hidden></div>
+    <button class="mic__btn" id="rec" aria-label="Start speaking"><i data-ui-icon="mic"></i></button>
+    <span id="hint" class="ui-muted">Press, then speak</span>
+  </div>
+  <div class="next" id="next"></div>
+  <p class="ui-small ui-muted note">Example: your microphone stays off, and the results are made up.</p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+// each tricky word: what was heard, how to say it, the part that differs, what to do with the mouth, how good it is at each try
+const S = [
+  { es: '¿Me puede enviar la factura?', en: 'Can you send me the invoice?', hard: {
+    puede: { say: 'PWEH-<mark>th</mark>eh', got: 'PWEH-<mark>d</mark>eh', tip: 'Make the d soft, like th in “this”.', at: 1 },
+    factura: { say: 'fak-<mark>TOO</mark>-ra', got: 'fak-<mark>CHOO</mark>-ra', tip: 'Keep the t clean, with no “ch”. Tongue behind the top teeth.', at: 0 } } },
+  { es: 'El pedido llega el jueves.', en: 'The order arrives on Thursday.', hard: {
+    llega: { say: '<mark>YEH</mark>-ga', got: '<mark>LEH</mark>-ga', tip: 'Two l together sound like y in “yes”.', at: 0 },
+    jueves: { say: '<mark>HWEH</mark>-bes', got: '<mark>JWEH</mark>-bes', tip: 'The j is a strong h, from the back of the mouth.', at: 1 } } },
+  { es: 'Quiero devolver una caja.', en: 'I would like to return a box.', hard: {
+    caja: { say: 'KA-<mark>ha</mark>', got: 'KA-<mark>ja</mark>', tip: 'The j is a strong h, never the j in “jar”.', at: 0 } } }
+];
+const LEVEL = ['off', 'near', 'ok'], NAME = { off: 'fix this', near: 'nearly', ok: '' };
+let n = 0, level = null, pick = null, busy = false, timer = 0, tries = 0, done = [];
+const key = w => w.toLowerCase().replace(/[¿?.,]/g, '');
+const words = () => S[n].es.split(' ');
+
+function speak(text, rate) {
+  const s = window.speechSynthesis, v = s && s.getVoices().find(v => v.localService && v.lang.startsWith('es'));
+  $('silent').hidden = !!v;
+  if (!v) return;
+  s.cancel(); const u = new SpeechSynthesisUtterance(text); u.voice = v; u.lang = v.lang; u.rate = rate; s.speak(u);
+}
+function draw() {
+  const s = S[n], hard = level && Object.keys(s.hard);
+  $('said').innerHTML = words().map((w, i) => {
+    const k = key(w), l = level ? LEVEL[level[k] ?? 2] : '';
+    return `<button class="word ${l}" data-w="${k}" lang="es" aria-pressed="${pick === k}"><b>${w}</b>${level ? `<small lang="en">${NAME[l]}${l === 'ok' ? '<span class="ui-sr">clear</span>' : ''}</small>` : ''}</button>`;
+  }).join('');
+  $('means').textContent = s.en;
+  const left = level ? hard.filter(k => level[k] < 2) : [];
+  if (!level) $('lead').textContent = 'Say it in Spanish';
+  else if (!left.length) $('lead').textContent = 'Every word was clear';
+  else $('lead').textContent = left.length === 1 ? `One word to fix: ${left[0]}` : `${left.length} words to fix. Start with ${pick || left[0]}`;
+  const f = pick && s.hard[pick] && level && level[pick] < 2 ? s.hard[pick] : null;
+  $('fix').hidden = !f;
+  if (f) $('fix').innerHTML = `<dl class="pair"><div><dt>You said</dt><dd>${f.got}</dd></div><div><dt>Say</dt><dd>${f.say}</dd></div></dl><p>${f.tip}</p>
+    <div class="ui-row ui-row--wrap"><button class="ui-btn" data-hear="${pick}"><i data-ui-icon="play"></i>Hear ${pick}</button><button class="ui-btn" data-only><i data-ui-icon="mic"></i>Say only this word</button></div>`;
+  const good = level && !left.length;
+  $('mic').hidden = !!good; $('listen').hidden = !!level && !good;
+  $('hint').textContent = level ? 'Say the whole sentence again' : 'Press, then speak';
+  $('next').innerHTML = good ? `<button class="ui-btn ui-btn--primary ui-btn--lg" data-next>${n < S.length - 1 ? 'Next sentence' : 'Finish'}</button>`
+    : `<button class="ui-btn ui-btn--ghost" data-skip>${level ? 'Go on for now' : 'I can’t speak right now'}</button>`;
+}
+function trouble(t, x) { $('trouble').hidden = !t; if (t) { $('tt').textContent = t; $('tx').textContent = x; } }
+$('bars').innerHTML = '<i></i>'.repeat(15);
+function record(only) {
+  if (busy) return;
+  trouble();
+  if (ui.state === 'no-microphone') return trouble('The microphone is blocked', 'Allow it beside the address of this page, then press the button again. This did not count as a try.');
+  busy = 'rec'; const b = $('rec'), t0 = Date.now(), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $('mic').hidden = false; b.dataset.on = ''; b.innerHTML = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="5" y="5" width="10" height="10" rx="1.5" fill="currentColor"/></svg>'; b.setAttribute('aria-label', 'Stop'); b.focus();
+  $('bars').hidden = false; $('hint').textContent = only ? `Say “${only}”` : 'Listening. It stops when you stop.';
+  const quiet = ui.state === 'nothing-heard';
+  timer = setInterval(() => {
+    [...$('bars').children].forEach((el, i) => el.style.height = (quiet ? 5 : still ? 16 : 6 + 28 * Math.abs(Math.sin(Date.now() / 90 + i * 1.7) * Math.sin(Date.now() / 310 + i / 4))) + 'px');
+    if (Date.now() - t0 > (only ? 1300 : 2400)) stop(only);
+  }, 90);
+  b.onclick = () => stop(only);
+}
+function stop(only) {
+  if (busy !== 'rec') return;
+  clearInterval(timer); busy = 'check'; const b = $('rec'); delete b.dataset.on; b.innerHTML = ui.icon('mic'); b.setAttribute('aria-label', 'Checking'); b.setAttribute('aria-disabled', 'true');
+  $('bars').hidden = true; $('hint').textContent = 'Checking';
+  setTimeout(() => {
+    busy = false; b.removeAttribute('aria-disabled'); b.setAttribute('aria-label', 'Start speaking'); b.onclick = () => record();
+    if (ui.state === 'nothing-heard') { draw(); $('hint').textContent = 'Press, then speak'; return trouble('We heard nothing', 'Come a little closer, or check which microphone is on. This did not count as a try.'); }
+    result(only);
+    const go = document.querySelector('[data-next]'); if (go) { ui.settle($('next')); go.focus(); }
+  }, 550);
+}
+function result(only) {
+  const h = S[n].hard; tries++;
+  if (!level) level = Object.fromEntries(Object.keys(h).map(k => [k, h[k].at]));
+  else for (const k in h) if (!only || only === k) level[k] = Math.min(2, level[k] + (only ? 2 : 1));
+  const left = Object.keys(h).filter(k => level[k] < 2).sort((a, b) => level[a] - level[b]);
+  pick = left[0] || null; draw();
+}
+function go(skip) {
+  done.push({ skip, w: skip && level ? Object.keys(level).filter(k => level[k] < 2) : skip ? [] : Object.keys(S[n].hard) });
+  if (n < S.length - 1) { n++; level = pick = null; draw(); $('rec').focus(); if (skip) ui.toast('Moved on. It comes back tomorrow.'); }
+  else finish();
+}
+function finish() {
+  const said = done.filter(d => !d.skip).length, w = [...new Set(done.flatMap(d => d.w))];
+  document.querySelector('main').innerHTML = `<h1 class="lead" tabindex="-1" id="end">${said ? `You said ${said} sentence${said > 1 ? 's' : ''} clearly` : 'Nothing said today'}</h1>
+    <p style="margin:0">${w.length ? `Tomorrow we listen for <b lang="es">${w.join(', ')}</b> again.` : 'The three sentences come back tomorrow.'}</p>
+    <div class="next"><button class="ui-btn ui-btn--primary ui-btn--lg" onclick="location.reload()">Practise again</button></div>`;
+  $('end').focus();
+}
+$('rec').onclick = () => record();
+$('hear').onclick = () => speak(S[n].es, .95); $('slow').onclick = () => speak(S[n].es, .55);
+document.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t || busy) return;
+  if (t.dataset.w) { const k = t.dataset.w; speak(k, .8); if (level) { pick = level[k] < 2 ? k : null; draw(); document.querySelector(`[data-w="${k}"]`).focus(); } }
+  if (t.dataset.hear) speak(t.dataset.hear, .7);
+  if ('only' in t.dataset) record(pick);
+  if ('next' in t.dataset) go(false);
+  if ('skip' in t.dataset) go(true);
+});
+document.addEventListener('ui:state', () => {
+  n = 0; level = pick = null; trouble();
+  if (ui.state === 'default') { result(); }
+  else if (ui.state === 'all-clear') { level = { puede: 2, factura: 2 }; draw(); }
+  else { draw(); if (ui.state === 'no-microphone') trouble('The microphone is blocked', 'Allow it beside the address of this page, then press the button again.');
+    if (ui.state === 'nothing-heard') trouble('We heard nothing', 'Come a little closer, or check which microphone is on. This did not count as a try.'); }
+});
+if (ui.state === 'default') result(); else draw();
+</script>
+</body>
+</html>

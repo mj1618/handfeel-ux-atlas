@@ -89,6 +89,7 @@ The box comes first and is as wide as the screen. The button stands under the te
 - [Quote with change requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes/ask-for-a-change.md): Say on each line what should differ. The next version shows only what changed.
 - Alternative to [Estimate while you answer](https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms/estimate-while-you-answer.md) in Enquiry and quote request forms: A price range narrows with each answer. Your email comes last, only to keep it.
 - Alternative to [Reverse calculator](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/reverse-calculator.md) in Checkers and calculators: Type the result you can live with and see which inputs would get you there.
+- Alternative to [Monthly cost before and after](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-installations/monthly-cost-before-after.md) in Home installation offers and progress: Today’s power bill beside bill plus loan: how many dollars less, or more, each month.
 
 ## Tested by agents, not by people
 

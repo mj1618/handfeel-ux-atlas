@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stopwatch with laps</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; } button { touch-action: manipulation; }
+  .big { min-height: 64px; padding: 0 28px; font-size: 20px; font-weight: 600; } .big svg { width: 24px; height: 24px; }
+  main { box-sizing: border-box; max-width: 640px; min-height: 100dvh; margin: 0 auto; padding: clamp(16px, 5dvh, 48px) 16px 24px; display: flex; flex-direction: column; align-items: stretch; gap: 20px; }
+  .time { text-align: center; font-size: clamp(72px, 23vw, 164px); line-height: 1; font-weight: 600; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; white-space: nowrap; } .time.is-long { font-size: clamp(52px, 16vw, 116px); }
+  .time span { color: var(--text-muted); font-size: .5em; letter-spacing: -.02em; }
+  .now { margin: 0; text-align: center; font-size: 20px; color: var(--text-muted); min-height: 30px; font-variant-numeric: tabular-nums; } .now b { color: var(--text); font-weight: 600; }
+  .keys { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .keys.is-one { grid-template-columns: 1fr; }
+  .laps { flex: 1 1 0; min-height: 220px; overflow: auto; } .laps td { font-size: var(--fs-16); } .laps th:first-child, .laps td:first-child { width: 50%; } .laps .ui-badge { margin-left: 8px; }
+  .laps thead th { position: sticky; top: 0; background: var(--surface); z-index: 1; }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="ui-sr">Stopwatch</h1>
+  <div class="time" id="time" role="timer" aria-live="off"></div>
+  <p class="now" id="now"></p>
+  <div class="keys" id="keys"><button class="ui-btn big" id="lap" type="button"></button><button class="ui-btn ui-btn--primary big" id="go" type="button"></button></div>
+  <div class="laps" id="laps" tabindex="0" role="region" aria-label="Laps"><table class="ui-table"><thead><tr><th>Lap</th><th class="is-num">Lap time</th><th class="is-num">Total</th></tr></thead><tbody id="rows"></tbody></table></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], p2 = n => String(n).padStart(2, '0');
+/* 83460 ms is 1:23.4. Always cut, never rounded up. d is the number of decimals */
+const clock = (ms, d = 1) => { const u = 10 ** d, t = Math.max(0, Math.floor(ms / 1000 * u + 1e-6)), s = Math.floor(t / u), h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60; return (h ? h + ':' + p2(m) : m) + ':' + p2(s % 60) + (d ? '.' + String(t % u).padStart(d, '0') : ''); };
+/* The clock keeps the moment it started and does not count ticks, so a sleeping tab cannot slow it down */
+function watch(ms = 0) { let base = ms, from = 0; const w = { on: false, at: now => base + (w.on ? now - from : 0), get ms() { return w.at(Date.now()); }, go(now = Date.now()) { if (!w.on) { from = now; w.on = true; } }, halt(now = Date.now()) { base = w.at(now); w.on = false; }, set(v) { base = v; from = Date.now(); } }; return w; }
+const typing = e => e.target.closest('input, textarea, select, dialog, [contenteditable]'), onButton = e => e.target.closest('button, a, [role=slider], [role=switch]');
+function every(fn) { const f = () => { if (!hf.paused) fn(); requestAnimationFrame(f); }; f(); }
+/* The time counts from the moment the finger goes down, not when it lifts */
+let down = 0; addEventListener('pointerdown', () => { down = Date.now(); }, true); addEventListener('keydown', () => { down = Date.now(); }, true);
+const pressed = () => Date.now() - down < 1500 ? down : Date.now();
+let laps = [], w = watch();
+const fill = list => { let sum = 0; laps = list.map(x => sum += x); return sum; };
+const FIVE = [104310, 101870, 103440, 108920, 102650];
+function setUp(state) {
+  w = watch(); laps = [];
+  if (state === 'ready') w.set(0);
+  else if (state === 'stopped') { w.set(fill(FIVE.concat(99730))); laps.pop(); }
+  else if (state === 'many-laps') { w.set(fill(Array.from({ length: 42 }, (_, i) => 100000 + Math.round(Math.sin(i * 1.7) * 6400 + i * 90))) + 31200); w.go(); }
+  else { w.set(fill(FIVE) + 34200); w.go(); }
+  face(); rows();
+}
+function draw() { const ms = w.ms, t = clock(ms), long = t.length > 7; $('#time').classList.toggle('is-long', long); $('#time').innerHTML = t.slice(0, -2) + `<span>${t.slice(-2)}</span>`; if (laps.length) $('#now').innerHTML = `Lap ${laps.length + 1} <b>${clock(ms - laps.at(-1))}</b>`; else $('#now').textContent = w.ms ? 'Lap 1' : ''; }
+function face() {
+  const zero = !w.on && !w.ms; $('#keys').classList.toggle('is-one', zero); $('#lap').hidden = zero;
+  $('#lap').textContent = w.on ? 'Lap' : 'Reset'; $('#go').textContent = w.on ? 'Stop' : zero ? 'Start' : 'Resume'; $('#laps').hidden = !laps.length;
+}
+function rows() {
+  const d = laps.map((x, i) => x - (laps[i - 1] || 0)), lo = Math.min(...d), hi = Math.max(...d), many = d.length > 2;
+  $('#rows').innerHTML = d.map((x, i) => `<tr><td>${i + 1}${many && x === lo ? '<span class="ui-badge ui-badge--good">Fastest</span>' : many && x === hi ? '<span class="ui-badge ui-badge--warn">Slowest</span>' : ''}</td><td class="is-num ui-strong">${clock(x, 2)}</td><td class="is-num ui-muted">${clock(laps[i], 2)}</td></tr>`).reverse().join('');
+  $('#laps').hidden = !laps.length;
+}
+function lap() {
+  const ms = w.at(pressed()); if (ms - (laps.at(-1) || 0) < 500) return; // the second half of a double press
+  laps.push(ms); rows(); $('#laps').scrollTop = 0; ui.say(`Lap ${laps.length}, ${clock(ms - (laps.at(-2) || 0))}`);
+}
+function toggle() { const now = pressed(); w.on ? w.halt(now) : w.go(now); face(); if (!w.on) { ui.settle($('#lap')); ui.say('Stopped at ' + clock(w.ms)); } }
+function reset() { const old = [laps, w.ms]; laps = []; w.set(0); face(); rows(); $('#go').focus(); ui.toast('Stopwatch reset', { action: 'Undo', ms: 10000, onAction() { [laps] = old; w.set(old[1]); face(); rows(); } }); }
+$('#go').onclick = toggle; $('#lap').onclick = () => w.on ? lap() : reset();
+addEventListener('keydown', e => { if (e.repeat || e.metaKey || e.ctrlKey) return; if (e.key === ' ' && !onButton(e)) { e.preventDefault(); toggle(); } if (e.key.toLowerCase() === 'l' && w.on) lap(); });
+setUp(ui.state); every(draw);
+</script>
+</body>
+</html>

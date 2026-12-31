@@ -84,3 +84,4 @@ Questions first, short enough that the cheapest plan shows on the first screen. 
 - [Energy supplier website with tasks first](https://mj1618.github.io/handfeel-ux-atlas/index/types/energy-and-solar-websites/energy-supplier-tasks-first.md): Four large tasks: power is out, meter reading, moving home, my bill. Prices come below.
 - [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md): Let someone compare plans or lengths, see the full price and choose or change one.
 - [Rates and fees pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-and-fees-pages.md): Show what things cost by kind, so nobody is surprised.
+- Alternative to [Monthly cost before and after](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-installations/monthly-cost-before-after.md) in Home installation offers and progress: Today’s power bill beside bill plus loan: how many dollars less, or more, each month.

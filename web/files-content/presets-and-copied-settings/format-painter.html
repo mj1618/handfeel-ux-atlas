@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Format painter</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 24px; } main { max-width: 860px; margin: 0 auto; }
+  .tb { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); } .tb .end { margin-left: auto; } .tb .sep { width: 1px; height: 24px; background: var(--line); }
+  #brush { gap: 8px; } #brush[aria-pressed=true] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+  .sw { width: 32px; height: 32px; padding: 0; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); display: grid; place-items: center; cursor: pointer; } .sw i { width: 18px; height: 18px; border-radius: 50%; background: var(--c); } .sw[aria-pressed=true] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); } .sw:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .doc { margin-top: 12px; padding: 36px 56px 44px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); font-size: var(--fs-16); line-height: 1.7; user-select: none; -webkit-user-select: none; } .doc:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .doc.is-paint { cursor: copy; touch-action: none; }
+  .doc h1 { margin: 0 0 20px; font-size: var(--fs-24); line-height: 1.3; font-weight: var(--fw-strong); } .doc p { margin: 0 0 10px; } .doc p.is-h { margin: 22px 0 4px; font-size: var(--fs-20); font-weight: var(--fw-strong); line-height: 1.4; color: var(--accent); }
+  .w { border-radius: 2px; } .w.is-sel { background: color-mix(in oklab, var(--accent) 15%, transparent); box-shadow: 0 2px 0 var(--accent); } .b { font-weight: 700; } .i { font-style: italic; } .hl { background: color-mix(in oklab, var(--warn) 34%, transparent); } .hl.is-sel { background: color-mix(in oklab, var(--accent) 40%, transparent); } .red { color: var(--bad); }
+  .tag { position: fixed; z-index: 20; left: 0; top: 0; display: flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface-float); box-shadow: var(--shadow); pointer-events: none; font-size: var(--fs-16); } .tag svg { color: var(--text-muted); }
+  .how { min-height: 32px; margin: 10px 4px 0; color: var(--text-muted); } .how b { color: var(--text); } .held { display: inline-grid; place-items: center; min-width: 40px; height: 30px; margin-right: 10px; padding: 0 8px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); vertical-align: middle; font-size: var(--fs-16); }
+  @media (max-width: 859px) { body { padding: 12px; } .doc { padding: 20px 16px 28px; } .tb .sep { display: none; } .tb { gap: 6px; } .tb #brush { order: -1; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="tb" role="toolbar" aria-label="Format"><button class="ui-btn" id="brush" type="button" aria-pressed="false" aria-describedby="how"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3h11v4H4zM15 5h2v4.5H10V12M8.5 12h3v5h-3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg>Copy format</button><span class="sep"></span>
+    <span class="ui-btn-group" role="group" aria-label="Letters"><button class="ui-btn ui-btn--icon" data-f="b" aria-label="Bold" aria-pressed="false" type="button"><i data-ui-icon="bold"></i></button><button class="ui-btn ui-btn--icon" data-f="i" aria-label="Italic" aria-pressed="false" type="button"><i data-ui-icon="italic"></i></button></span>
+    <button class="sw" data-f="red" aria-label="Red text" aria-pressed="false" type="button" style="--c:var(--bad)"><i></i></button><button class="sw" data-f="hl" aria-label="Highlight" aria-pressed="false" type="button" style="--c:color-mix(in oklab, var(--warn) 45%, var(--surface))"><i></i></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon end" id="undo" type="button" data-ui-tip="Undo" data-ui-key="mod+z"><i data-ui-icon="undo"></i></button></div>
+  <p class="how" id="how" role="status"></p>
+  <article class="doc" id="doc" tabindex="0" role="group" aria-label="Product sheet. Left and right move from word to word, Shift selects, Enter paints"></article>
+</main>
+<div class="tag" id="tag" hidden></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+function history(get, put) { const past = [], b = $('#undo'), h = { keep() { past.push(JSON.stringify(get())); b.disabled = false; }, back() { if (!past.length) return; const s = JSON.parse(past.pop()); b.disabled = !past.length; put(s); ui.say('Undone'); } }; b.disabled = true; b.onclick = h.back; return h; }
+/* ---- the text: paragraphs of words, each word with its own letters' format ---- */
+const TEXT = [['h', 'Size and weight'], ['', '42 cm high, 28 cm wide. Weighs 1.9 kg. *Bulb not included.* The cable is 1.8 m long.'], ['', 'Delivery'], ['', 'Sent within 2 working days. Free over $150. Not to post boxes. Large orders come on two days.'], ['', 'Care'], ['', 'Wipe the shade with a dry cloth. No water on the base. Pull out the plug before you change the bulb.'], ['', 'Returns'], ['', 'Send it back within 30 days. Opened bulbs stay with you.']];
+let doc = TEXT.map(([s, t]) => { let on = false; return { s, w: t.split(' ').map(x => { const a = x.startsWith('*'), z = x.endsWith('*'); if (a) on = true; const o = { t: x.replace(/\*/g, ''), f: on ? ['b', 'red'] : [] }; if (z) on = false; return o; }) }; });
+/* ---- the control ---- */
+let sel = [[0, 0], [0, 2]], brush = null, stay = false, drag = null;
+const cmp = (a, b) => a[0] - b[0] || a[1] - b[1], ends = () => cmp(...sel) <= 0 ? sel : [sel[1], sel[0]], inSel = (p, w) => sel && cmp([p, w], ends()[0]) >= 0 && cmp([p, w], ends()[1]) <= 0;
+const chosen = () => { const l = []; doc.forEach((p, i) => p.w.forEach((w, j) => { if (inSel(i, j)) l.push(w); })); return l; };
+const H = history(() => doc, s => { doc = s; draw(); });
+const D = $('#doc'), html = () => '<h1>Table lamp</h1>' + doc.map((p, i) => `<p class="${p.s ? 'is-h' : ''}">${p.w.map((w, j) => { const nx = p.w[j + 1], same = nx && JSON.stringify(nx.f) === JSON.stringify(w.f), c = [...w.f, inSel(i, j) ? 'is-sel' : ''].join(' '), joined = nx && inSel(i, j) && inSel(i, j + 1); return `<span class="w ${c}" data-p="${i}" data-w="${j}">${ui.escape(w.t)}${same && (joined || !inSel(i, j)) || joined ? ' ' : ''}</span>${same && (joined || !inSel(i, j)) || joined ? '' : ' '}`; }).join('')}</p>`).join('');
+const describe = b => [b.s ? 'heading' : '', b.f.includes('b') ? 'bold' : '', b.f.includes('i') ? 'italic' : '', b.f.includes('red') ? 'red' : '', b.f.includes('hl') ? 'highlighted' : ''].filter(Boolean).join(', ') || 'plain';
+const sample = () => `<span class="${brush.f.join(' ')}"${brush.s ? ' style="font-weight:600;color:var(--accent);font-size:20px"' : ''}>Aa</span>`;
+function draw() {
+  D.innerHTML = html(); D.classList.toggle('is-paint', !!brush); const c = chosen(); $$('[data-f]').forEach(b => b.setAttribute('aria-pressed', !!c.length && c.every(w => w.f.includes(b.dataset.f))));
+  $('#brush').setAttribute('aria-pressed', !!brush); $('#tag').innerHTML = brush ? sample() : ''; if (!brush) $('#tag').hidden = true;
+  $('#how').innerHTML = brush ? `<span class="held">${sample()}</span><b>Holding: ${describe(brush)}.</b> ${brush.s ? 'Press a line' : 'Press a word or drag over several'}${stay ? '. Stays on until you press Copy format again' : ''}.` : 'Copy format takes the look of the marked words. Press it twice to paint many places.';
+}
+/* take what the first marked word looks like. A heading takes the look of the whole line */
+function pick(keep) { if (!sel) return ui.toast('First mark words that look right'); const [a] = ends(); brush = { s: doc[a[0]].s, f: [...doc[a[0]].w[a[1]].f] }; stay = keep; draw(); ui.say('Holding ' + describe(brush)); }
+function off() { brush = null; stay = false; draw(); }
+function paint() { H.keep(); const [a, z] = ends(); for (let i = a[0]; i <= z[0]; i++) { if (doc[i].s !== brush.s && (brush.s || a[0] !== z[0] || doc[i].s)) { doc[i].s = brush.s; if (brush.s) doc[i].w.forEach(w => { w.f = [...brush.f]; }); } } chosen().forEach(w => { w.f = [...brush.f]; }); ui.say('Painted'); sel = [a, z]; if (!stay) brush = null; draw(); }
+let first = 0; $('#brush').onclick = e => { if (brush && !(e.timeStamp - first < 400)) return off(); if (brush) { stay = true; return draw(); } first = e.timeStamp; pick(false); };
+$$('[data-f]').forEach(b => { b.onclick = () => { const c = chosen(), f = b.dataset.f; if (!c.length) return; H.keep(); const all = c.every(w => w.f.includes(f)); c.forEach(w => { w.f = all ? w.f.filter(x => x !== f) : [...new Set([...w.f, f])]; }); draw(); }; });
+const word = (x, y) => { let e = document.elementFromPoint(x, y); e = e && e.closest('.w'); if (e) return [+e.dataset.p, +e.dataset.w]; /* beside a line: its nearest end */ const p = $$('p', D).findIndex(q => { const r = q.getBoundingClientRect(); return y >= r.top && y <= r.bottom; }); if (p < 0) return null; let best = null, d = 1e9; $$('.w', $$('p', D)[p]).forEach(w => { for (const r of w.getClientRects()) { const k = Math.abs(y - (r.top + r.bottom) / 2) * 4 + Math.max(r.left - x, x - r.right, 0); if (k < d) { d = k; best = [+w.dataset.p, +w.dataset.w]; } } }); return best; };
+D.addEventListener('pointerdown', e => { if (e.button) return; const w = word(e.clientX, e.clientY); if (!w) return; if (e.pointerType === 'mouse' || brush) { e.preventDefault(); D.setPointerCapture(e.pointerId); } D.focus({ preventScroll: true }); drag = w; sel = [w, w]; draw(); });
+D.addEventListener('pointermove', e => { if (!drag) return; const w = word(e.clientX, e.clientY); if (w && cmp(w, sel[1])) { sel = [drag, w]; draw(); } });
+D.addEventListener('pointerup', () => { if (!drag) return; drag = null; if (brush) paint(); }); D.addEventListener('pointercancel', () => { drag = null; });
+document.addEventListener('pointermove', e => { const t = $('#tag'); if (!brush || e.pointerType !== 'mouse') return; t.hidden = !e.target.closest('#doc'); t.style.transform = `translate(${Math.min(e.clientX + 16, innerWidth - 60)}px, ${e.clientY + 18}px)`; });
+const step = (a, d) => { let [p, w] = a; w += d; if (w < 0) { if (!p) return a; p--; w = doc[p].w.length - 1; } else if (w >= doc[p].w.length) { if (p === doc.length - 1) return a; p++; w = 0; } return [p, w]; };
+D.addEventListener('keydown', e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key], v = { ArrowUp: -1, ArrowDown: 1 }[e.key]; if (e.key === 'Enter' && brush) { e.preventDefault(); return paint(); } if (e.altKey || e.metaKey || e.ctrlKey || !(d || v)) return; e.preventDefault(); const at = sel ? sel[1] : [0, 0]; let n; if (d) n = step(at, d); else { const p = Math.min(doc.length - 1, Math.max(0, at[0] + v)); n = [p, Math.min(at[1], doc[p].w.length - 1)]; } sel = e.shiftKey && sel ? [sel[0], n] : [n, n]; draw(); ui.say(chosen().map(w => w.t).join(' ')); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && brush) return off(); if (ui.isKey(e, 'mod+alt+c') || (e.altKey && (e.metaKey || e.ctrlKey) && e.code === 'KeyC')) { e.preventDefault(); pick(true); } else if (e.altKey && (e.metaKey || e.ctrlKey) && e.code === 'KeyV') { e.preventDefault(); if (!brush) return ui.toast('Copy a format first'); paint(); } });
+if (ui.state === 'painting-many') { sel = [[0, 0], [0, 2]]; pick(true); sel = [[2, 0], [2, 0]]; paint(); } else if (ui.state === 'nothing-held') sel = [[1, 9], [1, 11]]; else pick(false); draw();
+</script>
+</body>
+</html>

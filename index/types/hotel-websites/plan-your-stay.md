@@ -83,3 +83,4 @@ Days stand under each other, parts of the day at the left. Total and Book stay i
 
 - [Booking payment, extras and rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-extras.md): Add what a booking needs beside the time: how, with what, what it costs and what a late change costs.
 - [Hotel website with booking bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-websites/hotel-website-with-booking-bar.md): A big picture of the hotel with a date box on it. Choose dates and every room shows its total.
+- Alternative to [Hostel website with life in the house first](https://mj1618.github.io/handfeel-ux-atlas/index/types/hostel-and-student-housing-websites/hostel-website-house-life-first.md) in Hostel and student housing websites: The kitchen table, then the week: press the evenings you want, and they become your nights.

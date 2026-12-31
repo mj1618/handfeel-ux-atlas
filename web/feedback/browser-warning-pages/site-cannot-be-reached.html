@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site cannot be reached page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface-2); }
+h1, h2, p, ul, ol, dl, dd { margin: 0; } h1:focus { outline: 0; } p { text-wrap: pretty; }
+/* A plain browser window around the page: tab, back, reload, address. The page inside is what this is about. */
+.win { max-width: 1040px; margin: 40px auto; border: 1px solid var(--line-press); border-radius: 12px; overflow: clip; background: var(--surface); } .win * { min-width: 0; }
+.tabs { display: flex; gap: 4px; padding: 8px 8px 0; background: var(--surface-2); }
+.tab { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 16px 0 12px; border: 0; border-radius: 8px 8px 0 0; background: none; color: var(--text-muted); font: inherit; font-size: var(--fs-13); max-width: 240px; } .tab > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tab.is-on { background: var(--surface); color: var(--text); font-weight: var(--fw-medium); } button.tab { cursor: pointer; } button.tab:not(.is-on):hover { background: var(--wash-1); color: var(--text); } .tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+.bar { display: flex; align-items: center; gap: 4px; padding: 8px; border-bottom: 1px solid var(--line); }
+.addr { flex: 1; display: flex; align-items: center; gap: 8px; min-height: 36px; margin-inline-start: 4px; padding: 0 14px; border-radius: 99px; background: var(--surface-2); font-size: var(--fs-14); } .addr .where { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.addr .mark { font-weight: var(--fw-medium); font-size: var(--fs-13); white-space: nowrap; } .addr.is-bad .mark, .addr.is-bad .ui-icon { color: var(--bad); }
+.view { min-height: 540px; display: grid; align-content: center; padding: 48px 32px; } .page { width: min(560px, 100%); margin-inline: auto; display: grid; gap: 14px; }
+.view h1 { font-size: 32px; line-height: 40px; letter-spacing: -.02em; font-weight: var(--fw-strong); text-wrap: balance; overflow-wrap: anywhere; } .lead { font-size: var(--fs-16); line-height: 25px; }
+.pic { width: 88px; height: 72px; margin: 0 0 6px -18px; color: var(--text); } .acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-top: 10px; }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .code { color: var(--text-muted); font-size: var(--fs-12); line-height: 18px; margin-top: 10px; }
+.more { border: 0; background: none; padding: 0; min-height: 28px; cursor: pointer; font: inherit; justify-self: start; text-align: start; }
+/* the ordinary page behind */
+.view.is-site { align-content: start; padding: 32px; } .is-site .page { width: min(720px, 100%); } .view.is-site h1 { font-size: 24px; line-height: 32px; }
+@media (max-width: 640px) { body { background: var(--surface); } .win { margin: 0; border: 0; border-radius: 0; min-height: 100svh; display: flex; flex-direction: column; } .view { flex: 1; } .tabs.is-one { display: none; } .tabs { padding-inline: 4px; } .tab { flex: 1; justify-content: center; padding: 0 6px; min-height: 44px; } .tab .ui-icon { display: none; }
+  .view { min-height: 600px; align-content: start; padding: 40px 20px 32px; } .view.is-site { padding: 24px 16px; } .view h1 { font-size: 26px; line-height: 33px; } .acts > .ui-btn { flex: 1 1 100%; } .addr { min-height: 40px; } .more { min-height: 44px; } }
+/* this option */
+.addr:focus-within { box-shadow: 0 0 0 2px var(--accent); background: var(--surface); } .addr input { border: 0; background: none; color: inherit; font: inherit; height: 36px; outline: 0; padding: 0; } @media (max-width: 640px) { .addr input { font-size: 16px; height: 40px; } }
+.check { padding-left: 20px; display: grid; gap: 6px; line-height: 22px; } #tried { min-height: 20px; }
+</style>
+</head>
+<body>
+<main class="win" aria-label="Browser window">
+<div class="tabs" id="tabs"></div>
+<div class="bar"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="back" aria-label="Back" disabled><i data-ui-icon="arrow-left"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="again" aria-label="Reload"><i data-ui-icon="refresh"></i></button><form class="addr" id="addr" aria-label="Address"><span class="sign ui-row"></span><input class="where" aria-label="Address" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="url"></form></div>
+<div class="view" id="view"></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+/* One browser window. PAGES holds what it can show, each tab remembers its own page and its way back. */
+const PAGES = {}; let tabs = [], now = 0;
+function paint(focus) { const t = tabs[now], p = PAGES[t.page], v = $('view'), a = $('addr');
+  tabs.forEach((x, i) => { const el = $('tabs').children[i], q = PAGES[x.page]; el.classList.toggle('is-on', i === now); if (tabs.length > 1) { el.setAttribute('aria-selected', i === now); el.tabIndex = i === now ? 0 : -1; } el.querySelector('span').textContent = q.tab; });
+  a.classList.toggle('is-bad', !!p.bad); a.querySelector('.sign').innerHTML = ui.icon(p.icon || 'lock', 'sm') + (p.mark ? '<span class="mark">' + p.mark + '</span>' : '');
+  const w = a.querySelector('.where'), at = typeof p.at === 'function' ? p.at() : p.at; if (w.tagName === 'INPUT') w.value = at; else w.textContent = at;
+  v.className = 'view ' + (p.kind || ''); v.innerHTML = '<div class="page">' + (typeof p.html === 'function' ? p.html() : p.html) + '</div>'; $('back').disabled = !t.past.length; p.on?.();
+  if (focus) { const h = v.querySelector('h1'); h.tabIndex = -1; h.focus({ preventScroll: true }); ui.settle(v); } }
+const go = (page, focus = true) => { const t = tabs[now]; if (t.page !== page) t.past.push(t.page); t.page = page; paint(focus); };
+const swap = (page, focus = true) => { tabs[now].page = page; paint(focus); };
+const open = (list, i = 0) => { tabs = list.map((x) => typeof x === 'string' ? { page: x, past: [] } : x); now = i; const many = tabs.length > 1; $('tabs').className = 'tabs' + (many ? '' : ' is-one'); if (many) { $('tabs').setAttribute('role', 'tablist'); $('tabs').setAttribute('aria-label', 'Browser tabs'); }
+  $('tabs').innerHTML = tabs.map(() => many ? '<button class="tab" type="button" role="tab" aria-controls="view">' + ui.icon('globe', 'sm') + '<span></span></button>' : '<div class="tab">' + ui.icon('globe', 'sm') + '<span></span></div>').join(''); paint(false); };
+const wait = (b, ms, then) => { if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); then(); }, ms); };
+const fold = (b, part, on = part.hidden) => { part.hidden = !on; b.setAttribute('aria-expanded', on); };
+$('back').onclick = () => { const t = tabs[now]; if (!t.past.length) return; t.page = t.past.pop(); paint(true); };
+$('again').onclick = (e) => { const p = PAGES[tabs[now].page]; wait(e.currentTarget, 500, () => p.again ? p.again() : paint(false)); };
+/* the ordinary page: bills to pay in an accounting tool */
+const BILLS = [['Harbour Bakery', 'INV-2046, due Fri 1 Jan', '$1,284.00'], ['Linden Print and Sign', 'INV-0871, due Mon 4 Jan', '$318.40'], ['Northside Power', 'INV-55120, due Fri 8 Jan', '$642.15']];
+const bills = (top = '', rows = BILLS, title = 'Bills to pay') => '<h1>' + title + '</h1>' + top + '<ul class="ui-list ui-list--flush">' + rows.map(([a, b, c, d]) => '<li class="ui-list__row"><span class="ui-two ui-two--wrap"><span>' + a + '</span><small>' + b + '</small></span><span class="ui-list__end">' + (d ? '<span class="ui-status ui-status--done">' + d + '</span>' : '') + '<span class="ui-num">' + c + '</span></span></li>').join('') + '</ul>';
+const note = (kind, icon, title, text, button = '') => '<div class="ui-alert ui-alert--' + kind + '">' + ui.icon(icon) + '<div class="ui-alert__body"><p class="ui-alert__title">' + title + '</p><p>' + text + '</p></div>' + button + '</div>';
+const PIC = { find: '<svg class="pic" viewBox="0 0 88 72" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="40" cy="32" r="22"/><path d="M56 48l18 18M33 26a7.500 7.500 0 1 1 9.500 7.300c-1.600.6-2.500 1.700-2.500 3.500M40 43v.2"/></svg>', off: '<svg class="pic" viewBox="0 0 88 72" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 26c17-15 43-15 60 0M25 38c11-9.500 27-9.500 38 0M35 49c5.500-4.500 12.500-4.500 18 0M44 60v.2M16 8l56 56"/></svg>', none: '<svg class="pic" viewBox="0 0 88 72" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="22" y="8" width="44" height="22" rx="4"/><rect x="22" y="38" width="44" height="22" rx="4"/><path d="M32 19h.2M32 49h.2M42 19h14M50 45l8 8M58 45l-8 8"/></svg>' };
+const KNOWN = ['tallyroad.example', 'northside-bank.example', 'linden-print.example'];
+let typed = 'tallyraod.example', tries = 0, pause = 30, left = 30, clock;
+const gap = (a, b) => { let r = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { const n = [i]; for (let j = 1; j <= b.length; j++) n[j] = Math.min(r[j] + 1, n[j - 1] + 1, r[j - 1] + (a[i - 1] !== b[j - 1])); r = n; } return r[b.length]; };
+const near = (a) => KNOWN.find((k) => k !== a && gap(a, k) <= 2);
+const site = () => { clearInterval(clock); swap('bills'); };
+/* Try again. The first press still fails and says so, the second gets through. */
+const attempt = (b, fail) => wait(b, 800, () => { if (++tries > 1) { site(); ui.say('Connected. The page is open.'); } else fail(); });
+const stillOff = () => { $('tried').textContent = 'Still offline. Last tried at 2:42 pm.'; };
+const stillNone = () => { pause *= 2; left = pause; count(); };
+const count = () => { if ($('tried')) $('tried').textContent = 'Trying again by itself in ' + left + ' seconds'; };
+const missing = (typed) => ({ tab: 'Not found', icon: 'globe', at: typed, again: () => paint(false), html: () => { const k = near(typed); return PIC.find + '<h1>' + esc(typed) + ' was not found</h1><p class="lead">' + (k ? 'Probably a typing error. Did you mean this one?' : 'No site has this address. Check the spelling.') + '</p><div class="acts">' + (k ? '<button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--wrap" data-do="near">Open ' + k + '</button><button class="ui-btn ui-btn--lg" data-do="edit">Change the address</button>' : '<button class="ui-btn ui-btn--primary ui-btn--lg" data-do="edit">Change the address</button>') + '</div><p class="code">Error for support: name not found (DNS)</p>'; } });
+Object.assign(PAGES, {
+  missing: missing(typed),
+  offline: { tab: 'Offline', icon: 'globe', at: 'tallyroad.example', again: () => attempt($('go'), stillOff), html: () => PIC.off + '<h1>You are offline</h1><p class="lead">This page opens by itself when you are connected again.</p><ul class="check"><li>Is Wi-Fi on, and flight mode off?</li><li>If your phone is offline too, restart the router.</li></ul><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="go" data-do="off">Try again</button></div><p class="q" id="tried" role="status"></p>' },
+  silent: { tab: 'No answer', icon: 'globe', at: 'tallyroad.example', again: () => attempt($('go'), stillNone), html: () => PIC.none + '<h1>tallyroad.example does not answer</h1><p class="lead">Your internet works. The fault is at the site, so there is nothing for you to repair.</p><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="go" data-do="none">Try again</button><button class="ui-btn ui-btn--lg" data-do="copy">Read the copy from 9:02 am</button></div><p class="q" id="tried"></p><p class="code">Error for support: timed out after 30 seconds</p>', on: () => { clearInterval(clock); left = pause; count(); clock = setInterval(() => { if (!$('go') || tabs[now].page !== 'silent') return clearInterval(clock); if (--left < 1) attempt($('go'), stillNone); else count(); }, 1000); } },
+  copy: { tab: 'Tally Road (copy)', at: 'tallyroad.example/bills', kind: 'is-site', icon: 'history', again: site, html: () => bills(note('info', 'history', 'Copy from today, 9:02 am', 'You can read it. Nothing can be sent or changed.', '<button class="ui-btn ui-btn--sm" data-do="live">Try the live page</button>')) },
+  bills: { tab: 'Tally Road', at: 'tallyroad.example/bills', kind: 'is-site', html: () => bills() } });
+$('view').addEventListener('click', (e) => { const b = e.target.closest('[data-do]'), d = b?.dataset.do, a = $('addr').querySelector('input'); if (!d) return; if (d === 'near') wait(b, 400, site); if (d === 'edit') { a.focus(); a.select(); } if (d === 'off') attempt(b, stillOff); if (d === 'none') attempt(b, stillNone); if (d === 'copy') go('copy'); if (d === 'live') wait(b, 600, site); });
+$('addr').addEventListener('submit', (e) => { e.preventDefault(); typed = $('addr').querySelector('input').value.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/\/.*$/, ''); if (!typed) return; go(KNOWN[0] === typed ? 'bills' : KNOWN.includes(typed) ? 'silentOther' : lost(typed)); });
+const lost = (a) => { PAGES['at ' + a] = missing(a); return 'at ' + a; };
+PAGES.silentOther = { ...PAGES.silent, at: () => typed, html: () => PAGES.silent.html().replace('tallyroad.example', esc(typed)).replace(/<button class="ui-btn ui-btn--lg" data-do="copy">.*?<\/button>/, ''), on: null };
+$('tabs').addEventListener('click', (e) => { const t = e.target.closest('.tab'); if (t) { now = [...$('tabs').children].indexOf(t); paint(false); } });
+$('tabs').addEventListener('keydown', (e) => { const n = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!n) return; e.preventDefault(); now = (now + n + tabs.length) % tabs.length; paint(false); $('tabs').children[now].focus(); });
+addEventListener('online', () => { if (tabs[now].page === 'offline') site(); });
+document.addEventListener('ui:state', () => { const s = ui.state; tries = 0; open([s === 'opened' ? 'bills' : 'missing', 'offline', s === 'saved-copy' ? { page: 'copy', past: ['silent'] } : 'silent'], { offline: 1, 'still-offline': 1, 'no-answer': 2, 'saved-copy': 2 }[s] ?? 0); if (s === 'still-offline') { tries = 1; stillOff(); } });
+</script>
+</body>
+</html>

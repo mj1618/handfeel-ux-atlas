@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loop launch grid</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 20px 24px; } main { max-width: 1240px; margin: 0 auto; display: grid; gap: 14px; }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .tools .end { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .playbtn { min-width: 96px; } .playbtn svg { fill: currentColor; }
+  .bpm { display: flex; align-items: center; gap: 6px; } .bpm input { width: 60px; }
+  .t-drums { --k: var(--c1); } .t-bass { --k: var(--c2); } .t-keys { --k: var(--c3); } .t-lead { --k: var(--c5); } .t-shake { --k: var(--c6); }
+  .mini { display: block; width: 100%; height: 100%; color: var(--k); pointer-events: none; } .mini rect { fill: currentColor; }
+  @media (max-width: 640px) { body { padding: 12px 16px; } }
+  .g { display: grid; grid-template-columns: 132px repeat(4, minmax(0, 1fr)); gap: 8px; user-select: none; -webkit-user-select: none; } .g h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: 600; padding: 0 4px; display: flex; justify-content: space-between; align-items: center; min-height: 28px; }
+  .pad { position: relative; display: flex; flex-direction: column; min-width: 0; height: 84px; padding: 0; border: 1px solid color-mix(in oklab, var(--k) 35%, var(--surface)); border-radius: var(--r-md); background: color-mix(in oklab, var(--k) 9%, var(--surface)); color: var(--text); font: 500 var(--fs-13)/18px var(--font-ui); text-align: left; cursor: pointer; overflow: hidden; } .pad > span { padding: 8px 10px 0; } .pad .mini { flex: 1; min-height: 0; padding: 6px 0 8px; } .pad:hover { border-color: var(--k); }
+  .pad.is-on { background: color-mix(in oklab, var(--k) 82%, var(--text)); color: var(--surface); border-color: transparent; } .pad.is-on .mini { color: var(--surface); } .pad .fill { position: absolute; left: 0; bottom: 0; height: 4px; padding: 0; background: var(--surface); width: 0; } .pad.is-wait { box-shadow: inset 0 0 0 3px var(--k); } .pad.is-wait::after { content: "Next"; position: absolute; right: 8px; top: 8px; padding: 0 6px; border-radius: 9px; background: var(--k); color: var(--surface); font-size: 12px; line-height: 18px; } .pad.is-on.is-wait::after { content: "Stops"; background: var(--surface); color: var(--text); }
+  #stop { min-width: 112px; } #stop svg { fill: currentColor; } .pad.is-none { display: grid; place-items: center; background: none; border: 1px dashed var(--line-press); color: var(--text-muted); cursor: default; } .scene { height: 84px; justify-content: flex-start; } .scene svg { fill: currentColor; } .scene.is-on { border-color: var(--text); box-shadow: inset 0 0 0 1px var(--text); }
+  .rec { border-top: 1px solid var(--line); padding-top: 12px; display: grid; gap: 8px; } .strip { display: grid; gap: 3px; padding: 8px; border-radius: var(--r-md); background: var(--surface-2); min-height: 76px; } .strip div { position: relative; height: 12px; } .strip i { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: var(--k); } .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--bad); } .is-rec .dot { animation: bl 1s steps(2) infinite; } @keyframes bl { 50% { opacity: .3; } } .beat { display: inline-flex; gap: 4px; } .beat i { width: 10px; height: 10px; border-radius: 50%; background: var(--line-press); } .beat i.is-on { background: var(--text); }
+  @media (max-width: 640px) { .g { grid-template-columns: 58px repeat(4, minmax(0, 1fr)); gap: 6px; } .g h2 .ui-btn { display: none; } .g h2 { font-size: var(--fs-13); padding: 0; } .pad, .scene { height: 78px; } .pad > span { padding: 6px 6px 0; font-size: 12px; line-height: 15px; } .scene { flex-direction: column; justify-content: center; gap: 2px; padding: 0; font-size: 12px; } .pad.is-wait::after { right: 4px; top: auto; bottom: 6px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="ui-sr">Play loops live</h1>
+  <div class="tools">
+    <button class="ui-btn ui-btn--primary ui-btn--lg" id="stop" data-space></button><span class="beat" id="beat" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <label class="bpm"><input class="ui-input ui-input--num" id="bpm" inputmode="numeric" aria-label="Tempo, beats per minute" value="96"><span class="ui-small ui-muted">BPM</span></label>
+    <span class="end"><label class="bpm"><span class="ui-small">Loops start</span><span class="ui-select"><select id="when" aria-label="Loops start"><option value="16">On the next bar</option><option value="4">On the next beat</option><option value="1">At once</option></select></span></label><button class="ui-btn" id="rec" aria-pressed="false"><span class="dot" aria-hidden="true"></span><span>Record</span></button></span>
+  </div>
+  <div class="g" id="g"></div>
+  <section class="rec" id="out" hidden aria-label="Recorded song"><div class="ui-spread"><b id="len" class="ui-num"></b><span class="ui-row"><button class="ui-btn" id="again">Play it</button><button class="ui-btn" id="keep">Keep as song</button></span></div><div class="strip" id="strip"></div></section>
+</main>
+<script>
+/* ---- the song all options share, and a small sound maker: everything you hear is made here, no files are loaded ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const NOTES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'], noteName = (m) => NOTES[m % 12] + (Math.floor(m / 12) - 1);
+const every = (n, from, to, note, len, vel) => { const o = []; for (let s = from; s < to; s += n) o.push([s, note, len || 1, vel || 80]); return o; };
+const chord = (s, len, ...n) => n.map((m) => [s, m, len, 74]);
+/* one event: [sixteenth, note or drum, length in sixteenths, strength 1 to 127] */
+const PARTS = {
+  beat: { name: 'Main beat', kind: 'drums', bars: 1, ev: [[0, 'kick', 1, 112], [7, 'kick', 1, 84], [10, 'kick', 1, 104], [4, 'snare', 1, 104], [12, 'snare', 1, 108], ...every(2, 0, 16, 'hat', 1, 66)] },
+  light: { name: 'Light beat', kind: 'drums', bars: 1, ev: [[0, 'kick', 1, 100], [8, 'kick', 1, 90], ...every(4, 2, 16, 'hat', 1, 60)] },
+  claps: { name: 'Claps', kind: 'shake', bars: 1, ev: [[4, 'clap', 1, 90], [12, 'clap', 1, 96], [15, 'clap', 1, 60]] },
+  shaker: { name: 'Shaker', kind: 'shake', bars: 1, ev: every(1, 0, 16, 'shake', 1, 0).map((e, i) => [e[0], 'shake', 1, i % 4 ? 44 : 78]) },
+  bass: { name: 'Bass line', kind: 'bass', bars: 4, ev: [[0, 33], [6, 33], [10, 36], [16, 29], [22, 29], [26, 33], [32, 36], [38, 36], [42, 40], [48, 31], [54, 31], [58, 35]].map(([s, n]) => [s, n, 4, 96]) },
+  chords: { name: 'Soft chords', kind: 'keys', bars: 4, ev: [...chord(0, 14, 57, 60, 64), ...chord(16, 14, 57, 60, 65), ...chord(32, 14, 55, 60, 64), ...chord(48, 14, 55, 59, 62)] },
+  stabs: { name: 'Short chords', kind: 'keys', bars: 4, ev: [[0, 57, 60, 64], [6, 57, 60, 64], [16, 57, 60, 65], [22, 57, 60, 65], [32, 55, 60, 64], [38, 55, 60, 64], [48, 55, 59, 62], [54, 55, 59, 62]].flatMap(([s, ...n]) => chord(s, 3, ...n)) },
+  tune: { name: 'Main tune', kind: 'lead', bars: 4, ev: [[0, 76, 4, 92], [4, 74, 2, 80], [6, 72, 6, 96], [14, 72, 2, 70], [16, 69, 6, 90], [24, 72, 4, 84], [28, 74, 4, 88], [32, 76, 6, 100], [40, 79, 4, 104], [44, 76, 4, 86], [48, 74, 10, 94], [60, 71, 4, 72]] },
+  answer: { name: 'Answer', kind: 'lead', bars: 4, ev: [[8, 81, 3, 80], [12, 79, 4, 76], [40, 84, 3, 84], [44, 83, 4, 78], [56, 79, 6, 80]] },
+};
+const TRACKS = [{ id: 'drums', name: 'Drums', kind: 'drums' }, { id: 'shake', name: 'Claps', kind: 'shake' }, { id: 'bass', name: 'Bass', kind: 'bass' }, { id: 'keys', name: 'Chords', kind: 'keys' }, { id: 'lead', name: 'Tune', kind: 'lead' }];
+/* a small drawing of what a part plays, repeated over the bars it covers */
+function mini(part, bars = part.bars, off = 0) {
+  const W = bars * 16, len = part.bars * 16, n = part.ev.filter((e) => typeof e[1] === 'number').map((e) => e[1]), lo = Math.min(...n), hi = Math.max(...n, lo + 4), row = { kick: 13, snare: 7, clap: 7, hat: 2, open: 2, shake: 6, tom: 10 }; let r = '';
+  for (let k = -1; k * len < W + off; k++) for (const [s, p, l, v] of part.ev) { const x = s + k * len - off; if (x >= W || x + l <= 0) continue; const h = typeof p === 'string'; r += `<rect x="${Math.max(0, x).toFixed(2)}" y="${h ? row[p] ?? 6 : (1 + (hi - p) / (hi - lo) * 12).toFixed(2)}" width="${(h ? 0.55 : Math.min(l - 0.25, W - x, x + l)).toFixed(2)}" height="${h ? 2.6 : 1.7}" opacity="${(0.45 + v / 230).toFixed(2)}"/>`; }
+  return `<svg class="mini" viewBox="0 0 ${W} 16" preserveAspectRatio="none" aria-hidden="true">${r}</svg>`;
+}
+const A = { ctx: null, out: {}, level: {},
+  on() { if (!A.ctx) { try { const c = A.ctx = new (window.AudioContext || window.webkitAudioContext)(), m = c.createDynamicsCompressor(), g = c.createGain(); g.gain.value = 0.5; g.connect(m); m.connect(c.destination); A.master = g; const n = c.createBuffer(1, c.sampleRate, c.sampleRate), d = n.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; A.noise = n; } catch { return false; } } if (A.ctx.state === 'suspended') A.ctx.resume(); return true; },
+  bus(t) { if (!A.out[t]) { A.out[t] = A.ctx.createGain(); A.out[t].connect(A.master); A.out[t].gain.value = A.level[t] ?? 0.8; } return A.out[t]; },
+  set(t, v) { A.level[t] = v; if (A.out[t]) A.out[t].gain.setTargetAtTime(v, A.ctx.currentTime, 0.02); },
+  at(when) { return A.ctx.currentTime + Math.max(0, (when ?? performance.now()) - performance.now()) / 1000; },
+  /* play one sound: a drum name or a note number */
+  play(what, { when, len = 0.3, vel = 90, track = 'all', kind = 'keys' } = {}) {
+    if (!A.on() || A.ctx.state !== 'running' && A.ctx.currentTime === 0 && when) return; const c = A.ctx, t = A.at(when), g = c.createGain(), v = (vel / 127) ** 1.6; g.connect(A.bus(track));
+    const osc = (type, f, a, stop, det = 0) => { const o = c.createOscillator(); o.type = type; o.frequency.setValueAtTime(f, t); o.detune.value = det; const q = c.createGain(); q.gain.value = a; o.connect(q); o.start(t); o.stop(t + stop); return [o, q]; };
+    const hiss = (type, f, a, stop) => { const s = c.createBufferSource(), b = c.createBiquadFilter(); s.buffer = A.noise; b.type = type; b.frequency.value = f; const q = c.createGain(); q.gain.value = a; s.connect(b); b.connect(q); q.connect(g); s.start(t, Math.random() * 0.4); s.stop(t + stop); };
+    const fall = (peak, d) => { g.gain.setValueAtTime(peak * v, t); g.gain.exponentialRampToValueAtTime(0.0008, t + d); };
+    if (what === 'kick') { const [o, q] = osc('sine', 150, 1, 0.4); o.frequency.exponentialRampToValueAtTime(44, t + 0.12); q.connect(g); fall(1.1, 0.38); }
+    else if (what === 'snare') { osc('triangle', 190, 0.5, 0.2)[1].connect(g); hiss('highpass', 1500, 0.7, 0.22); fall(0.7, 0.2); }
+    else if (what === 'clap') { hiss('bandpass', 1500, 1.4, 0.25); g.gain.setValueAtTime(0.7 * v, t); g.gain.setValueAtTime(0.1 * v, t + 0.012); g.gain.setValueAtTime(0.7 * v, t + 0.024); g.gain.exponentialRampToValueAtTime(0.0008, t + 0.22); }
+    else if (what === 'hat') { hiss('highpass', 7500, 0.6, 0.07); fall(0.5, 0.06); } else if (what === 'open') { hiss('highpass', 7000, 0.6, 0.35); fall(0.45, 0.32); }
+    else if (what === 'shake') { hiss('bandpass', 5200, 0.8, 0.09); fall(0.4, 0.08); } else if (what === 'tom') { const [o, q] = osc('sine', 170, 1, 0.4); o.frequency.exponentialRampToValueAtTime(90, t + 0.2); q.connect(g); fall(0.8, 0.35); }
+    else { const f = 440 * 2 ** ((what - 69) / 12), b = c.createBiquadFilter(), e = t + Math.max(0.08, len); b.type = 'lowpass'; b.connect(g); const S = { bass: ['triangle', 'square', 0.9, 0.12, 700], keys: ['triangle', 'sine', 0.34, 0.3, 2400], lead: ['triangle', 'sawtooth', 0.42, 0.1, 2800] }[kind] || ['triangle', 'sine', 0.4, 0.2, 2400]; b.frequency.value = S[4]; osc(S[0], f, S[2], len + 0.4)[1].connect(b); osc(S[1], f, S[3], len + 0.4, 5)[1].connect(b); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * 0.75, t + 0.008); g.gain.setTargetAtTime(v * 0.45, t + 0.02, 0.18); g.gain.setTargetAtTime(0.0001, e, 0.05); }
+  } };
+/* the clock: counts sixteenths and looks a tenth of a second ahead, so notes are never late. step(n, when, ms per sixteenth) */
+function clock(o) {
+  const C = { bpm: 96, on: false, at: 0, swing: 0, from: () => 0, to: () => 16 }; let t0 = 0, p0 = 0, next = 0, tm = 0, raf = 0; const ms = () => 15000 / C.bpm; Object.assign(C, o);
+  const pos = () => p0 + (performance.now() - t0) / ms();
+  const run = () => { const span = Math.max(1, C.to() - C.from()); while (t0 + (next - p0) * ms() < performance.now() + 110) { const s = C.from() + (((next - C.from()) % span) + span) % span, w = t0 + (next - p0) * ms(); if (C.once && next >= C.to()) return setTimeout(C.stop, 120); C.step(s, w + (s % 2 ? C.swing * ms() : 0), ms()); next++; } };
+  const show = () => { if (!C.on) return; const span = Math.max(1, C.to() - C.from()), p = pos(); C.at = p < C.from() ? p : C.from() + (((p - C.from()) % span) + span) % span; C.frame(C.at); raf = requestAnimationFrame(show); };
+  C.play = () => { A.on(); C.on = true; if (C.at >= C.to() || C.at < C.from()) C.at = C.from(); p0 = C.at; next = Math.ceil(p0 - 0.001); t0 = performance.now() + 60; clearInterval(tm); tm = setInterval(run, 25); run(); cancelAnimationFrame(raf); raf = requestAnimationFrame(show); C.changed?.(); };
+  C.stop = () => { C.on = false; clearInterval(tm); cancelAnimationFrame(raf); C.changed?.(); C.frame(C.at); };
+  C.go = (p) => { C.at = p; if (C.on) { p0 = p; next = Math.ceil(p - 0.001); t0 = performance.now() + 30; } C.frame(p); };
+  C.tempo = (b) => { const p = C.on ? pos() : C.at; C.bpm = b; if (C.on) { p0 = p; t0 = performance.now(); } };
+  document.addEventListener('keydown', (e) => { if (e.key === ' ' && !e.target.closest('input:not([type=range]), textarea, select, .ui-menu, .ui-popover, dialog')) { if (e.target.closest('button') && !e.target.closest('[data-space]')) return; e.preventDefault(); C.on ? C.stop() : C.play(); } });
+  return C;
+}
+const PAUSE = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="5" y="4" width="3" height="12" rx=".5"/><rect x="12" y="4" width="3" height="12" rx=".5"/></svg>';
+/* the Play button and the tempo box, the same in every option */
+function transport(C) { const b = $('#play'), t = $('#bpm'); const draw = () => { b.innerHTML = `${C.on ? PAUSE : ui.icon('play')}<span>${C.on ? 'Pause' : 'Play'}</span>`; }; C.changed = ((old) => () => { draw(); old?.(); })(C.changed); b.onclick = () => (C.on ? C.stop() : C.play()); draw(); if (t) { t.value = C.bpm; t.onchange = () => { const v = clamp(Math.round(+t.value) || C.bpm, 50, 200); t.value = v; C.tempo(v); }; } }
+/* undo by snapshots */
+function undoer(get, set, btn) { const past = [], next = []; const on = () => { btn.disabled = !past.length; }; on(); const Z = { keep(s) { past.push(s ?? JSON.stringify(get())); if (past.length > 60) past.shift(); next.length = 0; on(); }, undo() { if (!past.length) return; next.push(JSON.stringify(get())); set(JSON.parse(past.pop())); on(); }, redo() { if (!next.length) return; past.push(JSON.stringify(get())); set(JSON.parse(next.pop())); on(); } }; btn.onclick = Z.undo; return Z; }
+/* ---- four columns, four rows. One loop per column can sound ---- */
+const COL = [['drums', 'Drums'], ['bass', 'Bass'], ['keys', 'Chords'], ['lead', 'Tune']]; PARTS.pulse = { name: 'Steady bass', kind: 'bass', bars: 4, ev: [33, 29, 36, 31].flatMap((n, b) => every(2, b * 16, b * 16 + 16, n, 2, 88)) }; PARTS.fill = { name: 'Busy beat', kind: 'drums', bars: 1, ev: [...PARTS.beat.ev, [14, 'snare', 1, 70], [15, 'snare', 1, 90], [6, 'open', 1, 70], [14, 'open', 1, 60]] }; PARTS.last = { name: 'Last chords', kind: 'keys', bars: 4, ev: [...chord(0, 30, 57, 60, 64), ...chord(32, 30, 57, 60, 65)] };
+const SC = [['Intro', ['light', null, 'chords', null]], ['Verse', ['beat', 'bass', 'chords', 'answer']], ['Chorus', ['fill', 'pulse', 'stabs', 'tune']], ['End', ['light', 'bass', 'last', null]]];
+const live = COL.map(() => null), wait = COL.map(() => undefined); let rec = null, tape = [], replay = false, now = 0; /* live: { row, from }, wait: a row, null for stop, undefined for nothing */
+$('#g').innerHTML = `<h2></h2>${COL.map(([k, n], c) => `<h2>${n}<button class="ui-btn ui-btn--sm ui-btn--ghost ui-btn--icon" data-stop="${c}" data-ui-tip="Stop ${n.toLowerCase()}">${ui.icon('stop', 'sm')}</button></h2>`).join('')}` + SC.map(([n, p], r) => `<button class="ui-btn scene" data-row="${r}" aria-label="Start the whole row, ${n}">${ui.icon('play', 'sm')}<span>${n}</span></button>` + p.map((k, c) => (k ? `<button class="pad t-${COL[c][0]}" data-p="${r}.${c}"><span class="ui-truncate">${PARTS[k].name}</span>${mini(PARTS[k])}<span class="fill"></span></button>` : '<span class="pad is-none" aria-hidden="true"></span>')).join('')).join('');
+const pad = (r, c) => $(`[data-p="${r}.${c}"]`);
+function draw() { $$('.pad[data-p]').forEach((b) => { const [r, c] = b.dataset.p.split('.').map(Number), on = live[c]?.row === r, w = wait[c] === r || on && wait[c] !== undefined; b.classList.toggle('is-on', on); b.classList.toggle('is-wait', w); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', `${PARTS[SC[r][1][c]].name}, ${COL[c][1]}, ${SC[r][0]}${wait[c] === r ? ', starts next' : on && w ? ', stops next' : ''}`); if (!on) $('.fill', b).style.width = 0; }); $$('.scene').forEach((b, r) => b.classList.toggle('is-on', SC[r][1].every((k, c) => (k ? live[c]?.row === r : !live[c])) && live.some(Boolean))); const w = C.on ? 'Stop all' : 'Play'; if ($('#stop').textContent !== w) $('#stop').innerHTML = ui.icon(C.on ? 'stop' : 'play') + `<span>${w}</span>`; }
+function take(s) { let ch = false; wait.forEach((w, c) => { if (w === undefined) return; if (rec) { const t = tape.findLast((x) => x.c === c && x.to == null); if (t) t.to = s - rec.from; if (w !== null) tape.push({ c, k: SC[w][1][c], at: s - rec.from, to: null }); } live[c] = w === null ? null : { row: w, from: s }; wait[c] = undefined; ch = true; }); if (ch) setTimeout(draw, 90); }
+const C = clock({ to: () => 1e6, step(s, when, ms) { now = s; const voice = (c, k, i) => { const p = PARTS[k], L = p.bars * 16; for (const [at, n, l, v] of p.ev) if (at === i % L) A.play(n, { when, len: l * ms / 1000 * 0.95, vel: v, kind: p.kind, track: 'c' + c }); };
+  if (replay) { if (s >= length()) { setTimeout(stop); return; } for (const t of tape) if (s >= t.at && s < t.to) voice(t.c, t.k, s - t.at); return; } if (s % +$('#when').value === 0) take(s); if (!live.some(Boolean) && !wait.some((w) => w != null)) { if (!rec) setTimeout(stop); return; } live.forEach((v, c) => v && voice(c, SC[v.row][1][c], s - v.from)); },
+  frame(p) { const b = C.on ? Math.floor(p / 4) % 4 : -1; $$('#beat i').forEach((x, i) => x.classList.toggle('is-on', i === b)); if (!C.on) return; live.forEach((v, c) => { if (v) { const L = PARTS[SC[v.row][1][c]].bars * 16; $('.fill', pad(v.row, c)).style.width = (Math.max(0, p - v.from) % L) / L * 100 + '%'; } }); if (rec || replay) strip(p - (rec ? rec.from : 0)); } });
+C.changed = draw; const length = () => Math.max(16, ...tape.map((t) => t.to ?? now - (rec?.from ?? 0))), bars = (n) => `${n} bar${n === 1 ? '' : 's'}`;
+function strip(p) { const L = rec ? Math.max(64, p) : length(); $('#out').hidden = !tape.length && !rec; $('#len').textContent = rec ? `Recording, ${bars(Math.floor(p / 16) + 1)}` : `Recorded, ${bars(Math.ceil(length() / 16))}`; $('#again').hidden = $('#keep').hidden = !!rec; $('#again').textContent = replay ? 'Stop' : 'Play it'; $('#strip').innerHTML = COL.map(([k], c) => `<div class="t-${k}">${tape.filter((t) => t.c === c).map((t) => `<i style="left:${t.at / L * 100}%;width:calc(${((t.to ?? p) - t.at) / L * 100}% - 2px)"></i>`).join('')}</div>`).join(''); }
+function start() { if (!C.on) { C.at = 0; now = 0; C.play(); } draw(); }
+function press(r, c) { if (replay) stop(); const cur = live[c]?.row === r; if (wait[c] === r) wait[c] = undefined; else wait[c] = cur ? (wait[c] === null ? undefined : null) : r; start(); }
+function scene(r) { if (replay) stop(); SC[r][1].forEach((k, c) => { wait[c] = k ? r : live[c] ? null : undefined; }); start(); }
+let last = [0, null, 0, null]; function stop() { if (rec) endRec(); if (live.some(Boolean)) last = live.map((v) => v && v.row); C.stop(); live.fill(null); wait.fill(undefined); replay = false; C.at = 0; draw(); if (tape.length) strip(0); }
+function endRec() { const e = Math.max(16, Math.ceil((C.at - rec.from) / 16) * 16); tape.forEach((t) => { if (t.to == null) t.to = e; }); tape = tape.filter((t) => t.to > t.at); rec = null; $('#rec').setAttribute('aria-pressed', 'false'); $('#rec').classList.remove('is-rec'); $('#rec span:last-child').textContent = 'Record'; strip(0); }
+$('#g').addEventListener('click', (e) => { const p = e.target.closest('[data-p]'), s = e.target.closest('.scene'), x = e.target.closest('[data-stop]'); if (p) press(...p.dataset.p.split('.').map(Number)); else if (s) scene(+s.dataset.row); else if (x && live[x.dataset.stop]) { wait[x.dataset.stop] = null; draw(); } });
+$('#g').addEventListener('keydown', (e) => { const m = { ArrowRight: [0, 1], ArrowLeft: [0, -1], ArrowDown: [1, 0], ArrowUp: [-1, 0] }[e.key]; if (!m) return; const b = e.target.closest('.pad, .scene'); if (!b) return; e.preventDefault(); let [r, c] = b.dataset.p ? b.dataset.p.split('.').map(Number) : [+b.dataset.row, -1]; for (;;) { r += m[0]; c += m[1]; if (r < 0 || r > 3 || c < -1 || c > 3) return; const n = c < 0 ? $(`.scene[data-row="${r}"]`) : pad(r, c); if (n) return n.focus(); } });
+document.addEventListener('keydown', (e) => { const n = +e.key; if (n >= 1 && n <= 4 && !e.metaKey && !e.ctrlKey && !e.target.closest('input, select')) scene(n - 1); if (e.key === 'Escape' && C.on) stop(); });
+$('#stop').onclick = () => { if (C.on) return stop(); if (!live.some(Boolean) && !wait.some((w) => w != null)) last.forEach((r, c) => { wait[c] = r ?? undefined; }); start(); }; $('#bpm').onchange = () => { const v = clamp(Math.round(+$('#bpm').value) || 96, 50, 200); $('#bpm').value = v; C.tempo(v); };
+$('#rec').onclick = () => { if (rec) return endRec(); if (replay) stop(); tape = []; const from = C.on ? Math.ceil((now + 1) / 16) * 16 : 0; rec = { from }; live.forEach((v, c) => { if (v) tape.push({ c, k: SC[v.row][1][c], at: 0, to: null }); }); $('#rec').setAttribute('aria-pressed', 'true'); $('#rec').classList.add('is-rec'); $('#rec span:last-child').textContent = 'Stop recording'; if (!C.on) ui.toast('Press a loop or a row. Recording starts with it.'); strip(0); };
+$('#again').onclick = () => { if (replay) return stop(); if (C.on) stop(); replay = true; C.at = 0; C.play(); strip(0); }; $('#keep').onclick = () => ui.toast(`Kept as "Autumn sale advert, take 1", ${bars(Math.ceil(length() / 16))}`, { kind: 'good' });
+const pose = (r, w) => { SC[r][1].forEach((k, c) => { if (k) live[c] = { row: r, from: 0 }; }); if (w) wait.splice(...w); draw(); $$('.pad.is-on .fill').forEach((f, i) => { f.style.width = [40, 60, 60, 60][i] + '%'; }); $$('#beat i')[1].classList.add('is-on'); };
+draw(); if (ui.state === 'default') pose(1, [3, 1, 2]); if (ui.state === 'recorded') { tape = [{ c: 0, k: 'light', at: 0, to: 64 }, { c: 2, k: 'chords', at: 0, to: 128 }, { c: 0, k: 'beat', at: 64, to: 192 }, { c: 1, k: 'bass', at: 64, to: 192 }, { c: 3, k: 'tune', at: 128, to: 256 }, { c: 2, k: 'stabs', at: 128, to: 256 }, { c: 0, k: 'fill', at: 192, to: 256 }, { c: 1, k: 'pulse', at: 192, to: 256 }]; strip(0); }
+</script>
+</body>
+</html>

@@ -77,3 +77,4 @@ A switch at the top: Map, Exhibitors, My visits. The hall stands upright.
 
 - [Store directory beside the map](https://mj1618.github.io/handfeel-ux-atlas/index/types/indoor-maps/store-directory-beside-the-map.md): All shops in a list from A to Z, the plan beside it. Choose in one, see it in the other.
 - [Route planner with stops](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/stops-in-order.md) in Maps and locations: Stops are a numbered list. Move one, and the line on the map and every time follow.
+- Alternative to [Floor plan with live status](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-status/floor-plan-with-live-status.md) in Equipment and machine status: Machines stand where they stand in the hall, coloured by state. Press one to send somebody.

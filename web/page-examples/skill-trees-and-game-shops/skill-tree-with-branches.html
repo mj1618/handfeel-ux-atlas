@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skill tree with branches</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* the frame around every screen of the game */
+body { background: var(--bg); }
+.g { min-height: 100dvh; display: flex; flex-direction: column; background: var(--surface); }
+.g-head { display: flex; align-items: center; gap: var(--sp-4); padding: 14px 32px; border-bottom: 1px solid var(--line); }
+.g-head h1 { margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; }
+.g-head .end { margin-left: auto; display: flex; align-items: center; gap: var(--sp-3); }
+.g-have { display: flex; align-items: center; gap: 8px; font-size: 16px; line-height: 24px; white-space: nowrap; }
+.g-have b { font-size: 24px; line-height: 32px; font-variant-numeric: tabular-nums; }
+.g-body { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 340px; min-height: 0; }
+.g-side { border-left: 1px solid var(--line); padding: 28px; display: flex; flex-direction: column; gap: var(--sp-4); min-width: 0; }
+.g-side h2 { margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; }
+.g-side p { margin: 0; }
+.gi { width: 1em; height: 1em; font-size: 28px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+@media (max-width: 860px) {
+  .g-head { padding: 10px 16px; position: sticky; top: 0; z-index: 5; background: var(--surface); }
+  .g-body { display: flex; flex-direction: column; }
+  .g-main { flex: 1; min-width: 0; }
+  .g-side { position: sticky; bottom: 0; z-index: 6; border-left: 0; border-top: 1px solid var(--line); background: var(--surface-float); padding: 14px 16px 16px; gap: 10px; box-shadow: var(--shadow); }
+}
+@media (max-width: 480px) { .g-head h1 { font-size: 20px; } .g-have { font-size: 14px; gap: 6px; } }
+.trees { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 20px 24px; }
+.tree h2 { margin: 0 0 8px; text-align: center; font-size: 16px; line-height: 24px; font-weight: 600; } .tree h2 span { font-weight: 400; color: var(--text-muted); font-size: 13px; margin-left: 4px; }
+.plot { position: relative; height: 548px; max-width: 320px; margin: 0 auto; }
+.plot > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.plot line { stroke: var(--line-press); stroke-width: 3; vector-effect: non-scaling-stroke; } .plot line.on { stroke: var(--primary); } .plot line.next { stroke: var(--primary); stroke-dasharray: 5 6; }
+.nd { position: absolute; width: 116px; margin-left: -58px; padding: 0; border: 0; background: none; color: var(--text); font: inherit; font-size: 14px; line-height: 18px; text-align: center; cursor: pointer; border-radius: var(--r-md); }
+.nd .o { position: relative; display: grid; place-items: center; width: 64px; height: 64px; margin: 0 auto 4px; border-radius: 50%; background: var(--surface-2); color: var(--text-muted); border: 2px solid var(--line-press); }
+.nd .t { display: inline-block; background: var(--surface); padding: 0 4px; color: var(--text-muted); }
+.nd.open .o { background: var(--surface); color: var(--primary); border: 3px solid var(--primary); } .nd.open .t { color: var(--text); font-weight: 600; }
+.nd.has .o { background: var(--primary); color: var(--on-primary); border-color: var(--primary); } .nd.has .t { color: var(--text); }
+.nd .m { position: absolute; right: -4px; bottom: -4px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); border: 1px solid var(--line-press); color: var(--text); }
+.nd .m .ui-icon { width: 14px; height: 14px; }
+.nd[aria-pressed="true"] .o { box-shadow: 0 0 0 3px var(--surface), 0 0 0 6px var(--text); }
+.nd.fresh .o { animation: pop 480ms var(--ease-out); } @keyframes pop { 40% { transform: scale(1.18); } }
+.what { display: flex; gap: 14px; align-items: center; } .what .o { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-2); flex: none; }
+.g-side dl { margin: 0; } .seg { display: none; }
+@media (max-width: 860px) {
+  .seg { display: flex; padding: 12px 16px 0; } .seg .ui-segment { width: 100%; display: flex; } .seg .ui-segment button { flex: 1; }
+  .trees { display: block; padding: 16px 16px 24px; } .tree { display: none; } .tree.show { display: block; } .tree h2 { display: none; } .plot { height: 520px; }
+  .what .o { width: 44px; height: 44px; } .what .gi { font-size: 22px; } .g-side .ui-dl { font-size: 14px; } .g-side .aim { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .nd.fresh .o { animation: none; } }
+</style>
+</head>
+<body>
+<main class="g">
+  <header class="g-head"><h1>Skills</h1><div class="end"><button class="ui-btn ui-btn--ghost" id="reset">Start over</button><span class="g-have" id="have" aria-live="polite"></span></div></header>
+  <div class="g-body">
+    <div class="g-main"><div class="seg"><span class="ui-segment" role="group" aria-label="Branch" id="seg"></span></div><div class="trees" id="trees"></div></div>
+    <section class="g-side" id="side" aria-label="Chosen skill" data-ui-foot></section>
+  </div>
+</main>
+<script>
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
+const n1 = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const GI = {
+  target: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".6"/>',
+  arrow: '<path d="M4 20 19 5M12.500 4.500H19.500V11.500M4 16v4h4"/>',
+  twin: '<path d="M3 16 13 6M8.500 5H14v5.500M10 21 20 11M15.500 10H21v5.500"/>',
+  heavy: '<path d="M12 3v11M7 9.500l5 5 5-5M4 20.500h16"/>',
+  rain: '<path d="M6 3v9M3.500 9.500 6 12l2.500-2.500M12 8v10M9.500 15.500 12 18l2.500-2.500M18 3v9M15.500 9.500 18 12l2.500-2.500"/>',
+  drop: '<path d="M12 3c4 5 6.500 8 6.500 11.500a6.500 6.500 0 0 1-13 0C5.500 11 8 8 12 3z"/>',
+  trap: '<path d="M3 14c0 4 4 6 9 6s9-2 9-6M3 14l3 2 2-4 2.500 4.500L12 12l1.500 4.500L16 12l2 4 3-2M12 4v4"/>',
+  leaf: '<path d="M5 19C4 9 10 4 20 4c0 10-5 16-15 15zM5 19 14 10"/>',
+  boot: '<path d="M8 3h6v9l5 2.500c1.500.8 2 2 2 4.500H8zM8 15.500h4"/>',
+  heart: '<path d="M12 20C5 15.500 3 12 3 8.800A4.600 4.600 0 0 1 12 7a4.600 4.600 0 0 1 9 1.800C21 12 19 15.500 12 20z"/>',
+  eye: '<path d="M2.500 12C5 7.500 8 5.500 12 5.500s7 2 9.500 6.500c-2.500 4.500-5.500 6.500-9.500 6.500S5 16.500 2.500 12z"/><circle cx="12" cy="12" r="2.800"/>',
+  flame: '<path d="M12 3c1 4 6 6 6 11.500A6 6 0 0 1 6 14.500C6 12 7.500 11 8 9c1.500.5 2 1.500 2.500 2.500C12 9 12.500 6 12 3z"/>',
+  wind: '<path d="M3 9h11a3 3 0 1 0-3-3M3 13h15a3 3 0 1 1-3 3M3 17h7a2 2 0 1 1-2 2"/>',
+  shield: '<path d="M12 3l8 3v6c0 5-3.500 7.500-8 9-4.500-1.500-8-4-8-9V6z"/>',
+  moon: '<path d="M19.500 14.500A8.500 8.500 0 0 1 9.500 4.500a8.500 8.500 0 1 0 10 10z"/>',
+  bolt: '<path d="M13 3 5 13.500h6L10 21l8-10.500h-6z"/>',
+  star: '<path d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L12 16.900l-5.200 2.800 1-5.900L3.500 9.700l5.900-.8z"/>',
+  hand: '<path d="M8 12V6a1.500 1.500 0 0 1 3 0v4-5.500a1.500 1.500 0 0 1 3 0V10 6a1.500 1.500 0 0 1 3 0v8c0 4-2 6.500-5.500 6.500S6.500 18.500 5 15.500L3.800 13c.8-1.500 2.400-1 4.200 1.500"/>',
+  mask: '<path d="M4 6c5 2 11 2 16 0 0 8-3 13-8 13S4 14 4 6zM7.500 11c1.500-1 2.500-.5 3.500.8M16.500 11c-1.500-1-2.500-.5-3.500.8"/>',
+  coin: '<circle cx="12" cy="12" r="8.500"/><path d="M12 8v8M9.500 9.500h4M9.500 14.500h5"/>',
+  gem: '<path d="M7 4h10l4 5.500L12 21 3 9.500zM3 9.500h18M9 9.500 12 21l3-11.500L12 4z"/>',
+};
+const gi = (k, cls = '') => `<svg class="gi ${cls}" viewBox="0 0 24 24" aria-hidden="true">${GI[k]}</svg>`;
+/* arrow keys go to the nearest one in that direction */
+function arrows(box, sel, then) {
+  box.addEventListener('keydown', (e) => {
+    const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key], from = e.target.closest(sel);
+    if (!d || !from || e.altKey || e.ctrlKey || e.metaKey) return;
+    e.preventDefault();
+    const mid = (el) => { const r = el.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }, [x, y] = mid(from);
+    const near = $$(sel, box).filter((el) => el !== from && el.offsetParent).map((el) => { const [a, b] = mid(el), on = (a - x) * d[0] + (b - y) * d[1], off = Math.abs((a - x) * d[1]) + Math.abs((b - y) * d[0]); return { el, on, k: on + off * 2 }; }).filter((n) => n.on > 6).sort((a, b) => a.k - b.k)[0];
+    if (near) { near.el.focus(); then?.(near.el); }
+  });
+}
+const BR = ['Bow', 'Trail', 'Shadow'];
+/* x in %, y = row; needs: any one of these */
+const SK = [
+  { id: 'steady', b: 0, x: 50, y: 0, i: 'target', name: 'Steady aim', does: 'Your arrows fly straight for longer.', f: [['Range', '30 m', '36 m']], needs: [] },
+  { id: 'long', b: 0, x: 50, y: 1, i: 'arrow', name: 'Long shot', does: 'Hold the string to shoot further.', f: [['Range when held', '36 m', '60 m']], needs: ['steady'] },
+  { id: 'double', b: 0, x: 24, y: 2, i: 'twin', name: 'Double shot', does: 'Shoot two arrows at once.', f: [['Damage', '24', '40'], ['Rest between shots', '–', '6 s']], needs: ['long'] },
+  { id: 'heavy', b: 0, x: 76, y: 2, i: 'heavy', name: 'Heavy arrow', does: 'One slow arrow that breaks shields.', f: [['Damage', '24', '55'], ['Rest between shots', '–', '9 s']], needs: ['long'] },
+  { id: 'rain', b: 0, x: 50, y: 3, i: 'rain', name: 'Arrow rain', does: 'Arrows fall on everything in a circle.', f: [['Damage to each', '–', '30'], ['Circle', '–', '5 m wide']], needs: ['double', 'heavy'] },
+  { id: 'feet', b: 1, x: 50, y: 0, i: 'boot', name: 'Light feet', does: 'You run faster on grass and sand.', f: [['Speed', '100%', '108%']], needs: [] },
+  { id: 'roll', b: 1, x: 50, y: 1, i: 'wind', name: 'Quick roll', does: 'Roll out of the way of a blow.', f: [['Rolls in a row', '1', '2']], needs: ['feet'] },
+  { id: 'herbs', b: 1, x: 24, y: 2, i: 'leaf', name: 'Herb lore', does: 'Plants you pick also heal you.', f: [['Health for each plant', '0', '12']], needs: ['roll'] },
+  { id: 'trap', b: 1, x: 76, y: 2, i: 'trap', name: 'Trap maker', does: 'Set a trap that holds one enemy.', f: [['Holds for', '–', '4 s'], ['Traps you can carry', '0', '3']], needs: ['roll'] },
+  { id: 'second', b: 1, x: 50, y: 3, i: 'heart', name: 'Second wind', does: 'Once a fight you get up again.', f: [['Health when you get up', '–', '50']], needs: ['herbs', 'trap'] },
+  { id: 'soft', b: 2, x: 50, y: 0, i: 'mask', name: 'Soft steps', does: 'Enemies hear you later.', f: [['Heard from', '12 m', '7 m']], needs: [] },
+  { id: 'hide', b: 2, x: 50, y: 1, i: 'moon', name: 'Hide', does: 'Stand still in bushes and nobody sees you.', f: [['Hidden after', '–', '2 s']], needs: ['soft'] },
+  { id: 'poison', b: 2, x: 24, y: 2, i: 'drop', name: 'Poison tip', does: 'Arrows hurt for a while longer.', f: [['Damage a second', '0', '6'], ['Lasts', '–', '5 s']], needs: ['hide'] },
+  { id: 'eyes', b: 2, x: 76, y: 2, i: 'eye', name: 'Night eyes', does: 'See enemies in the dark.', f: [['Sight at night', '8 m', '25 m']], needs: ['hide'] },
+  { id: 'vanish', b: 2, x: 50, y: 3, i: 'star', name: 'Vanish', does: 'Disappear in the middle of a fight.', f: [['Lasts', '–', '3 s'], ['Rest after', '–', '40 s']], needs: ['poison', 'eyes'] },
+];
+const sk = (id) => SK.find((s) => s.id === id), Y = [36, 172, 308, 444];
+let has = new Set(['steady', 'long', 'feet', 'roll', 'soft']), points = 3, sel = 'double', branch = 0;
+if (ui.state === 'no-points') { has.add('double').add('hide').add('herbs'); points = 0; sel = 'rain'; }
+if (ui.state === 'locked') { sel = 'vanish'; branch = 2; }
+if (ui.state === 'all-learned') { SK.forEach((s) => has.add(s.id)); points = 0; sel = 'rain'; }
+const isOpen = (s) => !has.has(s.id) && (!s.needs.length || s.needs.some((n) => has.has(n)));
+/* a learned skill is held by those above it that would lose their only way in */
+const holds = (id) => SK.filter((s) => has.has(s.id) && s.needs.includes(id) && !s.needs.some((n) => n !== id && has.has(n)));
+$('#trees').innerHTML = BR.map((b, k) => `<section class="tree" data-b="${k}" aria-label="${b}"><h2>${b}<span></span></h2><div class="plot"><svg viewBox="0 0 100 548" preserveAspectRatio="none" aria-hidden="true">${SK.filter((s) => s.b === k).flatMap((s) => s.needs.map((n) => `<line data-l="${n}-${s.id}" x1="${sk(n).x}" y1="${Y[sk(n).y]}" x2="${s.x}" y2="${Y[s.y]}"/>`)).join('')}</svg>${SK.filter((s) => s.b === k).map((s) => `<button class="nd" type="button" data-id="${s.id}" style="left:${s.x}%;top:${Y[s.y] - 32}px"><span class="o">${gi(s.i)}<span class="m"></span></span><span class="t">${s.name}</span></button>`).join('')}</div></section>`).join('');
+$('#seg').innerHTML = BR.map((b, k) => `<button type="button" data-value="${k}" aria-pressed="${k === branch}">${b}</button>`).join('');
+function draw(fresh = []) {
+  $('#have').innerHTML = `<b>${points}</b> ${points === 1 ? 'point' : 'points'} to spend`;
+  $$('.nd').forEach((el) => {
+    const s = sk(el.dataset.id), h = has.has(s.id), o = isOpen(s);
+    el.classList.toggle('has', h); el.classList.toggle('open', o); el.classList.toggle('fresh', fresh.includes(s.id));
+    $('.m', el).innerHTML = h ? ui.icon('check', 'sm') : o ? '' : ui.icon('lock', 'sm'); $('.m', el).hidden = o; $('.m', el).style.display = o ? 'none' : '';
+    el.setAttribute('aria-pressed', s.id === sel); el.tabIndex = s.id === sel || (sk(sel).b !== s.b && s.y === 0) ? 0 : -1;
+    el.setAttribute('aria-label', `${s.name}, ${h ? 'learned' : o ? 'can be learned' : 'locked'}`);
+  });
+  $$('line').forEach((l) => { const [a, b] = l.dataset.l.split('-'); l.setAttribute('class', has.has(a) && has.has(b) ? 'on' : has.has(a) ? 'next' : ''); });
+  $$('.tree').forEach((t) => { const k = +t.dataset.b, all = SK.filter((s) => s.b === k); t.classList.toggle('show', k === branch); $('h2 span', t).textContent = `${all.filter((s) => has.has(s.id)).length} of ${all.length}`; });
+  side();
+}
+function side() {
+  const s = sk(sel), h = has.has(s.id), o = isOpen(s), kept = $('#side').contains(document.activeElement);
+  let end;
+  if (h) { const by = holds(s.id); end = by.length ? `<p class="ui-muted">Learned. ${by.map((x) => x.name).join(' and ')} ${by.length > 1 ? 'need' : 'needs'} it.</p>` : `<p class="ui-muted">Learned.</p><button class="ui-btn ui-btn--lg" id="back">Take it back</button>`; }
+  else if (!o) end = `<p>Learn <b>${s.needs.map((n) => sk(n).name).join('</b> or <b>')}</b> first.</p><button class="ui-btn ui-btn--lg" id="need">Show ${sk(s.needs[0]).name}</button>`;
+  else if (!points) end = `<p>You have no points left. You get one at level 13.</p>`;
+  else end = `<button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="learn">Learn for 1 point</button>`;
+  $('#side').innerHTML = `<div class="what"><span class="o">${gi(s.i)}</span><h2>${s.name}</h2></div><p>${s.does}</p><dl class="ui-dl">${s.f.map(([k, a, b]) => `<dt>${k}</dt><dd class="ui-num">${h || a === '–' ? `<b>${b}</b>` : `<span class="ui-muted">${a} to</span> <b>${b}</b>`}</dd>`).join('')}</dl>${end}`;
+  $('#learn')?.addEventListener('click', learn); $('#back')?.addEventListener('click', back);
+  $('#need')?.addEventListener('click', () => { const go = (x) => isOpen(x) || !x.needs.length ? x : go(sk(x.needs[0])); pick(go(s).id); $(`.nd[data-id="${sel}"]`).focus(); });
+  if (kept) ($('#side button') || $(`.nd[data-id="${sel}"]`)).focus();
+}
+function pick(id) { sel = id; branch = sk(id).b; $$('#seg button').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.value === branch)); draw(); }
+const keep = () => { const h = new Set(has), p = points, s = sel; return () => { has = h; points = p; sel = s; branch = sk(s).b; draw(); }; };
+function learn() {
+  const s = sk(sel); if (!isOpen(s) || !points) return;
+  const undo = keep(), before = SK.filter(isOpen).map((x) => x.id);
+  has.add(s.id); points--; const opened = SK.filter((x) => isOpen(x) && !before.includes(x.id));
+  draw([s.id, ...opened.map((x) => x.id)]);
+  ui.toast(`${s.name} learned${opened.length ? `. ${opened.map((x) => x.name).join(' and ')} ${opened.length > 1 ? 'are' : 'is'} open now` : ''}`, { kind: 'good', action: 'Undo', onAction: undo });
+}
+function back() { const s = sk(sel), undo = keep(); has.delete(s.id); points++; draw(); ui.toast(`${s.name} taken back`, { action: 'Undo', onAction: undo }); }
+$('#trees').addEventListener('click', (e) => { const b = e.target.closest('.nd'); if (b) pick(b.dataset.id); });
+arrows($('#trees'), '.nd', (el) => pick(el.dataset.id));
+$('#trees').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.repeat && e.target.closest('.nd') && e.target.dataset.id === sel) { e.preventDefault(); learn(); } });
+$('#seg').addEventListener('ui:change', (e) => { const k = +e.detail.value; pick((SK.find((s) => s.b === k && isOpen(s)) || SK.find((s) => s.b === k)).id); });
+$('#reset').addEventListener('click', () => { if (!has.size) return; const undo = keep(), n = has.size; points += n; has = new Set(); pick('steady'); ui.toast(`${n1(n, 'point')} back. Choose again`, { action: 'Undo', onAction: undo, ms: 10000 }); });
+draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-GB" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deal registration form</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .ui-page :is(h1, h2, h3, p, ol, dl, dd) { margin: 0; } .ui-page { max-width: 744px; margin-inline: auto; }
+  .chk { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 4px 12px; padding: 16px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); } .chk > .ui-icon { margin-top: 1px; } .chk.free > .ui-icon { color: var(--good); } .chk.taken { border-color: var(--bad); } .chk.taken > .ui-icon { color: var(--bad); } .chk .ui-row { margin-top: 8px; }
+  .more { display: grid; gap: var(--sp-5); } .end { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; }
+  .who { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; } .who:has([hidden]) { grid-template-columns: minmax(0, 1fr); }
+  @media (max-width: 560px) { .end .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="h" tabindex="-1">Register a deal</h1></div><p class="ui-pagehead__lead" id="lead">Nobody else can claim this customer for 90 days, and you get 10% more margin.</p></header>
+  <form id="f" class="more" novalidate>
+    <div class="ui-field"><label class="ui-label" for="co">Customer</label><div class="who"><input class="ui-input" id="co" placeholder="Company name or web address" autocomplete="off" aria-describedby="coe"><button class="ui-btn ui-btn--lg" type="button" id="check">Check</button></div><p class="ui-error" id="coe" hidden><i data-ui-icon="alert sm"></i><span>Type the company name</span></p></div>
+    <div id="res" aria-live="polite"></div>
+    <div class="more" id="more" hidden>
+      <div class="ui-fields">
+        <div class="ui-field is-half"><label class="ui-label" for="cn">Who you talk to there</label><input class="ui-input" id="cn" autocomplete="off"></div>
+        <div class="ui-field is-half"><label class="ui-label" for="ce">Their work email</label><input class="ui-input" id="ce" type="email" autocomplete="off" aria-describedby="cee"></div>
+        <div class="ui-field is-half"><label class="ui-label" for="val">Expected value</label><div class="ui-control"><span class="ui-control__affix">£</span><input class="ui-input ui-input--num" id="val" inputmode="decimal"></div></div>
+        <div class="ui-field is-half"><label class="ui-label" for="due">Expected order date</label><div class="ui-control" data-ui-date id="dueb"><input class="ui-input" id="due" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+        <div class="ui-field"><label class="ui-label" for="did">What you have done so far</label><textarea class="ui-textarea" id="did" rows="3" aria-describedby="didh"></textarea><p class="ui-help" id="didh">A meeting, a demo or a request. This decides whether it is approved.</p></div>
+      </div>
+      <div class="end"><button class="ui-btn ui-btn--primary ui-btn--lg" type="submit" id="send">Register deal</button><span class="ui-small ui-muted">Answer by Thursday 31 December</span></div>
+    </div>
+  </form>
+  <section id="done" class="more" hidden><ol class="ui-timeline"><li class="is-done"><span>Registered</span><time>Today, 2:41 pm. Nobody else can register it while you wait.</time></li><li class="is-now"><b>Fieldstock checks it</b><time>Answer by Thursday 31 December, by email and here</time></li><li class="is-next"><span>Protected for 90 days</span></li></ol><dl class="ui-dl ui-dl--rows" id="sum"></dl><div class="end"><button class="ui-btn" type="button" id="again">Register another</button><button class="ui-btn ui-btn--ghost" type="button" id="take">Take it back</button></div></section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), E = ui.escape;
+const REG = [{ n: 'Calloway & Sons Builders Merchants', w: 'calloway.example', who: 'taken', d: '14 February' }, { n: 'Pellrowe Foods Ltd', w: 'pellrowe.example', who: 'you', d: '2 January' }, { n: 'St Aidan’s Hospital Trust', w: 'staidans.example', who: 'direct' }];
+const norm = (s) => s.toLowerCase().replace(/^(https?:\/\/)?(www\.)?/, '').replace(/&|\band\b/g, ' ').replace(/\b(ltd|limited|plc|llp|the|inc)\b/g, '').replace(/[’'.,/]/g, ' ').replace(/\s+/g, ' ').trim();
+let checked = '', state, live = false;
+const hit = (t) => { const q = norm(t); return q.length > 3 && REG.find((r) => norm(r.n).startsWith(q) || q.startsWith(norm(r.n)) || norm(r.w).startsWith(q)); };
+const box = (c, ic, t, p, b = '') => `<div class="chk ${c}">${ui.icon(ic)}<div><b>${t}</b><p class="ui-muted">${p}</p>${b}</div></div>`;
+function check() { const t = $('co').value.trim(); $('coe').hidden = !!t; $('co').toggleAttribute('aria-invalid', !t); if (!t) { $('co').setAttribute('aria-invalid', 'true'); $('co').focus(); return; }
+  if (t === checked) return; checked = t; const r = hit(t); state = r ? r.who : 'free'; $('more').hidden = state !== 'free'; $('check').hidden = true;
+  $('res').innerHTML = state === 'free' ? box('free', 'check-circle', `${E(t)} is free`, 'Nobody has registered this customer.')
+    : state === 'taken' ? box('taken', 'x-circle', `${E(r.n)} is taken`, `Another partner registered it until ${r.d}. We cannot say who.`, `<div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--sm" type="button" data-a="watch">Tell me when it is free</button><button class="ui-btn ui-btn--sm ui-btn--ghost" type="button" data-a="else">I was there first</button></div>`)
+    : state === 'you' ? box('', 'info', `You already registered ${E(r.n)}`, `It is yours until ${r.d}.`, `<div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--sm" type="button" data-a="open">Open the deal</button></div>`)
+    : box('taken', 'x-circle', `Fieldstock sells to ${E(r.n)} itself`, 'You can still bring in installation and training.', `<div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--sm" type="button" data-a="offer">Offer your services</button></div>`);
+  if (state === 'free' && live) setTimeout(() => $('cn').focus({ preventScroll: true }), 30); }
+$('check').onclick = check; $('co').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); check(); } });
+$('co').addEventListener('input', () => { if ($('co').value.trim() !== checked) { checked = ''; $('check').hidden = false; $('res').innerHTML = ''; $('more').hidden = true; } $('coe').hidden = true; $('co').removeAttribute('aria-invalid'); });
+$('res').addEventListener('click', (e) => { const b = e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a; if (a === 'open') return ui.toast('Opens Pellrowe Foods in your deals'); b.className = 'ui-btn ui-btn--sm ui-btn--done'; b.innerHTML = ui.icon('check', 'sm') + { watch: 'We will write to you', else: 'Leila Haddad will call you today', offer: 'Leila Haddad will call you today' }[a]; b.setAttribute('aria-disabled', 'true'); });
+function err(el, t) { const f = el.closest('.ui-field'); let p = f.querySelector('.ui-error'); if (!t) { p?.remove(); el.removeAttribute('aria-invalid'); return false; } if (!p) { p = document.createElement('p'); p.className = 'ui-error'; p.id = el.id + 'e'; f.append(p); } p.innerHTML = `${ui.icon('alert', 'sm')}<span>${t}</span>`; el.setAttribute('aria-invalid', 'true'); return true; }
+const RULE = { cn: (v) => v ? '' : 'Name one person', ce: (v) => /^\S+@\S+\.\S+$/.test(v) ? '' : 'Give an email at the company', val: (v) => parseFloat(v.replace(/[^\d.]/g, '')) > 0 ? '' : 'A rough figure is enough', due: (v) => v ? '' : 'A rough date is enough', did: (v) => v.length > 9 ? '' : 'One sentence: what has happened with this customer?' };
+const val = (k) => $(k).value.trim(); let was = false;
+$('f').addEventListener('change', (e) => { const k = e.target.id; if (k === 'val') { const n = parseFloat(val('val').replace(/[^\d.]/g, '')); if (n) ui.write($('val'), ui.money(n, '')); } if (RULE[k] && (was || k === 'ce') && e.target.getAttribute('aria-invalid') !== null | was) setTimeout(() => err($(k), RULE[k](val(k))), 250); });
+$('f').addEventListener('submit', (e) => { e.preventDefault(); if (state !== 'free' || !checked) return check(); was = true; const bad = Object.keys(RULE).filter((k) => err($(k), RULE[k](val(k)))); if (bad.length) { $(bad[0]).focus(); return; } finish(true); });
+function finish(focus) { $('f').hidden = true; $('done').hidden = false; $('h').textContent = `${checked} is registered`; $('lead').hidden = true; $('sum').innerHTML = [['Contact', `${E(val('cn'))}, ${E(val('ce'))}`], ['Expected value', `£${E(val('val'))}`], ['Expected order', E(val('due'))]].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join(''); if (focus) { ui.settle($('done')); $('h').focus(); } }
+function reset(keep) { $('f').hidden = false; $('done').hidden = true; $('lead').hidden = false; $('h').textContent = 'Register a deal'; if (!keep) { was = false; checked = ''; Object.keys(RULE).forEach((k) => { $(k).value = ''; err($(k), ''); }); $('dueb').uiSet?.(''); $('co').value = ''; $('co').dispatchEvent(new Event('input')); } }
+$('again').onclick = () => { reset(); $('co').focus(); }; $('take').onclick = () => { reset(true); $('h').focus(); ui.toast('Taken back. Nothing is registered.'); };
+document.addEventListener('ui:state', () => { const s = ui.state; $('co').value = { start: '', taken: 'Calloway & Sons', yours: 'Pellrowe Foods' }[s] ?? 'Harrow Street Goods'; if ($('co').value) check();
+  if (s === 'sent' || s === 'errors') { if (s === 'errors') { addEventListener('load', () => $('f').requestSubmit()); live = true; return; } $('cn').value = 'Margaux Oyelaran'; $('ce').value = 'margaux@harrowstreet.example'; $('val').value = '6,200.00'; $('due').value = 'Fri 12 Feb 2027'; finish(); } live = true; });
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Easing presets with a moving dot</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; } main > * { min-width: 0; } [hidden] { display: none !important; } button { touch-action: manipulation; }
+  .stage { position: relative; container: stage / size; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--r-lg); background: var(--primary); color: var(--on-primary); user-select: none; -webkit-user-select: none; }
+  .th { position: absolute; padding: 0; border: 0; background: none; color: inherit; font: inherit; line-height: 1; white-space: nowrap; cursor: pointer; will-change: transform; } .th span { display: inline-block; white-space: pre; } .th:focus-visible { outline: 2px solid var(--on-primary); outline-offset: 4px; } .th.is-on { outline: 2px dashed var(--on-primary); outline-offset: 5px; }
+  .th--pic { right: 7cqw; bottom: 0; width: 34cqw; height: 50cqw; } .th--pic svg { display: block; width: 100%; height: 100%; }
+  .th--head { left: 6cqw; top: 13cqw; font-size: 9.6cqw; font-weight: 700; letter-spacing: -.035em; } .th--tag { right: 5cqw; top: 5cqw; width: 14cqw; height: 14cqw; border-radius: 50%; background: var(--accent-2); color: var(--on-accent-2); font-size: 4.8cqw; font-weight: 700; } .th--btn { left: 6cqw; top: 31cqw; padding: 2.4cqw 3.6cqw; border-radius: 1.4cqw; background: var(--on-primary); color: var(--primary); font-size: 3.4cqw; font-weight: 600; }
+  main { box-sizing: border-box; max-width: 1040px; min-height: 100dvh; margin: 0 auto; padding: 24px 16px; display: grid; gap: 24px; align-content: center; }
+  .run { position: relative; height: 96px; border-radius: var(--r-lg); background: var(--surface-2); overflow: hidden; container: run / inline-size; } .card { position: absolute; left: 16px; top: 16px; width: 64px; height: 64px; border-radius: 16px; background: var(--primary); }
+  .bar { display: flex; align-items: center; gap: 12px 24px; flex-wrap: wrap; } .bar .len { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 220px; max-width: 420px; } .bar h1 { margin: 0; font-size: var(--fs-24); min-width: 130px; } .len output { min-width: 40px; font-size: var(--fs-16); }
+  .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; } .c { display: grid; gap: 8px; padding: 14px 16px 12px; text-align: left; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: var(--text); font: inherit; cursor: pointer; } .c:hover { background: var(--wash-1); } .c:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .c[aria-checked=true] { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); background: color-mix(in oklab, var(--primary) 8%, var(--surface)); }
+  .c svg { display: block; width: 100%; height: 88px; overflow: visible; } .c path { fill: none; stroke: var(--text); stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; } .c[aria-checked=true] path { stroke: var(--primary); } .c .ax { stroke: var(--line); stroke-width: 1; }
+  main { overflow-x: clip; } /* a dot that swings past its end must not widen the page */
+  .c .tr { position: relative; height: 14px; margin: 0 14px 0 0; } .c .tr::before { content: ""; position: absolute; left: 0; right: -14px; top: 6px; height: 2px; background: var(--line); } .dot { position: absolute; left: 0; top: 0; width: 14px; height: 14px; border-radius: 50%; background: var(--accent-2); } .c b { font-size: var(--fs-16); font-weight: 600; } .c small { font-size: var(--fs-13); color: var(--text-muted); }
+  @media (max-width: 859px) { main { align-content: start; gap: 16px; } .grid { grid-template-columns: 1fr 1fr; gap: 8px; } .c { padding: 10px 12px; } .c svg { height: 60px; } .top { position: sticky; top: 0; z-index: 2; background: var(--bg); padding: 12px 0; margin-top: -12px; } .run { height: 80px; } .card { top: 12px; width: 56px; height: 56px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><div class="run" id="run" aria-hidden="true"><div class="card" id="card"></div></div></div>
+  <div class="bar"><h1 id="name"></h1><button class="ui-btn ui-btn--primary ui-btn--lg" id="play" type="button"><i data-ui-icon="play"></i>Play</button><div class="len"><label for="len">Length</label><input class="ui-range" type="range" id="len" min="0.1" max="3" step="0.1" value="0.8"><output class="ui-num" id="lo"></output></div></div>
+  <div class="grid" id="grid" role="radiogroup" aria-label="Easing"></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], clamp = (v, a, b) => Math.min(b, Math.max(a, v)), r1 = v => Math.round(v * 10) / 10, r2 = v => Math.round(v * 100) / 100;
+const THINGS = [['pic', 'Lamp'], ['head', 'Heading'], ['tag', 'Price'], ['btn', 'Button']], NAME = Object.fromEntries(THINGS), LAMP = '<svg viewBox="0 0 340 500" aria-hidden="true"><g fill="currentColor"><path d="M92 210H248L304 60Q306 50 296 50H44Q34 50 36 60z" transform="translate(0 30)"/><path d="M164 240h12v218h-12z"/><path d="M96 470q0-22 74-22t74 22v6H96z"/><path d="M30 476h280v4H30z" opacity=".5"/></g><path d="M100 252H240L330 470H10z" fill="currentColor" opacity=".13"/></svg>';
+/* the banner: four things on a stage */
+function stage(el, on) { el.innerHTML = THINGS.map(([k, n]) => `<button class="th th--${k}" type="button" data-k="${k}" aria-label="${n}">${k === 'pic' ? LAMP : k === 'head' ? 'Winter sale' : k === 'tag' ? '−30%' : 'Shop lamps'}</button>`).join(''); if (on) el.addEventListener('click', e => { const b = e.target.closest('.th'); if (b) on(b.dataset.k); }); return Object.fromEntries(THINGS.map(([k]) => [k, $(`[data-k="${k}"]`, el)])); }
+const put = (el, m) => { el.style.transform = `translate(${m.x || 0}cqw, ${m.y || 0}cqh) rotate(${m.r || 0}deg) scale(${m.s ?? 1})`; el.style.opacity = clamp(m.o ?? 1, 0, 1); };
+/* cubic-bezier(x1, y1, x2, y2): find the place on the curve for x, give its height */
+const bez = (x1, y1, x2, y2) => x => { if (x <= 0) return 0; if (x >= 1) return 1; let a = 0, b = 1, u = x; for (let i = 0; i < 24; i++) { u = (a + b) / 2; const c = 3 * u * (1 - u) ** 2 * x1 + 3 * u * u * (1 - u) * x2 + u ** 3; c < x ? a = u : b = u; } return 3 * u * (1 - u) ** 2 * y1 + 3 * u * u * (1 - u) * y2 + u ** 3; };
+/* plays from t to len; draw(t) shows one moment */
+function player(len, draw, face = () => { }) { let last = 0; const P = { t: 0, on: false, loop: false, len, to(t) { P.t = clamp(t, 0, P.len); draw(P.t); }, play(from) { if (from !== undefined) P.t = from; else if (P.t >= P.len - .01) P.t = 0; P.on = true; last = performance.now(); face(); requestAnimationFrame(run); }, stop() { P.on = false; face(); }, toggle() { P.on ? P.stop() : P.play(); } };
+  function run(now) { if (!P.on) return; if (!hf.paused) P.t += Math.max(0, now - last) / 1000; last = now; if (P.t >= P.len) { if (P.loop) P.t %= P.len; else { P.t = P.len; P.on = false; } } draw(P.t); if (P.on) requestAnimationFrame(run); else face(); } return P; }
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const typing = e => e.target.closest('input:not([type=range]):not([type=checkbox]), textarea, select');
+/* a drag with mouse, pen or finger. start gives back the move function */
+function drags(root, sel, start, again) { root.addEventListener('pointerdown', e => { const el = e.target.closest(sel); if (!el || e.button) return; const move = start(el, e); if (!move) return; const x0 = e.clientX, y0 = e.clientY; let went = false; const mv = ev => { if (ev.pointerId !== e.pointerId) return; if (!went && Math.hypot(ev.clientX - x0, ev.clientY - y0) < 3) return; went = true; move(ev.clientX - x0, ev.clientY - y0, ev); }, up = ev => { if (ev.pointerId !== e.pointerId) return; removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); move.end && move.end(went); /* a part that was drawn again has lost the focus to the press */ const f = again && $(again); if (f && document.activeElement === document.body) f.focus({ preventScroll: true }); }; addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', up); }); }
+/* undo: mark() before a change */
+function history_(get, set) { const past = [], ahead = [], face = () => { $('#undo').disabled = !past.length; $('#redo').disabled = !ahead.length; }; const H = { mark() { const s = JSON.stringify(get()); if (past.at(-1) !== s) past.push(s); ahead.length = 0; face(); }, drop() { past.pop(); face(); }, go(a, b) { if (!a.length) return; b.push(JSON.stringify(get())); set(JSON.parse(a.pop())); face(); } }; $('#undo').onclick = () => H.go(past, ahead); $('#redo').onclick = () => H.go(ahead, past); face(); return H; }
+const playIcon = on => on ? '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 4.5h3v11h-3zM11.5 4.5h3v11h-3z" fill="currentColor" stroke="none"/></svg>' : ui.icon('play');
+const spring = x => x >= 1 ? 1 : 1 - Math.exp(-6 * x) * Math.cos(14 * x), bounce = x => { const n = 7.5625, d = 2.75; return x < 1 / d ? n * x * x : x < 2 / d ? n * (x -= 1.5 / d) * x + .75 : x < 2.5 / d ? n * (x -= 2.25 / d) * x + .9375 : n * (x -= 2.625 / d) * x + .984375; };
+/* most used first */
+const E = [['Ease out', 'Fast, then settles. For things that arrive', bez(0, 0, .3, 1)], ['Ease in and out', 'Slow at both ends. For moves on screen', bez(.6, 0, .3, 1)], ['Ease in', 'Slow, then fast. For things that leave', bez(.6, 0, 1, 1)], ['Linear', 'Same speed. For spinners and progress', x => x], ['Overshoot', 'Goes too far, comes back', bez(.34, 1.56, .64, 1)], ['Pull back', 'Steps back before it goes', bez(.5, -.5, .7, 1)], ['Spring', 'Swings until it rests', spring], ['Bounce', 'Drops and hits the floor', bounce]];
+let sel = { spring: 6, slow: 0 }[ui.state] || 0; if (ui.state === 'slow') $('#len').value = 3; const card = $('#card'), len = () => +$('#len').value;
+$('#grid').innerHTML = E.map(([n, w, f], i) => { let d = ''; for (let k = 0; k <= 60; k++) d += `${k ? 'L' : 'M'}${(k / 60 * 160).toFixed(1)} ${(70 - f(k / 60) * 56).toFixed(1)}`; return `<button class="c" type="button" role="radio" data-i="${i}"><svg viewBox="0 0 160 84" preserveAspectRatio="none" aria-hidden="true"><path class="ax" d="M0 70H160M0 14H160"/><path d="${d}"/></svg><span class="tr" aria-hidden="true"><i class="dot"></i></span><span><b>${n}</b><br><small>${w}</small></span></button>`; }).join('');
+const cs = $$('.c'), dots = $$('.dot'), tr = $('.tr');
+function draw(t) { const p = clamp(t / len(), 0, 1), w = tr.clientWidth, W = $('#run').clientWidth - card.offsetWidth - 32; dots.forEach((d, i) => { d.style.transform = `translateX(${(E[i][2](p) * .74 + .08) * w}px)`; }); card.style.transform = `translateX(${(E[sel][2](p) * .7 + .1) * W}px)`; }
+const P = player(1, draw); const go = () => { P.len = len() + .001; P.play(0); };
+const face = () => { cs.forEach((b, i) => { b.setAttribute('aria-checked', i === sel); b.tabIndex = i === sel ? 0 : -1; }); $('#name').textContent = E[sel][0]; $('#lo').textContent = len().toFixed(1) + ' s'; };
+const pick = (i, f) => { sel = i; face(); if (f) cs[i].focus(); go(); };
+$('#grid').onclick = e => { const b = e.target.closest('.c'); if (b) pick(+b.dataset.i); };
+$('#grid').onkeydown = e => { const cols = innerWidth < 860 ? 2 : 4, d = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: cols, ArrowUp: -cols }[e.key]; if (d) { e.preventDefault(); pick((sel + d + E.length) % E.length, true); } };
+$('#play').onclick = go; $('#len').oninput = face; $('#len').onchange = go; face(); draw(0); if (still) draw(99); else setTimeout(go, 400);
+</script>
+</body>
+</html>

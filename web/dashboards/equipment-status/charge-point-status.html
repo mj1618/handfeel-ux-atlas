@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charge point status</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p { margin: 0; }
+h1.ui-title { font-size: var(--fs-24); line-height: 32px; }
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+.page { max-width: 1040px; margin-inline: auto; gap: var(--sp-6); }
+.site { display: grid; gap: 0; }
+.site__h { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-5); padding-bottom: var(--sp-3); border-bottom: 1px solid var(--line-press); }
+.site__h h2 { font-size: var(--fs-16); line-height: 24px; }
+.kw { display: flex; align-items: center; gap: var(--sp-3); font-size: var(--fs-13); font-variant-numeric: tabular-nums; } .kw .ui-progress { width: 120px; }
+.bays { list-style: none; margin: 0; padding: 0; }
+.bay { display: grid; grid-template-columns: 200px minmax(0, 1fr) 110px 132px; gap: var(--sp-4); align-items: center; min-height: 56px; padding: var(--sp-2) 0; border-bottom: 1px solid var(--line); }
+.st { display: flex; gap: var(--sp-3); align-items: center; min-width: 0; }
+.dot { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-2); }
+.free .dot { background: color-mix(in oklab, var(--good) 16%, var(--surface)); color: var(--good); } .use .dot { background: color-mix(in oklab, var(--info) 14%, var(--surface)); color: var(--info); } .bad .dot { background: var(--bad); color: var(--surface); } .bad .st .ui-two > span { color: var(--bad); font-weight: var(--fw-strong); }
+.off .dot { border: 2px dashed var(--line-field); }
+.p { text-align: right; font-variant-numeric: tabular-nums; font-weight: var(--fw-strong); }
+.do { display: flex; justify-content: flex-end; gap: var(--sp-1); }
+.site .note { padding: var(--sp-3) 0 0; color: var(--warn); font-size: var(--fs-13); }
+@media (max-width: 640px) { .bay { grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-2) var(--sp-3); padding: var(--sp-3) 0; } .bay .bn { grid-column: 1; } .bay .st { grid-column: 1; grid-row: 2; } .bay .p { grid-column: 2; grid-row: 1; } .bay .do { grid-column: 2; grid-row: 2; } .bay .do:has(.ui-btn + .ui-btn) { grid-column: 1 / -1; grid-row: 3; justify-content: space-between; } .bay .p:empty + .do { grid-row: 1 / span 2; } .bay .p:empty + .do:has(.ui-btn + .ui-btn) { grid-row: 3; } }
+</style>
+</head>
+<body>
+<main class="ui-page page"><h1 class="ui-title" id="h" tabindex="-1">Charge points</h1>
+<div class="ui-figs" role="tablist" aria-label="Status" id="figs"></div><div class="ui-stack ui-stack--lg" id="sites"></div></main>
+<div class="ui-menu ui-menu--sheet" id="menu" popover></div>
+<dialog class="ui-dialog ui-dialog--sm" id="end"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Restart while a car is charging?</h2></div><div class="ui-dialog__body"><p id="end-p"></p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Leave it</button><button class="ui-btn ui-btn--danger" data-ui-close="yes">Restart anyway</button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date;
+const S = { bad: ['Broken', 'alert'], free: ['Free', 'check'], use: ['In use', 'bolt'], cable: ['Car is full, still plugged in', 'plug'], out: ['Out of service', 'pause'], off: ['No connection', 'offline'], wait: ['Restarting', 'refresh'] };
+let SITES = [['Riverside car park', 200, [['1', 'Fast, 150 kW', 'use', 82, '34 min, 71% full'], ['2', 'Fast, 150 kW', 'bad', 0, 'Cable does not lock, 2 h 10 min'], ['3', 'Standard, 22 kW', 'use', 11, '1 h 50 min, 64% full'], ['4', 'Standard, 22 kW', 'free', 0, ''], ['5', 'Standard, 22 kW', 'cable', 0, 'for 25 min']]],
+ ['Market Street', 150, [['1', 'Fast, 75 kW', 'off', 0, 'Last seen 5:36 am'], ['2', 'Fast, 75 kW', 'free', 0, '']]],
+ ['Depot North', 40, [['1', 'Standard, 22 kW', 'use', 11, '2 h 5 min, 80% full'], ['2', 'Standard, 22 kW', 'use', 11, '40 min, 52% full'], ['3', 'Standard, 22 kW', 'free', 0, ''], ['4', 'Standard, 22 kW', 'out', 0, 'New cable on Tue 5 Jan']]]]
+ .map(([n, max, b], i) => ({ i, n, max, bays: b.map(([b, kind, s, kw, why]) => ({ b, kind, s, kw, why, id: i + '-' + b })) }));
+let only = 'all', cur, stubborn = false; const all = () => SITES.flatMap(s => s.bays), find = id => all().find(b => b.id === id), place = b => `${SITES[b.id.split('-')[0]].n}, bay ${b.b}`;
+const FIG = [['all', 'All', () => true], ['bad', 'Broken', b => b.s === 'bad' || b.s === 'wait'], ['free', 'Free', b => b.s === 'free'], ['use', 'In use', b => b.s === 'use' || b.s === 'cable'], ['off', 'Not reachable', b => b.s === 'off'], ['out', 'Out of service', b => b.s === 'out']];
+const bay = b => `<li class="bay ${b.s}" data-id="${b.id}"><span class="ui-two bn"><span><b>Bay ${b.b}</b></span><small>${b.kind}</small></span><span class="st"><span class="dot">${b.s === 'wait' ? '<span class="ui-spinner ui-spinner--sm"></span>' : ui.icon(S[b.s][1], 'sm')}</span><span class="ui-two ui-two--wrap"><span>${S[b.s][0]}</span>${b.why ? `<small>${b.why}</small>` : ''}</span></span><span class="p">${b.kw ? b.kw + ' kW' : ''}</span><span class="do">${b.s === 'bad' ? (b.tried ? '<button class="ui-btn ui-btn--sm" data-tech>Book a repair</button>' : '<button class="ui-btn ui-btn--sm" data-restart>Restart</button>') : b.s === 'off' ? '<button class="ui-btn ui-btn--sm" data-tech>Book a repair</button>' : ''}${b.s === 'wait' ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--icon more" data-ui-menu="menu" data-ui-align="end" aria-label="More for ${place(b)}">${ui.icon('more')}</button>`}</span></li>`;
+function draw(id) { $('#figs').innerHTML = FIG.map(([k, n, f]) => [k, n, all().filter(f).length]).filter(([k, , c]) => c || k === only || k === 'bad').map(([k, n, c]) => `<button class="ui-fig ${k === 'bad' && c ? 'ui-fig--bad' : ''}" role="tab" data-value="${k}" aria-selected="${k === only}"><b>${c}</b><span>${n}</span></button>`).join(''); list(id); }
+function list(id) { const f = FIG.find(x => x[0] === only)[2], html = SITES.map(s => { const l = s.bays.filter(f), kw = s.bays.reduce((a, b) => a + b.kw, 0), tight = kw / s.max >= .95; return l.length ? `<section class="site" aria-label="${s.n}"><div class="site__h"><h2>${s.n}</h2><span class="kw">${kw} of ${s.max} kW<progress class="ui-progress ${tight ? 'ui-progress--warn' : ''}" max="${s.max}" value="${kw}" aria-label="Power used at ${s.n}"></progress></span></div>${tight ? '<p class="note">All the power is used. Every car charges slower until one leaves.</p>' : ''}<ul class="bays">${l.map(bay).join('')}</ul></section>` : ''; }).join(''); $('#sites').innerHTML = html || '<p class="ui-muted">No charge point is broken.</p>'; if (id) ($(`[data-id="${id}"] button`) || $('#h')).focus(); }
+$('#figs').addEventListener('ui:change', e => { only = e.detail.value; list(); });
+function restart(b) { const was = { ...b }; Object.assign(b, { s: 'wait', kw: 0, why: 'Takes about a minute' }); draw(); $('#h').focus({ preventScroll: true }); ui.say(`Restarting ${place(b)}`); setTimeout(() => { if (b.s !== 'wait') return; const ok = !(stubborn && was.s === 'bad'); Object.assign(b, ok ? { s: 'free', why: '', tried: false } : { s: 'bad', why: 'Restart did not help. ' + was.why, tried: true }); draw(b.id); ui.toast(ok ? `${place(b)} is free again` : `${place(b)} is still broken`, { kind: ok ? 'good' : 'bad' }); }, 2600); }
+const ask = b => { if (b.s !== 'use') return restart(b); cur = b; $('#end-p').textContent = `The car in ${place(b)} is at ${b.why.split(', ')[1].replace(' full', '')}. Its charge ends now and the driver has to start again.`; ui.open('end'); };
+$('#end').addEventListener('close', () => { if ($('#end').returnValue === 'yes') restart(cur); $('#end').returnValue = ''; });
+function tech(b) { const was = { ...b }; Object.assign(b, { s: 'out', why: 'Repair booked for Tue 29 Dec', tried: false }); draw(b.id); ui.toast(`Repair booked for ${place(b)}`, { action: 'Undo', onAction() { Object.assign(b, was); draw(b.id); } }); }
+$('#sites').addEventListener('click', e => { const t = e.target.closest('button'); if (!t) return; const b = find(t.closest('.bay').dataset.id); if ('restart' in t.dataset) return restart(b); if ('tech' in t.dataset) return tech(b); cur = b; const no = b.s === 'off';
+  $('#menu').innerHTML = `<div class="ui-menu__label">${place(b)}</div>${no ? '<button class="ui-menu__item" aria-disabled="true"><span class="ui-two ui-two--wrap"><span>Restart</span><small>Not possible without a connection</small></span></button>' : `<button class="ui-menu__item" data-do="restart">${ui.icon('refresh')}<span>Restart</span></button><button class="ui-menu__item" data-do="unlock">${ui.icon('lock')}<span>Unlock the cable</span></button>`}<button class="ui-menu__item" data-do="out">${ui.icon(b.s === 'out' ? 'play' : 'pause')}<span>${b.s === 'out' ? 'Put back in service' : 'Take out of service'}</span></button>`; });
+$('#menu').onclick = e => { const k = e.target.closest('[data-do]')?.dataset.do, b = cur; if (!k) return; ui.hide($('#menu')); if (k === 'restart') return ask(b); const was = { ...b }, undo = { action: 'Undo', onAction() { Object.assign(b, was); draw(b.id); } };
+  if (k === 'unlock') { if (b.s === 'cable') { Object.assign(b, { why: 'cable unlocked' }); draw(b.id); } return ui.toast(`Cable unlocked at ${place(b)}`); } if (b.s === 'out') { Object.assign(b, { s: 'free', why: '' }); draw(b.id); return ui.toast(`${place(b)} is back in service`, undo); } Object.assign(b, { s: 'out', kw: 0, why: 'Drivers do not see it' }); draw(b.id); ui.toast(`${place(b)} is out of service`, undo); };
+document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'none-broken') { find('0-2').s = 'free'; find('0-2').why = ''; } if (s === 'restart-did-not-help') Object.assign(find('0-2'), { why: 'Restart did not help. Cable does not lock, 2 h 10 min', tried: true }); if (s === 'restarting') { stubborn = false; } if (s === 'power-is-used-up') { SITES[2].bays[2] = { ...find('2-3'), s: 'use', kw: 13, why: '5 min, 22% full' }; find('2-1').kw = 13; find('2-2').kw = 13; } if (s === 'only-broken') only = 'bad'; draw(); if (s === 'restarting') restart(find('0-2')); });
+</script>
+</body>
+</html>

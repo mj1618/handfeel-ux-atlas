@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-07-13">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Floor plan with temperatures</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 32px; align-items: start; } .cols > * { min-width: 0; }
+  .plan { display: grid; height: 460px; grid-template-columns: 5fr 4fr 3fr; grid-template-rows: 5fr 1.5fr 4fr; grid-template-areas: "a a b" "hall hall hall" "c d stairs"; border: 4px solid var(--text); background: var(--surface); }
+  .plan > * { min-width: 0; margin: 0; } .hall, .stairs { display: grid; place-items: center; color: var(--text-muted); font-size: var(--fs-13); background: var(--surface-2); } .hall { grid-area: hall; } .stairs { grid-area: stairs; border-left: 3px solid var(--text); border-top: 3px solid var(--text); background: repeating-linear-gradient(to right, var(--surface-2) 0 14px, var(--line) 14px 15px); } .stairs span { background: var(--surface-2); padding: 2px 8px; }
+  .zone { position: relative; display: grid; align-content: center; justify-items: center; gap: 2px; padding: 8px; border: 0; border-radius: 0; background: var(--z, var(--surface)); color: inherit; font: inherit; text-align: center; cursor: pointer; } .zone:hover { background: color-mix(in oklab, var(--text) 6%, var(--z, var(--surface))); } .zone b { font-size: 28px; line-height: 34px; font-variant-numeric: tabular-nums; } .zone[aria-pressed="true"] { box-shadow: inset 0 0 0 3px var(--accent); } .zone:focus-visible { outline: 3px solid var(--accent); outline-offset: -8px; } .zone small { font-size: var(--fs-13); }
+  .za { grid-area: a; border-right: 3px solid var(--text); border-bottom: 3px solid var(--text); } .zb { grid-area: b; border-bottom: 3px solid var(--text); } .zc { grid-area: c; border-right: 3px solid var(--text); border-top: 3px solid var(--text); } .zd { grid-area: d; border-top: 3px solid var(--text); }
+  .cold1 { --z: color-mix(in oklab, var(--c1) 13%, var(--surface)); } .cold2 { --z: color-mix(in oklab, var(--c1) 28%, var(--surface)); } .warm1 { --z: color-mix(in oklab, var(--c2) 26%, var(--surface)); } .none { --z: repeating-linear-gradient(135deg, var(--surface) 0 8px, var(--surface-2) 8px 16px); } .none:hover { background: var(--z); }
+  .key { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 12px 0 0; padding: 0; list-style: none; font-size: var(--fs-13); } .key li { display: flex; align-items: center; gap: 8px; } .key i { width: 18px; height: 18px; border: 1px solid var(--line-field); background: var(--z, var(--surface)); }
+  .side h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; } .side p { margin: 4px 0 16px; } .side > svg { display: block; width: 100%; height: 110px; overflow: visible; } .side > svg path { fill: none; vector-effect: non-scaling-stroke; } .side .axis { display: flex; justify-content: space-between; font-size: var(--fs-12); color: var(--text-muted); margin: 6px 0 20px; } .side .ui-stepper { justify-self: start; }
+  .tabs .ui-count { margin-left: 6px; }
+  @media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: 24px; } .plan { height: 380px; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 40px 1fr 40px; grid-template-areas: "a b" "hall hall" "c d" "stairs stairs"; border-width: 3px; } .stairs { border-left: 0; } .zone b { font-size: 24px; line-height: 30px; } .tabs { width: 100%; } .tabs button { flex: 1; padding-inline: 4px; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Harbour House</h1></div></header>
+  <div class="bar"><span class="ui-segment tabs" role="group" aria-label="Floor" id="tabs"></span></div>
+  <div id="cause"></div>
+  <div class="cols"><section><div class="plan" id="plan"></div><ul class="key"><li class="cold2"><i></i>Over 3° too cold</li><li class="cold1"><i></i>2 to 3° too cold</li><li><i></i>As set</li><li class="warm1"><i></i>Too warm</li><li class="none"><i></i>No reading</li></ul></section><aside class="side" id="side" aria-live="polite"></aside></div>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  if (matchMedia('(max-width: 640px)').matches) document.documentElement.dataset.uiToasts = 'top';
+  const $ = (id) => document.getElementById(id), S = ui.state, DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], NOW = 640;
+  const clock = (m) => m >= 1440 ? 'midnight' : `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`, deg = (n) => `${n % 1 ? n.toFixed(1) : n}°`;
+  const FLOORS = [{ id: 3, name: 'Floor 3', unit: 2, rooms: [['Accounts', 17.4, 21], ['Board room', 17.1, 21], ['Directors', 17.9, 21], ['Printer room', 17.6, 20]] }, { id: 2, name: 'Floor 2', unit: 2, rooms: [['Sales office', 17.2, 21], ['Meeting room 3', 16.8, 21], ['Training room', 17, 21], ['Quiet room', 17.5, 21]] }, { id: 1, name: 'Floor 1', unit: 1, rooms: [['Open office', 21.1, 21], ['Meeting room 1', 21.4, 21], ['Meeting room 2', null, 21], ['Staff kitchen', 20.2, 20]] }, { id: 0, name: 'Ground floor', unit: 1, rooms: [['Reception', 20.8, 21], ['Workshop', 17.9, 18], ['Café', 21.3, 21], ['Post room', 18.4, 18]] }];
+  const gap = (x) => x[1] === null ? null : Math.round((x[1] - x[2]) * 10) / 10, bad = (x) => x[1] === null || Math.abs(gap(x)) >= 2, one = (n) => `${n.toFixed(1)}°`, word = (x) => x[1] === null ? 'No reading' : bad(x) ? `${Math.abs(gap(x)).toFixed(1)}° too ${gap(x) < 0 ? 'cold' : 'warm'}` : 'Right';
+  FLOORS[0].rooms[2][1] = 18.6; FLOORS[3].rooms[2][1] = 23.4;
+  let floor = { 'no-reading': 1, 'one-room-too-warm': 0 }[S] ?? 2, at = { 'no-reading': 2, 'one-room-too-warm': 2 }[S] ?? 1; const F = () => FLOORS.find((f) => f.id === floor), tone = (x) => x[1] === null ? 'none' : !bad(x) ? '' : gap(x) > 0 ? 'warm1' : gap(x) <= -3 ? 'cold2' : 'cold1', small = matchMedia('(max-width: 640px)').matches;
+  $('tabs').innerHTML = FLOORS.map((f) => { const n = f.rooms.filter(bad).length; return `<button data-value="${f.id}" aria-pressed="${f.id === floor}" aria-label="${f.name}, ${n} of 4 rooms need attention">${small ? f.id || 'Ground' : f.name}${n ? `<span class="ui-count ui-count--bad">${n}</span>` : ''}</button>`; }).join('');
+  function plan() { $('plan').innerHTML = F().rooms.map((x, i) => `<button class="zone z${'abcd'[i]} ${tone(x)}" data-i="${i}" aria-pressed="${i === at}"><span>${x[0]}</span><b>${x[1] === null ? '–' : one(x[1])}</b><small>${bad(x) ? word(x) : `set to ${deg(x[2])}`}</small></button>`).join('') + '<div class="hall">Corridor</div><div class="stairs"><span>Stairs and lift</span></div>';
+    $('cause').innerHTML = F().unit === 2 ? `<div class="ui-alert ui-alert--bad">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">The whole floor is too cold: air unit 2 has stopped</p><p>Since 9:12 am. It also serves floor ${floor === 2 ? 3 : 2}.</p></div><button class="ui-btn ui-btn--sm" id="tell">Tell the caretaker</button></div>` : ''; }
+  function side() { const x = F().rooms[at], g = x[2], end = x[1] ?? 20.9, down = F().unit === 2; const pts = down ? [[0, g - 4.5], [30, g - 3], [70, g - .8], [100, g], [128, g], [160, g - 1.8], [200, (end + g - 1.8) / 2], [280, end]] : [[0, g - 3.5], [50, g - 1.4], [90, g - .2], [150, g + .1], [x[1] === null ? 125 : 280, end]].sort((a, b) => a[0] - b[0]).filter((p) => x[1] !== null || p[0] <= 125), Y = (t) => 55 - (t - g) * 10;
+    $('side').innerHTML = `<h2>${x[0]}</h2><p>${x[1] === null ? 'No reading since 8:05 am. Often an empty battery.' : `${one(x[1])} now, set to ${deg(g)}${x.till ? ` until ${x.till}` : ''}`}</p><svg viewBox="0 0 280 110" preserveAspectRatio="none" role="img" aria-label="Temperature since 6 am"><path d="M0 ${Y(g)}H280" style="stroke:var(--line-field);stroke-width:1.5;stroke-dasharray:4 4"/><path d="M${pts.map(([a, b]) => `${a} ${Y(b).toFixed(1)}`).join('L')}" style="stroke:var(--primary);stroke-width:2.5"/></svg><div class="axis"><span>6 am</span><span>dashed: set</span><span>now</span></div><div class="ui-field"><label class="ui-label" for="t">Temperature until 6:00 pm, °C</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-by="-0.5" aria-label="Cooler">${ui.icon('minus', 'sm')}</button><input class="ui-input" id="t" inputmode="decimal" value="${g}"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-by="0.5" aria-label="Warmer">${ui.icon('plus', 'sm')}</button></div></div>`; }
+  function set(v) { const x = F().rooms[at], was = x[2], before = x.till; v = Math.min(26, Math.max(5, Math.round(v * 2) / 2)); if (Number.isNaN(v) || v === was) { $('t').value = was; return; } x[2] = v; x.till = '6:00 pm'; $('t').value = v; $('side').querySelector('p').textContent = `${x[1] === null ? 'No reading' : `${one(x[1])} now`}, set to ${deg(v)} until 6:00 pm`; plan(); count(); ui.toast(`${x[0]}: ${deg(v)} until 6:00 pm`, { action: 'Undo', onAction() { x[2] = was; x.till = before; plan(); side(); count(); } }); }
+  function count() { document.querySelectorAll('#tabs button').forEach((b) => { const n = FLOORS.find((f) => f.id === +b.dataset.value).rooms.filter(bad).length, c = b.querySelector('.ui-count'); if (c && !n) c.remove(); else if (c) c.textContent = n; else if (n) b.insertAdjacentHTML('beforeend', `<span class="ui-count ui-count--bad">${n}</span>`); }); }
+  $('tabs').addEventListener('ui:change', (e) => { floor = +e.detail.value; const worst = F().rooms.findIndex(bad); at = Math.max(0, worst); plan(); side(); });
+  $('plan').addEventListener('click', (e) => { const b = e.target.closest('.zone'); if (!b) return; at = +b.dataset.i; $('plan').querySelectorAll('.zone').forEach((z, i) => z.setAttribute('aria-pressed', i === at)); side(); if (innerWidth <= 860) $('side').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
+  $('side').addEventListener('click', (e) => { const b = e.target.closest('[data-by]'); if (b) set(F().rooms[at][2] + +b.dataset.by); }); $('side').addEventListener('change', () => set(parseFloat($('t').value.replace(',', '.'))));
+  $('cause').addEventListener('click', (e) => { const b = e.target.closest('#tell'); if (b && !b.getAttribute('aria-disabled')) { b.classList.add('ui-btn--done'); b.setAttribute('aria-disabled', 'true'); b.textContent = 'Reported'; } }); plan(); side();
+});
+</script>
+</body>
+</html>

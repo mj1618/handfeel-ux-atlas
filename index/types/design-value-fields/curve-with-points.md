@@ -72,9 +72,12 @@ The photo stands above the box. Points are 22 px with a larger area around them 
 
 - tablet: Same box, larger points for finger and pen.
 - phone: Photo on top, box below, ready curves first.
+- Equivalent to [Speed curve](https://mj1618.github.io/handfeel-ux-atlas/index/types/clip-speed-and-transitions/speed-curve.md) in Clip speed and transitions: A line over the clip shows its speed. Lift a point to go faster, or start from a ready-made curve.
 
 ## Also consider
 
 - [Drag a number to change it](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-value-fields/drag-number-field.md): Pull a number sideways and the drawing follows; click it to type.
 - [Gradient editor with stops on a bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-value-fields/gradient-stop-bar.md): The gradient lies on a bar. Press it to add a colour, drag to move one, pull it off to remove.
 - [Opacity slider](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-value-fields/opacity-slider.md): Slide from see-through to solid; a checkerboard shows what will be transparent.
+- Alternative to [Slider on a curve](https://mj1618.github.io/handfeel-ux-atlas/index/types/sliders-and-pads/curve-slider.md) in Sliders and pads that show the effect: The track is a curve of the result, and the handle rides on it.
+- Alternative to [Easing presets](https://mj1618.github.io/handfeel-ux-atlas/index/types/animation-editors/easing-presets.md) in Animation editors: Eight curves side by side, each with a dot that runs at the same time. Press the one that feels right.

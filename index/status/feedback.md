@@ -168,8 +168,8 @@ Generated from `map/feedback.json` and the files. Mapped: we know it exists. Bui
 | Signpost note on object `signpost-note-on-object` | component | 24 | reviewed | `popovers-tooltips` | 1 of 1 | Note that opens beside a small icon |
 | Status mark in the footer `system-status-mark` | element | 24 | built | `status-pages` | 1 of 2 | One dot tells whether everything works, and links to more |
 | Interface sounds `ui-sounds` | element | 24 | built | `press-feedback` | 1 of 7 | Small sounds for presses, success and errors |
-| Browser and connection error page `browser-error` | page | 23 | mapped |  | 0 of 3 | The browser cannot reach or open the page |
-| Unsafe site warning `dangerous-site` | page | 23 | mapped |  | 0 of 3 | Stops people before a dangerous or fake page |
+| Browser and connection error page `browser-error` | page | 23 | built | `browser-warning-pages` | 3 of 3 | The browser cannot reach or open the page |
+| Unsafe site warning `dangerous-site` | page | 23 | built | `browser-warning-pages` | 3 of 4 | Stops people before a dangerous or fake page |
 | Forced update screen `forced-update` | screen | 23 | mapped |  | 0 of 3 | The app must be updated before going on |
 | System requirements check `requirements-check` | component | 22 | reviewed | `status-pages` `device-permission-prompts` | 2 of 3 | Tests whether this device and line are good enough |
 | Turn your device `rotate-device` | screen | 22 | mapped |  | 0 of 2 | Asks to turn the phone or make the window larger |

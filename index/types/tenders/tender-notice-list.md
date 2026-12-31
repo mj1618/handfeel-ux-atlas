@@ -78,3 +78,4 @@ Each row becomes a card: title, buyer, value, closing day, star. The number of l
 - [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md): Narrow a long list, and always see which filters are on.
 - [Saved views and columns](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views.md): Come back to the same way of looking at a list, with only the columns you need.
 - [Pipeline board](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines/board-by-stage.md) in Sales pipelines: One column per stage with its total. Drag a deal to the next column.
+- Alternative to [Grant finder with eligibility check](https://mj1618.github.io/handfeel-ux-atlas/index/types/grants/grant-finder-with-eligibility-check.md) in Grant applications and tracking: Answer five questions and see which open grants you can get, and why the others are not for you.

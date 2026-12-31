@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machine status board</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.page { max-width: 1200px; margin-inline: auto; padding: 32px; display: grid; gap: 20px; }
+.top h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); } .top p { margin: 2px 0 0; }
+.g { display: grid; grid-template-columns: 200px minmax(0, 1fr) 64px 64px 64px 72px; align-items: center; gap: 12px 16px; }
+.heads { font-size: var(--fs-13); color: var(--text-muted); } .heads span { text-align: right; } .heads .ax { position: relative; height: 18px; } .heads .ax i { position: absolute; font-style: normal; transform: translateX(-50%); white-space: nowrap; } .heads .ax i:first-child { transform: none; } .heads .ax i:last-child { transform: translateX(-100%); }
+.line { border-top: 1px solid var(--line); } .line .g { position: relative; min-height: 68px; padding: 8px 0; }
+.line .g:hover { background: var(--wash-1); }
+.name { all: unset; cursor: pointer; display: grid; min-width: 0; } .name b { font-size: var(--fs-16); } .name::after { content: ''; position: absolute; inset: 0; } .name:focus-visible::after { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: var(--r-md); }
+.now { font-size: var(--fs-13); color: var(--text-muted); } .stop .now { color: var(--bad); font-weight: var(--fw-strong); } .stop .now::before { content: ''; display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 1px; background: currentColor; }
+.strip { position: relative; height: 34px; border-radius: 3px; overflow: hidden; background: color-mix(in oklab, var(--text) 16%, var(--surface)); }
+.strip i { position: absolute; inset-block: 0; } .strip .d { background: var(--bad); } .strip .c { background: repeating-linear-gradient(135deg, var(--warn) 0 3px, color-mix(in oklab, var(--warn) 45%, var(--surface)) 3px 6px); } .strip .b { background: var(--surface); box-shadow: inset 0 1px var(--line), inset 0 -1px var(--line); } .strip .n { background: repeating-linear-gradient(90deg, var(--line-press) 0 1px, var(--surface) 1px 5px); }
+.n { text-align: right; font-variant-numeric: tabular-nums; color: var(--text-muted); } .n.low { color: var(--text); font-weight: var(--fw-strong); } .n.oee { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); color: var(--text); }
+.n small { display: none; }
+.key { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; padding: 0; list-style: none; font-size: var(--fs-13); color: var(--text-muted); } .key li { display: flex; align-items: center; gap: 8px; } .key .strip { width: 22px; height: 12px; } .key .strip i { inset: 0; }
+.more { padding: 4px 0 20px 216px; display: grid; gap: 4px; } .more ul { list-style: none; margin: 0; padding: 0; } .more li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; min-height: 40px; } .more li + li { border-top: 1px solid var(--line); } .more .t { width: 170px; font-variant-numeric: tabular-nums; } .more .m { width: 60px; font-weight: var(--fw-strong); text-align: right; font-variant-numeric: tabular-nums; }
+.parts { display: none; margin: 0; }
+.ask { display: grid; gap: 8px; padding: 12px 0 16px; } .ask b { font-size: var(--fs-16); } .ask div { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 859px) {
+  .page { padding: 20px 16px 32px; gap: 14px; } .g { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; } .g > .n:not(.oee) { display: none; } .strip, .heads .ax { grid-column: 1 / -1; grid-row: 2; } .heads > span { display: none; } .heads .ax { grid-row: 1; } .n.oee { grid-column: 2; grid-row: 1; } .line .g { padding: 12px 0; } .key .strip { grid-row: auto; }
+  .n small { display: inline; font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); } .more { padding-left: 0; } .parts { display: block; } .more .t { width: auto; flex: 1; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="top"><h1 id="h"></h1><p class="ui-muted" id="sub">Early shift, Monday 28 December, at 2:00 pm</p></header>
+  <ul class="key"><li><span class="strip"></span>Running</li><li><span class="strip"><i class="d"></i></span>Stopped</li><li><span class="strip"><i class="c"></i></span>Changeover</li><li><span class="strip"><i class="b"></i></span>Break</li></ul>
+  <div><div class="g heads" aria-hidden="true"><span></span><div class="ax" id="ax"></div><span>Available</span><span>Speed</span><span>Quality</span><span>OEE</span></div><div id="list"></div></div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+// minutes since 6:00. kind d stopped, c changeover, n no signal
+const DATA = [
+  { n: 'Line 1', p: .93, q: .98, s: [[95, 118, 'c', 'Changeover'], [301, 322, 'd', 'Paper jam'], [402, 412, 'd', 'Glue nozzle blocked']] },
+  { n: 'Line 2', p: .85, q: .95, s: [[130, 168, 'c', 'Changeover'], [200, 214, 'd', 'Paper jam'], [302, 318, 'd', 'Waiting for board'], [365, 378, 'd', 'Paper jam'], [425, 434, 'd', 'Glue nozzle blocked']] },
+  { n: 'Line 3', p: .9, q: .97, s: [[40, 76, 'c', 'Changeover'], [340, 385, 'd', 'Cutting blade changed']] },
+  { n: 'Line 4', p: .82, q: .93, s: [[60, 112, 'c', 'Changeover'], [180, 206, 'd', 'Motor too hot'], [330, 385, 'd', 'Motor too hot'], [462, 480, 'd', null]] },
+  { n: 'Line 5', p: .94, q: .97, s: [[210, 231, 'd', 'Waiting for board'], [345, 356, 'd', 'Paper jam'], [448, 480, 'c', 'Changeover to the large box']] },
+  { n: 'Line 6', p: .95, q: .985, s: [[150, 172, 'c', 'Changeover'], [390, 403, 'd', 'Paper jam']] } ];
+const REASONS = ['Motor too hot', 'Paper jam', 'Glue nozzle blocked', 'Waiting for board', 'Something else'];
+let data, open = null;
+const time = m => { const h = 6 + Math.floor(m / 60), k = m % 60; return `${h > 12 ? h - 12 : h}:${String(k).padStart(2, '0')} ${h >= 12 ? 'pm' : 'am'}`; };
+const pc = x => Math.round(x * 100);
+function calc(l) { const lost = l.s.reduce((a, x) => a + x[1] - x[0], 0), a = (450 - lost) / 450; return { a, oee: a * l.p * l.q, last: l.s.at(-1) }; }
+function rows() { return data.map(l => { const c = calc(l), on = c.last && c.last[1] === 480; return { ...l, ...c, st: l.off ? 'off' : on && c.last[2] === 'd' ? 'stop' : on ? 'change' : 'run' }; }).sort((x, y) => (y.st === 'stop') - (x.st === 'stop') || (y.st === 'off') - (x.st === 'off') || x.oee - y.oee); }
+function draw() {
+  const r = rows(), stop = r.filter(x => x.st === 'stop');
+  $('h').textContent = stop.length ? `${stop.map(x => x.n).join(' and ')} ${stop.length > 1 ? 'have' : 'has'} stopped` : r.some(x => x.st === 'off') ? 'No signal from Line 3' : 'No line has stopped';
+  $('ax').innerHTML = [6, 8, 10, 12, 14].map(h => `<i style="left:${(h - 6) / 8 * 100}%">${h > 12 ? h - 12 : h} ${h >= 12 ? 'pm' : 'am'}</i>`).join('');
+  $('list').innerHTML = r.map(l => {
+    const low = Math.min(l.a, l.p, l.q), why = l.last && l.last[3], num = v => `<span class="n ${v === low && l.st !== 'off' ? 'low' : ''}">${l.st === 'off' ? '–' : pc(v) + '%'}</span>`;
+    const now = l.st === 'stop' ? `${l.last[1] - l.last[0]} min${why ? ', ' + why.toLowerCase() : ', no reason yet'}` : l.st === 'change' ? `Changeover, ${l.last[1] - l.last[0]} min` : l.st === 'off' ? 'No signal since 12:50 pm' : 'Running';
+    return `<div class="line ${l.st}"><div class="g"><button class="name" data-l="${l.n}" aria-expanded="${open === l.n}"><b>${l.n}</b><span class="now">${now}</span></button>
+      <span class="strip" role="img" aria-label="${l.s.length} stops">${[[240, 270, 'b', 'Break'], ...l.s].map(x => `<i class="${x[2]}" style="left:${x[0] / 4.8}%;width:${(x[1] - x[0]) / 4.8}%"></i>`).join('')}</span>${num(l.a)}${num(l.p)}${num(l.q)}<span class="n oee">${l.st === 'off' ? '–' : pc(l.oee) + '%'} <small>OEE</small></span></div>
+      ${open === l.n ? `<div class="more"><p class="parts">Available ${pc(l.a)}%, speed ${pc(l.p)}%, quality ${pc(l.q)}%</p>${l.st === 'stop' && !why ? `<div class="ask"><b>Why did ${l.n} stop at ${time(l.last[0])}?</b><div>${REASONS.map(x => `<button class="ui-btn" data-why="${x}">${x}</button>`).join('')}</div></div>` : ''}
+        <ul>${l.s.slice().reverse().filter(x => x[3]).map(x => `<li><span class="t ui-muted">${time(x[0])} to ${x[1] === 480 ? 'now' : time(x[1])}</span><span class="m">${x[1] - x[0]} min</span><span>${x[3]}</span></li>`).join('')}</ul></div>` : ''}</div>`; }).join('');
+}
+$('list').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.l) { open = open === b.dataset.l ? null : b.dataset.l; draw(); $('list').querySelector(`[data-l="${b.dataset.l}"]`).focus(); }
+  if (b.dataset.why) { const l = data.find(x => x.n === open), s = l.s.at(-1); s[3] = b.dataset.why; draw(); $('list').querySelector(`[data-l="${l.n}"]`).focus(); ui.toast(`${l.n}: ${b.dataset.why.toLowerCase()}`, { action: 'Undo', onAction() { s[3] = null; draw(); } }); }
+});
+function set() {
+  data = structuredClone(DATA); open = { 'line-open': 'Line 4' }[ui.state] || null;
+  if (ui.state === 'all-running') data.forEach(l => { l.s = l.s.filter(x => x[1] < 480); });
+  if (ui.state === 'no-signal') { data[3].s.pop(); data[2].off = true; data[2].s.push([410, 480, 'n', 'No signal']); }
+  draw();
+}
+set(); document.addEventListener('ui:state', set);
+</script>
+</body>
+</html>

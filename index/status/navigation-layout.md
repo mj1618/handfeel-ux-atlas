@@ -196,7 +196,7 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | Open in its own window `pop-out-window` | component | 30 | built | `windows-and-panels` | 1 of 5 | Takes a part of the page to a new window or second screen |
 | Scroll hint `scroll-cue` | element | 30 | built | `scroll-areas` | 1 of 4 | Says there is more below or beside |
 | Dialog from a dialog `stacked-dialogs` | component | 30 | reviewed | `drawers` | 1 of 4 | Opens a second question or picker without losing the first |
-| System bar with clock and signs `system-panel` | section | 30 | mapped |  | 0 of 2 | Clock, battery, net and quiet programs along a screen edge |
+| System bar with clock and signs `system-panel` | section | 30 | built | `web-desktops` | 1 of 2 | Clock, battery, net and quiet programs along a screen edge |
 | Leave this site quickly `quick-exit` | component | 29 | reviewed | `app-shells` | 1 of 6 | Get people in danger off a page at once |
 | Column browser `column-browser` | component | 28 | reviewed | `file-managers` | 1 of 4 | Each choice opens the next column, so the whole path stays in view |
 | Dockable panels `dockable-panels` | layout | 28 | built | `windows-and-panels` | 1 of 9 | Panels people move, stack, float and dock round their work |
@@ -216,8 +216,8 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | Pop-up of a menu bar or tray app `menu-app` | screen | 26 | mapped |  | 0 of 3 | A small window from an icon by the clock for one quick job |
 | Two apps at once `multitasking` | layout | 26 | reviewed | `offscreen-app-canvas` | 0 of 4 | Two apps share a screen, or one floats over the other |
 | New tab page `new-tab-page` | page | 26 | built | `app-home-pages` | 1 of 4 | Start page with search and the sites used most |
-| Power menu `power-menu` | component | 26 | mapped |  | 0 of 3 | Lock, sleep, restart and shut down |
-| Start menu `start-menu` | screen | 26 | mapped |  | 0 of 3 | Opens apps, search and power on a computer |
+| Power menu `power-menu` | component | 26 | built | `web-desktops` | 1 of 3 | Lock, sleep, restart and shut down |
+| Start menu `start-menu` | screen | 26 | built | `web-desktops` | 1 of 3 | Opens apps, search and power on a computer |
 | Symbol search `symbol-search` | component | 26 | built | `stock-tickers` | 1 of 2 | Finds a share or coin by name or code, with its market |
 | System navigation bar `system-nav-bar` | element | 26 | mapped |  | 0 of 2 | Back, home and recent apps on a phone |
 | Website in its own window `web-app-window` | screen | 26 | built | `standalone-web-apps` | 4 of 6 | A site opened as an app, without the browser's bars |
@@ -225,7 +225,7 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | Key tips `key-tips` | component | 25 | reviewed | `popovers-tooltips` | 1 of 3 | Shows a letter on every control so it can be pressed by key |
 | Preview of what was just copied `clipboard-chip` | component | 24 | mapped |  | 0 of 0 | Shows the copied text or picture to edit or send |
 | Customise the toolbar `customise-toolbar` | component | 24 | built | `toolbars` | 1 of 4 | Choose and order the buttons you want in view |
-| Desktop surface `desktop` | screen | 24 | mapped |  | 0 of 3 | Files and widgets behind the windows |
+| Desktop surface `desktop` | screen | 24 | built | `web-desktops` | 1 of 3 | Files and widgets behind the windows |
 | Second screen chooser `display-chooser` | component | 24 | mapped |  | 0 of 3 | Mirror, extend or use one screen only |
 | Event app home `event-guide-home` | screen | 24 | built | `trade-fair-guides` | 3 of 3 | What is on now, what comes next, map and news |
 | Button that grows into its content `morphing-button` (for show) | component | 24 | mapped |  | 0 of 3 | A button opens in place into the form or menu it holds |
@@ -235,8 +235,8 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | Tab groups `tab-groups` | component | 24 | built | `browser-tabs` | 3 of 4 | Gathers open tabs under a name and colour |
 | Overview of open tabs `tab-overview` | screen | 24 | built | `browser-tabs` | 2 of 3 | All open tabs as small pictures to pick or close |
 | Window snapping `window-snapping` | component | 24 | reviewed | `scrolling-tile-strip` | 0 of 4 | Fills half or a part of the screen with a window |
-| Window switcher `window-switcher` | component | 24 | mapped |  | 0 of 3 | Moves between open windows and apps |
-| App dock `app-dock` | component | 22 | mapped |  | 0 of 4 | A row of app or tool icons at the bottom or side |
+| Window switcher `window-switcher` | component | 24 | built | `web-desktops` | 3 of 3 | Moves between open windows and apps |
+| App dock `app-dock` | component | 22 | built | `web-desktops` | 2 of 4 | A row of app or tool icons at the bottom or side |
 | Window title bar with own content `app-title-bar` | section | 22 | mapped |  | 0 of 4 | Puts tabs, search or tools in the top strip of a desktop window |
 | Jump menu `jump-menu` | component | 22 | mapped |  | 0 of 3 | A small list that goes straight to a page when you choose |
 | Mini apps inside an app `mini-apps` | screen | 22 | mapped |  | 0 of 3 | Small apps from others that open inside a larger one |

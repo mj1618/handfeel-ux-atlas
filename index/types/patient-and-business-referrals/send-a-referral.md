@@ -81,3 +81,4 @@ One column. What happens next comes after the button.
 
 - [Patient referral tracker](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-and-business-referrals/patient-referral-tracker.md): A row per patient, a date for each step, and the stuck ones on top.
 - [Enquiry and quote request forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms.md): Tell a business what you want, once, and know what happens next and when.
+- Alternative to [Deal registration form](https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-portals/deal-registration-form.md) in Partner portals: Type the customer first and see at once whether they are free. Only then the rest of the form.

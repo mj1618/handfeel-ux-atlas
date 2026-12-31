@@ -93,3 +93,4 @@ Drag with one finger to select. The page still scrolls up and down over the wave
 - [Trim handles](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-editing/trim-handles.md): Pull the two ends inwards and keep the middle, or remove the middle.
 - Alternative to [Split into parts](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-editing/split-into-parts.md): The recording is split at its pauses. Name each part, untick what you do not need, save files.
 - Alternative to [Fade handles and volume line](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-editing/fade-handles.md): Drag the corner squares to fade in and out. Pull the line down to make a part quieter.
+- Alternative to [Arrangement view with tracks](https://mj1618.github.io/handfeel-ux-atlas/index/types/beat-and-song-makers/arrangement-view.md) in Beat and song makers: The whole song on a line of bars. Move, stretch, copy and split parts on their tracks.

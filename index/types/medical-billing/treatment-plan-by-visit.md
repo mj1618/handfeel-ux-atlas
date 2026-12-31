@@ -83,3 +83,4 @@ Fee and insurer go below the treatment, your part stays at the right. What you p
 - [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md): Price a job for a customer, and let them ask, choose, accept and sign.
 - [Patient statement](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing/patient-statement.md): What you owe on top, then charge, discount, insurer and copay as steps down to it.
 - [Approve a whole plan](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/yes-to-the-whole-plan.md) in Approvals: A list of steps gets one yes. Untick what you do not want; final steps are marked.
+- Alternative to [Anatomical tooth chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinical-exams/anatomical-tooth-chart.md) in Physical exam forms and tooth charts: Teeth drawn with their roots. Press a tooth, then choose filling, crown, root canal or implant.

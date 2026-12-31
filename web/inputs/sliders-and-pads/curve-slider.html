@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slider on a curve</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 880px; margin: 0 auto; padding: 40px 24px; display: grid; gap: 24px; } .stage > * { min-width: 0; }
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px 32px; } .top h1 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); }
+  .big { display: block; font-size: 40px; line-height: 48px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .facts { display: flex; gap: 32px; margin: 0; } .facts dt { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .facts dd { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; min-width: 84px; }
+  .curve { position: relative; height: 300px; margin: 28px 16px 0; touch-action: pan-y; cursor: ew-resize; user-select: none; -webkit-user-select: none; } .curve svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; } .curve path { vector-effect: non-scaling-stroke; }
+  .stem { position: absolute; bottom: 0; width: 1px; background: var(--line-field); } .dot { position: absolute; width: 32px; height: 32px; margin: -16px; border-radius: 50%; background: var(--primary); border: 4px solid var(--surface); box-shadow: 0 0 0 1.5px var(--primary); } .curve.is-held .dot { width: 40px; height: 40px; margin: -20px; } .curve:has(input:focus-visible) .dot { outline: 3px solid var(--accent); outline-offset: 4px; }
+  .mark { position: absolute; width: 10px; height: 10px; margin: -5px; border-radius: 50%; background: var(--surface); border: 2px solid var(--text); } .best { position: absolute; translate: -50% -100%; margin-top: -14px; white-space: nowrap; }
+  .ends { display: flex; justify-content: space-between; margin: 4px 16px 0; font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .note { margin: 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  @media (max-width: 640px) { .stage { padding: 20px 16px 32px; gap: 16px; } .curve { height: 210px; margin-top: 52px; } .facts { gap: 24px; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <div class="top"><div><h1 id="lab">Price of the everyday tote bag</h1><output class="big" id="price"></output></div><dl class="facts"><div><dt>Profit a month</dt><dd id="profit"></dd></div><div><dt>Bags sold</dt><dd id="sold"></dd></div></dl></div>
+  <div><div class="curve" id="curve"><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="cut"><rect id="cutr" y="-10" height="120" width="0"/></clipPath></defs><path id="area" style="fill:var(--wash-accent)" clip-path="url(#cut)"/><path d="M0 100H1000" style="stroke:var(--line);stroke-width:1"/><path id="line" style="fill:none;stroke:var(--line-field);stroke-width:3"/><path id="done" style="fill:none;stroke:var(--primary);stroke-width:4" clip-path="url(#cut)"/></svg>
+    <span class="stem" id="stem"></span><span class="mark" id="mark"></span><button class="ui-btn ui-btn--sm best" id="best"></button><span class="dot" id="dot"></span><input class="ui-sr" type="range" id="in" aria-labelledby="lab"></div>
+    <div class="ends"><span id="lo"></span><span id="hi"></span></div></div>
+  <p class="note" id="note"></p>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), S = ui.state, none = S === 'no-figures-yet', curve = $('curve'), input = $('in'), COST = 9, MIN = 9, MAX = 70, sold = (p) => Math.round(1150 * Math.exp(-p / 19)), profit = (p) => (p - COST) * sold(p);
+  let BEST = MIN; for (let p = MIN; p <= MAX; p++) if (profit(p) > profit(BEST)) BEST = p; const TOP = profit(BEST);
+  let v = S === 'best-price' ? BEST : S === 'highest-price' ? MAX : 19; const X = (p) => (p - MIN) / (MAX - MIN), Y = (p) => none ? 50 : 100 - 100 * profit(p) / TOP;
+  const pts = []; for (let p = MIN; p <= MAX; p += .5) pts.push(`${(X(p) * 1000).toFixed(1)} ${(none ? 50 : 100 - 100 * (p - COST) * 1150 * Math.exp(-p / 19) / TOP).toFixed(2)}`); const d = `M${pts.join('L')}`;
+  $('line').setAttribute('d', d); $('done').setAttribute('d', d); $('area').setAttribute('d', none ? '' : `${d}L1000 100L0 100z`); if (none) $('line').style.strokeDasharray = '6 6';
+  input.min = MIN; input.max = MAX; $('lo').textContent = `$${MIN}, what it costs you`; $('hi').textContent = `$${MAX}`;
+  $('best').textContent = `Most profit: $${BEST}`; for (const id of ['best', 'mark']) { $(id).style.left = `${X(BEST) * 100}%`; $(id).style.top = '0%'; $(id).hidden = none; }
+  $('note').textContent = none ? 'The curve appears after 30 days of sales. Until then, the slider only sets the price.' : 'An estimate from sales in the last 90 days at four different prices.';
+  function put(n) { v = Math.min(MAX, Math.max(MIN, Math.round(n))); input.value = v; const x = `${X(v) * 100}%`, y = `${Y(v)}%`; $('dot').style.left = $('stem').style.left = x; $('dot').style.top = $('stem').style.top = y; $('cutr').setAttribute('width', X(v) * 1000);
+    $('price').textContent = `$${v}`; $('profit').textContent = none ? 'Not known' : `$${profit(v).toLocaleString('en-AU')}`; $('sold').textContent = none ? 'Not known' : `about ${sold(v)}`; input.setAttribute('aria-valuetext', none ? `$${v}` : `$${v}, profit about $${profit(v).toLocaleString('en-AU')} a month${v === BEST ? ', the most' : ''}`); $('best').style.visibility = v === BEST ? 'hidden' : ''; }
+  curve.addEventListener('pointerdown', (e) => {
+    if (e.button || e.target.closest('button')) return; e.preventDefault(); input.focus({ preventScroll: true, focusVisible: false }); curve.setPointerCapture(e.pointerId); curve.classList.add('is-held'); const r = curve.getBoundingClientRect(), from = v, px = r.left + X(v) * r.width, o = Math.abs(e.clientX - px) < 24 ? px - e.clientX : 0, ac = new AbortController(), on = { signal: ac.signal };
+    const move = (m) => put(MIN + (m.clientX + o - r.left) / r.width * (MAX - MIN)), end = () => { ac.abort(); curve.classList.remove('is-held'); }, back = () => { end(); put(from); }; move(e);
+    curve.addEventListener('pointermove', move, on); curve.addEventListener('pointerup', end, on); curve.addEventListener('pointercancel', back, on); addEventListener('keydown', (k) => { if (k.key === 'Escape') back(); }, on);
+  });
+  input.addEventListener('input', () => put(+input.value)); input.addEventListener('keydown', (e) => { const s = { PageUp: 10, PageDown: -10 }[e.key] || (e.shiftKey && { ArrowUp: 5, ArrowRight: 5, ArrowDown: -5, ArrowLeft: -5 }[e.key]); if (s) { e.preventDefault(); put(v + s); } });
+  $('best').addEventListener('click', () => { put(BEST); input.focus({ focusVisible: false }); }); put(v);
+});
+</script>
+</body>
+</html>

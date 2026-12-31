@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One quote per plan</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.app, .wall, .done { max-width: 1040px; margin-inline: auto; padding: var(--sp-6) var(--sp-8) var(--sp-10); }
+.app h1, .wall h1, .done h1 { font-size: var(--fs-24); line-height: 1.25; font-weight: var(--fw-strong); margin: 0; text-wrap: balance; }
+.app-top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); margin-bottom: var(--sp-5); }
+.inv { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.inv li { display: grid; grid-template-columns: minmax(0, 1fr) 90px 110px 90px; align-items: center; gap: var(--sp-4); padding: var(--sp-3) 0; min-height: 60px; border-bottom: 1px solid var(--line); }
+.inv .ui-num { text-align: right; }
+.inv .act { justify-self: end; }
+.wall-x { display: flex; justify-content: flex-end; margin-bottom: var(--sp-2); }
+.done { max-width: 460px; text-align: center; padding-top: 14vh; display: grid; gap: var(--sp-3); justify-items: center; }
+.done .tick { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in oklab, var(--good) 14%, var(--surface)); color: var(--good); }
+.done .ui-btn { margin-top: var(--sp-3); }
+.fine { font-size: var(--fs-13); color: var(--text-muted); margin: 0; }
+.not-now { text-align: center; margin-top: var(--sp-2); }
+@media (max-width: 640px) {
+  .app, .wall, .done { padding: var(--sp-4) var(--sp-4) var(--sp-8); }
+  .app h1, .wall h1, .done h1 { font-size: 22px; }
+  .inv li { grid-template-columns: minmax(0, 1fr) auto; row-gap: var(--sp-1); }
+  .inv .st { grid-row: 2; } .inv .act { grid-row: 2; }
+}
+
+.who { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; margin: var(--sp-4) 0 var(--sp-6); }
+.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4); }
+.plan { display: grid; grid-template-rows: auto 1fr; border: 1px solid var(--line-press); border-radius: var(--r-lg); cursor: pointer; background: var(--surface); }
+.plan:hover { background: var(--wash-1); }
+.plan:has(:checked) { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+.plan:has(:focus-visible) { outline: 2px solid var(--primary); outline-offset: 3px; }
+.plan .p { padding: var(--sp-4) var(--sp-5); display: grid; gap: var(--sp-1); }
+.plan .n { display: flex; gap: var(--sp-2); align-items: center; font-weight: var(--fw-strong); }
+.plan .c { font-size: var(--fs-24); font-weight: var(--fw-strong); } .plan .c small { font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); }
+.plan .say { padding: var(--sp-4) var(--sp-5) var(--sp-5); border-top: 1px solid var(--line); display: grid; gap: var(--sp-3); align-content: start; }
+.plan .say p { margin: 0; font-size: var(--fs-16); line-height: 1.5; text-wrap: pretty; }
+.go { max-width: 400px; margin: var(--sp-6) auto 0; display: grid; gap: var(--sp-2); text-align: center; }
+@media (max-width: 860px) { .plans { grid-template-columns: 1fr; gap: var(--sp-3); } .plan .p { grid-template-columns: 1fr auto; } .plan .p .d { grid-column: 1 / -1; } .plan .say { padding-block: var(--sp-3) var(--sp-4); } .plan .say p { font-size: var(--fs-14); }
+  html { --bar-bottom: 72px; } .go #go { position: sticky; bottom: var(--sp-3); z-index: 2; box-shadow: 0 0 0 var(--sp-3) var(--surface); } .go { display: contents; } .go .fine { margin: var(--sp-4) 0 0; text-align: center; } .plans { margin-bottom: var(--sp-5); } }
+
+</style>
+</head>
+<body>
+<main class="app" id="app" hidden>
+  <div class="app-top"><h1>Invoices</h1><span class="ui-small ui-muted" id="used">5 of 5 free invoices sent in December</span></div>
+  <ul class="inv" id="inv"></ul>
+</main>
+<main class="wall" id="wall"><div class="wall-x"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-leave aria-label="Not now, close"><i data-ui-icon="x"></i></button></div>
+  <h1>Which plan do businesses like yours use?</h1>
+  <div class="who"><span id="kind-l">Quotes from</span><span class="ui-segment" role="group" aria-labelledby="kind-l" id="kind"><button aria-pressed="true" data-value="trade">Trades</button><button aria-pressed="false" data-value="shop">Shops</button><button aria-pressed="false" data-value="office">Offices</button></span></div>
+  <div class="plans" role="radiogroup" aria-label="Plan" id="plans">
+    <label class="plan"><span class="p"><span class="n"><input class="ui-radio" type="radio" name="plan" value="lite">Lite</span><span class="c ui-num">$9 <small>a month</small></span><span class="d ui-small ui-muted">20 invoices a month</span></span><span class="say"></span></label>
+    <label class="plan"><span class="p"><span class="n"><input class="ui-radio" type="radio" name="plan" value="pro" checked>Pro</span><span class="c ui-num">$19 <small>a month</small></span><span class="d ui-small ui-muted">No limit, with late-payment reminders</span></span><span class="say"></span></label>
+    <label class="plan"><span class="p"><span class="n"><input class="ui-radio" type="radio" name="plan" value="team">Team</span><span class="c ui-num">$39 <small>a month</small></span><span class="d ui-small ui-muted">Pro for up to 5 people</span></span><span class="say"></span></label>
+  </div>
+  <div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="go"></button><p class="fine" id="fine"></p><p class="not-now"><button class="ui-btn ui-btn--link" data-leave>Not now, keep it as a draft</button></p></div>
+</main>
+<main class="done" id="done" hidden>
+  <span class="tick"><i data-ui-icon="check"></i></span>
+  <h1 tabindex="-1" id="done-h">INV-0046 is sent</h1>
+  <p class="ui-muted" id="done-p" style="margin:0"></p>
+  <button class="ui-btn ui-btn--lg" id="done-b">Back to invoices</button>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const day = (n, y) => ui.date.text(ui.date.addDays(y ? ui.date.addMonths(ui.date.today(), y) : ui.date.today(), n || 0));
+const usd = n => ui.money(n);
+let sent = false;
+const INV = [['INV-0046', 'Harbour Bakery', 1240], ['INV-0045', 'Bellbird Primary School', 4290], ['INV-0044', 'Okafor and Daughters', 685.5], ['INV-0043', 'Pell Rowe Architects', 2150], ['INV-0042', 'Marlow Street Physiotherapy and Sports Rehabilitation', 940], ['INV-0041', 'Harbour Bakery', 1180]];
+function drawApp() {
+  $('inv').innerHTML = INV.map(([no, who, sum], i) => `<li><span class="ui-two"><span>${who}</span><small>${no}</small></span>
+    <span class="st"><span class="ui-status ${i || sent ? 'ui-status--done' : ''}">${i || sent ? 'Sent' : 'Draft'}</span></span><span class="ui-num">${usd(sum)}</span>
+    <span class="act">${!i && !sent ? '<button class="ui-btn ui-btn--primary" id="again">Send</button>' : ''}</span></li>`).join('');
+  $('used').textContent = sent ? 'Pro: no limit on invoices' : '5 of 5 free invoices sent in December';
+  if ($('again')) $('again').onclick = () => openWall();
+}
+function only(id) { for (const v of ['app', 'wall', 'done']) if ($(v)) $(v).hidden = v !== id; scrollTo(0, 0); }
+function finish(line) {
+  sent = true; drawApp(); $('done-p').textContent = line; only('done'); ui.settle($('done')); $('done-h').focus();
+}
+function pay(btn, line, then) {
+  if (btn.getAttribute('aria-busy') === 'true') return;
+  btn.setAttribute('aria-busy', 'true');
+  setTimeout(() => { btn.removeAttribute('aria-busy'); then ? then() : finish(line); }, 900);
+}
+$('done-b').onclick = () => { only('app'); $('app').querySelector('h1').tabIndex = -1; $('app').querySelector('h1').focus(); };
+function openWall() { only('wall'); $('wall').querySelector('h1').tabIndex = -1; $('wall').querySelector('h1').focus(); }
+function leave() { drawApp(); only('app'); ui.toast('INV-0046 is still a draft'); $('again').focus(); }
+document.querySelectorAll('[data-leave]').forEach(b => b.onclick = leave);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('wall').hidden && !document.querySelector('.ui-menu:popover-open, .ui-popover:popover-open, dialog[open]')) leave(); });
+const COST = { lite: 9, pro: 19, team: 39 }, NAME = { lite: 'Lite', pro: 'Pro', team: 'Team' };
+const Q = {
+  trade: { lite: ['Two or three jobs a week. Lite covers all of them.', 'Ben Halloran', 'Painter, works alone', 1], pro: ['Reminders got my late payers down from nine to two.', 'Mia Tran', 'Electrician, 30 invoices a month', 2], team: ['The crew writes the invoice on site. I check it before it goes.', 'Dean Petrakis', 'Plumbing, 4 people', 4] },
+  shop: { lite: ['I only invoice the cafés that buy from me. Twenty is plenty.', 'Ruth Adeyemi', 'Flower shop, 12 invoices a month', 3], pro: ['Customers pay by card from the invoice, most of them the same day.', 'Joel Abara', 'Bike repair shop, 60 invoices a month', 5], team: ['Both shops see the same customers now. No more double invoices.', 'Priya Raghunathan', 'Homewares, 2 shops and 5 people', 6] },
+  office: { lite: null, pro: ['Month-end takes one morning. It used to take two days.', 'Sofia Lindqvist', 'Bookkeeper, 80 invoices a month', 2], team: ['Everybody bills their own hours, and I see one total.', 'Marcus Pell', 'Architects, 5 people', 1] } };
+let kind = 'trade';
+const plan = () => $('plans').querySelector(':checked').value;
+function quotes() {
+  $('plans').querySelectorAll('.plan').forEach(el => {
+    const q = Q[kind][el.querySelector('input').value];
+    el.querySelector('.say').innerHTML = q ? `<p>“${q[0]}”</p><span class="ui-person"><span class="ui-avatar ui-avatar--${q[3]}" aria-hidden="true">${q[1].split(' ').map(s => s[0]).join('')}</span><span class="ui-two ui-two--wrap"><span>${q[1]}</span><small>${q[2]}</small></span></span>`
+      : '<span class="ui-muted ui-small">No office on this plan has written to us yet.</span>';
+  });
+}
+function draw() { const p = plan(); $('go').textContent = `Pay $${COST[p]} and send INV-0046`; $('fine').textContent = `${NAME[p]}, with Visa ending 4242. Renews ${day(0, 1)}, until you cancel. GST included.`; }
+$('kind').addEventListener('ui:change', e => { kind = e.detail.value; quotes(); });
+$('plans').addEventListener('change', draw);
+$('go').onclick = () => pay($('go'), `You are on ${NAME[plan()]}. ${usd(COST[plan()])} was paid with Visa ending 4242.`);
+document.addEventListener('ui:state', () => { kind = ui.state === 'no-quote' ? 'office' : 'trade'; $('kind').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === kind)); quotes(); draw(); });
+drawApp();
+</script>
+</body>
+</html>

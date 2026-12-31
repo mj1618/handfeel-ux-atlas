@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two-field unit converter</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 1120px; margin: 0 auto; padding: 40px 32px; }
+  .cap { margin: 0 0 16px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  @media (max-width: 640px) { .stage { padding: 24px 16px; } }
+
+  .kinds { margin-bottom: 24px; }
+  .conv { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 12px; align-items: center; }
+  .side { min-width: 0; border: 1px solid var(--line-field); border-radius: var(--r-lg); background: var(--surface); }
+  .side:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 1px; } .side:has([aria-invalid]) { border-color: var(--bad); }
+  .side .ui-input { border: 0; background: none; outline: 0; box-shadow: none; font-variant-numeric: tabular-nums; padding: 0 16px; width: 100%; }
+  .side .ui-input, .side .ui-input:focus { outline: none; box-shadow: none; }
+  .big .side .ui-input { height: 96px; font-size: 40px; font-weight: var(--fw-strong); }
+  .small .side .ui-input { height: 56px; font-size: var(--fs-24); }
+  .side .ui-select { display: block; } .side .ui-select select, .side .fixed { display: block; width: 100%; height: 44px; padding: 0 32px 0 16px; border: 0; border-top: 1px solid var(--line); border-radius: 0 0 var(--r-lg) var(--r-lg); background: var(--surface-2); color: var(--text); font: inherit; font-size: var(--fs-14); line-height: 44px; text-overflow: ellipsis; }
+  .side .fixed { height: 32px; line-height: 32px; color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; overflow: hidden; }
+  .side .ui-select select { cursor: pointer; } .side .ui-select select:hover { background: var(--wash-2); } .side select:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .eq { color: var(--text-muted); font-size: var(--fs-20); }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 16px; min-height: 40px; margin-top: 12px; } .foot p { margin: 0; }
+  .more { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 40px; } .more > section { min-width: 0; }
+  @media (max-width: 860px) { .more { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+  @media (max-width: 640px) {
+    .big .conv { grid-template-columns: minmax(0, 1fr); gap: 0; } .big .side .ui-input { height: 76px; font-size: 32px; }
+    .big .swap { justify-self: end; margin: 8px 12px 8px 0; } .big .swap svg { transform: rotate(90deg); } .big .foot .ui-btn { min-height: 44px; }
+  }
+</style>
+</head>
+<body>
+<main class="stage">
+  <div class="ui-tabs kinds" role="tablist" aria-label="What to convert" id="kinds"></div>
+  <section class="big" id="main"></section>
+  <div class="more">
+    <section class="small"><h2 class="cap">Always the same two units</h2><div id="a"></div></section>
+    <section class="small"><h2 class="cap">Fractions work</h2><div id="b"></div></section>
+    <section class="small"><h2 class="cap">Not a number</h2><div id="c"></div></section>
+  </div>
+</main>
+<script>
+  /** Reads 1,250 and 1.5 and 1,5 and 1/2 and 1 1/2 and 1½. Empty is null, anything else NaN. */
+  const VULGAR = { '¼': '1/4', '½': '1/2', '¾': '3/4', '⅓': '1/3', '⅔': '2/3', '⅛': '1/8', '⅜': '3/8', '⅝': '5/8', '⅞': '7/8' };
+  function read(text) {
+    let s = text.trim().replace(/[¼½¾⅓⅔⅛⅜⅝⅞]/g, (c) => ` ${VULGAR[c]}`).trim().replace(/−/g, '-'); if (!s) return null;
+    const f = s.match(/^(?:(\d+)\s+)?(\d+)\s*\/\s*(\d+)$/); if (f) return +f[3] ? +(f[1] || 0) + f[2] / f[3] : NaN;
+    if (/^-?\d{1,3}([, ]\d{3})+(\.\d+)?$/.test(s)) s = s.replace(/[, ]/g, ''); else s = s.replace(/^(-?\d*),(\d+)$/, '$1.$2');
+    return /^-?(\d+\.?\d*|\.\d+)$/.test(s) ? +s : NaN;
+  }
+
+  const KINDS = {
+    length: { name: 'Length', units: { mm: ['millimetres', .001], cm: ['centimetres', .01], m: ['metres', 1], km: ['kilometres', 1000], in: ['inches', .0254], ft: ['feet', .3048], yd: ['yards', .9144], mi: ['miles', 1609.344] } },
+    weight: { name: 'Weight', units: { g: ['grams', .001], kg: ['kilograms', 1], t: ['tonnes', 1000], oz: ['ounces', .028349523125], lb: ['pounds', .45359237], st: ['stone', 6.35029318] } },
+    volume: { name: 'Volume', units: { ml: ['millilitres', .001], L: ['litres', 1], 'm³': ['cubic metres', 1000], 'fl oz': ['US fluid ounces', .0295735295625], 'US gal': ['US gallons', 3.785411784], 'UK gal': ['UK gallons', 4.54609], 'ft³': ['cubic feet', 28.316846592] } },
+    area: { name: 'Area', units: { 'cm²': ['square centimetres', .0001], 'm²': ['square metres', 1], ha: ['hectares', 10000], 'ft²': ['square feet', .09290304], ac: ['acres', 4046.8564224] } },
+    temperature: { name: 'Temperature', units: { '°C': ['Celsius', 1, 0], '°F': ['Fahrenheit', 5 / 9, -32], K: ['Kelvin', 1, -273.15] } },
+  };
+  const convert = (kind, n, from, to) => { const [, a, x = 0] = KINDS[kind].units[from], [, b, y = 0] = KINDS[kind].units[to]; return from === to ? n : (n + x) * a / b - y; };
+  /** Six figures at most: enough for every day, and no 0.30000000000000004. */
+  const write = (n) => { const r = Number(n.toPrecision(6)); if (Math.abs(r) < 1e-9) return '0'; return r.toLocaleString('en-AU', { maximumFractionDigits: Math.abs(r) < 1 ? 9 : 4 }).replace('-', '−'); };
+
+  const FLOOR = { '°C': -273.15, '°F': -459.67, K: 0 };
+  /** Two boxes for the same amount. The one typed in last leads, the other follows at every key. */
+  function converter(host, { kind, from, to, value, fixed }) {
+    let lead = 0; const id = host.id, set = [from, to], units = KINDS[kind].units;
+    const side = (i) => `<div class="side"><input class="ui-input" id="${id}${i}" inputmode="${kind === 'temperature' ? 'text' : 'decimal'}" autocomplete="off" aria-describedby="${id}m">${fixed ? `<span class="fixed">${units[set[i]][0]}</span>` : `<span class="ui-select"><select aria-label="${i ? 'To' : 'From'} unit">${Object.entries(units).map(([k, u]) => `<option value="${k}">${u[0]} (${k})</option>`).join('')}</select></span>`}</div>`;
+    host.innerHTML = `<div role="group" aria-label="${KINDS[kind].name}"><div class="conv">${side(0)}${fixed ? '<span class="eq" aria-hidden="true">=</span>' : `<button class="ui-btn ui-btn--icon ui-btn--lg swap" type="button" aria-label="Swap the units"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h12m-3-3 3 3-3 3M16 13H4m3-3-3 3 3 3"/></svg></button>`}${side(1)}</div><div class="foot"><p id="${id}m" class="ui-small ui-muted"></p>${fixed ? '' : '<button class="ui-btn" type="button" data-copy>Copy result</button>'}</div></div>`;
+    const ins = [...host.querySelectorAll('input')], menus = [...host.querySelectorAll('select')], msg = host.querySelector('.foot p'), copy = host.querySelector('[data-copy]');
+    const names = () => ins.forEach((el, i) => el.setAttribute('aria-label', `Amount in ${units[set[i]][0]}`));
+    function tell(bad, words) { msg.className = bad ? 'ui-error' : 'ui-small ui-muted'; msg.textContent = words; ins.forEach((el, i) => (bad && i === lead ? el.setAttribute('aria-invalid', 'true') : el.removeAttribute('aria-invalid'))); if (copy) copy.disabled = bad || !ins[lead].value.trim(); }
+    function work(leaving) {
+      const other = 1 - lead, n = read(ins[lead].value), [u, v] = [set[lead], set[other]];
+      const rule = `1 ${set[0]} = ${write(convert(kind, 1, set[0], set[1]))} ${set[1]}`;
+      if (n === null) { ins[other].value = ''; return tell(false, rule); }
+      if (Number.isNaN(n)) { ins[other].value = ''; if (leaving) tell(true, 'Type a number, such as 12.5 or 5 1/2'); return; }
+      const low = kind === 'temperature' ? FLOOR[u] : 0;
+      if (n < low) { ins[other].value = ''; if (leaving) tell(true, low ? `It cannot get colder than ${write(low)} ${u}` : `${KINDS[kind].name} cannot be less than 0`); return; }
+      ins[other].value = write(convert(kind, n, u, v)); tell(false, kind === 'temperature' ? `${write(n)} ${u} is ${ins[other].value} ${v}` : rule);
+    }
+    ins.forEach((el, i) => {
+      el.addEventListener('input', () => { lead = i; if (msg.className === 'ui-error') tell(false, ''); work(false); });
+      el.addEventListener('change', () => work(true)); el.addEventListener('focus', () => el.select());
+      el.addEventListener('keydown', (e) => { if (e.key === 'Enter') { work(true); el.select(); } });
+    });
+    menus.forEach((m, i) => { m.value = set[i]; m.addEventListener('change', () => {
+      if (m.value === set[1 - i]) { set[1 - i] = set[i]; menus[1 - i].value = set[i]; } /* the same unit twice: they change places */
+      set[i] = m.value; names(); work(true); }); });
+    host.querySelector('.swap')?.addEventListener('click', () => { const typed = ins[lead].value; set.reverse(); menus.forEach((m, i) => { m.value = set[i]; }); lead = 0; ins[0].value = typed; names(); work(true); ui.say(`Now from ${units[set[0]][0]} to ${units[set[1]][0]}`); });
+    copy?.addEventListener('click', async () => { const t = `${ins[1 - lead].value} ${set[1 - lead]}`; try { await navigator.clipboard.writeText(t); } catch { /* a demo in a frame may not copy */ } ui.toast(`Copied ${t}`); });
+    names(); ins[0].value = value; work(true);
+  }
+
+  const START = { length: ['ft', 'm', '12'], weight: ['lb', 'kg', '150'], volume: ['L', 'US gal', '20'], area: ['m²', 'ft²', '85'], temperature: ['°F', '°C', '72'] };
+  const el = (x) => document.getElementById(x), S = ui.state;
+  const kinds = el('kinds'), begin = S === 'temperature' ? 'temperature' : 'weight';
+  kinds.innerHTML = Object.entries(KINDS).map(([k, v]) => `<button class="ui-tab" role="tab" aria-controls="main" data-value="${k}" aria-selected="${k === begin}">${v.name}</button>`).join('');
+  const show = (k, value) => converter(el('main'), { kind: k, from: START[k][0], to: START[k][1], value: value ?? START[k][2] });
+  kinds.addEventListener('ui:change', (e) => show(e.detail.value));
+  show(begin, S === 'empty' ? '' : S === 'not-a-number' ? '12 or so' : undefined);
+  converter(el('a'), { kind: 'temperature', from: '°C', to: '°F', value: '21', fixed: true });
+  converter(el('b'), { kind: 'length', from: 'in', to: 'mm', value: '5 1/2', fixed: true });
+  converter(el('c'), { kind: 'length', from: 'km', to: 'mi', value: 'ten', fixed: true });
+</script>
+</body>
+</html>

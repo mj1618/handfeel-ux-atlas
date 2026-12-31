@@ -77,3 +77,4 @@ The box comes up from the bottom. The marks stay the same.
 - [Locked feature with upgrade](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits/locked-but-visible.md) in Usage and limits: A paid feature stays in its place and shows part of your own data, with a trial or a request.
 - [Blurred preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/locked-features/blurred-preview.md): Two real rows of your own data are shown, the rest is blurred behind an offer.
 - [Pricing cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/three-cards.md) in Pricing and plan pickers: Two to four plans side by side, each with price, limits and a button.
+- Alternative to [Upgrade dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/paywalls/upgrade-dialog.md) in Paywalls: A small dialog over the work: what you get, yearly or monthly, one button that pays.

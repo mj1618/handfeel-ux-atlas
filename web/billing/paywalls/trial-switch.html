@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free trial switch</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.app, .wall, .done { max-width: 1040px; margin-inline: auto; padding: var(--sp-6) var(--sp-8) var(--sp-10); }
+.app h1, .wall h1, .done h1 { font-size: var(--fs-24); line-height: 1.25; font-weight: var(--fw-strong); margin: 0; text-wrap: balance; }
+.app-top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); margin-bottom: var(--sp-5); }
+.inv { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.inv li { display: grid; grid-template-columns: minmax(0, 1fr) 90px 110px 90px; align-items: center; gap: var(--sp-4); padding: var(--sp-3) 0; min-height: 60px; border-bottom: 1px solid var(--line); }
+.inv .ui-num { text-align: right; }
+.inv .act { justify-self: end; }
+.wall-x { display: flex; justify-content: flex-end; margin-bottom: var(--sp-2); }
+.done { max-width: 460px; text-align: center; padding-top: 14vh; display: grid; gap: var(--sp-3); justify-items: center; }
+.done .tick { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in oklab, var(--good) 14%, var(--surface)); color: var(--good); }
+.done .ui-btn { margin-top: var(--sp-3); }
+.fine { font-size: var(--fs-13); color: var(--text-muted); margin: 0; }
+.not-now { text-align: center; margin-top: var(--sp-2); }
+@media (max-width: 640px) {
+  .app, .wall, .done { padding: var(--sp-4) var(--sp-4) var(--sp-8); }
+  .app h1, .wall h1, .done h1 { font-size: 22px; }
+  .inv li { grid-template-columns: minmax(0, 1fr) auto; row-gap: var(--sp-1); }
+  .inv .st { grid-row: 2; } .inv .act { grid-row: 2; }
+}
+
+.wall { max-width: 480px; }
+.lenrow { margin: var(--sp-5) 0 var(--sp-4); }
+.len b { margin-left: auto; font-size: var(--fs-16); } .len .ui-choice { align-items: center; }
+.trial { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); padding: var(--sp-4); border-radius: var(--r-lg); background: var(--wash-accent); cursor: pointer; min-height: 64px; }
+.trial b { font-size: var(--fs-16); }
+.when { margin: var(--sp-5) 0; display: grid; gap: var(--sp-3); }
+.when div { display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp-4); }
+.when dt { min-width: 0; } .when dd { margin: 0; font-weight: var(--fw-strong); font-size: var(--fs-16); }
+.when .now dt { font-size: var(--fs-16); font-weight: var(--fw-strong); } .when .now dd { font-size: var(--fs-32); line-height: 1.1; }
+.when .later { color: var(--text); }
+.roll { display: inline-block; animation: roll var(--dur-2) var(--ease-out); }
+@keyframes roll { from { transform: translateY(8px); opacity: 0; } }
+
+</style>
+</head>
+<body>
+<main class="app" id="app" hidden>
+  <div class="app-top"><h1>Invoices</h1><span class="ui-small ui-muted" id="used">5 of 5 free invoices sent in December</span></div>
+  <ul class="inv" id="inv"></ul>
+</main>
+<main class="wall" id="wall"><div class="wall-x"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-leave aria-label="Not now, close"><i data-ui-icon="x"></i></button></div>
+  <h1>Send as many invoices as you like</h1>
+  <div class="ui-choices ui-choices--list len lenrow" role="radiogroup" aria-label="Pay for Pro" id="len">
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="len" value="year" checked><span class="ui-choice__text"><span>Yearly</span><span class="ui-small ui-muted">2 months free</span></span><b class="ui-num">$190</b></label>
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="len" value="month"><span class="ui-choice__text"><span>Monthly</span><span class="ui-small ui-muted">Stop any month</span></span><b class="ui-num">$19</b></label></div>
+  <label class="trial" id="trial"><span class="ui-two ui-two--wrap"><b>14 days free first</b><small id="trial-s"></small></span><input class="ui-switch ui-switch--lg" type="checkbox" role="switch" id="sw" checked></label>
+  <p class="ui-muted" id="was" hidden></p>
+  <dl class="when" id="when"></dl>
+  <button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="go"></button>
+  <p class="fine" id="fine" style="text-align:center;margin-top:var(--sp-2)"></p>
+  <p class="not-now"><button class="ui-btn ui-btn--link" data-leave>Not now, keep it as a draft</button></p>
+</main>
+<main class="done" id="done" hidden>
+  <span class="tick"><i data-ui-icon="check"></i></span>
+  <h1 tabindex="-1" id="done-h">INV-0046 is sent</h1>
+  <p class="ui-muted" id="done-p" style="margin:0"></p>
+  <button class="ui-btn ui-btn--lg" id="done-b">Back to invoices</button>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const day = (n, y) => ui.date.text(ui.date.addDays(y ? ui.date.addMonths(ui.date.today(), y) : ui.date.today(), n || 0));
+const usd = n => ui.money(n);
+let sent = false;
+const INV = [['INV-0046', 'Harbour Bakery', 1240], ['INV-0045', 'Bellbird Primary School', 4290], ['INV-0044', 'Okafor and Daughters', 685.5], ['INV-0043', 'Pell Rowe Architects', 2150], ['INV-0042', 'Marlow Street Physiotherapy and Sports Rehabilitation', 940], ['INV-0041', 'Harbour Bakery', 1180]];
+function drawApp() {
+  $('inv').innerHTML = INV.map(([no, who, sum], i) => `<li><span class="ui-two"><span>${who}</span><small>${no}</small></span>
+    <span class="st"><span class="ui-status ${i || sent ? 'ui-status--done' : ''}">${i || sent ? 'Sent' : 'Draft'}</span></span><span class="ui-num">${usd(sum)}</span>
+    <span class="act">${!i && !sent ? '<button class="ui-btn ui-btn--primary" id="again">Send</button>' : ''}</span></li>`).join('');
+  $('used').textContent = sent ? 'Pro: no limit on invoices' : '5 of 5 free invoices sent in December';
+  if ($('again')) $('again').onclick = () => openWall();
+}
+function only(id) { for (const v of ['app', 'wall', 'done']) if ($(v)) $(v).hidden = v !== id; scrollTo(0, 0); }
+function finish(line) {
+  sent = true; drawApp(); $('done-p').textContent = line; only('done'); ui.settle($('done')); $('done-h').focus();
+}
+function pay(btn, line, then) {
+  if (btn.getAttribute('aria-busy') === 'true') return;
+  btn.setAttribute('aria-busy', 'true');
+  setTimeout(() => { btn.removeAttribute('aria-busy'); then ? then() : finish(line); }, 900);
+}
+$('done-b').onclick = () => { only('app'); $('app').querySelector('h1').tabIndex = -1; $('app').querySelector('h1').focus(); };
+function openWall() { only('wall'); $('wall').querySelector('h1').tabIndex = -1; $('wall').querySelector('h1').focus(); }
+function leave() { drawApp(); only('app'); ui.toast('INV-0046 is still a draft'); $('again').focus(); }
+document.querySelectorAll('[data-leave]').forEach(b => b.onclick = leave);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('wall').hidden && !document.querySelector('.ui-menu:popover-open, .ui-popover:popover-open, dialog[open]')) leave(); });
+let used = false, before = '';
+const len = () => $('len').querySelector(':checked').value;
+function draw() {
+  const y = len() === 'year', sum = y ? 190 : 19, on = $('sw').checked && !used;
+  $('trial').hidden = used; $('was').hidden = !used;
+  $('was').textContent = 'You had your 14 free days in March 2026.';
+  $('trial-s').textContent = on ? `We email you on ${day(11)}, before you pay` : 'Off: you pay today';
+  const now = on ? '$0' : '$' + sum, roll = before && before !== now ? 'roll' : ''; before = now;
+  $('when').innerHTML = `<div class="now"><dt>Today</dt><dd class="ui-num"><span class="${roll}">${now}</span></dd></div>`
+    + (on ? `<div class="later"><dt>${day(14)}</dt><dd class="ui-num">$${sum}</dd></div>` : '')
+    + `<div class="ui-muted"><dt>Then every ${y ? 'year' : 'month'}, until you cancel</dt><dd class="ui-num" style="font-weight:400">$${sum}</dd></div>`;
+  $('go').textContent = on ? 'Start 14 free days' : `Pay $${sum} and send INV-0046`;
+  $('fine').textContent = on ? `Cancel by ${day(13)} and you pay nothing. Visa ending 4242.` : 'Visa ending 4242. GST included.';
+  return { on, sum };
+}
+$('sw').onchange = () => { const { on, sum } = draw(); ui.say(on ? `Today $0, then $${sum} on ${day(14)}` : `Today $${sum}`); };
+$('len').onchange = draw;
+$('go').onclick = () => { const { on, sum } = draw(); pay($('go'), on ? `Pro is free until ${day(13)}. On ${day(14)} you pay ${usd(sum)}, unless you cancel before.` : `You are on Pro. ${usd(sum)} was paid with Visa ending 4242.`); };
+document.addEventListener('ui:state', () => { used = ui.state === 'trial-used'; $('sw').checked = ui.state !== 'trial-off'; before = ''; draw(); });
+drawApp();
+</script>
+</body>
+</html>

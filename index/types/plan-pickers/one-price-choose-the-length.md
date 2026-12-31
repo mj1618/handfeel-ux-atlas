@@ -84,3 +84,4 @@ One column: price, list, sum. The Pay button with the sum stays in a bar at the 
 - [Trial timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/trial-as-a-line.md): See the dates of the free days, the reminder and the first charge on one line.
 - [Pricing calculator](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/say-how-much-you-use.md): Enter your team size and see the cheapest plan and its full price.
 - [Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages.md): See what you pay, fix a failed payment, get the invoice right, or leave.
+- Alternative to [Lifetime plan](https://mj1618.github.io/handfeel-ux-atlas/index/types/paywalls/lifetime-offer.md) in Paywalls: Pay once stands beside monthly and yearly. Set the years to see which is cheapest.

@@ -80,3 +80,4 @@ Made for the phone: everything to press is in the lower half. On a wide screen t
 
 - [Incoming call card](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens/incoming-call-card.md): A card in the corner says who calls and why: answer, decline or reply.
 - Alternative to [Caller ID, spam warning and call screening](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens/caller-id-and-call-screening.md): Shows what is known about a number, and can ask the caller first.
+- Alternative to [Critical result alert](https://mj1618.github.io/handfeel-ux-atlas/index/types/urgent-results-and-consults/critical-result-alert.md) in Urgent results and consult requests: The doctor sees one value and one button: take it on, or pass it to somebody else.

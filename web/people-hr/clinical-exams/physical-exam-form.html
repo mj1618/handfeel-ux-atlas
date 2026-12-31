@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physical exam form</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .wrap { margin: 0 auto; padding: 32px 32px 40px; }
+  .who { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin-bottom: 20px; } .who h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; } .who p { margin: 0; color: var(--text-muted); }
+  .end { margin: 24px 0 0; font-size: var(--fs-13); color: var(--text-muted); }
+  @media (max-width: 640px) { .wrap { padding: 20px 16px 32px; } }
+
+  .wrap { max-width: 920px; padding-bottom: 24px; }
+  .parts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .part { border-bottom: 1px solid var(--line); }
+  .part__row { display: grid; grid-template-columns: 150px auto minmax(0, 1fr); gap: 20px; align-items: center; min-height: 56px; } .part h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; }
+  .part__row p { margin: 0; color: var(--text-muted); } .part.is-bad .part__row p { color: var(--text); font-weight: var(--fw-strong); }
+  .part .ui-segment > button { height: 36px; padding: 0 16px; font-size: var(--fs-14); } .part.is-bad .ui-segment > [aria-pressed="true"] { background: var(--strong); color: var(--on-strong); box-shadow: none; }
+  .part__more { display: grid; gap: 12px; padding: 0 0 20px 170px; } .chips { display: flex; flex-wrap: wrap; gap: 8px; } .part__more .ui-error { margin: 0; }
+  .add { margin-top: 12px; }
+  .bar { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 24px; padding: 12px 0; border-top: 1px solid var(--line); background: var(--surface); } .bar p { margin: 0; flex: 1 1 180px; }
+  .note { max-width: 640px; outline: none; } .note p { margin: 0 0 8px; font-size: var(--fs-16); line-height: 26px; } .note .sign { margin-top: 20px; font-size: var(--fs-14); color: var(--text-muted); }
+  @media (max-width: 640px) {
+    .part__row { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 10px 0; } .part__row p { grid-column: 1 / -1; } .part__more { padding-left: 0; }
+    .bar p { flex-basis: 100%; } .bar .ui-btn { flex: 1 1 auto; } .chips .ui-btn { min-height: 44px; } .part .ui-segment > button { padding: 0 12px; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="who"><h1>Physical exam</h1><p>Daniel Okoro, 41. Cough for 3 weeks</p></header>
+  <div id="form"><ol class="parts" id="parts"></ol><button class="ui-btn ui-btn--ghost add" type="button" data-ui-menu="extra" id="addbtn"><i data-ui-icon="plus"></i>Add a part</button><div class="ui-menu" id="extra" popover></div>
+    <div class="bar" data-ui-foot><p id="sum" role="status"></p><button class="ui-btn ui-btn--lg" type="button" id="rest">All others normal</button><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="save">Save exam</button></div></div>
+  <div id="saved" class="note" hidden tabindex="-1"></div>
+  <p class="end">Example data, not medical advice.</p>
+</main>
+<script>
+  /* name, what normal means in this exam, findings to press, does it have a side */
+  const ALL = [
+    ['General', 'Comfortable, alert, good colour', ['Looks unwell', 'Pale', 'Short of breath at rest', 'Dehydrated']],
+    ['Throat', 'Not red, tonsils not swollen', ['Red', 'Swollen tonsils', 'Coated', 'Mucus at the back']],
+    ['Neck', 'No swollen glands', ['Swollen glands', 'Tender', 'Lump'], true],
+    ['Heart', 'Regular, no murmur', ['Irregular', 'Murmur', 'Fast']],
+    ['Lungs', 'Clear on both sides', ['Wheeze', 'Crackles', 'Quieter breathing', 'Dull when tapped'], true],
+    ['Abdomen', 'Soft, not tender', ['Tender', 'Swollen', 'Lump', 'Enlarged liver']],
+    ['Skin', 'Warm, dry, no rash', ['Rash', 'Bruising', 'Dry patches']],
+    ['Legs', 'No swelling', ['Swollen', 'Tender calf', 'Varicose veins'], true],
+    ['Eyes', 'Clear, pupils equal', ['Red', 'Yellow', 'Pupils unequal'], true],
+    ['Joints', 'Full movement, no pain', ['Swollen', 'Stiff', 'Painful'], true],
+    ['Nerves', 'Strength and feeling equal', ['Weak', 'Numb', 'Unsteady'], true],
+  ].map(([name, normal, finds, sides]) => ({ name, normal, finds, sides, is: null, found: new Set(), side: '', words: '' }));
+  const el = (x) => document.getElementById(x), S = ui.state, by = (n) => ALL.find((p) => p.name === n); let shown = ALL.slice(0, 8);
+  const text = (p) => { const f = [...p.found].map((x) => x.toLowerCase()).join(', '), t = [f && p.side ? `${f}, ${p.side.toLowerCase()}` : f, p.words.trim()].filter(Boolean).join('. '); return t && t[0].toUpperCase() + t.slice(1); };
+  function row(p) {
+    const li = document.createElement('li'); li.className = 'part'; li.dataset.n = p.name;
+    li.innerHTML = `<div class="part__row"><h2>${p.name}</h2><span class="ui-segment" role="group" aria-label="${p.name}"><button type="button" data-is="normal">Normal</button><button type="button" data-is="bad">Abnormal</button></span><p></p></div>
+      <div class="part__more" hidden><div class="chips" role="group" aria-label="What is wrong: ${p.name}">${p.finds.map((f) => `<button class="ui-btn ui-btn--toggle" type="button" data-f="${f}">${f}</button>`).join('')}</div>${p.sides ? `<div class="chips" role="group" aria-label="Which side">${['Right', 'Left', 'Both sides'].map((s) => `<button class="ui-btn ui-btn--toggle" type="button" data-side="${s}">${s}</button>`).join('')}</div>` : ''}<input class="ui-input" aria-label="${p.name}, in your own words" placeholder="In your own words" value="${ui.escape(p.words)}"><p class="ui-error" id="e-${p.name}" hidden></p></div>`;
+    paint(li, p); return li;
+  }
+  function paint(li, p) {
+    li.classList.toggle('is-bad', p.is === 'bad'); li.querySelectorAll('[data-is]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.is === p.is)));
+    li.querySelector('.part__row p').textContent = p.is === 'normal' ? p.normal : p.is === 'bad' ? text(p) : 'Not examined'; li.querySelector('.part__more').hidden = p.is !== 'bad';
+    li.querySelectorAll('[data-f]').forEach((b) => b.setAttribute('aria-pressed', String(p.found.has(b.dataset.f)))); li.querySelectorAll('[data-side]').forEach((b) => b.setAttribute('aria-pressed', String(p.side === b.dataset.side)));
+    if (text(p) || p.is !== 'bad') li.querySelector('.ui-error').hidden = true; sum();
+  }
+  function sum() {
+    const open = shown.filter((p) => !p.is).length, bad = shown.filter((p) => p.is === 'bad').length;
+    el('sum').innerHTML = `<b>${bad ? `${bad} abnormal` : 'Nothing abnormal'}</b>${open ? `, ${open} not examined` : ''}`; el('rest').disabled = !open; el('addbtn').hidden = shown.length === ALL.length;
+    el('extra').innerHTML = ALL.filter((p) => !shown.includes(p)).map((p) => `<button class="ui-menu__item" data-n="${p.name}"><span>${p.name}</span></button>`).join('');
+  }
+  const rowOf = (p) => el('parts').querySelector(`[data-n="${p.name}"]`), draw = () => { el('parts').replaceChildren(...shown.map(row)); sum(); };
+  el('parts').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; const li = b.closest('li'), p = by(li.dataset.n);
+    if (b.dataset.is) { p.is = p.is === b.dataset.is ? null : b.dataset.is; } else if (b.dataset.f) p.found.has(b.dataset.f) ? p.found.delete(b.dataset.f) : p.found.add(b.dataset.f); else p.side = p.side === b.dataset.side ? '' : b.dataset.side;
+    setTimeout(() => paint(li, p)); /* after the segment has set its own pressed state */
+  });
+  el('parts').addEventListener('input', (e) => { const li = e.target.closest('li'), p = by(li.dataset.n); p.words = e.target.value; paint(li, p); });
+  el('rest').addEventListener('click', () => { const did = shown.filter((p) => !p.is); did.forEach((p) => { p.is = 'normal'; paint(rowOf(p), p); }); el('save').focus(); ui.toast(`${did.length} parts marked normal. Press Normal again where you did not look`, { action: 'Undo', ms: 10000, onAction() { did.forEach((p) => { if (p.is === 'normal') { p.is = null; paint(rowOf(p), p); } }); } }); });
+  el('extra').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const p = by(b.dataset.n); ui.hide(el('extra')); shown = [...shown, p]; const li = row(p); el('parts').append(li); sum(); li.querySelector('button').focus(); });
+  function save() {
+    const lost = shown.filter((p) => p.is === 'bad' && !text(p));
+    lost.forEach((p) => { const e = rowOf(p).querySelector('.ui-error'); e.hidden = false; e.textContent = 'Press what is wrong, or write it down'; });
+    if (lost.length) { rowOf(lost[0]).querySelector('[data-f]').focus(); ui.say(`${lost[0].name}: press what is wrong, or write it down`); return; }
+    const bad = shown.filter((p) => p.is === 'bad'), ok = shown.filter((p) => p.is === 'normal'), no = shown.filter((p) => !p.is);
+    el('saved').innerHTML = `${bad.map((p) => `<p><b>${p.name}: ${ui.escape(text(p))}</b></p>`).join('')}${ok.map((p) => `<p>${p.name}: ${p.normal.toLowerCase()}</p>`).join('')}${no.length ? `<p class="ui-muted">Not examined: ${no.map((p) => p.name.toLowerCase()).join(', ')}</p>` : ''}<p class="sign">Saved by Dr Amara Lindqvist, 28 Dec, 10:42 am</p><button class="ui-btn" type="button" id="edit">Edit</button>`;
+    el('form').hidden = true; el('saved').hidden = false; ui.toast.clear(); el('saved').focus({ preventScroll: true }); scrollTo(0, 0); el('edit').addEventListener('click', () => { el('saved').hidden = true; el('form').hidden = false; el('save').focus(); });
+  }
+  el('save').addEventListener('click', save);
+  if (S !== 'empty' && S !== 'all-normal') { const l = by('Lungs'); l.is = 'bad'; if (S !== 'detail-missing') { l.found.add('Wheeze'); l.side = 'Right'; } }
+  if (['all-normal', 'saved'].includes(S)) shown.forEach((p) => { p.is ??= 'normal'; }); if (S === 'saved') by('Abdomen').is = null;
+  draw(); if (S === 'saved' || S === 'detail-missing') save();
+</script>
+</body>
+</html>

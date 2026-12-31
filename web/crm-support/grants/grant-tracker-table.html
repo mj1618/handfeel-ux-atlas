@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grant tracker table</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* the same in every option of this type */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: var(--sp-8); display: grid; gap: var(--sp-5); }
+.wrap > * { min-width: 0; }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); }
+.top > :first-child { flex: 1 1 260px; min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.bad { color: var(--bad); }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-10); gap: var(--sp-4); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* this option */
+.name { appearance: none; background: none; border: 0; padding: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; font-weight: var(--fw-medium); max-width: 100%; min-height: 24px; } .name:hover { text-decoration: underline; }
+.dd { display: block; line-height: 20px; } .dd small { display: block; font-size: var(--fs-13); color: var(--text-muted); } .dd.is-next { font-weight: var(--fw-strong); } .dd.is-next small { font-weight: var(--fw-regular); color: var(--text); } .dd.is-late, .dd.is-late small { color: var(--bad) !important; } .dd.is-done { color: var(--text-muted); }
+.st { margin-left: -8px; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><h1 class="h1" id="h">Grants</h1><button class="ui-btn ui-btn--primary" id="add"><i data-ui-icon="plus"></i>Add a grant</button></header>
+  <div class="ui-figs" role="tablist" aria-label="Grants" id="figs"></div>
+  <div id="list"><div class="ui-tablewrap"><table class="ui-table ui-table--reflow ui-table--roomy"><thead><tr><th>Grant and funder</th><th>Stage</th><th>Apply by</th><th>Report due</th><th class="is-num">Amount</th><th>Who</th></tr></thead><tbody id="tb"></tbody></table></div></div>
+  <div id="none" hidden></div>
+</main>
+<div class="ui-menu" id="stage" popover></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="new"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Add a grant</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><form class="ui-dialog__body ui-stack" id="nf" novalidate>
+  <div class="ui-field"><label class="ui-label" for="n-n">Name of the grant</label><input class="ui-input" id="n-n" autofocus><p class="ui-error" id="n-e" hidden><i data-ui-icon="alert sm"></i><span>Give it a name</span></p></div>
+  <div class="ui-field"><label class="ui-label" for="n-f">Funder</label><input class="ui-input" id="n-f"></div>
+  <div class="ui-field"><label class="ui-label" for="n-d">Apply by</label><div class="ui-control" data-ui-date><input class="ui-input" id="n-d" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><p class="ui-error" id="n-e2" hidden><i data-ui-icon="alert sm"></i><span>Choose the closing date</span></p></div>
+  <div class="ui-field"><label class="ui-label" for="n-a">Amount <span class="ui-label__hint">Optional</span></label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="n-a" inputmode="numeric"></div></div></form>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="submit" form="nf">Add grant</button></div></dialog>
+<script>
+/* shared by the options of this type */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, TODAY = D.today();
+const M = D.MONTHS.map((m) => String(m).slice(0, 3)), dt = (iso) => D.fromIso(iso);
+const short = (iso) => { const d = dt(iso); return `${d.getDate()} ${M[d.getMonth()]}${d.getFullYear() === 2026 || (d.getFullYear() === 2027 && d.getMonth() < 9) ? '' : ' ' + d.getFullYear()}`; };
+const days = (iso) => Math.round((dt(iso) - TODAY) / 864e5);
+const away = (iso) => { const n = days(iso); return n < 0 ? `${-n} day${n === -1 ? '' : 's'} late` : n === 0 ? 'today' : n === 1 ? 'tomorrow' : n < 60 ? `in ${n} days` : `in ${Math.round(n / 30)} months`; };
+const dollars = (n) => '$' + Math.round(n).toLocaleString('en-AU');
+/* The grants of a youth club. Dates: apply, answer, report. The next step is the first date that is not done. */
+const STAGE = { look: 'Looking at it', write: 'Writing', sent: 'Sent', won: 'Running', closed: 'Closed', lost: 'Not this time' };
+const make = (id, name, funder, amount, stage, who, apply, answer, reports = []) => ({ id, name, funder, amount, stage, who, dates: [{ k: 'apply', t: 'Apply', d: apply, done: !['look', 'write'].includes(stage) }, { k: 'answer', t: 'Answer expected', d: answer, done: !['look', 'write', 'sent'].includes(stage) }, ...reports.map(([t, d, done]) => ({ k: 'report', t, d, done: !!done }))] });
+const DATA = () => [
+  make('hc', 'Community Grants, round 2', 'Harbour City Council', 18000, 'write', 'Imogen', '2027-01-08', '2027-03-19'),
+  make('sr', 'Get Active Fund', 'State Sport and Recreation', 32500, 'won', 'Malik', '2026-05-15', '2026-07-01', [['Halfway report', '2027-01-15'], ['Final report', '2027-07-30']]),
+  make('wf', 'Homework Clubs 2027', 'Wattle Foundation', 25000, 'write', 'Imogen', '2027-01-29', '2027-04-30'),
+  make('br', 'Branch Community Fund', 'Harbour Credit Union', 5000, 'won', 'Priya', '2026-03-31', '2026-05-12', [['Final report', '2027-02-12']]),
+  make('lt', 'Small Projects', 'Lindqvist Family Trust', 7500, 'sent', 'Malik', '2026-11-20', '2027-02-05'),
+  make('ya', 'Youth Arts and Music', 'State Arts Council', 14000, 'sent', 'Priya', '2026-12-04', '2027-02-26'),
+  make('eq', 'Equipment for Volunteers', 'Department of Communities and Social Services', 4800, 'look', 'Malik', '2027-02-17', '2027-05-14'),
+  make('kf', 'Kitchen and Food Relief', 'Prentice Foundation', 12000, 'look', 'Imogen', '2027-03-12', '2027-06-04'),
+  make('dg', 'Digital Skills for Teenagers', 'Telford Foundation', 20000, 'won', 'Imogen', '2026-08-14', '2026-10-09', [['Halfway report', '2027-04-16'], ['Final report', '2027-10-29']]),
+  make('hp', 'Holiday Programme', 'Harbour City Council', 6000, 'closed', 'Priya', '2026-02-20', '2026-04-10', [['Final report', '2026-11-27', 1]]),
+  make('gs', 'Garden and Shade', 'Greener Suburbs Fund', 9000, 'lost', 'Malik', '2026-07-31', '2026-10-23'),
+];
+let grants = DATA();
+const byId = (id) => grants.find((g) => g.id === id), nextOf = (g) => ['closed', 'lost'].includes(g.stage) ? null : g.dates.find((d) => !d.done), late = (d) => d && !d.done && d.k !== 'answer' && days(d.d) < 0;
+const byNext = (a, b) => { const x = nextOf(a), y = nextOf(b); return x && y ? x.d.localeCompare(y.d) : x ? -1 : y ? 1 : 0; };
+const copy = () => JSON.stringify(grants), back = (s) => { grants = JSON.parse(s); redraw(); };
+document.body.insertAdjacentHTML('beforeend', `<dialog class="ui-dialog ui-dialog--drawer" id="grant"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="g-h"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${ui.icon('x')}</button></div><div class="ui-dialog__body" id="g-b"></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="won" data-ui-strict><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">You got the grant</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${ui.icon('x')}</button></div><form class="ui-dialog__body ui-stack" id="won-f" novalidate><p class="p" id="won-p"></p>
+<div class="ui-field"><label class="ui-label" for="won-a">Amount in the letter</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="won-a" inputmode="numeric"></div></div>
+<div class="ui-field"><label class="ui-label" for="won-m">Halfway report due <span class="ui-label__hint">Optional</span></label><div class="ui-control" data-ui-date><input class="ui-input" id="won-m" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${ui.icon('calendar')}</button></div></div>
+<div class="ui-field"><label class="ui-label" for="won-r">Final report due</label><div class="ui-control" data-ui-date><input class="ui-input" id="won-r" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${ui.icon('calendar')}</button></div><p class="ui-error" id="won-e" hidden>${ui.icon('alert', 'sm')}<span>The date is in the letter or the agreement</span></p></div></form>
+<div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="submit" form="won-f">Save and start</button></div></dialog>`);
+let openId = null, wonId = null;
+function detail() {
+  const g = byId(openId); if (!g) return; $('g-h').textContent = g.name; const n = nextOf(g);
+  $('g-b').innerHTML = `<div class="ui-stack ui-stack--lg"><p class="p">${esc(g.funder)}, <b class="ui-num">${dollars(g.amount)}</b>. ${esc(g.who)} looks after it.</p>
+  <div class="ui-field"><label class="ui-label" for="g-s">Stage</label><span class="ui-select"><select id="g-s">${Object.entries(STAGE).map(([k, t]) => `<option value="${k}"${k === g.stage ? ' selected' : ''}>${t}</option>`).join('')}</select></span></div>
+  <div><h3 class="h2">Dates</h3><ul class="ui-list ui-list--flush">${g.dates.map((d, i) => `<li><label class="ui-list__row"><input class="ui-check" type="checkbox" data-d="${i}" ${d.done ? 'checked' : ''}><span class="ui-two"><span>${d.t}</span><small class="${late(d) ? 'bad' : ''}">${d.done ? 'Done' : away(d.d)}</small></span><span class="ui-list__end ui-num${d === n ? ' ui-strong' : ''}">${short(d.d)}</span></label></li>`).join('')}</ul></div></div>`;
+  $('g-s').onchange = (e) => { const to = e.target.value; if (to === 'won') { e.target.value = g.stage; ui.close('grant'); } move(g.id, to); if (to !== 'won') { detail(); $('g-s').focus(); } };
+  $('g-b').querySelectorAll('[data-d]').forEach((c) => c.onchange = () => { const old = copy(), d = g.dates[+c.dataset.d], i = c.dataset.d; d.done = c.checked; if (d.k === 'apply') g.stage = c.checked ? (['look', 'write'].includes(g.stage) ? 'sent' : g.stage) : 'write'; if (d.k === 'report' && c.checked && g.dates.every((x) => x.done)) g.stage = 'closed'; if (d.k === 'report' && !c.checked) g.stage = 'won'; redraw(); detail(); $('g-b').querySelector(`[data-d="${i}"]`).focus(); ui.toast(g.stage === 'closed' ? `${g.name} is closed. Every report is in.` : `${d.t}: ${c.checked ? 'done' : 'not done'}`, { action: 'Undo', onAction() { back(old); if ($('grant').open) detail(); } }); });
+}
+const openGrant = (id, by) => { openId = id; detail(); ui.open('grant', by); };
+function move(id, to) {
+  const g = byId(id); if (g.stage === to) return; if (to === 'won') { wonId = id; $('won-p').textContent = `${g.name}, ${g.funder}`; $('won-a').value = g.amount.toLocaleString('en-AU'); $('won-e').hidden = true; $('won-r').removeAttribute('aria-invalid'); ['won-m', 'won-r'].forEach((x) => $(x).closest('[data-ui-date]').uiSet('')); setTimeout(() => ui.open('won')); return; }
+  const old = copy(); g.stage = to; const n = { look: 0, write: 0, sent: 1 }[to]; if (n !== undefined) g.dates.forEach((d, i) => d.done = i < n); if (to === 'closed') g.dates.forEach((d) => d.done = true); redraw(); ui.toast(`${g.name}: ${STAGE[to].toLowerCase()}`, { action: 'Undo', onAction() { back(old); if ($('grant').open) detail(); } });
+}
+$('won-r').closest('[data-ui-date]').addEventListener('ui:change', () => { $('won-e').hidden = true; $('won-r').removeAttribute('aria-invalid'); });
+$('won-a').onchange = () => { const n = +$('won-a').value.replace(/[^\d.]/g, ''); if (n) ui.write($('won-a'), Math.round(n).toLocaleString('en-AU')); };
+$('won-f').onsubmit = (e) => { e.preventDefault(); const f = $('won-r').closest('[data-ui-date]').uiValue, m = $('won-m').closest('[data-ui-date]').uiValue; if (!f) { $('won-e').hidden = false; $('won-r').setAttribute('aria-invalid', 'true'); $('won-r').focus(); return; } const old = copy(), g = byId(wonId); g.stage = 'won'; g.amount = +$('won-a').value.replace(/[^\d.]/g, '') || g.amount; g.dates = [...g.dates.slice(0, 2).map((d) => ({ ...d, done: true })), ...(m ? [{ k: 'report', t: 'Halfway report', d: m, done: false }] : []), { k: 'report', t: 'Final report', d: f, done: false }]; ui.close('won'); redraw(); ui.toast(`${g.name} is running. The report dates are in the list.`, { kind: 'good', action: 'Undo', onAction() { back(old); } }); };
+
+/* this option */
+const TABS = { open: ['All open', (g) => !['closed', 'lost'].includes(g.stage)], apply: ['To apply for', (g) => ['look', 'write'].includes(g.stage)], sent: ['Waiting for an answer', (g) => g.stage === 'sent'], won: ['Running', (g) => g.stage === 'won'], done: ['Finished', (g) => ['closed', 'lost'].includes(g.stage)] };
+let tab = 'open', target = null;
+const cell = (g, k) => { const list = g.dates.filter((d) => d.k === k), n = nextOf(g), d = list.find((x) => !x.done) || list[list.length - 1]; if (!d) return '<span class="dd is-done">None yet</span>'; const next = d === n, l = late(d) && next; return `<span class="dd${next ? ' is-next' : ''}${l ? ' is-late' : ''}${d.done ? ' is-done' : ''}">${short(d.d)}<small>${d.done ? (k === 'apply' ? (g.stage === 'sent' ? `Answer ${short(g.dates[1].d)}` : 'Sent') : 'Handed in') : `${k === 'report' ? d.t.replace(' report', '') + ', ' : ''}${away(d.d)}`}</small></span>`; };
+function redraw() {
+  $('figs').innerHTML = Object.entries(TABS).map(([k, [t, f]]) => `<button class="ui-fig" role="tab" data-value="${k}" aria-selected="${k === tab}"><b>${grants.filter(f).length}</b><span>${t}</span></button>`).join('');
+  const rows = grants.filter(TABS[tab][1]).sort(byNext), first = grants.filter(TABS.open[1]).sort(byNext)[0], n = first && nextOf(first), whom = first && (first.funder === 'Funder not noted' ? first.name : first.funder);
+  $('h').textContent = !n ? 'Grants' : late(n) ? `${n.t} to ${whom} is ${away(n.d)}` : `Next: ${n.k === 'apply' ? 'apply to' : n.k === 'answer' ? 'answer from' : n.t.toLowerCase() + ' to'} ${whom}, ${away(n.d)}`;
+  $('tb').innerHTML = rows.map((g) => { const x = nextOf(g); return `<tr><td data-m="title"><span class="ui-two ui-two--wrap"><button class="name" data-g="${g.id}">${esc(g.name)}</button><small>${esc(g.funder)}</small></span></td><td data-m="status"><button class="ui-btn ui-btn--ghost ui-btn--sm st" data-st="${g.id}" data-ui-menu="stage" aria-label="Stage of ${esc(g.name)}: ${STAGE[g.stage]}"><span class="ui-status${g.stage === 'write' || g.stage === 'sent' ? ' ui-status--part' : g.stage === 'won' || g.stage === 'closed' ? ' ui-status--done' : g.stage === 'lost' ? ' ui-status--stopped' : ''}">${STAGE[g.stage]}</span>${ui.icon('chevron-down', 'sm')}</button></td><td${x && x.k === 'apply' || g.stage === 'sent' ? ' data-m="status-end"' : ''}>${cell(g, 'apply')}</td><td${g.stage === 'won' || g.stage === 'closed' ? ' data-m="status-end"' : ''}>${cell(g, 'report')}</td><td class="is-num" data-m="end">${dollars(g.amount)}</td><td>${esc(g.who)}</td></tr>`; }).join('');
+  $('list').hidden = !rows.length; $('none').hidden = !!rows.length;
+  $('none').innerHTML = !grants.length ? `<div class="ui-empty">${ui.art('calendar')}<h3>No grants yet</h3><p>Add the first one with its closing date. The next date then always stands on top.</p><div class="ui-empty__actions"><button class="ui-btn" data-ui-dialog="new">Add a grant</button></div></div>` : `<div class="ui-empty"><p>Nothing here: ${TABS[tab][0].toLowerCase()}.</p></div>`;
+}
+$('figs').addEventListener('ui:change', (e) => { if (e.detail.value === tab) return; tab = e.detail.value; redraw(); $('figs').querySelector('[aria-selected="true"]').focus(); });
+$('tb').addEventListener('click', (e) => { const b = e.target.closest('[data-g]'); if (b) openGrant(b.dataset.g, b); });
+$('tb').addEventListener('pointerdown', pickStage, true); $('tb').addEventListener('focusin', pickStage);
+function pickStage(e) { const b = e.target.closest('[data-st]'); if (!b || (target === b.dataset.st && $('stage').matches(':popover-open'))) return; target = b.dataset.st; const g = byId(target); $('stage').innerHTML = Object.entries(STAGE).map(([k, t]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${k === g.stage}" data-to="${k}">${ui.icon('check')}<span>${t}</span></button>`).join(''); }
+$('stage').onclick = (e) => { const b = e.target.closest('[data-to]'); if (!b) return; const id = target; ui.hide($('stage')); move(id, b.dataset.to); const again = $('tb').querySelector(`[data-st="${id}"]`); if (again && b.dataset.to !== 'won') again.focus(); };
+$('add').onclick = () => ui.open('new', $('add'));
+$('new').addEventListener('ui:open', () => { $('nf').reset(); $('n-d').closest('[data-ui-date]').uiSet(''); $('n-e').hidden = $('n-e2').hidden = true; });
+$('n-n').oninput = () => $('n-e').hidden = true; $('n-d').closest('[data-ui-date]').addEventListener('ui:change', () => $('n-e2').hidden = true);
+$('nf').onsubmit = (e) => { e.preventDefault(); const name = $('n-n').value.trim(), d = $('n-d').closest('[data-ui-date]').uiValue; $('n-e').hidden = !!name; $('n-e2').hidden = !!d; if (!name) return $('n-n').focus(); if (!d) return $('n-d').focus(); const old = copy(), id = 'n' + grants.length; grants.push(make(id, name, $('n-f').value.trim() || 'Funder not noted', +$('n-a').value.replace(/[^\d]/g, '') || 0, 'look', 'You', d, D.iso(D.addMonths(dt(d), 3)))); tab = 'open'; ui.close('new'); redraw(); ui.toast(`${name} added`, { action: 'Undo', onAction() { back(old); } }); };
+function start(s) { grants = s === 'empty' ? [] : DATA(); tab = s === 'finished' ? 'done' : 'open'; if (s === 'report-late') byId('sr').dates[2].d = '2026-12-18'; redraw(); if (s === 'just-won') addEventListener('load', () => { move('lt', 'won'); }); }
+document.addEventListener('ui:state', () => { if (document.readyState === 'complete') start(ui.state); }); start(ui.state);
+</script>
+</body>
+</html>

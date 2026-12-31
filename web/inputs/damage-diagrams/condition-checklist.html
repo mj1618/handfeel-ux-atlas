@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<title>Condition checklist by part</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  .wrap { width: 100%; max-width: 1104px; margin-inline: auto; padding: var(--sp-8); } .hd { margin-bottom: var(--sp-5); } .hd h1 { font-size: var(--fs-24); line-height: 32px; } .hd p { color: var(--text-muted); }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 304px; gap: var(--sp-8); align-items: start; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .pad { display: block; width: 100%; cursor: crosshair; border-radius: var(--r-md); touch-action: manipulation; user-select: none; -webkit-user-select: none; } .pad:focus { outline: 0; } .pad:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; } .pad svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .view { position: relative; min-width: 0; } .cross { display: none; pointer-events: none; stroke: var(--accent); stroke-width: 1.500; fill: none; } .pad:focus-visible .cross { display: block; } .is-locked .pad { cursor: default; }
+  .pin { position: absolute; z-index: 1; width: 26px; height: 26px; margin: -13px 0 0 -13px; padding: 0; display: grid; place-items: center; border: 2px solid var(--surface); border-radius: 50%; background: var(--bad); color: var(--surface); font: var(--fw-strong) 12px/1 var(--font-ui); cursor: pointer; touch-action: none; }
+  .pin::after { content: ""; position: absolute; inset: -10px; border-radius: 50%; } .pin.is-on { box-shadow: 0 0 0 3px var(--bad); z-index: 2; } .pin:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .pin--flat { position: static; margin: 0; flex: none; cursor: inherit; border: 0; } .pin--flat::after { content: none; }
+  .bar { display: none; }
+  @media (max-width: 860px) { html { --bar-bottom: 76px; } .wrap { padding: var(--sp-5) var(--sp-4) 104px; } .hd { margin-bottom: var(--sp-4); } .hd h1 { font-size: 22px; line-height: 28px; } .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+    .bar { position: fixed; inset: auto 0 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4); background: var(--surface); border-top: 1px solid var(--line); } .only-wide { display: none !important; } }
+  .cols { grid-template-columns: minmax(0, 1fr) 264px; gap: var(--sp-12); } .wrap { max-width: 1000px; } @media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); } .pic { display: none; } }
+  .grp > div:first-child { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: 44px; } .grp + .grp { margin-top: var(--sp-6); } .chk { border-top: 1px solid var(--line); padding: var(--sp-2) 0; scroll-margin: 24px 0 110px; } .chk > div:first-child { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); min-height: 44px; } .chk.is-due .q { color: var(--bad); font-weight: var(--fw-strong); }
+  .ans { flex: none; display: grid; grid-template-columns: repeat(3, 92px); border: 1px solid var(--line-press); border-radius: var(--r-md); overflow: clip; } .ans label { position: relative; display: grid; place-items: center; min-height: 38px; font-weight: var(--fw-medium); cursor: pointer; } .ans label + label { border-left: 1px solid var(--line-press); } .ans label:hover { background: var(--wash-1); } .ans input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; } .ans label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: -3px; }
+  .ans label:has(:checked) { background: var(--surface-2); font-weight: var(--fw-strong); box-shadow: inset 0 0 0 1px var(--line-field); } .ans .t1:has(:checked) { background: color-mix(in oklab, var(--warn) 24%, var(--surface)); } .ans .t2:has(:checked) { background: var(--bad); color: var(--surface); }
+  .more { display: grid; gap: var(--sp-2); padding: var(--sp-1) 0 var(--sp-3); } .more .ui-row { flex-wrap: wrap; gap: 6px; }
+  .pic { position: sticky; top: var(--sp-6); } .pic svg { display: block; width: 100%; height: auto; } .pic .b { fill: var(--surface); stroke: color-mix(in oklab, var(--text) 80%, var(--surface)); stroke-width: 2; } .pic .d { fill: var(--surface-2); stroke: color-mix(in oklab, var(--text) 45%, var(--surface)); stroke-width: 1.200; } .pic .w1 { fill: color-mix(in oklab, var(--warn) 45%, var(--surface)); } .pic .w2 { fill: var(--bad); } .pic .o { fill: none; } .pic .o.w1 { fill: none; stroke: var(--warn); stroke-width: 5; } .pic .o.w2 { fill: none; stroke: var(--bad); stroke-width: 5; } .pic .is-on { stroke: var(--accent); stroke-width: 3; }
+  .sum { display: grid; gap: 2px; margin-top: var(--sp-5); } .end { margin-top: var(--sp-6); display: flex; align-items: center; gap: var(--sp-4); } .res { display: grid; gap: var(--sp-5); max-width: 640px; } .res li { padding: var(--sp-3) 0; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: var(--sp-4); } .res li span:last-child { text-align: right; }
+  @media (max-width: 640px) { .chk > div:first-child { flex-direction: column; align-items: stretch; } .ans { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ans label { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hd"><h1 id="h" tabindex="-1">Check the phone</h1><p id="sub">Priya Raghunathan, repair 2046</p></header>
+  <div class="cols" id="work"><form id="f"></form><aside class="pic" aria-hidden="true"><div id="pic"></div></aside></div>
+  <section class="res" id="done" hidden></section>
+</main>
+<div class="bar"><b id="n2"></b><button class="ui-btn ui-btn--primary ui-btn--lg" data-save></button></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const few = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`, cap = (t) => t[0].toUpperCase() + t.slice(1), low = (t) => t[0].toLowerCase() + t.slice(1);
+const phone = matchMedia('(max-width: 860px)');
+/* a drawing to press on: pointer, or arrow keys and Enter. at(x, y) in the units of the drawing; draw(x1, y1, x2, y2) after a drag */
+function pressable(pad, { at, draw, say, locked = () => false }) {
+  const svg = $('svg', pad), { width: w, height: h } = svg.viewBox.baseVal; let x = w / 2, y = h / 2, from = null;
+  svg.insertAdjacentHTML('beforeend', '<g class="cross"><circle r="9"/><path d="M-15 0H-4M4 0H15M0 -15V-4M0 4V15"/></g>'); const cross = $('.cross', svg);
+  const point = (e) => { const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse()); return [Math.max(0, Math.min(w, p.x)), Math.max(0, Math.min(h, p.y))]; };
+  const move = () => cross.setAttribute('transform', `translate(${x} ${y})`); move();
+  if (draw) { pad.style.touchAction = 'none';
+    pad.addEventListener('pointerdown', (e) => { if (locked() || e.button) return; from = point(e); pad.setPointerCapture(e.pointerId); });
+    pad.addEventListener('pointermove', (e) => { if (from) draw(...from, ...point(e), false); });
+    pad.addEventListener('pointerup', (e) => { if (!from) return; const [a, b] = from, [c, d] = point(e); from = null; if (Math.hypot(c - a, d - b) < 6) { draw(null); at(c, d, e); } else draw(a, b, c, d, true, e); });
+    pad.addEventListener('pointercancel', () => { from = null; draw(null); });
+  } else pad.addEventListener('click', (e) => { if (!locked()) at(...point(e), e); });
+  pad.addEventListener('keydown', (e) => { if (locked() || e.ctrlKey || e.metaKey || e.altKey) return;
+    const s = e.shiftKey ? 20 : 5, d = { ArrowLeft: [-s, 0], ArrowRight: [s, 0], ArrowUp: [0, -s], ArrowDown: [0, s] }[e.key];
+    if (d) { e.preventDefault(); x = Math.max(0, Math.min(w, x + d[0])); y = Math.max(0, Math.min(h, y + d[1])); move(); ui.say(say(x, y) || 'Beside it'); }
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); at(x, y, e); } });
+}
+/* a pin can be dragged to correct it; a press without moving selects it */
+function pinDrag(pin, view, { moved, done }) {
+  let start = null, far = false; const svg = $('svg', view), { width: w, height: h } = svg.viewBox.baseVal;
+  pin.addEventListener('pointerdown', (e) => { if (e.button) return; start = [e.clientX, e.clientY]; far = false; pin.setPointerCapture(e.pointerId); });
+  pin.addEventListener('pointermove', (e) => { if (!start) return; if (!far && Math.hypot(e.clientX - start[0], e.clientY - start[1]) < 5) return; far = true;
+    const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse()); if (moved(p.x, p.y)) { pin.style.left = `${p.x / w * 100}%`; pin.style.top = `${p.y / h * 100}%`; } });
+  pin.addEventListener('pointerup', () => { if (start && far) done(); start = null; }); pin.addEventListener('pointercancel', () => { if (start && far) done(); start = null; });
+  pin.addEventListener('click', (e) => { if (far) { e.stopImmediatePropagation(); far = false; } }, true);
+}
+/* a check: id, what to look at, the words offered when it is not right */
+const LOOK = ['Good', 'Marked', 'Broken'], TRY = ['Works', 'Not tested', 'Faulty'], GROUPS = [
+  { name: 'Look at it', words: LOOK, rest: 'All others good', list: [['screen', 'Screen glass', ['Scratches', 'Crack', 'Chip']], ['frame', 'Frame and corners', ['Scratches', 'Dent', 'Bent']], ['back', 'Back glass', ['Scratches', 'Crack', 'Chip']], ['lens', 'Camera lenses', ['Scratches', 'Crack', 'Dust inside']], ['port', 'Charging port', ['Dirt', 'Loose', 'Rust']]] },
+  { name: 'Try it', words: TRY, rest: 'All others work', list: [['power', 'Turns on', ['No reaction', 'Restarts', 'Battery flat']], ['touch', 'Touch, everywhere on the screen', ['Dead area', 'Reacts by itself', 'Locked']], ['buttons', 'Buttons', ['Volume up', 'Volume down', 'Side button']], ['sound', 'Speaker and microphone', ['Quiet', 'Crackles', 'Silent']], ['charge', 'Charges', ['Slow', 'Only at an angle', 'Not at all']]] }];
+const ALL = GROUPS.flatMap((g, gi) => g.list.map(([id, name, tags]) => ({ id, name, tags, g: gi })));
+const FULL = { screen: { a: 2, tags: ['Crack'], note: 'Top right corner' }, frame: { a: 0 }, back: { a: 1, tags: ['Scratches'] }, lens: { a: 0 }, port: { a: 0 }, power: { a: 0 }, touch: { a: 0 }, buttons: { a: 2, tags: ['Volume down'] }, sound: { a: 0 }, charge: { a: 1, tags: ['Battery flat'] } };
+let saved = ui.state === 'recorded', data = saved || ui.state === 'complete' ? structuredClone(FULL) : ui.state === 'not-started' ? {} : { screen: structuredClone(FULL.screen), frame: { a: 0 }, back: structuredClone(FULL.back) }; if (data.charge) data.charge.tags = [];
+const bad = (id) => data[id]?.a || 0, word = (c) => GROUPS[c.g].words[data[c.id].a];
+$('#f').innerHTML = `${GROUPS.map((g, i) => `<section class="grp"><div><h2>${g.name}</h2><button type="button" class="ui-btn ui-btn--sm" data-rest="${i}">${g.rest}</button></div>${g.list.map(([id, name, tags]) => `<div class="chk" id="c-${id}"><div><span class="q" id="q-${id}">${name}</span><div class="ans" role="radiogroup" aria-labelledby="q-${id}">${g.words.map((w, n) => `<label class="t${i && n === 1 ? 0 : n}"><input type="radio" name="${id}" value="${n}"><span>${w}</span></label>`).join('')}</div></div>
+  <div class="more" hidden><div class="ui-row" role="group" aria-label="${name}: what is it">${tags.map((t) => `<button type="button" class="ui-btn ui-btn--sm ui-btn--toggle" data-ui-press aria-pressed="false" data-tag="${t}">${t}</button>`).join('')}</div><input class="ui-input" aria-label="${name}: note" placeholder="Note, if it needs one"></div></div>`).join('')}</section>`).join('')}<div class="end only-wide"><button class="ui-btn ui-btn--primary ui-btn--lg" data-save type="button"></button><span class="ui-muted" id="n"></span></div>`;
+$('#pic').innerHTML = `<svg viewBox="0 0 264 250"><g transform="translate(4 4)"><rect class="b o" data-p="frame" width="118" height="242" rx="20"/><rect class="d" data-p="screen touch power" x="6" y="6" width="106" height="230" rx="15"/><rect class="b" data-p="sound" x="40" y="12" width="38" height="10" rx="5"/><rect class="d" data-p="buttons" x="-3" y="52" width="5" height="44" rx="2"/></g><g transform="translate(138 4)"><rect class="b" data-p="back" width="118" height="242" rx="20"/><rect class="b o" data-p="frame" width="118" height="242" rx="20"/><rect class="d" x="10" y="10" width="50" height="50" rx="12"/><circle class="b" data-p="lens" cx="25" cy="25" r="9"/><circle class="b" data-p="lens" cx="45" cy="45" r="9"/><rect class="d" data-p="port charge" x="46" y="234" width="26" height="8" rx="4"/></g></svg>`;
+function draw() { ALL.forEach((c) => { const d = data[c.id], el = $(`#c-${c.id}`), more = $('.more', el); if (d) { $(`[value="${d.a}"]`, el).checked = true; el.classList.remove('is-due'); } more.hidden = !d?.a; $$('[data-tag]', el).forEach((b) => b.setAttribute('aria-pressed', !!d?.tags?.includes(b.dataset.tag))); const i = $('.ui-input', el); if (i !== document.activeElement) i.value = d?.note || ''; });
+  $$('[data-p]').forEach((p) => { const a = Math.max(...p.dataset.p.split(' ').map((id) => (ALL.find((c) => c.id === id).g && bad(id) === 1 ? 0 : bad(id)))); p.classList.toggle('w1', a === 1); p.classList.toggle('w2', a === 2); });
+  GROUPS.forEach((g, i) => { $(`[data-rest="${i}"]`).hidden = g.list.every(([id]) => data[id]); }); const left = ALL.filter((c) => !data[c.id]).length; $('#n').textContent = left ? `${left} of ${ALL.length} left` : ''; $('#n2').textContent = left ? `${left} of ${ALL.length} left` : 'All checked'; $$('[data-save]').forEach((b) => { b.textContent = saved ? 'Change' : 'Save the check'; b.classList.toggle('ui-btn--primary', !saved); }); $('#work').hidden = saved; $('#done').hidden = !saved; if (saved) result(); }
+function result() { const wrong = ALL.filter((c) => data[c.id].a), n = wrong.filter((c) => data[c.id].a === 2 || !c.g).length; $('#h').textContent = n ? `${few(n, 'fault')} before the repair` : 'No faults before the repair'; $('#sub').textContent = 'Priya Raghunathan, repair 2046. Monday 28 December, 9:12 am.';
+  $('#done').innerHTML = `<ul>${wrong.map((c) => { const d = data[c.id], t = (d.tags || []).join(', ').toLowerCase(); return `<li><b>${c.name}</b><span>${word(c)}${t ? `: ${t}` : ''}${d.note ? `. ${esc(d.note)}` : ''}</span></li>`; }).join('')}<li><b>${few(ALL.length - wrong.length, 'other check')}</b><span>In order</span></li></ul><div class="only-wide"><button class="ui-btn" data-save>Change</button></div>`; }
+$('#f').addEventListener('change', (e) => { if (e.target.type !== 'radio') return; const id = e.target.name; data[id] = { tags: [], ...data[id], a: +e.target.value }; if (!data[id].a) data[id] = { a: 0 }; draw(); });
+$('#f').addEventListener('input', (e) => { const c = e.target.closest('.chk'); if (e.target.type !== 'radio' && c) data[c.id.slice(2)].note = e.target.value; });
+$('#f').addEventListener('click', (e) => { const t = e.target.closest('[data-tag]'), r = e.target.closest('[data-rest]'); if (t) { const id = t.closest('.chk').id.slice(2); setTimeout(() => { data[id].tags = $$('[aria-pressed="true"]', t.closest('.chk')).map((b) => b.dataset.tag); }, 0); }
+  if (r) { const ids = GROUPS[r.dataset.rest].list.map(([id]) => id).filter((id) => !data[id]); ids.forEach((id) => { data[id] = { a: 0 }; }); draw(); $(`[name="${ids[0]}"]:checked`).focus({ preventScroll: true }); ui.toast(`${few(ids.length, 'check')} set to ${low(GROUPS[r.dataset.rest].words[0])}`, { action: 'Undo', onAction() { ids.forEach((id) => { delete data[id]; $$(`[name="${id}"]`).forEach((i) => { i.checked = false; }); }); draw(); } }); } });
+$('#f').addEventListener('submit', (e) => e.preventDefault());
+['focusin', 'pointerover'].forEach((t) => $('#f').addEventListener(t, (e) => { const id = e.target.closest('.chk')?.id.slice(2); $$('[data-p]').forEach((p) => p.classList.toggle('is-on', !!id && p.dataset.p.split(' ').includes(id))); }));
+document.addEventListener('click', (e) => { if (!e.target.closest('[data-save]')) return; if (saved) saved = false; else { const due = ALL.filter((c) => !data[c.id]); if (due.length) { due.forEach((c) => $(`#c-${c.id}`).classList.add('is-due')); const el = $(`#c-${due[0].id}`); el.scrollIntoView({ block: 'center' }); $('input', el).focus({ preventScroll: true }); ui.say(`${due.length} checks have no answer yet`); return; } saved = true; }
+  if (!saved) { $('#h').textContent = 'Check the phone'; $('#sub').textContent = 'Priya Raghunathan, repair 2046'; } draw(); scrollTo({ top: 0 }); $('#h').focus({ preventScroll: true }); });
+draw();
+</script>
+</body>
+</html>

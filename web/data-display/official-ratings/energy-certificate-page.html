@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Energy certificate page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+[hidden] { display: none !important; }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 960px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); display: grid; gap: var(--sp-6); }
+.wrap > *, .stack > * { min-width: 0; }
+.stack { display: grid; gap: var(--sp-4); align-content: start; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-16); gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+.g-A { --g: var(--good); } .g-B { --g: color-mix(in oklab, var(--good) 72%, var(--warn)); } .g-C { --g: color-mix(in oklab, var(--good) 38%, var(--warn)); } .g-D { --g: var(--warn); }
+.g-E { --g: color-mix(in oklab, var(--warn) 66%, var(--bad)); } .g-F { --g: color-mix(in oklab, var(--warn) 32%, var(--bad)); } .g-G { --g: var(--bad); } .g-none { --g: var(--text-muted); }
+.tag { display: inline-grid; place-items: center start; flex: none; background: var(--g); color: var(--surface); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; line-height: 1; min-width: 38px; height: 24px; padding: 0 16px 0 9px; font-size: var(--fs-14); clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%); }
+.tag--lg { height: 64px; min-width: 104px; font-size: 40px; padding: 0 36px 0 18px; clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 50%, calc(100% - 26px) 100%, 0 100%); }
+.num { display: inline-grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: var(--r-sm); background: var(--g); color: var(--surface); font-weight: var(--fw-strong); font-size: var(--fs-14); line-height: 1; }
+.num--lg { width: 64px; height: 64px; font-size: 40px; border-radius: var(--r-md); }
+.num.is-none, .tag.is-none { background: var(--surface-2); color: var(--text-muted); }
+/* ---- this option ---- */
+.wrap { max-width: 1040px; }
+.top { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--sp-5); align-items: center; }
+.top .tag--lg { height: 88px; font-size: 48px; min-width: 128px; }
+.verdict { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); margin: 0; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: var(--sp-10); align-items: start; }
+.steps { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .steps label { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: var(--sp-1) var(--sp-3); align-items: center; padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); cursor: pointer; } .steps label:hover { background: var(--wash-1); }
+.steps .pts { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.then { position: sticky; top: var(--sp-5); border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: var(--sp-5); display: grid; gap: var(--sp-3); }
+.then .row { display: flex; align-items: center; gap: var(--sp-3); } .then .tag { height: 40px; min-width: 64px; font-size: var(--fs-24); padding: 0 24px 0 12px; clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%); }
+.parts .is-low { color: var(--bad); }
+@media (max-width: 860px) { .top { grid-template-columns: auto minmax(0, 1fr); } .top .acts { grid-column: 1 / -1; } .top .tag--lg { height: 72px; min-width: 104px; font-size: 40px; } .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } html { --bar-bottom: 104px; } .then { bottom: 0; top: auto; border-radius: var(--r-lg) var(--r-lg) 0 0; box-shadow: var(--shadow); background: var(--surface); padding: var(--sp-3) var(--sp-4); } .then dl { display: none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="stack">
+    <div><h1 class="h1">14 Alder Row, Flat 3</h1><p class="p ui-muted">Energy performance certificate, top-floor flat, 64 m²</p></div>
+    <div class="top"><span id="g"></span><div><p class="verdict" id="v"></p><p class="p ui-muted" id="vs"></p></div>
+      <div class="ui-row acts"><button class="ui-btn" id="pr"><i data-ui-icon="printer"></i>Print</button><button class="ui-btn" id="cp"><i data-ui-icon="link"></i>Copy link</button></div></div>
+    <div class="ui-alert ui-alert--bad" id="al" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title" id="alt"></p><p id="alp"></p></div></div>
+  </header>
+  <div class="two">
+    <div class="stack" style="gap:var(--sp-8)">
+      <section><div class="ui-heading"><h2>What would make it better</h2></div><ul class="steps" id="st"></ul></section>
+      <section class="parts"><div class="ui-heading"><h2>What the assessor found</h2></div><dl class="ui-dl ui-dl--rows" id="pt"></dl></section>
+      <section><div class="ui-heading"><h2>About this certificate</h2></div><dl class="ui-dl ui-dl--rows" id="ab"></dl></section>
+    </div>
+    <aside class="then" aria-label="After the improvements you ticked"><p class="quiet" id="tl"></p><div class="row"><span id="tg"></span><b class="h2" id="tp" role="status"></b></div><dl class="ui-dl" id="td"></dl></aside>
+  </div>
+</main>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, S = ui.state;
+const gbp = (n) => '£' + Math.round(n).toLocaleString('en-GB');
+/* Energy bands of homes: letter, lowest score, highest score */
+const BANDS = [['A', 92, 100], ['B', 81, 91], ['C', 69, 80], ['D', 55, 68], ['E', 39, 54], ['F', 21, 38], ['G', 1, 20]];
+const bandOf = (n) => BANDS.find(([, lo]) => n >= lo)[0];
+/* Food hygiene: number, words, colour of the grade */
+const HYG = [['Urgent improvement needed', 'G'], ['Major improvement needed', 'F'], ['Some improvement needed', 'E'], ['Generally satisfactory', 'C'], ['Good', 'B'], ['Very good', 'A']];
+const tag = (g, big) => `<span class="tag g-${g}${big ? ' tag--lg' : ''}">${g}</span>`;
+const hyg = (n, big) => `<span class="num g-${HYG[n][1]}${big ? ' num--lg' : ''}">${n}</span>`;
+
+/* ---- this option ---- */
+const F = S === 'too-low-to-let', X = S === 'expired', now = F ? 34 : 58, bill = F ? 2780 : 1940;
+const STEPS = F ? [['New boiler', 2800, 520, 11], ['Insulate the loft', 1100, 410, 10], ['Insulate the walls inside', 6400, 360, 9], ['New windows', 5200, 160, 6]] : [['Insulate the walls inside', 6400, 270, 9], ['Solar panels, shared with the building', 2900, 150, 6], ['New windows at the back', 3200, 80, 4], ['Heating controls in each room', 350, 90, 3], ['Jacket for the hot water tank', 40, 45, 2]];
+const PARTS = [['Walls', 'No insulation', F ? 'Very poor' : 'Poor'], ['Roof', F ? 'No insulation' : '270 mm of insulation', F ? 'Very poor' : 'Good'], ['Windows', 'Mostly double glazed', 'Average'], ['Heating', F ? 'Old boiler' : 'Gas boiler and radiators', F ? 'Poor' : 'Good'], ['Lighting', 'Low energy in all rooms', 'Very good']];
+const b = bandOf(now), next = BANDS[BANDS.findIndex((x) => x[0] === b) - 1], on = new Set(S === 'all-improvements' ? STEPS.map((_, i) => i) : S === 'default' ? [4] : []);
+$('g').innerHTML = `<span class="tag tag--lg g-${b}" role="img" aria-label="Energy rating ${b}">${b}</span>`;
+$('v').textContent = X ? 'Ran out on 19 August 2026' : F ? 'Cannot be let as it is' : `Can be let. Costs about ${gbp(bill)} a year`;
+$('vs').textContent = `Score ${now} of 100. ${X ? 'It was a D when it was made.' : F ? `Costs about ${gbp(bill)} a year.` : 'Valid until 14 March 2034.'}`;
+if (X || F) { $('al').hidden = false; $('alt').textContent = X ? 'A new certificate is needed before the flat is sold or let' : 'A rented home needs at least an E in England and Wales'; $('alp').textContent = X ? 'Certificates are valid for 10 years. The figures below may be out of date.' : '5 more points are enough. Tick an improvement below to see what it does.'; }
+$('st').innerHTML = STEPS.map(([t, c, s, p], i) => `<li><label><input class="ui-check" type="checkbox" data-i="${i}"${on.has(i) ? ' checked' : ''}><span class="ui-two ui-two--wrap"><span>${t}</span><small>About ${gbp(c)}, saves ${gbp(s)} a year</small></span><span class="pts">+${p} points</span></label></li>`).join('');
+$('pt').innerHTML = PARTS.map(([a, d, r]) => `<div><dt>${a}</dt><dd><span class="ui-two ui-two--wrap"><span${/oor/.test(r) ? ' class="is-low"' : ''}>${r}</span><small>${d}</small></span></dd></div>`).join('');
+$('ab').innerHTML = `<div><dt>Number</dt><dd class="ui-num">0380-2741-9912-6605</dd></div><div><dt>Assessed on</dt><dd>${X ? '19 August 2016' : '14 March 2024'}</dd></div><div><dt>Assessor</dt><dd>Farida Whitcombe, accredited</dd></div><div><dt>Something wrong?</dt><dd>assessor@whitcombe.example</dd></div>`;
+function sum() {
+  let p = now, c = 0, s = 0; for (const i of on) { p += STEPS[i][3]; c += STEPS[i][1]; s += STEPS[i][2]; } const g = bandOf(p), up = BANDS[BANDS.findIndex((x) => x[0] === g) - 1];
+  $('tl').textContent = on.size ? `With ${on.size === 1 ? '1 improvement' : on.size + ' improvements'}` : 'Tick an improvement';
+  $('tg').innerHTML = `<span class="tag g-${g}">${g}</span>`; $('tp').textContent = g !== b ? `Score ${p}, up from ${b}` : `Score ${p}. ${up[1] - p} more for ${/[AEF]/.test(up[0]) ? 'an' : 'a'} ${up[0]}`;
+  $('td').innerHTML = `<dt>Work costs</dt><dd class="ui-num">${gbp(c)}</dd><dt>Saves a year</dt><dd class="ui-num">${gbp(s)}</dd><dt>Yearly bill</dt><dd class="ui-num">${gbp(bill - s)}</dd>`;
+}
+$('st').addEventListener('change', (e) => { const i = +e.target.dataset.i; e.target.checked ? on.add(i) : on.delete(i); sum(); });
+$('pr').addEventListener('click', () => { try { print(); } catch { ui.toast('Printing is not possible here'); } });
+$('cp').addEventListener('click', () => { navigator.clipboard?.writeText('certificates.example/0380-2741-9912-6605').catch(() => {}); ui.toast('Link copied. Anybody can open it.'); });
+sum();
+</script>
+</body>
+</html>

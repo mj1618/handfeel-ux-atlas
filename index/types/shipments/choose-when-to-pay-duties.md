@@ -74,3 +74,4 @@ Question first, then address, then the order. Both cards have the full width.
 
 - [Duties and import taxes at checkout](https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments/duties-at-checkout.md): Import charges are a line in the total, so the price at checkout is the final price.
 - [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md): Pay for an order with as few questions as possible, and be sure it worked.
+- Alternative to [Import duty and tax calculator](https://mj1618.github.io/handfeel-ux-atlas/index/types/customs-declarations/import-duty-calculator.md) in Customs declarations, goods codes and import duty: Say what it is, where it was made and what it costs. The sum to pay stands beside it.

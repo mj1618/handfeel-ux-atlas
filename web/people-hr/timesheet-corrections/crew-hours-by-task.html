@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-11-20">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crew hours by task</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  h1, h2, h3, p, ul, ol, fieldset { margin: 0; } ul, ol, fieldset { padding: 0; border: 0; list-style: none; } p { text-wrap: pretty; } .muted { color: var(--text-muted); }
+  .pg { width: min(1120px, 100% - 64px); margin: 0 auto; padding: 32px 0 48px; } h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.012em; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  @media (max-width: 860px) { .pg { width: calc(100% - 32px); padding: 20px 0 40px; } h1 { font-size: 22px; line-height: 28px; } }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px 56px; align-items: start; } .sub { margin: 4px 0 20px; } .tk { padding: 16px 0; border-top: 1px solid var(--line); display: grid; gap: 12px; } .tk__h { display: flex; gap: 12px; align-items: center; } .tk__h .ui-two { flex: 1; } .tk__h b { font-variant-numeric: tabular-nums; }
+  .ppl { display: flex; flex-wrap: wrap; gap: 8px; } .pp { position: relative; } .pp input { position: absolute; opacity: 0; } .pp span.b { display: inline-flex; gap: 8px; align-items: center; height: 40px; padding: 0 14px 0 6px; border: 1px solid var(--line-press); border-radius: 20px; cursor: pointer; } .pp span.b:hover { background: var(--wash-1); } .pp :checked + .b { background: var(--wash-accent); border-color: var(--accent); font-weight: var(--fw-medium); box-shadow: inset 0 0 0 1px var(--accent); } .pp :focus-visible + .b { outline: 2px solid var(--accent); outline-offset: 2px; } .pp .part { font-variant-numeric: tabular-nums; }
+  .form { display: grid; gap: 20px; padding: 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); margin-bottom: 20px; } .r { display: grid; grid-template-columns: minmax(0, 1fr) 160px; gap: 16px; } .fa { display: flex; gap: 8px; flex-wrap: wrap; }
+  .sum li { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; padding: 8px 0; } .bar { grid-column: 2 / -1; height: 6px; border-radius: 3px; background: var(--surface-2); overflow: clip; display: flex; } .bar i { background: var(--text-muted); } .bar i.o { background: var(--accent); } .gap { color: var(--warn); font-weight: var(--fw-medium); } .sum h2 { margin-bottom: 8px; } .send { margin-top: 16px; }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .form { padding: 16px; } .r { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="pg"><div class="two">
+  <section><h1>What did the crew do today?</h1><p class="muted sub">Friday 20 November, Harbour House level 4</p>
+    <form class="form" id="form" novalidate hidden><div class="r"><div class="ui-field"><label class="ui-label" for="code">Work</label><span class="ui-select"><select id="code"></select></span></div><div class="ui-field"><label class="ui-label" for="hr">Hours each</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="Less"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="hr" type="number" min="0.5" max="16" step="0.5" value="4"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="More"><i data-ui-icon="plus sm"></i></button></div></div></div>
+      <fieldset class="ui-field"><legend class="ui-label">Who</legend><div class="ppl" id="who"></div><p class="ui-error" id="we" hidden><i data-ui-icon="alert sm"></i><span>Press at least one person</span></p></fieldset><div class="fa"><button class="ui-btn ui-btn--primary" id="save"></button><button class="ui-btn" type="button" id="cancel">Cancel</button><button class="ui-btn ui-btn--danger-quiet" type="button" id="del" style="margin-left:auto">Remove</button></div></form>
+    <button class="ui-btn" id="add"><i data-ui-icon="plus"></i>Add work</button><div id="list" style="margin-top:16px"></div>
+    <div class="ui-empty" id="none" hidden><h3>Nothing entered yet</h3><p>Say what was done, for how long, and press the people who did it.</p></div></section>
+  <aside class="sum"><h2 id="sh"></h2><ul id="sum"></ul><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block send" id="send"></button></aside>
+</div></main>
+<script>
+const $ = (id) => document.getElementById(id), hrs = (n) => `${+n.toFixed(2)}`, say = ui.say;
+const CREW = { owen: ['Owen Walsh', 'Labourer', 38], luis: ['Luis Ferreira', 'Carpenter', 46], priya: ['Priya Nair', 'Electrician', 52], tom: ['Tom Becker', 'Apprentice', 27], mei: ['Mei Tan', 'Plasterer', 45], aisha: ['Aisha Rahman', 'Painter', 42], jakub: ['Jakub Nowakowski', 'Carpenter', 46] };
+const first = (k) => CREW[k][0].split(' ')[0], face = (k, c = '') => `<span class="ui-avatar ${c} ui-avatar--${Object.keys(CREW).indexOf(k) % 6 + 1}" aria-hidden="true">${CREW[k][0].split(' ').map((w) => w[0]).join('')}</span>`;
+const clock = (m) => `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`, mins = (t) => { const x = /^(\d+):(\d+) (am|pm)$/.exec(t || ''); return x ? (x[1] % 12 + (x[3] === 'pm' ? 12 : 0)) * 60 + +x[2] : null; };
+const CODES = { car: ['Carpentry', '06-200'], pla: ['Plasterboard', '09-250'], pai: ['Painting', '09-900'], wir: ['Wiring', '26-050'], dem: ['Demolition', '02-100'], cle: ['Cleaning up', '01-740'] }, P = Object.keys(CREW), FULL = 8;
+let T, cur = null, sent = false; $('code').innerHTML = Object.entries(CODES).map(([k, [n, c]]) => `<option value="${k}">${n} (${c})</option>`).join('');
+const tot = (k) => T.reduce((s, t) => s + (t.who.includes(k) ? t.h : 0), 0);
+function draw() {
+  $('list').innerHTML = T.map((t, i) => i === cur ? '' : `<div class="tk"><div class="tk__h"><span class="ui-two"><span><b>${CODES[t.c][0]}</b></span><small>${hrs(t.h)} ${t.h === 1 ? 'hour' : 'hours'} each, ${hrs(t.h * t.who.length)} in all</small></span>${sent ? '' : `<button class="ui-btn ui-btn--sm" data-e="${i}" aria-label="Change ${CODES[t.c][0]}, ${hrs(t.h)} hours">Change</button>`}</div><div class="ppl">${t.who.map((k) => `<span class="ui-person">${face(k, 'ui-avatar--sm')}<span>${first(k)}</span></span>`).join('')}</div></div>`).join('');
+  $('none').hidden = T.length > 0 || cur !== null; $('add').hidden = cur !== null || sent; const gaps = P.filter((k) => tot(k) < FULL);
+  $('sh').textContent = sent ? 'Sent to payroll' : gaps.length === P.length && !T.length ? 'Hours of each person' : gaps.length ? `${gaps.length} ${gaps.length === 1 ? 'person is' : 'people are'} under ${FULL} hours` : 'Everybody has a full day';
+  const top = Math.max(FULL, ...P.map(tot));
+  $('sum').innerHTML = P.slice().sort((a, b) => (tot(b) < FULL) - (tot(a) < FULL)).map((k) => { const n = tot(k); return `<li>${face(k, 'ui-avatar--sm')}<span class="ui-truncate">${CREW[k][0]}</span><span class="ui-num ${n < FULL && T.length ? 'gap' : ''}">${hrs(n)} h${n > FULL ? `, ${hrs(n - FULL)} over` : ''}</span><span class="bar"><i style="width:${Math.min(n, FULL) / top * 100}%"></i><i class="o" style="width:${Math.max(0, n - FULL) / top * 100}%"></i></span></li>`; }).join('');
+  const a = P.reduce((s, k) => s + tot(k), 0); $('send').textContent = sent ? 'Take back' : `Send ${hrs(a)} hours`; $('send').disabled = !a || cur !== null; $('send').classList.toggle('ui-btn--primary', !sent && cur === null);
+}
+function open(i) { cur = i; const t = T[i] || { c: 'cle', h: 1, who: [] }; $('code').value = t.c; $('hr').value = t.h; $('we').hidden = true; $('who').innerHTML = `<button class="ui-btn" type="button" id="ev" style="border-radius:20px;height:40px">Everyone</button>` + P.map((k) => `<label class="pp"><input type="checkbox" value="${k}" ${t.who.includes(k) ? 'checked' : ''}><span class="b">${face(k, 'ui-avatar--sm')}${first(k)}</span></label>`).join(''); $('del').hidden = !T[i]; $('form').hidden = false; label(); draw(); }
+const picked = () => [...$('who').querySelectorAll(':checked')].map((x) => x.value), label = () => { const n = picked().length; $('save').textContent = n ? `${T[cur] ? 'Save' : 'Add'} ${hrs(n * (+$('hr').value || 0))} hours` : T[cur] ? 'Save' : 'Add'; };
+const shut = () => { cur = null; $('form').hidden = true; draw(); };
+$('add').onclick = () => { open(T.length); $('code').focus(); }; $('list').onclick = (e) => { const b = e.target.closest('[data-e]'); if (b) { open(+b.dataset.e); $('hr').focus(); $('form').scrollIntoView({ block: 'nearest' }); } };
+$('form').addEventListener('input', () => { $('we').hidden = true; label(); }); $('who').addEventListener('click', (e) => { if (e.target.id !== 'ev') return; const l = [...$('who').querySelectorAll('input')], on = !l.every((x) => x.checked); l.forEach((x) => { x.checked = on; }); label(); });
+$('cancel').onclick = () => { shut(); $('add').focus(); }; $('del').onclick = () => { const i = cur, [t] = T.splice(i, 1); shut(); $('add').focus(); ui.toast(`${CODES[t.c][0]} removed`, { action: 'Undo', onAction() { T.splice(i, 0, t); draw(); } }); };
+$('form').onsubmit = (e) => { e.preventDefault(); const who = picked(); if (!who.length) { $('we').hidden = false; $('who').querySelector('input').focus(); return; } T[cur] = { c: $('code').value, h: Math.min(16, Math.max(.5, +$('hr').value || .5)), who }; shut(); $('add').focus(); say($('sh').textContent); };
+$('send').onclick = () => { sent = !sent; draw(); if (sent) { say('Hours sent'); ui.toast('Hours sent to payroll', { kind: 'good' }); } };
+document.addEventListener('ui:state', () => { const st = ui.state; sent = st === 'sent'; cur = null; T = st === 'empty' ? [] : [{ c: 'car', h: 8, who: ['luis', 'jakub'] }, { c: 'wir', h: 8, who: ['priya'] }, { c: 'pai', h: 8, who: ['aisha'] }, { c: 'pla', h: 5, who: ['mei', 'owen', 'tom'] }]; if (sent) T.push({ c: 'cle', h: 3, who: ['mei', 'owen', 'tom'] }); $('form').hidden = true; if (st === 'default') { T.push({ c: 'cle', h: 3, who: ['owen', 'tom'] }); T.push({ c: 'car', h: 1.5, who: ['luis'] }); T.splice(4, 1); open(T.length); $('hr').value = 3; $('who').querySelector('[value=owen]').checked = $('who').querySelector('[value=tom]').checked = true; label(); } draw(); });
+</script>
+</body>
+</html>

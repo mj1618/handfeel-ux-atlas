@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reviews beside the price</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.app, .wall, .done { max-width: 1040px; margin-inline: auto; padding: var(--sp-6) var(--sp-8) var(--sp-10); }
+.app h1, .wall h1, .done h1 { font-size: var(--fs-24); line-height: 1.25; font-weight: var(--fw-strong); margin: 0; text-wrap: balance; }
+.app-top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); margin-bottom: var(--sp-5); }
+.inv { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.inv li { display: grid; grid-template-columns: minmax(0, 1fr) 90px 110px 90px; align-items: center; gap: var(--sp-4); padding: var(--sp-3) 0; min-height: 60px; border-bottom: 1px solid var(--line); }
+.inv .ui-num { text-align: right; }
+.inv .act { justify-self: end; }
+.wall-x { display: flex; justify-content: flex-end; margin-bottom: var(--sp-2); }
+.done { max-width: 460px; text-align: center; padding-top: 14vh; display: grid; gap: var(--sp-3); justify-items: center; }
+.done .tick { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in oklab, var(--good) 14%, var(--surface)); color: var(--good); }
+.done .ui-btn { margin-top: var(--sp-3); }
+.fine { font-size: var(--fs-13); color: var(--text-muted); margin: 0; }
+.not-now { text-align: center; margin-top: var(--sp-2); }
+@media (max-width: 640px) {
+  .app, .wall, .done { padding: var(--sp-4) var(--sp-4) var(--sp-8); }
+  .app h1, .wall h1, .done h1 { font-size: 22px; }
+  .inv li { grid-template-columns: minmax(0, 1fr) auto; row-gap: var(--sp-1); }
+  .inv .st { grid-row: 2; } .inv .act { grid-row: 2; }
+}
+
+.two { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: var(--sp-12); align-items: start; }
+.offer { position: sticky; top: var(--sp-6); display: grid; gap: var(--sp-4); }
+.sum { font-size: var(--fs-32); font-weight: var(--fw-strong); line-height: 1.1; }
+.sum small { font-size: var(--fs-14); font-weight: var(--fw-regular); color: var(--text-muted); }
+.stars { display: inline-flex; gap: 2px; color: var(--text); vertical-align: -3px; }
+.stars svg { width: 18px; height: 18px; } .stars .off { color: var(--line-field); }
+.stars .on path { fill: currentColor; }
+.part { position: relative; display: inline-flex; } .part span { position: absolute; inset: 0 auto 0 0; overflow: hidden; display: block; } .part svg { flex: none; display: block; }
+.score { display: flex; align-items: center; gap: var(--sp-3); }
+.score > b { font-size: 40px; line-height: 1; }
+.bars { display: grid; gap: 2px; margin: var(--sp-4) 0 var(--sp-5); max-width: 380px; }
+.bars button { display: grid; grid-template-columns: 58px 1fr 44px; align-items: center; gap: var(--sp-3); min-height: 28px; padding: 0 var(--sp-2); margin-inline: calc(var(--sp-2) * -1); border: 0; background: none; color: inherit; font: inherit; font-size: var(--fs-13); text-align: left; border-radius: var(--r-md); cursor: pointer; }
+.bars button:hover { background: var(--wash-1); } .bars button[aria-pressed=true] { background: var(--wash-accent); }
+.bars i { display: block; height: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden; } .bars i::after { content: ''; display: block; height: 100%; width: var(--w); background: var(--text); }
+.bars .ui-num { text-align: right; }
+.q { margin: 0; padding: var(--sp-4) 0; border-top: 1px solid var(--line); display: grid; gap: var(--sp-2); }
+.q p { margin: 0; font-size: var(--fs-16); line-height: 1.5; text-wrap: pretty; } .q footer { font-size: var(--fs-13); color: var(--text-muted); }
+.q .re { font-size: var(--fs-14); padding-left: var(--sp-4); border-left: 2px solid var(--line); }
+.qh { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3); min-height: 36px; }
+@media (max-width: 860px) { .two { grid-template-columns: 1fr; gap: var(--sp-8); } .offer { position: static; } .bars button { min-height: 44px; } }
+
+</style>
+</head>
+<body>
+<main class="app" id="app" hidden>
+  <div class="app-top"><h1>Invoices</h1><span class="ui-small ui-muted" id="used">5 of 5 free invoices sent in December</span></div>
+  <ul class="inv" id="inv"></ul>
+</main>
+<main class="wall" id="wall"><div class="wall-x"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-leave aria-label="Not now, close"><i data-ui-icon="x"></i></button></div>
+  <div class="two">
+    <section class="offer" aria-label="Pro">
+      <h1>Send as many invoices as you like</h1>
+      <a class="ui-link" href="#rev" id="tostars" style="justify-self:start;padding-block:4px"><span id="mini"></span></a>
+      <div class="sum" id="sum"></div>
+      <span class="ui-segment" role="group" aria-label="Pay" style="justify-self:start"><button aria-pressed="true" data-value="year">Yearly</button><button aria-pressed="false" data-value="month">Monthly</button></span>
+      <button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="go"></button>
+      <p class="fine" id="fine"></p>
+      <div><p style="margin:0"><button class="ui-btn ui-btn--link" data-leave>Not now, keep it as a draft</button></p></div>
+    </section>
+    <section id="rev" aria-label="Reviews" tabindex="-1"><div id="head"></div><div class="qh" id="qh"></div><div id="qs"></div></section>
+  </div>
+</main>
+<main class="done" id="done" hidden>
+  <span class="tick"><i data-ui-icon="check"></i></span>
+  <h1 tabindex="-1" id="done-h">INV-0046 is sent</h1>
+  <p class="ui-muted" id="done-p" style="margin:0"></p>
+  <button class="ui-btn ui-btn--lg" id="done-b">Back to invoices</button>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const day = (n, y) => ui.date.text(ui.date.addDays(y ? ui.date.addMonths(ui.date.today(), y) : ui.date.today(), n || 0));
+const usd = n => ui.money(n);
+let sent = false;
+const INV = [['INV-0046', 'Harbour Bakery', 1240], ['INV-0045', 'Bellbird Primary School', 4290], ['INV-0044', 'Okafor and Daughters', 685.5], ['INV-0043', 'Pell Rowe Architects', 2150], ['INV-0042', 'Marlow Street Physiotherapy and Sports Rehabilitation', 940], ['INV-0041', 'Harbour Bakery', 1180]];
+function drawApp() {
+  $('inv').innerHTML = INV.map(([no, who, sum], i) => `<li><span class="ui-two"><span>${who}</span><small>${no}</small></span>
+    <span class="st"><span class="ui-status ${i || sent ? 'ui-status--done' : ''}">${i || sent ? 'Sent' : 'Draft'}</span></span><span class="ui-num">${usd(sum)}</span>
+    <span class="act">${!i && !sent ? '<button class="ui-btn ui-btn--primary" id="again">Send</button>' : ''}</span></li>`).join('');
+  $('used').textContent = sent ? 'Pro: no limit on invoices' : '5 of 5 free invoices sent in December';
+  if ($('again')) $('again').onclick = () => openWall();
+}
+function only(id) { for (const v of ['app', 'wall', 'done']) if ($(v)) $(v).hidden = v !== id; scrollTo(0, 0); }
+function finish(line) {
+  sent = true; drawApp(); $('done-p').textContent = line; only('done'); ui.settle($('done')); $('done-h').focus();
+}
+function pay(btn, line, then) {
+  if (btn.getAttribute('aria-busy') === 'true') return;
+  btn.setAttribute('aria-busy', 'true');
+  setTimeout(() => { btn.removeAttribute('aria-busy'); then ? then() : finish(line); }, 900);
+}
+$('done-b').onclick = () => { only('app'); $('app').querySelector('h1').tabIndex = -1; $('app').querySelector('h1').focus(); };
+function openWall() { only('wall'); $('wall').querySelector('h1').tabIndex = -1; $('wall').querySelector('h1').focus(); }
+function leave() { drawApp(); only('app'); ui.toast('INV-0046 is still a draft'); $('again').focus(); }
+document.querySelectorAll('[data-leave]').forEach(b => b.onclick = leave);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('wall').hidden && !document.querySelector('.ui-menu:popover-open, .ui-popover:popover-open, dialog[open]')) leave(); });
+const star = on => `<svg class="ui-icon ${on ? 'on' : 'off'}" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.6l2.3 4.7 5.1.7-3.7 3.6.9 5.1L10 14.3l-4.6 2.4.9-5.1L2.600 8l5.100-.7z"/></svg>`;
+const stars = n => `<span class="stars" role="img" aria-label="${n} of 5 stars">${[1, 2, 3, 4, 5].map(i => { const part = Math.min(1, Math.max(0, n - i + 1)); return part % 1 ? `<span class="part">${star(false)}<span style="width:${part * 100}%">${star(true)}</span></span>` : star(part); }).join('')}</span>`;
+const ALL = [
+  [5, 'I send 30 invoices a month. The reminders got my late payers down from nine to two.', 'Mia Tran', 'Electrician, on Pro for 2 years', '14 Dec 2026'],
+  [5, 'Customers pay by card straight from the invoice, most of them the same day.', 'Joel Abara', 'Bike repair shop, on Pro for 8 months', '2 Dec 2026'],
+  [4, 'Does what it says. I wish the reports went back further than two years.', 'Sofia Lindqvist', 'Bookkeeper, on Pro for 3 years', '27 Nov 2026'],
+  [4, 'Easy to set up, and the price has not changed since I joined.', 'Hamish Crowe', 'Garden design, on Pro for 1 year', '19 Nov 2026'],
+  [3, 'Good for invoices. For stock I still need another program.', 'Priya Raghunathan', 'Homewares shop, on Pro for 5 months', '8 Nov 2026'],
+  [2, 'Reminders went out on a public holiday and I could not stop them.', 'Karen Doyle', 'Cleaning company, on Pro for 1 year', '30 Oct 2026', 'You can now skip public holidays: Settings, Reminders.'],
+  [1, 'Too much for me. I write four invoices a month and went back to Free.', 'Luca Moretti', 'Piano teacher, was on Pro for 1 month', '11 Oct 2026', 'Free is the right plan for four invoices. Your refund went out the same day.']];
+const N = { 5: 1002, 4: 193, 3: 51, 2: 23, 1: 15 }, TOTAL = 1284;
+let pick = 0, few = false, len = 'year', shown = 3;
+function price() {
+  const y = len === 'year';
+  $('sum').innerHTML = `${y ? '$190' : '$19'} <small>a ${y ? 'year, 2 months free' : 'month'}</small>`;
+  $('go').textContent = `Pay ${y ? '$190' : '$19'} and send INV-0046`;
+  $('fine').textContent = `Visa ending 4242. Renews ${y ? day(0, 12) : day(0, 1)}, until you cancel. GST included.`;
+}
+function head() {
+  $('mini').innerHTML = few ? '3 reviews so far' : `${stars(4.7)} 4.7 from 1,284 reviews`;
+  $('head').innerHTML = few ? '<h2 class="ui-title">3 reviews so far</h2><p class="ui-muted">Too few for an average. Here they all are.</p>'
+    : `<div class="score"><b class="ui-num">4.7</b><span>${stars(4.7)}<br><span class="ui-small ui-muted">1,284 reviews by people who pay</span></span></div>
+      <div class="bars">${[5, 4, 3, 2, 1].map(n => `<button aria-pressed="false" data-n="${n}"><span>${n} star${n > 1 ? 's' : ''}</span><i style="--w:${N[n] / TOTAL * 100}%"></i><span class="ui-num">${N[n].toLocaleString('en-AU')}</span></button>`).join('')}</div>`;
+}
+function list() {
+  const src = few ? ALL.slice(1, 4) : ALL, hits = pick ? src.filter(r => r[0] === pick) : src, show = few || pick ? hits : hits.slice(0, shown);
+  $('head').querySelectorAll('[data-n]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.n === pick));
+  $('qh').hidden = few;
+  $('qh').innerHTML = pick ? `<b>${pick} star${pick > 1 ? 's' : ''}, newest first</b><button class="ui-btn ui-btn--ghost ui-btn--sm" id="all">Show all</button>` : '<b>Newest first</b>';
+  $('qs').innerHTML = show.map(([n, t, who, what, when, re]) => `<blockquote class="q"><span>${stars(n)}</span><p>${t}</p><footer><b>${who}</b>, ${what}. ${when}</footer>${re ? `<div class="re"><b>Our answer:</b> ${re}</div>` : ''}</blockquote>`).join('')
+    + (!few && !pick && shown < ALL.length ? '<button class="ui-btn" id="more">Show more reviews</button>' : '');
+  if ($('all')) $('all').onclick = () => { const n = pick; pick = 0; list(); $('head').querySelector(`[data-n="${n}"]`).focus(); };
+  if ($('more')) $('more').onclick = () => { const at = shown; shown = ALL.length; list(); const q = $('qs').children[at]; q.tabIndex = -1; q.focus(); };
+}
+$('head').onclick = e => { const b = e.target.closest('[data-n]'); if (b) { pick = +b.dataset.n === pick ? 0 : +b.dataset.n; list(); ui.say(pick ? pick + ' star reviews' : 'All reviews'); } };
+$('tostars').onclick = e => { e.preventDefault(); $('rev').scrollIntoView({ block: 'start' }); $('rev').focus({ preventScroll: true }); };
+$('wall').querySelector('.ui-segment').addEventListener('ui:change', e => { len = e.detail.value; price(); });
+$('go').onclick = () => pay($('go'), `You are on Pro. ${len === 'year' ? '$190.00' : '$19.00'} was paid with Visa ending 4242.`);
+document.addEventListener('ui:state', () => { few = ui.state === 'few-reviews'; pick = ui.state === 'low-stars' ? 2 : 0; shown = 3; price(); head(); list(); });
+drawApp();
+</script>
+</body>
+</html>

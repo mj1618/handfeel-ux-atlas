@@ -80,3 +80,4 @@ The table becomes cards: reading and reason first, then the patient, Call at the
 - [Ward list by early warning score](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists/ward-list.md) in Patient lists: Everybody on the ward with one score. The sickest is on top, late checks are red.
 - [Patient list](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists/patient-table.md) in Patient lists: One row per patient: last visit, next visit and what is due. The latest due one is first.
 - [Chronic condition diary](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-health-readings/condition-diary.md): Sugar, meals and pills stand in one day by time, with the readings drawn above them.
+- Alternative to [Central monitoring station](https://mj1618.github.io/handfeel-ux-atlas/index/types/live-health-monitors/central-station.md) in Live health monitors: All beds of a ward in one grid; the title and one red bed say who needs somebody now.

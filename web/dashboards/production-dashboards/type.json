@@ -1,0 +1,952 @@
+{
+  "id": "production-dashboards",
+  "name": "Production and machine quality dashboards",
+  "section": "dashboards",
+  "job": "See whether the machines make good parts at the right speed, and what costs the most time or quality.",
+  "summary": "OEE with three rings, machine status board, loss waterfall, ranked losses, control charts for average, share, drift.",
+  "usefulness": 22,
+  "aka": [
+    "OEE dashboard",
+    "overall equipment effectiveness",
+    "manufacturing dashboard",
+    "shop floor dashboard",
+    "downtime dashboard",
+    "SPC chart",
+    "control chart",
+    "Shewhart chart",
+    "process behaviour chart",
+    "Levey-Jennings chart",
+    "quality dashboard"
+  ],
+  "tags": [
+    "factory",
+    "machines",
+    "downtime",
+    "quality",
+    "SPC",
+    "charts",
+    "shift",
+    "manufacturing"
+  ],
+  "decide": [
+    {
+      "if": "One figure for a line or a shift is wanted, with its parts",
+      "use": "oee-dashboard",
+      "because": "The three rings show at once whether stops, speed or faults pull it down."
+    },
+    {
+      "if": "A shift lead looks after several machines right now",
+      "use": "machine-status-board",
+      "because": "The stopped one is on top, and its reason can be given on the spot."
+    },
+    {
+      "if": "You explain to others where the shift went",
+      "use": "loss-waterfall",
+      "because": "It starts with the planned time and ends with the good boxes, step by step."
+    },
+    {
+      "if": "The question is what to fix first",
+      "use": "top-losses-ranked",
+      "because": "The few reasons that cost the most stand above a line, each with what it would bring."
+    },
+    {
+      "if": "You measure parts: height, weight, temperature",
+      "use": "control-chart",
+      "because": "It tells chance from a real change, for the average and for the spread."
+    },
+    {
+      "if": "You count good and faulty parts",
+      "use": "faulty-share-chart",
+      "because": "The limits follow the number checked, so a small day does not raise a false alarm."
+    },
+    {
+      "if": "A slow drift costs you money before a limit is broken",
+      "use": "running-sum-chart",
+      "because": "Small differences add up, and it names the time the drift began."
+    }
+  ],
+  "compare": {
+    "criteria": [
+      "Question it answers",
+      "Looked at",
+      "Needs",
+      "You act by",
+      "On a phone"
+    ],
+    "rows": {
+      "oee-dashboard": [
+        "How good was the shift?",
+        "After each shift",
+        "Time, count, faults",
+        "Opening the weakest part",
+        "Good: rings in a row"
+      ],
+      "machine-status-board": [
+        "What stands still now?",
+        "All day",
+        "A signal per machine",
+        "Giving the reason",
+        "Good: strip under the name"
+      ],
+      "loss-waterfall": [
+        "Where did the time go?",
+        "In the morning meeting",
+        "Reasons for each loss",
+        "Unfolding a step",
+        "Good: lies on its side"
+      ],
+      "top-losses-ranked": [
+        "What do we fix first?",
+        "Once a week",
+        "Reasons for each loss",
+        "Giving it to someone",
+        "Good: a list"
+      ],
+      "control-chart": [
+        "Is the process steady?",
+        "At every sample",
+        "Five measured parts",
+        "Stopping, noting the cause",
+        "Fair: 23 points fit"
+      ],
+      "faulty-share-chart": [
+        "Unusually many faults?",
+        "Once a day",
+        "Checked and faulty",
+        "Looking at the kinds",
+        "Good: 20 days fit"
+      ],
+      "running-sum-chart": [
+        "Is it drifting, since when?",
+        "At every sample",
+        "Measured parts, a target",
+        "Adjusting, starting again",
+        "Fair: 23 points fit"
+      ]
+    }
+  },
+  "smallVariations": [
+    "Rings, bars or plain figures for the three parts",
+    "Shift, day, week or order as the period",
+    "Target as a line, a mark or words",
+    "Limits at three sigma, or at two and three",
+    "Single values instead of samples of five (individuals and moving range)",
+    "Count of faults per part instead of share faulty",
+    "Machine names or pictures",
+    "A bigger version for a screen in the hall",
+    "Export to a spreadsheet"
+  ],
+  "pitfalls": [
+    "OEE without its three parts. 65% alone tells nobody what to do.",
+    "Adding or averaging the three parts. They are multiplied.",
+    "Averaging OEE over lines with different plans. Weigh it by planned time.",
+    "Speed over 100%: the full speed in the settings is wrong. Say so, do not show a record.",
+    "Treating a missing count as zero faults.",
+    "Control limits taken from the drawing. Limits come from the process, tolerances from the customer, and they are not the same.",
+    "Working out the limits again with every new point. The drift then moves its own limits.",
+    "A red point without a place for the cause. The same break comes back.",
+    "Adjusting the machine after every point inside the limits. That makes it worse.",
+    "Too many alarm rules at once: each one adds false alarms.",
+    "Ranking people by the figures of their machine.",
+    "A large slice called Other. Ask for the reason while the crew is still there."
+  ],
+  "usedIn": [
+    "dashboards",
+    "daily-operations-dashboards"
+  ],
+  "goesWith": [
+    "stat-tiles",
+    "trend-charts",
+    "bar-share-charts",
+    "chart-legends-tooltips",
+    "daily-operations-dashboards"
+  ],
+  "sources": [
+    {
+      "title": "Overall equipment effectiveness",
+      "url": "https://www.odoo.com/documentation/18.0/applications/inventory_and_mrp/manufacturing/reporting/oee.html",
+      "publisher": "Odoo",
+      "howUsed": "OEE per work centre as bars, a pie of time for a single one, and a list of time entries behind it. Basis for the machine view.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "OEE dashboard",
+      "url": "https://www.factbird.com/blog/oee-dashboard",
+      "publisher": "Factbird",
+      "howUsed": "Order of a good OEE page: the figure and its three parts first, then the six big losses, then stop reasons, details on demand. Operators need the current state in large type. Basis for oee-dashboard.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Overall equipment effectiveness",
+      "url": "https://www.vorne.com/learn/tools/overall-equipment-effectiveness/",
+      "publisher": "Vorne",
+      "howUsed": "What counts as availability, performance and quality, and good pieces times ideal cycle time over planned time. Used for all figures.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Improve OEE with the six big losses",
+      "url": "https://www.dataparc.com/?p=5803",
+      "publisher": "dataPARC",
+      "howUsed": "A waterfall for what each loss takes from OEE, a Pareto chart for which reason to tackle first. Basis for loss-waterfall and top-losses-ranked.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Machine timeline",
+      "url": "https://www.machinemetrics.com/blog/machine-timeline",
+      "publisher": "MachineMetrics",
+      "howUsed": "Running and idle time along the clock, stops with a reason that can be given afterwards. Basis for machine-status-board.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Manufacturing dashboards",
+      "url": "https://tulip.co/production-management/manufacturing-dashboards/",
+      "publisher": "Tulip",
+      "howUsed": "Machine status, OEE, stops with a call for help, and control charts as they happen, side by side in one product.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "What are control charts?",
+      "url": "https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc32.htm",
+      "publisher": "NIST/SEMATECH e-Handbook",
+      "howUsed": "Limits at three standard deviations, eight points in a row on one side as a sign, and more rules mean more false alarms. Basis for control-chart.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Shewhart X-bar and R charts",
+      "url": "https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc321.htm",
+      "publisher": "NIST/SEMATECH e-Handbook",
+      "howUsed": "Limits for samples of five: average plus and minus 0.577 times the mean range, range limit 2.115 times the mean range.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Proportions control charts",
+      "url": "https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc332.htm",
+      "publisher": "NIST/SEMATECH e-Handbook",
+      "howUsed": "Limits of a share: three times the root of p(1−p)/n. Basis for faulty-share-chart.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "CUSUM control charts",
+      "url": "https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc323.htm",
+      "publisher": "NIST/SEMATECH e-Handbook",
+      "howUsed": "Two running sums, less half the shift to be found, back to zero when negative, a sign at 4 to 5 standard deviations. Basis for running-sum-chart.",
+      "accessed": "2026-12-31",
+      "verified": true
+    }
+  ],
+  "variants": [
+    {
+      "id": "oee-dashboard",
+      "name": "OEE dashboard with three rings",
+      "usefulness": 25,
+      "idea": "One large OEE figure = available × speed × quality, each a ring you can open.",
+      "bestFor": "Shift leads and plant managers, at the end of a shift and for one line",
+      "avoidWhen": "Several machines need watching at once, or stops have no reasons yet",
+      "tradeoffs": {
+        "gains": [
+          "One figure to follow, and its weakest part in the same look",
+          "Shows that the parts are multiplied",
+          "Works for a line, a shift or an order"
+        ],
+        "costs": [
+          "Rings compare badly over many machines",
+          "The figure can be polished by planning less time"
+        ]
+      },
+      "seenIn": [
+        "Odoo reports OEE per work centre",
+        "Factbird puts the figure and its three parts first",
+        "Infor gives each of the three parts its own target"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Line, date and time, shift menu at the right",
+          "OEE very large, target and the shift before under it",
+          "Equals sign, three rings with times signs: Available, Speed, Quality. Percent inside, minutes lost below",
+          "Panel of the chosen ring: heading with the loss, one line that shows the sum, reasons as bars, longest first"
+        ],
+        "flow": [
+          "Read 65%. The ring that costs most is amber and already open",
+          "Its panel says “Stopped for 90 of 450 minutes”, with the reasons",
+          "Press another ring for its reasons",
+          "Change the shift: the same page for last night or yesterday"
+        ],
+        "behaviour": [
+          "OEE = run time ÷ planned time × boxes made ÷ boxes possible in run time × good boxes ÷ boxes made",
+          "Planned time leaves out breaks",
+          "The loss of each part is given in minutes, so the three compare: a faulty box costs the time to make it",
+          "Amber only for the part with the most minutes lost",
+          "Percent without decimals. Multiply the exact values, then round",
+          "Speed over 100% or no count of faults: show a dash for OEE and say what to put right"
+        ],
+        "states": [
+          "Speed and Quality: the same with another ring open",
+          "Still running: figures up to now, the time says so",
+          "Count missing: dash, note, Type it in",
+          "Speed over 100%: note, Set it to 40"
+        ],
+        "keyboard": [
+          "Tab to the shift, then to the open ring. Left and right change the ring",
+          "Escape closes the shift menu"
+        ],
+        "phone": "The figure on top, the three rings in one row under it without the signs, reasons with their bar below the name.",
+        "a11y": [
+          "The rings are tabs with percent and minutes in words",
+          "The panel is read out when it changes",
+          "Amber comes with “90 min lost” in bold"
+        ],
+        "copy": [
+          "Available, Speed, Quality: words that need no training. Availability and performance go in the help",
+          "Minutes lost, not percentage points"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The figure, then three rings in a row"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "dashboards-on-tv",
+          "how": "Hall screen: OEE, target and the current stop, readable from ten metres"
+        },
+        {
+          "formFactor": "panel",
+          "ref": "dashboards-on-panel",
+          "how": "On the machine: the figure of this shift and a button for the stop reason"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "dashboards-on-tablet",
+          "how": "Rings left, reasons right"
+        }
+      ],
+      "alternatives": [
+        "machine-status-board",
+        "loss-waterfall",
+        "meters-gauges/ring-with-figure"
+      ],
+      "states": [
+        "default",
+        "speed",
+        "quality",
+        "still-running",
+        "count-missing",
+        "speed-over-100"
+      ],
+      "height": 700,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "control-chart",
+      "name": "Control chart, average and spread",
+      "usefulness": 24,
+      "idea": "Each sample as a point between limits; a point outside, or eight on one side, is marked.",
+      "bestFor": "Measured values with samples through the shift: height, weight, temperature, torque",
+      "avoidWhen": "You count faults instead of measuring, or drifts are tiny",
+      "tradeoffs": {
+        "gains": [
+          "Tells chance from a real change, so nobody adjusts for nothing",
+          "Average and spread stand one above the other",
+          "Every break asks for its cause"
+        ],
+        "costs": [
+          "People must know that limits are not tolerances",
+          "Slow drifts show late"
+        ]
+      },
+      "seenIn": [
+        "Tulip shows control charts beside machine status",
+        "Quality software and laboratory systems, there as Levey-Jennings charts"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "The verdict as heading: “Box height is not steady. Stop and check.” Main button Enter a sample",
+          "Upper chart: average of five, middle line, dashed limits with their values",
+          "Lower chart on the same times: spread, highest less lowest",
+          "Line through both at the chosen sample, below it time, average, spread and the five values",
+          "List of breaks, newest first, each with Note the cause"
+        ],
+        "flow": [
+          "Read the verdict",
+          "Look at the marked point. It is already chosen",
+          "Press or drag to other samples",
+          "Note the cause: it stands under the break from then on",
+          "Enter a sample: five values, the point appears, a message says inside or outside"
+        ],
+        "behaviour": [
+          "Middle and limits come from a steady period and stay fixed until somebody sets them anew",
+          "For samples of five: average ± 0.577 × mean spread, spread up to 2.115 × mean spread",
+          "Two rules only: a point outside a limit, or eight averages in a row on one side",
+          "The eight are shown as a shaded stretch, the point outside in red with a ring",
+          "A sample is refused when a value cannot be right (here outside 100 to 140 mm)",
+          "When every break has its cause, the heading says “Every signal has a cause”",
+          "Undo takes back the last sample"
+        ],
+        "states": [
+          "Steady: “Box height is steady”, no list",
+          "Spread too wide: the lower chart has the red point",
+          "Few samples: too early to say, limits from last week"
+        ],
+        "keyboard": [
+          "Tab to the chart, left and right from sample to sample, Home and End",
+          "Enter opens the sample form, Enter again saves it"
+        ],
+        "phone": "One column. Limit names stand on their lines at the left, the middle value goes to the title. The button is full width.",
+        "a11y": [
+          "The chart is a slider: “1:10 pm: average 120.70 mm, spread 1.6 mm, outside the limits”",
+          "The list says every break in words",
+          "Red points are larger and have a ring"
+        ],
+        "copy": [
+          "Verdict first, then the figure",
+          "“Over the upper limit”, never “bad”",
+          "Spread, highest less lowest, instead of R"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same, with a drag along the chart"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "At the bench: large fields for five values, the chart above"
+        },
+        {
+          "formFactor": "panel",
+          "ref": "dashboards-on-panel",
+          "how": "On the machine: last eight samples and green or stop"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "A tap on the wrist when a point is outside, with the value"
+        }
+      ],
+      "alternatives": [
+        "running-sum-chart",
+        "faulty-share-chart",
+        "trend-charts"
+      ],
+      "states": [
+        "default",
+        "steady",
+        "spread-too-wide",
+        "few-samples"
+      ],
+      "height": 800,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "machine-status-board",
+      "name": "Machine status board, OEE by machine",
+      "usefulness": 23,
+      "idea": "A row per machine with its day as a strip; the stopped one is on top and asks why.",
+      "bestFor": "Shift leads with three to thirty machines",
+      "avoidWhen": "Only one machine, or no live signal",
+      "tradeoffs": {
+        "gains": [
+          "What stands still is seen from across the room",
+          "Patterns show, such as many short stops",
+          "Reasons are given while people remember"
+        ],
+        "costs": [
+          "Needs a live signal",
+          "Very short stops vanish in the strip"
+        ]
+      },
+      "seenIn": [
+        "MachineMetrics draws running and idle time along the clock",
+        "Odoo compares OEE by work centre"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Heading: “Line 4 has stopped”, shift and time below",
+          "Key: running, stopped, changeover, break",
+          "Row: name and state now, strip from start to end of the shift, Available, Speed, Quality, OEE",
+          "Open row: the question for the missing reason with buttons, then all stops, newest first"
+        ],
+        "flow": [
+          "Read the heading",
+          "Press the line on top. It asks “Why did Line 4 stop at 1:42 pm?”",
+          "Press a reason: it stands under the name, with Undo",
+          "Open other lines to see their stops"
+        ],
+        "behaviour": [
+          "Order: stopped now, no signal, then lowest OEE first",
+          "The row moves only when its state changes, not with every percent",
+          "Red is for stopped only. Changeover is striped, break is empty",
+          "The lowest of the three parts is bold, that is where this line loses most",
+          "Reasons: the last four of this line and Something else",
+          "No signal is not stopped: the strip is hatched and the figures are dashes"
+        ],
+        "states": [
+          "Line open: question and stops",
+          "All running: “No line has stopped”",
+          "No signal: the line, and since when"
+        ],
+        "keyboard": [
+          "Tab from line to line, Enter opens, Tab goes on to the reasons"
+        ],
+        "phone": "The strip goes under the name over the full width, OEE stays at the right. The three parts are in the open row.",
+        "a11y": [
+          "Each row is a button with its state in words",
+          "The strip has the number of stops as a text, the list has the times",
+          "Stopped has a square beside the words"
+        ],
+        "copy": [
+          "“18 min, no reason yet”",
+          "Ask in full: “Why did Line 4 stop at 1:42 pm?”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "tv",
+          "ref": "dashboards-on-tv",
+          "how": "The board in the hall, without buttons, stopped lines in full red"
+        },
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Strip under the name, a message when a line stops"
+        },
+        {
+          "formFactor": "panel",
+          "ref": "dashboards-on-panel",
+          "how": "At the machine only its own question and reasons"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "“Line 4 stopped” with two reasons to press"
+        }
+      ],
+      "alternatives": [
+        "oee-dashboard",
+        "daily-operations-dashboards",
+        "team-schedulers"
+      ],
+      "states": [
+        "default",
+        "line-open",
+        "all-running",
+        "no-signal"
+      ],
+      "height": 720,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "top-losses-ranked",
+      "name": "Top losses ranked (Pareto)",
+      "usefulness": 22,
+      "idea": "Reasons for lost time, longest first, with a line under the three that matter.",
+      "bestFor": "Weekly improvement meetings, maintenance, team leads",
+      "avoidWhen": "Most stops have no reason, then ask for those first",
+      "tradeoffs": {
+        "gains": [
+          "Answers what to fix first without a discussion",
+          "Says what a fix would bring in OEE",
+          "Goes straight to a person"
+        ],
+        "costs": [
+          "Rare, big trouble can hide behind daily small ones",
+          "Only as good as the reasons people give"
+        ]
+      },
+      "seenIn": [
+        "dataPARC advises a Pareto chart to find the largest loss",
+        "MachineMetrics lists the top reasons for stops"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Heading with the share: “3 reasons cost 60% of the lost time”",
+          "Switch: Minutes lost, How often",
+          "Rows: reason, bar, minutes. The first three strong and in the accent colour",
+          "Line: “The other 5 together: 40%”",
+          "Open row: when it happened, “Halve it, and OEE goes from 65% to 68%”, Give it to someone"
+        ],
+        "flow": [
+          "Read the heading, press the first reason",
+          "See when it happened and what half of it would bring",
+          "Give it to someone. The row says who has it",
+          "Switch to How often: short stops jump to the top"
+        ],
+        "behaviour": [
+          "Stops, slow running and faults are in one list, all in minutes",
+          "The bar is measured against the longest, the share against all",
+          "The effect counts won minutes at today’s speed and quality",
+          "Without a reason: a hatched row that stands in the ranking and changes the heading",
+          "The same reason keeps its name over all shifts"
+        ],
+        "states": [
+          "How often: ranked by count",
+          "Reason open",
+          "No reason given: “43 minutes have no reason yet”, Ask someone"
+        ],
+        "keyboard": [
+          "Tab from reason to reason, Enter opens",
+          "The menu of people: arrows, Enter"
+        ],
+        "phone": "The bar goes under the name, the switch over the full width, people come up as a sheet.",
+        "a11y": [
+          "An ordered list, each row a button that says if it is open",
+          "Bars are extra, minutes are written"
+        ],
+        "copy": [
+          "“Halve it, and OEE goes from 65% to 68%”",
+          "Name the cause, not the person"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same list"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "List left, the open reason right, for the meeting on the floor"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "dashboards-on-tv",
+          "how": "The three top reasons of the week"
+        }
+      ],
+      "alternatives": [
+        "loss-waterfall",
+        "bar-share-charts/ranked-bars",
+        "attention-insights"
+      ],
+      "states": [
+        "default",
+        "reason-open",
+        "how-often",
+        "no-reason-given"
+      ],
+      "height": 700,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "loss-waterfall",
+      "name": "Loss waterfall",
+      "usefulness": 21,
+      "idea": "From planned time down to good boxes, each loss a falling step you can open.",
+      "bestFor": "Morning meetings, reports, people who see OEE for the first time",
+      "avoidWhen": "Losses are tiny against the plan, then the steps cannot be compared",
+      "tradeoffs": {
+        "gains": [
+          "The whole shift in one picture, nothing left over",
+          "Explains OEE without a formula",
+          "Reasons open inside the picture"
+        ],
+        "costs": [
+          "Small steps are hard to compare, a ranked list does that better",
+          "Eight and more steps get narrow"
+        ]
+      },
+      "seenIn": [
+        "dataPARC shows the six big losses as a waterfall"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Heading: “291 of 450 minutes made good boxes”, OEE and target below",
+          "Switch: Minutes, Boxes",
+          "First column: planned time, grey",
+          "Falling steps: Stops, Running slow, Faulty boxes, each with minus and figure on top, joined by thin lines",
+          "Last column: good boxes, green, with their share of the plan"
+        ],
+        "flow": [
+          "Read from left to right",
+          "Press Stops: the step splits into its four reasons in the same place",
+          "Press any of them to fold the group",
+          "Switch to Boxes to talk about what was not made"
+        ],
+        "behaviour": [
+          "The order is fixed: stops, speed, quality, as each is taken from what is left",
+          "Reasons inside a group: largest first",
+          "Each step starts where the last one ended, the scale starts at zero",
+          "Steps never get thinner than 3 px",
+          "All figures come from the same total, so they add up",
+          "Opened groups stay open when the unit changes"
+        ],
+        "states": [
+          "Stops open: seven steps",
+          "Every reason: ten columns",
+          "In boxes",
+          "Small losses: 90%, thin steps"
+        ],
+        "keyboard": [
+          "Tab from step to step, Enter opens and folds, the focus stays on the group"
+        ],
+        "phone": "It lies on its side: each step is a row with name and figure, the bar below starts where the last one ended.",
+        "a11y": [
+          "Each step says its loss and what a press does",
+          "Signs and words carry the meaning, colour is extra"
+        ],
+        "copy": [
+          "Losses with a real minus sign",
+          "“Running slow”, not Performance loss"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Rows from top to bottom, bars from right to left"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "As on a desktop"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "dashboards-on-tv",
+          "how": "Three steps only, for the meeting"
+        }
+      ],
+      "alternatives": [
+        "top-losses-ranked",
+        "oee-dashboard",
+        "bar-share-charts"
+      ],
+      "states": [
+        "default",
+        "stops-open",
+        "every-reason",
+        "in-boxes",
+        "small-losses"
+      ],
+      "height": 680,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "faulty-share-chart",
+      "name": "Share faulty chart (p chart)",
+      "usefulness": 20,
+      "idea": "Percent faulty each day between limits that widen when few parts were checked.",
+      "bestFor": "Parts are only good or faulty, and the number checked changes",
+      "avoidWhen": "You can measure the part: a control chart sees trouble sooner",
+      "tradeoffs": {
+        "gains": [
+          "No false alarm on a day with few checks",
+          "Two numbers a day are enough",
+          "The kinds of fault stand under the day"
+        ],
+        "costs": [
+          "Reacts late, a day at a time",
+          "Stepped limits need a sentence of explanation"
+        ]
+      },
+      "seenIn": [
+        "NIST describes the chart for shares",
+        "Quality modules of production software"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Heading: “Only 17 Dec had too many faulty boxes”. Main button Enter today’s count",
+          "Chart: share a day, middle line, stepped dashed limits",
+          "Bars of how many were checked, small days darker",
+          "Line for the chosen day: share, faulty of checked, verdict",
+          "Kinds of fault on that day, most first"
+        ],
+        "flow": [
+          "Read the heading, see the marked day, already chosen",
+          "Its kinds of fault are below",
+          "Press 14 Dec: 8.3% is normal, only 180 were checked",
+          "Enter today’s count: checked and faulty, then the point appears with a verdict"
+        ],
+        "behaviour": [
+          "Limits: usual share ± 3 × the root of share × (1 − share) ÷ number checked. Never under zero",
+          "The usual share comes from a steady period and stays fixed",
+          "Over the upper limit is marked in red. Under the lower one asks what went well",
+          "Refused: under 50 checked, more faulty than checked, an empty field",
+          "Working days only, 20 of them"
+        ],
+        "states": [
+          "Small count: a high share inside wide limits",
+          "Today too many: the last day is over",
+          "All usual: no red"
+        ],
+        "keyboard": [
+          "Tab to the chart, left and right by day, Home and End"
+        ],
+        "phone": "Limit names stand at the lines, the middle goes into the title. Kinds of fault below, button full width.",
+        "a11y": [
+          "The chart is a slider that says date, share and verdict",
+          "Red days have a ring"
+        ],
+        "copy": [
+          "“Normal, because only 180 were checked”",
+          "Share faulty, not Nonconforming fraction"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same, two numbers to type"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "At the checking table: plus one for each kind of fault"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "dashboards-on-tv",
+          "how": "Today’s share and the limit"
+        }
+      ],
+      "alternatives": [
+        "control-chart",
+        "top-losses-ranked"
+      ],
+      "states": [
+        "default",
+        "small-count",
+        "today-too-many",
+        "all-usual"
+      ],
+      "height": 780,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "running-sum-chart",
+      "name": "Running sum chart (CUSUM)",
+      "usefulness": 18,
+      "idea": "Adds up small differences from the target, so a slow drift shows early and with its start.",
+      "bestFor": "Tool wear, filling, dosing: small drifts that cost material",
+      "avoidWhen": "Nobody knows a target, or big sudden jumps are the only trouble",
+      "tradeoffs": {
+        "gains": [
+          "Finds small drifts sooner than limits do",
+          "Names the time the drift began",
+          "Has a clear end: adjust and start again"
+        ],
+        "costs": [
+          "Harder to read: the height is a sum, not a value",
+          "Needs a decision on the smallest shift that matters"
+        ]
+      },
+      "seenIn": [
+        "NIST describes the chart with two sums",
+        "Statistics and process control packages"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Heading: “Boxes have been too high since 10:50 am”, below it by how much and when it was noticed",
+          "Main button: Line adjusted, start again",
+          "Large chart: the sum too high upwards, too low downwards, a limit on each side",
+          "Mark where the drift began, shaded from there on",
+          "Small chart below: the plain averages on the same times",
+          "Line for the chosen sample, and Smallest shift worth catching"
+        ],
+        "flow": [
+          "Read since when",
+          "Compare with the averages: they look harmless until 1:10 pm",
+          "Look up what changed at that time",
+          "Adjust the line, press start again: the sum is zero, a green line marks it, with Undo"
+        ],
+        "behaviour": [
+          "Up sum: last sum + average − target − half the shift, never under zero. Down sum the same the other way",
+          "Sign when a sum passes 4 standard deviations of the averages (here 0.80 mm)",
+          "The drift began after the last zero before the sign",
+          "A smaller shift finds more, and gives more false alarms. Usual: one standard deviation",
+          "The sum stays red until it is started again"
+        ],
+        "states": [
+          "No drift: flat line, no button",
+          "Too low: the lower side",
+          "Adjusted: green line, zero, two samples since"
+        ],
+        "keyboard": [
+          "Tab to the chart, left and right by sample, Home and End",
+          "Left and right in the shift switch"
+        ],
+        "phone": "Both charts under each other, limit names on the lines. The button is full width on top.",
+        "a11y": [
+          "The chart is a slider: “0.92 mm too high, added up”",
+          "The start is a line with words, not only a shade"
+        ],
+        "copy": [
+          "Say too high or too low, never positive",
+          "Always give the start as a time of day"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same, with a message when a drift begins"
+        },
+        {
+          "formFactor": "panel",
+          "ref": "dashboards-on-panel",
+          "how": "At the machine: too high since 10:50, turn down by 0.3 mm"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "As here"
+        }
+      ],
+      "alternatives": [
+        "control-chart",
+        "trend-charts"
+      ],
+      "states": [
+        "default",
+        "no-drift",
+        "too-low",
+        "adjusted"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    }
+  ],
+  "created": "2026-12-31"
+}

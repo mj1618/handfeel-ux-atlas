@@ -417,7 +417,7 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Try before you buy `try-before-you-buy` | flow | 24 | built | `buying-choices` | 1 of 5 | Lets people get goods at home, keep some, and pay only for those |
 | Venue finder `venue-finder` | page | 24 | reviewed | `map-search-pages` | 1 of 2 | Find a hall by people, date and price |
 | Group card and gift collection `group-card` | flow | 23 | mapped |  | 0 of 4 | One starts a card, all sign and chip in by link, then the receiver chooses the gift |
-| Customs details of a product `product-customs-details` | component | 23 | mapped |  | 0 of 3 | Keeps country of origin and goods code with a product, ready for customs forms |
+| Customs details of a product `product-customs-details` | component | 23 | built | `customs-declarations` | 2 of 3 | Keeps country of origin and goods code with a product, ready for customs forms |
 | Seating plan editor `seating-plan-editor` | screen | 23 | mapped |  | 0 of 5 | Draw a hall and give rows numbers and prices |
 | Queue and crowd time `airport-wait-time` | component | 22 | built | `place-facts-and-photos` | 1 of 3 | How long security or a ride takes, now and later |
 | Relist by itself `auto-relist` | component | 22 | mapped |  | 0 of 2 | An ad that ends is put up again as new, charged again, until switched off |
@@ -429,7 +429,7 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Food rescue offers `food-rescue` | screen | 22 | mapped |  | 0 of 3 | Buy or collect what would be thrown away |
 | Fuel price map `fuel-prices` | screen | 22 | mapped |  | 0 of 2 | Cheapest fuel near you |
 | Group buying `group-buying` | component | 22 | mapped |  | 0 of 5 | The price drops when enough people join |
-| Import duty and tax estimator `import-duty-estimator` | component | 22 | mapped |  | 0 of 2 | Goods, value and country give the likely customs charges before anything is sent |
+| Import duty and tax estimator `import-duty-estimator` | component | 22 | built | `customs-declarations` | 1 of 2 | Goods, value and country give the likely customs charges before anything is sent |
 | Ingredient checker `ingredient-checker` | component | 22 | mapped |  | 0 of 3 | Scan or paste a list and see what is in it and what to avoid |
 | Made to measure order `made-to-measure` | flow | 22 | mapped |  | 0 of 3 | Give body or window measures and have it made |
 | Clearance price planner `markdown-planner` | screen | 22 | built | `expiring-and-blocked-stock` | 1 of 3 | When and how far to lower what does not sell |

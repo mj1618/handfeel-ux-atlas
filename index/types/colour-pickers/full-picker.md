@@ -91,7 +91,7 @@ The panel is a sheet from the bottom with a higher area (200 px), a thumb of 28 
 - [Swatch palette](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers/preset-swatches.md): A small grid of ready colours. Press one and it is chosen.
 - Alternative to [Text colour menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers/text-colour-menu.md): A toolbar button puts on the last colour. Its arrow opens brand and standard colours.
 - Alternative to [Gradient editor with stops on a bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-value-fields/gradient-stop-bar.md) in Fields for design values: The gradient lies on a bar. Press it to add a colour, drag to move one, pull it off to remove.
-- Alternative to [Opacity slider](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-value-fields/opacity-slider.md) in Fields for design values: Slide from see-through to solid; a checkerboard shows what will be transparent.
+- Alternative to [XY pad](https://mj1618.github.io/handfeel-ux-atlas/index/types/sliders-and-pads/xy-pad.md) in Sliders and pads that show the effect: Drag one point on a square: across sets one value, up and down the other.
 
 ## Tested by agents, not by people
 

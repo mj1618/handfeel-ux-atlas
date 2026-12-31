@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check the certificate file</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.reg { display: flex; align-items: center; gap: 10px; padding: 14px 32px; border-bottom: 1px solid var(--line); font-weight: 600; } .reg .ui-icon { color: var(--primary); } .reg .end { margin-left: auto; font-weight: 400; }
+.pg { max-width: 720px; margin: 0 auto; padding: 32px 32px 48px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; } .pg h1 { margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; } .pg p { margin: 0; }
+.vd { --v: var(--good); display: flex; gap: 16px; align-items: center; padding: 20px; border-radius: var(--r-lg); background: color-mix(in oklab, var(--v) 12%, var(--surface)); border: 1px solid color-mix(in oklab, var(--v) 45%, var(--surface)); } .vd.bad { --v: var(--bad); } .vd.soon { --v: var(--warn); } .vd.none { --v: var(--text-muted); }
+.vd .mk { flex: none; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--v); color: var(--surface); } .vd .mk .ui-icon { width: 30px; height: 30px; stroke-width: 2.400; } .vd h2 { margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; } .vd p { margin: 2px 0 0; }
+.face { width: 88px; height: 104px; border-radius: var(--r-md); flex: none; background: var(--surface-2); display: block; } .who { display: flex; gap: 20px; align-items: flex-start; } .who > div { flex: 1; min-width: 0; } .who h3 { margin: 0 0 8px; font-size: 20px; line-height: 28px; font-weight: 600; }
+.ex { font-size: 13px; line-height: 20px; color: var(--text-muted); } .ex button { padding: 4px 0; }
+@media (max-width: 640px) { .reg { padding: 12px 16px; } .pg { padding: 20px 16px 32px; gap: 20px; } .vd { padding: 16px; gap: 12px; } .vd h2 { font-size: 20px; line-height: 26px; } .vd .mk { width: 44px; height: 44px; } .who { gap: 14px; } .face { width: 72px; height: 86px; } }
+.ui-drop { padding: 40px 20px; } .ui-drop.small { padding: 16px; } .steps { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .steps li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 0 12px; padding: 14px 0; border-bottom: 1px solid var(--line); } .steps .m { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--good); color: var(--surface); } .steps .m .ui-icon { width: 16px; height: 16px; } .steps .bad .m { background: var(--bad); } .steps .off .m { background: var(--surface-2); color: var(--text-muted); } .steps b { font-weight: 600; } .steps span.t { color: var(--text-muted); }
+.file { display: flex; align-items: center; gap: 12px; } .file .ui-btn { margin-left: auto; } #out { display: grid; gap: 20px; } .sam { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; } .sam .ui-btn { justify-content: flex-start; } .chg { width: 100%; border-collapse: collapse; } .chg th, .chg td { text-align: left; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); font-weight: 400; } .chg thead th { color: var(--text-muted); font-size: 13px; } .chg .x { color: var(--bad); font-weight: 600; }
+</style>
+</head>
+<body>
+<header class="reg"><i data-ui-icon="shield"></i>Trade licence register</header>
+<main class="pg">
+  <h1>Check a certificate file</h1>
+  <label class="ui-drop" id="drop"><i data-ui-icon="upload"></i><b>Drop the PDF you were sent</b><span>or choose the file. It stays on this computer.</span><input type="file" accept="application/pdf,.pdf" aria-label="Choose the certificate"></label>
+  <section id="out" aria-label="Result" aria-live="polite"></section>
+  <section><p class="ex" style="margin-bottom:8px">Invented examples to try, press or drag:</p><div class="sam" id="sam"></div></section>
+</main>
+<script>
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)], esc = ui.escape;
+const D = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${ui.date.MONTHS[m - 1]} ${y}`; }, TODAY = '2026-12-28', NOW = '28 December 2026, 2:14 pm';
+const days = (iso) => Math.round((Date.parse(iso) - Date.parse(TODAY)) / 864e5);
+/* an invented public register */
+const REC = [
+  { no: 'EL-204817', name: 'Dana Whitlock', kind: 'Electrician', may: 'All electrical work in homes and shops', from: '2023-08-15', to: '2028-08-14', place: 'Harrow Vale', firm: 'Brightwire Electrical', h: ['--c5', 1] },
+  { no: 'EL-198350', name: 'Marek Nowicki', kind: 'Electrician', may: 'All electrical work in homes and shops', from: '2022-01-11', to: '2027-01-10', place: 'Port Ellery', firm: 'Brightwire Electrical', h: ['--c4', 0] },
+  { no: 'EL-176204', name: 'Priya Raman', kind: 'Electrician', may: 'All electrical work in homes and shops', from: '2021-10-01', to: '2026-09-30', place: 'Harrow Vale', firm: 'Raman and Sons', h: ['--text', 1] },
+  { no: 'EL-211940', name: 'Tom Achterberg', kind: 'Electrical contractor', may: 'Run an electrical business and sign off work', from: '2024-03-02', to: '2029-03-01', stop: '2026-11-03', place: 'Kilmore East', firm: 'Achterberg Power', h: ['--c1', 0] },
+  { no: 'EL-204871', name: 'Colin Fraser', kind: 'Electrician', may: 'All electrical work in homes and shops', from: '2023-08-20', to: '2028-08-19', place: 'Lower Tamsin', firm: '', h: ['--c6', 0] },
+  { no: 'EL-221506', name: 'Dana Whitlock', kind: 'Apprentice', may: 'Only with a licensed electrician present', from: '2026-02-02', to: '2030-02-01', place: 'Kilmore East', firm: 'Achterberg Power', h: ['--c4', 1], limited: true },
+  { no: 'EL-190033', name: 'Danae Whitcombe', kind: 'Electrician', may: 'All electrical work in homes and shops', from: '2022-06-01', to: '2027-05-31', place: 'Port Ellery', firm: 'Whitcombe Lighting', h: ['--text', 1] },
+  { no: 'EL-187712', name: 'Hassan El-Amin', kind: 'Electrical contractor', may: 'Run an electrical business and sign off work', from: '2024-05-05', to: '2029-05-04', place: 'Harrow Vale', firm: 'El-Amin Electrical Services', h: ['--text', 0] },
+  { no: 'EL-215580', name: 'Bridget O’Shaughnessy', kind: 'Electrician', may: 'All electrical work in homes and shops', from: '2025-02-10', to: '2030-02-09', place: 'Lower Tamsin', firm: 'Brightwire Electrical', h: ['--c5', 1] },
+  { no: 'EL-168801', name: 'George Whitlock', kind: 'Electrician', may: 'All electrical work in homes and shops', from: '2020-04-01', to: '2025-03-31', place: 'Harrow Vale', firm: '', h: ['--text-muted', 0] },
+];
+const rec = (no) => REC.find((r) => r.no === no), I = (n, c = '') => ui.icon(n, c);
+function state(r) {
+  if (r.stop) return { k: 'bad', word: 'Suspended', head: `Suspended since ${D(r.stop)}`, line: 'May not do electrical work now.' };
+  const d = days(r.to);
+  if (d < 0) return { k: 'bad', word: 'Expired', head: `Expired on ${D(r.to)}`, line: 'May not do electrical work until it is renewed.' };
+  if (d <= 30) return { k: 'soon', word: 'Ends soon', head: `Valid until ${D(r.to)}`, line: `Ends in ${d} days. Ask if it is being renewed.` };
+  return { k: 'ok', word: 'Valid', head: `Valid until ${D(r.to)}`, line: r.limited ? 'Limited: may work only with a licensed electrician present.' : 'This licence is real and in force.' };
+}
+const vd = (s, extra = '') => `<div class="vd ${s.k}" ${extra}><span class="mk">${I(s.k === 'ok' ? 'check' : s.k === 'soon' ? 'clock' : s.k === 'none' ? 'search' : 'x')}</span><div><h2 tabindex="-1">${s.head}</h2><p>${s.line}</p></div></div>`;
+const badge = (r) => { const s = state(r); return `<span class="ui-badge ui-badge--${{ ok: 'good', soon: 'warn', bad: 'bad' }[s.k]}">${s.word}</span>`; };
+const face = (r) => `<svg class="face" viewBox="0 0 88 104" role="img" aria-label="Photo of ${esc(r.name)}"><path style="fill:var(--primary)" d="M10 104c0-24 14-34 34-34s34 10 34 34z"/><path style="fill:color-mix(in oklab, var(${r.h[0]}) 72%, var(--text))" d="${r.h[1] ? 'M20 72V40c0-18 10-28 24-28s24 10 24 28v32z' : 'M22 42c0-18 8-28 22-28s22 10 22 28l-4 6H26z'}"/><path style="fill:color-mix(in oklab, var(--c4) 38%, var(--surface))" d="M36 60h16v14q-8 8-16 0z"/><ellipse style="fill:color-mix(in oklab, var(--c4) 28%, var(--surface))" cx="44" cy="46" rx="17" ry="20"/><path style="fill:color-mix(in oklab, var(${r.h[0]}) 72%, var(--text))" d="M26 40c2-16 10-20 18-20s16 4 18 20c-8-2-14-6-18-10-4 4-10 8-18 10z"/><g style="fill:var(--text)"><circle cx="37" cy="47" r="2"/><circle cx="51" cy="47" r="2"/></g><path style="fill:none;stroke:var(--text);stroke-width:2;stroke-linecap:round" d="M38 56q6 4 12 0"/></svg>`;
+/* EL 204 817, el204817 and 204817 are all the same number; O and l typed for 0 and 1 are put right */
+const tidy = (t) => { const s = t.toUpperCase().replace(/[\s.–-]/g, '').replace(/^EL/, '').replace(/O/g, '0').replace(/[IL]/g, '1'); return /^\d{6}$/.test(s) ? 'EL-' + s : ''; };
+const off = (a, b) => { const x = [...a].map((c, i) => c === b[i] ? -1 : i).filter((i) => i >= 0); return x.length === 1 || (x.length === 2 && a[x[0]] === b[x[1]] && a[x[1]] === b[x[0]]); };
+const F = {
+  real: { file: 'Whitlock-licence.pdf', size: '184 KB', no: 'EL-204817' },
+  changed: { file: 'Raman-licence.pdf', size: '191 KB', no: 'EL-176204', diff: [['Valid until', '30 September 2029', '30 September 2026']] },
+  expired: { file: 'G-Whitlock-licence.pdf', size: '176 KB', no: 'EL-168801' },
+  scan: { file: 'scan_0042.pdf', size: '2.1 MB' },
+};
+$('#sam').innerHTML = Object.entries(F).map(([k, f]) => `<button class="ui-btn" draggable="true" data-f="${k}">${I('file')}${f.file}</button>`).join('');
+const step = (c, a, b) => `<li class="${c}"><span class="m">${I(c === 'bad' ? 'x' : c === 'off' ? 'minus' : 'check', 'sm')}</span><b>${a}</b><span></span><span class="t">${b}</span></li>`;
+let t;
+function check(k, name, size, quick) {
+  const f = F[k] || { file: name, size }, r = f.no && rec(f.no); $('#drop').classList.add('small'); $('#drop').hidden = true; const row = `<div class="file">${I('file')}<span class="ui-two"><span>${esc(f.file)}</span><small>${f.size}</small></span><button class="ui-btn" id="other">Check another</button></div>`;
+  $('#out').innerHTML = `${row}<div class="ui-row"><span class="ui-spinner" role="img" aria-label="Checking"></span>Checking the file</div>`; clearTimeout(t);
+  const show = () => {
+    let h;
+    if (!r) h = `${vd({ k: 'none', head: 'We cannot tell from this file', line: 'It has no digital seal. It may be a scan, a photo or a print.' })}<p>That does not make it false. Check the number on it in the register.</p><button class="ui-btn ui-btn--primary ui-btn--xl" id="num" style="justify-self:start">Check by number</button>`;
+    else if (f.diff) h = `${vd({ k: 'bad', head: 'This file was changed', line: 'It is not what the register gave out. Do not accept it.' })}<table class="chg"><thead><tr><th></th><th>In this file</th><th>In the register</th></tr></thead><tbody>${f.diff.map(([a, b, c]) => `<tr><th>${a}</th><td class="x">${b}</td><td><b>${c}</b></td></tr>`).join('')}</tbody></table><ul class="steps">${step('', 'Made by the Trade licence register', 'The seal is ours.')}${step('bad', 'Changed after it was made', 'On 4 December 2026, with another program.')}${step('bad', 'Not valid today', `The real licence expired on ${D(r.to)}.`)}</ul><button class="ui-btn ui-btn--lg" id="rep" style="justify-self:start">Report this file</button>`;
+    else { const s = state(r); h = `${vd(s.k === 'ok' ? { ...s, line: 'The file is real, unchanged and in force.' } : { ...s, line: 'The file is real, but the licence has ended since.' })}<ul class="steps">${step('', 'Made by the Trade licence register', `Sealed on ${D(r.from)}.`)}${step('', 'Not changed since', 'Every letter is as we made it.')}${step(s.k === 'ok' ? '' : 'bad', s.k === 'ok' ? 'Still valid today' : 'Not valid today', s.k === 'ok' ? `Asked the register on ${NOW}.` : `It ran out on ${D(r.to)}.`)}</ul><div class="who">${face(r)}<div><h3>${esc(r.name)}</h3><dl class="ui-dl ui-dl--start"><dt>Number</dt><dd class="ui-num">${r.no}</dd><dt>Licence</dt><dd>${r.kind}</dd></dl></div></div>`; }
+    $('#out').innerHTML = row + h; if (!quick) $('.vd h2').focus({ preventScroll: true });
+  };
+  quick ? show() : t = setTimeout(show, 700);
+}
+const guess = (n) => Object.keys(F).find((k) => F[k].file === n);
+$('#drop').addEventListener('ui:files', (e) => { const f = e.detail.files[0]; if (!f) return; if (!/\.pdf$/i.test(f.name)) { ui.toast('Choose a PDF file. A photo carries no seal to check', { kind: 'bad', replace: true }); return; } check(guess(f.name), f.name, `${Math.max(1, Math.round(f.size / 1024))} KB`); });
+$('#sam').addEventListener('click', (e) => { const b = e.target.closest('[data-f]'); if (b) { check(b.dataset.f); scrollTo(0, 0); } }); let drag = null;
+$('#sam').addEventListener('dragstart', (e) => { drag = e.target.closest('[data-f]')?.dataset.f; e.dataTransfer.setData('text/plain', drag); });
+$('#drop').addEventListener('dragover', (e) => { if (drag) { e.preventDefault(); $('#drop').classList.add('is-over'); } }); $('#drop').addEventListener('drop', (e) => { if (drag) { e.preventDefault(); e.stopImmediatePropagation(); $('#drop').classList.remove('is-over'); check(drag); } }, true); document.addEventListener('dragend', () => { drag = null; $('#drop').classList.remove('is-over'); });
+$('#out').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'other') { clearTimeout(t); $('#out').innerHTML = ''; $('#drop').hidden = false; $('#drop').classList.remove('small'); $('#drop input').value = ''; $('#drop input').focus(); } if (b.id === 'rep') { b.className = 'ui-btn ui-btn--lg ui-btn--done'; b.setAttribute('aria-disabled', 'true'); b.innerHTML = `${I('check')}Reported. A copy goes with it`; } if (b.id === 'num') { b.outerHTML = `<form class="ui-field" id="nf"><label class="ui-label" for="nn">Number on the certificate</label><div class="ui-row"><input class="ui-input" id="nn" placeholder="EL-000000" style="max-width:220px"><button class="ui-btn ui-btn--primary ui-btn--lg">Check</button></div><p class="ui-help" id="na" aria-live="polite"></p></form>`; $('#nn').focus(); } });
+$('#out').addEventListener('submit', (e) => { e.preventDefault(); const n = tidy($('#nn').value), r = rec(n); $('#na').innerHTML = !n ? 'A number has 6 digits, such as EL-204817.' : r ? `<b>${esc(r.name)}, ${state(r).head.toLowerCase().replace(/(january|february|march|april|may|june|july|august|september|october|november|december)/, (m) => m[0].toUpperCase() + m.slice(1))}.</b>` : 'No licence has this number.'; });
+const s0 = { default: 'real', changed: 'changed', expired: 'expired', 'cannot-tell': 'scan' }[ui.state]; if (s0) check(s0, '', '', true);
+</script>
+</body>
+</html>

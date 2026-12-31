@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recurring transfers</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p { margin: 0; }
+h1.ui-title { font-size: var(--fs-24); line-height: 32px; }
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+.page { max-width: 760px; margin-inline: auto; }
+.list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.item { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto 40px; gap: var(--sp-4); align-items: center; padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); }
+.item .d { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.item.off .d, .item.off .amt { color: var(--text-muted); font-weight: var(--fw-regular); }
+.amt { font-variant-numeric: tabular-nums; font-weight: var(--fw-strong); }
+.warn { color: var(--warn); }
+.ui-dialog__body { display: grid; gap: var(--sp-5); }
+.then { padding: var(--sp-3) var(--sp-4); background: var(--surface-2); border-radius: var(--r-md); }
+.then .ui-btn--link { margin-top: 4px; }
+@media (max-width: 640px) { .item { grid-template-columns: minmax(0, 1fr) auto 44px; gap: 2px var(--sp-3); } .item .d { grid-column: 1; grid-row: 1; } .item .what { grid-column: 1; grid-row: 2; } .item .amt { grid-column: 2; grid-row: 1 / span 2; } .item .more { grid-column: 3; grid-row: 1 / span 2; } .ui-pagehead__actions .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+<header class="ui-pagehead"><div class="ui-pagehead__title"><h1 class="ui-title" id="h" tabindex="-1">Recurring transfers</h1></div><div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" id="new"><i data-ui-icon="plus"></i>New transfer</button></div><p class="ui-pagehead__lead" id="lead"></p></header>
+<ul class="list" id="list"></ul>
+<div class="ui-empty" id="none" hidden><i data-ui-art="calendar"></i><h2 class="ui-title">No recurring transfers yet</h2><p>Move the same amount every week, two weeks or month, for example the day after payday.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="first">New transfer</button></div></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="menu" popover></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="dlg" data-ui-strict><button class="ui-sheet__grip" type="button"></button><form id="f" novalidate>
+<div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dt">New transfer</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+<div class="ui-dialog__body"><div class="ui-fields">
+<div class="ui-field"><label class="ui-label" for="amt">Amount</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="amt" inputmode="decimal" autocomplete="off" aria-describedby="amt-e" autofocus></div><p class="ui-help" id="amt-e" hidden></p></div>
+<div class="ui-field is-half"><label class="ui-label" for="from">From</label><span class="ui-select"><select id="from"></select></span></div>
+<div class="ui-field is-half"><label class="ui-label" for="to">To</label><span class="ui-select"><select id="to" aria-describedby="to-e"></select></span><p class="ui-help" id="to-e" hidden></p></div>
+<div class="ui-field is-half"><label class="ui-label" for="freq">How often</label><span class="ui-select"><select id="freq"><option value="7">Every week</option><option value="14" selected>Every two weeks</option><option value="m">Every month</option></select></span></div>
+<div class="ui-field is-half"><label class="ui-label" for="on">First one</label><div class="ui-control" data-ui-date id="onbox"><input class="ui-input" id="on" data-value="2027-01-08" data-min="2026-12-29"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+<div class="ui-field is-half"><label class="ui-label" for="end">Ends</label><span class="ui-select"><select id="end"><option value="">Never</option><option value="6">After 6 times</option><option value="12">After 12 times</option></select></span></div>
+</div><div class="then" role="status"><p id="then"></p><p class="warn" id="early" hidden></p><button class="ui-btn ui-btn--link" type="button" id="fix" hidden>Use Fri 8 Jan, the day after payday</button></div></div>
+<div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="ok">Set up transfer</button></div></form></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date;
+const m = n => ui.money(n), num = s => { const t = String(s).replace(/[$,\s]/g, ''); return /^\d*\.?\d+$/.test(t) ? Math.round(t * 100) / 100 : NaN; };
+const day = d => `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`;
+const wrong = (input, text) => { const p = document.getElementById(input.id + '-e'); if (text) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid'); p.className = text ? 'ui-error' : 'ui-help'; p.textContent = text || p.dataset.help || ''; p.hidden = !p.textContent; };
+const ACC = { every: 'Everyday ··4471', bills: 'Bills ··4480', save: 'Savings ··4496', hol: 'Holiday ··4502', joint: 'Joint ··2093' }, PAY = D.fromIso('2027-01-07'), iso = D.iso;
+const START = [{ a: 900, from: 'every', to: 'bills', f: '14', on: '2027-01-08' }, { a: 50, from: 'every', to: 'hol', f: '7', on: '2027-01-04' }, { a: 400, from: 'every', to: 'joint', f: '14', on: '2027-01-08' }, { a: 300, from: 'every', to: 'save', f: 'm', on: '2027-01-15' }];
+let T = START.map((t, i) => ({ ...t, id: i + 1 })), cur = null, bal = 612.4;
+const opts = sel => Object.entries(ACC).map(([k, n]) => `<option value="${k}" ${k === sel ? 'selected' : ''}>${n}</option>`).join('');
+const nth = n => n + (n % 10 === 1 && n !== 11 ? 'st' : n % 10 === 2 && n !== 12 ? 'nd' : n % 10 === 3 && n !== 13 ? 'rd' : 'th');
+const step = (d, f, n = 1) => f === 'm' ? D.addMonths(d, n) : D.addDays(d, +f * n);
+const often = t => { const d = D.fromIso(t.on), w = D.DAYS[d.getDay()]; return t.f === 'm' ? `Every month on the ${nth(d.getDate())}` : t.f === '14' ? `Every second ${w}` : `Every ${w}`; };
+const short = t => !t.off && t.from === 'every' && D.fromIso(t.on) < PAY && t.a > bal;
+function draw(id) { T.sort((a, b) => (a.off || 0) - (b.off || 0) || a.on.localeCompare(b.on)); const on = T.filter(t => !t.off);
+  $('#list').innerHTML = T.map(t => `<li class="item ${t.off ? 'off' : ''}" data-id="${t.id}"><span class="d">${t.off ? 'Paused' : day(D.fromIso(t.on))}</span><span class="ui-two ui-two--wrap what"><span>${esc(ACC[t.to])}</span><small>${short(t) ? `<span class="warn">Not enough in Everyday until your pay on Thu 7 Jan</span>` : often(t) + (t.from === 'every' ? '' : `, from ${esc(ACC[t.from])}`) + (t.end ? `, ${t.end} times` : '')}</small></span><span class="amt">${m(t.a)}</span><button class="ui-btn ui-btn--ghost ui-btn--icon more" data-ui-menu="menu" data-ui-align="end" aria-label="More for ${m(t.a)} to ${esc(ACC[t.to])}">${ui.icon('more')}</button></li>`).join('');
+  $('#none').hidden = !!T.length; $('#list').hidden = !T.length; $('#new').hidden = !T.length; $('#lead').hidden = !T.length; $('#lead').textContent = on.length ? `Next: ${m(on[0].a)} to ${ACC[on[0].to].split(' ··')[0]} on ${day(D.fromIso(on[0].on))}. Your pay arrives Thu 7 Jan.` : 'All paused. Nothing moves by itself.';
+  if (id) $(`[data-id="${id}"] .more`)?.focus(); }
+$('#list').addEventListener('click', e => { const b = e.target.closest('.more'); if (!b) return; cur = T.find(t => t.id == b.closest('li').dataset.id); const n = day(step(D.fromIso(cur.on), cur.f)); $('#menu').innerHTML = `${cur.off ? '' : `<button class="ui-menu__item" data-do="skip">${ui.icon('arrow-right')}<span>Skip the next one</span></button>`}<button class="ui-menu__item" data-do="pause">${ui.icon(cur.off ? 'play' : 'pause')}<span>${cur.off ? 'Start again' : 'Pause'}</span></button><button class="ui-menu__item" data-do="edit">${ui.icon('edit')}<span>Edit</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-do="del">${ui.icon('trash')}<span>Stop for good</span></button>`; });
+$('#menu').onclick = e => { const k = e.target.closest('[data-do]')?.dataset.do, t = cur; if (!k) return; ui.hide($('#menu')); const was = { ...t }, undo = { action: 'Undo', onAction() { if (!T.includes(t)) T.push(t); Object.assign(t, { off: false }, was); draw(t.id); } };
+  if (k === 'edit') return form(t);
+  if (k === 'skip') { t.on = iso(step(D.fromIso(t.on), t.f)); draw(t.id); ui.toast(`Skipped. The next one is ${day(D.fromIso(t.on))}.`, undo); }
+  if (k === 'pause') { t.off = !t.off; draw(t.id); ui.toast(t.off ? 'Transfer paused' : `Transfer starts again on ${day(D.fromIso(t.on))}`, undo); }
+  if (k === 'del') { T.splice(T.indexOf(t), 1); draw(); $('#h').focus(); ui.toast(`Transfer to ${ACC[t.to]} stopped`, { ...undo, ms: 10000 }); } };
+function form(t) { cur = t; $('#dt').textContent = t ? 'Edit transfer' : 'New transfer'; $('#ok').textContent = t ? 'Save changes' : 'Set up transfer'; $('#from').innerHTML = opts(t?.from || 'every'); $('#to').innerHTML = opts(t?.to || 'save'); $('#amt').value = t ? t.a : ''; $('#freq').value = t?.f || '14'; $('#end').value = t?.end || ''; $('#onbox').uiSet(t?.on || '2027-01-08'); wrong($('#amt')); wrong($('#to')); ui.open('dlg'); then(); }
+function then() { const v = $('#onbox').uiValue, f = $('#freq').value; $('#early').hidden = $('#fix').hidden = true; if (!v) { $('#then').textContent = 'Choose the first day.'; return; } const d = D.fromIso(v); $('#then').textContent = `${day(d)}, then ${day(step(d, f))}, ${day(step(d, f, 2))} and so on.`;
+  const gap = Math.round((PAY - d) / 864e5); if (f === '14' && $('#from').value === 'every' && gap > 0 && gap < 5) { $('#early').hidden = $('#fix').hidden = false; $('#early').textContent = `That is ${gap === 1 ? 'the day' : gap + ' days'} before your pay arrives.`; } }
+$('#fix').onclick = () => { $('#onbox').uiSet('2027-01-08'); then(); $('#on').focus(); };
+$('#f').addEventListener('ui:change', then); $('#f').addEventListener('change', e => { if (e.target.id === 'to' || e.target.id === 'from') wrong($('#to')); then(); }); $('#amt').oninput = () => wrong($('#amt'));
+$('#f').onsubmit = e => { e.preventDefault(); const a = num($('#amt').value), on = $('#onbox').uiValue; if (!(a > 0)) { wrong($('#amt'), 'Write an amount, such as 200'); return $('#amt').focus(); } if ($('#from').value === $('#to').value) { wrong($('#to'), 'Choose another account than the one it comes from'); return $('#to').focus(); } if (!on) return $('#on').focus();
+  const t = cur || { id: Date.now() }; Object.assign(t, { a, from: $('#from').value, to: $('#to').value, f: $('#freq').value, on, end: $('#end').value }); if (!cur) T.push(t); const isNew = !cur; ui.close('dlg'); draw(t.id); ui.toast(isNew ? `Set up. The first one leaves ${day(D.fromIso(on))}.` : 'Changes saved'); };
+$('#new').onclick = $('#first').onclick = () => form();
+document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'empty') T = []; if (s === 'paused') T[0].off = true; if (s === 'not-enough') { bal = 38.1; } draw(); if (s === 'new-transfer') addEventListener('load', () => form()); if (s === 'before-payday') addEventListener('load', () => { form(); $('#onbox').uiSet('2027-01-05'); $('#amt').value = '200'; then(); }); });
+</script>
+</body>
+</html>

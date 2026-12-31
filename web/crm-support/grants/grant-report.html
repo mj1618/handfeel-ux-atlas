@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grant report: spent against budget</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* the same in every option of this type */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: var(--sp-8); display: grid; gap: var(--sp-5); }
+.wrap > * { min-width: 0; }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); }
+.top > :first-child { flex: 1 1 260px; min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.bad { color: var(--bad); }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-10); gap: var(--sp-4); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* this option */
+.wrap { max-width: 920px; gap: var(--sp-6); }
+.part { display: grid; gap: var(--sp-3); }
+.l { border-top: 1px solid var(--line); } .l > .hd { display: grid; grid-template-columns: minmax(0, 1fr) 100px 100px 170px; gap: var(--sp-4); align-items: center; padding: var(--sp-2) 0; min-height: 52px; } .hd .n { text-align: right; } .hd .n small { display: none; } .cap { color: var(--text-muted); font-size: var(--fs-13); min-height: 28px !important; } .tot { border-top: 1px solid var(--line-press); font-weight: var(--fw-strong); } .hd .act { justify-self: end; }
+.rc { padding: 0 0 var(--sp-4) var(--sp-5); display: grid; gap: var(--sp-2); } .rc ul { list-style: none; margin: 0; padding: 0; } .rc li { display: flex; gap: var(--sp-3); align-items: center; min-height: 36px; } .rc li span:first-child { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.new { display: grid; grid-template-columns: minmax(0, 1fr) 130px auto; gap: var(--sp-2); align-items: end; } .goal { display: grid; grid-template-columns: minmax(0, 1fr) 120px; gap: var(--sp-3) var(--sp-4); align-items: center; border-top: 1px solid var(--line); padding: var(--sp-2) 0; }
+.end { position: sticky; bottom: 0; background: var(--surface); border-top: 1px solid var(--line-press); padding: var(--sp-4) 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-5); } .end p { flex: 1 1 260px; margin: 0; }
+@media (max-width: 640px) { .l > .hd { grid-template-columns: 76px 92px minmax(0, 1fr); gap: var(--sp-1) var(--sp-2); padding: var(--sp-3) 0; } .hd > :first-child { grid-column: 1 / -1; font-weight: var(--fw-medium); } .hd .n { text-align: left; } .hd .n small { display: block; } .more { display: none; } .cap { display: none !important; } .new { grid-template-columns: minmax(0, 1fr) 110px; } .new .ui-btn { grid-column: 1 / -1; } .rc { padding-left: 0; } .end .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="w">
+  <header class="top"><div><h1 class="h1" id="h">Report to Harbour Credit Union</h1><p class="p ui-muted">Branch Community Fund, $5,000 for the holiday programme. Due 12 February, in 46 days.</p></div></header>
+  <section class="part"><h2 class="h2" id="mh"></h2><div id="lines"></div><div id="rest"></div></section>
+  <section class="part"><h2 class="h2">What you promised, and what happened</h2><div id="goals"></div><div class="ui-field"><label class="ui-label" for="txt">What changed for the young people <span class="ui-label__hint">3 or 4 sentences</span></label><textarea class="ui-textarea" id="txt" rows="4"></textarea></div></section>
+  <div class="end" data-ui-foot><p id="miss" role="status"></p><button class="ui-btn ui-btn--primary ui-btn--lg" id="send">Send report</button></div>
+</main>
+<main class="wrap" id="ok" hidden></main>
+<script>
+/* shared by the options of this type */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, TODAY = D.today();
+const M = D.MONTHS.map((m) => String(m).slice(0, 3)), dt = (iso) => D.fromIso(iso);
+const short = (iso) => { const d = dt(iso); return `${d.getDate()} ${M[d.getMonth()]}${d.getFullYear() === 2026 || (d.getFullYear() === 2027 && d.getMonth() < 9) ? '' : ' ' + d.getFullYear()}`; };
+const days = (iso) => Math.round((dt(iso) - TODAY) / 864e5);
+const away = (iso) => { const n = days(iso); return n < 0 ? `${-n} day${n === -1 ? '' : 's'} late` : n === 0 ? 'today' : n === 1 ? 'tomorrow' : n < 60 ? `in ${n} days` : `in ${Math.round(n / 30)} months`; };
+const dollars = (n) => '$' + Math.round(n).toLocaleString('en-AU');
+
+/* this option */
+let L, G, open, keep; const num = (v) => +String(v).replace(/[^\d.]/g, '') || 0, spent = (l) => l.r.reduce((a, r) => a + r[1], 0), tot = (f) => L.reduce((a, l) => a + f(l), 0);
+const fresh = () => { L = [{ t: 'Youth workers', p: 2600, r: [['Payslips July.pdf', 1300], ['Payslips October.pdf', 1300]] }, { t: 'Bus to the beach, twice', p: 900, r: [['Invoice Harbour Coaches.pdf', 860]] }, { t: 'Food', p: 800, r: [['Receipt July.jpg', 372], ['Receipt October.jpg', 288]] }, { t: 'Sports equipment', p: 700, r: [] }]; G = [['Days', 12, '12'], ['Young people who took part', 40, '53'], ['Volunteers', 6, '']]; open = null; keep = ''; $('txt').value = ''; };
+const gaps = () => { const m = []; const no = L.filter((l) => !l.r.length); if (no.length) m.push(`receipts for ${no.map((l) => l.t.toLowerCase()).join(', ')}`); const e = G.filter((g) => !g[2]); if (e.length) m.push(`number of ${e.map((g) => g[0].toLowerCase()).join(', ')}`); if (!$('txt').value.trim()) m.push('what changed'); if (!no.length && tot(spent) < 5000 && !keep) m.push('what happens to the rest'); return m; };
+function lines() {
+  $('lines').innerHTML = `<div class="l" style="border:0"><div class="hd cap" aria-hidden="true"><span></span><span class="n">Planned</span><span class="n">Spent</span><span></span></div></div>` + L.map((l, i) => { const s = spent(l), d = l.p - s, o = open === i; return `<div class="l"><div class="hd"><span>${l.t}</span><span class="n ui-num"><small class="quiet">Planned</small>${dollars(l.p)}</span><span class="n ui-num"><small class="quiet">Spent</small>${l.r.length ? dollars(s) : '<span class="ui-muted">None yet</span>'}</span><button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--fold act" data-o="${i}" aria-expanded="${o}" aria-label="${l.t}: ${l.r.length ? l.r.length + ' receipts' : 'add receipts'}">${l.r.length ? `${l.r.length} receipt${l.r.length > 1 ? 's' : ''}` : 'Add receipts'}${ui.icon(o ? 'chevron-up' : 'chevron-down', 'sm')}</button></div>${o ? `<div class="rc">${l.r.length ? `<ul>${l.r.map((r, j) => `<li><span>${esc(r[0])}</span><span class="ui-num">${dollars(r[1])}</span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-x="${j}" aria-label="Remove ${esc(r[0])}">${ui.icon('x', 'sm')}</button></li>`).join('')}</ul>` : ''}<div class="new"><div class="ui-field"><label class="ui-label" for="r-t">What you paid for</label><input class="ui-input" id="r-t"></div><div class="ui-field"><label class="ui-label" for="r-v">Amount</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="r-v" inputmode="numeric"></div></div><label class="ui-btn ui-btn--lg" id="r-b">${ui.icon('paperclip')}Add with photo or PDF<input class="ui-sr" type="file" id="r-f" aria-label="Add this receipt with a photo or PDF"></label></div><p class="ui-error" id="r-e" hidden>${ui.icon('alert', 'sm')}<span>Write what it was and how much first</span></p></div>` : ''}</div>`; }).join('') + `<div class="l tot"><div class="hd"><span>Total</span><span class="n ui-num"><small class="quiet">Planned</small>${dollars(tot((l) => l.p))}</span><span class="n ui-num"><small class="quiet">Spent</small>${dollars(tot(spent))}</span><span></span></div></div>`;
+  const s = tot(spent), left = 5000 - s, all = L.every((l) => l.r.length); $('mh').textContent = left > 0 ? `${dollars(s)} spent, ${dollars(left)} left` : left < 0 ? `${dollars(5000)} spent, and ${dollars(-left)} of your own` : 'All $5,000 spent';
+  $('rest').innerHTML = all && left > 0 ? `<fieldset class="ui-choices"><legend>What happens to the ${dollars(left)}?</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="k" value="back" ${keep === 'back' ? 'checked' : ''}><span>We pay it back</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="k" value="ask" ${keep === 'ask' ? 'checked' : ''}><span class="ui-choice__text"><span>We ask to use it for the next holidays</span><span class="ui-small ui-muted">They answer by email. Do not spend it before.</span></span></label></fieldset>` : ''; foot();
+}
+const foot = () => { const m = gaps(), t = m.length ? `<b class="ui-strong">${m.length} thing${m.length > 1 ? 's' : ''} missing<span class="more">:</span></b> <span class="more">${m.join('; ')}</span>` : '<b class="ui-strong">Everything is in.</b> You can send it.'; if ($('miss').innerHTML !== t) $('miss').innerHTML = t; };
+const goals = () => { $('goals').innerHTML = G.map((g, i) => `<div class="goal"><label for="g${i}">${g[0]} <span class="ui-muted">promised ${g[1]}</span></label><input class="ui-input ui-input--num" id="g${i}" data-g="${i}" inputmode="numeric" value="${g[2]}"></div>`).join(''); };
+$('lines').onclick = (e) => { const o = e.target.closest('[data-o]'), x = e.target.closest('[data-x]'); if (o) { const i = +o.dataset.o; open = open === i ? null : i; lines(); $('lines').querySelector(`[data-o="${i}"]`).focus(); } if (x) { const l = L[open], i = open, j = +x.dataset.x, [r] = l.r.splice(j, 1); lines(); $('lines').querySelector(`[data-o="${i}"]`).focus(); ui.toast(`${r[0]} removed`, { action: 'Undo', onAction() { l.r.splice(j, 0, r); lines(); } }); } };
+$('lines').addEventListener('click', (e) => { if (e.target.id === 'r-f' && (!$('r-t').value.trim() || !num($('r-v').value))) { e.preventDefault(); $('r-e').hidden = false; ($('r-t').value.trim() ? $('r-v') : $('r-t')).focus(); } }); $('lines').addEventListener('input', (e) => { if (e.target.type !== 'file' && $('r-e')) $('r-e').hidden = true; });
+$('lines').onchange = (e) => { if (e.target.id !== 'r-f' || !e.target.files[0]) return; const l = L[open], i = open; l.r.push([`${$('r-t').value.trim()}, ${e.target.files[0].name}`, Math.round(num($('r-v').value))]); lines(); $('r-t').focus(); ui.say(`Added. ${l.t}: ${dollars(spent(l))} of ${dollars(l.p)}`); };
+$('rest').onchange = (e) => { keep = e.target.value; foot(); }; $('goals').oninput = (e) => { G[+e.target.dataset.g][2] = e.target.value.trim(); foot(); }; $('txt').oninput = foot;
+$('send').onclick = () => { const m = gaps(); if (m.length) { const i = L.findIndex((l) => !l.r.length), g = G.findIndex((x) => !x[2]); if (i >= 0) { open = i; lines(); $('r-t').focus(); } else if (g >= 0) $('g' + g).focus(); else if (!$('txt').value.trim()) $('txt').focus(); else $('rest').querySelector('input').focus(); return; } $('send').setAttribute('aria-busy', 'true'); setTimeout(() => { $('send').removeAttribute('aria-busy'); done(1); }, 900); };
+function done(focus) { const left = 5000 - tot(spent); $('w').hidden = true; $('ok').hidden = false; $('ok').innerHTML = `<h1 class="h1" id="ok-h" tabindex="-1">Report sent. The grant closes when they accept it.</h1><p class="p">Harbour Credit Union got it on 28 December, 46 days early. They answer within 4 weeks.</p>${left > 0 && keep === 'back' ? `<div class="ui-alert"><i data-ui-icon="cash"></i><div class="ui-alert__body"><p class="ui-alert__title">Pay back ${dollars(left)} by 28 February</p><p>Reference BCF-2026-118. The bank details are in your agreement.</p></div></div>` : ''}<div class="ui-row ui-row--wrap"><button class="ui-btn" id="copy">${ui.icon('download')}Download a copy</button><button class="ui-btn" id="again">Change the report</button></div>`; $('copy').onclick = () => ui.toast('report-BCF-2026-118.pdf is ready in your downloads'); $('again').onclick = () => { $('w').hidden = false; $('ok').hidden = true; $('h').setAttribute('tabindex', '-1'); $('h').focus(); }; if (focus) { $('ok-h').focus(); scrollTo(0, 0); } }
+function start(s) { fresh(); $('w').hidden = false; $('ok').hidden = true; if (s !== 'default' && s) { L[3].r = [['Balls and nets, invoice.pdf', s === 'spent-more' ? 1040 : 610]]; G[2][2] = '9'; $('txt').value = 'Fifty-three young people had somewhere to be in the holidays. Eleven of them now come every week, and two help with the younger ones.'; if (s === 'sent') keep = 'back'; if (s === 'ready') keep = 'ask'; } if (s === 'adding-a-receipt') { fresh(); open = 3; } goals(); lines(); if (s === 'sent') done(); }
+document.addEventListener('ui:state', () => { if (document.readyState === 'complete') start(ui.state); }); start(ui.state);
+</script>
+</body>
+</html>

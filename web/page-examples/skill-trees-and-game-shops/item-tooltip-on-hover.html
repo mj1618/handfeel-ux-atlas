@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Item tooltip on hover</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* the frame around every screen of the game */
+body { background: var(--bg); }
+.g { min-height: 100dvh; display: flex; flex-direction: column; background: var(--surface); }
+.g-head { display: flex; align-items: center; gap: var(--sp-4); padding: 14px 32px; border-bottom: 1px solid var(--line); }
+.g-head h1 { margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; }
+.g-head .end { margin-left: auto; display: flex; align-items: center; gap: var(--sp-3); }
+.g-have { display: flex; align-items: center; gap: 8px; font-size: 16px; line-height: 24px; white-space: nowrap; }
+.g-have b { font-size: 24px; line-height: 32px; font-variant-numeric: tabular-nums; }
+.g-body { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 340px; min-height: 0; }
+.g-side { border-left: 1px solid var(--line); padding: 28px; display: flex; flex-direction: column; gap: var(--sp-4); min-width: 0; }
+.g-side h2 { margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; }
+.g-side p { margin: 0; }
+.gi { width: 1em; height: 1em; font-size: 28px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+@media (max-width: 860px) {
+  .g-head { padding: 10px 16px; position: sticky; top: 0; z-index: 5; background: var(--surface); }
+  .g-body { display: flex; flex-direction: column; }
+  .g-main { flex: 1; min-width: 0; }
+  .g-side { position: sticky; bottom: 0; z-index: 6; border-left: 0; border-top: 1px solid var(--line); background: var(--surface-float); padding: 14px 16px 16px; gap: 10px; box-shadow: var(--shadow); }
+}
+@media (max-width: 480px) { .g-head h1 { font-size: 20px; } .g-have { font-size: 14px; gap: 6px; } }
+.art { --h: var(--c1); width: 64px; height: 64px; display: block; flex: none; }
+.art .b { fill: var(--h); } .art .d { fill: color-mix(in oklab, var(--h) 62%, var(--text)); } .art .l { fill: color-mix(in oklab, var(--h) 40%, var(--surface)); }
+.art .s { fill: none; stroke: var(--h); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; } .art .t { fill: none; stroke: color-mix(in oklab, var(--h) 62%, var(--text)); stroke-width: 2.500; stroke-linecap: round; stroke-linejoin: round; }
+/* rarity: a word and one to five marks, and only then a colour */
+.r-common { --r: var(--text-muted); } .r-uncommon { --r: var(--c2); } .r-rare { --r: var(--c1); } .r-epic { --r: var(--c3); } .r-legendary { --r: var(--c4); }
+.rar { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; line-height: 20px; font-weight: 500; color: var(--text); white-space: nowrap; }
+.rar i { display: inline-flex; gap: 3px; } .rar i::before { content: none; }
+.rar i b { width: 7px; height: 7px; transform: rotate(45deg); background: var(--r); }
+.tile { position: relative; display: grid; place-items: center; aspect-ratio: 1; width: 100%; padding: 0; border: 1px solid var(--line-press); border-radius: var(--r-md); background: color-mix(in oklab, var(--r, var(--text-muted)) 9%, var(--surface)); color: var(--text); font: inherit; }
+button.tile { cursor: pointer; } button.tile:hover { border-color: var(--r); }
+.tile::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--r); }
+.tile .n { position: absolute; right: 5px; top: 3px; font-size: 12px; line-height: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tile .art { width: 68%; height: 68%; }
+.tile.none { border-style: dashed; background: none; } .tile.none::after { content: none; }
+.diff { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; } .diff.up { color: var(--good); } .diff.down { color: var(--bad); } .diff.same { color: var(--text-muted); font-weight: 400; }
+.bag { display: grid; grid-template-columns: 96px minmax(0, 660px); gap: 32px; padding: 28px 32px; } .bag h2 { margin: 0 0 10px; font-size: 14px; line-height: 20px; font-weight: 600; }
+.worn { display: grid; gap: 10px; } .grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; } .tile[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--text); }
+.tip { position: fixed; z-index: 20; display: flex; align-items: flex-start; gap: 8px; } .tip[hidden] { display: none; } @media (min-width: 861px) { .tip { pointer-events: none; } .tip button { pointer-events: auto; } }
+.card { width: 300px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); overflow: hidden; } .card.other { width: 248px; }
+.card .top { padding: 14px 16px 12px; background: color-mix(in oklab, var(--r) 13%, var(--surface-float)); border-bottom: 2px solid var(--r); } .card h3 { margin: 0; font-size: 20px; line-height: 26px; font-weight: 600; } .card.other h3 { font-size: 16px; line-height: 22px; }
+.card .sub { display: flex; gap: 10px; align-items: center; margin-top: 4px; font-size: 13px; line-height: 20px; flex-wrap: wrap; } .card .which { font-size: 13px; line-height: 20px; color: var(--text-muted); display: flex; justify-content: space-between; align-items: center; }
+.card .in { padding: 12px 16px 14px; display: grid; gap: 10px; } .card p { margin: 0; } .card table { width: 100%; border-collapse: collapse; } .card td { padding: 3px 0; } .card td:nth-child(2) { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; } .card td:nth-child(3) { text-align: right; width: 56px; }
+.card tr.main td { font-size: 16px; } .card tr.main td:nth-child(2) { font-size: 24px; line-height: 30px; }
+.card .foot { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; line-height: 20px; color: var(--text-muted); border-top: 1px solid var(--line); padding-top: 10px; } .card .no { color: var(--bad); font-weight: 600; } .acts { display: none; }
+@media (max-width: 860px) {
+  .bag { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 16px; } .worn { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; } .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } .g-main { padding-bottom: 340px; }
+  .tip { left: 0 !important; right: 0; top: auto !important; bottom: 0; gap: 0; background: var(--surface-float); box-shadow: var(--shadow); border-top: 1px solid var(--line); display: block; } .tip .card { width: auto; border: 0; border-radius: 0; box-shadow: none; } .card.other .in, .card.other .sub, .card .keys { display: none; } .card.other { border-top: 1px solid var(--line) !important; } .card.other .top { background: none; border: 0; padding: 8px 16px; display: flex; gap: 8px; align-items: baseline; } .card.other .which { gap: 8px; } .card.other h3 { font-size: 14px; }
+  .acts { display: flex; gap: 8px; padding: 4px 16px 16px; } .acts .ui-btn--primary { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="g">
+  <header class="g-head"><h1>Bag</h1><div class="end"><span class="g-have">Level <b>12</b></span></div></header>
+  <div class="g-main"><div class="bag"><section aria-label="Worn"><h2>Worn</h2><div class="worn" id="worn"></div></section><section aria-label="In the bag"><h2>In the bag</h2><div class="grid" id="grid"></div></section></div></div>
+  <div class="tip" id="tip" role="tooltip" data-ui-foot hidden></div>
+</main>
+<script>
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
+const n1 = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const GI = {
+  target: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".6"/>',
+  arrow: '<path d="M4 20 19 5M12.500 4.500H19.500V11.500M4 16v4h4"/>',
+  twin: '<path d="M3 16 13 6M8.500 5H14v5.500M10 21 20 11M15.500 10H21v5.500"/>',
+  heavy: '<path d="M12 3v11M7 9.500l5 5 5-5M4 20.500h16"/>',
+  rain: '<path d="M6 3v9M3.500 9.500 6 12l2.500-2.500M12 8v10M9.500 15.500 12 18l2.500-2.500M18 3v9M15.500 9.500 18 12l2.500-2.500"/>',
+  drop: '<path d="M12 3c4 5 6.500 8 6.500 11.500a6.500 6.500 0 0 1-13 0C5.500 11 8 8 12 3z"/>',
+  trap: '<path d="M3 14c0 4 4 6 9 6s9-2 9-6M3 14l3 2 2-4 2.500 4.500L12 12l1.500 4.500L16 12l2 4 3-2M12 4v4"/>',
+  leaf: '<path d="M5 19C4 9 10 4 20 4c0 10-5 16-15 15zM5 19 14 10"/>',
+  boot: '<path d="M8 3h6v9l5 2.500c1.500.8 2 2 2 4.500H8zM8 15.500h4"/>',
+  heart: '<path d="M12 20C5 15.500 3 12 3 8.800A4.600 4.600 0 0 1 12 7a4.600 4.600 0 0 1 9 1.800C21 12 19 15.500 12 20z"/>',
+  eye: '<path d="M2.500 12C5 7.500 8 5.500 12 5.500s7 2 9.500 6.500c-2.500 4.500-5.500 6.500-9.500 6.500S5 16.500 2.500 12z"/><circle cx="12" cy="12" r="2.800"/>',
+  flame: '<path d="M12 3c1 4 6 6 6 11.500A6 6 0 0 1 6 14.500C6 12 7.500 11 8 9c1.500.5 2 1.500 2.500 2.500C12 9 12.500 6 12 3z"/>',
+  wind: '<path d="M3 9h11a3 3 0 1 0-3-3M3 13h15a3 3 0 1 1-3 3M3 17h7a2 2 0 1 1-2 2"/>',
+  shield: '<path d="M12 3l8 3v6c0 5-3.500 7.500-8 9-4.500-1.500-8-4-8-9V6z"/>',
+  moon: '<path d="M19.500 14.500A8.500 8.500 0 0 1 9.500 4.500a8.500 8.500 0 1 0 10 10z"/>',
+  bolt: '<path d="M13 3 5 13.500h6L10 21l8-10.500h-6z"/>',
+  star: '<path d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L12 16.900l-5.200 2.800 1-5.900L3.500 9.700l5.900-.8z"/>',
+  hand: '<path d="M8 12V6a1.500 1.500 0 0 1 3 0v4-5.500a1.500 1.500 0 0 1 3 0V10 6a1.500 1.500 0 0 1 3 0v8c0 4-2 6.500-5.500 6.500S6.500 18.500 5 15.500L3.800 13c.8-1.500 2.400-1 4.200 1.500"/>',
+  mask: '<path d="M4 6c5 2 11 2 16 0 0 8-3 13-8 13S4 14 4 6zM7.500 11c1.500-1 2.500-.5 3.500.8M16.500 11c-1.500-1-2.500-.5-3.500.8"/>',
+  coin: '<circle cx="12" cy="12" r="8.500"/><path d="M12 8v8M9.500 9.500h4M9.500 14.500h5"/>',
+  gem: '<path d="M7 4h10l4 5.500L12 21 3 9.500zM3 9.500h18M9 9.500 12 21l3-11.500L12 4z"/>',
+};
+const gi = (k, cls = '') => `<svg class="gi ${cls}" viewBox="0 0 24 24" aria-hidden="true">${GI[k]}</svg>`;
+/* arrow keys go to the nearest one in that direction */
+function arrows(box, sel, then) {
+  box.addEventListener('keydown', (e) => {
+    const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key], from = e.target.closest(sel);
+    if (!d || !from || e.altKey || e.ctrlKey || e.metaKey) return;
+    e.preventDefault();
+    const mid = (el) => { const r = el.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }, [x, y] = mid(from);
+    const near = $$(sel, box).filter((el) => el !== from && el.offsetParent).map((el) => { const [a, b] = mid(el), on = (a - x) * d[0] + (b - y) * d[1], off = Math.abs((a - x) * d[1]) + Math.abs((b - y) * d[0]); return { el, on, k: on + off * 2 }; }).filter((n) => n.on > 6).sort((a, b) => a.k - b.k)[0];
+    if (near) { near.el.focus(); then?.(near.el); }
+  });
+}
+const ART = {
+  bow: '<path class="s" d="M14 8C44 8 56 20 56 50"/><path class="t" d="M14 8 56 50M14 50 44 20M36 19h9v9"/><path class="d" d="M10 46l8 0 0 8-6 2-4-4z"/>',
+  hood: '<path class="b" d="M12 54V32C12 16 22 8 34 8c12 2 18 12 18 24v22l-10-4H22z"/><path class="d" d="M22 46V34c0-8 4-13 10-13s10 5 10 13v12z"/>',
+  boot: '<path class="b" d="M20 8h18v26l14 7c4 2 6 5 6 9H20z"/><path class="d" d="M20 48h38v7H20z"/><path class="l" d="M20 8h18v7H20z"/>',
+  cloak: '<path class="b" d="M24 8h16l14 44c-14 7-30 7-44 0z"/><path class="d" d="M29 16h6l5 39H24z"/><circle class="l" cx="32" cy="14" r="5"/>',
+  ring: '<circle class="s" cx="32" cy="40" r="15"/><path class="d" d="M24 10h16l6 8-14 13-14-13z"/><path class="l" d="M27 13h10l3 5-8 8-8-8z"/>',
+  potion: '<path class="l" d="M26 14h12v10l11 18c5 9 0 14-7 14H22c-7 0-12-5-7-14l11-18z"/><path class="b" d="M19 36h26l4 6c5 9 0 14-7 14H22c-7 0-12-5-7-14z"/><path class="d" d="M24 7h16v8H24z"/>',
+  arrows: '<path class="t" d="M16 56V22M32 56V14M48 56V22"/><path class="b" d="M16 8l6 14H10zM32 2l6 14H26zM48 8l6 14H42z"/><path class="d" d="M12 48h8v8h-8zM28 48h8v8h-8zM44 48h8v8h-8z"/>',
+  glove: '<path class="b" d="M20 44 11 32c3-5 7-4 9 0l2 3V15c2-4 6-4 7 0v12-16c2-4 6-4 7 0v16-13c2-4 6-4 7 0v15-7c2-4 6-3 6 1v14c0 5-2 7-4 10v3H20z"/><path class="d" d="M19 47h28v10H19z"/>',
+  rope: '<path class="s" d="M12 20c0-12 40-12 40 0s-40 12-40 0zM12 32c0 12 40 12 40 0M12 44c0 12 40 12 40 0M12 20v24M52 20v34"/><path class="d" d="M27 24h10v32H27z"/>',
+};
+const art = (it, cls = '') => `<svg class="art ${cls}" style="--h:var(${it.c})" viewBox="0 0 64 64" aria-hidden="true">${ART[it.art]}</svg>`;
+const RAR = ['common', 'uncommon', 'rare', 'epic', 'legendary'];
+const cap = (s) => s[0].toUpperCase() + s.slice(1);
+const rar = (it) => `<span class="rar r-${it.r}"><i aria-hidden="true">${'<b></b>'.repeat(RAR.indexOf(it.r) + 1)}</i>${cap(it.r)}</span>`;
+/* stats: [name, value, unit] and more is always better */
+const LEVEL = 12;
+const ITEMS = [
+  { id: 'ash', name: 'Ash bow', slot: 'Bow', art: 'bow', c: '--c6', r: 'common', lvl: 1, stats: [['Damage', 24, ''], ['Range', 30, ' m'], ['Shots a minute', 40, '']], sell: 40 },
+  { id: 'hunter', name: 'Hunter’s longbow', slot: 'Bow', art: 'bow', c: '--c1', r: 'rare', lvl: 10, stats: [['Damage', 38, ''], ['Range', 45, ' m'], ['Shots a minute', 32, '']], fx: 'Arrows pass through the first enemy.', sell: 310, price: 900 },
+  { id: 'storm', name: 'Storm bow', slot: 'Bow', art: 'bow', c: '--c4', r: 'legendary', lvl: 16, stats: [['Damage', 52, ''], ['Range', 40, ' m'], ['Shots a minute', 44, '']], fx: 'Every tenth arrow calls lightning.', sell: 1200, price: 3400 },
+  { id: 'cap', name: 'Leather hood', slot: 'Head', art: 'hood', c: '--c6', r: 'common', lvl: 1, stats: [['Armour', 8, '']], sell: 25 },
+  { id: 'owl', name: 'Owl hood', slot: 'Head', art: 'hood', c: '--c2', r: 'uncommon', lvl: 8, stats: [['Armour', 12, ''], ['Sight', 10, ' m']], fx: 'You see hidden enemies nearby.', sell: 110, price: 320 },
+  { id: 'old', name: 'Old boots', slot: 'Feet', art: 'boot', c: '--c6', r: 'common', lvl: 1, stats: [['Armour', 5, '']], sell: 15 },
+  { id: 'deer', name: 'Deer boots', slot: 'Feet', art: 'boot', c: '--c3', r: 'epic', lvl: 12, stats: [['Armour', 9, ''], ['Speed', 12, '%']], fx: 'No damage from falls below 6 metres.', sell: 480, price: 1450 },
+  { id: 'night', name: 'Night cloak', slot: 'Back', art: 'cloak', c: '--c3', r: 'epic', lvl: 12, stats: [['Armour', 6, ''], ['Hiding', 20, '%']], fx: 'Enemies lose sight of you 2 seconds sooner.', sell: 500, price: 1600 },
+  { id: 'copper', name: 'Copper ring', slot: 'Ring', art: 'ring', c: '--c5', r: 'uncommon', lvl: 5, stats: [['Health', 15, '']], sell: 140, price: 280 },
+  { id: 'grip', name: 'Climbing gloves', slot: 'Hands', art: 'glove', c: '--c1', r: 'rare', lvl: 9, stats: [['Armour', 7, ''], ['Climbing', 25, '%']], fx: 'You can hang from wet rock.', sell: 210, price: 640 },
+  { id: 'potion', name: 'Healing potion', slot: 'Supply', art: 'potion', c: '--c5', r: 'common', lvl: 1, stats: [], fx: 'Gives back 40 health over 4 seconds.', sell: 8, price: 25 },
+  { id: 'fire', name: 'Fire arrows', slot: 'Supply', art: 'arrows', c: '--c4', r: 'uncommon', lvl: 6, stats: [], fx: 'Burn for 3 seconds. Used up when shot.', sell: 1, price: 4 },
+  { id: 'rope', name: 'Rope', slot: 'Supply', art: 'rope', c: '--c6', r: 'common', lvl: 1, stats: [], fx: 'Ten metres. Can be used again.', sell: 5, price: 15 },
+];
+const item = (id) => ITEMS.find((i) => i.id === id);
+/* every stat of either thing, with the difference to what is worn */
+function against(it, worn) {
+  const names = [...new Set([...it.stats, ...(worn ? worn.stats : [])].map((s) => s[0]))], of = (x, k) => x?.stats.find((s) => s[0] === k);
+  return names.map((k) => { const a = of(it, k), b = of(worn, k); return { k, v: a ? a[1] : 0, w: b ? b[1] : 0, u: (a || b)[2], d: (a ? a[1] : 0) - (b ? b[1] : 0) }; });
+}
+const diff = (s) => `<span class="diff ${s.d > 0 ? 'up' : s.d < 0 ? 'down' : 'same'}">${s.d > 0 ? '+' + s.d : s.d < 0 ? '−' + -s.d : 'same'}</span>`;
+const SLOTS = ['Bow', 'Head', 'Back', 'Hands', 'Feet', 'Ring'];
+const worn = { Bow: 'ash', Head: 'cap', Feet: 'old' };
+let bag = ['hunter', 'storm', 'owl', 'deer', 'night', 'copper', 'grip', 'fire', 'potion', 'rope'], count = { fire: 24, potion: 6 }, over = 'hunter', pin = null, tHide, tShow;
+if (ui.state === 'pinned') { pin = 'hunter'; over = 'storm'; }
+if (ui.state === 'cannot-wear') over = 'storm';
+if (ui.state === 'nothing-worn') over = 'night';
+if (ui.state === 'supply') over = 'potion';
+const phone = () => innerWidth <= 860, tip = $('#tip');
+function tile(id, w) { const it = item(id); return `<button class="tile r-${it.r}" type="button" data-id="${id}" ${w ? 'data-w' : ''} aria-describedby="tip" aria-pressed="${id === pin}" aria-label="${it.name}, ${it.r}${count[id] ? ', ' + count[id] : ''}">${art(it)}${count[id] ? `<span class="n">${count[id]}</span>` : ''}</button>`; }
+function draw() {
+  const f = document.activeElement?.dataset?.id;
+  $('#worn').innerHTML = SLOTS.map((s) => worn[s] ? tile(worn[s], true) : `<span class="tile none" role="img" aria-label="${s}: nothing"><span class="ui-small ui-muted">${s}</span></span>`).join('');
+  $('#grid').innerHTML = bag.map((id) => tile(id)).join('') + '<span class="tile none" aria-hidden="true"></span>'.repeat(Math.max(0, 24 - bag.length));
+  if (f) $(`.tile[data-id="${f}"]`)?.focus({ preventScroll: true });
+}
+function card(id, vs, which) {
+  const it = item(id), main = !which, rows = it.stats.length || vs ? against(it, vs && vs.id !== id ? vs : null).filter((s) => main || s.v) : [], cmp = main && it.stats.length && vs !== undefined;
+  const shut = it.lvl > LEVEL;
+  return `<article class="card r-${it.r} ${which ? 'other' : ''}"><div class="top">${which ? `<div class="which"><span>${which}</span>${which === 'Pinned' ? `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-unpin aria-label="Unpin ${it.name}">${ui.icon('x', 'sm')}</button>` : ''}</div>` : ''}<h3>${it.name}</h3><div class="sub">${rar(it)}<span>${it.slot}</span></div></div><div class="in">${rows.length ? `<table>${rows.map((s, k) => `<tr class="${k ? '' : 'main'}"><td>${s.k}</td><td>${s.v}${s.u}</td>${cmp ? `<td>${diff(s)}</td>` : ''}</tr>`).join('')}</table>` : ''}${it.fx ? `<p>${it.fx}</p>` : ''}${main ? `${shut ? `<p class="no">Needs level ${it.lvl}. You are level ${LEVEL}.</p>` : ''}<div class="foot"><span>Sells for ${it.sell.toLocaleString('en-AU')}${count[id] ? ' each' : ''}</span><span class="keys">${it.slot !== 'Supply' && !shut && worn[it.slot] !== id ? '<kbd class="ui-kbd">E</kbd> Wear ' : ''}${pin === id ? '' : '<kbd class="ui-kbd">P</kbd> Pin'}</span></div>` : ''}</div></article>`;
+}
+function show() {
+  if (!over && !pin) { tip.hidden = true; return; }
+  const id = over || pin, it = item(id), on = worn[it.slot], p = pin && pin !== id ? pin : null;
+  const vs = p ? item(p) : on && on !== id ? item(on) : null;
+  tip.innerHTML = card(id, on === id && !p ? undefined : vs) + (vs && it.stats.length ? card(vs.id, null, p ? 'Pinned' : 'Worn now') : '') + `<div class="acts">${it.slot !== 'Supply' && worn[it.slot] !== id ? `<button class="ui-btn ui-btn--primary ui-btn--xl" data-wear ${it.lvl > LEVEL ? 'disabled' : ''}>Wear it</button>` : ''}<button class="ui-btn ui-btn--xl" data-pin>${pin === id ? 'Unpin' : 'Pin'}</button><button class="ui-btn ui-btn--xl" data-shut>Close</button></div>`;
+  if (pin === id) $('.card', tip).querySelector('.sub').insertAdjacentHTML('beforeend', '<span class="ui-badge">Pinned</span>');
+  tip.hidden = false; tip.setAttribute('role', phone() ? 'region' : 'tooltip'); phone() ? tip.setAttribute('aria-label', it.name) : tip.removeAttribute('aria-label'); if (phone()) { tip.style.cssText = ''; return; }
+  const a = $(`.tile[data-id="${id}"]`); if (!a) { tip.hidden = true; return; } const r = a.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+  let x = r.right + 10; if (x + w > innerWidth - 8) x = Math.max(8, r.left - w - 10); tip.style.left = x + 'px'; tip.style.top = Math.max(8, Math.min(r.top - 6, innerHeight - h - 8)) + 'px';
+}
+const go = (id, wait = 0) => { clearTimeout(tHide); clearTimeout(tShow); if (over === id && !tip.hidden) return; tShow = setTimeout(() => { over = id; show(); }, wait); };
+const leave = () => { clearTimeout(tShow); clearTimeout(tHide); tHide = setTimeout(() => { over = null; show(); }, 160); };
+document.addEventListener('pointerover', (e) => { if (e.pointerType === 'touch') return; const b = e.target.closest?.('.tile[data-id]'); if (b) go(b.dataset.id, tip.hidden ? 120 : 0); else if (e.target.closest?.('#tip')) clearTimeout(tHide); else if (over && !document.activeElement?.closest('.tile')) leave(); });
+document.addEventListener('focusin', (e) => { const b = e.target.closest('.tile[data-id]'); if (b) go(b.dataset.id); });
+document.addEventListener('focusout', (e) => { if (e.target.closest('.tile') && !e.relatedTarget?.closest?.('.tile, #tip') && !phone()) leave(); });
+function setPin(id) { pin = pin === id ? null : id; $$('.tile[data-id]').forEach((t) => t.setAttribute('aria-pressed', t.dataset.id === pin)); show(); ui.say(pin ? `${item(id).name} pinned. Others are compared with it` : 'Unpinned'); }
+function wear(id) {
+  const it = item(id); if (it.slot === 'Supply' || worn[it.slot] === id) return; if (it.lvl > LEVEL) return ui.toast(`${it.name} needs level ${it.lvl}`, { replace: true });
+  const w = { ...worn }, b = [...bag], k = bag.indexOf(id), was = worn[it.slot]; worn[it.slot] = id; if (was) bag[k] = was; else bag.splice(k, 1); if (pin === id) pin = null; over = null; draw(); show();
+  if (!document.activeElement?.closest?.('.tile')) $(`.tile[data-id="${id}"]`).focus({ preventScroll: true }); if (phone()) { over = null; clearTimeout(tShow); show(); }
+  ui.toast(`You wear ${it.name} now`, { kind: 'good', action: 'Undo', onAction() { Object.keys(worn).forEach((s) => delete worn[s]); Object.assign(worn, w); bag = b; over = null; draw(); show(); } });
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('.tile[data-id]'); if (b) { if (phone()) { ui.toast.clear(); clearTimeout(tShow); over = b.dataset.id; show(); } else setPin(b.dataset.id); return; }
+  if (e.target.closest('[data-unpin]')) { const id = pin; setPin(id); $(`.tile[data-id="${id}"]`)?.focus(); } if (e.target.closest('[data-pin]')) setPin(over || pin); if (e.target.closest('[data-wear]')) wear(over || pin); if (e.target.closest('[data-shut]')) { const id = over || pin; over = pin = null; draw(); $(`.tile[data-id="${id}"]`)?.focus({ preventScroll: true }); clearTimeout(tShow); show(); }
+});
+document.addEventListener('keydown', (e) => { if (e.ctrlKey || e.metaKey || e.altKey) return; const id = over || document.activeElement?.dataset?.id, k = e.key.toLowerCase(); if (k === 'p' && id) setPin(id); if (k === 'e' && id) wear(id); if (e.key === 'Escape') { clearTimeout(tShow); if (over) over = null; else pin = null; draw(); clearTimeout(tShow); show(); } });
+arrows($('.bag'), '.tile[data-id]');
+addEventListener('resize', show); $('.g-main').addEventListener('scroll', show); addEventListener('scroll', show, { passive: true });
+draw(); show();
+</script>
+</body>
+</html>

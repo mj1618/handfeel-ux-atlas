@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Call with read-back</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+[hidden] { display: none !important; }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 960px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); display: grid; gap: var(--sp-6); }
+.wrap > *, .stack > * { min-width: 0; }
+.stack { display: grid; gap: var(--sp-4); align-content: start; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-16); gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+.val { font-size: 40px; line-height: 46px; font-weight: var(--fw-strong); letter-spacing: -.02em; margin: 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.val small { font-size: var(--fs-16); font-weight: var(--fw-regular); letter-spacing: 0; color: var(--text-muted); }
+.bad { color: var(--bad); } .t { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.foot { padding: 0 var(--sp-4) var(--sp-6); text-align: center; color: var(--text-muted); font-size: var(--fs-13); margin: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-3); }
+@media (max-width: 640px) { .acts .ui-btn { flex: 1 1 100%; } }
+/* ---- this option ---- */
+.wrap { max-width: 1000px; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-10); align-items: start; }
+.say { background: var(--surface-2); border-radius: var(--r-lg); padding: var(--sp-5); display: grid; gap: var(--sp-4); } .say p { margin: 0; }
+.ppl { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .ppl li { display: grid; gap: var(--sp-3); padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); }
+.one { display: flex; gap: var(--sp-3); align-items: center; } .one .ui-two { flex: 1; min-width: 0; } [data-slot]:empty { display: none; } .num { font-size: var(--fs-20); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.back { display: grid; gap: var(--sp-4); } .match { display: flex; gap: var(--sp-2); align-items: flex-start; margin: 0; line-height: 21px; } .match .ui-icon { flex: none; } .match.good { color: var(--good); }
+@media (max-width: 820px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .say { padding: var(--sp-4); gap: var(--sp-2); } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header><h1 class="h1" id="h" tabindex="-1"></h1><p class="p ui-muted" id="sub"></p></header>
+  <div class="two">
+    <section class="say" aria-label="What to say"><p class="quiet">Say this</p><div><p class="h2">Marion Achterberg</p><p>Born 4 March 1955, Ward 4 East, bed 12</p></div><div><p class="val">Potassium 6.8</p><p>mmol/L, taken today at 1:50 pm</p></div></section>
+    <div><ul class="ppl" id="ppl" aria-label="Who to call"></ul>
+      <div id="done" hidden class="stack"><div class="ui-alert ui-alert--good"><i data-ui-icon="check-circle"></i><div class="ui-alert__body"><p class="ui-alert__title" id="dt"></p><p id="dp"></p></div></div><dl class="ui-dl ui-dl--start" id="log"></dl><button class="ui-btn" id="fix" style="justify-self:start">Correct this record</button></div></div>
+  </div>
+</main>
+<p class="foot">Example data, not medical advice.</p>
+<template id="form"><form class="back" novalidate><div class="ui-choices"><label class="ui-choice"><input class="ui-check" type="checkbox" id="nm"><span>They said name and birth date back</span></label></div><div class="ui-field"><label class="ui-label" for="rb">Value they said back</label><div class="ui-control"><input class="ui-input" id="rb" inputmode="decimal" autocomplete="off" aria-describedby="rm"><span class="ui-control__affix">mmol/L</span></div></div><p class="match" id="rm" role="status"></p><p class="ui-error" id="re" hidden><i data-ui-icon="alert sm"></i><span></span></p><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg">Save the call</button><button class="ui-btn ui-btn--lg" type="button" id="hung">Call was cut off</button></div></form></template>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, S = ui.state;
+const START = 14 * 60 + 41; /* the demo opens at 2:41 pm and runs in real time */
+let later = 0; /* minutes a state is further on */
+const nowMin = () => START + later + Math.floor(performance.now() / 60000), at = (m = nowMin()) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m >= 720 ? 'pm' : 'am'}`;
+const PT = { name: 'Marion Achterberg', age: 71, born: '4 March 1955', place: 'Ward 4 East, bed 12' };
+const PEOPLE = {
+  haddad: { n: 'Dr Samir Haddad', i: 'SH', c: 1, r: 'Ward doctor, 4 East', x: '4412' }, lindqvist: { n: 'Dr Elin Lindqvist', i: 'EL', c: 2, r: 'On call, general medicine', x: '4500' }, oduya: { n: 'Dr Grace Oduya', i: 'GO', c: 4, r: 'Senior doctor in charge', x: '4501' },
+  moreau: { n: 'Dr Ines Moreau', i: 'IM', c: 5, r: 'Kidney, on call until 8:00 pm', x: '4620' }, nakamura: { n: 'Dr Paul Nakamura', i: 'PN', c: 3, r: 'Kidney, second on call', x: '4621' },
+};
+const face = (p) => `<span class="ui-avatar ui-avatar--${p.c}">${p.i}</span>`;
+
+/* ---- this option ---- */
+const ORDER = ['haddad', 'lindqvist', 'oduya']; later = S === 'nobody-reached' ? 16 : S === 'call-recorded' ? 2 : 0; let tries = [], cur = 0, open = false, saved = '';
+if (S === 'no-answer') tries = [['haddad', '2:40 pm', 'No answer']], cur = 1;
+if (S === 'nobody-reached') tries = [['haddad', '2:40 pm', 'No answer'], ['lindqvist', '2:46 pm', 'Line busy'], ['oduya', '2:55 pm', 'No answer']], cur = 3;
+if (['answered', 'wrong-read-back'].includes(S)) open = true; if (S === 'call-recorded') saved = '2:43 pm', tries = [['haddad', '2:41 pm', 'Answered']];
+function draw() {
+  const end = cur >= ORDER.length;
+  $('h').textContent = saved ? tries.at(-1)[0] === 'balode' ? 'The lab doctor has it' : 'The ward knows' : end ? 'Nobody answered. Tell the lab doctor' : `Call ${PEOPLE[ORDER[cur]].n}`;
+  $('sub').textContent = saved ? 'Saved with the result. Anybody who opens it sees who was told, and when.' : end ? 'Three people did not answer. The lab doctor now looks for somebody responsible.' : `Result ready at 2:38 pm. Somebody has to know by 2:53 pm.`;
+  $('ppl').hidden = !!saved; $('done').hidden = !saved;
+  $('ppl').innerHTML = ORDER.map((k, i) => { const p = PEOPLE[k], t = tries.filter((x) => x[0] === k).at(-1), on = i === cur; return `<li><div class="one">${face(p)}<span class="ui-two ui-two--wrap"><span>${p.n}</span><small>${t && !on ? `${t[2]} at ${t[1]}` : p.r}</small></span>${on ? `<span class="num">${p.x}</span>` : t ? `<button class="ui-btn ui-btn--sm" data-again="${i}">Try again</button>` : `<span class="ui-muted t">${p.x}</span>`}</div>${on && !open ? '<div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" data-a="yes">Answered</button><button class="ui-btn ui-btn--lg" data-a="No answer">No answer</button></div>' : ''}<div data-slot></div></li>`; }).join('') + (end ? `<li><div class="one"><span class="ui-avatar ui-avatar--6">RB</span><span class="ui-two ui-two--wrap"><span>Dr Ruta Balode</span><small>Lab doctor on duty</small></span><span class="num">4400</span></div><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="labdoc">Told Dr Balode</button></div></li>` : '');
+  if (open) { const s = $('ppl').children[cur].querySelector('[data-slot]'); s.append($('form').content.cloneNode(true)); s.querySelector('form').addEventListener('submit', save); $('rb').addEventListener('input', () => { $('re').hidden = true; match(false); }); $('rb').addEventListener('change', () => match(true)); $('nm').addEventListener('change', () => { $('re').hidden = true; }); $('hung').addEventListener('click', () => miss('Call was cut off')); }
+  if (saved) { $('dp').textContent = tries.at(-1)[0] === 'balode' ? 'The lab doctor finds somebody on the ward. The result stays open until then.' : 'Said back: Marion Achterberg, 4 March 1955, potassium 6.8.'; $('dt').textContent = `${tries.at(-1)[0] === 'balode' ? 'Dr Ruta Balode' : PEOPLE[tries.at(-1)[0]].n} was told at ${saved}`; $('log').innerHTML = tries.map(([k, t, r]) => `<dt class="t">${t}</dt><dd>${k === 'balode' ? 'Dr Ruta Balode' : PEOPLE[k].n}: ${r.toLowerCase()}</dd>`).join('') + '<dt>Called by</dt><dd>Tomasz Lis, lab</dd>'; }
+}
+const heard = () => Number($('rb').value.trim().replace(',', '.'));
+function match(final) { const v = $('rb').value.trim(), m = $('rm'); m.className = 'match'; m.textContent = ''; if (!v) return false; if (heard() === 6.8) { m.className = 'match good'; m.innerHTML = `${ui.icon('check')}<span>Same as the result</span>`; $('rb').removeAttribute('aria-invalid'); return true; } if (final) { m.className = 'match bad'; m.innerHTML = `${ui.icon('alert')}<span>They said ${esc(v)}, the result is 6.8. Say it again, and ask them to repeat it.</span>`; $('rb').setAttribute('aria-invalid', 'true'); } return false; }
+function save(e) { e.preventDefault(); const ok = match(true), who = $('nm').checked, er = (t) => { $('re').hidden = false; $('re').querySelector('span').textContent = t; }; if (!$('rb').value.trim()) { er('Type the value they said back'); return $('rb').focus(); } if (!ok) return $('rb').select(); if (!who) { er('Ask them for name and birth date too, then tick it'); return $('nm').focus(); } tries.push([ORDER[cur], at(), 'Answered']); saved = at(); open = false; draw(); $('h').focus(); }
+function miss(w) { tries.push([ORDER[cur], at(), w]); open = false; cur++; draw(); ui.settle($('ppl')); $('h').focus(); }
+$('ppl').addEventListener('click', (e) => { const a = e.target.closest('[data-a]'), g = e.target.closest('[data-again]'); if (a) { if (a.dataset.a === 'yes') { open = true; draw(); $('nm').focus(); } else miss(a.dataset.a); } if (g) { cur = +g.dataset.again; open = false; draw(); $('h').focus(); } if (e.target.closest('#labdoc')) { tries.push(['balode', at(), 'Told']); saved = at(); draw(); $('h').focus(); } });
+$('fix').addEventListener('click', () => { const last = tries.at(-1), [k] = last; last[2] = k === 'balode' ? 'Told, corrected later' : 'Answered, corrected later'; saved = ''; open = k !== 'balode'; draw(); (open ? $('rb') : $('h')).focus(); });
+draw(); if (S === 'wrong-read-back') { $('nm').checked = true; $('rb').value = '5.8'; match(true); }
+</script>
+</body>
+</html>

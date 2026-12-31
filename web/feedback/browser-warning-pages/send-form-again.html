@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send the form again? page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface-2); }
+h1, h2, p, ul, ol, dl, dd { margin: 0; } h1:focus { outline: 0; } p { text-wrap: pretty; }
+/* A plain browser window around the page: tab, back, reload, address. The page inside is what this is about. */
+.win { max-width: 1040px; margin: 40px auto; border: 1px solid var(--line-press); border-radius: 12px; overflow: clip; background: var(--surface); } .win * { min-width: 0; }
+.tabs { display: flex; gap: 4px; padding: 8px 8px 0; background: var(--surface-2); }
+.tab { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 16px 0 12px; border: 0; border-radius: 8px 8px 0 0; background: none; color: var(--text-muted); font: inherit; font-size: var(--fs-13); max-width: 240px; } .tab > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tab.is-on { background: var(--surface); color: var(--text); font-weight: var(--fw-medium); } button.tab { cursor: pointer; } button.tab:not(.is-on):hover { background: var(--wash-1); color: var(--text); } .tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+.bar { display: flex; align-items: center; gap: 4px; padding: 8px; border-bottom: 1px solid var(--line); }
+.addr { flex: 1; display: flex; align-items: center; gap: 8px; min-height: 36px; margin-inline-start: 4px; padding: 0 14px; border-radius: 99px; background: var(--surface-2); font-size: var(--fs-14); } .addr .where { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.addr .mark { font-weight: var(--fw-medium); font-size: var(--fs-13); white-space: nowrap; } .addr.is-bad .mark, .addr.is-bad .ui-icon { color: var(--bad); }
+.view { min-height: 540px; display: grid; align-content: center; padding: 48px 32px; } .page { width: min(560px, 100%); margin-inline: auto; display: grid; gap: 14px; }
+.view h1 { font-size: 32px; line-height: 40px; letter-spacing: -.02em; font-weight: var(--fw-strong); text-wrap: balance; overflow-wrap: anywhere; } .lead { font-size: var(--fs-16); line-height: 25px; }
+.pic { width: 88px; height: 72px; margin: 0 0 6px -18px; color: var(--text); } .acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-top: 10px; }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .code { color: var(--text-muted); font-size: var(--fs-12); line-height: 18px; margin-top: 10px; }
+.more { border: 0; background: none; padding: 0; min-height: 28px; cursor: pointer; font: inherit; justify-self: start; text-align: start; }
+/* the ordinary page behind */
+.view.is-site { align-content: start; padding: 32px; } .is-site .page { width: min(720px, 100%); } .view.is-site h1 { font-size: 24px; line-height: 32px; }
+@media (max-width: 640px) { body { background: var(--surface); } .win { margin: 0; border: 0; border-radius: 0; min-height: 100svh; display: flex; flex-direction: column; } .view { flex: 1; } .tabs.is-one { display: none; } .tabs { padding-inline: 4px; } .tab { flex: 1; justify-content: center; padding: 0 6px; min-height: 44px; } .tab .ui-icon { display: none; }
+  .view { min-height: 600px; align-content: start; padding: 40px 20px 32px; } .view.is-site { padding: 24px 16px; } .view h1 { font-size: 26px; line-height: 33px; } .acts > .ui-btn { flex: 1 1 100%; } .addr { min-height: 40px; } .more { min-height: 44px; } }
+/* this option */
+.sent { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 6px 16px; margin-top: 4px; }
+</style>
+</head>
+<body>
+<main class="win" aria-label="Browser window">
+<div class="tabs" id="tabs"></div>
+<div class="bar"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="back" aria-label="Back" disabled><i data-ui-icon="arrow-left"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="again" aria-label="Reload"><i data-ui-icon="refresh"></i></button><form class="addr" id="addr" aria-label="Address"><span class="sign ui-row"></span><span class="where"></span></form></div>
+<div class="view" id="view"></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+/* One browser window. PAGES holds what it can show, each tab remembers its own page and its way back. */
+const PAGES = {}; let tabs = [], now = 0;
+function paint(focus) { const t = tabs[now], p = PAGES[t.page], v = $('view'), a = $('addr');
+  tabs.forEach((x, i) => { const el = $('tabs').children[i], q = PAGES[x.page]; el.classList.toggle('is-on', i === now); if (tabs.length > 1) { el.setAttribute('aria-selected', i === now); el.tabIndex = i === now ? 0 : -1; } el.querySelector('span').textContent = q.tab; });
+  a.classList.toggle('is-bad', !!p.bad); a.querySelector('.sign').innerHTML = ui.icon(p.icon || 'lock', 'sm') + (p.mark ? '<span class="mark">' + p.mark + '</span>' : '');
+  const w = a.querySelector('.where'), at = typeof p.at === 'function' ? p.at() : p.at; if (w.tagName === 'INPUT') w.value = at; else w.textContent = at;
+  v.className = 'view ' + (p.kind || ''); v.innerHTML = '<div class="page">' + (typeof p.html === 'function' ? p.html() : p.html) + '</div>'; $('back').disabled = !t.past.length; p.on?.();
+  if (focus) { const h = v.querySelector('h1'); h.tabIndex = -1; h.focus({ preventScroll: true }); ui.settle(v); } }
+const go = (page, focus = true) => { const t = tabs[now]; if (t.page !== page) t.past.push(t.page); t.page = page; paint(focus); };
+const swap = (page, focus = true) => { tabs[now].page = page; paint(focus); };
+const open = (list, i = 0) => { tabs = list.map((x) => typeof x === 'string' ? { page: x, past: [] } : x); now = i; const many = tabs.length > 1; $('tabs').className = 'tabs' + (many ? '' : ' is-one'); if (many) { $('tabs').setAttribute('role', 'tablist'); $('tabs').setAttribute('aria-label', 'Browser tabs'); }
+  $('tabs').innerHTML = tabs.map(() => many ? '<button class="tab" type="button" role="tab" aria-controls="view">' + ui.icon('globe', 'sm') + '<span></span></button>' : '<div class="tab">' + ui.icon('globe', 'sm') + '<span></span></div>').join(''); paint(false); };
+const wait = (b, ms, then) => { if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); then(); }, ms); };
+const fold = (b, part, on = part.hidden) => { part.hidden = !on; b.setAttribute('aria-expanded', on); };
+$('back').onclick = () => { const t = tabs[now]; if (!t.past.length) return; t.page = t.past.pop(); paint(true); };
+$('again').onclick = (e) => { const p = PAGES[tabs[now].page]; wait(e.currentTarget, 500, () => p.again ? p.again() : paint(false)); };
+/* the ordinary page: bills to pay in an accounting tool */
+const BILLS = [['Harbour Bakery', 'INV-2046, due Fri 1 Jan', '$1,284.00'], ['Linden Print and Sign', 'INV-0871, due Mon 4 Jan', '$318.40'], ['Northside Power', 'INV-55120, due Fri 8 Jan', '$642.15']];
+const bills = (top = '', rows = BILLS, title = 'Bills to pay') => '<h1>' + title + '</h1>' + top + '<ul class="ui-list ui-list--flush">' + rows.map(([a, b, c, d]) => '<li class="ui-list__row"><span class="ui-two ui-two--wrap"><span>' + a + '</span><small>' + b + '</small></span><span class="ui-list__end">' + (d ? '<span class="ui-status ui-status--done">' + d + '</span>' : '') + '<span class="ui-num">' + c + '</span></span></li>').join('') + '</ul>';
+const note = (kind, icon, title, text, button = '') => '<div class="ui-alert ui-alert--' + kind + '">' + ui.icon(icon) + '<div class="ui-alert__body"><p class="ui-alert__title">' + title + '</p><p>' + text + '</p></div>' + button + '</div>';
+const PIC = '<svg class="pic" viewBox="0 0 88 72" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10h38v26M18 10v52h22M28 22h18M28 32h12"/><path d="M50 56a13 13 0 1 0 4-9M52 40v8h8"/></svg>';
+const sent = (rows) => '<dl class="ui-dl ui-dl--rows sent">' + rows.map(([a, b]) => '<div><dt>' + a + '</dt><dd>' + b + '</dd></div>').join('') + '</dl>';
+const WHAT = [['Pay to', 'Harbour Bakery'], ['Amount', '$1,284.00'], ['For', 'INV-2046']];
+const btn = (d, t, main) => '<button class="ui-btn ui-btn--lg' + (main ? ' ui-btn--primary' : '') + '" data-do="' + d + '">' + t + '</button>';
+const paid = ['Harbour Bakery', 'INV-2046, paid today at 2:41 pm', '$1,284.00', 'Paid'], rest = BILLS.slice(1), pay = { at: 'tallyroad.example/pay', icon: 'lock' }, list = { tab: 'Payments', at: 'tallyroad.example/payments', kind: 'is-site' };
+Object.assign(PAGES, {
+  ask: { ...pay, tab: 'Pay a bill', html: PIC + '<h1>Send the form again?</h1><p class="lead">You already sent it at 2:41 pm. Sending it again can pay twice.</p>' + sent(WHAT) + '<div class="acts">' + btn('no', 'Do not send again', 1) + btn('twice', 'Send a second time') + '</div>' },
+  unsure: { ...pay, tab: 'Pay a bill', html: PIC + '<h1>Look before you send it again</h1><p class="lead">You sent the form at 2:41 pm, but no answer came back. The payment may have gone through.</p>' + sent(WHAT) + '<div class="acts">' + btn('look', 'Look in payments', 1) + btn('twice', 'Send it again') + '</div>' },
+  search: { tab: 'Search', at: 'tallyroad.example/search', html: PIC + '<h1>Show these results again?</h1><p class="lead">Your browser has to ask the site once more. This only looks something up.</p>' + sent([['Search', 'harbour'], ['From', '1 July to 28 December 2026']]) + '<div class="acts">' + btn('results', 'Show the results', 1) + '</div>' },
+  once: { ...list, html: () => bills(note('good', 'check-circle', 'Sent once', 'Harbour Bakery was paid at 2:41 pm. Nothing was sent again.'), [paid, ...rest], 'Payments') },
+  twice: { ...list, html: () => bills(note('warn', 'alert', 'Harbour Bakery is now paid twice', 'The second $1,284.00 leaves the account at 6 pm.', '<button class="ui-btn ui-btn--sm" data-do="undo">Cancel the second</button>'), [['Harbour Bakery', 'INV-2046, paid today at 2:43 pm', '$1,284.00', 'Paid'], paid, ...rest], 'Payments') },
+  none: { ...list, html: () => bills(note('info', 'info', 'No payment to Harbour Bakery today', 'The form did not arrive. You can pay now.', '<button class="ui-btn ui-btn--sm" data-do="pay">Pay $1,284.00</button>'), BILLS, 'Payments') },
+  results: { ...list, tab: 'Search', at: 'tallyroad.example/search', html: () => bills('', [['Harbour Bakery', 'INV-2046, due Fri 1 Jan', '$1,284.00'], ['Harbour Bakery', 'INV-1987, paid 30 Nov', '$412.50', 'Paid'], ['Harbour Lights Electrical', 'INV-0044, paid 12 Oct', '$96.00', 'Paid']], '3 results for “harbour”') } });
+for (const k of ['once', 'none', 'twice']) PAGES[k].again = () => paint(false);
+$('view').addEventListener('click', (e) => { const b = e.target.closest('[data-do]'), d = b?.dataset.do; if (!d) return; if (d === 'no') swap('once'); if (d === 'twice') wait(b, 700, () => swap('twice')); if (d === 'look') swap('none'); if (d === 'results') wait(b, 500, () => swap('results')); if (d === 'undo' || d === 'pay') wait(b, 600, () => { PAGES.done = { ...list, html: () => bills(note('good', 'check-circle', d === 'pay' ? 'Paid $1,284.00' : 'The second payment is cancelled', d === 'pay' ? 'To Harbour Bakery, today at 2:44 pm.' : 'Harbour Bakery is paid once.'), [paid, ...rest], 'Payments') }; swap('done'); }); });
+document.addEventListener('ui:state', () => open([{ 'no-answer': 'unsure', 'just-a-search': 'search', 'not-sent-again': 'once', 'sent-twice': 'twice', 'not-arrived': 'none' }[ui.state] || 'ask']));
+</script>
+</body>
+</html>

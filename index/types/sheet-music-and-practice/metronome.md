@@ -74,3 +74,4 @@ The arm is smaller and on top, the figure below it, Tap and Start side by side u
 
 - [Silent flashing metronome](https://mj1618.github.io/handfeel-ux-atlas/index/types/sheet-music-and-practice/flashing-metronome.md): The whole screen flashes with the beat and shows its number. No sound.
 - [Guitar tab with loop and slow down](https://mj1618.github.io/handfeel-ux-atlas/index/types/sheet-music-and-practice/guitar-tab.md): Numbers on six lines show the frets. Press bar numbers to repeat them, slower.
+- Alternative to [Step sequencer](https://mj1618.github.io/handfeel-ux-atlas/index/types/beat-and-song-makers/step-sequencer.md) in Beat and song makers: Six sounds, sixteen steps. Press a step and that sound plays there on every round.

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split pay between accounts</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p { margin: 0; }
+h1.ui-title { font-size: var(--fs-24); line-height: 32px; }
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+.page { max-width: 760px; margin-inline: auto; }
+.bar { display: flex; height: 40px; border-radius: var(--r-md); overflow: hidden; gap: 2px; background: var(--surface); }
+.bar span { background: var(--c); min-width: 0; transition: flex-grow var(--dur-2) var(--ease-out); }
+.rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.row { display: grid; grid-template-columns: 12px minmax(0, 1fr) 212px 104px 40px; gap: var(--sp-3); align-items: center; padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); }
+.dot { width: 12px; height: 12px; border-radius: 4px; background: var(--c); }
+.amt { display: flex; gap: var(--sp-2); align-items: center; }
+.amt .ui-control { flex: 1; min-width: 0; } .amt .ui-segment { flex: none; }
+.gets { text-align: right; font-variant-numeric: tabular-nums; font-weight: var(--fw-strong); }
+.gets small { display: block; font-weight: var(--fw-regular); font-size: var(--fs-13); color: var(--warn); }
+.row.rest b { font-weight: var(--fw-strong); }
+.row .ui-error { grid-column: 2 / -1; }
+.c1 { --c: var(--c1); } .c2 { --c: var(--c2); } .c3 { --c: var(--c3); } .c4 { --c: var(--c4); } .c0 { --c: color-mix(in oklab, var(--text) 28%, var(--surface)); }
+.pay { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; } .pay .ui-control { width: 150px; }
+.top { display: grid; gap: var(--sp-3); }
+@media (max-width: 640px) { .row { grid-template-columns: 12px minmax(0, 1fr) auto 44px; } .row .who { grid-column: 2; grid-row: 1; } .row .gets { grid-column: 3; grid-row: 1; } .row .act { grid-column: 4; grid-row: 1; } .row .amt { grid-column: 2 / 4; grid-row: 2; } .row .dot { grid-row: 1; } .row.rest .amt { display: none; } .go .ui-btn { flex: 1; } .page { padding-bottom: 104px; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+<header class="ui-pagehead"><div class="ui-pagehead__title"><h1 class="ui-title">Split my pay</h1></div><p class="ui-pagehead__lead">Every pay from Northgate Health is shared out like this on the day it arrives.</p></header>
+<div class="top"><div class="pay"><label class="ui-label" for="pay">If my pay is</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="pay" inputmode="decimal" autocomplete="off" value="2,840.00" aria-describedby="pay-e"></div><p class="ui-help" id="pay-e" data-help="Your usual amount">Your usual amount</p></div>
+<div class="bar" id="bar" role="img"></div></div>
+<form id="f" novalidate><ol class="rows" id="rows"></ol>
+<div class="ui-row ui-row--wrap" style="margin-top:12px"><button class="ui-btn ui-btn--ghost" type="button" id="add"><i data-ui-icon="plus"></i>Add an account</button></div>
+<div class="ui-form__actions go" style="margin-top:24px"><button class="ui-btn ui-btn--primary" id="save">Save split</button></div></form>
+</main>
+<div class="ui-menu ui-menu--sheet" id="menu" popover></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date;
+const m = n => ui.money(n), num = s => { const t = String(s).replace(/[$,\s]/g, ''); return /^\d*\.?\d+$/.test(t) ? Math.round(t * 100) / 100 : NaN; };
+const day = d => `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`;
+const wrong = (input, text) => { const p = document.getElementById(input.id + '-e'); if (text) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid'); p.className = text ? 'ui-error' : 'ui-help'; p.textContent = text || p.dataset.help || ''; p.hidden = !p.textContent; };
+const ACC = { bills: 'Bills ··4480', save: 'Savings ··4496', joint: 'Joint ··2093', hol: 'Holiday ··4502' };
+let R = [{ to: 'bills', k: '$', v: '900' }, { to: 'save', k: '%', v: '15' }, { to: 'joint', k: '$', v: '400' }], cur = 0, uid = 0;
+R.forEach(r => r.id = ++uid); const col = r => 'c' + (Object.keys(ACC).indexOf(r.to) + 1);
+function work() { const pay = num($('#pay').value) || 0; let left = Math.round(pay * 100); const out = R.map(r => { const v = num(r.v) || 0, want = Math.round(r.k === '$' ? v * 100 : pay * v), got = Math.min(want, left); left -= got; return { want: want / 100, got: got / 100 }; }); return { pay, out, rest: left / 100 }; }
+function draw() { $('#rows').innerHTML = R.map((r, i) => `<li class="row ${col(r)}" data-i="${i}"><span class="dot"></span><span class="ui-select who"><select aria-label="Account ${i + 1}" data-to>${Object.entries(ACC).filter(([k]) => k === r.to || !R.some(x => x.to === k)).map(([k, n]) => `<option value="${k}" ${k === r.to ? 'selected' : ''}>${n}</option>`).join('')}</select></span>
+<span class="amt"><span class="ui-control"><input class="ui-input ui-input--num" id="v${r.id}" inputmode="decimal" autocomplete="off" value="${esc(r.v)}" aria-label="Amount for ${esc(ACC[r.to])}" aria-describedby="v${r.id}-e"></span><span class="ui-segment" role="group" aria-label="Dollars or percent"><button type="button" aria-pressed="${r.k === '$'}" data-value="$" aria-label="Dollars">$</button><button type="button" aria-pressed="${r.k === '%'}" data-value="%" aria-label="Percent">%</button></span></span>
+<span class="gets"></span><button class="ui-btn ui-btn--ghost ui-btn--icon act" type="button" data-ui-menu="menu" data-ui-align="end" aria-label="More for ${esc(ACC[r.to])}">${ui.icon('more')}</button><p class="ui-error" id="v${r.id}-e" hidden></p></li>`).join('') + `<li class="row rest c0"><span class="dot"></span><span class="ui-two who"><span><b>Everyday ··4471</b></span><small>Gets the rest</small></span><span class="amt"></span><span class="gets" id="rest"></span><span class="act"></span></li>`;
+  $('#add').hidden = R.length >= Object.keys(ACC).length; figures(); }
+function figures() { const w = work(); R.forEach((r, i) => { const o = w.out[i], g = $(`[data-i="${i}"] .gets`); g.innerHTML = m(o.got) + (o.got < o.want ? `<small>${m(o.want - o.got)} short</small>` : ''); }); $('#rest').textContent = m(w.rest);
+  $('#bar').innerHTML = R.map((r, i) => `<span class="${col(r)}" style="flex:${w.out[i].got} 0 0"></span>`).join('') + `<span class="c0" style="flex:${w.rest} 0 0"></span>`; $('#bar').setAttribute('aria-label', R.map((r, i) => `${ACC[r.to]} ${m(w.out[i].got)}`).join(', ') + `, Everyday ${m(w.rest)}`); }
+function check() { let bad, pc = 0; R.forEach(r => { const el = $('#v' + r.id), v = num(r.v); let e = !(v > 0) ? 'Write an amount, such as 200' : ''; if (r.k === '%') { pc += v || 0; if (!e && pc > 100) e = `That makes ${Math.round(pc * 100) / 100}% in all. Take ${Math.round((pc - 100) * 100) / 100}% off.`; } err(el, e); if (e) bad ||= el; }); bad?.focus(); return !bad; }
+const err = (el, t) => { const p = document.getElementById(el.id + '-e'); p.hidden = !t; p.textContent = t; if (t) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid'); };
+$('#rows').addEventListener('input', e => { const li = e.target.closest('[data-i]'); if (!li || !e.target.matches('.ui-input')) return; R[li.dataset.i].v = e.target.value; err(e.target, ''); figures(); });
+$('#rows').addEventListener('change', e => { if (!e.target.matches('[data-to]')) return; const i = e.target.closest('[data-i]').dataset.i; R[i].to = e.target.value; draw(); $(`[data-i="${i}"] select`).focus(); });
+$('#rows').addEventListener('ui:change', e => { const li = e.target.closest('[data-i]'); if (!li || !e.target.dataset.value) return; const r = R[li.dataset.i], pay = num($('#pay').value) || 2840, v = num(r.v) || 0, to = e.detail.value; if (to === r.k) return; r.k = to; r.v = String(to === '%' ? Math.round(v / pay * 1000) / 10 : Math.round(pay * v) / 100); ui.write($('#v' + r.id), r.v); err($('#v' + r.id), ''); figures(); });
+$('#rows').addEventListener('click', e => { const b = e.target.closest('.act[data-ui-menu]'); if (!b) return; cur = +b.closest('[data-i]').dataset.i; $('#menu').innerHTML = `${cur ? `<button class="ui-menu__item" data-do="up">${ui.icon('arrow-up')}<span>Pay this one earlier</span></button>` : ''}${cur < R.length - 1 ? `<button class="ui-menu__item" data-do="down">${ui.icon('arrow-down')}<span>Pay this one later</span></button>` : ''}<button class="ui-menu__item" data-do="del">${ui.icon('trash')}<span>Remove from split</span></button>`; });
+$('#menu').onclick = e => { const k = e.target.closest('[data-do]')?.dataset.do; if (!k) return; ui.hide($('#menu')); const [r] = R.splice(cur, 1); if (k === 'del') { const at = cur; draw(); $('#add').focus(); return ui.toast(`${ACC[r.to]} removed`, { action: 'Undo', onAction() { R.splice(at, 0, r); draw(); } }); } const to = cur + (k === 'up' ? -1 : 1); R.splice(to, 0, r); draw(); $(`[data-i="${to}"] .act`).focus(); ui.say(`${ACC[r.to]} is now number ${to + 1}`); };
+$('#add').onclick = () => { const to = Object.keys(ACC).find(k => !R.some(r => r.to === k)); R.push({ id: ++uid, to, k: '$', v: '' }); draw(); $('#v' + uid).focus(); };
+$('#pay').oninput = () => { const v = num($('#pay').value); wrong($('#pay'), v > 0 ? '' : 'Write an amount'); $('#pay-e').textContent = v > 0 ? (v === 2840 ? 'Your usual amount' : 'Only to try it out') : 'Write an amount'; figures(); };
+$('#f').onsubmit = e => { e.preventDefault(); if (!check()) return; const b = $('#save'); b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); saved(); }, 600); };
+const saved = () => ui.toast('Split saved. It starts with your pay on Thu 7 Jan.', { kind: 'good' });
+document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'small-pay') { $('#pay').value = '1,250.00'; $('#pay-e').textContent = 'Only to try it out'; } if (s === 'over-100-percent') R = [{ to: 'bills', k: '%', v: '60' }, { to: 'save', k: '%', v: '55' }].map(r => ({ ...r, id: ++uid })); if (s === 'nothing-split') R = []; draw(); if (s === 'over-100-percent') setTimeout(check); if (s === 'saved') setTimeout(saved); });
+</script>
+</body>
+</html>

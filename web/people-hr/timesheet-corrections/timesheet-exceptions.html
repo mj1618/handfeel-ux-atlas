@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-11-20">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Punch corrections to approve</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  h1, h2, h3, p, ul, ol, fieldset { margin: 0; } ul, ol, fieldset { padding: 0; border: 0; list-style: none; } p { text-wrap: pretty; } .muted { color: var(--text-muted); }
+  .pg { width: min(1120px, 100% - 64px); margin: 0 auto; padding: 32px 0 48px; } h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.012em; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  @media (max-width: 860px) { .pg { width: calc(100% - 32px); padding: 20px 0 40px; } h1 { font-size: 22px; line-height: 28px; } }
+  .head { margin-bottom: 20px; } .grp { display: flex; gap: 12px; align-items: center; justify-content: space-between; margin: 28px 0 4px; min-height: 36px; } .ex { display: grid; grid-template-columns: 210px minmax(0, 1fr) minmax(0, 1.1fr) 250px; gap: 8px 24px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); } .ex:last-child { border-bottom: 1px solid var(--line); }
+  .wr { flex-wrap: wrap; } .chg { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-variant-numeric: tabular-nums; } .chg .ui-icon { color: var(--text-muted); } .chg b { font-size: var(--fs-16); font-weight: var(--fw-strong); } .was { color: var(--text-muted); } .what { display: block; font-size: var(--fs-13); color: var(--text-muted); } .prf { font-size: var(--fs-13); line-height: 18px; } .prf .q { color: var(--text); font-size: var(--fs-14); line-height: 20px; } .prf .ui-icon { display: inline; vertical-align: -3px; margin-right: 4px; } .odd { color: var(--warn); font-weight: var(--fw-medium); }
+  .bt { display: flex; gap: 8px; justify-content: flex-end; } #none { margin-top: 32px; } #log li { display: flex; gap: 8px 12px; padding: 10px 0; border-top: 1px solid var(--line); flex-wrap: wrap; } #log li span:first-child { flex: 1 1 240px; }
+  @media (max-width: 980px) { .ex { grid-template-columns: minmax(0, 1fr); padding: 16px 0; } .bt { justify-content: flex-start; } .bt .ui-btn:first-child { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="pg"><header class="head"><h1 id="t" tabindex="-1"></h1><p class="muted" id="s">Pay for 16 to 20 November closes today at 5 pm.</p></header>
+  <section id="ga"><div class="grp wr"><h2>They asked for a correction</h2><button class="ui-btn ui-btn--sm" id="all"></button></div><div id="a"></div></section>
+  <section id="gb"><div class="grp"><h2>Nobody has said anything yet</h2></div><div id="b"></div></section>
+  <div class="ui-empty" id="none" hidden><i data-ui-icon="check-circle"></i><h3>Every punch is complete</h3><p>All hours of this week can go to payroll.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="pay">Send 281 hours to payroll</button></div></div>
+  <section id="gl" hidden><div class="grp"><h2>Settled today</h2></div><ul id="log"></ul></section>
+</main>
+<div class="ui-popover ui-popover--sheet" id="fix" popover aria-labelledby="fl"><form class="ui-stack" id="ff" novalidate style="min-width:260px"><div class="ui-field"><label class="ui-label" for="ft" id="fl"></label><div class="ui-combo" data-ui-time="15" data-min="5am" data-max="9pm" id="tm"><div class="ui-control"><i data-ui-icon="clock"></i><input class="ui-input" id="ft" autocomplete="off"></div><div class="ui-listbox" role="listbox" aria-label="Times"></div></div><p class="ui-help" id="fh"></p></div><button class="ui-btn ui-btn--primary" id="fb">Use this time</button></form></div>
+<div class="ui-popover ui-popover--sheet" id="nope" popover aria-labelledby="nl"><form class="ui-stack" id="nf" novalidate style="min-width:260px"><div class="ui-field"><label class="ui-label" for="nt" id="nl">Why not?</label><input class="ui-input" id="nt" maxlength="140"><p class="ui-error" id="ne" hidden><i data-ui-icon="alert sm"></i><span>Say why, so they know what to change</span></p></div><button class="ui-btn ui-btn--primary">Send answer</button></form></div>
+<script>
+const $ = (id) => document.getElementById(id), hrs = (n) => `${+n.toFixed(2)}`, say = ui.say;
+const CREW = { owen: ['Owen Walsh', 'Labourer', 38], luis: ['Luis Ferreira', 'Carpenter', 46], priya: ['Priya Nair', 'Electrician', 52], tom: ['Tom Becker', 'Apprentice', 27], mei: ['Mei Tan', 'Plasterer', 45], aisha: ['Aisha Rahman', 'Painter', 42], jakub: ['Jakub Nowakowski', 'Carpenter', 46] };
+const first = (k) => CREW[k][0].split(' ')[0], face = (k, c = '') => `<span class="ui-avatar ${c} ui-avatar--${Object.keys(CREW).indexOf(k) % 6 + 1}" aria-hidden="true">${CREW[k][0].split(' ').map((w) => w[0]).join('')}</span>`;
+const clock = (m) => `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`, mins = (t) => { const x = /^(\d+):(\d+) (am|pm)$/.exec(t || ''); return x ? (x[1] % 12 + (x[3] === 'pm' ? 12 : 0)) * 60 + +x[2] : null; };
+const ALL = [
+  { id: 1, k: 'owen', d: 'Wed 18 Nov', what: 'No clock-out', was: null, to: 930, q: 'Forgot', p: 'Planned until 3:30 pm. Luis left at 3:32 pm.', plan: 930 },
+  { id: 2, k: 'aisha', d: 'Tue 17 Nov', what: 'Started late', was: 468, to: 420, q: 'The clock did not work', p: 'Jakub had the same problem at 7:02 am.', plan: 420 },
+  { id: 3, k: 'tom', d: 'Thu 19 Nov', what: 'Break too long', was: 795, to: 750, q: 'Forgot to clock back in', p: 'Planned back at 12:30 pm.', plan: 750 },
+  { id: 4, k: 'luis', d: 'Mon 16 Nov', what: 'Finished', was: 930, to: 1080, q: 'Finished the ceiling', p: 'No overtime was agreed for this day.', odd: 1, plan: 930 },
+  { id: 5, k: 'jakub', d: 'Thu 19 Nov', what: 'No clock-out', was: null, p: 'Planned until 3:30 pm. Site closed at 4:00 pm.', plan: 930 },
+  { id: 6, k: 'mei', d: 'Wed 18 Nov', what: 'No break recorded', was: null, p: 'Worked 7:00 am to 3:30 pm. Planned break 12:00 pm.', plan: 720 },
+];
+let L, log, cur, asked;
+const easy = () => L.filter((e) => e.to && !e.odd);
+function row(e) { return `<article class="ex" data-id="${e.id}" aria-label="${CREW[e.k][0]}, ${e.d}, ${e.what}"><span class="ui-person">${face(e.k)}<span class="ui-two"><span>${CREW[e.k][0]}</span><small>${e.d}</small></span></span><div><span class="what">${e.what}</span><span class="chg"><span class="was">${e.was == null ? 'Nothing' : clock(e.was)}</span>${ui.icon('arrow-right', 'sm')}${e.to ? `<b>${clock(e.to)}</b>` : '<span class="muted">not known</span>'}</span></div><div class="prf">${e.q ? `<p class="q">“${e.q}”</p>` : ''}<p class="${e.odd ? 'odd' : 'muted'}">${e.odd ? ui.icon('alert', 'sm') : ''}${e.p}</p></div><div class="bt">${e.to ? `<button class="ui-btn" data-a="yes" aria-label="Approve ${first(e.k)}, ${clock(e.to)}">Approve</button><button class="ui-btn ui-btn--ghost" data-ui-popover="fix" aria-label="Another time for ${first(e.k)}">Change</button><button class="ui-btn ui-btn--ghost" data-ui-popover="nope" aria-label="Decline ${first(e.k)}">Decline</button>` : asked.has(e.id) ? `<span class="ui-status ui-status--part">Asked ${first(e.k)}</span><button class="ui-btn" data-ui-popover="fix" aria-label="Set a time for ${first(e.k)}">Set a time</button>` : `<button class="ui-btn" data-a="ask">Ask ${first(e.k)}</button><button class="ui-btn ui-btn--ghost" data-ui-popover="fix" aria-label="Set a time for ${first(e.k)}">Set a time</button>`}</div></article>`; }
+function draw() {
+  const A = L.filter((e) => e.to), B = L.filter((e) => !e.to), n = L.length, z = easy().length; $('a').innerHTML = A.map(row).join(''); $('b').innerHTML = B.map(row).join(''); $('ga').hidden = !A.length; $('gb').hidden = !B.length; $('none').hidden = n > 0;
+  $('t').textContent = n ? `${n} ${n === 1 ? 'punch' : 'punches'} to settle before pay` : 'Ready for payroll'; $('all').hidden = z < 2; $('all').textContent = `Approve the ${z} that match the plan`; $('gl').hidden = !log.length; $('log').innerHTML = log.map((x) => `<li><span>${x.t}</span><span class="muted">${x.w}</span></li>`).join('');
+}
+function settle(list, text, how) { const old = [L, log, new Set(asked)]; const at = L.indexOf(list[0]); L = L.filter((e) => !list.includes(e)); log = [...list.map((e) => ({ t: `<b>${CREW[e.k][0]}</b>, ${e.d}: ${how(e)}`, w: 'By you, now' })), ...log]; draw(); (document.querySelector(`[data-id="${(L[at] || L.at(-1))?.id}"] .bt button`) || $('t')).focus(); ui.toast(text, { action: 'Undo', onAction() { [L, log, asked] = old; draw(); } }); }
+const change = (e, m) => `${e.what.toLowerCase()}, ${e.was == null ? 'nothing' : clock(e.was)} became ${clock(m)}`;
+document.addEventListener('click', (ev) => { const r = ev.target.closest('.ex'); if (!r) return; cur = L.find((e) => e.id === +r.dataset.id); const p = ev.target.closest('[data-ui-popover]')?.dataset.uiPopover; if (p === 'fix') { $('fl').textContent = `${CREW[cur.k][0]}, ${cur.what.toLowerCase()}`; $('tm').uiSet(clock(cur.to || cur.plan)); $('fh').textContent = cur.what === 'No break recorded' ? 'Start of a 30 minute break' : `Planned: ${clock(cur.plan)}. ${first(cur.k)} is told about the change.`; } if (p === 'nope') { $('nt').value = ''; $('ne').hidden = true; $('nl').textContent = `Why not, for ${first(cur.k)}?`; } }, true);
+document.addEventListener('click', (ev) => { const a = ev.target.closest('[data-a]')?.dataset.a; if (a === 'yes') settle([cur], `${first(cur.k)}: ${clock(cur.to)} approved`, (e) => change(e, e.to)); if (a === 'ask') { asked.add(cur.id); draw(); document.querySelector(`[data-id="${cur.id}"] .bt button`).focus(); ui.toast(`${first(cur.k)} gets a message to fill it in`); } });
+$('fix').addEventListener('toggle', (e) => { if (e.newState === 'open') $('ft').select(); });
+$('all').onclick = () => { const l = easy(); settle(l, `${l.length} corrections approved`, (e) => change(e, e.to)); };
+$('ff').onsubmit = (ev) => { ev.preventDefault(); $('ft').blur(); const m = mins($('tm').uiValue); if (m == null) return $('ft').focus(); ui.hide($('fix')); settle([cur], `${first(cur.k)}: ${clock(m)} saved`, (e) => change(e, m)); };
+$('nf').onsubmit = (ev) => { ev.preventDefault(); if (!$('nt').value.trim()) { $('ne').hidden = false; return $('nt').focus(); } const t = ui.escape($('nt').value.trim()); ui.hide($('nope')); settle([cur], `${first(cur.k)} was told why`, () => `declined, “${t}”`); };
+$('pay').onclick = () => { ui.toast('281 hours sent to payroll', { kind: 'good' }); $('pay').disabled = true; $('pay').textContent = 'Sent'; $('t').focus(); };
+document.addEventListener('ui:state', () => { const st = ui.state; asked = new Set(st === 'waiting-for-an-answer' ? [5, 6] : []); L = st === 'nothing-left' ? [] : st === 'waiting-for-an-answer' ? ALL.slice(4) : [...ALL]; log = st === 'nothing-left' || st === 'waiting-for-an-answer' ? ALL.slice(0, 3).map((e) => ({ t: `<b>${CREW[e.k][0]}</b>, ${e.d}: ${change(e, e.to)}`, w: 'By you, 9:40 am' })) : []; draw(); });
+</script>
+</body>
+</html>

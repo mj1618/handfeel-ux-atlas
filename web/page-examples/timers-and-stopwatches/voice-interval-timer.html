@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interval timer that speaks</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; } button { touch-action: manipulation; } [hidden] { display: none !important; }
+  .round { display: inline-grid; place-items: center; width: 64px; height: 64px; padding: 0; border: 2px solid currentColor; border-radius: 50%; background: none; color: inherit; cursor: pointer; } .round svg { width: 28px; height: 28px; } .round--main { width: 88px; height: 88px; background: var(--text); color: var(--surface); border-color: var(--text); } .round--main svg { width: 38px; height: 38px; fill: currentColor; }
+  .round:hover { background: color-mix(in oklab, currentColor 12%, transparent); } .round--main:hover { background: color-mix(in oklab, var(--text) 86%, var(--surface)); } .round:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .ctl { display: flex; align-items: center; justify-content: center; gap: 24px; }
+  main { box-sizing: border-box; max-width: 1080px; min-height: 100dvh; margin: 0 auto; padding: 24px 16px; display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 32px 72px; align-items: center; align-content: center; }
+  .say { display: grid; gap: 28px; justify-items: center; text-align: center; } .bubble { margin: 0; min-height: 2.3em; display: grid; place-content: center; font-size: clamp(34px, 6vw, 64px); font-weight: 600; line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; overflow-wrap: anywhere; } .bubble.is-old { color: var(--text-muted); }
+  .wave { display: flex; align-items: center; gap: 5px; height: 40px; } .wave i { width: 6px; height: 8px; border-radius: 3px; background: var(--line-field); } .wave.is-on i { background: var(--primary); animation: w .5s infinite alternate ease-in-out; } .wave i:nth-child(2n) { animation-delay: -.2s; } .wave i:nth-child(3n) { animation-delay: -.35s; } @keyframes w { to { height: 36px; } } @media (prefers-reduced-motion: reduce) { .wave.is-on i { animation: none; height: 24px; } }
+  .small { margin: 0; font-size: 20px; }
+  .side { display: grid; gap: 24px; } .side h2 { margin: 0 0 4px; font-size: var(--fs-16); } .lines { list-style: none; margin: 0; padding: 0; } .lines li { display: grid; grid-template-columns: 52px 1fr; padding: 7px 8px; margin: 0 -8px; border-radius: var(--r-md); font-variant-numeric: tabular-nums; } .lines time { color: var(--text-muted); } .lines .is-said { color: var(--text-muted); } .lines .is-now { background: color-mix(in oklab, var(--primary) 12%, var(--surface)); font-weight: 600; }
+  .sw { display: grid; gap: 2px; } .sw .ui-choice { min-height: 40px; }
+  @media (max-width: 859px) { main { grid-template-columns: minmax(0, 1fr); align-content: start; } .say { gap: 20px; } }
+</style>
+</head>
+<body>
+<main><h1 class="ui-sr">Interval timer that speaks</h1>
+  <div class="say"><div class="wave" id="wave" aria-hidden="true"></div><p class="bubble" id="said"></p><p class="small ui-num" id="small" role="timer" aria-live="off"></p><div class="ctl"><button class="round" id="back" type="button" aria-label="Back one interval"><i data-ui-icon="chevrons-left"></i></button><button class="round round--main" id="play" type="button"></button><button class="round" id="next" type="button" aria-label="Skip to the next interval"><i data-ui-icon="chevrons-right"></i></button></div></div>
+  <div class="side"><section><h2 id="lt"></h2><ol class="lines" id="lines"></ol></section>
+    <section class="sw" id="sw"><h2>Say</h2><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" data-k="name" checked><span>The exercise and how long</span></label><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" data-k="half" checked><span>Halfway</span></label><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" data-k="count" checked><span>The last three seconds</span></label><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" data-k="next" checked><span>What comes next, in the rest</span></label></section></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], p2 = n => String(n).padStart(2, '0');
+/* 83460 ms is 1:23.4. Always cut, never rounded up. d is the number of decimals */
+const clock = (ms, d = 1) => { const u = 10 ** d, t = Math.max(0, Math.floor(ms / 1000 * u + 1e-6)), s = Math.floor(t / u), h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60; return (h ? h + ':' + p2(m) : m) + ':' + p2(s % 60) + (d ? '.' + String(t % u).padStart(d, '0') : ''); };
+/* The clock keeps the moment it started and does not count ticks, so a sleeping tab cannot slow it down */
+function watch(ms = 0) { let base = ms, from = 0; const w = { on: false, at: now => base + (w.on ? now - from : 0), get ms() { return w.at(Date.now()); }, go(now = Date.now()) { if (!w.on) { from = now; w.on = true; } }, halt(now = Date.now()) { base = w.at(now); w.on = false; }, set(v) { base = v; from = Date.now(); } }; return w; }
+const typing = e => e.target.closest('input, textarea, select, dialog, [contenteditable]'), onButton = e => e.target.closest('button, a, [role=slider], [role=switch]');
+function every(fn) { const f = () => { if (!hf.paused) fn(); requestAnimationFrame(f); }; f(); }
+/* Sound is made here, no file: three short beeps, then a long one at the change. Browsers allow it after the first press */
+const sound = { on: true, ctx: null, beep(f, s, at = 0) { if (!sound.on || !sound.ctx) return; const t = sound.ctx.currentTime + at, o = sound.ctx.createOscillator(), g = sound.ctx.createGain(); o.frequency.value = f; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.3, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + s); o.connect(g).connect(sound.ctx.destination); o.start(t); o.stop(t + s + .02); } };
+['pointerdown', 'keydown'].forEach(n => addEventListener(n, () => { try { sound.ctx ||= new AudioContext(); if (sound.ctx.state === 'suspended') sound.ctx.resume(); } catch { } }, true));
+/* steps: [{ k: 'ready' | 'work' | 'rest', name, s }]. One clock for the whole workout; the step follows from it */
+function session(steps, on = {}) {
+  const w = watch(); let last = -1, lastSec = -1;
+  const S = { steps, w, get total() { return S.steps.reduce((a, x) => a + x.s, 0) * 1000; }, start: i => S.steps.slice(0, i).reduce((a, x) => a + x.s, 0) * 1000,
+    get done() { return w.ms >= S.total; },
+    at() { const ms = Math.min(w.ms, S.total - 1); let a = 0, i = 0; while (i < S.steps.length - 1 && ms >= a + S.steps[i].s * 1000) a += S.steps[i++].s * 1000; const s = S.steps[i]; return { i, s, into: ms - a, left: a + s.s * 1000 - ms, sec: Math.max(1, Math.ceil((a + s.s * 1000 - ms) / 1000)), all: S.total - ms }; },
+    to(i) { i = Math.max(0, Math.min(S.steps.length - 1, i)); w.set(S.start(i)); last = -1; tick(); }, place(i, into) { w.set(S.start(i) + into * 1000); last = i; },
+    /* Back: to the start of this interval, or to the one before when it has only just begun */
+    back() { const a = S.at(); S.to(a.into > 2000 ? a.i : a.i - 1); }, next() { const a = S.at(); a.i < S.steps.length - 1 ? S.to(a.i + 1) : (w.set(S.total), tick()); },
+    toggle() { if (S.done) return; w.on ? w.halt() : w.go(); on.face && on.face(); }, reset(list) { S.steps = list || S.steps; w.halt(); w.set(0); last = lastSec = -1; ended = false; } };
+  let ended = false;
+  function tick() {
+    if (S.done) { if (!ended) { ended = true; w.halt(); [0, .3, .6].forEach(x => sound.beep(880, .25, x)); on.end && on.end(); on.face && on.face(); } return; }
+    ended = false; const a = S.at();
+    if (a.i !== last) { if (w.on && last >= 0) sound.beep(a.s.k === 'work' ? 1175 : 660, .5); const first = last < 0; last = a.i; lastSec = a.sec; on.change && on.change(a, first); }
+    else if (a.sec !== lastSec) { lastSec = a.sec; if (w.on && a.sec <= 3) sound.beep(880, .1); on.second && on.second(a); }
+    on.draw && on.draw(a);
+  }
+  S.tick = tick; setInterval(() => { if (document.hidden && w.on) tick(); }, 250);
+  addEventListener('keydown', e => { if (typing(e) || !S.keys()) return; if (e.key === ' ' && !onButton(e)) { e.preventDefault(); S.toggle(); } if (!e.target.closest('[role=slider], .ui-segment')) { if (e.key === 'ArrowRight') { e.preventDefault(); S.next(); } if (e.key === 'ArrowLeft') { e.preventDefault(); S.back(); } } });
+  S.keys = () => true; requestAnimationFrame(() => every(tick)); return S;
+}
+const say = (n, one) => n + ' ' + one + (n === 1 ? '' : 's');
+const inWords = s => { const m = Math.floor(s / 60), r = s % 60; return [m && m + ' min', r && r + ' s'].filter(Boolean).join(' ') || '0 s'; };
+const short = s => s < 60 ? String(s) : clock(s * 1000, 0);
+const moves = [['Squats', 40], ['Push-ups', 30], ['Plank', 45], ['Lunges', 40], ['Rows with a band', 40], ['Mountain climbers', 30]], tell = { name: true, half: true, count: true, next: true };
+const plan = [{ k: 'ready', name: 'Get ready', s: 10 }]; moves.forEach(([name, s], i) => { plan.push({ k: 'work', name, s }); if (moves[i + 1]) plan.push({ k: 'rest', name: 'Rest', s: 15, then: moves[i + 1][0] }); }); plan[0].then = moves[0][0];
+/* What is said in one interval: [second, words]. A switch that is off takes its line out */
+const script = (s, i) => [s.k === 'work' ? [0, tell.name ? `${s.name}, ${s.s} seconds` : 'Go'] : [0, s.name + (tell.next ? `. Next: ${s.then.toLowerCase()}` : '')], s.k === 'work' && i === plan.length - 1 && tell.next && [4, 'Last one'], s.k === 'work' && tell.half && [Math.round(s.s / 2), 'Halfway'], tell.count && [s.s - 3, 'Three, two, one']].filter(Boolean);
+/* Only a voice that lives on this computer. Without one there are beeps, and the words stay on the screen */
+const speak = t => { try { const v = speechSynthesis.getVoices().find(v => v.localService && v.lang.startsWith('en')); speechSynthesis.cancel(); if (!v || !sound.on || !navigator.userActivation?.hasBeenActive) return; const u = new SpeechSynthesisUtterance(t); u.voice = v; u.lang = v.lang; speechSynthesis.speak(u); } catch { } };
+let lines = [], n = -1, till = 0;
+function list(a) { lines = script(a.s, a.i); $('#lt').textContent = `You hear in ${a.s.k === 'work' ? a.s.name.toLowerCase() : 'this break'}`; mark(a, true); }
+function mark(a, quiet) {
+  const t = a.into / 1000, k = lines.findLastIndex(l => l[0] <= t + .05), changed = k !== n; n = k;
+  if (changed || quiet) $('#lines').innerHTML = lines.map((l, i) => `<li class="${i < k ? 'is-said' : i === k ? 'is-now' : ''}"><time>${clock(l[0] * 1000, 0)}</time><span>${l[1]}</span></li>`).join('');
+  if (k >= 0 && (changed || quiet)) { $('#said').textContent = lines[k][1]; } if (k >= 0 && changed && S.w.on) { till = Date.now() + 700 + lines[k][1].length * 60; speak(lines[k][1]); }
+}
+const small = a => $('#small').innerHTML = `${a.s.k === 'work' ? 'Exercise' : 'Break'}, <b>${short(a.sec)}</b> s left`;
+const S = session(plan, { change(a) { n = -1; list(a); n = lines.findLastIndex(l => l[0] <= a.into / 1000 + .05); if (S.w.on) { till = Date.now() + 1800; n >= 0 && speak(lines[n][1]); } small(a); }, second: small, draw(a) { mark(a); const talk = Date.now() < till && S.w.on; $('#wave').classList.toggle('is-on', talk); $('#said').classList.toggle('is-old', !talk); },
+  face() { playFace(); if (!S.w.on) { try { speechSynthesis.cancel(); } catch { } } }, end() { $('#said').textContent = 'Done'; $('#said').classList.remove('is-old'); $('#wave').classList.remove('is-on'); $('#small').textContent = inWords(S.total / 1000) + ' in all'; $('#lines').innerHTML = ''; $('#lt').textContent = 'Press Start to go again'; speak('Done'); } });
+$('#wave').innerHTML = '<i></i>'.repeat(9);
+const playFace = () => { const b = $('#play'), t = S.w.on ? 'Pause' : 'Start'; if (b.dataset.is !== t) { b.dataset.is = t; b.innerHTML = S.w.on ? '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 4h3.5v12H5zM11.5 4H15v12h-3.5z" stroke="none"/></svg>' : ui.icon('play'); b.setAttribute('aria-label', S.w.on ? 'Pause' : S.w.ms ? 'Go on' : 'Start'); } };
+$('#play').onclick = () => S.toggle(); $('#back').onclick = () => S.back(); $('#next').onclick = () => S.next();
+$('#play').onclick = () => { if (S.done) { S.reset(plan); S.tick(); } S.toggle(); };
+$('#sw').addEventListener('change', e => { tell[e.target.dataset.k] = e.target.checked; if (!S.done) { const a = S.at(); lines = script(a.s, a.i); n = lines.findLastIndex(l => l[0] <= a.into / 1000 + .05); mark(a, true); } });
+if (ui.state === 'few-words') { ['half', 'next'].forEach(k => { tell[k] = false; $(`[data-k=${k}]`).checked = false; }); }
+const at = { default: [3, 14.6], rest: [4, 1], ready: [0, 0], 'few-words': [3, 1], done: [0, 0] }[ui.state] || [0, 0]; S.to(at[0]); S.place(...at); list(S.at()); small(S.at()); if (!['ready', 'done'].includes(ui.state)) S.w.go(); if (ui.state === 'done') { S.w.set(S.total); S.tick(); } playFace();
+</script>
+</body>
+</html>

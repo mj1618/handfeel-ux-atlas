@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Big numbers monitor</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* the same in every option of this type */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-6); display: grid; gap: var(--sp-4); }
+.wrap > * { min-width: 0; }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); }
+.top > :first-child { flex: 1 1 220px; min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.foot { text-align: center; padding: 0 var(--sp-4) var(--sp-6); }
+.num { font-variant-numeric: tabular-nums; font-weight: var(--fw-strong); letter-spacing: -.03em; line-height: 1; }
+canvas { display: block; width: 100%; height: 100%; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-4); } }
+.band { fill: var(--surface-2); } .ln { fill: none; stroke: var(--text); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; } .ln.is-low, .now.is-low { stroke: var(--bad); } .ln.is-high, .now.is-high { stroke: var(--warn); } .ln.is-ahead { stroke-dasharray: 2 7; } .now { fill: var(--surface); stroke: var(--text); stroke-width: 3; } .gl text { font-size: 12px; fill: var(--text-muted); font-variant-numeric: tabular-nums; } .gl { display: block; width: 100%; }
+
+/* this option */
+html, body { height: 100%; } body { display: flex; flex-direction: column; } .wrap { max-width: none; width: 100%; flex: 1; grid-template-rows: auto minmax(0, 1fr); padding-bottom: var(--sp-3); box-sizing: border-box; } .foot { padding-bottom: var(--sp-3); }
+.grid { display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); gap: var(--sp-3); min-height: 480px; }
+.t { container-type: size; border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-3) var(--sp-5); display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
+.t.is-first { grid-column: 1 / -1; } .t .lab { display: flex; justify-content: space-between; gap: var(--sp-3); font-size: var(--fs-16); font-weight: var(--fw-medium); line-height: 24px; } .t .lab span:last-child { color: var(--text-muted); font-weight: var(--fw-regular); font-size: var(--fs-14); text-align: right; }
+.t .num { flex: 1; display: grid; place-items: center; font-size: min(74cqh, 42cqw); } .t.is-long .num { font-size: min(68cqh, 25cqw); }
+.t.is-bad { background: var(--bad); border-color: var(--bad); color: var(--surface); } .t.is-bad .lab span:last-child { color: inherit; } .t.is-off .num { color: var(--text-muted); }
+.pick { list-style: none; margin: 0; padding: 0; } .pick li { display: flex; align-items: center; gap: var(--sp-2); min-height: 48px; border-bottom: 1px solid var(--line); } .pick label { flex: 1; }
+@media (max-width: 640px) { .grid { grid-template-columns: minmax(0, 1fr); grid-auto-rows: minmax(124px, 1fr); } .t { padding: var(--sp-2) var(--sp-4); } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><div><h1 class="h1">Bed 4, Walter Okonkwo-Hale</h1></div><span class="ui-num ui-muted" id="clock"></span><button class="ui-btn" data-ui-dialog="ch" id="open"><i data-ui-icon="edit"></i>Change screen</button></header>
+  <div class="grid" id="grid"></div>
+</main>
+<p class="quiet foot">Example data, not medical advice.</p>
+<p class="ui-sr" role="status" id="say"></p>
+<dialog class="ui-dialog ui-dialog--drawer" id="ch"><div class="ui-dialog__head"><h2 class="ui-dialog__title">What this screen shows</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><p class="quiet">The first one is the largest. Alarms sound for hidden readings too.</p><ul class="pick" id="pick"></ul></div><div class="ui-dialog__foot"><button class="ui-btn is-start" id="reset">Usual screen</button><button class="ui-btn ui-btn--primary" data-ui-close>Done</button></div></dialog>
+<script>
+/* shared by the options of this type */
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const pad = (n) => String(n).padStart(2, '0');
+/* The clock starts at 10:42 am and is given in minutes since midnight */
+const T0 = 10 * 60 + 42;
+const clock = (min, sec) => { const m = Math.floor(((min % 1440) + 1440) % 1440), h = Math.floor(m / 60); return `${h % 12 || 12}:${pad(m % 60)}${sec === undefined ? '' : ':' + pad(sec)} ${h < 12 ? 'am' : 'pm'}`; };
+const setText = (el, t) => { if (el && el.textContent !== t) el.textContent = t; };
+
+/* this option */
+const R = { hr: ['Heart rate', 'beats a minute', 84, 50, 110], spo2: ['Oxygen', '%', 95, 92, 100], resp: ['Breaths', 'a minute', 18, 8, 24], bp: ['Blood pressure', 'mmHg, 10:30 am', 128, 90, 160], temp: ['Temperature', '°C, 10:15 am', 37.9, 35.5, 38.5], co2: ['Breathed-out CO₂', 'mmHg', 38, 30, 50] };
+const USUAL = ['hr', 'spo2', 'resp', 'bp']; let order, shown, base, off, sec = 0;
+const text = (k) => off === k ? '--' : k === 'bp' ? `${R.bp[2]}/76` : k === 'temp' ? R.temp[2].toFixed(1) : String(R[k][2]);
+const bad = (k) => off !== k && (R[k][2] < R[k][3] || R[k][2] > R[k][4]);
+function tiles() { const list = order.filter((k) => shown.has(k)), hid = Object.keys(R).filter((k) => !shown.has(k) && bad(k)), all = [...hid, ...list], n = all.length, first = n % 2 === 1; $('grid').style.setProperty('--cols', n === 1 ? 1 : 2); $('grid').innerHTML = all.map((k, i) => `<section class="t${i === 0 && first ? ' is-first' : ''}" data-k="${k}"><div class="lab"><span>${R[k][0]}</span><span></span></div><div class="num"></div></section>`).join(''); draw(); }
+function draw() { setText($('clock'), clock(T0 + sec / 60)); let say = ''; document.querySelectorAll('.t').forEach((t) => { const k = t.dataset.k, r = R[k], b = bad(k); t.classList.toggle('is-bad', b); t.classList.toggle('is-off', off === k); t.classList.toggle('is-long', k === 'bp' || k === 'temp'); setText(t.querySelector('.num'), text(k)); const low = r[2] < r[3]; setText(t.querySelector('.lab').lastChild, off === k ? 'Sensor is off' : b ? (low ? `Low, under ${r[3]}` : `High, over ${r[4]}`) : r[1]); if (b) say += `${r[0]} ${low ? 'low' : 'high'}. `; if (off === k) say += `${r[0]}: sensor is off. `; }); setText($('say'), say); }
+function pick() { $('pick').innerHTML = order.map((k, i) => `<li><label class="ui-choice"><input class="ui-check" type="checkbox" data-k="${k}" ${shown.has(k) ? 'checked' : ''}><span>${R[k][0]}</span></label><button class="ui-btn ui-btn--ghost ui-btn--icon" data-up="${k}" ${i ? '' : 'disabled'} aria-label="${R[k][0]} up"><i data-ui-icon="arrow-up"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-down="${k}" ${i < order.length - 1 ? '' : 'disabled'} aria-label="${R[k][0]} down"><i data-ui-icon="arrow-down"></i></button></li>`).join(''); }
+$('pick').onchange = (e) => { const k = e.target.dataset.k; if (!e.target.checked && shown.size === 1) { e.target.checked = true; ui.toast('One reading has to stay on the screen'); return; } e.target.checked ? shown.add(k) : shown.delete(k); tiles(); };
+$('pick').onclick = (e) => { const b = e.target.closest('[data-up], [data-down]'); if (!b) return; const up = 'up' in b.dataset, k = b.dataset.up || b.dataset.down, i = order.indexOf(k); order.splice(i, 1); order.splice(i + (up ? -1 : 1), 0, k); pick(); tiles(); const again = $('pick').querySelector(`[data-${up ? 'up' : 'down'}="${k}"]`); (again.disabled ? $('pick').querySelector(`[data-${up ? 'down' : 'up'}="${k}"]`) : again).focus(); ui.say(`${R[k][0]} is number ${order.indexOf(k) + 1}`); };
+$('reset').onclick = () => { order = [...USUAL, 'temp', 'co2']; shown = new Set(USUAL); pick(); tiles(); };
+function start(s) { sec = 0; off = null; order = [...USUAL, 'temp', 'co2']; shown = new Set(USUAL); base = { hr: 84, spo2: 95, resp: 18, co2: 38 };
+  if (s === 'oxygen-low') base = { hr: 104, spo2: 88, resp: 22, co2: 41 }; if (s === 'sensor-off') off = 'spo2'; if (s === 'two-readings') shown = new Set(['hr', 'spo2']); if (s === 'own-choice') { order = ['spo2', 'hr', 'resp', 'co2', 'temp', 'bp']; shown = new Set(['spo2', 'hr', 'resp', 'co2', 'temp']); }
+  for (const k in base) R[k][2] = base[k]; pick(); tiles(); if (s === 'own-choice') addEventListener('load', () => ui.open('ch', $('open'))); }
+setInterval(() => { if (hf.paused) return; sec++; if (sec % 2 === 0) { for (const k in base) R[k][2] = Math.min(k === 'spo2' ? 100 : 999, Math.round(base[k] + (Math.random() - .5) * (k === 'spo2' ? 1 : 3))); draw(); } }, 1000);
+document.addEventListener('ui:state', (e) => { if (document.readyState === 'complete') start(ui.state); }); start(ui.state);
+</script>
+</body>
+</html>

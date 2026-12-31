@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Top losses, ranked</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.page { max-width: 920px; margin-inline: auto; padding: 32px; display: grid; gap: 20px; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: 12px 24px; } .top h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); } .top p { margin: 2px 0 0; }
+.rank { list-style: none; margin: 0; padding: 0; } .rank > li { border-top: 1px solid var(--line); } .rank > li:last-child { border-bottom: 1px solid var(--line); }
+.row { position: relative; display: grid; grid-template-columns: minmax(150px, 220px) minmax(0, 1fr) 76px 20px; align-items: center; gap: 16px; width: 100%; min-height: 52px; padding: 6px 4px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.row:hover { background: var(--wash-1); } .row b { font-weight: var(--fw-regular); } .top3 .row b { font-size: var(--fs-16); font-weight: var(--fw-strong); }
+.row i { display: block; height: 20px; border-radius: 2px; background: color-mix(in oklab, var(--text) 28%, var(--surface)); } .top3 .row i { background: var(--accent); } .none .row i { background: repeating-linear-gradient(135deg, var(--line-press) 0 3px, var(--surface) 3px 6px); }
+.row .ui-num { text-align: right; font-weight: var(--fw-strong); font-size: var(--fs-16); } .row .ui-icon { color: var(--text-muted); transition: transform var(--dur-1); } [aria-expanded="true"] .ui-icon { transform: rotate(180deg); }
+.rank > .cut { display: flex; align-items: center; gap: 12px; padding: 8px 4px; font-weight: var(--fw-strong); border-top: 2px solid var(--text); }
+.more { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 32px; align-items: end; padding: 4px 4px 20px; } .more p { margin: 0; } .more .win { font-size: var(--fs-16); font-weight: var(--fw-strong); }
+.done { display: flex; align-items: center; gap: 8px; font-weight: var(--fw-medium); }
+@media (max-width: 639px) { .page { padding: 20px 16px 32px; } .row { grid-template-columns: minmax(0, 1fr) auto 20px; gap: 4px 10px; padding: 10px 0; } .row i { grid-row: 2; grid-column: 1 / -1; height: 14px; } .more { grid-template-columns: minmax(0, 1fr); } .more .ui-btn { width: 100%; } .top .ui-segment { width: 100%; display: flex; } .top .ui-segment button { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="top"><div><h1 id="h"></h1><p class="ui-muted" id="sub"></p></div>
+    <span class="ui-segment" role="group" aria-label="Rank by" id="by"><button aria-pressed="true" data-value="min">Minutes lost</button><button aria-pressed="false" data-value="n">How often</button></span></header>
+  <ol class="rank" id="rank"></ol>
+</main>
+<div class="ui-menu ui-menu--sheet" id="who" popover aria-label="Give it to"><div class="ui-menu__label">Give it to</div><button class="ui-menu__item"><span>Malik Osei</span><span class="ui-menu__end">Maintenance</span></button><button class="ui-menu__item"><span>Imogen Kerr</span><span class="ui-menu__end">Shift lead</span></button><button class="ui-menu__item"><span>Tomasz Wolski</span><span class="ui-menu__end">Set-up</span></button></div>
+<script>
+const $ = id => document.getElementById(id);
+const BASE = [ ['Changeover', 38, 1, 'Once, 8:10 to 8:48 am. The plan allows 20 minutes.'], ['Short stops under 2 minutes', 31, 26, '26 times, most of them after 11:00 am.'], ['Paper jams', 27, 2, '9:20 am for 14 minutes and 12:05 pm for 13.'], ['Running below full speed', 23, 3, 'Three times after a restart, until the glue was hot.'], ['Waiting for board', 16, 1, 'Once, 11:02 to 11:18 am. The forklift was at Line 5.'], ['Crushed corners', 9.3, 14, '372 faulty boxes in 14 groups.'], ['Glue nozzle blocked', 9, 1, 'Once, 1:05 to 1:14 pm.'], ['Wrong print', 6, 4, '240 faulty boxes in 4 groups.'] ].map(([n, m, c, x]) => ({ n, m, c, x, who: null }));
+let d, by = 'min', open = null, cur;
+const val = r => by === 'min' ? r.m : r.c;
+function draw(focus) {
+  const l = d.slice().sort((a, b) => val(b) - val(a) || b.m - a.m), all = l.reduce((a, r) => a + val(r), 0), k = Math.min(3, l.length), share = Math.round(l.slice(0, k).reduce((a, r) => a + val(r), 0) / all * 100), max = val(l[0]), none = d.find(r => r.none);
+  $('h').textContent = none && by === 'min' ? `${Math.round(none.m)} minutes have no reason yet` : by === 'min' ? `3 reasons cost ${share}% of the lost time` : `Short stops happen most, ${d.find(r => r.n.startsWith('Short')).c} times`;
+  $('sub').textContent = `Line 2, early shift, Monday 28 December. ${Math.round(d.reduce((a, r) => a + r.m, 0))} minutes lost, OEE 65%.`;
+  $('rank').innerHTML = l.map((r, i) => `${i === k && by === 'min' ? `<li class="cut">The other ${l.length - k} together: ${100 - share}%</li>` : ''}<li class="${i < k ? 'top3' : ''} ${r.none ? 'none' : ''}"><button class="row" data-n="${r.n}" aria-expanded="${open === r.n}"><b>${r.n}</b><i style="width:${Math.max(1, val(r) / max * 100)}%"></i><span class="ui-num">${by === 'min' ? Math.round(r.m) + ' min' : r.c + ' ×'}</span>${ui.icon('chevron-down', 'sm')}</button>
+    ${open === r.n ? `<div class="more"><div class="ui-stack ui-stack--sm"><p>${r.x}</p><p class="win">${r.none ? 'Ask the crew while they still remember.' : gain(r) > 65 ? `Halve it, and OEE goes from 65% to ${gain(r)}%.` : 'Halving it brings less than one point of OEE.'}</p></div>${r.who ? `<span class="done">${ui.icon('check')}${r.who} has it</span>` : `<button class="ui-btn" data-ui-menu="who" data-ui-align="end" data-give="${r.n}">${r.none ? 'Ask someone' : 'Give it to someone'}</button>`}</div>` : ''}</li>`).join('');
+  if (focus) $('rank').querySelector(`[data-n="${focus}"]`).focus();
+}
+// minutes won back by fewer stops still run at today's speed and quality; speed loss at today's quality; faults count in full
+function gain(r) { const type = /Changeover|jams|Waiting|nozzle/.test(r.n) ? .85 * .95 : /Short|Running/.test(r.n) ? .95 : 1; const g = 64.6 + r.m / 2 * type / 450 * 100; return Math.round(g); }
+$('rank').addEventListener('click', e => { const g = e.target.closest('[data-give]'); if (g) cur = g.dataset.give; const b = e.target.closest('.row'); if (b) { open = open === b.dataset.n ? null : b.dataset.n; draw(b.dataset.n); } });
+$('who').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const r = d.find(r => r.n === cur); r.who = b.firstChild.textContent; ui.hide($('who')); draw(cur); ui.toast(`${r.who} gets “${r.n}” with these times`, { action: 'Undo', onAction() { r.who = null; draw(); } }); });
+$('by').addEventListener('ui:change', e => { by = e.detail.value; open = null; draw(); });
+function set() { const s = ui.state; d = structuredClone(BASE); by = s === 'how-often' ? 'n' : 'min'; open = s === 'reason-open' ? 'Changeover' : null;
+  if (s === 'no-reason-given') { d = d.filter(r => !/Paper|Waiting/.test(r.n)); d.push({ n: 'No reason given', m: 43, c: 3, x: '9:20 am, 11:02 am and 12:05 pm.', none: true, who: null }); }
+  $('by').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === by)); draw(); }
+set(); document.addEventListener('ui:state', set);
+</script>
+</body>
+</html>

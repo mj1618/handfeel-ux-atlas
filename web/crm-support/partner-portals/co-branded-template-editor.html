@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-GB" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fill in a flyer template with your own details</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  svg.ui-paper { padding: 0; margin: 0; border-radius: 0; }
+  .ui-page :is(h1, h2, h3, p) { margin: 0; } .two { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: var(--sp-10); align-items: start; } .ui-page { max-width: 1160px; margin-inline: auto; }
+  .stage { display: grid; place-items: center; padding: var(--sp-6); border-radius: var(--r-lg); background: var(--surface-2); } .stage svg { display: block; width: auto; height: min(680px, 78vh); max-width: 100%; box-shadow: 0 0 0 1px var(--line); background: var(--surface); font-family: var(--font-ui); }
+  .z { cursor: pointer; } .z .hit { fill: transparent; stroke: none; } .z:hover .hit, .z.is-on .hit { stroke: var(--accent-2, var(--accent)); stroke-width: .8; } .z:focus { outline: none; } .z:focus-visible .hit { stroke: var(--accent-2, var(--accent)); stroke-width: 1.2; }
+  .side { display: grid; gap: var(--sp-6); } .side .ui-stack > .ui-heading { margin-bottom: -4px; } .lg { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 12px; align-items: center; } .lg svg { width: 100%; display: block; box-shadow: none; }
+  .foot { display: grid; gap: 8px; }
+  @media (max-width: 959px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); padding-bottom: 104px; } .stage { padding: var(--sp-4); } .stage svg { height: 46vh; } .side { max-width: 560px; } .foot { position: fixed; inset: auto 0 0; z-index: 5; padding: 12px 16px; background: var(--surface); border-top: 1px solid var(--line); } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Flyer for your customers</h1></div></header>
+  <div class="two"><div class="stage" id="stage"></div>
+    <div class="side">
+      <fieldset class="ui-choices" id="hl"><legend>Headline</legend></fieldset>
+      <div class="ui-field" id="ownf" hidden><label class="ui-label" for="own">Your own headline <span class="ui-label__hint" id="cnt"></span></label><input class="ui-input" id="own" maxlength="60" aria-describedby="ownh"><p class="ui-help" id="ownh">Fieldstock reads it first. An answer takes one working day.</p></div>
+      <div class="ui-field"><span class="ui-label" id="ll">Your logo</span><div class="lg"><div id="lgp"></div><label class="ui-drop ui-drop--sm" id="drop"><i data-ui-icon="upload"></i><b id="dt">Change</b><input type="file" id="file" accept="image/svg+xml,image/png,image/jpeg" aria-label="Choose your logo"></label></div></div>
+      <div class="ui-fields"><div class="ui-field"><label class="ui-label" for="nm">Name customers ask for</label><input class="ui-input" id="nm" maxlength="40"></div><div class="ui-field is-half"><label class="ui-label" for="ph">Phone</label><input class="ui-input" id="ph" type="tel" maxlength="20"></div><div class="ui-field is-half"><label class="ui-label" for="wb">Web address</label><input class="ui-input" id="wb" maxlength="28"></div></div>
+      <div class="foot"><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="button" id="go"></button><p class="ui-small ui-muted" id="st" role="status"></p></div>
+    </div></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const S = (t, x, y, z, w = 600, f = 'var(--text)', a = 'start') => `<text x="${x}" y="${y}" font-size="${z}" font-weight="${w}" fill="${f}" text-anchor="${a}">${ui.escape(t)}</text>`;
+const lines = (t, n) => t.split(' ').reduce((a, w) => { const l = a[a.length - 1]; if ((l + ' ' + w).trim().length <= n) a[a.length - 1] = (l + ' ' + w).trim(); else a.push(w); return a; }, ['']);
+const para = (t, x, y, z, n, lh = 1.15, w = 700, f) => lines(t, n).map((l, i) => S(l, x, y + i * z * lh, z, w, f)).join('');
+/* shelves with boxes, drawn in w by h */
+const shelf = (x, y, w, h, on = 'var(--on-accent)') => { const r = 3, rh = h / r, c = [.16, .22, .12, .2]; let o = ''; for (let i = 0; i < r; i++) { const b = y + rh * (i + 1); let p = x + w * .04; o += `<rect x="${x}" y="${b - h * .02}" width="${w}" height="${h * .02}" fill="${on}"/>`; for (let k = 0; k < 4; k++) { const bw = w * c[(k + i) % 4], bh = rh * (.42 + ((k * 3 + i * 2) % 4) * .11); if (!(i === 1 && k === 2)) o += `<rect x="${p}" y="${b - h * .02 - bh}" width="${bw}" height="${bh}" rx="${w * .008}" fill="${on}" opacity="${[.95, .6, .75, .45][(k + i) % 4]}"/>`; else o += `<rect x="${p}" y="${b - h * .02 - bh}" width="${bw}" height="${bh}" rx="${w * .008}" fill="none" stroke="${on}" stroke-width="${w * .008}" stroke-dasharray="${w * .02}"/>`; p += bw + w * .055; } } return o; };
+const vendor = (x, y, z, f) => `<g><rect x="${x}" y="${y - z * .8}" width="${z * .9}" height="${z * .9}" rx="${z * .16}" fill="none" stroke="${f}" stroke-width="${z * .13}"/><path d="M${x + z * .2} ${y - z * .35}h${z * .5}" stroke="${f}" stroke-width="${z * .13}"/>${S('Fieldstock', x + z * 1.2, y, z, 700, f)}</g>`;
+const logo = (b, x, y, w, h) => !b.src && !b.ex ? `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h * .1}" fill="var(--surface)" stroke="var(--line-field)" stroke-dasharray="${h * .12}" stroke-width="${h * .025}"/>${S('Your logo', x + w / 2, y + h * .6, h * .28, 500, 'var(--text-muted)', 'middle')}</g>` : `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h * .1}" fill="var(--surface)"/>${b.src ? `<image href="${b.src}" x="${x + h * .15}" y="${y + h * .15}" width="${w - h * .3}" height="${h * .7}" preserveAspectRatio="xMidYMid meet"/>` : `<svg x="${x + h * .1}" y="${y + h * .15}" width="${w - h * .2}" height="${h * .7}" viewBox="0 0 176 40"><path d="M20 3C11 14 6 20 6 26a14 12 0 0 0 28 0c0-6-5-12-14-23Z" fill="var(--c2)"/><path d="M13 27q3.500-4 7 0t7 0" fill="none" stroke="var(--surface)" stroke-width="3"/>${S('Brightwater IT', 44, 28, 19, 700)}</svg>`}</g>`;
+const HL = ['Know what is on the shelf', 'No more counting on Sundays', 'Stock that counts itself'], on = 'var(--on-primary)';
+let F, B, sent, zone = '';
+const zoneOf = (k, x, y, w, h, body, l) => `<g class="z${zone === k ? ' is-on' : ''}" data-z="${k}" tabindex="0" role="button" aria-label="Change ${l}">${body}<rect class="hit" x="${x}" y="${y}" width="${w}" height="${h}" rx="1.500"/></g>`;
+const head = () => F.h === 'own' ? F.own.trim() || 'Your headline' : HL[F.h];
+function draw() { const t = head(), z = t.length > 40 ? 10 : t.length > 28 ? 11.5 : 13.5;
+  $('stage').innerHTML = `<svg class="ui-paper" viewBox="0 0 148 210" role="group" aria-label="Flyer, A5"><rect width="148" height="128" fill="var(--primary)"/>${shelf(44, 62, 94, 58, on)}${zoneOf('h', 6, 6, 136, 50, para(t, 10, 21, z, Math.floor(168 / z * 1.32), 1.12, 700, on), 'the headline')}${para('Scan it once. Stock, orders and shops stay right by themselves.', 10, 142, 6.6, 38, 1.4, 400)}${zoneOf('l', 7, 160, 74, 23, logo(B, 9, 162, 70, 19), 'your logo')}${zoneOf('c', 7, 186, 132, 20, S(F.nm || ' ', 10, 193, 5.6, 600) + S([F.ph, F.wb].filter(Boolean).join('   ') || 'Phone or web address', 10, 201, 5.6, 400), 'your contact details')}${vendor(101, 174, 6.5, 'var(--text)')}</svg>`;
+  $('lgp').innerHTML = `<svg class="ui-paper" viewBox="0 0 176 46" role="img" aria-label="Your logo" style="font-family:var(--font-ui)">${logo(B, 1, 1, 174, 44)}</svg>`; $('dt').textContent = B.src || B.ex ? 'Change' : 'Add your logo'; status(); }
+function status() { const own = F.h === 'own', no = !(B.src || B.ex); $('ownf').hidden = !own; $('cnt').textContent = `${60 - F.own.length} ${F.own.length === 59 ? 'letter' : 'letters'} left`; const t = sent ? 'Sent to Fieldstock' : own ? 'Send for approval' : 'Download PDF'; if ($('go').textContent !== t) $('go').textContent = t; $('go').classList.toggle('ui-btn--done', !!sent); $('go').classList.toggle('ui-btn--primary', !sent); sent ? $('go').setAttribute('aria-disabled', 'true') : $('go').removeAttribute('aria-disabled');
+  const s = sent ? 'Answer by Tuesday 29 December, 5 pm. Then the PDF is here.' : no ? 'Your logo is still missing.' : own ? '' : 'A5, ready for the printer. The rest of the flyer is fixed.'; if ($('st').textContent !== s) $('st').textContent = s; }
+const pick = (v) => { F.h = v === 'own' ? v : +v; sent = false; draw(); };
+$('hl').addEventListener('change', (e) => { pick(e.target.value); if (F.h === 'own') $('own').focus(); });
+$('own').addEventListener('input', () => { F.own = $('own').value; sent = false; $('own').removeAttribute('aria-invalid'); draw(); });
+for (const k of ['nm', 'ph', 'wb']) $(k).addEventListener('input', () => { F[k] = $(k).value.trim(); draw(); });
+const ZF = { nm: 'c', ph: 'c', wb: 'c', own: 'h', file: 'l' };
+document.querySelector('.side').addEventListener('focusin', (e) => { const z = ZF[e.target.id] || (e.target.name === 'h' ? 'h' : ''); if (z !== zone) { zone = z; $('stage').querySelectorAll('.z').forEach((g) => g.classList.toggle('is-on', g.dataset.z === z)); } });
+const jump = (z) => (z === 'h' ? F.h === 'own' ? $('own') : $('hl').querySelector(':checked') : z === 'l' ? $('file') : $('nm')).focus();
+$('stage').addEventListener('click', (e) => { const g = e.target.closest('.z'); if (g) jump(g.dataset.z); });
+$('stage').addEventListener('keydown', (e) => { const g = e.target.closest('.z'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); jump(g.dataset.z); } });
+$('drop').addEventListener('ui:files', (e) => { const f = e.detail.files[0]; if (!f) return; if (!/^image\/(svg|png|jpe?g)/.test(f.type)) return ui.toast(`${f.name} is not a picture. Use an SVG or PNG file.`, { kind: 'bad' }); const r = new FileReader(); r.onload = () => { const was = B; B = { src: r.result }; sent = false; draw(); ui.toast('Your logo is on the flyer', { action: 'Undo', onAction() { B = was; draw(); } }); }; r.readAsDataURL(f); });
+$('go').onclick = () => { if (sent) return; if (!(B.src || B.ex)) { $('file').focus(); $('drop').scrollIntoView({ block: 'center' }); ui.toast('Add your logo first'); return; } if (F.h === 'own') { if (!F.own.trim()) { $('own').setAttribute('aria-invalid', 'true'); $('own').focus(); return; } sent = true; status(); ui.toast('Sent to Fieldstock', { action: 'Take it back', onAction() { sent = false; status(); } }); return; } ui.toast('Flyer for Brightwater IT downloaded, PDF, A5'); };
+document.addEventListener('ui:state', () => { const s = ui.state; F = { h: ['own-words', 'sent'].includes(s) ? 'own' : 0, own: ['own-words', 'sent'].includes(s) ? 'Stock control, set up by us in one day' : '', nm: 'Daniel Osei', ph: '0113 496 0140', wb: 'brightwater.example' }; B = { ex: s !== 'no-logo' }; sent = s === 'sent';
+  $('hl').innerHTML = '<legend>Headline</legend>' + [...HL.map((t, i) => [i, t]), ['own', 'Your own words']].map(([v, t]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="h" value="${v}"${v === F.h ? ' checked' : ''}><span>${t}</span></label>`).join(''); $('own').value = F.own; for (const k of ['nm', 'ph', 'wb']) $(k).value = F[k]; draw(); });
+</script>
+</body>
+</html>

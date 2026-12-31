@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consult answer with steps</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+[hidden] { display: none !important; }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 960px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); display: grid; gap: var(--sp-6); }
+.wrap > *, .stack > * { min-width: 0; }
+.stack { display: grid; gap: var(--sp-4); align-content: start; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-16); gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+.val { font-size: 40px; line-height: 46px; font-weight: var(--fw-strong); letter-spacing: -.02em; margin: 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.val small { font-size: var(--fs-16); font-weight: var(--fw-regular); letter-spacing: 0; color: var(--text-muted); }
+.bad { color: var(--bad); } .t { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.foot { padding: 0 var(--sp-4) var(--sp-6); text-align: center; color: var(--text-muted); font-size: var(--fs-13); margin: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-3); }
+@media (max-width: 640px) { .acts .ui-btn { flex: 1 1 100%; } }
+/* ---- this option ---- */
+.wrap { max-width: 760px; }
+.ask { color: var(--text-muted); margin: 0; line-height: 21px; }
+.ans { margin: var(--sp-2) 0 0; font-size: var(--fs-24); line-height: 33px; font-weight: var(--fw-strong); letter-spacing: -.015em; text-wrap: pretty; }
+.steps { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .steps > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-2) var(--sp-4); align-items: center; padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); min-height: 60px; } .steps .full { grid-column: 1 / -1; } .steps .b { display: flex; gap: var(--sp-2); }
+.by { display: flex; gap: var(--sp-3); align-items: center; } .by .ui-two { flex: 1; min-width: 0; }
+@media (max-width: 560px) { .ans { font-size: var(--fs-20); line-height: 28px; } .steps > li { grid-template-columns: minmax(0, 1fr); } .steps .b .ui-btn { flex: 1; } .steps .b .ui-btn[data-u] { flex: none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header><p class="ask" id="q"></p><h1 class="ans" id="a" tabindex="-1"></h1></header>
+  <div class="by" id="by"></div>
+  <ol class="ui-timeline" id="tl" hidden></ol>
+  <section id="st"><div class="ui-heading"><h2 id="sh"></h2><button class="ui-btn ui-btn--sm" id="all">Accept all</button></div><ul class="steps" id="s"></ul></section>
+  <section id="ag"><div class="ui-alert ui-alert--warn"><i data-ui-icon="phone"></i><div class="ui-alert__body"><p class="ui-alert__title">Call her again if potassium is above 6.0 at 4:30 pm</p><p class="t">Dr Moreau, 4620, until 8:00 pm. Then Dr Nakamura, 4621.</p></div></div></section>
+  <form id="r" class="stack" novalidate hidden><div class="ui-field"><label class="ui-label" for="rt">Your question to Dr Moreau</label><textarea class="ui-textarea" id="rt" rows="2"></textarea></div><div class="acts"><button class="ui-btn ui-btn--primary">Send question</button><button class="ui-btn" type="button" id="rx">Cancel</button></div></form>
+  <div class="acts" id="ft"></div>
+</main>
+<p class="foot">Example data, not medical advice.</p>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, S = ui.state;
+const START = 14 * 60 + 41; /* the demo opens at 2:41 pm and runs in real time */
+let later = 0; /* minutes a state is further on */
+const nowMin = () => START + later + Math.floor(performance.now() / 60000), at = (m = nowMin()) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m >= 720 ? 'pm' : 'am'}`;
+const PT = { name: 'Marion Achterberg', age: 71, born: '4 March 1955', place: 'Ward 4 East, bed 12' };
+const PEOPLE = {
+  haddad: { n: 'Dr Samir Haddad', i: 'SH', c: 1, r: 'Ward doctor, 4 East', x: '4412' }, lindqvist: { n: 'Dr Elin Lindqvist', i: 'EL', c: 2, r: 'On call, general medicine', x: '4500' }, oduya: { n: 'Dr Grace Oduya', i: 'GO', c: 4, r: 'Senior doctor in charge', x: '4501' },
+  moreau: { n: 'Dr Ines Moreau', i: 'IM', c: 5, r: 'Kidney, on call until 8:00 pm', x: '4620' }, nakamura: { n: 'Dr Paul Nakamura', i: 'PN', c: 3, r: 'Kidney, second on call', x: '4621' },
+};
+const face = (p) => `<span class="ui-avatar ui-avatar--${p.c}">${p.i}</span>`;
+
+/* ---- this option ---- */
+const STEPS = [['Stop the potassium-saving tablet', 'Spironolactone, next one due at 6:00 pm'], ['Repeat potassium at 4:30 pm', 'Blood test, urgent'], ['Measure urine every hour', 'Until tomorrow morning']];
+/* '' open, 'yes' accepted, 'no' not done, with a reason */
+later = 60; let st = STEPS.map(() => ({ s: '', why: '' })), ask = -1, asked = [], view = S === 'waiting' ? 'wait' : S === 'late' ? 'late' : S === 'finished' ? 'closed' : 'read';
+if (S === 'one-not-done') { st[1].s = st[2].s = 'yes'; st[0] = { s: 'no', why: 'Already stopped this morning' }; } if (S === 'finished') st.forEach((x) => x.s = 'yes'); const prelim = S === 'first-advice-by-phone';
+function draw() {
+  const wait = view === 'wait' || view === 'late', left = st.filter((x) => !x.s).length; $('q').textContent = 'You asked: does Marion Achterberg need dialysis today?';
+  $('a').textContent = view === 'late' ? 'No call back yet. It was due at 3:16 pm' : wait ? 'Dr Moreau comes at 3:15 pm' : prelim ? 'By phone: not yet. The written answer follows' : 'Not yet. Her kidneys may recover with fluid. We decide again at 6:00 pm.';
+  $('by').innerHTML = `${face(PEOPLE.moreau)}<span class="ui-two ui-two--wrap"><span>Dr Ines Moreau, kidney</span><small>${view === 'late' ? 'Has not opened your request' : wait ? 'Opened your request at 2:50 pm' : prelim ? 'You wrote down the call at 3:05 pm. She has not confirmed it yet' : 'Saw her at 3:20 pm, answered at 3:34 pm'}</small></span><span class="t">4620</span>`;
+  $('tl').hidden = !wait; $('st').hidden = $('ag').hidden = wait; $('tl').innerHTML = view === 'late' ? '<li class="is-done"><span>Sent</span><time>2:46 pm</time></li><li class="is-done"><span>Second alert to Dr Moreau</span><time>3:01 pm</time></li><li class="is-now"><b>Late since 3:16 pm</b><time>Dr Nakamura, second on call, has been alerted too</time></li>' : '<li class="is-done"><span>Sent</span><time>2:46 pm</time></li><li class="is-done"><span>Opened</span><time>2:50 pm</time></li><li class="is-now"><b>Comes at 3:15 pm</b><time>Told you at 2:52 pm</time></li><li class="is-next"><span>Writes the answer</span></li>';
+  $('sh').textContent = left ? `${left} ${left === 1 ? 'step' : 'steps'} for you to decide` : 'All steps decided'; $('all').hidden = !left || view === 'closed';
+  $('s').innerHTML = STEPS.map(([t, d], i) => { const x = st[i], shut = view === 'closed'; return `<li data-i="${i}"><span class="ui-two ui-two--wrap"><span>${t}</span><small>${x.s === 'no' ? `Not done: ${esc(x.why)}` : d}</small></span>${ask === i ? `<form class="full stack" style="gap:8px" novalidate><div class="ui-field"><label class="ui-label" for="wy">Why not? Dr Moreau reads this</label><input class="ui-input" id="wy" autocomplete="off"></div><div class="b"><button class="ui-btn ui-btn--primary">Save reason</button><button class="ui-btn" type="button" data-c>Cancel</button></div></form>` : x.s ? `<span class="b" style="align-items:center"><span class="ui-status ${x.s === 'yes' ? 'ui-status--done' : 'ui-status--stopped'}">${x.s === 'yes' ? 'Ordered' : 'Not done'}</span>${shut ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-u aria-label="Change: ${t}">Change</button>`}</span>` : `<span class="b"><button class="ui-btn" data-y aria-label="Accept: ${t}">Accept</button><button class="ui-btn ui-btn--ghost" data-n aria-label="Not this: ${t}">Not this</button></span>`}</li>`; }).join('');
+  $('ft').innerHTML = view === 'late' ? '<button class="ui-btn ui-btn--primary ui-btn--lg" data-call="4621">Call Dr Nakamura, 4621</button><button class="ui-btn ui-btn--lg" data-call="4620">Call Dr Moreau, 4620</button>' : view === 'wait' ? '<button class="ui-btn ui-btn--lg" data-q>Add something to your request</button>' : view === 'closed' ? '<p class="p ui-muted" style="flex:1 1 100%">Consult finished at 3:41 pm by Dr Samir Haddad. Dr Moreau has been told.</p><button class="ui-btn" data-open>Open it again</button>' : `<button class="ui-btn ui-btn--lg${left ? '' : ' ui-btn--primary'}" data-end>Finish the consult</button><button class="ui-btn ui-btn--lg" data-q>Ask back</button>`;
+  if (asked.length) $('ft').insertAdjacentHTML('beforeend', `<p class="quiet" style="flex:1 1 100%">You asked at ${asked.at(-1)[0]}: “${esc(asked.at(-1)[1])}”. No answer yet.</p>`);
+}
+const f = (i, s) => $('s').querySelector(`[data-i="${i}"] ${s}`)?.focus();
+$('s').addEventListener('click', (e) => { const i = +e.target.closest('li')?.dataset.i; if (e.target.closest('[data-y]')) { st[i].s = 'yes'; ask = -1; draw(); ui.settle($('s').children[i]); f(i, '[data-u]'); } if (e.target.closest('[data-n]')) { ask = i; draw(); $('wy').focus(); } if (e.target.closest('[data-c]')) { ask = -1; draw(); f(i, '[data-n]'); } if (e.target.closest('[data-u]')) { st[i] = { s: '', why: '' }; draw(); ui.settle($('s').children[i]); f(i, '[data-y]'); } });
+$('s').addEventListener('submit', (e) => { e.preventDefault(); const v = $('wy').value.trim(); if (!v) { $('wy').setAttribute('aria-invalid', 'true'); return $('wy').focus(); } const i = ask; st[i] = { s: 'no', why: v }; ask = -1; draw(); f(i, '[data-u]'); });
+$('all').addEventListener('click', () => { const old = st.map((x) => ({ ...x })); st.forEach((x) => { if (!x.s) x.s = 'yes'; }); ask = -1; draw(); ui.settle($('ft')); $('a').focus(); ui.toast('Steps accepted and ordered', { at: 'top', action: 'Undo', onAction() { st = old; draw(); } }); });
+$('ft').addEventListener('click', (e) => { if (e.target.closest('[data-q]')) { $('r').hidden = false; $('ft').hidden = true; $('rt').focus(); } if (e.target.closest('[data-end]')) { const i = st.findIndex((x) => !x.s); if (i >= 0) { f(i, '[data-y]'); ui.toast(`Decide first: ${STEPS[i][0]}`, { kind: 'warn', at: 'top' }); return; } view = 'closed'; draw(); ui.settle($('ft')); $('a').focus(); } if (e.target.closest('[data-open]')) { view = 'read'; draw(); ui.settle($('ft')); $('a').focus(); } const c = e.target.closest('[data-call]'); if (c) ui.toast(`Calling ${c.dataset.call}`); });
+const shut = () => { $('r').hidden = true; $('ft').hidden = false; $('ft').querySelector('[data-q]')?.focus(); };
+$('rx').addEventListener('click', shut); $('r').addEventListener('submit', (e) => { e.preventDefault(); const v = $('rt').value.trim(); if (!v) return $('rt').focus(); asked.push([at(), v]); $('rt').value = ''; draw(); shut(); ui.say('Question sent'); });
+draw();
+</script>
+</body>
+</html>

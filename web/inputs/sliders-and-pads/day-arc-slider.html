@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day arc slider</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { --light: light-dark(var(--surface), var(--text)); --dark: light-dark(var(--text), var(--surface)); max-width: 880px; margin: 0 auto; padding: 32px 24px; display: grid; gap: 20px; } .stage > * { min-width: 0; }
+  .top h1 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); } .big { display: block; font-size: 40px; line-height: 48px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .say { margin: 0; font-size: var(--fs-16); }
+  .sky { position: relative; height: 340px; overflow: hidden; border-radius: var(--r-lg); touch-action: pan-y; cursor: ew-resize; user-select: none; -webkit-user-select: none; background: linear-gradient(to bottom, color-mix(in oklab, var(--c1) 62%, var(--light)), color-mix(in oklab, var(--c1) 18%, var(--light)) 70%); } .sky > i { position: absolute; inset: 0; } .gold { background: linear-gradient(to bottom, color-mix(in oklab, var(--c3) 45%, var(--light)), color-mix(in oklab, var(--c2) 62%, var(--light)) 48%, color-mix(in oklab, var(--c4) 55%, var(--light)) 70%); } .night { background: linear-gradient(to bottom, color-mix(in oklab, var(--c3) 16%, var(--dark)), color-mix(in oklab, var(--c3) 42%, var(--dark)) 70%); }
+  .sky svg { position: absolute; inset: 0; width: 100%; height: 100%; } .arc path { vector-effect: non-scaling-stroke; fill: none; }
+  .sun { position: absolute; width: 44px; height: 44px; margin: -22px; border-radius: 50%; background: color-mix(in oklab, var(--c4) 45%, var(--light)); border: 4px solid var(--light); box-shadow: 0 0 0 1.5px var(--dark), 0 0 40px 12px color-mix(in oklab, var(--c4) 40%, transparent); } .sun.is-down { background: color-mix(in oklab, var(--c3) 50%, var(--dark)); box-shadow: 0 0 0 1.5px var(--dark); } .sky:has(input:focus-visible) .sun { outline: 3px solid var(--light); outline-offset: 5px; }
+  .ruler { position: relative; height: 30px; margin-top: 6px; font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); } .ruler span { position: absolute; top: 12px; translate: -50% 0; white-space: nowrap; } .ruler span::before { content: ""; position: absolute; left: 50%; top: -12px; width: 1px; height: 8px; background: var(--line-field); }
+  .jump { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .jump .ui-btn { height: auto; min-height: 52px; padding-block: 6px; white-space: normal; } .jump span { display: grid; } .jump small { font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .note { margin: 0; font-size: var(--fs-13); color: var(--text-muted); }
+  @media (max-width: 640px) { .stage { padding: 16px 16px 32px; gap: 14px; } .sky { height: 260px; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <div class="top"><h1 id="lab">Start of the outdoor photo shoot</h1><output class="big" id="time"></output><p class="say" id="say"></p></div>
+  <div><div class="sky" id="sky"><i class="gold" id="gold"></i><i class="night" id="night"></i>
+    <svg viewBox="0 0 880 340" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g id="stars" style="fill:var(--light)"><circle cx="300" cy="40" r="2"/><circle cx="386" cy="84" r="1.6"/><circle cx="462" cy="34" r="2"/><circle cx="560" cy="70" r="1.6"/><circle cx="610" cy="28" r="2"/><circle cx="240" cy="96" r="1.6"/><circle cx="120" cy="52" r="2"/><circle cx="760" cy="60" r="2"/></g>
+      <rect y="238" width="880" height="102" style="fill:color-mix(in oklab, var(--c6) 42%, var(--light))"/><path id="shade" style="fill:color-mix(in oklab, var(--dark) 45%, transparent)"/>
+      <path d="M392 150l48-34 48 34v100h-96z" style="fill:color-mix(in oklab, var(--c2) 30%, var(--light))"/><path d="M382 154l58-42 58 42" style="fill:none;stroke:color-mix(in oklab, var(--c2) 60%, var(--dark));stroke-width:8;stroke-linejoin:round"/><path d="M428 206h24v44h-24z" style="fill:color-mix(in oklab, var(--c2) 60%, var(--dark))"/>
+      <rect id="dusk" width="880" height="340" style="fill:color-mix(in oklab, var(--c3) 18%, var(--dark))"/><path id="lamps" d="M402 168h22v22h-22zM456 168h22v22h-22zM402 208h18v22h-18zM460 208h18v22h-18z"/></svg>
+    <svg class="arc" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path id="up" style="stroke:var(--light);stroke-width:3;stroke-dasharray:2 7;stroke-linecap:round"/><path id="down" style="stroke:var(--light);stroke-width:2;stroke-dasharray:1 9;stroke-linecap:round;opacity:.6"/></svg>
+    <span class="sun" id="sun"></span><input class="ui-sr" type="range" id="in" min="0" max="1435" step="5" aria-labelledby="lab"></div>
+    <div class="ruler" aria-hidden="true" id="ruler"></div></div>
+  <div class="jump" id="jump"></div><p class="note">Example times for sunrise and sunset.</p>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), S = ui.state, sky = $('sky'), input = $('in'), RISE = 345, SET = 1205, NOON = (RISE + SET) / 2, GROUND = 70;
+  const clock = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`, long = (m) => `${m >= 60 ? `${Math.floor(m / 60)} h ` : ''}${m % 60 || m < 60 ? `${m % 60} min` : ''}`.trim();
+  const zero = Math.cos((SET - NOON) / 1440 * 2 * Math.PI), high = (m) => (Math.cos((m - NOON) / 1440 * 2 * Math.PI) - zero) / (1 - zero), Y = (m) => { const h = high(m); return h >= 0 ? GROUND - h * 56 : GROUND - h * 32; };
+  let v = { 'golden-light': 1150, night: 1320, sunrise: RISE }[S] ?? 940;
+  const path = (a, b) => { const p = []; for (let m = a; m <= b; m += 5) p.push(`${(m / 1.44).toFixed(1)} ${Y(m).toFixed(2)}`); return `M${p.join('L')}`; }; $('up').setAttribute('d', path(RISE, SET)); $('down').setAttribute('d', path(0, RISE) + path(SET, 1440));
+  const small = matchMedia('(max-width: 640px)').matches; $('ruler').innerHTML = (small ? [6, 12, 18] : [3, 6, 9, 12, 15, 18, 21]).map((h) => `<span style="left:${h / .24}%">${h === 12 ? '12 pm' : h < 12 ? `${h} am` : `${h - 12} pm`}</span>`).join('');
+  $('jump').innerHTML = [['Sunrise', RISE], ['Sun at its highest', NOON], ['Sunset', SET]].map(([n, m]) => `<button class="ui-btn" data-m="${m}"><span>${n}<small>${clock(m)}</small></span></button>`).join('');
+  function put(m) {
+    v = Math.min(1435, Math.max(0, Math.round(m / 5) * 5)); const h = high(v), up = v >= RISE && v <= SET, soft = Math.max(0, 1 - Math.abs(h) / .3), dark = Math.min(1, Math.max(0, -h / .35));
+    input.value = v; $('sun').style.left = `${v / 14.4}%`; $('sun').style.top = `${Y(v)}%`; $('sun').classList.toggle('is-down', !up); $('gold').style.opacity = soft; $('night').style.opacity = dark; $('stars').style.opacity = dark; $('dusk').style.opacity = Math.min(.72, (1 - Math.min(1, Math.max(0, h + .1) / .5)) * .4 + dark * .4); $('lamps').style.fill = h < .06 ? 'color-mix(in oklab, var(--c4) 60%, var(--light))' : 'color-mix(in oklab, var(--c1) 50%, var(--light))';
+    if (h > .02) { const s = Math.max(-420, Math.min(420, (NOON - v) / 430 * 60 / Math.max(.12, h))); $('shade').setAttribute('d', `M392 250H488L${488 + s} ${296}H${392 + s}z`); $('shade').style.opacity = Math.min(1, h * 5); } else $('shade').style.opacity = 0;
+    const text = !up ? (v < RISE ? `Dark, sunrise is in ${long(RISE - v)}` : `Dark, the sun set ${long(v - SET)} ago`) : v === RISE ? 'Sunrise' : v === SET ? 'Sunset' : SET - v <= 60 ? `Golden light, ${long(SET - v)} until sunset` : v - RISE <= 60 ? `Golden light, the sun rose ${long(v - RISE)} ago` : `Daylight, ${long(SET - v)} until sunset`;
+    $('time').textContent = clock(v); $('say').textContent = text; input.setAttribute('aria-valuetext', `${clock(v)}. ${text}`); document.querySelectorAll('[data-m]').forEach((b) => b.classList.toggle('ui-btn--soft', +b.dataset.m === v));
+  }
+  sky.addEventListener('pointerdown', (e) => {
+    if (e.button) return; e.preventDefault(); input.focus({ preventScroll: true, focusVisible: false }); sky.setPointerCapture(e.pointerId); const r = sky.getBoundingClientRect(), from = v, px = r.left + v / 1440 * r.width, o = Math.abs(e.clientX - px) < 28 ? px - e.clientX : 0, ac = new AbortController(), on = { signal: ac.signal };
+    const move = (m) => { const t = (m.clientX + o - r.left) / r.width * 1440, stop = [RISE, NOON, SET].find((s) => Math.abs(s - t) < 10); put(stop ?? t); }, end = () => ac.abort(), back = () => { end(); put(from); }; move(e);
+    sky.addEventListener('pointermove', move, on); sky.addEventListener('pointerup', end, on); sky.addEventListener('pointercancel', back, on); addEventListener('keydown', (k) => { if (k.key === 'Escape') back(); }, on);
+  });
+  input.addEventListener('input', () => put(+input.value)); input.addEventListener('keydown', (e) => { const s = { PageUp: 60, PageDown: -60 }[e.key] || (e.shiftKey && { ArrowUp: 30, ArrowRight: 30, ArrowDown: -30, ArrowLeft: -30 }[e.key]); if (s) { e.preventDefault(); put(v + s); } });
+  $('jump').addEventListener('click', (e) => { const b = e.target.closest('[data-m]'); if (b) put(+b.dataset.m); }); put(v);
+});
+</script>
+</body>
+</html>

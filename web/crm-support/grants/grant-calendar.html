@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grant calendar</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* the same in every option of this type */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: var(--sp-8); display: grid; gap: var(--sp-5); }
+.wrap > * { min-width: 0; }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); }
+.top > :first-child { flex: 1 1 260px; min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.bad { color: var(--bad); }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-10); gap: var(--sp-4); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* this option */
+.wrap { max-width: 1280px; }
+.ctl { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); align-items: center; } .ctl .sp { flex: 1; }
+.g6 { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
+.g6 .dh { padding: var(--sp-2) var(--sp-2); font-size: var(--fs-13); color: var(--text-muted); border-bottom: 1px solid var(--line); }
+.day { min-height: 92px; padding: var(--sp-1) var(--sp-1) var(--sp-2); border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); min-width: 0; display: grid; align-content: start; gap: 3px; } .day:nth-child(7n) { border-right: 0; } .day:nth-last-child(-n+7) { border-bottom: 0; } .day .n { font-size: var(--fs-13); padding: 2px 4px; color: var(--text-muted); } .day.is-today .n b { background: var(--accent); color: var(--on-accent); border-radius: 10px; padding: 2px 7px; } .day.is-we { background: color-mix(in oklab, var(--surface-2) 45%, var(--surface)); }
+.ev { appearance: none; border: 1px solid transparent; background: none; color: inherit; font: inherit; font-size: var(--fs-13); line-height: 17px; text-align: left; border-radius: var(--r-sm); padding: 4px 6px; cursor: pointer; min-width: 0; overflow-wrap: anywhere; } .ev b { display: block; font-weight: var(--fw-strong); } .ev:hover { text-decoration: underline; }
+.ev--apply { background: var(--strong); color: var(--on-strong); } .ev--report { border-color: var(--text); } .ev--answer, .ev--draft { background: var(--surface-2); color: var(--text-muted); } .ev--answer b, .ev--draft b { font-weight: var(--fw-medium); } .ev.is-late { background: var(--bad); color: var(--surface); }
+.agenda { display: grid; gap: var(--sp-5); } .agenda ul { margin: var(--sp-2) 0 0; padding: 0; list-style: none; display: grid; gap: var(--sp-2); } .agenda li { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: var(--sp-3); align-items: start; } .agenda .d { padding-top: 11px; font-variant-numeric: tabular-nums; } .agenda .ev { padding: 10px 12px; font-size: var(--fs-14); line-height: 20px; min-height: 44px; width: 100%; }
+.yr { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-5) var(--sp-4); } .yr section { border-top: 1px solid var(--line-press); padding-top: var(--sp-2); min-height: 120px; min-width: 0; } .yr ul { margin: var(--sp-2) 0 0; padding: 0; list-style: none; display: grid; gap: 4px; } .yr .ev { width: 100%; } 
+@media (max-width: 860px) { .yr { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); } .yr section { min-height: 0; } .yr .ev { padding: 10px 12px; min-height: 44px; } .ctl .sp { display: none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><h1 class="h1" id="h"></h1><button class="ui-btn" data-ui-popover="sub"><i data-ui-icon="calendar"></i>Show in my calendar</button></header>
+  <div class="ctl"><span class="ui-segment" role="group" aria-label="View" id="view"><button aria-pressed="true" data-value="weeks">6 weeks</button><button aria-pressed="false" data-value="year">Year</button></span><span class="ui-segment" role="group" aria-label="Dates shown" id="kind"><button aria-pressed="true" data-value="all">All dates</button><button aria-pressed="false" data-value="apply">Apply</button><button aria-pressed="false" data-value="report">Reports</button></span><span class="sp"></span><span class="ui-row" id="nav"><button class="ui-btn" id="now">Today</button><button class="ui-btn ui-btn--icon" id="prev" aria-label="4 weeks earlier"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn ui-btn--icon" id="next" aria-label="4 weeks later"><i data-ui-icon="chevron-right"></i></button></span></div>
+  <div id="cal"></div>
+</main>
+<div class="ui-popover ui-popover--sheet" id="sub" popover><div class="ui-stack"><p class="p">Your calendar app then shows every closing and report date, and follows changes made here.</p><div class="ui-field"><label class="ui-label" for="url">Address to subscribe to</label><input class="ui-input" id="url" readonly value="https://grants.northside-youth.example/dates.ics"></div><button class="ui-btn ui-btn--primary" data-ui-copy="#url">Copy address</button></div></div>
+<script>
+/* shared by the options of this type */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, TODAY = D.today();
+const M = D.MONTHS.map((m) => String(m).slice(0, 3)), dt = (iso) => D.fromIso(iso);
+const short = (iso) => { const d = dt(iso); return `${d.getDate()} ${M[d.getMonth()]}${d.getFullYear() === 2026 || (d.getFullYear() === 2027 && d.getMonth() < 9) ? '' : ' ' + d.getFullYear()}`; };
+const days = (iso) => Math.round((dt(iso) - TODAY) / 864e5);
+const away = (iso) => { const n = days(iso); return n < 0 ? `${-n} day${n === -1 ? '' : 's'} late` : n === 0 ? 'today' : n === 1 ? 'tomorrow' : n < 60 ? `in ${n} days` : `in ${Math.round(n / 30)} months`; };
+const dollars = (n) => '$' + Math.round(n).toLocaleString('en-AU');
+/* The grants of a youth club. Dates: apply, answer, report. The next step is the first date that is not done. */
+const STAGE = { look: 'Looking at it', write: 'Writing', sent: 'Sent', won: 'Running', closed: 'Closed', lost: 'Not this time' };
+const make = (id, name, funder, amount, stage, who, apply, answer, reports = []) => ({ id, name, funder, amount, stage, who, dates: [{ k: 'apply', t: 'Apply', d: apply, done: !['look', 'write'].includes(stage) }, { k: 'answer', t: 'Answer expected', d: answer, done: !['look', 'write', 'sent'].includes(stage) }, ...reports.map(([t, d, done]) => ({ k: 'report', t, d, done: !!done }))] });
+const DATA = () => [
+  make('hc', 'Community Grants, round 2', 'Harbour City Council', 18000, 'write', 'Imogen', '2027-01-08', '2027-03-19'),
+  make('sr', 'Get Active Fund', 'State Sport and Recreation', 32500, 'won', 'Malik', '2026-05-15', '2026-07-01', [['Halfway report', '2027-01-15'], ['Final report', '2027-07-30']]),
+  make('wf', 'Homework Clubs 2027', 'Wattle Foundation', 25000, 'write', 'Imogen', '2027-01-29', '2027-04-30'),
+  make('br', 'Branch Community Fund', 'Harbour Credit Union', 5000, 'won', 'Priya', '2026-03-31', '2026-05-12', [['Final report', '2027-02-12']]),
+  make('lt', 'Small Projects', 'Lindqvist Family Trust', 7500, 'sent', 'Malik', '2026-11-20', '2027-02-05'),
+  make('ya', 'Youth Arts and Music', 'State Arts Council', 14000, 'sent', 'Priya', '2026-12-04', '2027-02-26'),
+  make('eq', 'Equipment for Volunteers', 'Department of Communities and Social Services', 4800, 'look', 'Malik', '2027-02-17', '2027-05-14'),
+  make('kf', 'Kitchen and Food Relief', 'Prentice Foundation', 12000, 'look', 'Imogen', '2027-03-12', '2027-06-04'),
+  make('dg', 'Digital Skills for Teenagers', 'Telford Foundation', 20000, 'won', 'Imogen', '2026-08-14', '2026-10-09', [['Halfway report', '2027-04-16'], ['Final report', '2027-10-29']]),
+  make('hp', 'Holiday Programme', 'Harbour City Council', 6000, 'closed', 'Priya', '2026-02-20', '2026-04-10', [['Final report', '2026-11-27', 1]]),
+  make('gs', 'Garden and Shade', 'Greener Suburbs Fund', 9000, 'lost', 'Malik', '2026-07-31', '2026-10-23'),
+];
+let grants = DATA();
+const byId = (id) => grants.find((g) => g.id === id), nextOf = (g) => ['closed', 'lost'].includes(g.stage) ? null : g.dates.find((d) => !d.done), late = (d) => d && !d.done && d.k !== 'answer' && days(d.d) < 0;
+const byNext = (a, b) => { const x = nextOf(a), y = nextOf(b); return x && y ? x.d.localeCompare(y.d) : x ? -1 : y ? 1 : 0; };
+const copy = () => JSON.stringify(grants), back = (s) => { grants = JSON.parse(s); redraw(); };
+document.body.insertAdjacentHTML('beforeend', `<dialog class="ui-dialog ui-dialog--drawer" id="grant"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="g-h"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${ui.icon('x')}</button></div><div class="ui-dialog__body" id="g-b"></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="won" data-ui-strict><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">You got the grant</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${ui.icon('x')}</button></div><form class="ui-dialog__body ui-stack" id="won-f" novalidate><p class="p" id="won-p"></p>
+<div class="ui-field"><label class="ui-label" for="won-a">Amount in the letter</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="won-a" inputmode="numeric"></div></div>
+<div class="ui-field"><label class="ui-label" for="won-m">Halfway report due <span class="ui-label__hint">Optional</span></label><div class="ui-control" data-ui-date><input class="ui-input" id="won-m" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${ui.icon('calendar')}</button></div></div>
+<div class="ui-field"><label class="ui-label" for="won-r">Final report due</label><div class="ui-control" data-ui-date><input class="ui-input" id="won-r" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${ui.icon('calendar')}</button></div><p class="ui-error" id="won-e" hidden>${ui.icon('alert', 'sm')}<span>The date is in the letter or the agreement</span></p></div></form>
+<div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="submit" form="won-f">Save and start</button></div></dialog>`);
+let openId = null, wonId = null;
+function detail() {
+  const g = byId(openId); if (!g) return; $('g-h').textContent = g.name; const n = nextOf(g);
+  $('g-b').innerHTML = `<div class="ui-stack ui-stack--lg"><p class="p">${esc(g.funder)}, <b class="ui-num">${dollars(g.amount)}</b>. ${esc(g.who)} looks after it.</p>
+  <div class="ui-field"><label class="ui-label" for="g-s">Stage</label><span class="ui-select"><select id="g-s">${Object.entries(STAGE).map(([k, t]) => `<option value="${k}"${k === g.stage ? ' selected' : ''}>${t}</option>`).join('')}</select></span></div>
+  <div><h3 class="h2">Dates</h3><ul class="ui-list ui-list--flush">${g.dates.map((d, i) => `<li><label class="ui-list__row"><input class="ui-check" type="checkbox" data-d="${i}" ${d.done ? 'checked' : ''}><span class="ui-two"><span>${d.t}</span><small class="${late(d) ? 'bad' : ''}">${d.done ? 'Done' : away(d.d)}</small></span><span class="ui-list__end ui-num${d === n ? ' ui-strong' : ''}">${short(d.d)}</span></label></li>`).join('')}</ul></div></div>`;
+  $('g-s').onchange = (e) => { const to = e.target.value; if (to === 'won') { e.target.value = g.stage; ui.close('grant'); } move(g.id, to); if (to !== 'won') { detail(); $('g-s').focus(); } };
+  $('g-b').querySelectorAll('[data-d]').forEach((c) => c.onchange = () => { const old = copy(), d = g.dates[+c.dataset.d], i = c.dataset.d; d.done = c.checked; if (d.k === 'apply') g.stage = c.checked ? (['look', 'write'].includes(g.stage) ? 'sent' : g.stage) : 'write'; if (d.k === 'report' && c.checked && g.dates.every((x) => x.done)) g.stage = 'closed'; if (d.k === 'report' && !c.checked) g.stage = 'won'; redraw(); detail(); $('g-b').querySelector(`[data-d="${i}"]`).focus(); ui.toast(g.stage === 'closed' ? `${g.name} is closed. Every report is in.` : `${d.t}: ${c.checked ? 'done' : 'not done'}`, { action: 'Undo', onAction() { back(old); if ($('grant').open) detail(); } }); });
+}
+const openGrant = (id, by) => { openId = id; detail(); ui.open('grant', by); };
+function move(id, to) {
+  const g = byId(id); if (g.stage === to) return; if (to === 'won') { wonId = id; $('won-p').textContent = `${g.name}, ${g.funder}`; $('won-a').value = g.amount.toLocaleString('en-AU'); $('won-e').hidden = true; $('won-r').removeAttribute('aria-invalid'); ['won-m', 'won-r'].forEach((x) => $(x).closest('[data-ui-date]').uiSet('')); setTimeout(() => ui.open('won')); return; }
+  const old = copy(); g.stage = to; const n = { look: 0, write: 0, sent: 1 }[to]; if (n !== undefined) g.dates.forEach((d, i) => d.done = i < n); if (to === 'closed') g.dates.forEach((d) => d.done = true); redraw(); ui.toast(`${g.name}: ${STAGE[to].toLowerCase()}`, { action: 'Undo', onAction() { back(old); if ($('grant').open) detail(); } });
+}
+$('won-r').closest('[data-ui-date]').addEventListener('ui:change', () => { $('won-e').hidden = true; $('won-r').removeAttribute('aria-invalid'); });
+$('won-a').onchange = () => { const n = +$('won-a').value.replace(/[^\d.]/g, ''); if (n) ui.write($('won-a'), Math.round(n).toLocaleString('en-AU')); };
+$('won-f').onsubmit = (e) => { e.preventDefault(); const f = $('won-r').closest('[data-ui-date]').uiValue, m = $('won-m').closest('[data-ui-date]').uiValue; if (!f) { $('won-e').hidden = false; $('won-r').setAttribute('aria-invalid', 'true'); $('won-r').focus(); return; } const old = copy(), g = byId(wonId); g.stage = 'won'; g.amount = +$('won-a').value.replace(/[^\d.]/g, '') || g.amount; g.dates = [...g.dates.slice(0, 2).map((d) => ({ ...d, done: true })), ...(m ? [{ k: 'report', t: 'Halfway report', d: m, done: false }] : []), { k: 'report', t: 'Final report', d: f, done: false }]; ui.close('won'); redraw(); ui.toast(`${g.name} is running. The report dates are in the list.`, { kind: 'good', action: 'Undo', onAction() { back(old); } }); };
+
+/* this option */
+let view = 'weeks', kind = 'all', off = 0; const narrow = matchMedia('(max-width: 860px)'), DAY = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], monday = D.addDays(TODAY, -((TODAY.getDay() + 6) % 7));
+const events = () => grants.flatMap((g) => g.dates.filter((d) => !d.done && !['closed', 'lost'].includes(g.stage)).flatMap((d) => { const e = { g, d, k: d.k, t: d.k === 'answer' ? 'Answer' : d.t, iso: d.d, late: late(d) }, draft = D.addDays(dt(d.d), -10), own = D.iso(D.addDays(draft, -Math.max(0, (draft.getDay() + 6) % 7 - 4))); return d.k !== 'answer' && days(own) >= 0 && (kind === 'all') && view === 'weeks' ? [e, { g, d, k: 'draft', t: `Draft ready: ${d.k === 'apply' ? 'application' : 'report'}`, iso: own }] : [e]; })).filter((e) => kind === 'all' || e.k === kind).sort((a, b) => a.iso.localeCompare(b.iso));
+const ev = (e) => `<button class="ev ev--${e.k}${e.late ? ' is-late' : ''}" data-g="${e.g.id}" aria-label="${short(e.iso)}, ${e.t}, ${esc(e.g.name)}, ${esc(e.g.funder)}${e.late ? ', ' + away(e.iso) : ''}"><b>${e.t}</b>${esc(narrow.matches || view === 'year' ? e.g.name : e.g.funder)}</button>`;
+function redraw() {
+  const all = events(), up = grants.flatMap((g) => g.dates.filter((d) => !d.done && d.k !== 'answer' && !['closed', 'lost'].includes(g.stage)).map((d) => ({ g, d }))).sort((a, b) => a.d.d.localeCompare(b.d.d))[0];
+  $('h').textContent = !up ? 'No dates yet' : late(up.d) ? `${up.d.t} to ${up.g.funder} is ${away(up.d.d)}` : `${up.d.k === 'apply' ? 'Apply to' : up.d.t + ' to'} ${up.g.funder} ${away(up.d.d)}`; $('nav').hidden = view === 'year';
+  if (view === 'year') { $('cal').innerHTML = `<div class="yr">${Array.from({ length: 12 }, (_, i) => { const m = D.addMonths(new Date(2027, 0, 1), i), l = all.filter((e) => dt(e.iso).getMonth() === m.getMonth() && dt(e.iso).getFullYear() === 2027 || (i === 0 && e.late)); return narrow.matches && !l.length ? '' : `<section><h2 class="h2">${D.MONTHS[m.getMonth()]}</h2>${l.length ? `<ul>${l.map((e) => `<li>${ev({ ...e, t: `${short(e.iso)}, ${e.t.toLowerCase()}` })}</li>`).join('')}</ul>` : '<p class="quiet">Nothing due</p>'}</section>`; }).join('')}</div>`; return; }
+  const from = D.addDays(monday, off * 28 - (all.some((e) => e.late) && off === 0 ? 14 : 0)), list = Array.from({ length: 42 }, (_, i) => D.addDays(from, i));
+  if (narrow.matches) { const a = D.iso(from), z = D.iso(list[41]), l = all.filter((e) => e.iso >= a && e.iso <= z), weeks = Array.from({ length: 6 }, (_, w) => [list[w * 7], list[w * 7 + 6], l.filter((e) => e.iso >= D.iso(list[w * 7]) && e.iso <= D.iso(list[w * 7 + 6]))]).filter((w) => w[2].length); $('cal').innerHTML = weeks.length ? `<div class="agenda">${weeks.map(([s, e, x]) => `<section><h2 class="h2">${short(D.iso(s))} to ${short(D.iso(e))}</h2><ul>${x.map((v) => `<li><span class="d">${short(v.iso)}</span>${ev(v)}</li>`).join('')}</ul></section>`).join('')}</div>` : '<p class="p">Nothing due in these 6 weeks.</p>'; return; }
+  $('cal').innerHTML = `<div class="g6">${DAY.map((d) => `<div class="dh">${d}</div>`).join('')}${list.map((d, i) => { const iso = D.iso(d), t = iso === D.iso(TODAY), l = all.filter((e) => e.iso === iso); return `<div class="day${t ? ' is-today' : ''}${i % 7 > 4 ? ' is-we' : ''}"><span class="n"><b>${d.getDate()}</b>${i === 0 || d.getDate() === 1 || t ? ' ' + M[d.getMonth()] : ''}</span>${l.map(ev).join('')}</div>`; }).join('')}</div>`;
+}
+$('view').addEventListener('ui:change', (e) => { view = e.detail.value; redraw(); }); $('kind').addEventListener('ui:change', (e) => { kind = e.detail.value; redraw(); });
+$('prev').onclick = () => { off--; redraw(); }; $('next').onclick = () => { off++; redraw(); }; $('now').onclick = () => { off = 0; redraw(); };
+$('cal').onclick = (e) => { const b = e.target.closest('[data-g]'); if (b) openGrant(b.dataset.g, b); }; narrow.onchange = () => redraw();
+const press = (seg, v) => [...$(seg).children].forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === v)));
+function start(s) { grants = s === 'empty' ? [] : DATA(); view = s === 'year' ? 'year' : 'weeks'; kind = s === 'reports-only' ? 'report' : 'all'; off = 0; if (s === 'report-late') byId('sr').dates[2].d = '2026-12-18'; press('view', view); press('kind', kind); redraw(); }
+document.addEventListener('ui:state', () => { if (document.readyState === 'complete') start(ui.state); }); start(ui.state);
+</script>
+</body>
+</html>

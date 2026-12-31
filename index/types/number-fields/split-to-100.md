@@ -89,3 +89,4 @@ The money moves under the name; box and cross stay on the right at 44 px. Total 
 - [Repeating rows and line items](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items.md): Let someone add several lines to a quote, invoice, order or bill, with correct totals.
 - [Guest and passenger picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/guest-picker.md): One field reads "2 adults, 1 child"; press it for a plus and minus per kind.
 - Alternative to [Share out a budget](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-consultations/share-out-a-budget.md) in Public consultations and planning notices: Choose projects until the money is used. What is left is always in view.
+- Alternative to [Triangle mix pad](https://mj1618.github.io/handfeel-ux-atlas/index/types/sliders-and-pads/triangle-mix-pad.md) in Sliders and pads that show the effect: Drag a point between three corners to share 100% among them.

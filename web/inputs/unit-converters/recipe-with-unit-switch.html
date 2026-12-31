@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recipe with a unit switch</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 1120px; margin: 0 auto; padding: 40px 32px; }
+  .cap { margin: 0 0 16px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  @media (max-width: 640px) { .stage { padding: 24px 16px; } }
+
+  .stage { max-width: 680px; }
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; margin-bottom: 16px; } .top h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; }
+  .top .ui-segment > button { height: 40px; padding: 0 20px; font-size: var(--fs-14); }
+  .list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .list li { display: grid; grid-template-columns: 148px minmax(0, 1fr); gap: 16px; align-items: center; min-height: 52px; border-bottom: 1px solid var(--line); font-size: var(--fs-16); }
+  .amt { display: flex; align-items: center; justify-self: stretch; min-height: 40px; padding: 4px 12px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; text-align: left; }
+  button.amt { cursor: pointer; text-decoration: underline; text-decoration-style: dotted; text-decoration-color: var(--line-field); text-underline-offset: 5px; } button.amt:hover { background: var(--wash-2); } .amt[aria-pressed="true"] { background: var(--wash-accent); }
+  .steps { margin: 28px 0 0; padding-left: 24px; font-size: var(--fs-16); line-height: 26px; } .steps li + li { margin-top: 8px; } .steps b { font-variant-numeric: tabular-nums; }
+  .hint { margin: 12px 0 0; }
+  @media (max-width: 640px) { .list li { grid-template-columns: 116px minmax(0, 1fr); gap: 8px; } .amt { min-height: 44px; } .top .ui-segment { width: 100%; } .top .ui-segment > button { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <div class="top"><h1>Banana bread</h1><span class="ui-segment" role="group" aria-label="Units" id="sw"><button type="button" data-value="g" aria-pressed="true">Grams</button><button type="button" data-value="c" aria-pressed="false">Cups</button></span></div>
+  <ul class="list" id="list" aria-label="Ingredients"></ul>
+  <p class="hint ui-small ui-muted" id="hint"></p>
+  <ol class="steps" id="steps"></ol>
+</main>
+<script>
+  /** Cook's fractions: 1.52 is 1 ½, .34 is ⅓. Finer than an eighth nobody can measure. */
+  const PARTS = [[0, ''], [1 / 8, '⅛'], [1 / 4, '¼'], [1 / 3, '⅓'], [3 / 8, '⅜'], [1 / 2, '½'], [5 / 8, '⅝'], [2 / 3, '⅔'], [3 / 4, '¾'], [7 / 8, '⅞'], [1, '']];
+  const cook = (x) => { let w = Math.floor(x + 1e-9); const p = PARTS.reduce((a, b) => (Math.abs(b[0] - (x - w)) < Math.abs(a[0] - (x - w)) ? b : a)); if (p[0] === 1) w++; return [w || '', p[1]].filter(Boolean).join(' ') || '0'; };
+
+  /* The author wrote cups. Grams for one US cup come with the ingredient; what has none is counted or measured in spoons in both. */
+  const LINES = [{ cups: 2, g: 120, name: 'plain flour' }, { fixed: '1 tsp', name: 'baking soda' }, { fixed: '½ tsp', name: 'salt' }, { cups: .5, g: 226, name: 'butter, soft' }, { cups: .75, g: 213, name: 'brown sugar, pressed down' }, { fixed: '2', name: 'eggs' }, { cups: .25, g: 227, name: 'yoghurt' }, { fixed: '3', name: 'ripe bananas' }, { cups: .5, g: 113, name: 'walnuts, chopped' }];
+  const el = (x) => document.getElementById(x), S = ui.state;
+  let unit = S === 'cups' ? 'c' : 'g'; const other = new Set(S === 'one-line-changed' ? [3] : []);
+  const text = (l, u) => (u === 'c' ? `${cook(l.cups)} ${l.cups > 1 ? 'cups' : 'cup'}` : `${Math.round(l.cups * l.g / 5) * 5} g`), now = (i) => (other.has(i) ? (unit === 'g' ? 'c' : 'g') : unit);
+  el('list').innerHTML = LINES.map((l, i) => `<li>${l.fixed ? `<span class="amt">${l.fixed}</span>` : `<button class="amt" type="button" data-i="${i}"></button>`}<span>${l.name}</span></li>`).join('');
+  el('steps').innerHTML = '<li>Heat the oven to <b data-t></b>. Grease a loaf tin.</li><li>Beat butter and sugar, then add eggs, yoghurt and mashed bananas.</li><li>Fold in flour, baking soda, salt and walnuts. Bake for 60 minutes.</li>';
+  function draw() {
+    el('list').querySelectorAll('button').forEach((b) => { const i = +b.dataset.i, l = LINES[i], u = now(i); b.textContent = text(l, u); b.setAttribute('aria-pressed', String(other.has(i))); b.setAttribute('aria-label', `${text(l, u)} ${l.name}. Show ${u === 'g' ? 'cups' : 'grams'}`); });
+    el('steps').querySelector('[data-t]').textContent = unit === 'g' ? '180 °C' : '350 °F';
+    el('hint').textContent = 'Press one amount to change only that line.';
+    el('sw').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === unit)));
+  }
+  el('sw').addEventListener('ui:change', (e) => { unit = e.detail.value; other.clear(); draw(); ui.say(unit === 'g' ? 'Amounts in grams, oven in Celsius' : 'Amounts in cups, oven in Fahrenheit'); });
+  el('list').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i; other.has(i) ? other.delete(i) : other.add(i); draw(); ui.say(`${b.textContent} ${LINES[i].name}`); });
+  draw();
+</script>
+</body>
+</html>

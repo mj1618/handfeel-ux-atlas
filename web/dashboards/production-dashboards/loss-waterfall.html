@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loss waterfall</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.page { max-width: 1080px; margin-inline: auto; padding: 32px; display: grid; gap: 24px; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: 12px 24px; } .top h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); } .top p { margin: 2px 0 0; }
+.fall { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0; height: 470px; }
+.col { position: relative; display: grid; grid-template-rows: minmax(0, 1fr) 74px; padding: 0 5px; border: 0; background: none; color: inherit; font: inherit; text-align: center; min-width: 0; }
+button.col { cursor: pointer; border-radius: var(--r-md); } button.col:hover { background: var(--wash-1); }
+.pit { position: relative; border-bottom: 1px solid var(--line-field); margin-inline: -5px; }
+.bar { position: absolute; left: 8%; right: 8%; bottom: calc(var(--a) * 1%); height: calc(var(--l) * 1%); min-height: 3px; border-radius: 2px; background: var(--bad); }
+.total .bar { background: color-mix(in oklab, var(--text) 40%, var(--surface)); } .good .bar { background: var(--good); } .sub .bar { background: color-mix(in oklab, var(--bad) 62%, var(--surface)); }
+.link { position: absolute; left: 92%; width: 16%; bottom: calc(var(--e) * 1%); border-top: 1px solid var(--line-field); }
+.val { position: absolute; left: 0; right: 0; bottom: calc((var(--a) + var(--l)) * 1% + 4px); font-size: var(--fs-20); line-height: 26px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lab { padding-top: 8px; font-size: var(--fs-14); line-height: 18px; overflow-wrap: anywhere; } .lab b { display: block; font-weight: var(--fw-strong); } .lab span { display: block; color: var(--text-muted); font-size: var(--fs-13); } .lab .ui-icon { display: inline-block; vertical-align: -3px; color: var(--text-muted); }
+.many .val { font-size: var(--fs-16); } .many .lab { font-size: var(--fs-13); line-height: 16px; } .foot { margin: 0; }
+@media (max-width: 719px) {
+  .page { padding: 20px 16px 32px; gap: 16px; } .fall { grid-auto-flow: row; height: auto; } .col { grid-template: auto 22px / minmax(0, 1fr) auto; padding: 8px 0; text-align: left; border-radius: 0; width: 100%; min-height: 60px; }
+  .lab { grid-row: 1; grid-column: 1; padding: 0; } .many .lab { font-size: var(--fs-14); line-height: 20px; } .pit { display: contents; } .val { position: static; grid-row: 1; grid-column: 2; font-size: var(--fs-16) !important; line-height: 20px; }
+  .bar { left: calc(var(--a) * 1%); right: auto; width: calc(var(--l) * 1%); bottom: 10px; height: 16px; min-width: 3px; } .link { display: none; } .sub .lab { padding-left: 16px; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="top"><div><h1 id="h"></h1><p class="ui-muted" id="sub"></p></div>
+    <span class="ui-segment" role="group" aria-label="Count in" id="unit"><button aria-pressed="true" data-value="min">Minutes</button><button aria-pressed="false" data-value="box">Boxes</button></span></header>
+  <div class="fall" id="fall"></div>
+  <p class="ui-muted foot" id="foot"></p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const BASE = { plan: 450, groups: [
+  { id: 'stops', name: 'Stops', r: { 'Changeover': 38, 'Paper jams': 27, 'Waiting for board': 16, 'Glue nozzle blocked': 9 } },
+  { id: 'slow', name: 'Running slow', r: { 'Short stops': 31, 'Below full speed': 23 } },
+  { id: 'faulty', name: 'Faulty boxes', r: { 'Crushed corners': 9.3, 'Wrong print': 6 } } ] };
+const GOOD = { plan: 450, groups: [ { id: 'stops', name: 'Stops', r: { 'Changeover': 24 } }, { id: 'slow', name: 'Running slow', r: { 'Below full speed': 19 } }, { id: 'faulty', name: 'Faulty boxes', r: { 'Crushed corners': 4 } } ] };
+let d, open = new Set(), unit = 'min';
+const sum = o => Object.values(o).reduce((a, b) => a + b, 0);
+const v = m => unit === 'min' ? Math.round(m).toLocaleString('en-AU') : Math.round(m * 40).toLocaleString('en-AU');
+function draw(focus) {
+  const lost = d.groups.reduce((a, g) => a + sum(g.r), 0), good = d.plan - lost, big = d.groups.slice().sort((a, b) => sum(b.r) - sum(a.r))[0];
+  $('h').textContent = unit === 'min' ? `${v(good)} of ${d.plan} minutes made good boxes` : `${v(lost)} boxes were never made`;
+  $('sub').textContent = `Line 2, early shift, Monday 28 December. OEE ${Math.round(good / d.plan * 100)}%, target 72%.`;
+  let left = d.plan, h = ''; const p = m => m / d.plan * 92; // leave room above for the figure
+  const bar = (a, l, e) => `style="--a:${p(a).toFixed(2)};--l:${p(l).toFixed(2)};--e:${p(e).toFixed(2)}"`;
+  h += `<div class="col total" ${bar(0, d.plan, d.plan)}><span class="pit"><span class="val">${v(d.plan)}</span><i class="bar"></i><i class="link"></i></span><span class="lab"><b>Planned</b><span>${unit === 'min' ? 'break taken off' : 'at 40 a minute'}</span></span></div>`;
+  d.groups.forEach(g => {
+    const list = open.has(g.id) ? Object.entries(g.r) : [[g.name, sum(g.r)]];
+    list.forEach(([n, m], i) => { left -= m; h += `<button class="col ${open.has(g.id) ? 'sub' : ''}" data-g="${g.id}" data-i="${i}" aria-expanded="${open.has(g.id)}" aria-label="${n}, ${v(m)} ${unit === 'min' ? 'minutes' : 'boxes'} lost. ${open.has(g.id) ? 'Fold ' + g.name : 'Show the reasons'}" ${bar(left, m, left)}><span class="pit"><span class="val">−${v(m)}</span><i class="bar"></i><i class="link"></i></span><span class="lab"><b>${n}${open.has(g.id) ? '' : ' ' + ui.icon('chevron-down', 'sm')}</b></span></button>`; });
+  });
+  h += `<div class="col good" ${bar(0, good, 0)}><span class="pit"><span class="val">${v(good)}</span><i class="bar"></i></span><span class="lab"><b>Good boxes</b><span>${Math.round(good / d.plan * 100)}% of the plan</span></span></div>`;
+  $('fall').innerHTML = h; $('fall').classList.toggle('many', $('fall').children.length > 6);
+  const top = Object.entries(big.r).sort((a, b) => b[1] - a[1])[0];
+  $('foot').textContent = open.size ? 'Press a reason to fold its group again.' : `Press a step to see its reasons.`;
+  if (focus) $('fall').querySelector(`[data-g="${focus}"]`).focus();
+}
+$('fall').addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (!b) return; const g = b.dataset.g; open.has(g) ? open.delete(g) : open.add(g); draw(g); });
+$('unit').addEventListener('ui:change', e => { unit = e.detail.value; draw(); });
+function set() { const s = ui.state; d = s === 'small-losses' ? GOOD : BASE; unit = s === 'in-boxes' ? 'box' : 'min'; $('unit').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === unit)); open = new Set(s === 'every-reason' ? ['stops', 'slow', 'faulty'] : s === 'stops-open' ? ['stops'] : []); draw(); }
+set(); document.addEventListener('ui:state', set);
+</script>
+</body>
+</html>

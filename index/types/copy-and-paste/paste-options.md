@@ -72,8 +72,10 @@ The button stays at the end of the pasted text and is at least 36 px high. The p
 
 - phone: The same button; the choices come as a small sheet when there is little room.
 - tablet: The same, with the button large enough for a finger.
+- Equivalent to [Copy edits and tick what to paste](https://mj1618.github.io/handfeel-ux-atlas/index/types/presets-and-copied-settings/copy-and-paste-edits.md) in Presets and copied settings: Copy the edits of one photo, tick which should travel, and paste them on all the others at once.
 
 ## Also consider
 
 - [Paste without formatting](https://mj1618.github.io/handfeel-ux-atlas/index/types/copy-and-paste/paste-without-formatting.md): Paste keeps the odd fonts and colours; Paste without formatting leaves them out.
 - [Paste as (paste special)](https://mj1618.github.io/handfeel-ux-atlas/index/types/copy-and-paste/paste-as.md): Choose the form before pasting: table, list, plain text, picture, Markdown or JSON, with a preview.
+- Alternative to [Format painter](https://mj1618.github.io/handfeel-ux-atlas/index/types/presets-and-copied-settings/format-painter.md) in Presets and copied settings: Copy the look of some words, then press other words to give them the same look. The text stays.

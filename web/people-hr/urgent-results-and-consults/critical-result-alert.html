@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Critical result alert</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+[hidden] { display: none !important; }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 960px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); display: grid; gap: var(--sp-6); }
+.wrap > *, .stack > * { min-width: 0; }
+.stack { display: grid; gap: var(--sp-4); align-content: start; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-16); gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+.val { font-size: 40px; line-height: 46px; font-weight: var(--fw-strong); letter-spacing: -.02em; margin: 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.val small { font-size: var(--fs-16); font-weight: var(--fw-regular); letter-spacing: 0; color: var(--text-muted); }
+.bad { color: var(--bad); } .t { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.foot { padding: 0 var(--sp-4) var(--sp-6); text-align: center; color: var(--text-muted); font-size: var(--fs-13); margin: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-3); }
+@media (max-width: 640px) { .acts .ui-btn { flex: 1 1 100%; } }
+/* ---- this option ---- */
+.wrap { max-width: 600px; }
+.who { border-block: 1px solid var(--line); padding: var(--sp-4) 0; }
+.val { font-size: 56px; line-height: 62px; }
+.go { display: grid; gap: var(--sp-3); } .go .ui-btn { white-space: normal; height: auto; min-height: 52px; font-size: var(--fs-16); }
+.ways { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.head { display: flex; gap: var(--sp-2); align-items: center; font-weight: var(--fw-strong); margin: 0; } .head .ui-icon { flex: none; }
+@media (max-width: 640px) { .ways .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="stack"><p class="head bad" id="hd"></p><div><h1 class="val" id="v" tabindex="-1">Potassium 6.8</h1><p class="p">mmol/L, much too high. It was 4.9 yesterday.</p></div></div>
+  <div class="who"><p class="h2">Marion Achterberg, 71</p><p class="p ui-muted">Ward 4 East, bed 12. Born 4 March 1955</p></div>
+  <div id="off" class="ui-alert ui-alert--bad" hidden><i data-ui-icon="offline"></i><div class="ui-alert__body"><p class="ui-alert__title">No connection. The lab does not know yet</p><p>Call the lab on 4410 and say that you have the result.</p></div></div>
+  <section class="go" id="ask"><button class="ui-btn ui-btn--primary ui-btn--xl" id="take">I have seen 6.8 and take it on</button><button class="ui-btn ui-btn--xl" id="pass" data-ui-dialog="to">I cannot, pass it on</button><p class="p ui-muted" id="next"></p></section>
+  <section class="stack" id="ok" hidden><div class="ui-alert" id="oka"><i data-ui-icon="check-circle"></i><div class="ui-alert__body"><p class="ui-alert__title" id="okt" tabindex="-1"></p><p id="okp"></p></div><button class="ui-btn ui-btn--sm" id="back">Take back</button></div>
+    <div id="dow"><p class="ui-label" id="dl">What are you doing? <span class="ui-label__hint">Optional, goes into the record</span></p><div class="ways" role="group" aria-labelledby="dl" id="do" style="margin-top:8px"></div><p class="quiet" id="did" role="status" style="margin-top:8px"></p></div></section>
+</main>
+<p class="foot">Example data, not medical advice.</p>
+<dialog class="ui-dialog ui-dialog--sheet" id="to" aria-labelledby="tot"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="tot">Pass it on to</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body stack"><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Pass it on to" id="ppl"></div><p class="p ui-muted">You stay responsible until they take it on.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="send">Pass on</button></div></dialog>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, S = ui.state;
+const START = 14 * 60 + 41; /* the demo opens at 2:41 pm and runs in real time */
+let later = 0; /* minutes a state is further on */
+const nowMin = () => START + later + Math.floor(performance.now() / 60000), at = (m = nowMin()) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m >= 720 ? 'pm' : 'am'}`;
+const PT = { name: 'Marion Achterberg', age: 71, born: '4 March 1955', place: 'Ward 4 East, bed 12' };
+const PEOPLE = {
+  haddad: { n: 'Dr Samir Haddad', i: 'SH', c: 1, r: 'Ward doctor, 4 East', x: '4412' }, lindqvist: { n: 'Dr Elin Lindqvist', i: 'EL', c: 2, r: 'On call, general medicine', x: '4500' }, oduya: { n: 'Dr Grace Oduya', i: 'GO', c: 4, r: 'Senior doctor in charge', x: '4501' },
+  moreau: { n: 'Dr Ines Moreau', i: 'IM', c: 5, r: 'Kidney, on call until 8:00 pm', x: '4620' }, nakamura: { n: 'Dr Paul Nakamura', i: 'PN', c: 3, r: 'Kidney, second on call', x: '4621' },
+};
+const face = (p) => `<span class="ui-avatar ui-avatar--${p.c}">${p.i}</span>`;
+
+/* ---- this option ---- */
+later = { 'next-person-alerted': 14, 'someone-else-has-it': 9 }[S] || 0; let view = 'ask', whom = 'lindqvist', since = 0;
+$('ppl').innerHTML = ['lindqvist', 'oduya'].map((k, i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="${k}"${i ? '' : ' checked'}><span class="ui-choice__text"><span>${PEOPLE[k].n}</span><span class="ui-small ui-muted">${PEOPLE[k].r}, reached now</span></span></label>`).join('');
+$('do').innerHTML = ['Going to see her', 'Treatment ordered', 'Repeating the test'].map((w) => `<button class="ui-btn ui-btn--toggle" aria-pressed="false">${w}</button>`).join('');
+function draw() {
+  const late = S === 'next-person-alerted', other = view === 'other', off = S === 'no-connection' && view === 'ask';
+  $('hd').innerHTML = `${ui.icon('alert')}<span>Critical result, lab, 2:38 pm</span>`; $('hd').classList.toggle('bad', view === 'ask' || view === 'passed');
+  $('ask').hidden = view !== 'ask'; $('ok').hidden = view === 'ask'; $('dow').hidden = view !== 'mine'; $('back').hidden = other; $('off').hidden = !off;
+  $('oka').className = `ui-alert ${view === 'passed' ? 'ui-alert--warn' : 'ui-alert--good'}`;
+  $('next').textContent = late ? 'Dr Lindqvist was alerted at 2:53 pm, because nobody had answered. The first to take it on has it.' : 'Dr Lindqvist is alerted at 2:53 pm if nobody takes it on.';
+  if (view === 'mine') { $('okt').textContent = `You took it on at ${since}`; $('okp').textContent = 'The lab knows, and nobody else is alerted.'; $('back').textContent = 'Take back'; }
+  if (view === 'passed') { $('okt').textContent = `Asked ${PEOPLE[whom].n} at ${since}`; $('okp').textContent = 'Not answered yet. You are responsible until then.'; $('back').textContent = 'I take it on'; }
+  if (other) { $('okt').textContent = 'Dr Lindqvist took it on at 2:49 pm'; $('okp').textContent = 'She is going to see her. You have nothing to do.'; }
+}
+$('take').addEventListener('click', () => { if (S === 'no-connection') { ui.toast('Still no connection. Call the lab on 4410.', { kind: 'bad' }); return; } view = 'mine'; since = at(); draw(); ui.settle($('ok')); $('okt').focus(); });
+$('send').addEventListener('click', () => { whom = document.querySelector('[name=w]:checked').value; view = 'passed'; since = at(); ui.close('to'); draw(); ui.settle($('ok')); setTimeout(() => $('okt').focus(), 60); });
+$('back').addEventListener('click', () => { if (view === 'passed') { view = 'mine'; since = at(); draw(); $('okt').focus(); return; } view = 'ask'; $('did').textContent = ''; for (const b of $('do').children) b.setAttribute('aria-pressed', 'false'); draw(); ui.settle($('ask')); $('take').focus(); ui.say('Taken back. The alert is open again.'); });
+$('do').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const on = b.getAttribute('aria-pressed') !== 'true'; for (const x of $('do').children) x.setAttribute('aria-pressed', x === b && on); $('did').textContent = on ? `Written into the record at ${at()}: ${b.textContent.toLowerCase()}` : 'Taken out of the record'; });
+if (S === 'taken-on') { view = 'mine'; since = at(); } if (S === 'passed-on') { view = 'passed'; since = at(); } if (S === 'someone-else-has-it') view = 'other';
+draw();
+</script>
+</body>
+</html>

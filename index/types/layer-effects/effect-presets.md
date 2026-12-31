@@ -72,4 +72,5 @@ The picture stays pinned at the top while the settings scroll under it, so every
 
 - [Effects list in the side panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/layer-effects/effects-list-panel.md): Add a shadow, glow or outline as a row; hide, change or remove each one.
 - [Filters and adjustments](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/filters-adjustments.md) in Image editors: Press a ready-made look, or move sliders for brightness, contrast, colour and warmth.
+- Alternative to [Preset browser with folders](https://mj1618.github.io/handfeel-ux-atlas/index/types/presets-and-copied-settings/preset-browser.md) in Presets and copied settings: Looks sorted in folders. Point at one to see it on your picture, press to keep it, then set how strong.
 - Alternative to [Layer effects dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/layer-effects/layer-effects-dialog.md): One window with a tick for each effect and its settings; OK keeps it, Cancel drops it.

@@ -77,3 +77,4 @@ The bar goes under the subject name. In a subject: chart, tests, topics below ea
 - [Report card with comments](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-reports/report-card.md): One table for the term: mark, change, effort and a comment for each subject.
 - [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md): See how a number changes over time, and read any point exactly.
 - [Gradebook table](https://mj1618.github.io/handfeel-ux-atlas/index/types/education-screen/gradebook-table.md) in Education screens: Students down the side, assignments across the top. Type a mark, press Enter, go down.
+- Alternative to [Reading aloud recorder](https://mj1618.github.io/handfeel-ux-atlas/index/types/vocabulary-and-pronunciation/reading-aloud-recorder.md) in Vocabulary and pronunciation practice: Read a text aloud; get words a minute and every slip marked in the text.

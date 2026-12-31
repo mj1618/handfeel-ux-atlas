@@ -84,3 +84,4 @@ The versions two in a row, wide ones over the whole width. In one size the pictu
 - [Batch edit photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/batch-edit.md): Set shape, background and light once for all photos, and check only the doubtful ones.
 - [Export in many sizes and formats](https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets.md): Get one design, picture or film out in every size and format you need.
 - Alternative to [Photo collage](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/photo-collage.md): Several photos in one frame: pick a layout, drag the borders, drag one photo onto another.
+- Alternative to [Auto reframe that follows a person](https://mj1618.github.io/handfeel-ux-atlas/index/types/clip-speed-and-transitions/follow-the-subject.md) in Clip speed and transitions: A wide film becomes upright: the frame follows the chosen person, and marks where it is unsure.

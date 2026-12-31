@@ -84,3 +84,4 @@ One card per row. The heading comes first, so the answer needs no scrolling.
 - [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md): Show a few key numbers and whether they are good.
 - Alternative to [Queues of background jobs](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/queue-of-jobs.md): How many jobs wait in each queue and for how long. Failed ones below, to look into and run again.
 - Alternative to [Virtual machines with start and stop](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/list-of-virtual-machines.md): A table of machines, each with Start or Stop. Above it, what they take from the host together.
+- Alternative to [Machine status board](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-status/machine-status-board.md) in Equipment and machine status: A tile per machine: colour, state and how long. Stopped ones stand first.

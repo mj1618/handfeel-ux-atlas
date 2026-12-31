@@ -82,6 +82,6 @@ It notices that you are running, asks once, and counts from when you really bega
 
 ## Often used with it
 
-[Habit and fitness trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.md), [Workout plans and challenges](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [Year in review](https://mj1618.github.io/handfeel-ux-atlas/index/types/year-in-review.md), [Social posts and likes](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-posts.md)
+[Habit and fitness trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.md), [Workout plans and challenges](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [Year in review](https://mj1618.github.io/handfeel-ux-atlas/index/types/year-in-review.md), [Social posts and likes](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-posts.md), [Timers and stopwatches](https://mj1618.github.io/handfeel-ux-atlas/index/types/timers-and-stopwatches.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=workout-tracking. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-tracking.json

@@ -79,3 +79,4 @@ The boxes stand under each other, price first. In a store app the button asks th
 - [Reactivate a subscription](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscription-changes/reactivate-subscription.md): Shows what is still there from last time, then what it costs to start again.
 - [Redeem a code](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscription-changes/redeem-code.md): Enter a code or open its link, see what changes on your bill, then use it.
 - [Locked features](https://mj1618.github.io/handfeel-ux-atlas/index/types/locked-features.md): Show what cannot be used right now, why, and what opens it.
+- Alternative to [Lifetime plan](https://mj1618.github.io/handfeel-ux-atlas/index/types/paywalls/lifetime-offer.md) in Paywalls: Pay once stands beside monthly and yearly. Set the years to see which is cheapest.

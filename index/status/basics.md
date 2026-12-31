@@ -294,15 +294,15 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Layout grid `layout-grid` | component | 26 | built | `keyboard-focus` | 1 of 1 | Set of links or chips moved with arrow keys |
 | Grid of numbers `matrix-input` | component | 26 | reviewed | `editable-grids` | 1 of 3 | Type a small table of numbers |
 | Two-part reading field `two-part-reading` | component | 26 | built | `number-fields` | 1 of 3 | Two numbers read as one, such as 120 over 80 |
-| Fill slider `vertical-fill-slider` | component | 26 | mapped |  | 0 of 2 | A tall bar you fill up or down, for light or sound |
+| Fill slider `vertical-fill-slider` | component | 26 | built | `sliders-and-pads` | 1 of 2 | A tall bar you fill up or down, for light or sound |
 | Corner ribbon `corner-ribbon` | element | 24 | built | `price-displays` | 1 of 3 | A band across the corner of a card |
 | Large digit display `digit-display` | element | 24 | built | `numbers-as-text` | 1 of 3 | Figures in fixed cells that do not jump |
 | Divide points question `points-question` | component | 24 | built | `number-fields` | 1 of 2 | Spread a number of points over choices |
 | Share or fund picker `security-picker` | component | 24 | built | `stock-tickers` | 1 of 1 | Find a security by name or ticker |
 | Tally counter `tally-counter` | component | 24 | built | `number-fields` | 1 of 1 | Tap to count, with undo |
-| XY pad `xy-pad` | component | 23 | mapped |  | 0 of 4 | Drag one point to set two values |
+| XY pad `xy-pad` | component | 23 | built | `sliders-and-pads` | 3 of 4 | Drag one point to set two values |
 | Age rating label `age-rating` | element | 22 | built | `video-pages` | 1 of 3 | Says for what age content is meant |
-| Slider that draws its effect `curve-slider` | component | 22 | mapped |  | 0 of 2 | The track itself shows what the value does |
+| Slider that draws its effect `curve-slider` | component | 22 | built | `sliders-and-pads` | 2 of 2 | The track itself shows what the value does |
 | Candidate list while typing `ime-candidates` | component | 22 | reviewed | `flick-kana-keyboard` | 0 of 2 | Pick the right characters while typing by sound |
 | Keyboard and input language switcher `keyboard-input-source` | component | 22 | mapped |  | 0 of 4 | Shows which language you type in and changes it, with the keyboard drawn |
 | Laundry care symbols `laundry-care-symbols` | component | 22 | mapped |  | 0 of 6 | Wash, bleach, dry, iron and clean signs with plain meaning |

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full-screen interval timer</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; } button { touch-action: manipulation; } [hidden] { display: none !important; }
+  .round { display: inline-grid; place-items: center; width: 64px; height: 64px; padding: 0; border: 2px solid currentColor; border-radius: 50%; background: none; color: inherit; cursor: pointer; } .round svg { width: 28px; height: 28px; } .round--main { width: 88px; height: 88px; background: var(--text); color: var(--surface); border-color: var(--text); } .round--main svg { width: 38px; height: 38px; fill: currentColor; }
+  .round:hover { background: color-mix(in oklab, currentColor 12%, transparent); } .round--main:hover { background: color-mix(in oklab, var(--text) 86%, var(--surface)); } .round:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .ctl { display: flex; align-items: center; justify-content: center; gap: 24px; }
+  .run { --face: var(--surface); --ink: var(--text); box-sizing: border-box; min-height: 100dvh; padding: 16px clamp(16px, 3vw, 32px) 24px; display: grid; grid-template-rows: auto 1fr auto; background: var(--face); color: var(--ink); transition: background-color .15s; }
+  .run[data-k="work"] { --face: var(--primary); --ink: var(--on-primary); } .run[data-k="rest"] { --face: color-mix(in oklab, var(--good) 24%, var(--surface)); } .run[data-k="done"] { --face: var(--surface); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: clamp(18px, 2.4vw, 26px); font-weight: 600; } .bar div { display: flex; gap: 8px; } .bar .round { width: 48px; height: 48px; border-color: transparent; } .bar .round svg { width: 24px; height: 24px; }
+  .mid { display: grid; place-content: center; text-align: center; min-width: 0; } .word { font-size: clamp(36px, 7vw, 72px); font-weight: 600; line-height: 1.1; } .count { font-size: min(62vw, 50dvh); line-height: .95; font-weight: 700; letter-spacing: -.05em; font-variant-numeric: tabular-nums; } .count.is-long { font-size: min(36vw, 44dvh); }
+  .next { font-size: clamp(18px, 2.4vw, 26px); }
+  .foot { display: grid; gap: 14px; justify-items: center; } .run .round:focus-visible { outline-color: currentColor; } .run .round--main { background: var(--ink); color: var(--face); border-color: var(--ink); } .run .round--main:hover { background: color-mix(in oklab, var(--ink) 86%, var(--face)); }
+  .set { box-sizing: border-box; max-width: 480px; min-height: 100dvh; margin: 0 auto; padding: 24px 16px; display: grid; align-content: center; gap: 20px; } .set h1 { margin: 0; font-size: var(--fs-24); } .set .ui-segment { display: grid; grid-template-columns: repeat(3, 1fr); } .set .ui-segment button { height: 44px; padding: 0 4px; }
+  .srow { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 20px; font-weight: 600; } .srow .ui-stepper > .ui-input.ui-input { width: 84px; height: 52px; font-size: 24px; font-weight: 600; } .srow .ui-btn { --_h: 52px; }
+  .go { min-height: 64px; font-size: 20px; } .sum { margin: 0; text-align: center; font-size: var(--fs-16); }
+</style>
+</head>
+<body>
+<main class="set" id="set" hidden><h1>Interval timer</h1>
+  <span class="ui-segment" role="group" aria-label="Ready timers" id="ready"><button type="button" aria-pressed="false" data-value="20,10,8">Tabata</button><button type="button" aria-pressed="false" data-value="40,20,8">40 / 20</button><button type="button" aria-pressed="false" data-value="180,60,3">Boxing</button></span>
+  <div id="rows"></div><p class="sum" id="sum"></p><button class="ui-btn ui-btn--primary go" id="start" type="button">Start</button></main>
+<main class="run" id="run" hidden><div class="bar"><span id="round"></span><div><button class="round" id="snd" type="button" aria-label="Sound" aria-pressed="true"></button><button class="round" id="close" type="button" aria-label="End and change the times"><i data-ui-icon="x"></i></button></div></div>
+  <div class="mid"><div class="word" id="word"></div><div class="count" id="count" role="timer" aria-live="off"></div><div class="next" id="next-up"></div></div>
+  <div class="foot"><div class="ctl"><button class="round" id="back" type="button" aria-label="Back one interval"><i data-ui-icon="chevrons-left"></i></button><button class="round round--main" id="play" type="button"></button><button class="round" id="next" type="button" aria-label="Skip to the next interval"><i data-ui-icon="chevrons-right"></i></button></div></div></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], p2 = n => String(n).padStart(2, '0');
+/* 83460 ms is 1:23.4. Always cut, never rounded up. d is the number of decimals */
+const clock = (ms, d = 1) => { const u = 10 ** d, t = Math.max(0, Math.floor(ms / 1000 * u + 1e-6)), s = Math.floor(t / u), h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60; return (h ? h + ':' + p2(m) : m) + ':' + p2(s % 60) + (d ? '.' + String(t % u).padStart(d, '0') : ''); };
+/* The clock keeps the moment it started and does not count ticks, so a sleeping tab cannot slow it down */
+function watch(ms = 0) { let base = ms, from = 0; const w = { on: false, at: now => base + (w.on ? now - from : 0), get ms() { return w.at(Date.now()); }, go(now = Date.now()) { if (!w.on) { from = now; w.on = true; } }, halt(now = Date.now()) { base = w.at(now); w.on = false; }, set(v) { base = v; from = Date.now(); } }; return w; }
+const typing = e => e.target.closest('input, textarea, select, dialog, [contenteditable]'), onButton = e => e.target.closest('button, a, [role=slider], [role=switch]');
+function every(fn) { const f = () => { if (!hf.paused) fn(); requestAnimationFrame(f); }; f(); }
+/* Sound is made here, no file: three short beeps, then a long one at the change. Browsers allow it after the first press */
+const sound = { on: true, ctx: null, beep(f, s, at = 0) { if (!sound.on || !sound.ctx) return; const t = sound.ctx.currentTime + at, o = sound.ctx.createOscillator(), g = sound.ctx.createGain(); o.frequency.value = f; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.3, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + s); o.connect(g).connect(sound.ctx.destination); o.start(t); o.stop(t + s + .02); } };
+['pointerdown', 'keydown'].forEach(n => addEventListener(n, () => { try { sound.ctx ||= new AudioContext(); if (sound.ctx.state === 'suspended') sound.ctx.resume(); } catch { } }, true));
+/* steps: [{ k: 'ready' | 'work' | 'rest', name, s }]. One clock for the whole workout; the step follows from it */
+function session(steps, on = {}) {
+  const w = watch(); let last = -1, lastSec = -1;
+  const S = { steps, w, get total() { return S.steps.reduce((a, x) => a + x.s, 0) * 1000; }, start: i => S.steps.slice(0, i).reduce((a, x) => a + x.s, 0) * 1000,
+    get done() { return w.ms >= S.total; },
+    at() { const ms = Math.min(w.ms, S.total - 1); let a = 0, i = 0; while (i < S.steps.length - 1 && ms >= a + S.steps[i].s * 1000) a += S.steps[i++].s * 1000; const s = S.steps[i]; return { i, s, into: ms - a, left: a + s.s * 1000 - ms, sec: Math.max(1, Math.ceil((a + s.s * 1000 - ms) / 1000)), all: S.total - ms }; },
+    to(i) { i = Math.max(0, Math.min(S.steps.length - 1, i)); w.set(S.start(i)); last = -1; tick(); }, place(i, into) { w.set(S.start(i) + into * 1000); last = i; },
+    /* Back: to the start of this interval, or to the one before when it has only just begun */
+    back() { const a = S.at(); S.to(a.into > 2000 ? a.i : a.i - 1); }, next() { const a = S.at(); a.i < S.steps.length - 1 ? S.to(a.i + 1) : (w.set(S.total), tick()); },
+    toggle() { if (S.done) return; w.on ? w.halt() : w.go(); on.face && on.face(); }, reset(list) { S.steps = list || S.steps; w.halt(); w.set(0); last = lastSec = -1; ended = false; } };
+  let ended = false;
+  function tick() {
+    if (S.done) { if (!ended) { ended = true; w.halt(); [0, .3, .6].forEach(x => sound.beep(880, .25, x)); on.end && on.end(); on.face && on.face(); } return; }
+    ended = false; const a = S.at();
+    if (a.i !== last) { if (w.on && last >= 0) sound.beep(a.s.k === 'work' ? 1175 : 660, .5); const first = last < 0; last = a.i; lastSec = a.sec; on.change && on.change(a, first); }
+    else if (a.sec !== lastSec) { lastSec = a.sec; if (w.on && a.sec <= 3) sound.beep(880, .1); on.second && on.second(a); }
+    on.draw && on.draw(a);
+  }
+  S.tick = tick; setInterval(() => { if (document.hidden && w.on) tick(); }, 250);
+  addEventListener('keydown', e => { if (typing(e) || !S.keys()) return; if (e.key === ' ' && !onButton(e)) { e.preventDefault(); S.toggle(); } if (!e.target.closest('[role=slider], .ui-segment')) { if (e.key === 'ArrowRight') { e.preventDefault(); S.next(); } if (e.key === 'ArrowLeft') { e.preventDefault(); S.back(); } } });
+  S.keys = () => true; requestAnimationFrame(() => every(tick)); return S;
+}
+const say = (n, one) => n + ' ' + one + (n === 1 ? '' : 's');
+const inWords = s => { const m = Math.floor(s / 60), r = s % 60; return [m && m + ' min', r && r + ' s'].filter(Boolean).join(' ') || '0 s'; };
+const short = s => s < 60 ? String(s) : clock(s * 1000, 0);
+/* A number or a time with minus and plus. Times are typed as 90, 1:30 or 1m30 */
+function stepRow(root, o) {
+  const show = v => o.time ? clock(v * 1000, 0) : String(v), id = 'f-' + o.key;
+  root.insertAdjacentHTML('beforeend', `<div class="srow"><label for="${id}">${o.label}</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Less ${o.label.toLowerCase()}">${ui.icon('minus', 'sm')}</button><input class="ui-input" id="${id}" inputmode="${o.time ? 'text' : 'numeric'}" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="More ${o.label.toLowerCase()}">${ui.icon('plus', 'sm')}</button></div></div>`);
+  const input = $('#' + id), [less, more] = $$('button', input.parentNode); let v = o.value;
+  const lo = () => typeof o.min === 'function' ? o.min() : o.min;
+  const face = () => { input.value = show(v); less.disabled = v <= lo(); more.disabled = v >= o.max; };
+  const set = (n, quiet) => { v = Math.max(lo(), Math.min(o.max, n)); face(); if (!quiet) o.change(v); };
+  less.onclick = () => set(Math.ceil(v / o.step) * o.step - o.step); more.onclick = () => set(Math.floor(v / o.step) * o.step + o.step);
+  input.onkeydown = e => { if (e.key === 'ArrowUp') { e.preventDefault(); set(v + o.step); } if (e.key === 'ArrowDown') { e.preventDefault(); set(v - o.step); } };
+  input.onfocus = () => input.select();
+  input.onchange = () => { const m = input.value.trim().match(/^(?:(\d+)\s*(?::|m|min)\s*)?(\d*)\s*s?$/); m && (m[1] || m[2]) ? set((+m[1] || 0) * 60 + (+m[2] || 0)) : face(); };
+  face(); return { set, face, get v() { return v; } };
+}
+let set = { work: 40, rest: 20, rounds: 8 };
+/* no rest after the last round */
+const plan = () => { const l = [{ k: 'ready', name: 'Get ready', s: 10 }]; for (let r = 1; r <= set.rounds; r++) { l.push({ k: 'work', name: 'Work', s: set.work, r }); if (r < set.rounds && set.rest) l.push({ k: 'rest', name: 'Rest', s: set.rest, r }); } return l; };
+const num = s => { $('#count').textContent = short(s); $('#count').classList.toggle('is-long', s > 59); };
+const S = session(plan(), {
+  change(a, first) { $('#run').dataset.k = a.s.k; $('#word').textContent = a.s.name; num(a.sec); $('#round').textContent = `Round ${a.s.r || 1} of ${set.rounds}`; const n = S.steps[a.i + 1]; $('#next-up').textContent = n ? `Next: ${n.name.toLowerCase()} ${inWords(n.s)}` : 'Last one'; if (!first) ui.say(`${a.s.name}, ${inWords(a.s.s)}`); },
+  second(a) { num(a.sec); }, face() { playFace(); },
+  end() { $('#run').dataset.k = 'done'; $('#word').textContent = 'Done'; num(Math.round(S.total / 1000)); $('#round').textContent = say(set.rounds, 'round'); $('#next-up').textContent = 'in total'; $('.ctl').hidden = true; again.hidden = false; ui.settle(again); again.focus(); ui.say('Done'); } });
+const again = document.createElement('button'); again.className = 'ui-btn ui-btn--primary go'; again.type = 'button'; again.textContent = 'Do it again'; again.hidden = true; $('.foot').append(again);
+again.onclick = () => begin();
+S.keys = () => !$('#run').hidden;
+const playFace = () => { const b = $('#play'), t = S.w.on ? 'Pause' : 'Start'; if (b.dataset.is !== t) { b.dataset.is = t; b.innerHTML = S.w.on ? '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 4h3.5v12H5zM11.5 4H15v12h-3.5z" stroke="none"/></svg>' : ui.icon('play'); b.setAttribute('aria-label', S.w.on ? 'Pause' : S.w.ms ? 'Go on' : 'Start'); } };
+$('#play').onclick = () => S.toggle(); $('#back').onclick = () => S.back(); $('#next').onclick = () => S.next();
+function begin() { $('#set').hidden = true; $('#run').hidden = false; again.hidden = true; $('.ctl').hidden = false; S.reset(plan()); S.w.go(); S.tick(); playFace(); ui.settle($('.ctl')); }
+function change() { S.w.halt(); $('#run').hidden = true; $('#set').hidden = false; $('#start').focus(); }
+const st = [['work', 'Work', 5, 5, 3600, 1], ['rest', 'Rest', 5, 0, 3600, 1], ['rounds', 'Rounds', 1, 1, 99, 0]].map(([key, label, step, min, max, time]) => stepRow($('#rows'), { key, label, step, min, max, time, value: set[key], change(v) { set[key] = v; sum(); } }));
+function sum() { const t = plan().reduce((a, x) => a + x.s, 0); $('#sum').innerHTML = `<b>${inWords(t)}</b> in all, with 10 s to get ready`; $$('#ready button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === [set.work, set.rest, set.rounds].join())); }
+$('#ready').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const v = b.dataset.value.split(',').map(Number); [set.work, set.rest, set.rounds] = v; st.forEach((x, i) => x.set(v[i], true)); sum(); });
+$('#start').onclick = begin; $('#close').onclick = change;
+const sndFace = () => { $('#snd').innerHTML = ui.icon(sound.on ? 'bell' : 'bell-off'); $('#snd').setAttribute('aria-pressed', sound.on); }; $('#snd').onclick = () => { sound.on = !sound.on; sndFace(); }; sndFace(); sum();
+const at = { default: [5, 11.2], paused: [5, 11.2], rest: [6, 3.2], 'get-ready': [0, 1.2] }[ui.state];
+if (ui.state === 'set-up') change(); else begin();
+if (at) { S.to(at[0]); S.place(...at); } if (ui.state === 'done') S.w.set(S.total); if (ui.state === 'paused') { S.w.halt(); playFace(); }
+</script>
+</body>
+</html>

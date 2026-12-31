@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en-GB" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customs declaration form</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .ui-page :is(h1, h2, h3, p, dl) { margin: 0; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 272px; gap: var(--sp-8) var(--sp-10); align-items: start; }
+  .g { display: grid; grid-template-columns: minmax(150px, 1fr) 124px 128px 60px 92px 88px 36px; gap: 8px; align-items: start; }
+  .gh { font-size: var(--fs-13); color: var(--text-muted); padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+  .gh span:nth-child(n+4) { text-align: right; padding-right: 10px; }
+  .ln { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .ln .ui-input, .ln .ui-control, .ln .ui-select { min-width: 0; width: 100%; } .ln .cap { display: none; }
+  .fix { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: var(--fs-13); }
+  .fix p { color: var(--bad); display: flex; gap: 6px; align-items: center; min-width: 0; } .fix p .ui-icon { flex: none; }
+  .side { display: grid; gap: var(--sp-5); min-width: 0; }
+  .sum div { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; } .sum dt { color: var(--text-muted); } .sum dd { margin: 0; }
+  .sum .big dd { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); } .sum .big dt { align-self: center; }
+  .cands { display: grid; } .cands button { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 2px 12px; padding: 10px 8px; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; border-radius: var(--r-sm); }
+  .cands button:hover { background: var(--wash-1); } .cands small { grid-column: 2; font-size: var(--fs-13); color: var(--text-muted); }
+  .paper { display: grid; gap: 12px; } .paper table { width: 100%; border-collapse: collapse; font-size: var(--fs-12); } .paper :is(th, td) { text-align: left; padding: 4px 6px; border: 1px solid var(--line); vertical-align: top; } .paper .n { text-align: right; }
+  .paper .hd { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: var(--fs-13); }
+  @media (max-width: 1099px) { .two { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 859px) {
+    .gh { display: none; } .g { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px 8px; } .ln { padding: 20px 0; position: relative; }
+    .ln .cap { display: block; font-size: var(--fs-13); font-weight: var(--fw-medium); margin-bottom: 4px; } .ln > div { grid-column: span 2; } .ln > .d { grid-column: 1 / -1; padding-right: 52px; } .ln > .c, .ln > .m { grid-column: span 3; }
+    .ln > .x { position: absolute; right: 0; top: 14px; } .paper .wrap { overflow-x: auto; }
+    .two { padding-bottom: 112px; } .go { position: fixed; z-index: 5; inset: auto 0 0; padding: 12px 16px; background: var(--surface); border-top: 1px solid var(--line); }
+  }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="h" tabindex="-1">Customs declaration</h1></div><p class="ui-pagehead__lead" id="lead">Order 4182 to Margaux Oyelaran, Melbourne, Australia</p></header>
+  <div class="two" id="edit">
+    <section>
+      <div class="g gh" aria-hidden="true"><span>What it is</span><span>Goods code</span><span>Made in</span><span>Pieces</span><span>Value each</span><span>Weight each</span><span></span></div>
+      <div id="lines"></div>
+      <button class="ui-btn ui-btn--ghost" type="button" id="add" style="margin-top:8px"><i data-ui-icon="plus"></i>Add a line</button>
+    </section>
+    <aside class="side">
+      <dl class="sum"><div class="big"><dt>Total value</dt><dd class="ui-num" id="tv"></dd></div><div><dt>Goods</dt><dd class="ui-num" id="tw"></dd></div><div><dt>With the box</dt><dd class="ui-num" id="tb"></dd></div></dl>
+      <div class="ui-field"><label class="ui-label" for="why">Why it is sent</label><span class="ui-select"><select id="why"><option>Sold goods</option><option>Gift</option><option>Sample</option><option>Returned goods</option><option>Repair</option></select></span><p class="ui-help" id="whyh" hidden>This order was paid for, so it is not a gift. A wrong reason can hold the parcel or bring a fine.</p></div>
+      <label class="ui-choice"><input class="ui-check" type="checkbox" id="keep" checked><span class="ui-choice__text"><span>Save codes to the products</span><span class="ui-small ui-muted">Filled in next time</span></span></label>
+      <button class="ui-btn" type="button" data-ui-dialog="pv">See the form</button>
+      <div class="go" data-ui-foot><p class="ui-small" id="left" role="status" style="color:var(--bad);margin-bottom:6px;text-align:center"></p><button class="ui-btn ui-btn--primary ui-btn--block" type="button" id="go">Print with the label</button></div>
+    </aside>
+  </div>
+  <div id="done" hidden><div class="ui-stack" style="max-width:560px">
+    <p id="dl"></p>
+    <dl class="ui-dl ui-dl--rows"><div><dt>Declaration</dt><dd class="ui-num">CD 7304 5521 9 GB</dd></div><div><dt>Declared value</dt><dd class="ui-num" id="dv"></dd></div><div><dt>Data sent to</dt><dd>The carrier, today, 2:41 pm</dd></div></dl>
+    <div class="ui-row ui-row--wrap"><button class="ui-btn" type="button" id="again"><i data-ui-icon="printer"></i>Print again</button><button class="ui-btn ui-btn--ghost" type="button" id="back">Change it</button></div></div></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="find" aria-labelledby="ft"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ft">Find the goods code</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack ui-stack--sm"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="text" autocomplete="off" aria-label="Describe the goods" autofocus></div><div class="cands" id="cands"></div><p class="ui-small ui-muted" id="none" hidden>Nothing fits. Say what it is and what it is made of: “cotton bag”.</p></div></dialog>
+<dialog class="ui-dialog ui-dialog--lg" id="pv" aria-labelledby="pt"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="pt">As customs sees it</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><article class="ui-paper paper" id="paper"></article></div></dialog>
+<script>
+const $ = (id) => document.getElementById(id), gbp = (n) => ui.money(n, '£'), E = ui.escape;
+const LAND = ['United Kingdom', 'China', 'India', 'Italy', 'Portugal', 'Türkiye', 'Vietnam'];
+const CODES = [['6109.10', 'T-shirts, knitted, of cotton', 'shirt tee top jersey'], ['6912.00', 'Mugs, plates and bowls, of ceramic', 'mug cup stoneware pottery tableware gift set bowl'], ['6911.10', 'Mugs, plates and bowls, of porcelain', 'mug cup china tableware bowl'], ['4203.30', 'Belts, of leather', 'belt strap'], ['4203.29', 'Gloves, of leather', 'glove'], ['6214.20', 'Scarves, woven, of wool', 'scarf shawl lambswool'], ['6117.10', 'Scarves, knitted', 'scarf shawl wool'], ['4202.92', 'Bags, of textile', 'bag tote canvas cotton'], ['3406.00', 'Candles', 'candle wax soy tin'], ['6302.91', 'Tea towels, of cotton', 'towel kitchen linen']];
+const VAGUE = { 'gift set': 'Stoneware mugs, set of 2', gift: '', clothes: '', accessories: '', goods: '', parts: '', samples: '' };
+const base = () => [
+  { d: 'Cotton T-shirt, knitted', c: '6109.10', m: 'India', q: 2, v: 24, w: .18, paid: 24 },
+  { d: 'Leather belt', c: '4203.30', m: 'Italy', q: 1, v: 48, w: .24, paid: 48 },
+  { d: 'Stoneware mugs, set of 2', c: '', m: 'Portugal', q: 1, v: 32, w: .82, paid: 32 }];
+let L, tried, now = 0, id = 0;
+const num = (s) => parseFloat(String(s).replace(/[^\d.]/g, '')) || 0;
+function bad(l) {
+  const t = l.d.trim().toLowerCase();
+  if (!t) return tried ? ['d', 'Say what it is and what it is made of'] : null;
+  if (t in VAGUE) return ['d', `“${l.d.trim()}” is too vague for customs. Say what it is and what it is made of.`, VAGUE[t] && ['use', `Use “${VAGUE[t]}”`]];
+  if (!l.c) return ['c', 'Goods code missing', ['find', 'Find it']];
+  if (!/^\d{4}\.?\d{2}(\.?\d{2,4})?$/.test(l.c.replace(/\s/g, ''))) return ['c', 'A goods code has at least 6 digits, such as 6109.10', ['find', 'Find it']];
+  if (!l.m) return ['m', 'Choose the country where it was made, not where you bought it'];
+  if (!l.v) return ['v', 'Give a value, also for something free: what it would cost to buy'];
+  if (l.paid && l.v < l.paid) return ['v', `The customer paid ${gbp(l.paid)}. Customs compares it with the invoice.`, ['paid', `Use ${gbp(l.paid)}`]];
+  if (!l.w) return ['w', 'Weigh one piece'];
+  return null; }
+const F = (l, k, cap, extra) => `<div class="${k}"><label class="cap" for="${k}${l.id}">${cap}</label>${extra}</div>`;
+function row(l) { l.id = ++id; const n = `line ${id}`, i = l.id;
+  const h = document.createElement('div'); h.className = 'ln g'; h.dataset.i = i; h.setAttribute('role', 'group'); h.setAttribute('aria-label', l.d || 'New line');
+  h.innerHTML = F(l, 'd', 'What it is', `<input class="ui-input" id="d${i}" value="${E(l.d)}" aria-label="What it is">`)
+    + F(l, 'c', 'Goods code', `<div class="ui-control"><input class="ui-input" id="c${i}" inputmode="decimal" value="${l.c}" aria-label="Goods code"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-find aria-label="Find the goods code"><i data-ui-icon="search sm"></i></button></div>`)
+    + F(l, 'm', 'Made in', `<span class="ui-select"><select id="m${i}" aria-label="Made in"><option value="">Choose</option>${LAND.map((x) => `<option${x === l.m ? ' selected' : ''}>${x}</option>`).join('')}</select></span>`)
+    + F(l, 'q', 'Pieces', `<input class="ui-input ui-input--num" id="q${i}" inputmode="numeric" value="${l.q}" aria-label="Pieces">`)
+    + F(l, 'v', 'Value each', `<div class="ui-control"><span class="ui-control__affix">£</span><input class="ui-input ui-input--num" id="v${i}" inputmode="decimal" value="${l.v ? l.v.toFixed(2) : ''}" aria-label="Value each in pounds"></div>`)
+    + F(l, 'w', 'Weight each', `<div class="ui-control"><input class="ui-input ui-input--num" id="w${i}" inputmode="decimal" value="${l.w ? l.w.toFixed(2) : ''}" aria-label="Weight each in kilograms"><span class="ui-control__affix">kg</span></div>`)
+    + `<div class="x"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-del aria-label="Remove ${E(l.d || 'line')}"><i data-ui-icon="x sm"></i></button></div><div class="fix" id="f${i}" aria-live="polite" hidden></div>`;
+  l.el = h; return h; }
+function mark(l) { const b = bad(l), f = l.el.querySelector('.fix'), t = b ? `<p>${ui.icon('alert', 'sm')}<span>${E(b[1])}</span></p>${b[2] ? `<button class="ui-btn ui-btn--sm" type="button" data-act="${b[2][0]}">${E(b[2][1])}</button>` : ''}` : '';
+  if (f.dataset.t !== t) { f.dataset.t = t; f.innerHTML = t; } f.hidden = !b;
+  l.el.querySelectorAll('input, select').forEach((x) => { const on = b && x.id[0] === b[0]; if (on) { x.setAttribute('aria-invalid', 'true'); x.setAttribute('aria-describedby', f.id); } else { x.removeAttribute('aria-invalid'); x.removeAttribute('aria-describedby'); } }); }
+function sums() { const v = L.reduce((s, l) => s + l.q * l.v, 0), w = L.reduce((s, l) => s + l.q * l.w, 0); $('tv').textContent = $('dv').textContent = gbp(v); $('tw').textContent = w.toFixed(2) + ' kg'; $('tb').textContent = (w + .12).toFixed(2) + ' kg'; const n = L.filter(bad).length, t = n ? `${n} ${n === 1 ? 'line needs' : 'lines need'} something` : ''; if ($('left').textContent !== t) $('left').textContent = t; $('left').hidden = !t; }
+function all() { L.forEach(mark); sums(); }
+function draw() { $('lines').replaceChildren(...L.map(row)); all(); }
+const of = (el) => L.find((l) => l.el === el.closest('.ln'));
+$('lines').addEventListener('input', (e) => { const l = of(e.target), k = e.target.id[0]; if (e.target.tagName === 'SELECT') return; l[k] = 'qvw'.includes(k) ? num(e.target.value) : e.target.value; sums(); if (!bad(l)) mark(l); });
+$('lines').addEventListener('change', (e) => { const l = of(e.target), k = e.target.id[0]; if (k === 'm') l.m = e.target.value; if (k === 'c' && /^\d{6}$/.test(l.c)) { l.c = l.c.slice(0, 4) + '.' + l.c.slice(4); ui.write(e.target, l.c); } if (k === 'v' && l.v) ui.write(e.target, l.v.toFixed(2)); if (k === 'w' && l.w) ui.write(e.target, l.w.toFixed(2)); setTimeout(() => l.el.isConnected && (mark(l), sums()), 200); });
+const focusBad = () => { const l = L.find(bad); if (!l) return false; const x = l.el.querySelector('[aria-invalid]'); x.focus(); x.scrollIntoView({ block: 'center' }); return true; };
+$('lines').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const l = of(b);
+  if ('find' in b.dataset || b.dataset.act === 'find') { now = l; $('q').value = l.d; cand(); ui.open('find', b); }
+  if (b.dataset.act === 'use') { l.d = VAGUE[l.d.trim().toLowerCase()]; const x = l.el.querySelector('.d input'); ui.write(x, l.d); all(); x.focus(); }
+  if (b.dataset.act === 'paid') { l.v = l.paid; const x = l.el.querySelector('.v input'); ui.write(x, l.v.toFixed(2)); all(); x.focus(); }
+  if ('del' in b.dataset) { const at = L.indexOf(l); L.splice(at, 1); l.el.remove(); sums(); (L[at] || L[at - 1])?.el.querySelector('[data-del]').focus(); if (!L.length) $('add').focus(); ui.toast(`${l.d || 'Line'} removed`, { action: 'Undo', onAction() { L.splice(at, 0, l); $('lines').insertBefore(l.el, $('lines').children[at] || null); all(); } }); } });
+function cand() { const w = $('q').value.toLowerCase().split(/[^a-z]+/).filter((x) => x.length > 2).map((x) => x.replace(/s$/, ''));
+  const r = CODES.map((c) => [w.filter((x) => (c[1] + ' ' + c[2]).toLowerCase().includes(x)).length, c]).filter((x) => x[0]).sort((a, b) => b[0] - a[0]).slice(0, 5);
+  $('cands').innerHTML = r.map(([, c]) => `<button type="button" data-c="${c[0]}"><span class="ui-num ui-strong">${c[0]}</span><span>${c[1]}</span></button>`).join(''); $('none').hidden = !!r.length; }
+$('q').addEventListener('input', cand);
+$('q').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); $('cands').querySelector('button')?.focus(); } });
+$('cands').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; now.c = b.dataset.c; ui.close('find'); const x = now.el.querySelector('.c input'); ui.write(x, now.c); mark(now); sums(); setTimeout(() => x.focus(), 30); if ($('keep').checked) ui.toast('Goods code saved to the product'); });
+$('add').onclick = () => { const l = { d: '', c: '', m: '', q: 1, v: 0, w: 0 }; L.push(l); $('lines').append(row(l)); sums(); l.el.querySelector('.d input').focus(); };
+$('why').onchange = () => { $('whyh').hidden = $('why').value !== 'Gift'; };
+document.querySelector('[data-ui-dialog=pv]').addEventListener('click', () => { $('paper').innerHTML = `<div class="ui-spread"><b>Customs declaration</b><span>${E($('why').value)}</span></div><div class="hd"><div><b>From</b><br>Harrow Street Goods<br>14 Harrow Street, Bristol<br>United Kingdom</div><div><b>To</b><br>Margaux Oyelaran<br>8 Lygon Lane, Melbourne VIC<br>Australia</div></div><div class="wrap"><table><thead><tr><th>Goods</th><th class="n">Qty</th><th>Code</th><th>Origin</th><th class="n">Net kg</th><th class="n">Value GBP</th></tr></thead><tbody>${L.map((l) => `<tr><td>${E(l.d) || '?'}</td><td class="n">${l.q}</td><td>${E(l.c) || '?'}</td><td>${l.m || '?'}</td><td class="n">${(l.q * l.w).toFixed(2)}</td><td class="n">${(l.q * l.v).toFixed(2)}</td></tr>`).join('')}<tr><th colspan="4">Total</th><th class="n">${$('tw').textContent.replace(' kg', '')}</th><th class="n">${$('tv').textContent.replace('£', '')}</th></tr></tbody></table></div><p>I confirm that the details are correct and that the parcel holds nothing forbidden.<br>Signed: Priya Raghunathan, 28 December 2026</p>`; });
+function show(d) { $('edit').hidden = d; $('done').hidden = !d; $('h').textContent = d ? 'Declaration printed with the label' : 'Customs declaration'; $('lead').textContent = 'Order 4182 to Margaux Oyelaran, Melbourne, Australia'; $('dl').textContent = 'Put both in the clear pouch on the outside of the parcel.'; }
+$('go').onclick = () => { tried = true; if (!L.length) { $('add').click(); return; } all(); if (focusBad()) return; show(true); ui.settle($('done')); $('h').focus(); };
+$('back').onclick = () => { show(false); $('h').focus(); }; $('again').onclick = () => ui.toast('Sent to the label printer');
+document.addEventListener('ui:state', () => { L = base(); tried = false; $('why').value = 'Sold goods'; $('whyh').hidden = true;
+  if (ui.state !== 'default') L[2].c = '6912.00'; if (ui.state === 'problems') { L[2].d = 'Gift set'; L[1].v = 10; L[0].m = ''; }
+  draw(); show(ui.state === 'printed'); });
+</script>
+</body>
+</html>

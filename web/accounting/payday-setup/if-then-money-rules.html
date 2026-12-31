@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>If-then money rules</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p { margin: 0; }
+h1.ui-title { font-size: var(--fs-24); line-height: 32px; }
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+.page { max-width: 760px; margin-inline: auto; }
+.rules { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.rule { display: grid; grid-template-columns: auto minmax(0, 1fr) auto 40px; gap: var(--sp-4); align-items: center; padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); }
+.rule p { line-height: 22px; } .rule .moved { text-align: right; } .rule .moved b { font-variant-numeric: tabular-nums; }
+.rule.off p, .rule.off b { color: var(--text-muted); }
+.make { display: grid; gap: var(--sp-5); border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: var(--sp-6); }
+.make:focus { outline: 0; }
+.say { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: var(--sp-4) var(--sp-3); align-items: center; }
+.say > b { align-self: start; line-height: 36px; font-size: var(--fs-16); }
+.bits { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.bits .ui-select { width: auto; max-width: 100%; } .bits .ui-control { width: 124px; }
+.test { padding: var(--sp-3) var(--sp-4); background: var(--surface-2); border-radius: var(--r-md); }
+.tips { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: var(--sp-3); }
+.tips .ui-btn { height: auto; min-height: 64px; white-space: normal; text-align: left; justify-content: flex-start; padding: var(--sp-3) var(--sp-4); }
+@media (max-width: 640px) { .rule { grid-template-columns: auto minmax(0, 1fr) 44px; gap: 2px var(--sp-3); } .rule .moved { grid-column: 2; grid-row: 2; text-align: left; } .rule .moved small, .rule .moved b { display: inline; } .rule .more { grid-column: 3; grid-row: 1 / span 2; } .make { padding: var(--sp-4); } .say { grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); } .say > b { line-height: 24px; } .say .bits { margin-bottom: var(--sp-3); } .ui-pagehead__actions .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+<header class="ui-pagehead"><div class="ui-pagehead__title"><h1 class="ui-title" id="h" tabindex="-1">Money rules</h1></div><div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" id="new"><i data-ui-icon="plus"></i>New rule</button></div></header>
+<form class="make" id="make" novalidate hidden aria-label="Rule">
+  <div class="say"><b>When</b><div class="bits"><span class="ui-select"><select id="when" aria-label="When"><option value="pay">my pay arrives</option><option value="over">Everyday has more than</option><option value="under">Everyday falls below</option><option value="card">I pay by card</option></select></span><span class="ui-control" id="limbox" hidden><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="lim" inputmode="decimal" autocomplete="off" aria-label="Limit" value="1000"></span></div>
+  <b id="ifl">If</b><div class="bits" id="ifbox"><label class="ui-choice"><input class="ui-check" type="checkbox" id="floor"><span>Everyday keeps at least</span></label><span class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="keep" inputmode="decimal" autocomplete="off" aria-label="Keep at least" value="500" disabled></span></div>
+  <b>Move</b><div class="bits"><span class="ui-control" id="amtbox"><input class="ui-input ui-input--num" id="amt" inputmode="decimal" autocomplete="off" aria-label="How much" value="10"></span><span class="ui-select" id="unitbox"><select id="unit" aria-label="Percent or dollars"><option value="%">% of my pay</option><option value="$">dollars</option></select></span><span id="fixed" hidden></span><span class="ui-select" id="roundbox" hidden><select id="round" aria-label="Round up to"><option value="1">up to the next $1</option><option value="2">up to the next $2</option><option value="5">up to the next $5</option></select></span><span id="dir">to</span><span class="ui-select"><select id="to" aria-label="Account"><option value="Savings">Savings ··4496</option><option value="Bills">Bills ··4480</option><option value="Holiday">Holiday ··4502</option></select></span></div></div>
+  <p class="ui-error" id="err" hidden role="alert"></p>
+  <p class="test" id="test" role="status"></p>
+  <div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" id="ok">Turn on rule</button><button class="ui-btn" type="button" id="cancel">Cancel</button></div>
+</form>
+<ul class="rules" id="rules"></ul>
+<section id="none" class="ui-stack" hidden><h2 class="ui-title">Start with one of these</h2><div class="tips"><button class="ui-btn" data-tip="0">When my pay arrives, move 10% to Savings</button><button class="ui-btn" data-tip="1">When Everyday has more than $1,000, move the rest to Savings</button><button class="ui-btn" data-tip="2">When I pay by card, round up to the next $1</button></div></section>
+</main>
+<div class="ui-menu ui-menu--sheet" id="menu" popover></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date;
+const m = n => ui.money(n), num = s => { const t = String(s).replace(/[$,\s]/g, ''); return /^\d*\.?\d+$/.test(t) ? Math.round(t * 100) / 100 : NaN; };
+const day = d => `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`;
+const wrong = (input, text) => { const p = document.getElementById(input.id + '-e'); if (text) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid'); p.className = text ? 'ui-error' : 'ui-help'; p.textContent = text || p.dataset.help || ''; p.hidden = !p.textContent; };
+/* What happened from 28 September to 28 December: seven pays, with Everyday just before each of them. */
+const BEFORE = [310, 1240, 620, 80, 1510, 940, 410], PAY = 2840, SPARE = [0, 1180.5, 0, 1395, 1010, 1610.25], CARD = { 1: [186, 92.3], 2: [186, 171.8], 5: [186, 428.4] };
+const TIPS = [{ w: 'pay', a: 10, u: '%', to: 'Savings' }, { w: 'over', l: 1000, to: 'Savings' }, { w: 'card', a: 1, u: '$', to: 'Holiday' }];
+let R = [{ id: 1, ...TIPS[0] }, { id: 2, w: 'under', l: 100, a: 200, u: '$', to: 'Savings' }, { id: 3, ...TIPS[2] }], cur = null;
+const s$ = n => m(n).replace(/\.00$/, '');
+const text = r => ({ pay: `When my pay arrives, move ${r.u === '%' ? r.a + '%' : s$(r.a)} to ${r.to}${r.keep ? `, if Everyday keeps at least ${s$(r.keep)}` : ''}`, over: `When Everyday has more than ${s$(r.l)}, move the rest to ${r.to}`, under: `When Everyday falls below ${s$(r.l)}, bring ${s$(r.a)} from ${r.to}`, card: `When I pay by card, round up to the next ${s$(r.a)} and move the change to ${r.to}` })[r.w];
+function past(r) { if (r.w === 'pay') { const amt = r.u === '%' ? PAY * r.a / 100 : r.a, n = BEFORE.filter(b => b + PAY - amt >= (r.keep || 0)).length; return [n, n * amt, BEFORE.length - n]; } if (r.w === 'over') { const x = SPARE.filter(v => v > r.l); return [x.length, x.reduce((a, v) => a + v - r.l, 0), 0]; } if (r.w === 'under') { const n = BEFORE.filter(b => b < r.l).length; return [n, n * r.a, 0]; } return [...CARD[r.a], 0]; }
+function draw(id) { $('#rules').innerHTML = R.map(r => { const [n, sum] = past(r); return `<li class="rule ${r.off ? 'off' : ''}" data-id="${r.id}"><input class="ui-switch" type="checkbox" role="switch" ${r.off ? '' : 'checked'} aria-label="${esc(text(r))}"><p>${esc(text(r))}</p><span class="ui-two moved"><b>${r.off ? 'Off' : r.isNew ? 'New' : m(sum)}</b><small>${r.off || r.isNew ? '' : 'in 3 months'}</small></span><button class="ui-btn ui-btn--ghost ui-btn--icon more" data-ui-menu="menu" data-ui-align="end" aria-label="More for this rule">${ui.icon('more')}</button></li>`; }).join(''); const open = !$('#make').hidden; $('#rules').hidden = !R.length; $('#none').hidden = R.length > 0 || open; $('#new').hidden = open || !R.length; if (id) $(`[data-id="${id}"] .more`)?.focus(); }
+const read = () => { const w = $('#when').value; return { w, l: num($('#lim').value), a: w === 'card' ? +$('#round').value : num($('#amt').value), u: w === 'pay' ? $('#unit').value : '$', to: $('#to').value, keep: w === 'pay' && $('#floor').checked ? num($('#keep').value) : 0 }; };
+function fit() { const w = $('#when').value; $('#limbox').hidden = w !== 'over' && w !== 'under'; $('#ifl').hidden = $('#ifbox').hidden = w !== 'pay'; $('#amtbox').hidden = w === 'over' || w === 'card'; $('#roundbox').hidden = w !== 'card'; $('#unitbox').hidden = w !== 'pay'; $('#fixed').hidden = w === 'pay'; $('#fixed').textContent = w === 'over' ? 'everything above that' : w === 'card' ? 'the change' : 'dollars'; $('#dir').textContent = w === 'under' ? 'from' : 'to'; $('#keep').disabled = !$('#floor').checked; test(); }
+function test() { const r = read(), bad = problem(r); if (bad) { $('#test').textContent = 'Fill in the amounts to see what it would have done.'; return; } const [n, sum, skip] = past(r); $('#test').innerHTML = n ? `In the last 3 months this would have run <b>${n} ${n === 1 ? 'time' : 'times'}</b> and moved <b>${m(sum)}</b>.${skip ? ` It would have waited ${skip} ${skip === 1 ? 'time' : 'times'}, because Everyday was too low.` : ''}` : 'In the last 3 months this would never have run.'; }
+const problem = r => (r.w === 'over' || r.w === 'under') && !(r.l >= 0) ? ['#lim', 'Write the limit, such as 1,000'] : r.w !== 'over' && !(r.a > 0) ? ['#amt', 'Write how much, such as 10'] : r.u === '%' && r.w === 'pay' && r.a > 100 ? ['#amt', 'No more than 100% of your pay'] : r.keep !== 0 && isNaN(r.keep) ? ['#keep', 'Write what Everyday should keep, such as 500'] : null;
+function fail(p) { $$('#make [aria-invalid]').forEach(x => x.removeAttribute('aria-invalid')); $('#err').hidden = !p; if (p) { $('#err').textContent = p[1]; $(p[0]).setAttribute('aria-invalid', 'true'); $(p[0]).focus(); } }
+function edit(r, isNew) { cur = isNew ? null : r; r = { w: 'pay', a: 10, u: '%', l: 1000, to: 'Savings', keep: 0, ...r }; $('#when').value = r.w; $('#lim').value = r.l ?? 1000; $('#amt').value = r.a; $('#round').value = r.w === 'card' ? r.a : 1; $('#unit').value = r.u; $('#to').value = r.to; $('#floor').checked = !!r.keep; $('#keep').value = r.keep || 500; $('#ok').textContent = isNew ? 'Turn on rule' : 'Save rule'; fail(); $('#make').hidden = false; draw(); fit(); }
+$('#make').addEventListener('input', () => { fail(); test(); }); $('#make').addEventListener('change', e => { if (e.target.id === 'when') { const w = e.target.value; ui.write($('#amt'), w === 'pay' ? '10' : '200'); if (w === 'over' || w === 'under') ui.write($('#lim'), w === 'over' ? '1000' : '100'); $('#unit').value = '%'; } fit(); });
+$('#make').onsubmit = e => { e.preventDefault(); const r = read(), p = problem(r); if (p) return fail(p); const isNew = !cur, t = cur || { id: Date.now(), isNew: true }; Object.assign(t, r); if (isNew) R.push(t); $('#make').hidden = true; draw(t.id); ui.toast(isNew ? (r.w === 'pay' ? 'Rule is on. It runs next with your pay on Thu 7 Jan.' : 'Rule is on') : 'Rule saved'); };
+$('#cancel').onclick = () => { $('#make').hidden = true; draw(cur?.id); if (!cur) (R.length ? $('#new') : $('[data-tip]')).focus(); };
+$('#new').onclick = () => { edit({}, true); $('#when').focus(); };
+$('#none').onclick = e => { const b = e.target.closest('[data-tip]'); if (b) { edit(TIPS[b.dataset.tip], true); $('#ok').focus(); ui.settle($('#make')); } };
+$('#rules').addEventListener('change', e => { const r = R.find(x => x.id == e.target.closest('li').dataset.id); r.off = !e.target.checked; draw(); $(`[data-id="${r.id}"] .ui-switch`).focus(); });
+$('#rules').addEventListener('click', e => { const b = e.target.closest('.more'); if (!b) return; cur = R.find(x => x.id == b.closest('li').dataset.id); $('#menu').innerHTML = `<button class="ui-menu__item" data-do="edit">${ui.icon('edit')}<span>Edit</span></button><button class="ui-menu__item ui-menu__item--danger" data-do="del">${ui.icon('trash')}<span>Delete rule</span></button>`; });
+$('#menu').onclick = e => { const k = e.target.closest('[data-do]')?.dataset.do, r = cur; if (!k) return; ui.hide($('#menu')); if (k === 'edit') { edit(r); return setTimeout(() => $('#when').focus()); } const i = R.indexOf(r); R.splice(i, 1); draw(); $('#h').focus(); ui.toast('Rule deleted', { action: 'Undo', onAction() { R.splice(i, 0, r); draw(r.id); } }); };
+document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'empty') R = []; if (s === 'one-off') R[0].off = true; draw(); if (s === 'new-rule') edit({}, true); if (s === 'with-a-condition') edit({ a: 2700, u: '$', keep: 500 }, true); if (s === 'would-never-run') edit({ w: 'over', l: 5000 }, true); });
+</script>
+</body>
+</html>

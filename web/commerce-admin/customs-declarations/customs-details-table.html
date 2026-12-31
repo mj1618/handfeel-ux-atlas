@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-GB" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fill in customs details for many products</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .ui-page { max-width: 1024px; margin-inline: auto; } .ui-page :is(h1, h2, p) { margin: 0; } .ui-table td { vertical-align: middle; padding-block: 10px; } .ui-table small.sg { margin-top: 4px; } .ui-table select:has(option[value=""]:checked) { color: var(--bad); border-color: var(--bad); } .ui-table :is(.co, .or) { width: 210px; } .ui-table .co { width: 250px; }
+  .cell { display: flex; gap: 8px; align-items: center; } .cell .ui-input { flex: 1; min-width: 0; font-variant-numeric: tabular-nums; } .ui-table .ui-select { width: 100%; }
+  .ui-input.is-sug::placeholder { color: var(--text-muted); font-style: italic; opacity: 1; } .ui-table small.sg { display: block; }
+  .ui-table .no { color: var(--bad); }
+  @media (max-width: 700px) { .ui-tablewrap { border: 0; } .ui-table, .ui-table tbody { display: block; } .ui-table thead { display: none; } .ui-table tbody tr { height: auto; display: grid; align-items: start; grid-template-columns: 32px minmax(0, 1fr) minmax(0, 1fr); gap: 8px; padding: 14px 0; border-bottom: 1px solid var(--line); } #tb tbody td { display: block; padding: 0; border: 0; height: auto; min-height: 0; } #tb td.is-check { grid-row: 1; padding-top: 2px; } .ui-table td.pr { grid-column: 2 / -1; } .ui-table td:is(.co, .or) { width: auto; } .ui-table td.co { grid-column: 1 / 3; padding-left: 0; } .ui-table td.or { grid-column: 3; } .ui-table tbody tr { grid-template-columns: 32px calc(50% - 20px) minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Customs details</h1></div><div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" type="button" id="useAll"></button></div></header>
+  <div class="ui-figs" role="tablist" aria-label="Products" id="figs"><button class="ui-fig" role="tab" data-value="miss" aria-controls="panel"><b id="nm"></b><span>Something missing</span></button><button class="ui-fig" role="tab" data-value="all" aria-controls="panel"><b id="na"></b><span>All products</span></button></div>
+  <div id="panel" class="ui-stack">
+    <div class="ui-bulk" id="bulk" hidden><input class="ui-check" type="checkbox" data-ui-all aria-label="Select all"><b data-ui-count></b><span class="ui-bulk__sep"></span><button class="ui-btn ui-btn--sm" data-ui-menu="land">Made in<i data-ui-icon="chevron-down sm"></i></button><button class="ui-btn ui-btn--sm" type="button" id="same">Same code</button></div>
+    <div class="ui-tablewrap" id="tw"><table class="ui-table" data-ui-select="bulk" id="tb"><thead><tr><th class="is-check"><input class="ui-check" type="checkbox" data-ui-all aria-label="Select all"></th><th>Product</th><th class="co">Goods code</th><th class="or">Made in</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div class="ui-empty" id="ok" hidden><i data-ui-art="done"></i><h3>Every product is ready for customs</h3><p>Codes and countries fill in the customs form with each parcel.</p></div>
+  </div>
+</main>
+<div class="ui-menu" id="land" popover></div>
+<dialog class="ui-dialog ui-dialog--sm" id="sd" aria-labelledby="sdt"><form method="dialog"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="sdt"></h2></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="sc">Goods code</label><input class="ui-input" id="sc" inputmode="decimal" autocomplete="off" autofocus><p class="ui-error" id="sce" hidden><i data-ui-icon="alert sm"></i><span>A goods code has 6 to 10 digits</span></p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="submit" id="sgo">Set code</button></div></form></dialog>
+<script>
+const $ = (id) => document.getElementById(id), E = ui.escape;
+const LAND = ['China', 'India', 'Italy', 'Portugal', 'Türkiye', 'United Kingdom', 'Vietnam'];
+const P = [['Stoneware mug, 350 ml', 'Glazed, 410 g', '', 'Portugal', '6912.00', 'Ceramic tableware', 1], ['Stoneware bowl, 14 cm', 'Glazed, 520 g', '', 'Portugal', '6912.00', 'Ceramic tableware', 1], ['Relaxed T-shirt', 'Cotton jersey, 7 sizes', '6109.10', '', '6109.10', 'T-shirts, cotton', 1], ['Long-sleeve T-shirt', 'Cotton jersey, 7 sizes', '', '', '6109.10', 'T-shirts, cotton', 1], ['Lambswool scarf', 'Woven, 220 g', '', 'United Kingdom', '6214.20', 'Woven wool scarves', 1], ['Chunky scarf', '70% wool, 30% nylon', '', 'Italy', '6117.10', 'If it is knitted. Check first', 0], ['Classic belt', 'Full-grain leather, 5 sizes', '', 'Italy', '4203.30', 'Leather belts', 1], ['Lined gloves', 'Leather with wool lining', '', '', '4203.29', 'Leather gloves', 1], ['Gift box, small', '3 parts', '', 'China', '', 'Say what is inside', 0],
+  ['Canvas tote', 'Cotton canvas, 180 g', '4202.92', 'India'], ['Soy candle in a tin', '180 g, fig', '3406.00', 'United Kingdom'], ['Tea towel, set of 2', 'Cotton, woven', '6302.91', 'Portugal'], ['Porcelain espresso cup', '80 ml', '6911.10', 'Portugal'], ['Wool jumper', 'Knitted, 6 sizes', '6110.11', 'United Kingdom']];
+let L, view, shown;
+const okC = (c) => /^\d{6,10}$/.test(c.replace(/[\s.]/g, '')), done = (p) => okC(p.c) && p.o, tidy = (c) => { const d = c.trim(); return /^\d{6}$/.test(d) ? d.slice(0, 4) + '.' + d.slice(4) : d; };
+const fits = () => L.filter((p) => !p.c && p.sure);
+function heads() { const m = L.filter((p) => !done(p)).length, f = fits().length; $('nm').textContent = m; $('na').textContent = L.length; $('useAll').hidden = !f; $('useAll').textContent = `Use ${f} suggested ${f === 1 ? 'code' : 'codes'}`; }
+const note = (p) => p.c ? (okC(p.c) ? '' : '<small class="ui-small no sg">6 to 10 digits</small>') : `<small class="ui-small ui-muted sg">${E(p.why)}</small>`;
+function draw() { shown = view === 'all' ? L : L.filter((p) => !done(p)); $('ok').hidden = !!shown.length; $('tw').hidden = !shown.length;
+  $('rows').innerHTML = shown.map((p) => `<tr data-i="${p.i}"><td class="is-check"><input class="ui-check" type="checkbox" aria-label="Select ${E(p.n)}"></td><td class="pr"><span class="ui-two ui-two--wrap"><span>${E(p.n)}</span><small>${E(p.d)}</small></span></td><td class="co"><div class="cell"><input class="ui-input${p.sug ? ' is-sug' : ''}" inputmode="decimal" value="${E(p.c)}" placeholder="${p.sug || ''}" aria-label="Goods code of ${E(p.n)}"${p.c && !okC(p.c) ? ' aria-invalid="true"' : ''}><button class="ui-btn" type="button" data-use aria-label="Use ${p.sug} for ${E(p.n)}"${p.c || !p.sug ? ' hidden' : ''}>Use</button></div><span class="nt">${note(p)}</span></td><td class="or"><span class="ui-select"><select aria-label="Made in, ${E(p.n)}"><option value="">Choose</option>${LAND.map((x) => `<option${x === p.o ? ' selected' : ''}>${x}</option>`).join('')}</select></span></td></tr>`).join(''); heads(); }
+function sync(p) { const r = $('rows').querySelector(`[data-i="${p.i}"]`); if (r) { const x = r.querySelector('.co input'); if (x.value !== p.c) ui.write(x, p.c); x.toggleAttribute('aria-invalid', !!(p.c && !okC(p.c))); if (x.hasAttribute('aria-invalid')) x.setAttribute('aria-invalid', 'true'); r.querySelector('[data-use]').hidden = !!p.c || !p.sug; const n = r.querySelector('.nt'), h = note(p); if (n.innerHTML !== h) n.innerHTML = h; r.querySelector('select').value = p.o; } heads(); }
+function change(ps, fn, say) { const was = ps.map((p) => [p, p.c, p.o]); ps.forEach(fn); ps.forEach(sync); if (say) ui.toast(say, { action: 'Undo', onAction() { was.forEach(([p, c, o]) => { p.c = c; p.o = o; sync(p); }); } }); finish(); }
+function finish() { if (view === 'miss' && L.every(done)) setTimeout(() => { if (view === 'miss' && L.every(done)) { draw(); } }, 900); }
+const of = (el) => L[+el.closest('tr').dataset.i];
+$('rows').addEventListener('change', (e) => { const p = of(e.target); if (e.target.matches('select')) { p.o = e.target.value; heads(); finish(); } if (e.target.matches('.co input')) { p.c = tidy(e.target.value); setTimeout(() => { sync(p); finish(); }, 200); } });
+$('rows').addEventListener('click', (e) => { const b = e.target.closest('[data-use]'); if (!b) return; const p = of(b), nx = [...$('rows').querySelectorAll('[data-use]:not([hidden])')], i = nx.indexOf(b); p.c = p.sug; sync(p); finish(); (nx[i + 1] || nx[i - 1] || b.closest('tr').querySelector('input:not([type=checkbox])')).focus(); ui.say(`${p.n}: ${p.c}`); });
+$('rows').addEventListener('keydown', (e) => { if (!e.target.matches('.co input')) return; const d = { Enter: e.shiftKey ? -1 : 1, ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); if (e.key === 'Enter' && !e.target.value && of(e.target).sug) { const p = of(e.target); p.c = p.sug; sync(p); finish(); } const a = [...$('rows').querySelectorAll('.co input')], n = a[a.indexOf(e.target) + d]; if (n) { n.focus(); n.select(); } });
+$('rows').addEventListener('paste', (e) => { const t = e.clipboardData.getData('text').trim().split(/\r?\n/); if (t.length < 2 || !e.target.matches('.co input')) return; e.preventDefault(); const at = shown.indexOf(of(e.target)), ps = shown.slice(at, at + t.length); change(ps, (p) => { p.c = tidy(t[ps.indexOf(p)].split('\t')[0]); if (LAND.includes(t[ps.indexOf(p)].split('\t')[1])) p.o = t[ps.indexOf(p)].split('\t')[1]; }, `${ps.length} codes pasted`); });
+$('useAll').onclick = () => { const f = fits(); change(f, (p) => { p.c = p.sug; }, `${f.length} ${f.length === 1 ? 'code' : 'codes'} filled in`); };
+let sel = []; $('tb').addEventListener('ui:select', (e) => { sel = e.detail.rows.map((r) => L[+(r.dataset ? r.dataset.i : r)]); });
+$('land').innerHTML = LAND.map((x) => `<button class="ui-menu__item"><span>${x}</span></button>`).join('');
+$('land').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) change([...sel], (p) => { p.o = b.textContent; }, `${sel.length} ${sel.length === 1 ? 'product' : 'products'}: made in ${b.textContent}`); });
+$('same').onclick = (e) => { $('sdt').textContent = `One code for ${sel.length} ${sel.length === 1 ? 'product' : 'products'}`; $('sc').value = sel.find((p) => p.c || p.sug)?.c || sel.find((p) => p.sug)?.sug || ''; $('sce').hidden = true; ui.open('sd', e.currentTarget); };
+$('sd').querySelector('form').addEventListener('submit', (e) => { const c = tidy($('sc').value); if (!okC(c)) { e.preventDefault(); $('sce').hidden = false; $('sc').setAttribute('aria-invalid', 'true'); $('sc').focus(); return; } $('sc').removeAttribute('aria-invalid'); change([...sel], (p) => { p.c = c; }, `${sel.length} ${sel.length === 1 ? 'product' : 'products'}: ${c}`); });
+$('figs').addEventListener('ui:change', (e) => { view = e.detail.value; draw(); });
+document.addEventListener('ui:state', () => { L = P.map(([n, d, c, o, sug, why, sure], i) => ({ i, n, d, c, o, sug: sug || (c && !sug ? c : ''), why: why || '', sure: !!sure })); view = 'miss';
+  if (ui.state === 'one-left') L.forEach((p, i) => { if (i !== 5) { p.c = p.c || p.sug || '9999.99'; p.o = p.o || 'India'; } }); if (ui.state === 'complete') L.forEach((p) => { p.c = p.c || p.sug || '4819.20'; p.o = p.o || 'India'; });
+  if (ui.state === 'all') { view = 'all'; queueMicrotask(() => $('figs').querySelector('[data-value=all]').click()); } draw(); });
+</script>
+</body>
+</html>
