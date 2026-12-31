@@ -3,7 +3,7 @@
   "name": "Progress and status trackers",
   "section": "data-display",
   "job": "Show how far something is, what is happening now, and when it will be done.",
-  "summary": "Stages with dates, delay notices, approval chains, live maps, split deliveries and progress in a list.",
+  "summary": "Stages with dates, delay notices, approval chains, live maps, split deliveries, a list and live match scores.",
   "usefulness": 73,
   "aka": [
     "order tracking",
@@ -20,7 +20,14 @@
     "shipment tracker",
     "approval workflow",
     "delivery ETA",
-    "multi-parcel tracking"
+    "multi-parcel tracking",
+    "live score",
+    "scoreboard",
+    "score board",
+    "match score",
+    "score card",
+    "match tracker",
+    "live match widget"
   ],
   "tags": [
     "progress",
@@ -30,7 +37,10 @@
     "ETA",
     "delay",
     "parcel",
-    "map"
+    "map",
+    "sport",
+    "score",
+    "live"
   ],
   "decide": [
     {
@@ -62,6 +72,11 @@
       "if": "One order comes in several deliveries",
       "use": "parts-travel-apart",
       "because": "One line cannot be true for two boxes. Each needs its own date."
+    },
+    {
+      "if": "Two sides play and the score can change at any second",
+      "use": "live-match-score",
+      "because": "There are no stages to walk through: score, minute and last event are the whole answer. Not tested yet."
     }
   ],
   "compare": {
@@ -121,6 +136,14 @@
         "Items for each parcel",
         "Good, cards then item list",
         "Medium"
+      ],
+      "live-match-score": [
+        "Score, minute, last goal",
+        "During the match",
+        "Switch match, goal alerts, hide scores",
+        "Score and events within seconds",
+        "Good, card then list",
+        "Medium: live feed, corrections"
       ]
     }
   },
@@ -143,7 +166,8 @@
     "Tracker, email and support staff that say different things.",
     "Colour as the only sign of late or done. Always write the word as well.",
     "An approval chain without a finish date. Add up the usual times, or people do the sum themselves.",
-    "A tracker without a time of its own. \"Updated 2:46 pm\" tells people whether to believe it."
+    "A tracker without a time of its own. \"Updated 2:46 pm\" tells people whether to believe it.",
+    "A live score without a word when the connection is lost. Stop the minute and say how old the score is."
   ],
   "usedIn": [
     "order-history-pages",
@@ -163,7 +187,9 @@
     "order-handling",
     "data-tables",
     "maps",
-    "notification-centres"
+    "notification-centres",
+    "live-charts",
+    "event-pages"
   ],
   "sources": [
     {
@@ -280,6 +306,14 @@
       "publisher": "AfterShip",
       "howUsed": "A shipment list with a ready view for exceptions and filters for status and transit time. Informed progress-in-a-list.",
       "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Apple Sports",
+      "url": "https://apps.apple.com/us/app/apple-sports/id6446788829",
+      "publisher": "Apple",
+      "howUsed": "Real-time scores with a page for each match, live score on the lock screen and in widgets, line-ups for football.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -1023,6 +1057,121 @@
       "apps": [
         "commerce",
         "logistics"
+      ]
+    },
+    {
+      "id": "live-match-score",
+      "name": "Live match score",
+      "usefulness": 28,
+      "idea": "Two teams, the score in large figures, the minute, and the last goals and cards below.",
+      "bestFor": "Sports clubs, leagues, news sites and betting or fan apps while a match is on",
+      "avoidWhen": "The thing moves through known stages to an end. Then stages with dates say more than a score.",
+      "tradeoffs": {
+        "gains": [
+          "Answers \"what is the score?\" from across the room",
+          "The same record fits a row, a card, a lock screen and a big screen",
+          "A goal that is taken back is shown as such, not silently removed"
+        ],
+        "costs": [
+          "Needs a feed that is seconds old, and a plan for when it stops",
+          "Spoils the result for people who watch later, unless scores can be hidden"
+        ]
+      },
+      "seenIn": [
+        "Apple Sports"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Card, first line: league, round and place, then Big screen and Goal alerts",
+          "Score: crest and name of the home team at the left, figures in the middle, away team at the right. Under the figures the minute, in red with a dot while it is played",
+          "Events, newest first: minute, sign, name, team and detail, the score after a goal",
+          "List of today’s matches: minute or time at the left, two teams under each other, their figures at the right. The winner is bold after the end",
+          "Lock screen: teams, score, minute and last goal",
+          "Big screen: only crests, score, minute and last goal"
+        ],
+        "flow": [
+          "Open the match: score and minute first, events below",
+          "A goal falls: the figure changes and is marked, a line above says who scored, the event joins the top of the list",
+          "The goal is taken back: the figure goes back, the line says why, and the event stays with its name struck through",
+          "Press another match in the list: the card shows that one",
+          "Press Big screen for a wall or a television. Escape or Close goes back"
+        ],
+        "behaviour": [
+          "Minute shown is the one being played: 67:12 is 68′. It changes without a second counter",
+          "A new goal stays marked for 10 seconds, on every form at once",
+          "Home team is always first, left or on top",
+          "Half-time and Full time stand in place of the minute, in grey",
+          "Hide scores puts a \"?\" in place of figures and hides events and goal messages everywhere",
+          "Goal alerts are for this match only",
+          "When the feed stops the minute stops too, and a line gives the time of the last score"
+        ],
+        "states": [
+          "Default: 2-1 in the 68th minute, with six events",
+          "Goal: the figure is marked and a line names the scorer",
+          "Half-time: 1-1",
+          "Finished: Full time",
+          "No signal: the score with its age, and the minute stopped",
+          "Big screen",
+          "Not started: \"v\" and the starting time (open Eastfield Town in the list)"
+        ],
+        "keyboard": [
+          "Tab: big screen, goal alerts, hide scores, then the matches",
+          "Enter on a match: shows it",
+          "Escape: leaves the big screen"
+        ],
+        "phone": "The card comes first with smaller crests, long team names wrap under them, then the list, then the lock screen form.",
+        "a11y": [
+          "The score is read as \"2 to 1\"",
+          "A goal is announced once with the team and the new score. The minute is never announced",
+          "Goal, card and change each have a sign with a name, not only a colour"
+        ],
+        "copy": [
+          "\"Goal for Northgate United. Kit Marlow, 68′\"",
+          "\"No goal. Offside, seen on video. It is 2-1 again.\"",
+          "\"This is the score from 7:52 pm, 4 minutes ago.\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "On the lock screen and as a home screen widget: teams, score, minute, last goal"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "Two short names, the score, a tap on the wrist for a goal"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "The big screen form, or a strip in the corner over the picture"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "\"Harbour City lead 2 to 1 after 67 minutes.\""
+        }
+      ],
+      "alternatives": [
+        "stages-with-dates",
+        "flight-and-ride-status",
+        "article-pages/live-updates-page",
+        "countdowns"
+      ],
+      "states": [
+        "default",
+        "goal",
+        "half-time",
+        "finished",
+        "no-signal",
+        "big-screen"
+      ],
+      "height": 680,
+      "width": "container",
+      "apps": [
+        "any"
       ]
     }
   ],

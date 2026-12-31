@@ -3,7 +3,7 @@
 
 A score from 0 to 100 beside your text, and the one thing to do next.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/draft-previews.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/draft-previews.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Blogs, shops and help centres where many people write and search traffic matters

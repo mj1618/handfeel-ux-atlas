@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Record each guest on their own track</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1, h2, p, ul { margin: 0; } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; } body { display: flex; flex-direction: column; min-height: 100dvh; } main { width: 100%; }
+  .head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; } .head > div { flex: 1 1 260px; min-width: 0; } .head h1 { font-size: var(--fs-20); line-height: 28px; }
+  .state { display: inline-flex; align-items: center; gap: 8px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .state i { width: 10px; height: 10px; border-radius: 50%; background: var(--text-muted); } .is-rec .state { color: var(--bad); } .is-rec .state i { background: var(--bad); }
+  .tr { display: grid; gap: 12px; padding: 0; list-style: none; } .tr > li { display: grid; grid-template-columns: 210px minmax(0, 1fr) 210px; gap: 10px 24px; align-items: center; padding: 16px 20px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .mid { display: grid; gap: 8px; min-width: 0; } .wave { display: block; width: 100%; height: 48px; border-radius: var(--r-sm); background: var(--surface-2); } .wave path { fill: none; stroke: var(--text-muted); stroke-width: 2; } .is-rec .wave path { stroke: var(--accent); }
+  .lv { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 8px; align-items: center; color: var(--text-muted); } .meter { position: relative; height: 8px; border-radius: 4px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-press); overflow: hidden; } .meter span { position: absolute; inset: 0; background: var(--text); transform: scaleX(var(--v, 0)); transform-origin: 0 50%; } .meter.is-low span { background: var(--warn); } .meter.is-high span { background: var(--bad); }
+  .say { display: grid; gap: 6px; justify-items: start; min-width: 0; font-size: var(--fs-13); } .say > p { display: flex; gap: 6px; align-items: flex-start; } .say svg { flex: none; margin-top: 1px; } .ok svg { color: var(--good); } .low svg { color: var(--warn); } .say progress { width: 100%; }
+  .foot { position: sticky; bottom: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin-top: auto; padding: 14px 32px; border-top: 1px solid var(--line-press); background: var(--surface); } .foot p { flex: 1 1 220px; min-width: 0; font-size: var(--fs-13); color: var(--text-muted); } .foot .ui-btn { min-width: 132px; } .foot .red { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: currentColor; }
+  .marks { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: var(--fs-13); }
+  @media (max-width: 859px) { .tr > li { grid-template-columns: minmax(0, 1fr); padding: 14px 16px; gap: 10px; } .wave { height: 36px; } .foot { padding: 10px 16px; } .foot p { flex-basis: 100%; } .foot .ui-btn { flex: 1 1 120px; } }
+</style>
+</head>
+<body>
+<main class="ui-page" id="room">
+  <header class="head"><div><h1 id="h" tabindex="-1">Bellbird’s new library, an interview</h1><p class="ui-small ui-muted" id="sub"></p></div><span class="state"><i></i><span id="st"></span></span></header>
+  <div id="alert" hidden></div>
+  <ul class="tr" id="tr" aria-label="Tracks"></ul>
+  <p class="marks" id="marks" hidden></p>
+</main>
+<div class="foot" id="foot"></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], icon = ui.icon, esc = ui.escape;
+/* gain: how loud the microphone is set; speed: seconds of sound sent in a second */
+const G = [
+  { id: 'im', name: 'Imogen Keane', sub: 'You, host', mic: 'Desk microphone', tone: 1, gain: .72, speed: 3 },
+  { id: 'co', name: 'Colleen Marchetti', sub: 'Bellbird Primary School', mic: 'Laptop microphone', tone: 4, gain: .3, speed: .7 },
+  { id: 'an', name: 'Anneliese Pell-Rowe', sub: 'Pellrowe Interiors', mic: 'Headset', tone: 6, gain: .7, speed: 1.4 } ].map(g => ({ ...g, sent: 0, w: [], v: 0, muted: false }));
+/* ready, count, rec, sending, here */
+let phase = 'ready', t = 0, n = 3, marks = [], tick = 0;
+const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`, first = g => g.id === 'im' ? 'You' : g.name.split(' ')[0];
+const face = g => `<span class="ui-avatar ui-avatar--${g.tone}" aria-hidden="true">${g.name.split(' ').map(x => x[0]).join('').slice(0, 2)}</span>`;
+const low = g => g.gain < .4;
+$('#tr').innerHTML = G.map(g => `<li data-g="${g.id}"><div class="ui-person">${face(g)}<span class="ui-two ui-two--wrap"><span>${g.name}</span><small>${g.sub}</small></span></div><div class="mid"><svg class="wave" viewBox="0 0 400 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24h400"/></svg><div class="lv">${icon('mic', 'sm')}<div class="meter" role="img" aria-label="Level of ${g.name}"><span></span></div></div></div><div class="say" data-say></div></li>`).join('');
+const li = g => $(`[data-g="${g.id}"]`);
+/* the words beside a track; written only when they change */
+function say(g) { const pct = t ? Math.min(100, Math.floor(g.sent / t * 100)) : 0; let h;
+  if (g.gone) h = `<p class="low">${icon('alert', 'sm')}<span><b>${first(g)} closed the page.</b> ${pct}% is here. The rest waits on her computer.</span></p><button class="ui-btn ui-btn--sm" data-link="${g.id}">${g.asked ? 'Sent' : 'Send her the link again'}</button><button class="ui-btn ui-btn--sm ui-btn--ghost" data-use="${g.id}">Use the call sound for the rest</button>`;
+  else if (phase === 'here' || (phase === 'sending' && pct >= 100)) h = `<p class="ok">${icon('check-circle', 'sm')}<span><b>Here</b>, ${clock(t)}${g.mixed ? ', the end is call sound' : ''}</span></p><button class="ui-btn ui-btn--sm" data-get="${g.id}">${icon('download', 'sm')}Track</button>`;
+  else if (phase === 'sending') h = `<p><span>On its way, ${pct}%</span></p><progress class="ui-progress" max="100" value="${pct}" aria-label="Track of ${g.name}"></progress>`;
+  else if (phase === 'rec') h = `<p><span>${g.muted ? 'Muted' : g.id === 'im' ? 'Recording on your computer' : 'Recording on her computer'}</span></p><span class="ui-muted ui-num">${clock(Math.min(g.sent, t))} of ${clock(t)} is here</span>`;
+  else h = low(g) ? `<p class="low">${icon('alert', 'sm')}<span><b>Too quiet.</b> ${g.mic}</span></p><button class="ui-btn ui-btn--sm" data-ask="${g.id}" ${g.asked ? 'disabled' : ''}>${g.asked ? 'Asked, she is moving closer' : `Ask ${first(g)} to come closer`}</button>` : `<p class="ok">${icon('check-circle', 'sm')}<span><b>Sounds good.</b> ${g.mic}</span></p>`;
+  const el = $('[data-say]', li(g)); if (g.h !== h) { const f = document.activeElement?.closest?.('[data-say]') === el; el.innerHTML = h; g.h = h; if (f) $('button', el)?.focus(); } }
+function foot(focus) { const ready = phase === 'ready', here = G.filter(g => t && g.sent >= t).length;
+  $('#foot').innerHTML = ready ? `<p>${G.some(low) ? 'Colleen is hard to hear. You can start all the same.' : 'Everybody hears a count of three.'}</p><button class="ui-btn ui-btn--primary ui-btn--lg" id="rec"><span class="red"></span>Record</button>` : phase === 'count' ? `<p>Everybody sees the count.</p><button class="ui-btn ui-btn--lg" id="no">Cancel</button>` : phase === 'rec' ? `<p>Each person is recorded on their own computer. A bad line does no harm.</p><button class="ui-btn ui-btn--lg" id="mark">${icon('flag')}Mark this spot</button><button class="ui-btn ui-btn--danger ui-btn--lg" id="stop">${icon('stop')}Stop</button>` : phase === 'sending' ? `<p>${here} of 3 tracks are here. Guests are told to keep their page open.</p><button class="ui-btn ui-btn--lg" id="again">Record more</button>` : `<p>3 tracks of ${clock(t)}, all start at the same moment.</p><button class="ui-btn ui-btn--lg" id="again">Record more</button><button class="ui-btn ui-btn--primary ui-btn--lg" id="all">${icon('download')}Download 3 tracks</button>`; if (focus) $(focus)?.focus(); }
+function status() { $('#room').classList.toggle('is-rec', phase === 'rec'); $('#st').textContent = { ready: 'Not recording', count: `Starts in ${n}`, rec: `Recording ${clock(t)}`, sending: `Stopped at ${clock(t)}`, here: 'All tracks are here' }[phase]; $('#sub').textContent = phase === 'ready' ? 'Check the three levels, then record.' : phase === 'sending' ? 'The call goes on. You can keep talking.' : 'Each guest is a track of their own.'; $('#marks').hidden = !marks.length; }
+function drawMarks() { $('#marks').innerHTML = `<b>Marked</b>${marks.map(m => `<span class="ui-num">${clock(m)}</span>`).join('')}`; status(); }
+function go(p, focus) { phase = p; G.forEach(say); foot(focus); status(); if (p !== 'count') ui.say($('#st').textContent); }
+/* one person talks at a time, now and then two */
+const talks = i => { const s = Math.floor(tick / 34) % 5; return [0, 1, 2, 1, 2][s] === i ? 1 : tick % 97 < 9 && i === 0 ? .6 : .05; };
+function wave(g) { const W = g.w.slice(-100), x0 = 400 - W.length * 4; $('path', li(g)).setAttribute('d', W.length ? W.map((v, i) => { const h = Math.max(1, v * 22); return `M${x0 + i * 4 + 2} ${24 - h}v${h * 2}`; }).join('') : 'M0 24h400'); }
+function beat() { tick++; G.forEach((g, i) => { const live = !g.gone && phase !== 'here' && !g.muted; const raw = talks(i) * (.55 + .45 * Math.abs(Math.sin(tick * .9 + i * 2) * Math.cos(tick * .37 + i))); g.v = live ? raw * g.gain : 0; const m = $('.meter', li(g)); m.firstChild.style.setProperty('--v', Math.min(1, g.v * 1.25).toFixed(2)); m.classList.toggle('is-low', low(g)); m.classList.toggle('is-high', g.v > .92);
+    if (phase !== 'sending' && phase !== 'here') { g.w.push(g.v); wave(g); } }); }
+setInterval(() => { if (hf?.paused) return; beat(); if (tick % 10) return;
+  if (phase === 'count') { n--; if (n <= 0) { t = 0; G.forEach(g => { g.w = []; g.sent = 0; }); go('rec', '#stop'); } else { status(); } return; }
+  if (phase === 'rec') { t++; G.forEach(g => { g.sent = Math.min(t, g.sent + g.speed * (.6 + .4 * Math.abs(Math.sin(t)))); if (g.speed < 1) g.sent = Math.min(g.sent, t * .7); say(g); }); status(); }
+  if (phase === 'sending') { const was = G.filter(g => g.sent >= t).length; G.forEach(g => { if (!g.gone) g.sent = Math.min(t, g.sent + Math.max(1, t / 14) * g.speed); say(g); }); const now = G.filter(g => g.sent >= t).length; if (now === 3) go('here', document.activeElement?.id === 'again' ? '#again' : ''); else if (now !== was) foot(document.activeElement?.id === 'again' ? '#again' : ''); } }, 100);
+$('#foot').addEventListener('click', e => { const id = e.target.closest('button')?.id; if (!id) return;
+  if (id === 'rec' || id === 'again') { n = 3; marks = []; G.forEach(g => { g.gone = g.mixed = g.asked = false; }); go('count', '#no'); } if (id === 'no') go('ready', '#rec'); if (id === 'mark') { marks.push(t); drawMarks(); ui.say(`Marked at ${clock(t)}`); } if (id === 'stop') { go('sending', '#again'); ui.settle($('#foot')); } if (id === 'all') ui.toast('3 files saved: Imogen.wav, Colleen.wav, Anneliese.wav', { kind: 'good', replace: true }); });
+$('#tr').addEventListener('click', e => { const d = e.target.closest('button')?.dataset; if (!d) return; const g = G.find(x => x.id === (d.ask || d.link || d.use || d.get)); if (!g) return;
+  if (d.ask) { g.asked = true; say(g); setTimeout(() => { g.gain = .68; g.asked = false; say(g); if (phase === 'ready') foot(); ui.say('Colleen sounds good now'); }, 1800); }
+  if (d.link) { if (g.asked) return; g.asked = true; say(g); ui.say('Link sent'); setTimeout(() => { if (!g.gone) return; g.gone = g.asked = false; g.speed = 1.2; say(g); ui.toast('Colleen is back. The rest is on its way', { replace: true }); }, 2600); }
+  if (d.use) { g.gone = false; g.mixed = true; g.sent = t; say(g); if (G.every(x => x.sent >= t)) go('here', '#all'); } if (d.get) ui.toast(`Saved: ${g.name.split(' ')[0]}.wav, ${clock(t)}`, { replace: true }); });
+/* a recording that already ran, for the states */
+function ran(sec, a) { t = sec; for (let i = 0; i < 400; i++) { tick++; G.forEach((g, k) => { g.gain = .7; g.w.push(talks(k) * (.4 + .5 * Math.abs(Math.sin(tick * .9 + k * 2) * Math.cos(tick * .37 + k))) * .8); }); } G.forEach((g, i) => { g.sent = a[i] * t; wave(g); }); }
+const s = ui.state; if (s === 'recording') { ran(1342, [.999, .7, .99]); phase = 'rec'; marks = [312, 1105]; } if (s === 'arriving') { ran(1694, [1, .46, .82]); phase = 'sending'; G[1].speed = .3; G[2].speed = .5; } if (s === 'guest-left') { ran(1694, [1, .71, 1]); G[1].gone = true; phase = 'sending'; } if (s === 'all-here') { ran(1694, [1, 1, 1]); phase = 'here'; marks = [312, 1105]; }
+if (phase === 'ready') for (let i = 0; i < 100; i++) beat(); beat(); G.forEach(say); foot(); drawMarks();
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 The camera shows an outline for each photo that is needed and asks again if one is blurred.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Car, home and delivery damage, rented things handed back, and anything an expert judges from photos.

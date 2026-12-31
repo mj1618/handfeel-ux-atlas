@@ -4,7 +4,7 @@
 Cut a recording, put words on it, and send the finished film out.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 35 of 100, which is how likely a normal product needs this. Also called: video trimmer, clip trimmer, trim handles, trim range, cut start and end, subtitle editor, caption editor, caption timing, edit video by text, video timeline, render and share, video export, silence removal.
+9 options, most useful first. Usefulness 35 of 100, which is how likely a normal product needs this. Also called: video trimmer, clip trimmer, trim handles, trim range, cut start and end, subtitle editor, caption editor, caption timing, edit video by text, video timeline, render and share, video export, silence removal, clip maker, make a clip, create clip from transcript, cut and share a clip, quote clip, audiogram, podcast clip, clip from text, clip finder, AI clips, highlights from a long video, highlight clips, auto clips, find good clips, repurpose video, suggested highlights.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -13,6 +13,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If pieces in the middle must go, and the sound shows where: **Cut on the sound wave** (`sound-wave-cutter`). Pauses are visible, and all long ones go with one press.
 - If exact clips are cut from long recordings, by times somebody wrote down: **Type the start and end time** (`start-and-end-times`). Typing 41:07.5 is quicker than hitting it with a handle.
 - If somebody talks for most of the video: **Edit the video by its text** (`edit-by-transcript`). People find a sentence by reading, in a tenth of the time it takes to listen.
+- If short clips are made from a long talk, and somebody knows what was said: **Clip from chosen lines** (`clip-from-chosen-lines`). They read, choose the lines and get a clip. The recording stays whole.
+- If clips are wanted, but nobody has time to go through the recording: **Suggested clips from a long video** (`suggested-clips`). It offers the best parts with a reason. People only say keep or drop.
 - If clips are put in a new order, or captions are timed to the picture: **Timeline with video and caption tracks** (`timeline-with-tracks`). Order, length and gaps are all in one picture.
 - If the words of the captions have to be right: **Caption list beside the video** (`caption-list`). It reads like a text, with the time beside each line.
 - If the film is finished and has to leave the editor: **Export progress, then share** (`export-and-share`). The wait and the sending share one screen, so nobody has to sit and watch.
@@ -28,6 +30,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Edit the video by its text | Removes words and pauses | Sentences | Yes | Whole words | Good: two taps | High: speech to text |
 | Cut on the sound wave | Removes any piece | Loud and quiet | Yes | 0.1 s, stops at pauses | Good, zoom needed | Medium: reads the sound |
 | Type the start and end time | Makes one or more clips | A typed time | No, but several clips | 0.1 s, typed | Good | Low |
+| Clip from chosen lines | Makes separate clips, recording stays | Lines of the text | No, but several clips | 0.1 s with handles | Very good: tap first, tap last | High: speech to text |
+| Suggested clips from a long video | Offers clips to keep or drop | A list of suggestions | No, but several clips | 0.1 s with handles | Very good | Very high: judging what was said |
 
 ## Options
 
@@ -66,6 +70,16 @@ Drag across the wave to remove any piece. Long silences go with one press. Best 
 Type when the clip starts and ends, or press "Set to here" while you watch. Best for: Several exact clips from long recordings: webinars, lessons, meetings, hearings. Avoid when: People cut by feel and only once: handles are quicker.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors/start-and-end-times.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-editors/previews/start-and-end-times.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-editors/previews/start-and-end-times-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-editors/start-and-end-times.html)
 
+### 8. Clip from chosen lines (`clip-from-chosen-lines`)
+
+Mark lines in the text of a long recording and get a short clip of them with captions. Best for: Webinars, interviews, podcasts, lectures and meetings that give many short clips. Avoid when: The recording itself has to get shorter. Then edit the video by its text.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors/clip-from-chosen-lines.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-editors/previews/clip-from-chosen-lines.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-editors/previews/clip-from-chosen-lines-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-editors/clip-from-chosen-lines.html)
+
+### 9. Suggested clips from a long video (`suggested-clips`)
+
+Get the best short parts of a recording with a reason for each. Play, trim, then keep or drop. Best for: Teams that record talks every week and post short parts of them. Avoid when: You know which part you want. Choosing the lines yourself is quicker.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors/suggested-clips.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-editors/previews/suggested-clips.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-editors/previews/suggested-clips-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-editors/suggested-clips.html)
+
 ## Pitfalls
 
 - Overwriting the original. Save a cut as a new clip or keep the first recording for a while, and say so.
@@ -77,6 +91,7 @@ Type when the clip starts and ends, or press "Set to here" while you watch. Best
 - A progress bar that needs the page to stay open. Export on the server and send an email.
 - A percentage that stands at 99 for a minute. Count the upload and the finishing work too.
 - Captions that change faster than people read. Warn above about 20 letters a second.
+- A suggested clip with only a score. Say why it was chosen and what is weak about it, or people have to watch it all.
 
 ## Often used with it
 

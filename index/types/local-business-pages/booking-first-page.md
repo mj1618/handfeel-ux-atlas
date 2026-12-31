@@ -3,7 +3,7 @@
 
 The next free times are on the first screen. Press one, add name and mobile, done.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Places with many regulars and links from a text, a profile or a card
@@ -90,7 +90,7 @@ The settings shrink to one box, "Cut and blow-dry, $95, shoulder hair, Northcote
 - [Service and price list page](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/service-and-price-list-page.md): Every service with its time and price. Add one or more, see the total, then pick a time.
 - Alternative to [Next available slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/first-free.md) in Booking pages and time slots: The next few free times as large buttons, with no calendar to search.
 - Alternative to [Hotel website with booking bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-websites/hotel-website-with-booking-bar.md) in Hotel websites: A big picture of the hotel with a date box on it. Choose dates and every room shows its total.
-- Alternative to [Clinic website with online booking](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinic-websites/clinic-website-with-online-booking.md) in Clinic websites: The next free times stand beside the heading; doctors, fees and the map follow below.
+- Alternative to [Clinic website with online booking](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinic-websites/clinic-website-with-online-booking.md) in Clinic, hospital, vet and pharmacy websites: The next free times stand beside the heading; doctors, fees and the map follow below.
 
 ## Tested by agents, not by people
 

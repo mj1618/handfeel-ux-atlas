@@ -214,11 +214,11 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Rights picker for a key or app `access-scopes-picker` | component | 28 | reviewed | `integrations` | 1 of 4 | Give a key only what it needs |
 | Agent run replay `agent-run-replay` | component | 28 | reviewed | `agent-filmstrip-scrubber` | 0 of 2 | Watch again what an agent did, step by step |
 | AI text check `ai-content-detector` | screen | 28 | built | `ai-content-checks` | 4 of 4 | Estimate whether a text or picture was made by a machine |
-| AI interviewer `ai-interviewer` | screen | 28 | mapped |  | 0 of 3 | An AI asks, follows up and records the answers |
+| AI interviewer `ai-interviewer` | screen | 28 | built | `surveys` | 1 of 3 | An AI asks, follows up and records the answers |
 | Skills for an AI `ai-skill-library` | screen | 28 | built | `ai-settings` | 1 of 3 | Reusable know-how an assistant can load when needed |
 | Assistant orb `assistant-orb` | element | 28 | reviewed | `voice-attention-ring` | 0 of 7 | Moving ball: an assistant listens, thinks or speaks. We only have it inside voice-barge-in-live |
 | Branch picker `branch-picker` | component | 28 | built | `code-history-and-branches` | 3 of 3 | Search, switch or make a branch |
-| Parts palette `builder-component-palette` | component | 28 | mapped |  | 0 of 3 | Find a ready part and drag it in |
+| Parts palette `builder-component-palette` | component | 28 | built | `page-builders` | 1 of 3 | Find a ready part and drag it in |
 | Business glossary `business-glossary` | screen | 28 | built | `glossary-pages` | 1 of 1 | Agreed meanings with owner |
 | Chat outline `chat-outline` | component | 28 | built | `ai-assistant-pages` | 1 of 3 | Jump between the questions of a long chat |
 | Theme generator `colour-theme-maker` | screen | 28 | built | `colour-pickers` | 1 of 2 | Make a set of colours from one and check contrast |
@@ -248,7 +248,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Bucket browser `storage-browser` | screen | 28 | built | `file-managers` | 0 of 2 | Folders of files in cloud storage, with links |
 | Sync runs `sync-run-history` | screen | 28 | reviewed | `integrations` | 1 of 2 | What came over, what failed and when it runs again |
 | Teach a task by doing it once `teach-by-showing` | flow | 28 | mapped |  | 1 of 3 | Record the steps, then let the machine repeat them |
-| Terminal replay `terminal-replay` | component | 28 | mapped |  | 0 of 3 | Show how a command line tool works without running it |
+| Terminal replay `terminal-replay` | component | 28 | built | `code-blocks` | 1 of 3 | Show how a command line tool works without running it |
 | Text to speech studio `text-to-speech-studio` | screen | 28 | built | `ai-generators` | 1 of 5 | Turn a script into spoken sound, line by line |
 | Wait or approval in a flow `wait-step` | component | 28 | built | `automation-steps` | 2 of 3 | Hold until a time or until someone says yes |
 | Role play with an AI `ai-role-play` | screen | 27 | mapped |  | 0 of 3 | Practise a hard talk and see how it went |

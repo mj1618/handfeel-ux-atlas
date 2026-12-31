@@ -3,7 +3,7 @@
 
 Related buttons in one joined strip or one row. What does not fit goes behind More.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Three to eight actions on one thing: an invoice, a selected row, a document, a picture to zoom.

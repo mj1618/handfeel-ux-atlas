@@ -3,7 +3,7 @@
 
 Fields at the left, the page at the right. It changes with every key.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/draft-previews.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/draft-previews.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Product texts, landing pages, emails and other short texts in a fixed design

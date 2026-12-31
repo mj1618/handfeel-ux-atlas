@@ -3,7 +3,7 @@
 
 The form is locked until you press "Unlock to edit". Saving locks it again.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/read-only-forms.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/read-only-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Live or finished records that are read often and changed rarely: customers, price lists, published pages.
@@ -77,5 +77,6 @@ The bar breaks in two lines and its buttons share the full width.
 - [Edit one section at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/section-by-section.md) in Saving changes: The page shows plain text. Edit opens one section as a form, with its own Save.
 - [Section edit mode](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists/edit-the-group.md) in Details and inline editing: Edit turns one section into a form, with Save and Cancel for that section.
 - [Read-only and disabled fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/read-only-forms/read-only-fields.md): The same form with quiet boxes: you can select and copy, but not type.
+- Alternative to [Lock after checking](https://mj1618.github.io/handfeel-ux-atlas/index/types/read-only-forms/lock-after-checking.md): Somebody checks the record and locks it. Unlocking needs the right and a reason that is kept.
 - Alternative to [Edit and Done button](https://mj1618.github.io/handfeel-ux-atlas/index/types/single-job-buttons/edit-and-done-button.md) in Archive, print, swap, lock and other single-job buttons: Edit shows rename, move and remove tools on every row; Done puts them away.
 - Alternative to [Lock button](https://mj1618.github.io/handfeel-ux-atlas/index/types/single-job-buttons/lock-button.md) in Archive, print, swap, lock and other single-job buttons: A padlock on the row stops it from being moved or changed, and says who locked it.

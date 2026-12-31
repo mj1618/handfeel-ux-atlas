@@ -3,7 +3,7 @@
 
 Type a word and step from match to match with arrows, inside the open chat.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/conversation-tools.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/conversation-tools.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any chat with more than a few weeks of messages: teams, customers, groups.
@@ -82,3 +82,4 @@ The field and the close button fill the first row. Count, arrows, person and cal
 
 - [Message search with filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/conversation-tools/message-search-with-filters.md): Search all conversations; from:, in: and after: narrow it, results show who said it where.
 - [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md): Let someone type a few words and get to the right thing.
+- Alternative to [Export a conversation](https://mj1618.github.io/handfeel-ux-atlas/index/types/conversation-tools/take-the-conversation-out.md): Choose dates and what goes along, see the pages, and get the chat as one PDF or text.

@@ -78,6 +78,6 @@ Instruments three in a row. Times go under the teacher, across the full width. T
 ## Also consider
 
 - [Tutor website by subject and year](https://mj1618.github.io/handfeel-ux-atlas/index/types/coach-and-therapist-websites/tutor-website.md) in Coach, therapist and tutor websites: “I need help with maths in year 9”: one tutor, one result and three trial lesson times.
-- [Choose your doctor](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinic-websites/choose-your-doctor.md) in Clinic websites: Doctors as rows with a face, what they are good at and their next free times. Three filters.
+- [Choose your doctor](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinic-websites/choose-your-doctor.md) in Clinic, hospital, vet and pharmacy websites: Doctors as rows with a face, what they are good at and their next free times. Three filters.
 - [Service, staff, then time](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/what-who-when.md) in Booking pages and time slots: Choose the service, then the person, then a time that fits both.
 - [Staff profile pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-profile-pages.md): Decide for one doctor, lawyer or agent and get a time with them.

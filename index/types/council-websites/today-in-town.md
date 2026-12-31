@@ -3,7 +3,7 @@
 
 What is open, moved or closed today, what is on, and any other day of the week.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Towns with daily news: beaches, markets, road works, storms
@@ -76,4 +76,4 @@ Rows without their labels, events below. All seven days fit in one line.
 - [Open today, with a day picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages/today-first-visit-page.md) in Plan your visit pages: The headline says "Open today until 5:00 pm". Press another day and the whole page changes.
 - Alternative to [Emergency information page](https://mj1618.github.io/handfeel-ux-atlas/index/types/emergency-and-public-works-pages/emergency-information-page.md) in Emergency and public works pages: The instruction is the title, then four numbered steps, the numbers to call and dated updates.
 - Alternative to [My address: services at your home](https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites/services-at-my-address.md): Type your address once and see bin day, road works, plans nearby, rates and your councillor.
-- Alternative to [Text-only emergency page](https://mj1618.github.io/handfeel-ux-atlas/index/types/emergency-and-public-works-pages/text-only-emergency-page.md) in Emergency and public works pages: Only words: the instruction, the steps, the numbers. Loads on a bad connection and stays offline.
+- Alternative to [Library website with catalogue and loans](https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites/library-search-and-loans.md): Search the catalogue, see which branch has it now and reserve it. Your loans stand beside it.

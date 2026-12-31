@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App icon for the home screen</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* a ground that stays dark in light and dark themes, and what stands on it */
+  :root { --dark: light-dark(var(--text), var(--bg)); --on-dark: light-dark(var(--surface), var(--text)); --lit: light-dark(var(--surface), var(--text)); --on-lit: light-dark(var(--text), var(--bg)); }
+  body { background: var(--bg); }
+  .demo { max-width: 1000px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); } .demo :is(p, h2, h3) { margin: 0; }
+  .demo .cap { margin: 0 0 var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .forms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6); align-items: start; } .forms > section { min-width: 0; } .forms > .wide { grid-column: 1 / -1; }
+  .ui-card { padding: var(--sp-5); overflow-wrap: anywhere; } svg.app { display: block; flex: none; overflow: visible; }
+  .bench { display: grid; grid-template-columns: 260px minmax(0, 1fr) 236px; gap: var(--sp-8); align-items: center; }
+  .stage { display: grid; place-items: center; height: 260px; border-radius: var(--r-md); background: var(--surface-2); } .set { display: grid; gap: var(--sp-4); } .set .ui-segment { max-width: 100%; } .set .ui-field > p { margin: 0; }
+  .verdict { display: flex; gap: 8px; align-items: flex-start; font-size: var(--fs-14); line-height: 20px; min-height: 40px; } .verdict .ui-icon { flex: none; } .verdict.is-ok .ui-icon { color: var(--good); } .verdict.is-bad { color: var(--bad); }
+  .phone { border-radius: 28px; padding: 26px 18px 20px; background: color-mix(in oklab, var(--accent) 22%, var(--lit)); color: var(--on-lit); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 8px; } .phone.is-dark { background: color-mix(in oklab, var(--accent) 26%, var(--dark)); color: var(--on-dark); }
+  .phone div { display: grid; justify-items: center; gap: 6px; font-size: 12px; line-height: 16px; min-width: 0; } .phone b { font-weight: var(--fw-strong); }
+  .row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--sp-3); } .row > div { display: grid; justify-items: center; align-content: end; gap: var(--sp-3); text-align: center; } .row small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  #sizes svg { max-width: 100%; height: auto; }
+  .no small { color: var(--text); }
+  @media (max-width: 960px) { .bench { grid-template-columns: 220px minmax(0, 1fr); gap: var(--sp-6); } .stage { height: 220px; } .phone { grid-column: 1 / -1; grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .demo { padding: var(--sp-4); } .forms, .bench { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .ui-card { padding: var(--sp-4); } .phone { grid-template-columns: repeat(3, minmax(0, 1fr)); } .set .ui-segment { display: flex; } .set .ui-segment button { flex: 1; padding-inline: 4px; } }
+</style>
+</head>
+<body>
+<main class="demo"><h1 class="ui-sr">App icon for the home screen</h1>
+  <div class="forms">
+    <section class="wide"><h2 class="cap">One square picture. The phone cuts the shape and changes the colours, so the mark stays in the middle</h2>
+      <div class="ui-card bench"><div class="stage" id="big"></div>
+        <div class="set"><span class="ui-segment" id="shape" role="group" aria-label="Shape the phone cuts"></span><span class="ui-segment" id="look" role="group" aria-label="Colours"></span>
+          <div class="ui-field"><label class="ui-label" for="size">Size of the mark <output for="size" data-text="{}%" class="ui-label__hint"></output></label><input class="ui-range" type="range" id="size" min="30" max="100" value="46"></div>
+          <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="safe" checked><span>Show the safe middle</span></label><p class="verdict" id="verdict" role="status"></p></div>
+        <div class="phone" id="phone"></div></div></section>
+    <section><h2 class="cap">Every shape a phone may cut</h2><div class="ui-card row" id="shapes"></div></section>
+    <section><h2 class="cap">Three versions: light, dark and one colour</h2><div class="ui-card row" id="looks"></div></section>
+    <section><h2 class="cap">Sizes to supply, and the smallest it is shown at</h2><div class="ui-card row" id="sizes"></div></section>
+    <section><h2 class="cap">What goes wrong</h2><div class="ui-card row no" id="wrong"></div></section>
+  </div>
+</main>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), SHAPES = [['round', 'Circle'], ['soft', 'Rounded'], ['super', 'Squircle'], ['square', 'Square']], LOOKS = [['light', 'Light'], ['dark', 'Dark'], ['mono', 'One colour']];
+  /* a squircle: between a circle and a square, with no point where the curve starts */
+  const SUPER = 'M' + Array.from({ length: 73 }, (_, i) => { const t = i / 72 * 2 * Math.PI, c = Math.cos(t), s = Math.sin(t), p = (v) => (50 + Math.sign(v) * 50 * Math.abs(v) ** .4).toFixed(2); return p(c) + ' ' + p(s); }).join('L') + 'Z';
+  const cut = (k) => ({ round: '<circle cx="50" cy="50" r="50"/>', soft: '<rect width="100" height="100" rx="23"/>', super: `<path d="${SUPER}"/>`, square: '<rect width="100" height="100" rx="4"/>' })[k];
+  const PAINT = { light: ['var(--accent)', 'var(--on-accent)'], dark: ['var(--dark)', 'color-mix(in oklab, var(--accent) 45%, var(--on-dark))'], mono: ['color-mix(in oklab, var(--c4) 30%, var(--lit))', 'color-mix(in oklab, var(--c4) 45%, var(--on-lit))'] };
+  let n = 0;
+  /* the mark is 19.4 of 32 units high; "tall" is its height in percent of the picture */
+  const mark = (tall, col) => `<g transform="translate(50 50) scale(${tall / 19.4}) translate(-16 -16)" fill="none" stroke="${col}" stroke-width="3.4" stroke-linecap="round"><path d="M10 8v16M22 8v16M10 17c2-2.4 4-2.4 6 0s4 2.4 6 0"/></g>`;
+  const app = (px, shape, look = 'light', { tall = 46, safe, name = '', inner } = {}) => { const id = 'c' + n++, [bg, fg] = PAINT[look];
+    return `<svg class="app" width="${px}" height="${px}" viewBox="0 0 100 100" ${name ? `role="img" aria-label="${name}"` : 'aria-hidden="true"'}><clipPath id="${id}">${cut(shape)}</clipPath>${safe && shape !== 'square' ? `<rect width="100" height="100" fill="none" stroke="var(--line-field)" stroke-width=".6" stroke-dasharray="2 2"/>` : ''}<g clip-path="url(#${id})">${inner || `<rect width="100" height="100" fill="${bg}"/>${mark(tall, fg)}`}</g>${safe ? `<circle cx="50" cy="50" r="40" fill="none" stroke="${shape === 'none' ? 'currentColor' : fg}" stroke-width=".8" stroke-dasharray="2.5 2"/>` : ''}</svg>`; };
+  let shape = 'round', look = 'light';
+  const NEXT = [['mail', 'Mail'], ['calendar', 'Calendar'], ['chat', 'Chat'], ['image', 'Photos'], ['map-pin', 'Maps']];
+  const seg = (el, list) => { el.innerHTML = list.map(([k, t]) => `<button data-value="${k}">${t}</button>`).join(''); };
+  function draw() {
+    const tall = +$('size').value, far = 12.4 * tall / 19.4; /* how far the mark reaches from the middle */
+    for (const [el, v] of [[$('shape'), shape], [$('look'), look]]) el.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v));
+    $('big').innerHTML = app(innerWidth < 961 ? 172 : 204, shape, look, { tall, safe: $('safe').checked, name: `App icon, ${shape === 'round' ? 'in a circle' : 'cut by the phone'}` });
+    const ok = far <= 40, v = $('verdict'), text = ok ? 'Inside the safe middle: no phone cuts into the mark.' : far <= 50 ? 'Over the edge of the safe middle. Some phones may cut it.' : 'Too large: a round icon cuts the ends off.';
+    v.className = 'verdict ' + (ok ? 'is-ok' : 'is-bad'); if (v.dataset.t !== text) { v.dataset.t = text; v.innerHTML = ui.icon(ok ? 'check-circle' : 'alert') + `<span>${text}</span>`; }
+    const p = $('phone'); p.classList.toggle('is-dark', look === 'dark'); const [bg, fg] = look === 'light' ? ['var(--lit)', 'var(--on-lit)'] : PAINT[look];
+    const cell = (svg, t) => `<div>${svg}<span>${t}</span></div>`, others = NEXT.map(([i, t]) => cell(app(52, shape, look, { inner: `<rect width="100" height="100" fill="${bg}"/><svg x="26" y="26" width="48" height="48" color="${fg}" class="ui-icon"><use href="#i-${i}"/></svg>` }), t));
+    others.splice(1, 0, cell(app(52, shape, look, { tall }), '<b>Harbour</b>')); p.innerHTML = others.join('');
+  }
+  seg($('shape'), SHAPES); seg($('look'), LOOKS);
+  $('shape').addEventListener('ui:change', (e) => { shape = e.detail.value; draw(); }); $('look').addEventListener('ui:change', (e) => { look = e.detail.value; draw(); });
+  $('size').addEventListener('input', draw); $('safe').addEventListener('change', draw); let w = innerWidth < 961; addEventListener('resize', () => { if (w !== innerWidth < 961) { w = !w; draw(); } });
+  const fig = (svg, t) => `<div>${svg}<small>${t}</small></div>`;
+  $('shapes').innerHTML = SHAPES.map(([k, t]) => fig(app(64, k), t)).join(''); $('looks').innerHTML = LOOKS.map(([k, t]) => fig(app(64, 'super', k), t)).join('');
+  $('sizes').innerHTML = [[88, '1024 px, app store'], [64, '512 px, web app'], [44, '192 px, web app'], [24, '24 px, in a list']].map(([px, t]) => fig(app(px, 'soft'), t)).join('');
+  const plate = '<rect width="100" height="100" fill="var(--lit)"/>';
+  $('wrong').innerHTML = fig(app(64, 'round', 'light', { inner: `<rect width="100" height="100" fill="var(--accent)"/><text x="50" y="57" text-anchor="middle" font-size="19" font-weight="700" fill="var(--on-accent)">Harbour Supplies</text>` }), 'The whole name is cut')
+    + fig(app(64, 'round', 'light', { inner: `${plate}<rect x="18" y="18" width="64" height="64" rx="15" fill="var(--accent)"/>${mark(30, 'var(--on-accent)')}<circle cx="50" cy="50" r="49.200" fill="none" stroke="var(--line-press)" stroke-width="1.600"/>` }), 'Own corners: a tile in a tile') + fig(app(64, 'round', 'light', { tall: 88 }), 'Too large: ends are gone');
+  document.addEventListener('ui:state', ({ detail: { state } }) => { shape = 'round'; look = 'light'; let s = 46; if (state === 'dark') { look = 'dark'; shape = 'super'; } if (state === 'one-colour') { look = 'mono'; shape = 'super'; } if (state === 'cut-off') s = 92; $('size').value = s; draw(); });
+})();
+</script>
+</body>
+</html>

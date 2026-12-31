@@ -4,7 +4,7 @@
 Answer questions, find out what I know, and get better at the rest.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 40 of 100, which is how likely a normal product needs this. Also called: quiz player, exam, online test, test taking, assessment, knowledge check, multiple choice, practice test, flashcards, live quiz, compliance test, certification exam, question navigator, trivia.
+8 options, most useful first. Usefulness 40 of 100, which is how likely a normal product needs this. Also called: quiz player, exam, online test, test taking, assessment, knowledge check, multiple choice, practice test, flashcards, live quiz, compliance test, certification exam, question navigator, trivia, fill in the blanks, fill in the blank, gap fill, cloze, cloze test, drag the words, missing words, complete the sentence, placement test, level test, adaptive test, skill check, where to start, computerized adaptive testing, find your level.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If facts have to stay in the head for months: terms, rules, vocabulary: **Flashcards** (`flashcards`). People have to recall the answer instead of recognising it, and each card comes back just before it is forgotten.
 - If a group is together, in a room or on a call, and should wake up or talk: **Live quiz with a host** (`live-quiz`). Everybody answers at the same moment, and the spread of answers starts the conversation.
 - If you are not sure whether to show the answer after each question or at the end: **Quiz with instant feedback** (`instant-feedback-quiz`). For practice show it at once. Keep it back only when the result counts, and then use the full test.
+- If the exact word matters: languages, terms, steps of a procedure: **Fill the gaps** (`fill-the-gaps`). The answer stands in its sentence, and one text holds several small answers.
+- If people come with very different knowledge and should not all start at the beginning: **Test that finds your level** (`find-your-level`). Three to nine questions find the place to start, because each answer picks the next question.
 
 ## Compare
 
@@ -24,7 +26,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Quiz on one page | All, on one page | After handing in | Yes, just scroll | 3 to 10 questions | Good: one long column | Yes, with low stakes |
 | Quiz with instant feedback | One | Right after each answer | No, missed ones come back | 5 to 15 questions | Best: one thumb | No, it is practice |
 | Full test with question navigator | One, with a map of all | Later, in the result | Yes, until handed in | 15 to 100 questions | Good: the map is a sheet | Yes, made for it |
+| Fill the gaps | One text, several gaps | After Check, gap by gap | Yes, the missed ones | 3 to 10 gaps | Good: press the words | Can, best for practice |
 | Results with targeted practice | Only the missed ones | All at once, with reasons | No, but practise again | 3 to 5 per round | Good | Shows the one that counted |
+| Test that finds your level | One, picked by your answers | Never, only where to start | No | 3 to 9 questions | Best: one thumb | No, it gives a start |
 | Flashcards | One, without choices | When you ask for it | Undo the last rating | 5 to 20 cards a day | Best: one thumb | No, you judge yourself |
 | Live quiz with a host | One, set by the host | When the host shows it | Until time is up | 4 to 10 questions | Best: the phone is the pad | No, for the group |
 
@@ -45,17 +49,27 @@ One question at a time. Press Check and see at once if you were right, and why. 
 One question, beside it a numbered map of all: answered, open, marked. Hand in once. Best for: Tests that count: certificates, licences, courses, hiring, yearly compliance, 15 questions and more. Avoid when: It is practice or a short check, where the map, the clock and the review only add worry.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes/test-with-question-navigator.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/quizzes/previews/test-with-question-navigator.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/quizzes/previews/test-with-question-navigator-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/quizzes/test-with-question-navigator.html)
 
-### 4. Results with targeted practice (`results-with-targeted-practice`)
+### 4. Fill the gaps (`fill-the-gaps`)
+
+The answer goes into the sentence: choose it, type it or drag it. Each gap is marked alone. Best for: Languages, terms, rules and procedures, where the right word in its place shows that somebody understood. Avoid when: Several words would be right and only one is accepted. Then ask a question with answers to choose from.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes/fill-the-gaps.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/quizzes/previews/fill-the-gaps.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/quizzes/previews/fill-the-gaps-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/quizzes/fill-the-gaps.html)
+
+### 5. Results with targeted practice (`results-with-targeted-practice`)
 
 The result lists topics, weakest first. One button starts a short round on that topic. Best for: After any test that can be taken again: courses, certificates, compliance, licence practice. Avoid when: There are fewer than three questions for each topic, or the test decides once and for all.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes/results-with-targeted-practice.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/quizzes/previews/results-with-targeted-practice.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/quizzes/previews/results-with-targeted-practice-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/quizzes/results-with-targeted-practice.html)
 
-### 5. Flashcards (`flashcards`)
+### 6. Test that finds your level (`find-your-level`)
+
+Questions get harder or easier with each answer until it is clear where you should start. Best for: Language courses, software training and maths, where people arrive with very different knowledge. Avoid when: The result counts, or everybody has to be asked the same. Then use the full test.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes/find-your-level.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/quizzes/previews/find-your-level.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/quizzes/previews/find-your-level-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/quizzes/find-your-level.html)
+
+### 7. Flashcards (`flashcards`)
 
 See a question, recall it, turn the card, say if you knew it. It returns when due. Best for: Facts that must stay for months: terms, vocabulary, rules, product knowledge, medical and legal facts. Avoid when: You need proof of what somebody knows, or the subject is about judging cases rather than recalling facts.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes/flashcards.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/quizzes/previews/flashcards.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/quizzes/previews/flashcards-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/quizzes/flashcards.html)
 
-### 6. Live quiz with a host (`live-quiz`)
+### 8. Live quiz with a host (`live-quiz`)
 
 A host runs the questions on a big screen, and everybody answers on their own phone. Best for: Training days, classes, all-hands and team calls, to wake people up and start a conversation. Avoid when: People take part at different times, or the result is used to judge anybody.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes/live-quiz.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/quizzes/previews/live-quiz.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/quizzes/previews/live-quiz-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/quizzes/live-quiz.html)
@@ -74,6 +88,7 @@ A host runs the questions on a big screen, and everybody answers on their own ph
 - An unclear question and nobody to tell. Put “Question unclear?” under each one, and correct the marks afterwards.
 - The score alone. “14 of 20” does not say what to do next; the weakest topic and a button do.
 - Points for speed. They reward fast readers and people with a good connection, not those who know most.
+- A level test whose result cannot be changed. One slip, and somebody sits in lessons they know for weeks.
 
 ## Often used with it
 

@@ -3,7 +3,7 @@
 
 Title, picture, audience, check: one question per screen while the upload runs below.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who publish seldom, phones, and teams with a fixed order.
@@ -80,3 +80,4 @@ Only the current step keeps its name. The example stands below the first two que
 
 - [Video upload with details form](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing/upload-with-details-form.md): Fill in title, picture and audience beside the video while the file loads.
 - [Copyright check before publishing](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing/copyright-check.md): Shows which seconds belong to somebody else, and lets you swap, remove or cut them.
+- Alternative to [Choose the cover picture of a video](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing/choose-the-cover-picture.md): Take a suggested frame, slide to any moment of the video, or upload a picture of your own.

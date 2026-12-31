@@ -3,7 +3,7 @@
 
 Pick works and shows. The page adds up rooms, time and ticket, and says if they are on show.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Museums, zoos and gardens whose visitors come for certain works, shows or animals
@@ -83,4 +83,5 @@ Pictures in two columns, your visit below them. A bar at the bottom counts what 
 - [Visitor route by time available](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages/visitor-route.md): Say how much time you have and get a numbered route on the floor plan.
 - [Open today, with a day picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages/today-first-visit-page.md): The headline says "Open today until 5:00 pm". Press another day and the whole page changes.
 - [Visitor information page](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages/visitor-information-page.md): Hours, price and address on top, then every question people ask, each with a short answer.
+- Alternative to [Destination guide by month and days](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages/what-to-do-this-season.md): Choose the month and how many days. A plan, the events and the places to stay change with it.
 - Alternative to [Game world map first](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-and-game-websites/game-world-map-first.md) in Band and video game websites: A map of the game fills the screen. Press a place to see it and what you do there.

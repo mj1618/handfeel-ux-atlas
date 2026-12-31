@@ -3,7 +3,7 @@
 
 Every hotel of the company in a list beside a map, each with its price for your dates.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-websites.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Companies with 4 to 60 hotels, holiday parks or holiday homes

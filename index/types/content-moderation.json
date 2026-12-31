@@ -3,7 +3,7 @@
  "name": "Reporting and moderating content",
  "section": "messaging",
  "job": "Say that a post is wrong, decide on it fairly, and tell both sides.",
- "summary": "Report dialog, moderation queue, approval first, case page, warn to ban, removal notice, mute and block.",
+ "summary": "Report dialog, queue, approval first, automatic rules, case page, close a thread, ban, notice, mute.",
  "usefulness": 52,
  "aka": [
   "report content",
@@ -20,7 +20,18 @@
   "ban user",
   "appeal",
   "takedown notice",
-  "user-generated content"
+  "user-generated content",
+  "automod",
+  "auto moderation",
+  "automatic moderation",
+  "blocked words",
+  "moderation filters",
+  "content rules",
+  "lock thread",
+  "close topic",
+  "turn off replies",
+  "lock conversation",
+  "disable comments"
  ],
  "tags": [
   "report",
@@ -30,7 +41,10 @@
   "ban",
   "appeal",
   "spam",
-  "comments"
+  "comments",
+  "rules",
+  "automation",
+  "lock"
  ],
  "decide": [
   {
@@ -67,6 +81,16 @@
    "if": "Somebody is annoyed but no rule is broken",
    "use": "mute-and-block",
    "because": "It works at once, needs nobody’s decision, and keeps weak reports out of the queue."
+  },
+  {
+   "if": "The same kind of bad post comes again and again",
+   "use": "automatic-rules",
+   "because": "The rule acts within a second, at night too. The try on past posts shows how many good ones it would catch."
+  },
+  {
+   "if": "The thread has gone wrong or is finished, but is worth reading",
+   "use": "close-a-thread",
+   "because": "It ends the quarrel without removing what is useful, and everybody reads why."
   }
  ],
  "compare": {
@@ -126,6 +150,20 @@
     "None",
     "Hides real abuse from you",
     "Good: list, then thread"
+   ],
+   "automatic-rules": [
+    "Moderators who set it up",
+    "The moment it is sent",
+    "An hour, then a look weekly",
+    "Good posts caught by a word",
+    "Fair: one rule at a time"
+   ],
+   "close-a-thread": [
+    "Moderators",
+    "Now, later, or after silence",
+    "Seconds per thread",
+    "People feel shut up",
+    "Very good: a sheet"
    ]
   }
  },
@@ -165,7 +203,8 @@
   "comments",
   "notification-centres",
   "toasts",
-  "bulk-actions"
+  "bulk-actions",
+  "rule-builders"
  ],
  "sources": [
   {
@@ -214,6 +253,46 @@
    "publisher": "arXiv",
    "howUsed": "Survey of 110 moderators: over 84% at least sometimes leave the queue for context, and about three in four met others on the same report. Reason for moderation-case-page and for “Tess is looking at this”.",
    "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Watched Words Reference Guide",
+   "url": "https://meta.discourse.org/t/configure-and-use-watched-words-in-your-community/241735",
+   "publisher": "Discourse Meta",
+   "howUsed": "Words lead to an action: block, hold for approval, replace. A Test button shows what a text would set off. Basis for automatic-rules.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Learn about comment settings",
+   "url": "https://support.google.com/youtube/answer/9483359?hl=en",
+   "publisher": "YouTube Help",
+   "howUsed": "Ready filters with a strength (basic, strict, all), blocked words and links. What is caught waits under Held.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Discourse Moderation Guide, part 3: managing content",
+   "url": "https://meta.discourse.org/t/discourse-moderation-guide-part-3-managing-content/406266",
+   "publisher": "Discourse Meta",
+   "howUsed": "A topic timer closes a topic at a set time and says when it opens again. Basis for close-a-thread.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Locking conversations",
+   "url": "https://docs.github.com/en/communities/moderating-comments-and-conversations/locking-conversations",
+   "publisher": "GitHub",
+   "howUsed": "A conversation is locked for good or for a time, with a reason that everybody can see.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Settings Discussion screen",
+   "url": "https://wordpress.org/documentation/article/settings-discussion-screen/",
+   "publisher": "WordPress",
+   "howUsed": "Comments close by themselves after a number of days; comments with many links are held.",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -462,15 +541,15 @@
    ],
    "linkedFrom": [
     {
+     "ref": "content-moderation/automatic-rules",
+     "as": "alternative"
+    },
+    {
      "ref": "content-moderation/approve-before-publishing",
      "as": "alternative"
     },
     {
-     "ref": "fraud-reviews/fraud-review-queue",
-     "as": "alternative"
-    },
-    {
-     "ref": "message-threads/likely-abuse-kept-apart",
+     "ref": "content-moderation/close-a-thread",
      "as": "alternative"
     }
    ],
@@ -711,6 +790,10 @@
    ],
    "linkedFrom": [
     {
+     "ref": "content-moderation/close-a-thread",
+     "as": "alternative"
+    },
+    {
      "ref": "review-management/dispute-a-review",
      "as": "alternative"
     },
@@ -726,6 +809,125 @@
     521
    ],
    "previewPhone": "web/messaging/content-moderation/previews/removal-notice-and-appeal-phone.jpg"
+  },
+  {
+   "id": "automatic-rules",
+   "name": "Automatic rules",
+   "usefulness": 45,
+   "idea": "Write \"if a post has this, then hold it\", and see which past posts it would have caught.",
+   "bestFor": "Communities, shops and comment sections with the same spam, insults or questions every week.",
+   "avoidWhen": "A handful of posts a day. People decide better and it is no work.",
+   "tradeoffs": {
+    "gains": [
+     "Acts at once, day and night",
+     "Shows its mistakes on real posts before anybody is hit",
+     "Can help as well as punish: a ready answer to a common question"
+    ],
+    "costs": [
+     "Words out of context: \"I was so stupid\" is no insult",
+     "Rules nobody looks at any more go on hitting people"
+    ]
+   },
+   "seenIn": [
+    "Discourse watched words",
+    "YouTube comment settings",
+    "WordPress"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "List of rules at the left: name, what it does, on with the number of posts in 30 days, or off",
+     "The rule at the right: name",
+     "If: one or more conditions. With two or more, \"all are true\" or \"any is true\"",
+     "Then: Hold it, Remove it, Answer it, and the words the writer reads",
+     "The try: \"3 of the last 412 posts would have been held\", each post with the words that set it off, and what the team had done with it",
+     "Save changes or Turn on, and Turn off"
+    ],
+    "flow": [
+     "Press New rule. It is off until you turn it on",
+     "Choose a condition: words, a link, a new member, a number of reports, an account number, all capitals",
+     "Choose what happens. The message is filled in and can be changed",
+     "Read the try. Posts the team had kept stand first with a warning",
+     "Change the rule until the good posts are gone from the list, then turn it on"
+    ],
+    "behaviour": [
+     "The try runs again at every change, on the posts of the last 30 days. Nothing happens to those posts",
+     "A rule that removes and would have hit a good post offers \"Hold instead\"",
+     "Ready filters, such as Insults, have no conditions but a strength: low, medium, high",
+     "While a rule that is on is being changed, the old version works until you save",
+     "Rules look at each new post once, when it is sent or edited. Team members are left out",
+     "If two rules fit, the harder step counts: remove, then hold, then answer",
+     "Each step is in the log with the name of the rule, and a held post lands in the approval list",
+     "A changed message stays when you change the step. An untouched one follows it"
+    ],
+    "states": [
+     "Default: links from new members are held",
+     "Good post caught: a word rule that removes hits a post the team kept",
+     "Ready filter: insults, medium",
+     "New rule: empty, nothing to try yet"
+    ],
+    "keyboard": [
+     "Tab goes through If, Then, message, try",
+     "Enter in a field saves the rule",
+     "Left and right change the step or strength"
+    ],
+    "phone": "The list becomes a select with New beside it. If and Then stand above their fields. Each post in the try has the verdict below it.",
+    "a11y": [
+     "The result of the try is a polite live region",
+     "Conditions are numbered in their labels",
+     "Verdicts have words and an icon, not only a colour"
+    ],
+    "copy": [
+     "Write the rule as a sentence: \"If a post has a link and is by a member newer than 7 days, hold it\"",
+     "Tell the writer what set it off, and what to do",
+     "\"The team kept one of them\", not \"False positive rate 33%\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Turning a rule off when it goes wrong, and reading what it caught. Rules are written on a large screen"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "\"40 posts held in 10 minutes\", with Turn the rule off"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "The same rules in a text file, for people who keep them under version control"
+    }
+   ],
+   "alternatives": [
+    "approve-before-publishing",
+    "moderation-queue",
+    "rule-builders/condition-rows",
+    "mail-rules"
+   ],
+   "states": [
+    "default",
+    "good-post-caught",
+    "ready-filter",
+    "new-rule"
+   ],
+   "height": 900,
+   "width": "full",
+   "apps": [
+    "content",
+    "commerce",
+    "education",
+    "support"
+   ],
+   "linkedFrom": [],
+   "path": "web/messaging/content-moderation/automatic-rules.html",
+   "preview": "web/messaging/content-moderation/previews/automatic-rules.jpg",
+   "previewSize": [
+    1020,
+    765
+   ],
+   "previewPhone": "web/messaging/content-moderation/previews/automatic-rules-phone.jpg"
   },
   {
    "id": "approve-before-publishing",
@@ -829,6 +1031,10 @@
    ],
    "linkedFrom": [
     {
+     "ref": "content-moderation/automatic-rules",
+     "as": "alternative"
+    },
+    {
      "ref": "message-composers/held-for-a-while",
      "as": "alternative"
     },
@@ -844,6 +1050,126 @@
     731
    ],
    "previewPhone": "web/messaging/content-moderation/previews/approve-before-publishing-phone.jpg"
+  },
+  {
+   "id": "close-a-thread",
+   "name": "Close a thread",
+   "usefulness": 43,
+   "idea": "The thread stays readable but takes no more replies: now, on a day, or after days of silence.",
+   "bestFor": "Forums, comments under articles, support communities and issue lists.",
+   "avoidWhen": "One person is the trouble. Then act on that person and leave the thread open.",
+   "tradeoffs": {
+    "gains": [
+     "Good answers stay and can be found",
+     "A pause of a day cools an argument without a ban",
+     "Old threads close by themselves, so nobody answers a question from years ago"
+    ],
+    "costs": [
+     "Hits everybody, also those who were polite",
+     "The talk may go on in a new thread"
+    ]
+   },
+   "seenIn": [
+    "Discourse",
+    "GitHub",
+    "WordPress"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "The thread, with the reply box at its end",
+     "Panel at the right: Close this thread",
+     "When: Now, At a set time (day and hour), After days without a reply (3, 7, 14, 30)",
+     "Why: three ready reasons or your own words, and the sentence everybody will read",
+     "Open again, only for Now: by hand, after 1 day, after 3 days",
+     "Button that says what happens: \"Close now\", \"Close on 31 December\", \"Close after 7 quiet days\""
+    ],
+    "flow": [
+     "Choose when and why, and press the button",
+     "Now: the reply box turns into a grey box: \"No new replies\", the reason, who and when",
+     "Later: a line above the reply box tells everybody the day. Replies still work",
+     "Change your mind: Do not close it, Close it now, or Open again. Undo is offered after each step",
+     "Switch to Member to see what others see"
+    ],
+    "behaviour": [
+     "Closing takes replies away and nothing else. Reading, searching, linking and marking as helpful go on",
+     "After days without a reply: each new reply starts the wait again, and the line shows the new day",
+     "A reply somebody was writing when the thread closed is kept in the grey box, with Copy my words",
+     "Your own reason cannot be empty",
+     "Closing by itself is written as \"Closed by itself\", never with a name",
+     "People who follow the thread are told once, with the reason",
+     "Closed threads stay in search, with a lock beside the title"
+    ],
+    "states": [
+     "Default: open, Now is chosen",
+     "Closed: with the reason, opens again tomorrow",
+     "Set time: the line above the reply box",
+     "After silence: closes on the seventh quiet day",
+     "Member: closed, with their half-written reply"
+    ],
+    "keyboard": [
+     "Up and down: when",
+     "Enter in the panel closes the thread",
+     "After closing the focus is on the title of the panel"
+    ],
+    "phone": "The panel is a sheet behind Close thread at the top. The button there shows Closed or Set to close afterwards.",
+    "a11y": [
+     "When is a radio group; fields for a choice come right after it",
+     "The grey box stands where the reply box was, so it is found in the same place",
+     "Every change is announced with its undo"
+    ],
+    "copy": [
+     "The reason talks about the thread, not about a person: \"This went from invoices to insults\"",
+     "\"No new replies\", not \"Locked\"",
+     "Members get a way on: Ask a new question"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Hold the thread in the list, then Close, with the same three choices"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "\"This thread has 9 reports\", with Close for a day"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "Several old threads chosen in a list and closed together"
+    }
+   ],
+   "alternatives": [
+    "warn-suspend-ban",
+    "removal-notice-and-appeal",
+    "moderation-queue",
+    "discussion-pages"
+   ],
+   "states": [
+    "default",
+    "closed",
+    "set-time",
+    "after-silence",
+    "member"
+   ],
+   "height": 860,
+   "width": "full",
+   "apps": [
+    "content",
+    "support",
+    "education",
+    "projects"
+   ],
+   "linkedFrom": [],
+   "path": "web/messaging/content-moderation/close-a-thread.html",
+   "preview": "web/messaging/content-moderation/previews/close-a-thread.jpg",
+   "previewSize": [
+    1200,
+    860
+   ],
+   "previewPhone": "web/messaging/content-moderation/previews/close-a-thread-phone.jpg"
   },
   {
    "id": "warn-suspend-ban",
@@ -948,7 +1274,12 @@
     "education",
     "support"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "content-moderation/close-a-thread",
+     "as": "alternative"
+    }
+   ],
    "path": "web/messaging/content-moderation/warn-suspend-ban.html",
    "preview": "web/messaging/content-moderation/previews/warn-suspend-ban.jpg",
    "previewSize": [

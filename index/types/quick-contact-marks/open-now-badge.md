@@ -3,7 +3,7 @@
 
 One word, open or closed, with the time it changes. Press it to see the week.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-contact-marks.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-contact-marks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops, clinics, restaurants and support lines; also people for hire and live streams
@@ -81,3 +81,4 @@ The same pill beside the name or above the headline. The week unfolds in the pag
 - [Opening hours and address first](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/visit-information-first.md) in Small business website pages: The headline says open or closed. Address, directions and phone are right under it.
 - [Walk-in page with live wait times](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/walk-in-wait-times-page.md) in Small business website pages: Shows the wait at each branch now, and lets you join the queue from home.
 - Alternative to [Open today, with a day picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages/today-first-visit-page.md) in Plan your visit pages: The headline says "Open today until 5:00 pm". Press another day and the whole page changes.
+- Alternative to [Open for work badge](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-contact-marks/open-for-work.md): A dot, the month you can start and the places left. When full, it becomes a waiting list.

@@ -289,7 +289,7 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Several shipments at checkout `split-shipping-at-checkout` | component | 32 | mapped |  | 0 of 2 | Shows that one order comes in parts and lets the buyer choose delivery for each |
 | Travel assistance request `travel-assistance-request` | flow | 32 | built | `traveller-details` | 1 of 3 | A traveller says what help is needed on the way, such as a wheelchair or a guide |
 | My bids and offers `bids-list` | screen | 31 | mapped |  | 0 of 3 | Where you lead, where you were outbid, what you won |
-| Can I bring this item? `can-i-pack-this` | page | 31 | mapped |  | 0 of 3 | Type an item and see if it may go in hand or hold luggage, or not at all |
+| Can I bring this item? `can-i-pack-this` | page | 31 | built | `checkers-calculators` | 1 of 3 | Type an item and see if it may go in hand or hold luggage, or not at all |
 | Catering and event food order `catering-request` | flow | 31 | built | `wedding-and-catering-websites` | 3 of 3 | Food for many people on a date |
 | Collection desk list `click-collect-desk` | screen | 31 | reviewed | `order-handling` | 1 of 3 | Orders waiting to be picked up, found fast |
 | Today's menu `daily-specials` | section | 31 | mapped |  | 0 of 3 | What is on only today or this week |
@@ -321,7 +321,7 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Ticket with code `ticket-with-code` | screen | 30 | built | `mobile-tickets` | 1 of 1 | Code bright, seat, gate |
 | Virtual try-on `virtual-try-on` | component | 30 | built | `virtual-try-on` | 5 of 6 | See clothes, glasses, make-up or a watch on yourself before buying |
 | Waiter order screen `waiter-order` | screen | 30 | reviewed | `point-of-sale` | 1 of 4 | Take an order at the table, by seat and course |
-| Product registration and warranty `warranty-registration` | flow | 30 | mapped |  | 0 of 5 | Register what you bought and see how long it is covered |
+| Product registration and warranty `warranty-registration` | flow | 30 | built | `support-and-safety-pages` | 1 of 5 | Register what you bought and see how long it is covered |
 | Waiting orders for missing stock `backorder-list` | screen | 29 | built | `stock-control` | 1 of 2 | Who waits for what and when it can go out |
 | Pay at a reader `contactless-pay` | flow | 29 | built | `paying-in-person` | 2 of 3 | Hold phone or watch to a reader, confirm and see done |
 | Customers who owe the shop `credit-customers` | screen | 29 | built | `point-of-sale` | 2 of 2 | Who may buy on credit, how much is open |

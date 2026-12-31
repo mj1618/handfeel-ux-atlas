@@ -3,7 +3,7 @@
 
 The headline says "Open today until 5:00 pm". Press another day and the whole page changes.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Places people visit on impulse, with late nights, holidays or changing hours: museums, pools, gardens, libraries
@@ -83,6 +83,6 @@ Headline 40 px on two lines, button below it. Days scroll sideways with the sixt
 - [Visitor information page](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages/visitor-information-page.md): Hours, price and address on top, then every question people ask, each with a short answer.
 - [Open now badge](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-contact-marks/open-now-badge.md) in Call bars, app badges and open-now marks: One word, open or closed, with the time it changes. Press it to see the week.
 - [Today and tomorrow](https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables/today-and-tomorrow.md) in Public timetables: The next class is the headline. Below it what is left today, and tomorrow beside it.
-- Alternative to [School admissions page](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-and-club-websites/school-admissions.md) in School and club websites: Visit days are on the first screen. A birthday tells you the start year and the last day to apply.
+- Alternative to [School admissions page](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-and-club-websites/school-admissions.md) in School, club and community websites: Visit days are on the first screen. A birthday tells you the start year and the last day to apply.
 - Alternative to [Get help first](https://mj1618.github.io/handfeel-ux-atlas/index/types/charity-websites/get-help-first.md) in Charity websites: The page opens with where to get help today. Giving is a quiet link.
 - Alternative to [Start from what you want to see](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages/start-from-what-you-want-to-see.md): Pick works and shows. The page adds up rooms, time and ticket, and says if they are on show.

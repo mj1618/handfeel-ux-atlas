@@ -3,7 +3,7 @@
 
 Say what happened and when. You get the steps in order, each with its last day.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Moving, birth, death, losing a job: many offices, one person

@@ -3,7 +3,7 @@
 
 The word says it, and the icon beside it helps you find it again.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/icons-logos.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/icons-logos.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Menus, main buttons, facts such as phone and address, statuses

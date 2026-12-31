@@ -3,7 +3,7 @@
 
 Pick what matters to you, such as a wheelchair or quiet, and see only those facts.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every public place, and required reading for venues, hospitals, schools, hotels and town halls

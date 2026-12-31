@@ -85,7 +85,7 @@ The versions open in a sheet from "Other versions". The restore button is fixed 
 - [Version history](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions/version-history.md) in Versions and suggested changes: Pick an earlier version from a list, see what changed, and restore all or one paragraph.
 - Alternative to [List of backups](https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups/backup-list-and-restore.md) in Storage, backups and deletion: When the last good backup was made and tried out, and every earlier one to restore.
 - Alternative to [Undo history](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/undo-list.md): A list of every step since you opened the page. Press one to go back to it.
-- Alternative to [Deployment list with the live version on top](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-tracking/deployment-list.md) in Error pages and deployments: What is live now stands large on top with Roll back; every earlier version is below.
+- Alternative to [Recovered work after a crash](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/rescued-after-a-crash.md) in Saving changes: At the next start a list shows what was rescued: open it, compare it or throw it away.
 
 ## Tested by agents, not by people
 

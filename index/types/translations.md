@@ -4,13 +4,14 @@
 Read a page in your own language, find what exists in it, and mend what is translated wrongly.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 36 of 100, which is how likely a normal product needs this. Also called: translate this page, page translation, page translation bar, website translation, translation widget, language versions, multilingual page, translate selected text, two languages side by side, parallel text, bilingual view, interlinear text, interlinear gloss, word by word gloss, morpheme breakdown, right to left page, RTL layout, AI translation panel, translate panel, translation with word links, automatic translation, language pair, translator, information in other languages, other languages page, translated information page, resources by language, multilingual resources, language hub.
+8 options, most useful first. Usefulness 36 of 100, which is how likely a normal product needs this. Also called: translate this page, page translation, page translation bar, website translation, translation widget, language versions, multilingual page, translate selected text, two languages side by side, parallel text, bilingual view, interlinear text, interlinear gloss, word by word gloss, morpheme breakdown, right to left page, RTL layout, AI translation panel, translate panel, translation with word links, automatic translation, language pair, translator, information in other languages, other languages page, translated information page, resources by language, multilingual resources, language hub, not available in your language, untranslated page, missing translation, untranslated content notice, machine translation notice, content not translated, only available in English, language fallback.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
 
 - If readers land on a page in a language they do not read: **Page translation bar** (`page-translation-bar`). One press turns the whole page, and one press turns it back.
 - If your own pages exist in several languages: **Language versions of a page** (`language-versions`). People chose the words, every language has its address, and old parts are marked.
+- If some of your pages exist in one language only, and readers of others land on them: **This page is not in your language** (`this-page-is-not-in-your-language`). It says so in their language and gives three ways on instead of a page they cannot read.
 - If somebody translates a text to use it elsewhere: **Translation panel** (`translation-panel`). They see which word went where and can change it before copying.
 - If the exact wording counts, as in contracts or research: **Side by side translation** (`side-by-side-translation`). Original and translation stay in view, line for line.
 - If readers know the language and miss a word now and then: **Translate selected text** (`translate-selected-text`). The page stays as it is; only the marked words are explained.
@@ -22,6 +23,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Option | The original | Good for | Mend a mistake | Who translates | On a phone | Work to build |
 |---|---|---|---|---|---|---|
 | Page translation bar | One press away | Reading a whole page fast | Per sentence | A computer | Good, bar of two rows | Medium: page parts, not only text |
+| This page is not in your language | Under the notice | Pages without a translation | Ask for a real one | A computer, only if asked | Very good, buttons below each other | Low: a notice and a link |
 | Translation panel | Beside it | Short texts to use elsewhere | Per word, remembered | A computer, then you | Good, one above the other | High: links between words |
 | Language versions of a page | Its own page | Your own website | By your editors | People | Very good | Medium: needs upkeep |
 | All that exists in your language | In the site’s own language | Finding what is there at all | By your editors | People | Very good, list then page | Low: lists to look after |
@@ -36,32 +38,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 A bar on top offers to translate the page; one press shows the original again. Best for: Browsers, help pages, marketplaces, reviews and news read across languages. Avoid when: You publish the page yourself and people rely on it. Then offer proper language versions.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/translations/page-translation-bar.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/translations/previews/page-translation-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/translations/previews/page-translation-bar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/translations/page-translation-bar.html)
 
-### 2. Translation panel (`translation-panel`)
+### 2. This page is not in your language (`this-page-is-not-in-your-language`)
+
+A notice says that no translation exists and offers a computer translation, the original or a near page. Best for: Help pages, shops, councils and universities where only a part is translated. Avoid when: Every page exists in every language you offer. Then a language switch is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/translations/this-page-is-not-in-your-language.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/translations/previews/this-page-is-not-in-your-language.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/translations/previews/this-page-is-not-in-your-language-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/translations/this-page-is-not-in-your-language.html)
+
+### 3. Translation panel (`translation-panel`)
 
 Your text at the left, the translation at the right; press a word to see its partner or change it. Best for: Emails, product texts, answers to customers: short texts that go somewhere else. Avoid when: A whole web page is to be read. Copying it over piece by piece is tedious.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/translations/translation-panel.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/translations/previews/translation-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/translations/previews/translation-panel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/translations/translation-panel.html)
 
-### 3. Language versions of a page (`language-versions`)
+### 4. Language versions of a page (`language-versions`)
 
 Languages stand under the title in their own words; each is a page checked by people. Best for: Your own website: terms, help, health, councils, universities, shops in several countries. Avoid when: Only one or two pages are translated. Link to them, or offer the translation bar.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/translations/language-versions.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/translations/previews/language-versions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/translations/previews/language-versions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/translations/language-versions.html)
 
-### 4. All that exists in your language (`all-that-exists-in-your-language`)
+### 5. All that exists in your language (`all-that-exists-in-your-language`)
 
 Choose your language in its own script and get one page with everything there is in it. Best for: Councils, health services, schools and shops where only some things are translated. Avoid when: Every page exists in every language: use language versions.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/translations/all-that-exists-in-your-language.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/translations/previews/all-that-exists-in-your-language.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/translations/previews/all-that-exists-in-your-language-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/translations/all-that-exists-in-your-language.html)
 
-### 5. Side by side translation (`side-by-side-translation`)
+### 6. Side by side translation (`side-by-side-translation`)
 
 Original and translation in columns; point at a sentence and its partner lights up. Best for: Contracts, terms, research, subtitles, and checking a translation before it goes out. Avoid when: People only want to know what the page says. Two columns are twice the text.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/translations/side-by-side-translation.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/translations/previews/side-by-side-translation.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/translations/previews/side-by-side-translation-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/translations/side-by-side-translation.html)
 
-### 6. Translate selected text (`translate-selected-text`)
+### 7. Translate selected text (`translate-selected-text`)
 
 Mark a word or sentence and see what it means beside it; the page stays as it is. Best for: Readers who know the language fairly well, and pages with a few foreign words. Avoid when: They understand almost nothing. Marking every sentence is slow: translate the page.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/translations/translate-selected-text.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/translations/previews/translate-selected-text.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/translations/previews/translate-selected-text-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/translations/translate-selected-text.html)
 
-### 7. Line by line translation (`line-by-line-translation`)
+### 8. Line by line translation (`line-by-line-translation`)
 
 The meaning stands in grey under every sentence, or under every single word. Best for: Learning a language, song and poem pages, old texts, and linguistics. Avoid when: People only want the content. Every line then costs them double.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/translations/line-by-line-translation.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/translations/previews/line-by-line-translation.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/translations/previews/line-by-line-translation-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/translations/line-by-line-translation.html)
@@ -79,6 +86,7 @@ The meaning stands in grey under every sentence, or under every single word. Bes
 - Showing the wrong words as if they were certain. Mark what has no translation.
 - Lines in two columns that slip apart. Align by paragraph, not by length.
 - Sending people to a home page they cannot read. Say in their language what there is, and that the rest is not translated.
+- Opening a page in another language without a word. Mark the link, and say it again on the page, in the reader’s language.
 
 ## Often used with it
 

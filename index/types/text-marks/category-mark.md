@@ -3,7 +3,7 @@
 
 A small dot, a bar at the side or a named label in one colour ties things of one kind together.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-marks.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-marks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Calendars, task lists, maps, transactions and charts with 3 to 8 kinds that people look for by kind

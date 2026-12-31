@@ -79,6 +79,6 @@ The picture stands above the hours and stays in view while you go down the list.
 ## Also consider
 
 - [Free places and fees](https://mj1618.github.io/handfeel-ux-atlas/index/types/care-home-and-nursery-websites/nursery-free-places-and-fees.md): Say when your child was born and when you start. Each weekday shows free places, and you see the monthly fee.
-- [School and club websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-and-club-websites.md): See what is on this week, do the usual things, and find out how to join.
+- [School, club and community websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-and-club-websites.md): See what is on next, do the usual things, and find out how to join or visit.
 - [Booking calendar on the home page](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/booking-first-page.md) in Small business website pages: The next free times are on the first screen. Press one, add name and mobile, done.
-- [Plan your visit pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages.md): Tell people when to come, what it costs, how to get there and whether they can get in.
+- [Plan your visit pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages.md): Tell people when to come, what to do, what it costs, how to get there and whether they can get in.

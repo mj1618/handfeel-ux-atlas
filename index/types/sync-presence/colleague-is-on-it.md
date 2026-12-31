@@ -3,7 +3,7 @@
 
 “Priya is writing a reply” stands above your own reply, before you answer twice.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shared inboxes, tickets, orders and cases that several people pick from.
@@ -89,3 +89,4 @@ List and message are two screens. The notice stays above the reply with its butt
 - [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md): Let a support team answer the right customer next, with the order and history at hand.
 - Alternative to [Read-only and disabled fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/read-only-forms/read-only-fields.md) in Read-only and disabled forms: The same form with quiet boxes: you can select and copy, but not type.
 - Alternative to [Live cursors](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence/pointers-and-people.md): Everybody’s pointer moves over the page with a name; press a face to follow it.
+- Alternative to [Open in another tab](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence/open-in-another-tab.md): You have this open twice. Use it here, go to the other tab, or only read in this one.

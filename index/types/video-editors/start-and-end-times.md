@@ -3,7 +3,7 @@
 
 Type when the clip starts and ends, or press "Set to here" while you watch.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Several exact clips from long recordings: webinars, lessons, meetings, hearings
@@ -78,3 +78,5 @@ Video on top, fields below. Start and End stay beside each other, and the two "S
 ## Also consider
 
 - [Trim handles on a film strip](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors/film-strip-trimmer.md): Pull the two ends of a strip of small pictures to cut the start and the end.
+- Alternative to [Clip from chosen lines](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors/clip-from-chosen-lines.md): Mark lines in the text of a long recording and get a short clip of them with captions.
+- Alternative to [Suggested clips from a long video](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors/suggested-clips.md): Get the best short parts of a recording with a reason for each. Play, trim, then keep or drop.

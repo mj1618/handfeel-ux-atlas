@@ -83,6 +83,6 @@ The list first. A word opens on its own screen with All words as the way back, a
 ## Also consider
 
 - [Team wiki pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages.md): Find how we do things here, see whether it is still right, and correct it when it is not.
-- [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md): See what changed in a text, say yes or no to each change, and go back if needed.
+- [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md): See what changed or which way is better, say yes or no, and go back if needed.
 - [A to Z glossary](https://mj1618.github.io/handfeel-ux-atlas/index/types/glossary-pages/a-to-z-glossary.md): All terms on one page under their letter, with letters at the top to jump.
 - Alternative to [Metric glossary](https://mj1618.github.io/handfeel-ux-atlas/index/types/where-figures-come-from/metric-glossary.md) in Where the figures come from: A searchable list of all figures: meaning, formula and who looks after each one.

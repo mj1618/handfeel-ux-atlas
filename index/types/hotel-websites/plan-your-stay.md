@@ -3,7 +3,7 @@
 
 Your days as columns. Add breakfast, dinner or a boat trip to a day and see one total.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-websites.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 A new idea of this atlas, not seen in a product yet. Hotels sell dinner and spa as a list of extras after the room is chosen, or by email later. Here the days themselves are what you book, so a guest sees gaps and clashes and one total before paying. Closest: planners that resorts open after booking. It fails when the hotel sells little besides breakfast, or cannot keep tables and hours up to date.

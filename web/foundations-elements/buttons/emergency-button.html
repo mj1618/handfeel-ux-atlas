@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emergency button</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 928px; margin: 0 auto; padding: 32px 24px; }
+  .cells { display: grid; grid-template-columns: 1.25fr 1fr; grid-template-rows: auto 1fr; gap: 32px 40px; }
+  .cell { min-width: 0; border-top: 1px solid var(--line); padding-top: 10px; } .is-main { grid-row: span 2; min-height: 390px; } #sos:has(.acts) + .where { display: none; }
+  .cell > h2 { margin: 0 0 14px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .tell { margin: 12px 0 0; min-height: 36px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); text-wrap: pretty; }
+  .foot { margin: 28px 0 0; }
+  /* the main one: big, round, always at the same place */
+  .sos { display: grid; justify-items: center; align-content: start; gap: 16px; text-align: center; }
+  .round { position: relative; width: 184px; height: 184px; display: grid; place-items: center; }
+  .round > svg { position: absolute; inset: 0; width: 100%; height: 100%; rotate: -90deg; pointer-events: none; } .round circle { fill: none; stroke-width: 8; } .round .t { stroke: var(--surface-2); } .round .f { stroke: var(--bad); stroke-dasharray: 100; stroke-dashoffset: 100; }
+  .round.is-held .f { stroke-dashoffset: 0; transition: stroke-dashoffset 1.5s linear; } .round.is-count .f { stroke-dashoffset: var(--left, 0); transition: stroke-dashoffset 1s linear; } .round.is-out .f { stroke-dashoffset: 0; }
+  .press { width: 152px; height: 152px; border: 0; border-radius: 50%; background: var(--bad); color: var(--surface); font: inherit; font-weight: var(--fw-strong); font-size: 20px; line-height: 26px; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; padding: 12px; }
+  .press:hover { background: color-mix(in oklab, var(--bad) 90%, var(--text)); } .round.is-held .press { background: color-mix(in oklab, var(--bad) 82%, var(--text)); } .press .ui-icon { display: block; width: 28px; height: 28px; margin: 0 auto 4px; }
+  .num { font-size: 72px; line-height: 80px; font-weight: var(--fw-strong); color: var(--bad); font-variant-numeric: tabular-nums; }
+  .sos h3 { margin: 0; font-size: 20px; line-height: 28px; } .sos p { margin: 0; max-width: 34ch; text-wrap: pretty; } .sos h3 + p { margin-top: 4px; } .acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; } .acts .ui-btn { min-height: 48px; padding-inline: 20px; }
+  .where { display: grid; grid-template-columns: auto minmax(0, 200px); gap: 10px; align-items: center; justify-content: center; margin-top: 16px; font-size: var(--fs-13); color: var(--text-muted); }
+  /* under a cover */
+  .guard { position: relative; width: 240px; max-width: 100%; height: 72px; perspective: 500px; } .guard > .ui-btn { position: absolute; inset: 6px; height: auto; width: auto; font-size: 16px; }
+  .lid { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--line-field); border-radius: var(--r-md); background: repeating-linear-gradient(-45deg, var(--surface) 0 12px, var(--surface-2) 12px 24px); color: var(--text); font: inherit; font-weight: var(--fw-medium); cursor: pointer; transform-origin: top; transition: transform var(--dur-3) var(--ease-out), visibility 0s; } .lid span { background: var(--surface); padding: 4px 10px; border-radius: var(--r-sm); }
+  .guard.is-open .lid { transform: rotateX(105deg); visibility: hidden; transition: transform var(--dur-3) var(--ease-out), visibility 0s var(--dur-3); }
+  .slot { min-height: 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; } .slot b { font-weight: var(--fw-medium); }
+  .twice { position: relative; overflow: hidden; min-width: 216px; } .twice[data-armed]::after { content: ''; position: absolute; inset: auto 0 0; height: 4px; background: var(--surface); transform-origin: left; animation: out 4s linear forwards; } @keyframes out { to { transform: scaleX(0); } }
+  @media (max-width: 760px) { .stage { padding: 16px 16px 32px; } .cells { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 24px; } .is-main { grid-row: auto; } .is-main { min-height: 0; } .guard { width: 100%; } .twice { width: 100%; } .acts .ui-btn { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="stage"><h1 class="ui-sr">Emergency button</h1>
+<div class="cells">
+  <section class="cell is-main"><h2>Hold it. Then there are 5 seconds to stop it</h2><div class="sos" id="sos"></div>
+    <div class="where"><label for="land">You are in</label><span class="ui-select"><select id="land"><option value="000">Australia</option><option value="112">Germany</option><option value="111">New Zealand</option><option value="999">United Kingdom</option><option value="911">United States</option></select></span></div></section>
+  <section class="cell"><h2>Under a cover: lift it, then press</h2><div id="cover"></div><p class="tell" id="cover-t"></p></section>
+  <section class="cell"><h2>Press twice</h2><div class="slot" id="two"></div><p class="tell" id="two-t"></p></section>
+</div>
+<p class="foot ui-small ui-muted">Example. This page calls and stops nothing.</p></main>
+<!-- handfeel:component:end -->
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), HOLD = 1500, land = $('land');
+  /* counts down once a second and gives back a way to stop it */
+  const count = (n, tick, done) => { tick(n); const t = setInterval(() => { n -= 1; if (n > 0) tick(n); else { clearInterval(t); done(); } }, 1000); return () => clearInterval(t); };
+
+  /* 1. hold for help */
+  const sos = $('sos'), ring = (cls, inner, left = 0) => `<div class="round ${cls}" style="--left:${left}"><svg viewBox="0 0 184 184" aria-hidden="true"><circle class="t" cx="92" cy="92" r="87"/><circle class="f" cx="92" cy="92" r="87" pathLength="100"/></svg>${inner}</div>`;
+  let halt = () => {}, timer, once = 0, onceTimer, phase = '';
+  const REST = () => `Calls ${land.value} and texts your place to Priya and Malik.`;
+  const show = (html) => { sos.innerHTML = html; };
+  function idle(focus, msg) {
+    halt(); clearTimeout(timer); phase = 'idle'; land.disabled = false; once = 0;
+    show(ring('', `<button class="press" id="help" type="button" aria-describedby="hint">${ui.icon('phone')}Hold for help</button>`) + `<p id="hint" role="status">${msg || REST()}</p>`);
+    const b = $('help'), r = b.parentElement, hint = $('hint'); let t0 = 0;
+    const down = () => { if (t0) return; t0 = performance.now(); clearTimeout(onceTimer); r.classList.add('is-held'); hint.textContent = 'Keep holding.'; timer = setTimeout(() => { t0 = 0; warn(); }, HOLD); };
+    const up = () => { if (!t0) return; const ms = performance.now() - t0; t0 = 0; clearTimeout(timer); r.classList.remove('is-held'); if (ms < 500) again(); else hint.textContent = 'Let go too soon. Hold until the ring is full.'; };
+    /* a short press is no mistake either: a second one within 4 seconds does the same as holding */
+    const again = () => { if (once && performance.now() - once > 250) { once = 0; warn(); return; } once = performance.now(); hint.textContent = 'Keep holding, or press once more.'; onceTimer = setTimeout(() => { once = 0; if (phase === 'idle' && hint.isConnected) hint.textContent = REST(); }, 4000); };
+    let real = false;
+    b.addEventListener('pointerdown', (e) => { if (e.button) return; real = true; b.setPointerCapture(e.pointerId); down(); });
+    for (const t of ['pointerup', 'pointercancel', 'blur']) b.addEventListener(t, up);
+    b.addEventListener('contextmenu', (e) => e.preventDefault());
+    b.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!e.repeat) down(); } });
+    b.addEventListener('keyup', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); up(); } });
+    b.addEventListener('click', () => { if (real) { real = false; return; } again(); }); /* screen reader, voice, switch */
+    if (focus) b.focus({ focusVisible: false });
+  }
+  function warn(n = 5, run = true) {
+    phase = 'count'; land.disabled = true; clearTimeout(onceTimer); if (run) navigator.vibrate?.(200);
+    show(ring('is-count', `<span class="num" id="n" aria-hidden="true">${n}</span>`) + `<div><h3>Calling ${land.value} in <span id="n2">${n}</span></h3><p class="ui-muted">Help is called unless you stop it.</p></div><div class="acts"><button class="ui-btn ui-btn--xl" id="safe" type="button">Stop, I am safe</button><button class="ui-btn ui-btn--xl ui-btn--danger" id="now" type="button">Call now</button></div>`);
+    $('safe').onclick = () => { idle(true, 'Stopped. Nobody was called.'); }; $('now').onclick = () => { halt(); call(); };
+    if (!run) { sos.querySelector('.round').style.setProperty('--left', 60); return; }
+    $('safe').focus({ focusVisible: false }); ui.settle(sos.querySelector('.acts'), 400); ui.say(`Calling ${land.value} in 5 seconds. Press Stop if you are safe.`);
+    halt = count(n, (k) => { $('n').textContent = $('n2').textContent = k; requestAnimationFrame(() => sos.querySelector('.round')?.style.setProperty('--left', (n - k + 1) * 100 / n)); }, call);
+  }
+  function call() {
+    phase = 'call'; halt = () => {};
+    show(ring('is-out', `<span class="num" style="font-size:44px">${land.value}</span>`) + `<div role="status"><h3>Calling ${land.value}</h3><p class="ui-muted">Priya and Malik have your place: 14 Rae Street, Fitzroy. Called by mistake? Stay on the line and say so.</p></div><div class="acts"><button class="ui-btn ui-btn--xl" id="end" type="button">Back to the start</button></div>`);
+    $('end').onclick = () => idle(true); $('end').focus({ focusVisible: false }); ui.settle(sos.querySelector('.acts'), 500);
+  }
+  land.onchange = () => idle(false); addEventListener('keydown', (e) => { if (e.key === 'Escape' && phase === 'count') $('safe').click(); });
+
+  /* 2. under a cover */
+  const cover = $('cover'), ct = $('cover-t'); let shut, stopC = () => {};
+  function lid(open, focus, msg) {
+    clearTimeout(shut); stopC();
+    cover.innerHTML = `<div class="guard${open === true ? ' is-open' : ''}"><button class="ui-btn ui-btn--danger" id="halt" type="button"${open === true ? '' : ' tabindex="-1" aria-hidden="true"'}>Stop all payments</button><button class="lid" id="lift" type="button"><span>Lift: stop all payments</span></button></div>`;
+    ct.textContent = msg || (open === true ? 'The cover closes again after 8 seconds.' : 'On every page, always at the same place. The cover keeps stray presses off.');
+    $('lift').onclick = () => { cover.firstChild.classList.add('is-open'); const h = $('halt'); h.removeAttribute('tabindex'); h.removeAttribute('aria-hidden'); ct.textContent = 'The cover closes again after 8 seconds.'; setTimeout(() => h.focus({ focusVisible: false }), 20); ui.settle(h, 400); shut = setTimeout(() => lid(false, cover.contains(document.activeElement)), 8000); };
+    $('halt').onclick = () => { clearTimeout(shut); cover.innerHTML = '<div class="slot"><b role="status">Stopping in <span id="c">3</span></b><button class="ui-btn ui-btn--lg" id="keep" type="button">Do not stop</button></div>'; ct.textContent = '48 payments are waiting to go out.'; $('keep').onclick = () => lid(false, true, 'Nothing was stopped.'); $('keep').focus({ focusVisible: false }); ui.settle(cover, 400); stopC = count(3, (k) => { $('c').textContent = k; }, stopped); };
+    if (focus) $('lift').focus({ focusVisible: false });
+  }
+  const stopped = () => { stopC = () => {}; cover.innerHTML = `<div class="slot"><b role="status">All payments are stopped</b><button class="ui-btn ui-btn--lg" id="on" type="button">Start them again</button></div>`; ct.textContent = 'Stopped by you at 2:41 pm. 48 payments wait, none is lost.'; $('on').onclick = () => lid(false, true, 'Payments run again.'); };
+
+  /* 3. press twice */
+  const two = $('two'), tt = $('two-t'); let back, stopT = () => {};
+  function pair(armed, focus, msg) {
+    clearTimeout(back); stopT();
+    two.innerHTML = `<button class="ui-btn ui-btn--xl ${armed ? 'ui-btn--danger' : ''} twice" type="button" id="desk"${armed ? ' data-armed' : ''}>${armed ? 'Press again' : ui.icon('bell') + 'Alert the front desk'}</button>`;
+    tt.textContent = msg || (armed ? 'The second press sends for someone. It goes back after 4 seconds.' : 'Quieter than a call: a colleague comes to your room.'); const b = $('desk'), at = performance.now();
+    b.onclick = () => { if (!armed) { pair(true, true); ui.say('Press again to alert the front desk'); return; } if (performance.now() - at < 150) return; clearTimeout(back); two.innerHTML = '<b role="status">Alert goes out in <span id="t">3</span></b><button class="ui-btn ui-btn--lg" id="no" type="button">Stop</button>'; tt.textContent = 'Room 4, with your name.'; $('no').onclick = () => pair(false, true, 'Stopped. Nobody was alerted.'); $('no').focus({ focusVisible: false }); ui.settle(two, 400); stopT = count(3, (k) => { $('t').textContent = k; }, () => { stopT = () => {}; two.innerHTML = `<b role="status">Rosa is on her way</b><button class="ui-btn ui-btn--lg" id="fine" type="button">I am fine now</button>`; tt.textContent = 'Sent at 2:41 pm to the front desk, room 4.'; $('fine').onclick = () => pair(false, true); }); };
+    b.addEventListener('keydown', (e) => { if (e.repeat) e.preventDefault(); if (e.key === 'Escape' && armed) pair(false, true); });
+    if (armed) back = setTimeout(() => pair(false, two.contains(document.activeElement)), 4000); if (focus) b.focus({ focusVisible: false });
+  }
+  document.addEventListener('ui:state', ({ detail: { state } }) => {
+    idle(); lid(false); pair(false);
+    if (state === 'counting') { warn(3, false); document.activeElement.blur(); }
+    if (state === 'calling') { call(); document.activeElement.blur(); }
+    if (state === 'cover-open') { lid(true); $('lift').tabIndex = -1; }
+    if (state === 'stopped') stopped();
+  });
+})();
+</script>
+</body>
+</html>

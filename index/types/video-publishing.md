@@ -4,13 +4,14 @@
 Give a video or live stream a title, a picture and an audience, check it, and put it out.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 35 of 100, which is how likely a normal product needs this. Also called: video upload, publish video, upload details, go live, live stream setup, broadcast studio, start a broadcast, schedule live stream, stream key, stream health, health check, go live check, copyright check.
+8 options, most useful first. Usefulness 35 of 100, which is how likely a normal product needs this. Also called: video upload, publish video, upload details, go live, live stream setup, broadcast studio, start a broadcast, schedule live stream, stream key, stream health, health check, go live check, copyright check, video thumbnail, choose thumbnail, thumbnail picker, thumbnail selector, poster frame, poster image, cover frame, video cover, custom thumbnail, upload thumbnail.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
 
 - If people put out recorded videos now and then, or many of them: **Video upload with details form** (`upload-with-details-form`). They fill in the details while the file loads. Start here.
 - If people publish rarely, or on a phone: **Publish a video in steps** (`publish-in-steps`). One question at a time, and a look at everything before it goes out.
+- If the picture decides whether people press play, and the suggested one is not good enough: **Choose the cover picture of a video** (`choose-the-cover-picture`). They slide to a better moment or bring their own, and see it as small as it will be shown.
 - If one person goes live from a laptop or phone: **Go live with preview and checks** (`go-live-with-checks`). They see and hear themselves first, and the button is beside it.
 - If a talk, interview or webinar with guests or slides: **Broadcast studio with scenes and guests** (`broadcast-studio`). Guests wait off stage, and one press changes what viewers see.
 - If the stream has a date and people should come: **Schedule a live stream** (`schedule-live-stream`). There is a link to share at once, and a page that counts down.
@@ -24,6 +25,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Video upload with details form | Recorded video | Title and the video | Page closed too early | No | Good | Medium: upload, processing |
 | Go live with preview and checks | Live, one person | Yourself | No sound | No | Very good | High: camera, live video |
 | Broadcast studio with scenes and guests | Live, several people | The stage | Wrong scene on air | Yes, off and on stage | Works, small | Very high: mixing live |
+| Choose the cover picture of a video | Recorded video, before or after publishing | The picture, large | Blurred or too small a picture | No | Very good | Medium: frames from the video |
 | Publish a video in steps | Recorded video, seldom | One question | Four presses for old hands | No | Very good | Medium: upload, steps |
 | Schedule a live stream | Live, on a date | Title, day and time | Nobody presses Go live | No | Good | Low: page, reminders |
 | Copyright check before publishing | Recorded video with music | The song that was found | Wrong match | No | Good | Very high: matching sound |
@@ -46,22 +48,27 @@ See and hear yourself first, with ticks for camera, sound and connection, then g
 Guests wait off stage; press a scene or a person to change what viewers see. Best for: Webinars, interviews, product shows and town halls run in the browser. Avoid when: One person talks to a camera. It is too much screen for that.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing/broadcast-studio.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-publishing/previews/broadcast-studio.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-publishing/previews/broadcast-studio-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-publishing/broadcast-studio.html)
 
-### 4. Publish a video in steps (`publish-in-steps`)
+### 4. Choose the cover picture of a video (`choose-the-cover-picture`)
+
+Take a suggested frame, slide to any moment of the video, or upload a picture of your own. Best for: Video platforms, courses, shops and help centres where people choose from a list. Avoid when: The video plays by itself, or nobody sees it in a list. The first frame will do.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing/choose-the-cover-picture.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-publishing/previews/choose-the-cover-picture.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-publishing/previews/choose-the-cover-picture-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-publishing/choose-the-cover-picture.html)
+
+### 5. Publish a video in steps (`publish-in-steps`)
 
 Title, picture, audience, check: one question per screen while the upload runs below. Best for: People who publish seldom, phones, and teams with a fixed order. Avoid when: Somebody uploads several videos a week. The single form is faster.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing/publish-in-steps.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-publishing/previews/publish-in-steps.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-publishing/previews/publish-in-steps-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-publishing/publish-in-steps.html)
 
-### 5. Schedule a live stream (`schedule-live-stream`)
+### 6. Schedule a live stream (`schedule-live-stream`)
 
 Set a day and time, share the link now, and start it yourself when people are waiting. Best for: Launches, webinars, classes and services that people should put in their calendar. Avoid when: It starts within the hour. Go live directly.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing/schedule-live-stream.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-publishing/previews/schedule-live-stream.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-publishing/previews/schedule-live-stream-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-publishing/schedule-live-stream.html)
 
-### 6. Copyright check before publishing (`copyright-check`)
+### 7. Copyright check before publishing (`copyright-check`)
 
 Shows which seconds belong to somebody else, and lets you swap, remove or cut them. Best for: Platforms where people upload videos with music, films or broadcasts in them. Avoid when: All videos are made in-house with bought music. A tick in the form is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing/copyright-check.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-publishing/previews/copyright-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-publishing/previews/copyright-check-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-publishing/copyright-check.html)
 
-### 7. Stream key and stream health (`stream-key-and-health`)
+### 8. Stream key and stream health (`stream-key-and-health`)
 
 Copy an address and a key into your streaming software, wait for the picture, go live. Best for: Teams with their own streaming software, cameras or a sound desk: events, sport, churches. Avoid when: People only have a laptop. A key is one more thing to get wrong.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing/stream-key-and-health.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-publishing/previews/stream-key-and-health.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-publishing/previews/stream-key-and-health-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-publishing/stream-key-and-health.html)
@@ -78,6 +85,7 @@ Copy an address and a key into your streaming software, wait for the picture, go
 - "Copyright claim found" without the seconds, the result and a way out.
 - Showing the stream key openly on a screen that may be shared.
 - "Bitrate too low" without saying which setting to change.
+- A cover chosen at full size. In a list it is a hundred pixels wide: show it that small while choosing.
 
 ## Often used with it
 

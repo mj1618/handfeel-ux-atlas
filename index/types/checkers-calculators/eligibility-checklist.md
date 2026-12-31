@@ -3,7 +3,7 @@
 
 Every requirement in one list; answer each in its row and see which one is not met.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md
 Rebuild it with the product's own components. 
 
 - Best for: Up to about ten fixed rules: grants, programmes, seller or partner requirements, readiness before an application.
@@ -84,6 +84,7 @@ Answers go below the text at full width, 44 px high. The count sits in a bar at 
 - [Setup checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
 - [One question per page](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
 - Alternative to [Symptom checklist by urgency](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-topic-pages/when-to-get-help-first.md) in Health topic pages: Tick what you have in red, amber and green lists, and one answer says where to go.
+- Alternative to [Decision tree you can see whole](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/drawn-decision-tree.md): All questions and results are drawn at once. Press an answer and the way to it lights up.
 
 ## Tested by agents, not by people
 

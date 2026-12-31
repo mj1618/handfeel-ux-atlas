@@ -108,7 +108,7 @@ The area says "Choose all your papers, or take photos". Answers stand under the 
 - [Prefilled form to check](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/already-filled-in.md) in Form layouts: The form is already filled in. You only check the few doubtful answers.
 - Alternative to [Upload many files with details](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/details-for-each-file.md): One row per file with its name, type and date. Set a value once for all, and see what is missing.
 - Alternative to [Document scanner](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/scan-a-document.md): The camera finds the edges of the paper, straightens each page and makes one PDF.
-- Alternative to [Bulk send for signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests/bulk-send-for-signature.md) in Send for signature: Upload a list. Each person gets their own copy, and one page shows who has signed.
+- Alternative to [Document tray to file later](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers/tray-to-file-later.md) in File managers: Files land unsorted in a tray; look at each one, give it a name and folder, and the next opens.
 
 ## Tested by agents, not by people
 

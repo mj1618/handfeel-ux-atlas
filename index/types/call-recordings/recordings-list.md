@@ -3,7 +3,7 @@
 
 Past calls and meetings by day, each with its length and one line of summary.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-recordings.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-recordings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams that record calls and want one back: sales, support, projects.
@@ -78,3 +78,4 @@ Search has its own line, person and day share the next one. In the player the sl
 
 - [Search in what was said](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-recordings/search-in-recordings.md): Type a word. See every sentence with it, and press one to play from there.
 - [Meeting summary with transcript](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes/summary-with-transcript.md) in Meeting notes and action items: Press any line of the summary and the transcript beside it shows the words behind it.
+- Alternative to [Record each guest on their own track](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-recordings/each-guest-on-their-own-track.md): A recording room where every guest has a level, a track of their own, and a sign that it arrived.

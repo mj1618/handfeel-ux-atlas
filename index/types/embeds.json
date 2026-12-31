@@ -2,8 +2,8 @@
  "id": "embeds",
  "name": "Embedded content and consent",
  "section": "files-content",
- "job": "Show a video, map, post or picture from another company, and load it only when the reader agrees.",
- "summary": "Click to load, always allow, blocked mail images, blocked trackers, static post, live post and profile feed.",
+ "job": "Show a video, map, post or whole tool from another company inside your own page.",
+ "summary": "Click to load, always allow, mail images, trackers, static post, live post, profile feed, another app in a frame.",
  "usefulness": 37,
  "aka": [
   "two-click embed",
@@ -18,7 +18,16 @@
   "page plugin",
   "load external images",
   "remote images blocked",
-  "tracking pixel protection"
+  "tracking pixel protection",
+  "iframe",
+  "embedded app",
+  "embedded page",
+  "app in an iframe",
+  "embedded widget",
+  "frameset",
+  "pages side by side in frames",
+  "third-party app panel",
+  "app extension"
  ],
  "tags": [
   "privacy",
@@ -27,7 +36,9 @@
   "map",
   "social",
   "email",
-  "images"
+  "images",
+  "apps",
+  "iframe"
  ],
  "decide": [
   {
@@ -64,6 +75,11 @@
    "if": "You want visitors to follow your account",
    "use": "profile-feed",
    "because": "The latest posts give the reason, and Follow stands beside them."
+  },
+  {
+   "if": "Your users need a whole tool of another company while they work in yours",
+   "use": "other-app-in-a-frame",
+   "because": "They stay in the page, and the head says whose tool it is."
   }
  ],
  "compare": {
@@ -131,6 +147,14 @@
     "Yes, newest first",
     "When blocked or logged out",
     "Low: their code"
+   ],
+   "other-app-in-a-frame": [
+    "Once, when it is added",
+    "None",
+    "What the open record allows",
+    "Yes",
+    "When they are slow or signed out",
+    "Medium: height, sign-in, messages"
    ]
   }
  },
@@ -141,7 +165,8 @@
   "Light or dark version of a post",
   "A post with one picture, four pictures or a poll",
   "Several static cards in columns as a wall",
-  "A length limit for the feed: three posts or a fixed height"
+  "A length limit for the feed: three posts or a fixed height",
+  "The other app as a tab, a side panel or a section of the page"
  ],
  "pitfalls": [
   "Loading the preview picture from the provider. That already sends the reader’s IP address before they agreed. Keep the still on your own server.",
@@ -153,14 +178,18 @@
   "Leaving an empty hole when the provider is blocked or down. Show the words you have, and a link.",
   "Showing a post that its author has deleted. Check saved copies every day.",
   "Offering “always show” for a sender nobody knows, or in a mail that looks like a scam.",
-  "Numbers in a static card, such as 248 likes, which are wrong the next day."
+  "Numbers in a static card, such as 248 likes, which are wrong the next day.",
+  "A frame with its own scroll in the middle of a phone page. The finger gets stuck in it.",
+  "An embedded app without its name. People blame you when it fails, and do not know who gets their details."
  ],
  "usedIn": [
   "article-pages",
   "mail-inbox",
   "docs-pages",
   "contact-pages",
-  "landing-pages"
+  "landing-pages",
+  "order-handling",
+  "record-pages"
  ],
  "goesWith": [
   "videos-in-pages",
@@ -168,7 +197,8 @@
   "social-posts",
   "proof-sections",
   "banners",
-  "article-parts"
+  "article-parts",
+  "integrations"
  ],
  "sources": [
   {
@@ -240,6 +270,38 @@
    "url": "https://docs.x.com/x-for-websites/timelines/overview",
    "publisher": "X",
    "howUsed": "A profile’s posts in a box with a set size and a limit on posts. Basis for profile-feed.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "App Home",
+   "url": "https://shopify.dev/docs/api/app-home/latest",
+   "publisher": "Shopify",
+   "howUsed": "An app of another company runs in an iframe inside the admin and talks to the page around it. Basis for other-app-in-a-frame.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Tabs in Microsoft Teams",
+   "url": "https://learn.microsoft.com/en-us/microsoftteams/platform/tabs/what-are-tabs",
+   "publisher": "Microsoft",
+   "howUsed": "Whole web pages shown as tabs in an iframe, for one person or for a group.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "iframe-resizer",
+   "url": "https://iframe-resizer.com/",
+   "publisher": "iframe-resizer",
+   "howUsed": "The frame takes the height of its content and follows when that changes.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Embedding Airtable views and bases",
+   "url": "https://support.airtable.com/articles/6973404921-embedding-airtable-views-and-bases",
+   "publisher": "Airtable",
+   "howUsed": "A view of another tool in your page by embed code, with a preview first.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -357,6 +419,10 @@
    "linkedFrom": [
     {
      "ref": "embeds/live-social-post",
+     "as": "alternative"
+    },
+    {
+     "ref": "embeds/other-app-in-a-frame",
      "as": "alternative"
     }
    ],
@@ -1027,6 +1093,127 @@
     814
    ],
    "previewPhone": "web/files-content/embeds/previews/profile-feed-phone.jpg"
+  },
+  {
+   "id": "other-app-in-a-frame",
+   "name": "Another app in a frame",
+   "usefulness": 30,
+   "idea": "A whole tool runs inside your page. The head says whose it is; the frame grows or scrolls.",
+   "bestFor": "Admin tools, CRM and help desks that other companies add apps to; booking, payment and report tools on a record",
+   "avoidWhen": "You need only one or two facts from the other tool: fetch and show them yourself",
+   "tradeoffs": {
+    "gains": [
+     "No second window and no copying between two tools",
+     "The other company keeps its tool up to date",
+     "The result can be written back into your record"
+    ],
+    "costs": [
+     "Slower than your own page, and can fail alone",
+     "Looks a little different, whatever you do",
+     "Needs its own sign-in from time to time"
+    ]
+   },
+   "seenIn": [
+    "Shopify admin apps",
+    "Microsoft Teams tabs",
+    "Airtable embeds"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "A section of your page with a heading of its own",
+     "Head of the frame: logo, name, whose app it is and who is signed in; full screen; a menu",
+     "The frame, edge to edge below the head",
+     "Menu: Open in the app, Load again, What it can see, Remove",
+     "What your page does with the result, here “Delivery: Wed 30 Dec, 10 to 12” above the frame"
+    ],
+    "flow": [
+     "The page appears at once, with grey lines where the frame will be",
+     "The app loads, tells its height, and replaces the lines",
+     "Work in it: here choose a day and a time, then Book this van",
+     "The app sends the result, your page writes it into the order and says so in a short note",
+     "Full screen gives the app the whole window. Escape or the cross goes back to the same place"
+    ],
+    "behaviour": [
+     "Grows with its content: the app sends its height at every change, the frame follows in 180 ms, and the page has one scroll bar. The better choice for forms and short lists",
+     "Fixed, scrolls by itself: 320 px here. For tables, maps and long lists, where the page below must stay in reach",
+     "Your page listens only to messages from this frame, and only to the kinds it knows",
+     "The frame is closed off: the app cannot read your page, open windows or leave the frame",
+     "The app gets the open record, not the whole account. “What it can see” lists it",
+     "No answer after 10 seconds: the error takes the place of the frame, the rest of the page works on",
+     "Removing it can be undone for 10 seconds"
+    ],
+    "states": [
+     "Default: grows, nothing booked",
+     "Fixed: 320 px high, cut off, scrolls inside",
+     "Booked: the app shows the booking, your page has the time",
+     "Sign-in: the app asks for its own sign-in in a small window",
+     "Loading: grey lines",
+     "Error: “Vanload does not answer”, Try again, Open Vanload",
+     "Access: what the app can see"
+    ],
+    "keyboard": [
+     "Tab: through the head, a “Skip Vanload” link that appears, then into the app and out again",
+     "Escape: leave full screen, also from inside the app"
+    ],
+    "phone": "The frame takes nearly the full width and always grows. Lists longer than two screens open in full screen instead of scrolling inside the page.",
+    "a11y": [
+     "The frame has a title that says app and task",
+     "The skip link jumps over the whole app",
+     "Booking and loading are read out"
+    ],
+    "copy": [
+     "“By Vanload Pty Ltd, signed in as Priya”",
+     "“What Vanload can see”, not Permissions or Scopes",
+     "“Vanload does not answer. The order is safe.”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "A row with the app’s name opens it in full screen, with a Done button"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "The app as a panel beside the record"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "A pane or tab in the window of the main app"
+    }
+   ],
+   "alternatives": [
+    "embeds/click-to-load",
+    "integrations/directory-and-page",
+    "integrations/connection-expired"
+   ],
+   "states": [
+    "default",
+    "fixed",
+    "booked",
+    "sign-in",
+    "loading",
+    "error",
+    "access"
+   ],
+   "height": 820,
+   "width": "full",
+   "apps": [
+    "any",
+    "commerce",
+    "crm"
+   ],
+   "linkedFrom": [],
+   "path": "web/files-content/embeds/other-app-in-a-frame.html",
+   "preview": "web/files-content/embeds/previews/other-app-in-a-frame.jpg",
+   "previewSize": [
+    1200,
+    820
+   ],
+   "previewPhone": "web/files-content/embeds/previews/other-app-in-a-frame-phone.jpg"
   }
  ],
  "created": "2026-12-31",

@@ -3,7 +3,7 @@
 
 A page before the call says that it is recorded. Join, join unrecorded, or object.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-recordings.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-recordings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Calls with guests by link: customers, applicants, patients, webinars.
@@ -78,3 +78,4 @@ The same page. The buttons fill the width.
 - [Recording notice with a red mark](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-recordings/recording-notice.md): A notice says who records and why. Then a red "Recording" mark stays until it stops.
 - [Ask everyone before recording](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-recordings/ask-before-recording.md): Everybody gets a question: yes or no. Recording starts only after the last yes.
 - [Join page with name and preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-set-up/join-page-with-preview.md) in Joining a call: See yourself, write your name, press Join. No account needed.
+- Alternative to [Record each guest on their own track](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-recordings/each-guest-on-their-own-track.md): A recording room where every guest has a level, a track of their own, and a sign that it arrived.

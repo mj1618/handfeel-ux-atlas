@@ -3,7 +3,7 @@
 
 Logos of other firms in equal boxes, with two letters when there is none.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/icons-logos.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/icons-logos.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Customers and suppliers in lists, integrations, partner pages
@@ -82,3 +82,4 @@ Lists as before with 40 px boxes. Tiles in two columns.
 - [Avatar with name and detail](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars/person-line.md) in People and avatars: A picture or initials, the name beside it, and one detail under it.
 - [Customer logo strip](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections/customer-logo-strip.md) in Testimonials and social proof: A row of customer logos under one sentence; press a logo to see who they are.
 - [Logo: full and short version](https://mj1618.github.io/handfeel-ux-atlas/index/types/icons-logos/logo-long-and-short.md): Mark and name where there is room, the mark alone where there is not.
+- Alternative to [Two logos together](https://mj1618.github.io/handfeel-ux-atlas/index/types/icons-logos/two-logos-together.md): Side by side with a thin line when both are equal, or one logo leads and “Delivery by” names the other.

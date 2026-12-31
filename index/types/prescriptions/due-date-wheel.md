@@ -74,5 +74,5 @@ Field and answer first, the wheel below them at full width. It turns with one fi
 ## Also consider
 
 - [Pregnancy week by week](https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions/pregnancy-week-by-week.md): Swipe through the weeks: how big the baby is, what changes and what to arrange now.
-- [Checkers and calculators](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md): Let someone put in their own facts and get an answer: may I, how much, what if.
+- [Checkers and calculators](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md): Let someone put in their own facts and get an answer: may I, does it fit, how much, what if.
 - [Date and time fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md): Let someone enter a date, a time or a length, and see what was understood.

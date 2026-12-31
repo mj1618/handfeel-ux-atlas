@@ -3,7 +3,7 @@
 
 Films one below the other. Under each, its times by cinema. Press a time to choose seats.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Cinemas, theatres and tours: anything shown many times a day, where people choose the show first and then buy a time

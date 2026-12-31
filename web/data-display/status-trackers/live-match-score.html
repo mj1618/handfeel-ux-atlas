@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live match score</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: var(--sp-5) var(--sp-8); align-items: start; }
+  .wrap :is(h1, h2, p) { margin: 0; } .cap { font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); margin-bottom: var(--sp-2) !important; }
+  .card { border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: clip; background: var(--surface); }
+  .card__top { display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px var(--sp-5); border-bottom: 1px solid var(--line); } .card__top p { flex: 1; min-width: 0; font-size: var(--fs-13); color: var(--text-muted); }
+  .score { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: var(--sp-4); padding: var(--sp-6) var(--sp-5) var(--sp-5); text-align: center; }
+  .side { display: grid; justify-items: center; gap: 8px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .crest { width: 52px; height: 58px; display: block; }
+  .num { display: flex; align-items: center; gap: 12px; font-size: 56px; line-height: 60px; font-weight: 600; letter-spacing: -.03em; font-variant-numeric: tabular-nums; } .num i { font-style: normal; font-size: 32px; font-weight: 400; color: var(--text-muted); } .num b { min-width: 36px; padding: 0 6px; border-radius: var(--r-md); font-weight: inherit; transition: background var(--dur-3); } .num b.is-new { background: color-mix(in oklab, var(--accent) 20%, var(--surface)); }
+  .min { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; font-size: var(--fs-14); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; white-space: nowrap; } .min.is-live { color: var(--bad); } .min.is-live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; } .min.is-quiet { color: var(--text-muted); font-weight: var(--fw-medium); }
+  .news { display: flex; gap: 10px; align-items: center; padding: 10px var(--sp-5); border-bottom: 1px solid var(--line); background: var(--wash-accent); } .news.is-warn { background: color-mix(in oklab, var(--warn) 10%, var(--surface)); } .news[hidden] { display: none; } .news .ui-icon { flex: none; } .news b { font-weight: var(--fw-strong); }
+  .ev { list-style: none; margin: 0; padding: 0 var(--sp-5) var(--sp-4); } .ev li { display: grid; grid-template-columns: 48px 20px minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 10px 0; border-top: 1px solid var(--line); } .ev time { color: var(--text-muted); font-variant-numeric: tabular-nums; } .ev b { font-weight: var(--fw-strong); } .ev small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .ev .ev__s { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .ev li.is-back b { text-decoration: line-through; font-weight: 400; } .ev li.is-mark { grid-template-columns: 1fr; text-align: center; color: var(--text-muted); font-size: var(--fs-13); }
+  .yc { display: block; width: 12px; height: 16px; margin: 2px 4px; border-radius: 2px; background: var(--c4); box-shadow: 0 0 0 1px var(--line-field); }
+  .rows { border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; } .rows button { display: grid; grid-template-columns: 64px minmax(0, 1fr) 24px; gap: 2px 10px; align-items: center; width: 100%; padding: 10px 14px; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .rows button + button { border-top: 1px solid var(--line); } .rows button:hover { background: var(--wash-1); } .rows button[aria-current] { background: var(--wash-accent); } .rows button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .rows .min { grid-row: 1 / 3; margin: 0; font-size: var(--fs-13); white-space: normal; } .rows .s { text-align: right; font-variant-numeric: tabular-nums; } .rows .lead { font-weight: var(--fw-strong); } .rows .t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lock { padding: 14px 16px; border-radius: 20px; background: var(--strong); color: var(--on-strong); display: grid; gap: 6px; } .lock__r { display: flex; align-items: center; gap: 10px; } .lock__r > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .lock__r > span:last-child { text-align: right; } .lock b { font-size: 24px; line-height: 32px; font-variant-numeric: tabular-nums; white-space: nowrap; } .lock p { font-size: var(--fs-13); text-align: center; }
+  .rest { display: grid; gap: var(--sp-5); min-width: 0; }
+  .try { grid-column: 1 / -1; display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; font-size: var(--fs-13); color: var(--text-muted); }
+  .big { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: var(--sp-6); border: 0; background: var(--strong); color: var(--on-strong); } .big[open] { display: grid; grid-template-rows: auto 1fr auto; } .big .score { padding: 0; font-size: clamp(16px, 3vw, 44px); line-height: 1.2; } .big .crest { width: clamp(52px, 11vw, 170px); height: auto; } .big .num { font-size: clamp(64px, 19vw, 300px); line-height: 1; gap: .12em; } .big .num i { font-size: .5em; color: inherit; } .big .num b { min-width: 0; padding: 0 .06em; } .big .min { color: inherit; font-size: clamp(18px, 3.4vw, 52px); line-height: 1.3; margin-top: .4em; } .big .num b.is-new { background: color-mix(in oklab, var(--on-strong) 25%, var(--strong)); } .big p { text-align: center; font-size: clamp(16px, 2vw, 28px); } .big .ui-btn { justify-self: end; }
+  @media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); padding: var(--sp-4); } }
+  @media (max-width: 640px) { .score { gap: 6px; padding-inline: 10px; } .num { font-size: 44px; line-height: 48px; gap: 4px; } .crest { width: 40px; height: 45px; } .side { font-size: var(--fs-13); line-height: 18px; } .ev { padding-inline: var(--sp-4); } .ev li { grid-template-columns: 40px 20px minmax(0, 1fr) auto; } .card__top { padding-left: var(--sp-4); } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1 class="ui-sr">Live match score</h1>
+  <section aria-label="Match"><p class="cap">The match, with its last events</p>
+    <div class="card"><div class="card__top"><p id="where"></p><button class="ui-btn ui-btn--ghost ui-btn--icon" id="tobig" aria-label="Big screen" data-ui-tip="Big screen"><i data-ui-icon="maximize"></i></button><button class="ui-btn ui-btn--toggle" id="bell" data-ui-press aria-pressed="false"><i data-ui-icon="bell"></i>Goal alerts</button></div>
+      <div class="news" id="news" hidden></div><div class="score" id="main"></div><ol class="ev" id="ev" aria-label="Events, newest first"></ol></div></section>
+  <div class="rest"><section aria-label="Matches today"><div class="ui-spread" style="margin-bottom:8px"><p class="cap" style="margin:0 !important">In a list</p><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="hide"><span class="ui-small">Hide scores</span></label></div><div class="rows" id="rows"></div></section>
+    <section aria-label="Lock screen"><p class="cap">On a lock screen</p><div class="lock" id="lock"></div></section></div>
+  <div class="try" id="try"><span>Try it.</span><button class="ui-btn ui-btn--sm" id="goal">Northgate scores</button><button class="ui-btn ui-btn--sm" id="undo" hidden>The goal is taken back</button></div>
+</main>
+<dialog class="big" id="big" aria-label="Big screen"><button class="ui-btn" id="nobig"><i data-ui-icon="x"></i>Close</button><div class="score" id="bigscore"></div><p id="bigp"></p></dialog>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, st = ui.state;
+/* side: 0 home, 1 away. at: the minute. Every list, card and screen is drawn from this one record. */
+const M = [
+  { id: 'har', t: ['Harbour City', 'Northgate United'], c: [1, 3], where: 'City League, round 17. Harbour Park', s: [2, 1], now: 'live', sec: 67 * 60 + 12, ev: [
+    { k: 'sub', at: '63', side: 1, a: 'Kit Marlow comes on', b: 'For Sam Whitcombe' }, { k: 'goal', at: '58', side: 0, a: 'Idris Falk', b: 'Pass from Jonas Adeyemi', s: '2-1' }, { k: 'mark', a: 'Half-time, 1-1' }, { k: 'goal', at: '38', side: 1, a: 'Luca Ferri', b: 'Penalty', s: '1-1' }, { k: 'card', at: '31', side: 1, a: 'Sam Whitcombe', b: 'Yellow card' }, { k: 'goal', at: '12', side: 0, a: 'Idris Falk', b: 'Corner from Noah Lindqvist', s: '1-0' }] },
+  { id: 'riv', t: ['Riverside Rovers', 'Kingsmere Athletic'], c: [2, 5], where: 'City League, round 17. Mill Lane', s: [0, 0], now: 'half', ev: [{ k: 'mark', a: 'Half-time, 0-0' }, { k: 'card', at: '22', side: 0, a: 'Theo Brandt', b: 'Yellow card' }] },
+  { id: 'wex', t: ['Wexcombe Albion', 'St Aubrey'], c: [6, 4], where: 'City League, round 17. The Common', s: [1, 3], now: 'end', ev: [{ k: 'mark', a: 'Full time, 1-3' }, { k: 'goal', at: '88', side: 1, a: 'Marc Oduya', b: 'On his own', s: '1-3' }, { k: 'goal', at: '71', side: 1, a: 'Marc Oduya', b: 'Free kick', s: '1-2' }, { k: 'goal', at: '40', side: 0, a: 'Finn Ashby', b: 'Header', s: '1-1' }, { k: 'goal', at: '9', side: 1, a: 'Leo Santoro', b: 'Penalty', s: '0-1' }] },
+  { id: 'eas', t: ['Eastfield Town', 'Port Ellis Wanderers'], c: [3, 1], where: 'City League, round 17. Station Road', s: null, now: 'later', at: '8:30 pm', ev: [] }];
+let cur = M[0], hide = false, fresh = null, lost = false, waits = 0;
+const crest = (c, half) => `<svg class="crest" viewBox="0 0 52 58" aria-hidden="true"><path d="M4 5h44v26c0 12-10 19-22 24C14 50 4 43 4 31z" fill="color-mix(in oklab, var(--c${c}) 70%, var(--surface))" stroke="currentColor" stroke-width="2"/><path d="${half ? 'M4 24h44' : 'M26 5v50'}" stroke="currentColor" stroke-width="7" opacity=".55"/></svg>`;
+const minute = (m) => lost && m.now === 'live' ? ['is-quiet', `${Math.floor(m.sec / 60) + 1}′, stopped`] : { live: ['is-live', `${Math.floor(m.sec / 60) + 1}′`], half: ['is-quiet', 'Half-time'], end: ['is-quiet', 'Full time'], later: ['is-quiet', m.at] }[m.now];
+const min = (m) => { const [c, w] = minute(m); return `<span class="min ${c}" data-min="${m.id}">${w}</span>`; };
+const pts = (m, i) => !m.s ? '' : hide ? '?' : m.s[i];
+const board = (m) => `<div class="side">${crest(m.c[0])}<span>${esc(m.t[0])}</span></div><div><div class="num" role="text" aria-label="${m.s ? hide ? 'Score hidden' : `${m.s[0]} to ${m.s[1]}` : 'Not started'}">${m.s ? `<b class="${fresh === 0 && m === M[0] ? 'is-new' : ''}">${pts(m, 0)}</b><i>-</i><b class="${fresh === 1 && m === M[0] ? 'is-new' : ''}">${pts(m, 1)}</b>` : '<i>v</i>'}</div>${min(m)}</div><div class="side">${crest(m.c[1], true)}<span>${esc(m.t[1])}</span></div>`;
+const ICON = { goal: `<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="7.5"/><path d="m10 6.6 3.2 2.4-1.2 3.8H8L6.8 9z" fill="currentColor"/></svg>`, sub: ui.icon('up-down'), card: '<span class="yc"></span>', off: ui.icon('x') };
+const WORD = { goal: 'Goal', sub: 'Change', card: 'Yellow card', off: 'No goal' };
+function draw() {
+  const m = cur; $('where').textContent = m.where; $('main').innerHTML = board(m); $('bigscore').innerHTML = board(m);
+  $('ev').innerHTML = hide ? '<li class="is-mark"><span>Events are hidden with the scores</span></li>' : m.ev.map((e) => e.k === 'mark' ? `<li class="is-mark"><span>${e.a}</span></li>` : `<li class="${e.k === 'off' ? 'is-back' : ''}"><time>${e.at}′</time><span role="img" aria-label="${WORD[e.k]}">${ICON[e.k]}</span><span><b>${esc(e.a)}</b><small>${esc(m.t[e.side])}. ${esc(e.b)}</small></span><span class="ev__s">${e.s ?? ''}</span></li>`).join('') || `<li class="is-mark"><span>Starts today at ${m.at}. Goals, cards and changes appear here.</span></li>`;
+  const f = document.activeElement?.closest?.('#rows button')?.dataset.id;
+  $('rows').innerHTML = M.map((x) => { const L = (i) => x.now === 'end' && x.s[i] > x.s[1 - i] && !hide ? ' lead' : ''; return `<button data-id="${x.id}" ${x === m ? 'aria-current="true"' : ''}>${min(x)}<span class="t${L(0)}">${esc(x.t[0])}</span><span class="s${L(0)}">${pts(x, 0)}</span><span class="t${L(1)}">${esc(x.t[1])}</span><span class="s${L(1)}">${pts(x, 1)}</span></button>`; }).join(''); if (f) document.querySelector(`#rows [data-id="${f}"]`).focus();
+  const a = M[0], g = a.ev.find((e) => e.k === 'goal'); $('lock').innerHTML = `<div class="lock__r"><span>${esc(a.t[0])}</span><b>${pts(a, 0)} - ${pts(a, 1)}</b><span>${esc(a.t[1])}</span></div><p><span data-min="har" data-plain>${minute(a)[1]}</span>${hide ? '' : `. Last goal: ${esc(g.a)}, ${g.at}′`}</p>`;
+  const g2 = m.ev.find((e) => e.k === 'goal'); $('bigp').textContent = hide || !g2 ? '' : `${g2.a}, ${g2.at}′`; $('tobig').hidden = !m.s;
+}
+function news(html, kind = '') { $('news').className = `news ${kind}`; $('news').innerHTML = html; $('news').hidden = !html; }
+function goal() {
+  const a = M[0]; if (a.now !== 'live') return; cur = a; a.s[1]++; fresh = 1; const at = String(Math.floor(a.sec / 60) + 1); a.ev.unshift({ k: 'goal', at, side: 1, a: 'Kit Marlow', b: 'Pass from Luca Ferri', s: a.s.join('-') });
+  news(hide ? '' : `${ICON.goal}<p><b>Goal for Northgate United.</b> Kit Marlow, ${at}′</p>`); draw(); if (!hide) ui.say(`Goal for Northgate United. Harbour City ${a.s[0]}, Northgate United ${a.s[1]}`); if ($('bell').getAttribute('aria-pressed') === 'true' && !hide) ui.toast(`Goal: Harbour City ${a.s.join('-')} Northgate United`, { ms: 8000 });
+  $('goal').hidden = true; $('undo').hidden = false; clearTimeout(waits); if (st !== 'goal') waits = setTimeout(() => { fresh = null; news(''); draw(); }, 10000);
+}
+$('goal').onclick = () => { goal(); $('undo').focus(); };
+$('undo').onclick = () => { const a = M[0], e = a.ev.find((x) => x.k === 'goal'); clearTimeout(waits); a.s[1]--; Object.assign(e, { k: 'off', b: 'No goal: offside, seen on video', s: a.s.join('-') }); fresh = null; news(hide ? '' : `${ui.icon('info')}<p><b>No goal.</b> Offside, seen on video. It is ${a.s.join('-')} again.</p>`); draw(); ui.say(`No goal. It is ${a.s.join(' to ')} again`); $('undo').hidden = true; $('goal').hidden = false; $('goal').focus(); waits = setTimeout(() => news(''), 10000); };
+$('rows').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; cur = M.find((m) => m.id === b.dataset.id); if (!lost) news(''); draw(); if (innerWidth < 861) $('where').scrollIntoView({ block: 'center' }); };
+$('hide').onchange = () => { hide = $('hide').checked; if (hide) news(''); draw(); };
+$('bell').addEventListener('click', () => setTimeout(() => ui.toast(`${$('bell').getAttribute('aria-pressed') === 'true' ? 'You hear about goals in this match' : 'Goal alerts are off'}`)));
+$('tobig').onclick = () => $('big').showModal(); $('nobig').onclick = () => $('big').close();
+setInterval(() => { const a = M[0]; if (a.now !== 'live' || lost || window.hf?.paused) return; const was = minute(a)[1]; a.sec++; if (was !== minute(a)[1]) document.querySelectorAll('[data-min="har"]').forEach((n) => { n.textContent = minute(a)[1]; }); }, 1000);
+if (st === 'half-time') { M[0].now = 'half'; M[0].s = [1, 1]; M[0].ev = M[0].ev.slice(2); }
+if (st === 'finished') { M[0].now = 'end'; M[0].ev.unshift({ k: 'mark', a: 'Full time, 2-1' }); }
+if (st === 'half-time' || st === 'finished' || st === 'no-signal') $('try').style.display = 'none';
+if (st === 'no-signal') { lost = true; news(`${ui.icon('offline')}<p><b>No connection.</b> This is the score from 7:52 pm, 4 minutes ago. We keep trying.</p>`, 'is-warn'); }
+if (st === 'goal') goal(); draw(); if (st === 'big-screen') $('big').showModal();
+</script>
+</body>
+</html>

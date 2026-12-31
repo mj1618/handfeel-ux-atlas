@@ -3,7 +3,7 @@
 
 A small player on top, the songs below as lines. Press a line to hear it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-galleries.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-galleries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Music, podcasts, sermons and lessons to listen to, as a block in a page

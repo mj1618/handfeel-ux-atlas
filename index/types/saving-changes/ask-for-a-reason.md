@@ -3,7 +3,7 @@
 
 Save asks why when a field matters: a short list and a note. The history keeps the answer.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Prices, stock counts, pay, hours, dates and results that somebody checks later: accounting, warehouses, health, labs, payroll.
@@ -92,3 +92,4 @@ The panel is a sheet from the bottom with the same order. The history stands und
 - [Save and Cancel buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/save-button.md): Save and Cancel stand under the form. The result appears right beside them.
 - [Field history popover](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/field-history-popover.md) in Change history and audit logs: A clock button beside a value opens its earlier values, with "Use again".
 - [Record history panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/record-history-panel.md) in Change history and audit logs: A panel beside the record lists each save: who, when, and every old and new value.
+- Alternative to [Lock after checking](https://mj1618.github.io/handfeel-ux-atlas/index/types/read-only-forms/lock-after-checking.md) in Read-only and disabled forms: Somebody checks the record and locks it. Unlocking needs the right and a reason that is kept.

@@ -3,7 +3,7 @@
 
 Five rows and a button, Show all 23 orders. The rest opens in the same place.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Lists inside a larger page: the orders, files and people of a customer, recent items on a home page

@@ -92,8 +92,8 @@ The answers are under the question, wide and 44 px high: yes and no side by side
 - [Notification bell dropdown](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres/list-from-the-bell.md): A list opens under the bell, new ones first. Press one to go there.
 - [One-at-a-time review](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
 - Alternative to [Required action banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners/must-act.md) in Banners and site-wide notices: Cannot be closed: names the deadline and stays on every page until it is solved.
+- Alternative to [Jump to the next spot that waits for me](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/jump-to-the-next-spot.md) in Work queues and triage: One key opens the next record that needs you, scrolled to the exact question. Another key goes back.
 - Alternative to [Admin approval: ask an administrator](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation/admin-must-agree.md) in Allow an app to use your account (OAuth consent): A member sends a request with a reason; an administrator allows or declines it.
-- Alternative to [Meeting notification with Join and Running late](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-set-up/notification-with-join.md) in Joining a call: A notification two minutes before: join, or tell the others you are late.
 
 ## Tested by agents, not by people
 

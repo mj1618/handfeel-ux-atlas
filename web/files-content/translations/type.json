@@ -3,7 +3,7 @@
   "name": "Translated pages and texts",
   "section": "files-content",
   "job": "Read a page in your own language, find what exists in it, and mend what is translated wrongly.",
-  "summary": "Translation bar, panel, language versions, a page per language, side by side, selected text and line by line.",
+  "summary": "Translation bar, language versions, page not translated, a page per language, side by side, words, line by line.",
   "usefulness": 36,
   "aka": [
     "translate this page",
@@ -34,14 +34,23 @@
     "translated information page",
     "resources by language",
     "multilingual resources",
-    "language hub"
+    "language hub",
+    "not available in your language",
+    "untranslated page",
+    "missing translation",
+    "untranslated content notice",
+    "machine translation notice",
+    "content not translated",
+    "only available in English",
+    "language fallback"
   ],
   "tags": [
     "language",
     "translation",
     "reading",
     "localisation",
-    "right to left"
+    "right to left",
+    "notice"
   ],
   "decide": [
     {
@@ -53,6 +62,11 @@
       "if": "Your own pages exist in several languages",
       "use": "language-versions",
       "because": "People chose the words, every language has its address, and old parts are marked."
+    },
+    {
+      "if": "Some of your pages exist in one language only, and readers of others land on them",
+      "use": "this-page-is-not-in-your-language",
+      "because": "It says so in their language and gives three ways on instead of a page they cannot read."
     },
     {
       "if": "Somebody translates a text to use it elsewhere",
@@ -114,6 +128,14 @@
         "Very good",
         "Medium: needs upkeep"
       ],
+      "this-page-is-not-in-your-language": [
+        "Under the notice",
+        "Pages without a translation",
+        "Ask for a real one",
+        "A computer, only if asked",
+        "Very good, buttons below each other",
+        "Low: a notice and a link"
+      ],
       "side-by-side-translation": [
         "Always in view",
         "Comparing exact wording",
@@ -169,7 +191,8 @@
     "Going to the home page when the language is changed. Stay on the same page and at the same place.",
     "Showing the wrong words as if they were certain. Mark what has no translation.",
     "Lines in two columns that slip apart. Align by paragraph, not by length.",
-    "Sending people to a home page they cannot read. Say in their language what there is, and that the rest is not translated."
+    "Sending people to a home page they cannot read. Say in their language what there is, and that the rest is not translated.",
+    "Opening a page in another language without a word. Mark the link, and say it again on the page, in the reader’s language."
   ],
   "usedIn": [
     "help-centres",
@@ -269,6 +292,30 @@
       "url": "https://www.healthtranslations.vic.gov.au/",
       "publisher": "State Government of Victoria",
       "howUsed": "A library of translated papers that can be searched by language and organisation.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Content is not available in Welsh",
+      "url": "https://github.com/hmrc/design-patterns/issues/152",
+      "publisher": "HMRC design patterns",
+      "howUsed": "The sentence that a page exists only in English, said in Welsh, and the warning that a banner above the title is often missed.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Guiding users to translated pages",
+      "url": "https://www.w3.org/International/questions/qa-site-conneg",
+      "publisher": "W3C",
+      "howUsed": "What to serve when a page is not available in the languages asked for, and why there has to be a default.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "MDN Web Docs localization",
+      "url": "https://developer.mozilla.org/en-US/docs/MDN/Community/Translated_content",
+      "publisher": "MDN",
+      "howUsed": "Some languages are translated by machine and named as such, apart from those looked after by people.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -377,6 +424,118 @@
       "width": "full",
       "apps": [
         "any"
+      ]
+    },
+    {
+      "origin": "sourced",
+      "width": "full",
+      "apps": [
+        "any"
+      ],
+      "height": 760,
+      "id": "this-page-is-not-in-your-language",
+      "name": "This page is not in your language",
+      "usefulness": 37,
+      "idea": "A notice says that no translation exists and offers a computer translation, the original or a near page.",
+      "bestFor": "Help pages, shops, councils and universities where only a part is translated.",
+      "avoidWhen": "Every page exists in every language you offer. Then a language switch is enough.",
+      "tradeoffs": {
+        "gains": [
+          "Nobody wonders whether something is broken",
+          "A way on for those who cannot read the original",
+          "Requests show which page to translate next"
+        ],
+        "costs": [
+          "One more thing above the text",
+          "A computer translation can be wrong, and has to say so"
+        ]
+      },
+      "seenIn": [
+        "HMRC",
+        "W3C",
+        "MDN Web Docs"
+      ],
+      "spec": {
+        "anatomy": [
+          "The site’s own menu, in the reader’s language",
+          "A box above the page: “This page is only in Spanish”, one sentence, “Translate by computer” and “Read it in Spanish”",
+          "In the same box under a line: the nearest page in the reader’s language",
+          "The original page below, whole",
+          "Last line: when it changed, and “I need this page in English”"
+        ],
+        "flow": [
+          "In lists and search the link already says “In Spanish only”",
+          "The page opens with the box on top, the original under it",
+          "Press “Translate by computer”: the page changes in place, a strip on top says that a computer did it",
+          "“Show the Spanish page” and “Show the translation” go back and forth",
+          "Or open the nearest page, which people translated"
+        ],
+        "behaviour": [
+          "The box is in the language the reader chose for the site, never in the language of the page",
+          "Nothing is translated before it is asked for",
+          "After one translation the page opens translated for the rest of the visit",
+          "The nearest page is chosen by the editors, or by the same topic. Without one the line is left out",
+          "A request counts once for each visitor and page",
+          "Pages where every word counts, such as terms, offer no computer translation",
+          "A failed translation leaves the original in view and offers Try again",
+          "Never send people to the home page instead"
+        ],
+        "states": [
+          "Default: the box above the original",
+          "Translated: strip “Nobody has checked it”",
+          "In Spanish, box put away",
+          "Translation failed",
+          "Nearest page in the reader’s language",
+          "List of links with “In Spanish only”",
+          "Reader of Arabic: box and menu from right to left, the Spanish text from left to right"
+        ],
+        "keyboard": [
+          "Tab: translate, read the original, nearest page, then the text",
+          "After translating, the focus is on the new title"
+        ],
+        "phone": "The two buttons stand below each other in full width; the nearest page is a line of its own.",
+        "a11y": [
+          "The original carries its own lang and dir, the box those of the reader",
+          "The box is a region named by its title",
+          "“Translating” and the thank-you after a request are announced"
+        ],
+        "copy": [
+          "“This page is only in Spanish”",
+          "“Translated from Spanish by a computer. Nobody has checked it.”",
+          "Say which language it is, not “content not available”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same box in full width"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "Says that the answer exists only in Spanish and asks whether to translate it"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "A line at the top: in Spanish only, with a link to the translated page"
+        }
+      ],
+      "alternatives": [
+        "page-translation-bar",
+        "language-versions",
+        "all-that-exists-in-your-language",
+        "language-region-pickers/region-suggestion-banner"
+      ],
+      "states": [
+        "default",
+        "translated",
+        "in-spanish",
+        "translation-failed",
+        "nearest-page",
+        "link-says-so",
+        "right-to-left"
       ]
     },
     {

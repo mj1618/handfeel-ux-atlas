@@ -85,6 +85,6 @@ Undo, Redo and History stand in a bar at the bottom. History opens the same list
 - [What I changed today](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/what-i-changed-today.md): A list of your own changes today on every record, with "Put back" in each row.
 - [Undo instead of confirm](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/do-it-and-offer-undo.md) in Confirmations and undo: It is deleted at once, and the row offers Undo.
 - [Toast with undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts/toast-with-undo.md) in Toasts and undo messages: Says what happened and gives you a few seconds to take it back.
-- [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md): See what changed in a text, say yes or no to each change, and go back if needed.
+- [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md): See what changed or which way is better, say yes or no, and go back if needed.
 - Alternative to [Undo log of an agent](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-controls/agent-undo-log.md) in Controls for AI agents: Every change it made is one line with its own Undo. It warns when somebody else changed it since.
 - Alternative to [Branching history tree](https://mj1618.github.io/handfeel-ux-atlas/index/types/back-and-history/branching-history.md) in Back, forward and history: Go back and take another way, and the first way stays as a branch you can jump to.

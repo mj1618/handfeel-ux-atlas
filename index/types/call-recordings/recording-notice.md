@@ -3,7 +3,7 @@
 
 A notice says who records and why. Then a red "Recording" mark stays until it stops.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-recordings.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-recordings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Video calls and meetings where being told is enough.

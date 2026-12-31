@@ -3,7 +3,7 @@
 
 Pick your stop: the next departures large, the full table of stops and trips below.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Buses, ferries, shuttles and trains with fixed trips, for operators, hotels, campuses and airports
@@ -77,3 +77,4 @@ Shows My stop as a list by hour: 10 am, then 10:11 and 10:41, the next one under
 - [Departure list with ticket panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-results-pages/departure-list-with-ticket-panel.md) in Travel and availability results pages: Departures in time order, earlier and later; the chosen one’s tickets stay beside it.
 - [Today and tomorrow](https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables/today-and-tomorrow.md): The next class is the headline. Below it what is left today, and tomorrow beside it.
 - [Getting here, by train, car or bike](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages/getting-here-page.md) in Plan your visit pages: Pick how you come and get the last steps to the right door, with the walk drawn on a map.
+- Alternative to [Next departures near me](https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables/next-departures-near-me.md): The lines close to where you stand, with minutes to go, the walk to the stop and when to leave.

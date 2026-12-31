@@ -84,4 +84,4 @@ Made for it: one question fills the screen and Continue spans the width. At the 
 
 - [One question per page](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
 - [Questionnaire with live document](https://mj1618.github.io/handfeel-ux-atlas/index/types/document-makers/questionnaire-live-document.md): Answer plain questions on the left and watch the contract write itself on the right.
-- [Checkers and calculators](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md): Let someone put in their own facts and get an answer: may I, how much, what if.
+- [Checkers and calculators](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md): Let someone put in their own facts and get an answer: may I, does it fit, how much, what if.

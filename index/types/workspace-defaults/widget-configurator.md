@@ -79,5 +79,5 @@ The preview comes first, then the tabs. Computer or Phone is not offered, becaus
 
 ## Also consider
 
-- [Embedded content and consent](https://mj1618.github.io/handfeel-ux-atlas/index/types/embeds.md): Show a video, map, post or picture from another company, and load it only when the reader agrees.
+- [Embedded content and consent](https://mj1618.github.io/handfeel-ux-atlas/index/types/embeds.md): Show a video, map, post or whole tool from another company inside your own page.
 - [Number pattern builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-defaults/number-pattern-builder.md) in Numbering, currency and unit settings: Put text, year, branch and number together as parts, and see the next real numbers.

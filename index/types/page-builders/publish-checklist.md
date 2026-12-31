@@ -3,7 +3,7 @@
 
 Before a page goes live: what to fix, when it goes live, and how it looks in search results.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any page, post or product that many people see, and every page that goes live at a set time. Add it to any editor.

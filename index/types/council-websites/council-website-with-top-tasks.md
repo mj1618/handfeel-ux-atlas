@@ -3,7 +3,7 @@
 
 Search and the eight things people come for, then news and the next meetings.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The whole website of a town, city or district
@@ -77,7 +77,7 @@ No picture. Search, then tasks two in a row without their facts, news and meetin
 ## Also consider
 
 - [Service start page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages/service-start-page.md) in Landing pages: Plain text says what it does, time, cost and what you need, then one Start button.
-- [What do you need today?](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinic-websites/what-do-you-need-today.md) in Clinic websites: Eight big buttons for what patients come for: book, prescription, results, sick note and more.
+- [What do you need today?](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinic-websites/what-do-you-need-today.md) in Clinic, hospital, vet and pharmacy websites: Eight big buttons for what patients come for: book, prescription, results, sick note and more.
 - [My address: services at your home](https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites/services-at-my-address.md): Type your address once and see bin day, road works, plans nearby, rates and your councillor.
 - [Section landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/section-landing-pages.md): Open an area and find the right page in it, or do the usual thing at once.
 - Alternative to [Search-first government website](https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites/search-first-council-website.md): One large search field. The answer shows under it while you type, with one button.

@@ -3,7 +3,7 @@
 
 Unsorted notes in a list, groups as columns. Tick several and put them in at once.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/affinity-maps.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/affinity-maps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Many notes, long texts, and sorting alone at a desk

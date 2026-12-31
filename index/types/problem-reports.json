@@ -3,7 +3,7 @@
  "name": "Reporting a problem and putting it right",
  "section": "feedback",
  "job": "Say what is wrong, check before you send, and send it again.",
- "summary": "Report a fault by type, map, photo or code. Fix a returned form. Check everything before a big step.",
+ "summary": "Report a fault by type, map, photo, code or after a crash. Fix a returned form. Check before a big step.",
  "usefulness": 39,
  "aka": [
   "report a problem",
@@ -24,7 +24,14 @@
   "readiness check",
   "requirements check",
   "launch check",
-  "action alert"
+  "action alert",
+  "crash report",
+  "crash reporter",
+  "send report dialog",
+  "error report",
+  "error report consent",
+  "send diagnostics",
+  "app stopped working"
  ],
  "tags": [
   "reports",
@@ -33,7 +40,9 @@
   "qr code",
   "resubmit",
   "checks",
-  "validation"
+  "validation",
+  "crash",
+  "consent"
  ],
  "decide": [
   {
@@ -75,6 +84,11 @@
    "if": "An action is mostly fine and is stopped now and then",
    "use": "blocked-button-alert",
    "because": "Nothing extra until it is needed, then the fix is one press away."
+  },
+  {
+   "if": "Your app or page crashed, and you want to know why",
+   "use": "send-details-after-a-crash",
+   "because": "The report is written already. People only look at it and say yes. Not tested yet."
   }
  ],
  "compare": {
@@ -141,6 +155,13 @@
     "Almost none",
     "Tells you after pressing",
     "Very good"
+   ],
+   "send-details-after-a-crash": [
+    "Reporting a crash",
+    "What happened, and that work is safe",
+    "None, one line if you like",
+    "Shows all before sending",
+    "Good, buttons full width"
    ]
   }
  },
@@ -161,7 +182,8 @@
   "Showing a whole form again and leaving people to find the two faults.",
   "A grey button that does not say why it is grey.",
   "Calling a check failed when it could not be run. Say that it was not checked and offer to try again.",
-  "Moving rows while people fix them."
+  "Moving rows while people fix them.",
+  "Sending crash details without asking, or asking without showing them. Names and typed text can be in there."
  ],
  "usedIn": [
   "section-landing-pages",
@@ -176,7 +198,10 @@
   "approvals",
   "map-parts",
   "camera-capture",
-  "setup-checklists"
+  "setup-checklists",
+  "error-pages",
+  "error-tracking",
+  "terms-consent"
  ],
  "sources": [
   {
@@ -240,6 +265,22 @@
    "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/about-status-checks",
    "publisher": "GitHub",
    "howUsed": "Required checks stop a merge, others only inform, and skipped ones do not block. Basis for the kinds of result in preflight-checklist.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Crash Reporter",
+   "url": "https://source.firefox.dev/docs/toolkit/crashreporter/crashreporter/index.html",
+   "publisher": "Mozilla",
+   "howUsed": "After a crash people choose whether the data is sent. When they decline it is deleted, and there is a way to send without asking.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Share analytics information from your Mac with Apple",
+   "url": "https://support.apple.com/guide/mac-help/share-analytics-information-mac-apple-mh27990/mac",
+   "publisher": "Apple",
+   "howUsed": "Sharing always is one setting, sharing with app makers a second one, and the reports can be read by the person.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -359,6 +400,10 @@
    "linkedFrom": [
     {
      "ref": "problem-reports/scan-code-report",
+     "as": "alternative"
+    },
+    {
+     "ref": "problem-reports/send-details-after-a-crash",
      "as": "alternative"
     }
    ],
@@ -1151,6 +1196,122 @@
     588
    ],
    "previewPhone": "web/feedback/problem-reports/previews/scan-code-report-phone.jpg"
+  },
+  {
+   "id": "send-details-after-a-crash",
+   "name": "Send details after a crash",
+   "usefulness": 33,
+   "idea": "The app stopped, and the report is already written. See what is in it, send it, or do not.",
+   "bestFor": "Apps, desktop programs and long web forms that can stop in the middle of work",
+   "avoidWhen": "A page only failed to load. Then an error page with Try again is enough.",
+   "tradeoffs": {
+    "gains": [
+     "Almost no work for the person: one press",
+     "You get the exact fault, not \"it does not work\"",
+     "Trust, because everything can be read and left out first"
+    ],
+    "costs": [
+     "One more question at a bad moment",
+     "You must be able to collect the details, keep private things out and store the rest safely"
+    ]
+   },
+   "seenIn": [
+    "Firefox",
+    "macOS"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title: what stopped, while you did what",
+     "One line with a check: the work is safe, and when it was saved",
+     "Field \"What did you do just before?\", optional",
+     "\"See what is sent\", closed, with the number of things and the size",
+     "Buttons: Send and go on (filled), Go on without sending",
+     "Tick box: Always send, without asking"
+    ],
+    "flow": [
+     "The app opens again after the crash and shows this before anything else",
+     "Press Send and go on: the person is back where they were, with a line that says thank you, the number of the report and what probably helps",
+     "Or open See what is sent: read each part, take out what should not go",
+     "Or press Go on without sending: nothing leaves the device, and the line offers Send it after all",
+     "With Always send, the next crash only shows a line: a report was sent, See report, Ask me again"
+    ],
+    "behaviour": [
+     "What went wrong and the kind of app and device are always in a report. The last things pressed can be taken out, the email address is only in when ticked",
+     "Typed answers, photos and passwords are never collected, and the page says so",
+     "Both buttons lead back to the work. Sending never makes anybody wait longer than a second",
+     "Always send switches off Go on without sending, because the two contradict each other",
+     "Without a connection the report waits on the device for 7 days and can be deleted",
+     "A report that was not sent is deleted when the app closes",
+     "When the likely cause is known, say how to avoid it"
+    ],
+    "states": [
+     "Default: the question",
+     "Details: every part of the report open, with tick boxes",
+     "Sent: back in the work, with thanks and a number",
+     "Always: a crash with nothing to answer, only a line",
+     "Offline: the report waits, and can be deleted"
+    ],
+    "keyboard": [
+     "Focus starts on the title, then the field, See what is sent, Send, Go on",
+     "Enter on See what is sent: opens it",
+     "Focus goes to the title of the work after either button"
+    ],
+    "phone": "The same page in one column. Both buttons take the full width, Send on top.",
+    "a11y": [
+     "The line after sending is a status and is read out",
+     "Parts that must be in the report are ticked, fixed and say \"needed\"",
+     "The parts are a list with labelled tick boxes"
+    ],
+    "copy": [
+     "\"The app stopped while you added a photo\", not \"Unexpected error\"",
+     "\"Your application is safe. It was saved at 10:41 am.\" comes before any question",
+     "\"Go on without sending\", not \"Cancel\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "A sheet at the next start, or the system’s own setting for sharing crash data"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "A small window of its own, because the program itself is gone"
+    },
+    {
+     "formFactor": "car",
+     "ref": "",
+     "how": "Never asked while driving: always send, or not at all, set once"
+    }
+   ],
+   "alternatives": [
+    "error-pages",
+    "error-tracking/breadcrumb-timeline",
+    "feedback-forms",
+    "type-first-report"
+   ],
+   "states": [
+    "default",
+    "details",
+    "sent",
+    "always",
+    "offline"
+   ],
+   "height": 640,
+   "width": "small",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/feedback/problem-reports/send-details-after-a-crash.html",
+   "preview": "web/feedback/problem-reports/previews/send-details-after-a-crash.jpg",
+   "previewSize": [
+    600,
+    506
+   ],
+   "previewPhone": "web/feedback/problem-reports/previews/send-details-after-a-crash-phone.jpg"
   }
  ],
  "created": "2026-12-31",

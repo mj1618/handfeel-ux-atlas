@@ -77,4 +77,4 @@ The photo stays on top, tools directly under it, then swatches. The camera opens
 
 - [Sample room visualiser](https://mj1618.github.io/handfeel-ux-atlas/index/types/room-planners/sample-room-visualiser.md): Pick a ready room and press a paint, floor or fabric to see it there at once.
 - [Live camera preview (AR)](https://mj1618.github.io/handfeel-ux-atlas/index/types/room-planners/live-camera-preview.md): Point your phone at the room: the sofa stands there at real size, or the wall takes a colour.
-- [Image editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md): Make a photo fit for its place without leaving the app.
+- [Image editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md): Make a photo, or several, fit for its place without leaving the app.

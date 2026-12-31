@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can I bring this item?</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, ul { margin: 0; } h2:focus { outline: 0; }
+  .wrap { max-width: 800px; margin-inline: auto; padding: var(--sp-10) var(--sp-8) var(--sp-12); }
+  h1 { font-family: var(--font-display); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; }
+  .find { margin-top: var(--sp-5); } .find .ui-input { font-size: 18px; }
+  .kinds { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-3); }
+  .answer { margin-top: var(--sp-6); } .answer h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+  .bags { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); margin-top: var(--sp-3); }
+  .bag { padding: var(--sp-5); border-radius: var(--r-lg); background: var(--wash); } .bag h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-regular); color: var(--text); }
+  .bag b { display: flex; align-items: center; gap: 10px; margin: 6px 0; font-size: 22px; line-height: 30px; font-weight: var(--fw-strong); } .bag b .ui-icon { flex: none; width: 28px; height: 28px; color: var(--ink); } .bag p { text-wrap: pretty; }
+  .is-yes { --ink: var(--good); --wash: color-mix(in oklab, var(--good) 10%, var(--surface)); } .is-if { --ink: var(--warn); --wash: color-mix(in oklab, var(--warn) 11%, var(--surface)); } .is-no { --ink: var(--bad); --wash: color-mix(in oklab, var(--bad) 8%, var(--surface)); }
+  .rest { margin-top: var(--sp-8); } .rest > h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) 128px 128px 20px; align-items: center; gap: var(--sp-3); width: 100%; min-height: 48px; padding: 8px 0; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; }
+  button.row { cursor: pointer; } button.row:hover { background: var(--wash-1); } .row > .ui-icon { color: var(--text-muted); }
+  .row.is-head { min-height: 36px; margin-top: var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); border-color: var(--line-press); } .v { display: flex; align-items: center; gap: 6px; } .v .ui-icon { flex: none; color: var(--ink); }
+  .list { padding: 0; list-style: none; } .none { margin-top: var(--sp-6); padding: var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-lg); display: grid; gap: var(--sp-3); justify-items: start; } .none h2 { font-size: var(--fs-16); line-height: 24px; }
+  .src { margin-top: var(--sp-8); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-8); } .bags { grid-template-columns: minmax(0, 1fr); } .bag { padding: var(--sp-4); } .row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 20px; padding: 10px 0; gap: 4px var(--sp-3); } .row > .nm { grid-column: 1 / 3; font-weight: var(--fw-medium); } .row > .ui-icon { grid-column: 3; grid-row: 1 / 3; } .row > .v { grid-row: 2; font-size: var(--fs-13); } .row > .v::before { content: attr(data-bag); color: var(--text-muted); } .row.is-head { display: none; } .list { border-top: 1px solid var(--line-press); margin-top: var(--sp-2); } .kinds .ui-btn { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Can I bring it on the plane?</h1>
+  <div class="find"><div class="ui-control ui-control--xl"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" autocomplete="off" spellcheck="false" aria-label="Name one item" placeholder="Name one item, such as scissors" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></div>
+  <div class="kinds" id="kinds" role="group" aria-label="Kinds of item"></div>
+  <div id="out"></div>
+  <p class="src">US rules in short, as the Transportation Security Administration listed them on 31 December 2026. Your airline may be stricter, and the officer at the checkpoint decides.</p>
+</main>
+<script>
+{
+  const $ = (id) => document.getElementById(id), esc = ui.escape, y = 'yes', f = 'if', n = 'no', WRAP = 'Wrap the blade, so that nobody gets hurt.', ML = 'Bottle or tube of 100 ml or less.';
+  const KIND = { b: 'Batteries', s: 'Sharp things', l: 'Liquids and sprays', h: 'Fire and heat', o: 'Everything else' };
+  /* name, kind, other words, cabin bag [verdict, words], checked bag [verdict, words] */
+  const ITEMS = [
+    ['Power bank', 'b', 'portable charger battery pack phone charging case', [y, 'Up to 100 Wh. From 101 to 160 Wh the airline has to agree, and two are the limit.'], [n, 'A spare lithium battery may never go in the hold.']],
+    ['Large spare battery, 101 to 160 Wh', 'b', 'camera drone laptop lithium battery', [f, 'Only if the airline agrees. Two at most.'], [n, 'A spare lithium battery may never go in the hold.']],
+    ['Scissors', 's', 'nail craft', [f, 'Only if the blades are shorter than 10 cm (4 inches) from the pivot.'], [y, WRAP]],
+    ['Pocket knife', 's', 'penknife multi-tool blade', [n, 'No blade that folds, however small.'], [y, WRAP]],
+    ['Disposable razor', 's', 'shaver shaving', [y, 'As it is.'], [y, WRAP]],
+    ['Loose razor blades', 's', 'box cutter', [n, 'Blades have to be fixed in a cartridge.'], [y, WRAP]],
+    ['Corkscrew with a blade', 's', 'wine opener', [n, 'The small blade is the reason.'], [y, WRAP]],
+    ['Shampoo', 'l', 'conditioner soap gel toiletries', [f, `Only if it is small: ${ML.toLowerCase()}`], [y, 'Any size.']],
+    ['Toothpaste', 'l', 'toiletries', [f, `Only if it is small: ${ML.toLowerCase()}`], [y, 'Any size.']],
+    ['Dry shampoo, spray can', 'l', 'aerosol hairspray deodorant', [f, 'Only if the can holds 100 ml or less.'], [f, 'Only with its cap on, up to 500 ml a can and 2 litres in all.']],
+    ['Insect spray', 'l', 'aerosol insecticide mosquito repellent bug', [n, 'Not in any size.'], [f, 'Only if the can is not marked as hazardous.']],
+    ['Liquid medicine', 'l', 'medication syrup drops', [y, 'More than 100 ml is fine if you need it on the trip. Tell the officer.'], [y, 'Any size.']],
+    ['Peanut butter', 'l', 'food spread jam', [f, `Only if it is small: ${ML.toLowerCase().replace('bottle or tube', 'jar')}`], [y, 'Any size.']],
+    ['Snow globe', 'l', 'souvenir gift', [f, 'Only if it is about the size of a tennis ball and fits in your bag for liquids.'], [y, 'Any size.']],
+    ['Cigarette lighter', 'h', 'fire', [y, 'As it is.'], [f, 'Only if it is empty of fuel.']],
+    ['Safety matches', 'h', 'fire', [f, 'Only one book.'], [n, 'No matches of any kind.']],
+    ['Camping stove', 'h', 'gas cooker burner', [f, 'Only if it is empty and clean, with no smell of fuel.'], [f, 'Only if it is empty and clean, with no smell of fuel.']],
+    ['Umbrella', 'o', '', [y, 'If its length suits your airline.'], [y, 'Any size.']],
+  ].map(([name, kind, words, cabin, hold]) => ({ name, kind, words, cabin, hold }));
+  const SAY = { yes: ['Yes', 'check-circle'], if: ['Only if', 'alert'], no: ['No', 'x-circle'] };
+  const sort = (l) => [...l].sort((a, b) => a.name.localeCompare(b.name));
+  let kind = '', picked = null;
+  const v = ([k], bag) => `<span class="v is-${k}" data-bag="${bag}">${ui.icon(SAY[k][1], 'sm')}<span>${SAY[k][0]}</span></span>`;
+  const rows = (l, q) => `<div class="row is-head" aria-hidden="true"><span>Item</span><span>Cabin bag</span><span>Checked bag</span></div><ul class="list">${l.map((i) => `<li><button class="row" type="button" data-item="${esc(i.name)}"><span class="nm">${ui.mark(i.name, q)}</span>${v(i.cabin, 'Cabin')}${v(i.hold, 'Checked')}${ui.icon('chevron-right', 'sm')}</button></li>`).join('')}</ul>`;
+  const bag = (t, [k, why]) => `<section class="bag is-${k}"><h3>${t}</h3><b>${ui.icon(SAY[k][1])}${SAY[k][0]}</b><p>${why}</p></section>`;
+  const card = (i) => `<section class="answer"><h2 tabindex="-1" id="a">${i.name}</h2><div class="bags">${bag('In your cabin bag', i.cabin)}${bag('In your checked bag', i.hold)}</div></section>`;
+  function draw() {
+    const q = $('q').value.trim(), pool = ITEMS.filter((i) => !kind || i.kind === kind);
+    $('kinds').innerHTML = Object.entries(KIND).map(([k, t]) => `<button class="ui-btn ui-btn--sm ui-btn--toggle" type="button" data-kind="${k}" aria-pressed="${kind === k}">${t}</button>`).join('');
+    if (!q && !picked) { $('out').innerHTML = `<section class="rest"><h2>${kind ? KIND[kind] : 'All items'}</h2>${rows(sort(pool), '')}</section>`; return; }
+    /* names first, then the other words for the same thing */
+    const low = q.toLowerCase(), hits = picked ? [picked] : [...ITEMS.filter((i) => ui.matches(i.name, q)), ...ITEMS.filter((i) => !ui.matches(i.name, q) && ui.matches(`${i.name} ${i.words}`, q))];
+    if (!hits.length) { $('out').innerHTML = `<section class="none"><h2>We have nothing called “${esc(q)}”</h2><p>Try a plainer word, such as “battery” or “knife”. If it is not in the list, ask before the day of the flight.</p><button class="ui-btn" type="button" data-ask>Ask us about it</button></section>`; return; }
+    /* one clear winner is answered at once. Several of a kind: the person chooses */
+    const sure = picked || hits.length === 1 || hits[0].name.toLowerCase().startsWith(low) && !hits[1]?.name.toLowerCase().startsWith(low), top = sure && low.length !== 1 ? hits[0] : null;
+    const more = top ? ITEMS.filter((i) => i !== top && (hits.includes(i) || i.kind === top.kind)) : hits;
+    $('out').innerHTML = (top ? card(top) : '') + `<section class="rest"><h2>${top ? `More in ${KIND[top.kind].toLowerCase()}` : `${more.length} items match “${esc(q)}”. Which one is it?`}</h2>${rows(more, top ? '' : q)}</section>`;
+  }
+  let at; const tell = () => { clearTimeout(at); at = setTimeout(() => { const h = $('a'); ui.say(h ? $('out').querySelector('.answer').innerText.replace(/\n+/g, '. ') : $('out').querySelector('h2').textContent); }, 700); };
+  $('q').addEventListener('input', () => { picked = null; kind = ''; draw(); tell(); });
+  $('q').addEventListener('keydown', (e) => { if (e.key === 'Enter') { const r = $('out').querySelector('.row[data-item]'); if (!$('a') && r) r.click(); else $('a')?.focus(); } });
+  $('kinds').addEventListener('click', (e) => { const b = e.target.closest('[data-kind]'); if (!b) return; const k = b.dataset.kind; kind = kind === k ? '' : k; picked = null; $('q').value = ''; draw(); $('kinds').querySelector(`[data-kind="${k}"]`).focus(); });
+  $('out').addEventListener('click', (e) => { const b = e.target.closest('[data-item]'); if (b) { picked = ITEMS.find((i) => i.name === b.dataset.item); $('q').value = picked.name; draw(); scrollTo(0, 0); $('a').focus({ preventScroll: true }); } if (e.target.closest('[data-ask]')) ui.toast('Your question opens in a message to us.'); });
+  document.addEventListener('ui:state', () => { const s = hf.preview && ui.state === 'default' ? 'answer' : ui.state; picked = null; kind = s === 'one-kind' ? 'l' : ''; $('q').value = { answer: 'power bank', 'which-one': 'battery', 'only-if': 'scissors', 'not-found': 'telescope' }[s] || ''; draw(); });
+}
+</script>
+</body>
+</html>

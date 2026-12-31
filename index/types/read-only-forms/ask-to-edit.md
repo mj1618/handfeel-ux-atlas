@@ -3,7 +3,7 @@
 
 You can only view. "Ask to edit" sends a request, and the form opens once it is accepted.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/read-only-forms.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/read-only-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams with roles, where people now and then need to change something outside their own.

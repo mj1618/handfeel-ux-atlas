@@ -4,7 +4,7 @@
 Say that a post is wrong, decide on it fairly, and tell both sides.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 52 of 100, which is how likely a normal product needs this. Also called: report content, report abuse, flag post, mod queue, moderation queue, content review, trust and safety, pre-moderation, community guidelines, block user, mute, ban user, appeal, takedown notice, user-generated content.
+9 options, most useful first. Usefulness 52 of 100, which is how likely a normal product needs this. Also called: report content, report abuse, flag post, mod queue, moderation queue, content review, trust and safety, pre-moderation, community guidelines, block user, mute, ban user, appeal, takedown notice, user-generated content, automod, auto moderation, automatic moderation, blocked words, moderation filters, content rules, lock thread, close topic, turn off replies, lock conversation, disable comments.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you act on the person, not only on the post: **Warn, suspend or ban a user** (`warn-suspend-ban`). It shows what each step takes away, for how long, and the message.
 - If you remove anything at all: **Removal notice with appeal** (`removal-notice-and-appeal`). People who know the rule and can fix the post come back. Others open a new account.
 - If somebody is annoyed but no rule is broken: **Mute and block list** (`mute-and-block`). It works at once, needs nobody’s decision, and keeps weak reports out of the queue.
+- If the same kind of bad post comes again and again: **Automatic rules** (`automatic-rules`). The rule acts within a second, at night too. The try on past posts shows how many good ones it would catch.
+- If the thread has gone wrong or is finished, but is worth reading: **Close a thread** (`close-a-thread`). It ends the quarrel without removing what is useful, and everybody reads why.
 
 ## Compare
 
@@ -25,7 +27,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Moderation queue | Moderators | After a report | Seconds per post | Deciding without the context | Good: buttons under each post |
 | Mute and block list | Any reader | At once, for one person | None | Hides real abuse from you | Good: list, then thread |
 | Removal notice with appeal | The writer | After a removal | One second look each | A vague reason | Very good |
+| Automatic rules | Moderators who set it up | The moment it is sent | An hour, then a look weekly | Good posts caught by a word | Fair: one rule at a time |
 | Approve before publishing | Moderators and new writers | Before anybody sees it | High, all day | Good posts wait for hours | Good: one side at a time |
+| Close a thread | Moderators | Now, later, or after silence | Seconds per thread | People feel shut up | Very good: a sheet |
 | Warn, suspend or ban a user | Senior moderators | After a removal | A minute per person | Too hard, too early | Good: cards stacked |
 | Moderation case page | Moderators | After a report | Minutes per post | Too slow for spam | Fair: long page, fixed buttons |
 
@@ -51,17 +55,27 @@ Hide words, people or threads for yourself, and see all of it in one list. Best 
 “Your post was removed”: which words, which rule, who decided, fix it or object. Best for: Every removal, by people or by a program. Avoid when: Spam accounts, which only learn from it what to avoid.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation/removal-notice-and-appeal.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/content-moderation/previews/removal-notice-and-appeal.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/content-moderation/previews/removal-notice-and-appeal-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/content-moderation/removal-notice-and-appeal.html)
 
-### 5. Approve before publishing (`approve-before-publishing`)
+### 5. Automatic rules (`automatic-rules`)
+
+Write "if a post has this, then hold it", and see which past posts it would have caught. Best for: Communities, shops and comment sections with the same spam, insults or questions every week. Avoid when: A handful of posts a day. People decide better and it is no work.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation/automatic-rules.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/content-moderation/previews/automatic-rules.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/content-moderation/previews/automatic-rules-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/content-moderation/automatic-rules.html)
+
+### 6. Approve before publishing (`approve-before-publishing`)
 
 Posts wait, seen only by their writer and the team, until somebody publishes them. Best for: First posts, links from new members, children, health, reviews, shop questions. Avoid when: Live talk, or nobody is there in the evening and at weekends.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation/approve-before-publishing.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/content-moderation/previews/approve-before-publishing.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/content-moderation/previews/approve-before-publishing-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/content-moderation/approve-before-publishing.html)
 
-### 6. Warn, suspend or ban a user (`warn-suspend-ban`)
+### 7. Close a thread (`close-a-thread`)
+
+The thread stays readable but takes no more replies: now, on a day, or after days of silence. Best for: Forums, comments under articles, support communities and issue lists. Avoid when: One person is the trouble. Then act on that person and leave the thread open.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation/close-a-thread.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/content-moderation/previews/close-a-thread.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/content-moderation/previews/close-a-thread-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/content-moderation/close-a-thread.html)
+
+### 8. Warn, suspend or ban a user (`warn-suspend-ban`)
 
 Four steps as cards: what each takes away, for how long, and the message sent. Best for: After a removal, when the same person does it again. Avoid when: Obvious spam accounts. Close them from the queue.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation/warn-suspend-ban.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/content-moderation/previews/warn-suspend-ban.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/content-moderation/previews/warn-suspend-ban-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/content-moderation/warn-suspend-ban.html)
 
-### 7. Moderation case page (`moderation-case-page`)
+### 9. Moderation case page (`moderation-case-page`)
 
 One reported post with its thread, all reports, the person’s past and the rule beside it. Best for: Insults, disputes, long feuds, anything that may end in a suspension. Avoid when: Spam and other clear cases. They need one press, not a page.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation/moderation-case-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/content-moderation/previews/moderation-case-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/content-moderation/previews/moderation-case-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/content-moderation/moderation-case-page.html)
@@ -81,6 +95,6 @@ One reported post with its thread, all reports, the person’s past and the rule
 
 ## Often used with it
 
-[Discussion and question pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/discussion-pages.md), [Forum and community home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/forum-home-pages.md), [Feed pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Ratings and reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings.md), [Public profile pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages.md), [Seller pages in a marketplace](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages.md), [Work queues and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md), [Notification centres](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md), [Conversations and threads](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md), [Groups and followers](https://mj1618.github.io/handfeel-ux-atlas/index/types/community-groups.md), [Feed controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/feed-controls.md), [Who can see and reach you](https://mj1618.github.io/handfeel-ux-atlas/index/types/visibility-settings.md), [Product support and safety pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-and-safety-pages.md), [Voice rooms](https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-rooms.md)
+[Discussion and question pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/discussion-pages.md), [Forum and community home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/forum-home-pages.md), [Feed pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Ratings and reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings.md), [Public profile pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages.md), [Seller pages in a marketplace](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages.md), [Work queues and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md), [Notification centres](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md), [Rule and condition builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md), [Conversations and threads](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md), [Groups and followers](https://mj1618.github.io/handfeel-ux-atlas/index/types/community-groups.md), [Feed controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/feed-controls.md), [Who can see and reach you](https://mj1618.github.io/handfeel-ux-atlas/index/types/visibility-settings.md), [Product support and safety pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-and-safety-pages.md), [Voice rooms](https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-rooms.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=content-moderation. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation.json

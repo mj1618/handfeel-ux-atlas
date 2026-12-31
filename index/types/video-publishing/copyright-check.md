@@ -3,7 +3,7 @@
 
 Shows which seconds belong to somebody else, and lets you swap, remove or cut them.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Platforms where people upload videos with music, films or broadcasts in them.

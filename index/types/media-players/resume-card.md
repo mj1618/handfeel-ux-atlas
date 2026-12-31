@@ -3,7 +3,7 @@
 
 One large card with the last lesson, where you stopped, and a Continue button.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A course, a series or a training that people go through in order
@@ -77,3 +77,4 @@ Picture on top, words and buttons below it. Both buttons share the width.
 
 - [Continue watching row](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/continue-watching-row.md): A row of videos you have started, each with a bar and the minutes that are left.
 - [Video lesson with outline](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages/video-lesson-with-outline.md) in Lesson pages: The video on top, its transcript, practice and notes in tabs, all lessons beside it.
+- Alternative to [Skip intro and next episode](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/skip-this-part.md): A button appears when the intro or recap starts and jumps past it. At the end, the next one counts down.

@@ -3,7 +3,7 @@
 
 Save and Cancel stand under the form. The result appears right beside them.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md
 Rebuild it with the product's own components. 
 
 - Best for: Short forms, dialogs, side panels and every form where the buttons are in sight. The default when nothing speaks against it.

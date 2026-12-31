@@ -3,7 +3,7 @@
 
 Record yourself answering, watch or hear it, then send the clip. Writing is offered as well.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One open question in customer research, a first round in hiring, a customer’s story, or people who find writing hard
@@ -93,3 +93,4 @@ The ways fill the width, the camera picture stands high, and Record, Stop and Se
 - [Voice to form](https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-input-fields/speak-then-check.md) in Speaking instead of typing: Tell it once in your own words. The fields fill in, and you check them before saving.
 - [Conversational survey (as a chat)](https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys/survey-as-a-chat.md): Questions come as chat messages with buttons to press. Every answer can be changed.
 - Alternative to [Record the screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/record-the-screen.md) in File uploads: Press Record screen, show what happens, press Stop. The clip is attached, ready to watch and send.
+- Alternative to [Interview by an AI that asks back](https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys/ai-asks-back.md): Talk or write. The next question is made from what you just said, and you check the notes at the end.

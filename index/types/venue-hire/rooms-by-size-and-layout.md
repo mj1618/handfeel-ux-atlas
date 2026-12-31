@@ -82,4 +82,4 @@ The name of each room stands above its five numbers, with the drawings of the se
 - [Group booking by number of people](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire/by-number-of-people.md): Type how many come: rooms and menus that fit stay, each with a price per person and in total.
 - [Live calendar with instant price](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire/live-calendar-and-price.md): Drag your event on the rooms’ day. Set-up time and the exact price follow, then book.
 - [Comparison table](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/all-facts-side-by-side.md) in Comparisons: Each thing is a column, each fact is a line; a switch hides what is the same.
-- [Plan your visit pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages.md): Tell people when to come, what it costs, how to get there and whether they can get in.
+- [Plan your visit pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages.md): Tell people when to come, what to do, what it costs, how to get there and whether they can get in.

@@ -4,7 +4,7 @@
 Say yes to what is needed and no to what is not, knowing the difference.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 73 of 100, which is how likely a normal product needs this. Also called: terms and conditions checkbox, i agree checkbox, accept terms, clickwrap, sign-in wrap, terms of service acceptance, privacy consent, GDPR consent, marketing opt-in, opt-in checkbox, consent form, updated terms, scroll to accept, EULA, data processing agreement, DPA signing, accept on behalf of company, company terms, master agreement, authority to sign, memorandum of understanding.
+8 options, most useful first. Usefulness 73 of 100, which is how likely a normal product needs this. Also called: terms and conditions checkbox, i agree checkbox, accept terms, clickwrap, sign-in wrap, terms of service acceptance, privacy consent, GDPR consent, marketing opt-in, opt-in checkbox, consent form, updated terms, scroll to accept, EULA, data processing agreement, DPA signing, accept on behalf of company, company terms, master agreement, authority to sign, memorandum of understanding, acknowledgement checklist, tick each statement, sequential checks, confirm all, read and understood, declaration checkboxes, one statement per page.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people who already have an account must accept new terms: **Updated terms prompt** (`terms-have-changed`). It shows only what is different and lets the answer wait.
 - If the text matters more than speed: staff rules, contracts, risky services: **Read, then accept** (`read-then-accept`). The text is on the page, and the main points are read first.
 - If the agreement binds a company: data processing, master terms, a public body’s memorandum: **Accept for the company** (`accept-for-the-company`). It records who signed, in which role and with what right, and lets the wrong person pass it on.
+- If a few facts can hurt people later, and each of them has to be seen: **Tick every point** (`tick-every-point`). One box for everything does not show that anybody saw the third point.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Updated terms prompt | Agree at a later visit | 1 | Says what happens then | No | When terms change |
 | Read, then accept | Accept after the end | 1, after reading | Decline is always there | No | Before a contract starts |
 | Accept for the company | Name, role, tick, then Accept | 2, plus typing the role | Send it to who may sign | No | Before company data goes in |
+| Tick every point | A tick for every point, then Confirm | 6 for five points | Stop here, ticks are kept | No | Before something serious starts |
 
 ## Options
 
@@ -66,6 +68,11 @@ The full text is on the page with its main points on top. Accept works once you 
 Asks name, role and the right to sign, or sends it to a colleague who may. Keeps a signed copy. Best for: Data processing agreements, master terms, partner and reseller terms, and agreements between public bodies, accepted online. Avoid when: Somebody accepts only for themselves, or the contract is negotiated and signed on both sides. Take terms-checkbox or a signing flow.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent/accept-for-the-company.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/terms-consent/previews/accept-for-the-company.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/terms-consent/previews/accept-for-the-company-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/terms-consent/accept-for-the-company.html)
 
+### 8. Tick every point (`tick-every-point`)
+
+Each statement has its own box, or its own page. The button works after the last one. Best for: Risks and duties before a start: a loan, a rental, a treatment, a deletion for good, safety rules on a site. Avoid when: It is the usual sign-up (one box), the points are choices that may stay empty (one choice per purpose), or there are more than seven.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent/tick-every-point.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/terms-consent/previews/tick-every-point.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/terms-consent/previews/tick-every-point-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/terms-consent/tick-every-point.html)
+
 ## Pitfalls
 
 - A box that is ticked already. It is not consent in the EU or the UK, and people notice.
@@ -79,9 +86,11 @@ Asks name, role and the right to sign, or sends it to a colleague who may. Keeps
 - No way to take a yes back later. It must be as easy as giving it.
 - This page is about the design, not legal advice. Ask a lawyer for the countries you sell in.
 - Letting whoever is signed in accept for a company. Ask for the role and the right to sign, and make it easy to pass it on.
+- A “Tick all” box above a list of points. Then nobody has seen any of them.
+- More than about seven points to tick. People stop reading and only press.
 
 ## Often used with it
 
-[Sign-up and joining](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md), [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md), [Contact pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages.md), [Privacy settings and data requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md), [Legal and policy pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages.md), [Checkboxes and switches](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches.md), [Validation and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md), [Signature fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md), [Contracts](https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts.md), [Donation pages and forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give.md), [Insurance quotes and loan applications](https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-and-loans.md)
+[Sign-up and joining](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md), [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md), [Contact pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages.md), [Privacy settings and data requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md), [Legal and policy pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages.md), [Checkboxes and switches](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches.md), [Validation and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md), [Signature fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md), [Contracts](https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts.md), [Donation pages and forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give.md), [Reporting a problem and putting it right](https://mj1618.github.io/handfeel-ux-atlas/index/types/problem-reports.md), [Insurance quotes and loan applications](https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-and-loans.md), [Quiz and campaign pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-and-campaign-pages.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=terms-consent. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent.json

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Another app in a frame</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p { margin: 0; } [hidden] { display: none !important; }
+  main { max-width: 920px; margin: 0 auto; padding: 24px 32px 48px; display: grid; gap: 20px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 4px 32px; } .facts div { display: flex; gap: 8px; } .facts dt { color: var(--text-muted); } .facts dd { margin: 0; font-weight: var(--fw-medium); } .facts { margin: 0; }
+  .cap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+  .guest { border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; background: var(--surface); }
+  .guest header { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 6px 8px 6px 14px; border-bottom: 1px solid var(--line); background: var(--surface-2); } .guest header .ui-two { flex: 1; min-width: 0; }
+  .logo { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 7px; background: var(--c5); color: var(--surface); }
+  .slot { position: relative; min-height: 220px; } .slot iframe { display: block; width: 100%; border: 0; background: var(--surface); } .slot iframe.is-off { visibility: hidden; position: absolute; }
+  @media (prefers-reduced-motion: no-preference) { .slot iframe { transition: height var(--dur-2) var(--ease-out); } }
+  .skel { display: grid; gap: 14px; padding: 20px; } .skel .ui-skel { display: block; height: 20px; } .note { display: grid; justify-items: center; gap: 12px; padding: 48px 20px; text-align: center; } .note p { max-width: 46ch; } .note div { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .guest:popover-open, .guest.is-full { position: fixed; inset: 0; z-index: 20; border: 0; border-radius: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); } .is-full .slot iframe { height: 100% !important; transition: none; }
+  .jump:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .see { margin: 0; padding: 0; list-style: none; } .see li { display: flex; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); } .see li:first-child { border: 0; } .see .ui-icon { flex: none; margin-top: 2px; }
+  @media (max-width: 640px) { main { padding: 16px 16px 40px; } .guest { margin-inline: -8px; } .cap .ui-segment { width: 100%; } .cap .ui-segment button { flex: 1; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="ui-pagehead"><div class="ui-pagehead__title"><h1>Order 4182</h1><span class="ui-status">To deliver</span></div></div>
+  <dl class="facts"><div><dt>Customer</dt><dd>Margaux Oyelaran</dd></div><div><dt>Goods</dt><dd>Oak table, 4 chairs</dd></div><div><dt>Delivery</dt><dd id="when">Not booked</dd></div></dl>
+  <div class="cap"><h2 class="ui-heading">Delivery</h2><span class="ui-segment" role="group" aria-label="Height of the frame" id="mode"><button type="button" value="grow" aria-pressed="true">Grows with its content</button><button type="button" value="fixed" aria-pressed="false">Fixed, scrolls by itself</button></span></div>
+  <section class="guest" id="guest" aria-label="Vanload, an app by another company">
+    <header><span class="logo"><i data-ui-icon="truck sm"></i></span><span class="ui-two"><span>Vanload</span><small id="who">By Vanload Pty Ltd</small></span>
+      <button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="full" aria-label="Full screen" aria-pressed="false"><i data-ui-icon="maximize"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-menu="menu" data-ui-align="end" aria-label="More about Vanload"><i data-ui-icon="more"></i></button></header>
+    <a class="jump ui-link" href="#notes" id="jump">Skip Vanload</a>
+    <div class="slot" id="slot"></div>
+  </section>
+  <section id="notes" tabindex="-1" style="outline: 0"><h2 class="ui-heading" style="margin-bottom: 8px">Notes</h2><p>The lift is too small for the table. Two people carry it up one floor.</p><p class="ui-small ui-muted">Priya Raghunathan, yesterday</p></section>
+</main>
+<div class="ui-menu ui-menu--sheet" id="menu" popover><button class="ui-menu__item" id="m-tab"><i data-ui-icon="external"></i><span>Open in Vanload</span></button><button class="ui-menu__item" id="m-load"><i data-ui-icon="refresh"></i><span>Load again</span></button><button class="ui-menu__item" data-ui-dialog="see"><i data-ui-icon="shield"></i><span>What Vanload can see</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" id="m-off"><i data-ui-icon="x"></i><span>Remove from orders</span></button></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="see"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">What Vanload can see</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><ul class="see"><li><i data-ui-icon="check"></i><span>Address, phone number and goods of the order that is open</span></li><li><i data-ui-icon="check"></i><span>Your name, so that Vanload knows who booked</span></li><li><i data-ui-icon="x"></i><span>Not prices, payments, notes or other orders</span></li></ul><p class="ui-small ui-muted">Added by Malik Osei on 4 November 2026.</p></div></dialog>
+<script>
+{
+  const $ = (id) => document.getElementById(id), I = ui.icon, FIXED = 320;
+  /* The page of the other company. Here it is written into the frame; in a product `src` holds its address. It tells its height and its result with messages. */
+  const kit = (f) => new URL(`../../../kit/${f}`, location.href).href;
+  const guest = (o) => `<!doctype html><html lang="en-AU" data-theme="${document.documentElement.dataset.theme}"><head><meta charset="utf-8"><title>Vanload</title><link rel="stylesheet" href="${kit('tokens.css')}"><link rel="stylesheet" href="${kit('themes.css')}"><link rel="stylesheet" href="${kit('ui.css')}"><style>html{scroll-padding:8px}body{margin:0;padding:20px;background:var(--surface);min-height:0}h2,p{margin:0}#in{display:grid;gap:16px}.days{display:flex;flex-wrap:wrap;gap:8px}.slots{display:grid;gap:8px}.slots .ui-choice{justify-content:space-between}.foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center}@media(max-width:560px){.foot .ui-btn{flex:1}}</style></head><body><div id="in"></div><script>
+    const D=[['tue','Tue 29 Dec',[['8 to 10','Van 2, Dario',49],['14 to 16','Van 1, Lena',49]]],['wed','Wed 30 Dec',[['8 to 10','Van 2, Dario',49],['10 to 12','Van 2, Dario',39],['12 to 14','Van 1, Lena',39],['14 to 16','Van 1, Lena',49],['16 to 18','Van 3, two people',69]]],['thu','Thu 31 Dec',[['8 to 10','Van 3, two people',69]]]];
+    let day='wed',all=false,pick=null,done=${o.done ? `'10 to 12'` : 'null'},sign=${!!o.sign};const el=document.getElementById('in');
+    const tell=m=>parent.postMessage({from:'vanload',...m},'*');
+    function draw(f){const d=D.find(x=>x[0]===day),list=all?d[2]:d[2].slice(0,3);
+      el.innerHTML=sign?'<h2 class="ui-title">Sign in to Vanload</h2><p>Your Vanload session has ended. Signing in opens a small window.</p><div class="foot"><button class="ui-btn ui-btn--primary" data-k="sign">Sign in</button></div>':
+      done?'<h2 class="ui-title">Van 2 comes on Wed 30 Dec, '+done+'</h2><p>Dario drives. Margaux Oyelaran gets a text message half an hour before.</p><div class="foot"><button class="ui-btn" data-k="change">Change the time</button></div>':
+      '<h2 class="ui-title">Book a van</h2><div class="days" role="group" aria-label="Day">'+D.map(x=>'<button class="ui-btn ui-btn--toggle" data-day="'+x[0]+'" aria-pressed="'+(x[0]===day)+'">'+x[1]+'</button>').join('')+'</div><div class="slots" role="radiogroup" aria-label="Time">'+list.map((s,i)=>'<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="s" value="'+i+'"'+(pick===i?' checked':'')+'><span class="ui-choice__text"><b>'+s[0]+'</b><span class="ui-small ui-muted">'+s[1]+'</span></span><span class="ui-num" style="margin-left:auto">$'+s[2]+'</span></label>').join('')+'</div><div class="foot">'+(d[2].length>3?'<button class="ui-btn" data-k="all" aria-expanded="'+all+'">'+(all?'Fewer times':(d[2].length-3)+' more times')+'</button>':'')+'<button class="ui-btn ui-btn--primary" data-k="book"'+(pick===null?' disabled':'')+'>Book this van</button></div>';
+      if(f){const b=el.querySelector(f);b&&b.focus({preventScroll:true})}}
+    el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;if(b.dataset.day){day=b.dataset.day;pick=null;all=false;draw('[data-day='+day+']')}if(k==='all'){all=!all;draw('[data-k=all]')}if(k==='sign'){sign=false;draw('[data-day=wed]')}if(k==='change'){done=null;pick=null;draw('[data-day='+day+']');tell({booked:''})}
+      if(k==='book'){const d=D.find(x=>x[0]===day),s=d[2][pick];done=s[0];const t=d[1]+', '+s[0];draw('[data-k=change]');el.querySelector('h2').textContent=s[1].split(',')[0]+' comes on '+t;tell({booked:t})}});
+    el.addEventListener('change',e=>{if(e.target.name==='s'){pick=+e.target.value;el.querySelector('[data-k=book]').disabled=false}});
+    addEventListener('keydown',e=>{if(e.key==='Escape')tell({escape:true})});addEventListener('message',e=>{if(e.data&&e.data.theme)document.documentElement.dataset.theme=e.data.theme});
+    draw();new ResizeObserver(()=>tell({height:Math.ceil(el.getBoundingClientRect().height)+40})).observe(el);
+  <\/script></body></html>`;
+  let mode = 'grow', tall = FIXED, frame = null, off = false, late;
+  const size = () => { if (!frame) return; frame.style.height = (mode === 'grow' ? tall : FIXED) + 'px'; };
+  function load(o = {}) {
+    clearTimeout(late); frame = document.createElement('iframe'); frame.title = 'Vanload: book a van for order 4182'; frame.setAttribute('sandbox', 'allow-scripts allow-forms'); frame.className = 'is-off'; $('who').textContent = o.sign ? 'By Vanload Pty Ltd, not signed in' : 'By Vanload Pty Ltd, signed in as Priya';
+    $('slot').innerHTML = `<div class="skel" id="skel" role="status"><span class="ui-sr">Vanload is loading</span><span class="ui-skel" style="width:40%"></span><span class="ui-skel"></span><span class="ui-skel"></span><span class="ui-skel" style="width:70%"></span></div>`; $('slot').append(frame); size();
+    if (!o.wait) frame.srcdoc = guest(o); late = setTimeout(failed, 10000);
+  }
+  function note(h, p, buttons) { frame = null; $('slot').innerHTML = `<div class="note"><h3 class="ui-heading">${h}</h3><p>${p}</p><div>${buttons}</div></div>`; }
+  const failed = () => { $('who').textContent = 'By Vanload Pty Ltd'; note('Vanload does not answer', 'The order is safe. You can book the van in Vanload itself and write the time into the notes.', '<button class="ui-btn" type="button" data-do="load">Try again</button><button class="ui-btn" type="button" data-do="tab">Open Vanload' + I('external', 'sm') + '</button>'); };
+  addEventListener('message', (e) => { const m = e.data; if (!frame || e.source !== frame.contentWindow || m?.from !== 'vanload') return;
+    if (m.height) { tall = m.height; size(); clearTimeout(late); if (frame.className) { frame.className = ''; $('skel')?.remove(); } }
+    if ('booked' in m) { $('when').textContent = m.booked || 'Not booked'; ui.toast(m.booked ? `Vanload wrote the delivery into this order: ${m.booked}` : 'Vanload took the delivery out of this order'); }
+    if (m.escape && $('guest').classList.contains('is-full')) full(false); });
+  function full(on) { $('guest').classList.toggle('is-full', on); $('full').setAttribute('aria-pressed', on); $('full').setAttribute('aria-label', on ? 'Leave full screen' : 'Full screen'); $('full').innerHTML = I(on ? 'x' : 'maximize'); document.documentElement.style.overflow = on ? 'hidden' : ''; for (const el of document.querySelectorAll('main > :not(#guest)')) el.inert = on; $('full').focus(); }
+  $('full').onclick = () => full(!$('guest').classList.contains('is-full')); addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('guest').classList.contains('is-full') && !document.querySelector('.ui-menu:popover-open, dialog[open]')) full(false); });
+  $('mode').addEventListener('ui:change', (e) => { mode = e.detail.value; size(); }); $('jump').onclick = (e) => { e.preventDefault(); $('notes').focus(); $('notes').scrollIntoView({ block: 'center' }); };
+  const tab = () => ui.toast('Vanload opens in a new tab'); $('m-tab').onclick = tab; $('m-load').onclick = () => load();
+  $('m-off').onclick = () => { const f = $('guest'); f.hidden = true; ui.toast('Vanload is no longer shown in orders', { action: 'Undo', onAction() { f.hidden = false; load(); }, ms: 10000 }); $('notes').focus(); };
+  $('slot').addEventListener('click', (e) => { const d = e.target.closest('[data-do]')?.dataset.do; if (d === 'load') load(); if (d === 'tab') tab(); });
+  new MutationObserver(() => frame?.contentWindow?.postMessage({ theme: document.documentElement.dataset.theme }, '*')).observe(document.documentElement, { attributeFilter: ['data-theme'] });
+  document.addEventListener('ui:state', () => { const s = ui.state; mode = s === 'fixed' ? 'fixed' : 'grow'; document.querySelectorAll('#mode button').forEach((b) => b.setAttribute('aria-pressed', b.value === mode)); $('when').textContent = s === 'booked' ? 'Wed 30 Dec, 10 to 12' : 'Not booked'; if (s === 'error') { clearTimeout(late); failed(); } else load({ sign: s === 'sign-in', done: s === 'booked', wait: s === 'loading' }); if (s === 'access') ui.open('see'); });
+}
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 Pick the payment, then the reason; the reason decides the questions and the proof.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Banks, card apps, marketplaces and payment services where people ask for money back.
@@ -84,3 +84,4 @@ One column. The payment stays as a line at the top. Add opens the camera or the 
 - [Evidence checklist by reason](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-disputes/evidence-checklist-by-reason.md) in Payment disputes and chargebacks: A list of the proof this reason needs, most important first, filled in from the order.
 - [Accept or challenge page](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-disputes/accept-or-challenge.md) in Payment disputes and chargebacks: What the customer says beside what your order shows, then two choices with what each costs.
 - Alternative to [Complaint form with answer dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages/formal-complaint.md) in Contact pages: What happened, what would put it right, and the days on which you get an answer.
+- Alternative to [Reasons point by point](https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents/reasons-point-by-point.md): Write one reason at a time, each with its own proof, then order the list and send it.

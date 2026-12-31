@@ -4,7 +4,7 @@
 Let someone read, copy and adapt code.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: code snippet, code block, syntax highlighting, copy code, copy to clipboard, code tabs, code group, terminal command, diff viewer, code diff, annotated code, code playground, live code editor, json viewer, json tree, api example.
+8 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: code snippet, code block, syntax highlighting, copy code, copy to clipboard, code tabs, code group, terminal command, diff viewer, code diff, annotated code, code playground, live code editor, json viewer, json tree, api example, terminal replay, terminal recording, terminal session player, asciinema, animated terminal, typed terminal demo, replay session.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people follow a set-up guide with their own keys and names: **Code with your values filled in** (`fill-in-your-values`). It ends pasted commands that still say YOUR_API_KEY.
 - If people must understand a whole file before they change it: **Annotated code** (`annotated-code`). Each explanation stands beside its lines, not in a paragraph below.
 - If people learn by trying, and a mistake does no harm: **Runnable code example** (`runnable-code`). They change a value and see the result without setting anything up.
+- If you show how a command line tool feels: what is typed, and what answers: **Terminal session that plays** (`terminal-replay`). People see order and waiting time, and each command can still be copied. Not tested yet.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Code with your values filled in | Follow a set-up guide | Code with your values in it | 1, after filling in | Good: values open in a sheet | Medium: checks and secrets |
 | Annotated code | Understand a whole file | The code, notes if you want | 1, then edit by hand | Good: notes above their lines | Low, but notes need upkeep |
 | Runnable code example | Try it and see | Your changed code | 1, already tried | Fair: typing code is slow | High: a safe place to run |
+| Terminal session that plays | See a session happen | One command, or marked text | 1 for each command | Good: controls below, steps under it | Medium: a recording with times |
 
 ## Options
 
@@ -66,6 +68,11 @@ Numbered notes stand right beside the lines they explain. Best for: One whole ex
 Change the code on the page, press Run, and see the result beside it. Best for: Teaching a language, an API or formulas, where one changed value shows what it does. Avoid when: Running it needs a server, real data or money, or most readers are on a phone.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks/runnable-code.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/code-blocks/previews/runnable-code.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/code-blocks/previews/runnable-code-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/code-blocks/runnable-code.html)
 
+### 8. Terminal session that plays (`terminal-replay`)
+
+Commands type themselves and answer, as real text. Pause, go step by step, copy any command. Best for: The home page or first guide of a command line tool, where people want to see it work before they install it. Avoid when: There is one command only, or people come to look something up. Then a code block they can copy is quicker.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks/terminal-replay.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/code-blocks/previews/terminal-replay.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/code-blocks/previews/terminal-replay-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/code-blocks/terminal-replay.html)
+
 ## Pitfalls
 
 - Copying the $ prompt, line numbers, plus and minus signs or the output along with the command.
@@ -81,6 +88,6 @@ Change the code on the page, press Run, and see the result beside it. Best for: 
 
 ## Often used with it
 
-[Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md), [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [AI answers and sources](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers.md), [Changelog and release pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages.md), [Article and blog post pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md), [Lesson pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages.md), [Tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Details and inline editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists.md), [Logs, errors and traces](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md), [Key and value editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/key-value-editors.md), [Download pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages.md), [Names, IDs and terms in text](https://mj1618.github.io/handfeel-ux-atlas/index/types/names-ids-in-text.md), [Code, query and formula editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors.md), [Error pages and deployments](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-tracking.md), [More sections for a website](https://mj1618.github.io/handfeel-ux-atlas/index/types/site-sections.md)
+[Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md), [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [AI answers and sources](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers.md), [Changelog and release pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages.md), [Article and blog post pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md), [Lesson pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages.md), [Tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Details and inline editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists.md), [Logs, errors and traces](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md), [Audio and video players](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md), [Feature sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/feature-sections.md), [Key and value editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/key-value-editors.md), [Download pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages.md), [Names, IDs and terms in text](https://mj1618.github.io/handfeel-ux-atlas/index/types/names-ids-in-text.md), [Code, query and formula editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors.md), [Error pages and deployments](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-tracking.md), [More sections for a website](https://mj1618.github.io/handfeel-ux-atlas/index/types/site-sections.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=code-blocks. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks.json

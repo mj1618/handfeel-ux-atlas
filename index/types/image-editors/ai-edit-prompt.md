@@ -3,7 +3,7 @@
 
 Write what should change. Three new versions appear beside the original.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Marketing pictures, listings with clutter, trying another colour or mood
@@ -81,3 +81,4 @@ Two by two below the field. Buttons stand in a bar at the bottom.
 - [Filters and adjustments](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/filters-adjustments.md): Press a ready-made look, or move sliders for brightness, contrast, colour and warmth.
 - [Prompt boxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes.md): Let someone ask an AI for something, with what it needs to know, and stay in charge.
 - Alternative to [AI product photo](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators/product-in-a-scene.md) in AI generators: Start with a photo of your item and choose or describe a scene. Only what is around it changes.
+- Alternative to [Select one thing in a photo](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/select-one-thing-in-a-photo.md): Click a thing, scribble over it or name it. Its outline is found and only that part changes.

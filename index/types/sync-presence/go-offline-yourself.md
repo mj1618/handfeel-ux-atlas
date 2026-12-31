@@ -3,7 +3,7 @@
 
 A switch “Work offline”: you decide when to leave the net and when your changes are sent.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who plan for a flight, a train or a building site, pay for data, or want to finish before others see it.

@@ -3,7 +3,7 @@
 
 The same file twice, side by side: each half has its own page and zoom.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Contracts, plans, long tables and photos, where one place explains another
@@ -80,4 +80,4 @@ Always one above the other, and the pages turn into text that fits the width. Th
 
 - [PDF viewer with thumbnails](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/paper-with-pages.md): Pages scroll one under another; small pages, contents and search results sit at the side.
 - [Properties and side panels](https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels.md): Change the details of what is selected while you see the result.
-- [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md): See what changed in a text, say yes or no to each change, and go back if needed.
+- [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md): See what changed or which way is better, say yes or no, and go back if needed.

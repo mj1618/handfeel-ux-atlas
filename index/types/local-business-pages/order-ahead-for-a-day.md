@@ -3,7 +3,7 @@
 
 Choose the day you collect, see what is made then, and reserve it with your name.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Bakeries, cake shops, butchers, florists and farm shops with things made fresh for a day
@@ -77,4 +77,5 @@ The days scroll sideways, the products are rows with a small picture. The sum an
 - [Service and price list page](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/service-and-price-list-page.md): Every service with its time and price. Add one or more, see the total, then pick a time.
 - [Request a quote page](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/request-a-quote-page.md): Two questions and a photo. It says the usual cost and by when you get a price.
 - [Calendar then time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/day-then-time.md) in Booking pages and time slots: Pick a day in a calendar; that day’s free times appear beside it.
+- Alternative to [Pharmacy site with refill first](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinic-websites/refill-and-collect.md) in Clinic, hospital, vet and pharmacy websites: Type the prescription number, choose a branch by when it is ready, and collect. Or ask a pharmacist.
 - Alternative to [Catering packages per person](https://mj1618.github.io/handfeel-ux-atlas/index/types/wedding-and-catering-websites/catering-packages-per-person.md) in Wedding venue and catering websites: Choose a package, say how many people and which diets, pick day and hour, see the total, order.

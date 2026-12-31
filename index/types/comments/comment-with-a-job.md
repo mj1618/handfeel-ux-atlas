@@ -3,7 +3,7 @@
 
 Name a person and a day in a comment; it stays on their list until it is done.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md
 Rebuild it with the product's own components. 
 
 - Best for: Reviews with a deadline, handovers, month end: comments that ask for something.
@@ -89,7 +89,7 @@ The same list. The day stands above the comment instead of at its right. "Give t
 - [Before and after for each comment](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments/before-and-after-check.md): A new version comes back: each comment shows its spot before and after. Say right or not yet.
 - Alternative to [Pinned annotations](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments/on-the-exact-spot.md): Click a spot on a picture or page to leave a numbered pin with a comment.
 - Alternative to [Naming somebody lets them in](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments/naming-somebody-lets-them-in.md): A private talk on a page. Write @ and a name, and that person can read it once you send.
-- Alternative to [Task assigned to an agent](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work/agent-as-assignee.md) in Agents at work: Pick the assistant as the assignee of a task. It reports and asks in the task’s comments.
+- Alternative to [Comment on a cell](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments/on-a-table-cell.md): A small corner mark on a table cell; press it to read and answer beside the value.
 
 ## Tested by agents, not by people
 

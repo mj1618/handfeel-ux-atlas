@@ -3,7 +3,7 @@
 
 Tick the sizes you need; text, photo and button are arranged anew in each one.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A sale, an event or a job advert that goes out as post, story, email header, banner and poster
@@ -83,3 +83,4 @@ The versions two in a row, wide ones over the whole width. In one size the pictu
 - [Focal point with previews](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/focal-point.md): Put one point on what matters. Every shape of the photo is shown beside it.
 - [Batch edit photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/batch-edit.md): Set shape, background and light once for all photos, and check only the doubtful ones.
 - [Export in many sizes and formats](https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets.md): Get one design, picture or film out in every size and format you need.
+- Alternative to [Photo collage](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/photo-collage.md): Several photos in one frame: pick a layout, drag the borders, drag one photo onto another.

@@ -3,7 +3,7 @@
 
 A colleague saved first: see both versions side by side and choose which to keep.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md
 Rebuild it with the product's own components. 
 
 - Best for: Any shared record without live editing together: products, customers, bookings, settings, articles.
@@ -96,7 +96,7 @@ One difference under the other: name and old value, then the two versions as car
 
 - [Edit one section at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/section-by-section.md): The page shows plain text. Edit opens one section as a form, with its own Save.
 - [Offline, sync and live presence](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md): Know that your work is safe and that nobody else is changing the same thing.
-- [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md): See what changed in a text, say yes or no to each change, and go back if needed.
+- [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md): See what changed or which way is better, say yes or no, and go back if needed.
 - [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md): Find out who changed what and when, see the old value, and go back if needed.
 - Alternative to [Record page with changes since your last visit](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/changes-since-last-visit.md) in Record pages and their headers: A line says what others changed since you last opened it, and marks each change.
 - Alternative to [Collision warning](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence/colleague-is-on-it.md) in Offline, sync and live presence: “Priya is writing a reply” stands above your own reply, before you answer twice.

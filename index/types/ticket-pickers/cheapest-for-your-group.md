@@ -81,5 +81,5 @@ Questions first, the answer in a box under them. Ages stand three in a row.
 
 - [Ticket types with quantity buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers/rows-with-counters.md): One row for each kind: who it is for, the price, and minus and plus. The total follows.
 - [Guest and passenger picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/guest-picker.md) in Number, money and slider fields: One field reads "2 adults, 1 child"; press it for a plus and minus per kind.
-- [Checkers and calculators](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md): Let someone put in their own facts and get an answer: may I, how much, what if.
+- [Checkers and calculators](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md): Let someone put in their own facts and get an answer: may I, does it fit, how much, what if.
 - Alternative to [Best seats together](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps/best-seats-together.md) in Seat, desk and room finders: Say how many people and what you pay; get three groups of seats to choose from.

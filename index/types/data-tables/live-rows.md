@@ -87,6 +87,7 @@ Strip with Pause, 'Live', '3 out of order' and 'Sort again'. While paused it say
 - [Logs, errors and traces](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers.md): Find out what went wrong in a system, when it began and whom it hit.
 - [Queue with reasons](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
 - Alternative to [Updated 4 minutes ago, with refresh](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-freshness/updated-ago-with-refresh.md) in Last updated and content freshness: The age of the figures counts up beside a Refresh button.
+- Alternative to [League table with zones](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/league-table.md) in Lists and feeds: Teams by points with their last five results; thick lines mark who goes up or down.
 
 ## Tested by agents, not by people
 

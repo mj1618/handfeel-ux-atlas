@@ -3,8 +3,8 @@
 
 Let someone look closely at a picture, document or recording without downloading it.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: file-viewers/spreadsheet-preview, file-viewers/mark-up-a-pdf, file-viewers/arrange-pdf-pages, file-viewers/one-file-in-two-panes, file-viewers/book-reader.
-12 options, most useful first. Usefulness 62 of 100, which is how likely a normal product needs this. Also called: lightbox, image viewer, image gallery, photo gallery, carousel, slider, slideshow, PDF viewer, document viewer, file preview, quick look, attachment preview, audio player, transcript, call recording player, redaction, redact PDF, black out text, PDF annotation, annotate PDF, PDF markup, document markup, PDF editor, highlight PDF, draw on PDF, PDF stamp, approval stamp, measure on a plan, takeoff tool, fill in PDF form, fillable PDF, fill and sign, PDF form fields, CSV viewer, CSV preview, spreadsheet viewer, data file preview, dataset viewer, table preview, Excel preview, merge PDF, split PDF, PDF page organiser, reorder PDF pages, rotate PDF pages, combine files into one PDF, split view, split editor, two windows on one file, two windows on one image, new view, arrange documents, book view, ebook reader, e-reader page, EPUB reader, paged reading view, medicine leaflet reader, e-ink reader screen.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: file-viewers/spreadsheet-preview, file-viewers/mark-up-a-pdf, file-viewers/arrange-pdf-pages, file-viewers/one-file-in-two-panes, file-viewers/book-reader, file-viewers/name-across-the-page.
+13 options, most useful first. Usefulness 62 of 100, which is how likely a normal product needs this. Also called: lightbox, image viewer, image gallery, photo gallery, carousel, slider, slideshow, PDF viewer, document viewer, file preview, quick look, attachment preview, audio player, transcript, call recording player, redaction, redact PDF, black out text, PDF annotation, annotate PDF, PDF markup, document markup, PDF editor, highlight PDF, draw on PDF, PDF stamp, approval stamp, measure on a plan, takeoff tool, fill in PDF form, fillable PDF, fill and sign, PDF form fields, CSV viewer, CSV preview, spreadsheet viewer, data file preview, dataset viewer, table preview, Excel preview, merge PDF, split PDF, PDF page organiser, reorder PDF pages, rotate PDF pages, combine files into one PDF, split view, split editor, two windows on one file, two windows on one image, new view, arrange documents, book view, ebook reader, e-reader page, EPUB reader, paged reading view, medicine leaflet reader, e-ink reader screen, watermark, dynamic watermark, draft stamp, tiled mark, confidential watermark, viewer name on the page, leak tracing.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -21,6 +21,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If pages have to change place, or several PDFs become one file or one becomes several: **Arrange, merge and split PDF pages** (`arrange-pdf-pages`). The pages lie side by side as small pictures and are moved like cards.
 - If one part of a long file has to be read against another part of the same file: **One file in two panes** (`one-file-in-two-panes`). Both places stay open, each with its own page and zoom.
 - If people read for longer than ten minutes: a book, a manual, a long leaflet: **Book reader** (`book-reader`). The text fits every screen, the size is theirs, and the place is never lost.
+- If people may read it, but a copy must show where it came from: **Watermark with the reader’s name** (`name-across-the-page`). Every page carries the reader’s name, the time and a code that can be traced.
 
 ## Compare
 
@@ -38,6 +39,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | One file in two panes | One file, two places | Page number in each pane | Good: own zoom for each | No, needs the window | Fair: two halves, text view | Medium, on top of a viewer |
 | Book reader | A text that fits the screen | Pages, contents, slider | Letters, not pages, get larger | No, needs the window | Very good | High, or a library |
 | Document redaction | Documents to hand over | Mark by mark | None: text at one size | No, needs the window | Only for short papers | High: must really delete |
+| Watermark with the reader’s name | Any document, with a name on it | As in the viewer below it | The mark stays at any zoom | As the viewer does | Good, more names per page | Medium: drawn on the server |
 
 ## Options
 
@@ -101,6 +103,11 @@ Text set in pages that fit the screen, with your own letter size and your place 
 Personal details are marked for you; untick, add, check the preview, save a copy without them. Best for: Handing documents to others: applications, health and staff records, bank papers, answers to requests for records. Avoid when: You only want to limit who can open the file. Use access rights: a copy without details cannot be put right later. In the test: Careful without being slow. It does the marking, and the last look catches what you would have sent by mistake.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/black-out-names.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/file-viewers/previews/black-out-names.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/file-viewers/previews/black-out-names-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/file-viewers/black-out-names.html)
 
+### 13. Watermark with the reader’s name (`name-across-the-page`)
+
+The name and time of whoever reads it repeat across the page, or one word such as Draft. Best for: Offers, contracts, price lists, board papers and plans that few people may see; drafts on their way round. Avoid when: Everybody may have it, or the page is read for an hour.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/name-across-the-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/file-viewers/previews/name-across-the-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/file-viewers/previews/name-across-the-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/file-viewers/name-across-the-page.html)
+
 ## Pitfalls
 
 - Closing drops people at the top of the page instead of the photo or file they stopped at.
@@ -116,6 +123,7 @@ Personal details are marked for you; untick, add, check the preview, save a copy
 - Only fields on the paper on a phone. They are too small to press: offer the same questions as an ordinary form.
 - Saving marks over the first file. Keep it, and make a copy.
 - Showing the first 1,000 rows of a data file without saying that there are more.
+- A mark so dark that nobody can read the page, or only in a margin that is cut off in a second.
 
 ## Test results
 

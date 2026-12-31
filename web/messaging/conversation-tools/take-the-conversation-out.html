@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Export a conversation</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { display: grid; place-items: center; min-height: 100dvh; margin: 0; padding: 24px; background: var(--bg); }
+  .stage { display: flex; flex-direction: column; width: min(820px, 100%); height: min(720px, calc(100dvh - 48px)); min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .stage--wide { width: min(1160px, 100%); }
+  .top { display: flex; flex: none; align-items: center; gap: var(--sp-2); min-height: 56px; padding: 6px var(--sp-3) 6px var(--sp-4); border-bottom: 1px solid var(--line); }
+  .top > .ui-two { flex: 1; min-width: 0; } .top h1 { margin: 0; overflow: hidden; font-size: var(--fs-16); line-height: var(--lh-16); text-overflow: ellipsis; white-space: nowrap; }
+  .feed { position: relative; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--sp-2) 0 var(--sp-4); } .feed:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .day { display: flex; align-items: center; gap: var(--sp-3); margin: var(--sp-3) var(--sp-4) var(--sp-1); color: var(--text-muted); font-size: var(--fs-12); } .day::before, .day::after { flex: 1; height: 1px; background: var(--line); content: ""; }
+  .msg { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr); column-gap: 12px; padding: 8px var(--sp-4); }
+  .who { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; } .who b { font-weight: var(--fw-strong); } .who time, .who small { color: var(--text-muted); font-size: var(--fs-12); white-space: nowrap; }
+  .txt { margin: 0; overflow-wrap: anywhere; }
+  .att { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; margin-top: 6px; padding: 6px 12px 6px 8px; border: 1px solid var(--line); border-radius: var(--r-md); font-size: var(--fs-13); } .att span { min-width: 0; overflow-wrap: anywhere; } .att svg { flex: none; }
+  .pics { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; } .pics .pic { width: 88px; height: 66px; border-radius: var(--r-md); }
+  .pic .a { fill: color-mix(in oklab, var(--k) 14%, var(--surface)); } .pic .b { fill: color-mix(in oklab, var(--k) 28%, var(--surface)); } .pic .c { fill: color-mix(in oklab, var(--k) 78%, var(--surface)); } .pic .l { fill: none; stroke: color-mix(in oklab, var(--k) 78%, var(--surface)); stroke-width: 4; }
+  .msg.is-hit { background: var(--wash-accent); } .msg.flash { animation: flash 1.8s var(--ease-out); } @keyframes flash { 0%, 45% { background: var(--wash-accent); } }
+  .write { display: flex; flex: none; gap: var(--sp-2); padding: var(--sp-3) var(--sp-4); border-top: 1px solid var(--line); } .write .ui-input { flex: 1; min-width: 0; }
+  .split { display: grid; flex: 1; grid-template-columns: minmax(0, 1fr) var(--side, 380px); min-height: 0; } .chat { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  .side { display: flex; flex-direction: column; min-width: 0; min-height: 0; border-left: 1px solid var(--line); } .side__scroll { flex: 1; min-height: 0; overflow-y: auto; padding: var(--sp-3) var(--sp-4) var(--sp-5); }
+  .side .top h2 { flex: 1; margin: 0; font-size: var(--fs-16); }
+  @media (max-width: 860px) {
+    body { display: block; padding: 0; } .stage { width: 100%; height: 100dvh; border: 0; border-radius: 0; }
+    .split { grid-template-columns: minmax(0, 1fr); } .split > .side { border-left: 0; } .split:not(.is-side) > .side, .split.is-side > .chat { display: none; }
+  }
+  .split { --side: 400px; grid-template-columns: var(--side) minmax(0, 1fr); } .form { display: flex; flex-direction: column; min-width: 0; min-height: 0; border-right: 1px solid var(--line); } .form__in { flex: 1; min-height: 0; overflow-y: auto; display: grid; gap: var(--sp-5); align-content: start; padding: var(--sp-5) var(--sp-4); } .form__in > * { min-width: 0; } .go { flex: none; display: grid; gap: 8px; padding: var(--sp-3) var(--sp-4); border-top: 1px solid var(--line); }
+  .see { position: relative; display: grid; gap: var(--sp-4); align-content: start; min-width: 0; overflow-y: auto; padding: var(--sp-5); background: var(--surface-2); } .see .ui-paper { width: 100%; max-width: 620px; margin-inline: auto; padding: 32px 36px; } .ph { margin: 0 0 4px; font-size: var(--fs-20); line-height: 28px; } .ps { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 14px; margin: 0 0 14px; padding-bottom: 14px; border-bottom: 1px solid var(--line-press); font-size: var(--fs-13); } .ps dt { color: var(--text-muted); } .ps dd { margin: 0; }
+  .pm { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 0 8px; padding: 6px 0; font-size: var(--fs-13); line-height: 19px; } .pm > span { color: var(--text-muted); text-align: right; font-variant-numeric: tabular-nums; } .pm p { margin: 0; overflow-wrap: anywhere; } .pd { margin: 12px 0 2px; font-size: var(--fs-13); font-weight: var(--fw-strong); } .pf { margin: 14px 0 0; padding-top: 8px; border-top: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-12); } .see pre { margin: 0; font: var(--fs-13)/20px var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .quick { display: flex; flex-wrap: wrap; gap: 6px; } .out { display: grid; gap: var(--sp-4); } .file { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 4px 10px; padding: 14px; border: 1px solid var(--line-press); border-radius: var(--r-md); } .file b { overflow-wrap: anywhere; font-weight: var(--fw-medium); } .file > div { min-width: 0; } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; } .back { display: none; }
+  @media (max-width: 860px) { .split:not(.is-side) > .see, .split.is-side > .form { display: none; } .split { grid-template-columns: minmax(0, 1fr); } .form { border-right: 0; } .back { display: inline-flex; } .see { padding: var(--sp-3); } .see .ui-paper { padding: 20px 18px; } }
+</style>
+</head>
+<body>
+<main class="stage stage--wide">
+  <header class="top"><i data-ui-icon="hash"></i><span class="ui-two"><h1>Export spring-catalogue</h1><small>8 people, since 2 November</small></span><button class="ui-btn ui-btn--sm back" id="peek">Preview</button></header>
+  <div class="split" id="split"><form class="form" id="f" novalidate><div class="form__in" id="in"></div><div class="go" id="go"></div></form><section class="see" id="see" tabindex="0" aria-label="Preview"></section></div>
+</main>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+const P = { me: ['Imogen Kerr', 'IK', 1], malik: ['Malik Osei', 'MO', 2], rosa: ['Rosa Lind', 'RL', 3], tom: ['Tom Whitaker', 'TW', 4], priya: ['Priya Raman', 'PR', 5] };
+const face = (p, size = '') => `<span class="ui-avatar ui-avatar--${P[p][2]} ${size}" aria-hidden="true">${P[p][1]}</span>`;
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const day = (d) => (d === '2026-12-28' ? 'Today' : `${+d.slice(8)} ${MON[+d.slice(5, 7) - 1]}`);
+const SHAPE = {
+  lamp: '<path class="c" d="M46 20h28l9 24H37z"/><path class="c" d="M58 44h4v20h-4zM47 64h26v4H47z"/>', bowl: '<path class="c" d="M32 40h56a28 27 0 0 1-56 0z"/>',
+  jug: '<path class="l" d="M74 36c14 0 14 20 0 20"/><path class="c" d="M46 24h26l-2 9c7 6 8 13 7 21a13 13 0 0 1-13 13H55a13 13 0 0 1-13-13c-1-8 0-15 6-21z"/>', cushion: '<rect class="c" x="34" y="26" width="52" height="41" rx="13"/>',
+  cup: '<circle class="l" cx="74" cy="48" r="8"/><rect class="c" x="42" y="33" width="31" height="34" rx="5"/>', cover: '<rect class="c" x="42" y="12" width="40" height="58" rx="2"/><path class="a" d="M48 20h28v4H48zM48 28h18v3H48z"/>' };
+const pic = (k, c = 1) => `<svg class="pic" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="--k:var(--c${c})"><path class="a" d="M0 0h120v90H0z"/><path class="b" d="M0 66h120v24H0z"/>${SHAPE[k]}</svg>`;
+const M = [
+  { p: 'rosa', d: '2026-11-02', t: '9:10 am', x: 'This is the channel for the spring catalogue. We print 4,000 copies and they have to be with customers by 1 February.' },
+  { p: 'malik', d: '2026-11-02', t: '9:24 am', x: 'The budget is $18,600 including freight. The split is in this sheet.', link: ['Catalogue budget', 'sheets.fieldhouse.example'] },
+  { p: 'priya', d: '2026-11-05', t: '2:05 pm', x: 'The page plan is up: 48 pages, lighting first, then kitchen, then textiles.', file: ['Page-plan.pdf', '1.2 MB'] },
+  { p: 'tom', d: '2026-11-12', t: '10:40 am', x: 'First photos from the lighting shoot.', pics: [['lamp', 4], ['lamp', 1], ['cup', 4]] },
+  { p: 'me', d: '2026-11-12', t: '10:52 am', x: 'These are lovely. Can we have the brass lamp without the plant?' },
+  { p: 'tom', d: '2026-11-12', t: '11:15 am', x: 'Yes, I will shoot the lamp again on Monday.' },
+  { p: 'rosa', d: '2026-11-18', t: '3:30 pm', x: 'We have quotes from two printers. Halden Print asks $7,420. Merrin Press asks $8,150 but is four days faster.', file: ['Quotes-printers.pdf', '640 KB'] },
+  { p: 'malik', d: '2026-11-18', t: '3:41 pm', x: 'The faster printer is worth it in case the proof slips. Let us book Merrin Press.' },
+  { p: 'rosa', d: '2026-11-19', t: '9:05 am', x: 'Booked. Merrin Press need the final files by 8 January.' },
+  { p: 'priya', d: '2026-11-26', t: '4:12 pm', x: 'The textiles copy is done. Kitchen is waiting for prices from the suppliers.' },
+  { p: 'tom', d: '2026-12-01', t: '11:20 am', x: 'The kitchen photos are in.', pics: [['bowl', 2], ['jug', 1], ['cup', 3], ['bowl', 5]] },
+  { p: 'malik', d: '2026-12-03', t: '8:48 am', x: 'New prices for the kitchen range. Please use these and not the October list.', file: ['Kitchen-prices-2027.xlsx', '88 KB'] },
+  { p: 'priya', d: '2026-12-03', t: '9:02 am', x: 'Thanks. That changes 11 pages, I will update them this week.' },
+  { p: 'me', d: '2026-12-08', t: '1:15 pm', x: 'The cover options are ready. I prefer the blue one.', pics: [['cover', 3], ['cover', 1], ['cover', 5]], link: ['Cover designs', 'design.fieldhouse.example'] },
+  { p: 'malik', d: '2026-12-08', t: '1:32 pm', x: 'Blue. Let us use that one on the web as well.' },
+  { p: 'priya', d: '2026-12-14', t: '10:05 am', x: 'The first proof from the printer is here. The colours on page 12 look too warm.', file: ['Proof-1.pdf', '24 MB'] },
+  { p: 'tom', d: '2026-12-14', t: '10:21 am', x: 'I can correct the lamp photos today and send them to the printer.', pics: [['lamp', 5], ['cushion', 2]] },
+  { p: 'rosa', d: '2026-12-17', t: '2:40 pm', x: 'The second proof is approved apart from the back cover: it still has the old phone number.', file: ['Proof-2.pdf', '24 MB'] },
+  { p: 'me', d: '2026-12-17', t: '3:08 pm', x: 'Fixed. The new back cover is attached.', file: ['Back-cover.pdf', '3.1 MB'] },
+  { p: 'malik', d: '2026-12-21', t: '9:30 am', x: 'Freight is booked for 27 January. The pallets go to the Harbour Road warehouse.', link: ['Freight booking 88213', 'freight.fieldhouse.example'] },
+  { p: 'rosa', d: '2026-12-21', t: '9:44 am', x: 'The printer is closed from 24 December to 3 January.' },
+  { p: 'priya', d: '2026-12-28', t: '8:50 am', x: 'Good morning. The final files are nearly ready, only the index is missing.' },
+  { p: 'tom', d: '2026-12-28', t: '9:02 am', x: 'I can do the index after lunch.' },
+  { p: 'me', d: '2026-12-28', t: '9:14 am', x: 'Great. Then I send everything to the printer on 4 January.' }].map((m, i) => ({ id: i + 1, ...m }));
+
+const S = { from: '2026-11-02', to: '2026-12-28', names: true, times: true, files: true, as: 'pdf', to2: 'me' }, sizes = { 'Page-plan.pdf': 1.2, 'Quotes-printers.pdf': .64, 'Kitchen-prices-2027.xlsx': .09, 'Proof-1.pdf': 24, 'Proof-2.pdf': 24, 'Back-cover.pdf': 3.1 };
+const F = $('#f'), split = $('#split'), long = d => `${+d.slice(8)} ${['January','February','March','April','May','June','July','August','September','October','November','December'][+d.slice(5, 7) - 1]} ${d.slice(0, 4)}`, many = (n, a) => `${n} ${a}${n === 1 ? '' : 's'}`;
+const QUICK = [['Everything', '2026-11-02', '2026-12-28'], ['December', '2026-12-01', '2026-12-28'], ['Last 7 days', '2026-12-22', '2026-12-28']], CASES = { me: 'Download to this computer', order: 'Order 4,000 catalogues, Merrin Press', claim: 'Case 311, wrong colours on page 12' };
+const L = () => M.filter(m => m.d >= S.from && m.d <= S.to), who = p => S.names ? P[p][0] : `Person ${'ABCDE'[[...new Set(L().map(m => m.p))].indexOf(p)]}`, pages = () => { const a = L(), o = []; for (let i = 0; i < a.length; i += 9) o.push(a.slice(i, i + 9)); return o; };
+const files = () => L().filter(m => m.file), pics = () => L().reduce((n, m) => n + (m.pics?.length || 0), 0), name = () => `spring-catalogue, ${+S.from.slice(8)} ${MON[+S.from.slice(5, 7) - 1]} to ${+S.to.slice(8)} ${MON[+S.to.slice(5, 7) - 1]}.${S.as}`;
+const mb = () => (.1 + (S.files ? files().reduce((n, m) => n + sizes[m.file[0]], 0) + pics() * .4 : 0)).toFixed(1) + ' MB';
+const what = () => [!S.names && 'Names replaced by letters', !S.times && 'Times left out', !S.files && files().length + pics() && `${many(files().length + pics(), 'file')} left out`].filter(Boolean).join('. ') || 'Nothing left out';
+function form() { const box = (k, t, s) => `<label class="ui-choice"><input class="ui-check" type="checkbox" data-k="${k}" ${S[k] ? 'checked' : ''}><span class="ui-choice__text"><span>${t}</span>${s ? `<span class="ui-small ui-muted" data-s="${k}">${s}</span>` : ''}</span></label>`;
+  $('#in').innerHTML = `<div class="ui-field"><label class="ui-label" for="span">Dates</label><div class="ui-control" data-ui-date="range"><input class="ui-input" id="span" data-value="${S.from}/${S.to}" data-min="2026-11-02" data-max="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${ui.icon('calendar')}</button></div><div class="quick">${QUICK.map(([t], i) => `<button class="ui-btn ui-btn--sm" type="button" data-q="${i}">${t}</button>`).join('')}</div></div>
+  <fieldset class="ui-choices"><legend>Put in</legend>${box('names', 'Names', 'Without them people are Person A, Person B')}${box('times', 'Times')}${box('files', 'Files and pictures', ' ')}</fieldset>
+  <fieldset class="ui-choices"><legend>As</legend>${[['pdf', 'PDF', 'Pages with numbered messages, for records and proof'], ['txt', 'Text', 'Plain lines, to search or paste']].map(([v, t, s]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="as" value="${v}" ${S.as === v ? 'checked' : ''}><span class="ui-choice__text"><span>${t}</span><span class="ui-small ui-muted">${s}</span></span></label>`).join('')}</fieldset>
+  <div class="ui-field"><label class="ui-label" for="to">Where to</label><span class="ui-select"><select id="to">${Object.entries(CASES).map(([k, t]) => `<option value="${k}" ${k === S.to2 ? 'selected' : ''}>${t}</option>`).join('')}</select></span></div>`; ui.enhance(F); }
+function draw() { const a = L(), n = pages(); $('[data-s="files"]') && ($('[data-s="files"]').textContent = `${many(files().length, 'file')}, ${many(pics(), 'picture')}`);
+  $('#go').innerHTML = a.length ? `<button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="make">${S.to2 === 'me' ? 'Export' : 'Add to the case'}: ${many(a.length, 'message')}</button><p class="ui-small ui-muted" style="margin:0">Rosa Lind, who runs the channel, is told about it.</p>` : '<p class="ui-small ui-muted" style="margin:0">Nobody wrote on these days. Choose others.</p>';
+  $('#see').innerHTML = !a.length ? '<div class="ui-empty"><h3>No messages on these days</h3><p>The last ones before are from ' + long([...M].reverse().find(m => m.d < S.from)?.d || '2026-11-02') + '.</p></div>' : S.as === 'txt' ? `<article class="ui-paper"><pre>${esc(text(a))}</pre></article>` : n.map((g, i) => `<article class="ui-paper" aria-label="Page ${i + 1}">${i ? '' : `<h2 class="ph">Conversation in #spring-catalogue</h2><dl class="ps"><dt>Dates</dt><dd>${long(S.from)} to ${long(S.to)}</dd><dt>People</dt><dd>${[...new Set(a.map(m => who(m.p)))].join(', ')}</dd><dt>Messages</dt><dd>${a.length}, all of them in order</dd><dt>Exported</dt><dd>28 December 2026, 9:20 am, by Imogen Kerr</dd><dt>Changes</dt><dd>${what()}</dd></dl>`}${g.map((m, j) => `${m.d !== (g[j - 1]?.d) ? `<p class="pd">${long(m.d)}</p>` : ''}<div class="pm"><span>${i * 9 + j + 1}</span><p><b>${esc(who(m.p))}</b>${S.times ? `, ${m.t}` : ''}<br>${esc(m.x)}${att(m).map(x => `<br><i>${esc(x)}</i>`).join('')}</p></div>`).join('')}<p class="pf">Page ${i + 1} of ${n.length}. Messages ${i * 9 + 1} to ${i * 9 + g.length} of ${a.length}.</p></article>`).join(''); }
+const att = m => [m.file && (S.files ? `File: ${m.file[0]}, at the end` : 'A file was left out'), m.pics && (S.files ? `${many(m.pics.length, 'picture')}, at the end` : `${many(m.pics.length, 'picture')} left out`), m.link && `Link: ${m.link[1]}`].filter(Boolean);
+const text = a => `#spring-catalogue, ${long(S.from)} to ${long(S.to)}\n${many(a.length, 'message')}. ${what()}.\nExported 28 December 2026, 9:20 am, by Imogen Kerr\n` + a.map((m, i) => `${m.d !== a[i - 1]?.d ? `\n${long(m.d)}\n` : ''}${S.times ? `[${m.t}] ` : ''}${who(m.p)}: ${m.x}${att(m).map(x => `\n  (${x})`).join('')}`).join('\n');
+function done(focus) { const me = S.to2 === 'me'; $('#in').innerHTML = `<div class="out"><h2 class="ui-title" id="dh" tabindex="-1" style="margin:0">${me ? 'Saved to your downloads' : 'Added to the case'}</h2><div class="file">${ui.icon('file')}<div><b>${name()}</b><br><span class="ui-small ui-muted">${many(L().length, 'message')}${S.as === 'pdf' ? `, ${many(pages().length, 'page')}` : ''}, ${mb()}${S.files && files().length && S.as === 'txt' ? ', files in a folder beside it' : ''}</span></div></div>${me ? '' : `<p style="margin:0">${CASES[S.to2]}</p>`}<p class="ui-small ui-muted" style="margin:0">It is a copy of today. What is written or changed later is not in it.</p></div>`; $('#go').innerHTML = `${me ? `<button class="ui-btn ui-btn--lg ui-btn--block" type="button" id="more">Download again</button>` : ''}<button class="ui-btn ui-btn--lg ui-btn--block" type="button" id="new">Export something else</button>`; if (focus) $('#dh').focus(); }
+F.addEventListener('ui:change', e => { if (!e.target.closest('[data-ui-date]') || !e.detail.value || e.detail.bad) return; const [a, b] = e.detail.value.split('/'); if (!b) return; S.from = a; S.to = b; draw(); });
+F.addEventListener('change', e => { const t = e.target; if (t.dataset.k) S[t.dataset.k] = t.checked; else if (t.name === 'as') S.as = t.value; else if (t.id === 'to') S.to2 = t.value; else return; draw(); });
+F.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.q) { const [, x, y] = QUICK[b.dataset.q]; S.from = x; S.to = y; $('[data-ui-date]').uiSet(`${x}/${y}`); draw(); ui.say(many(L().length, 'message')); } if (b.id === 'new') { form(); draw(); $('#span').focus(); } if (b.id === 'more') ui.toast(`Saved again: ${name()}`, { replace: true }); if (b.id === 'askr') { b.disabled = true; b.textContent = 'Rosa was asked'; ui.say('Rosa was asked'); } });
+F.addEventListener('submit', e => { e.preventDefault(); const a = L().length; if (!a || $('#bar') || !$('#make')) return; let n = 0; $('#go').innerHTML = `<p style="margin:0" id="bt">Message 0 of ${a}</p><progress class="ui-progress" id="bar" max="${a}" value="0" aria-label="Export"></progress>`; $('#in').inert = true; const T = setInterval(() => { n = Math.min(a, n + Math.max(1, Math.ceil(a / 9))); $('#bar').value = n; $('#bt').textContent = `Message ${n} of ${a}`; if (n >= a) { clearInterval(T); $('#in').inert = false; done(true); } }, 160); });
+$('#peek').onclick = () => { const on = split.classList.toggle('is-side'); $('#peek').textContent = on ? 'Back' : 'Preview'; if (on) $('#see').focus({ preventScroll: true }); };
+document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'as-text') S.as = 'txt'; if (s === 'without-names') { S.names = false; S.files = false; S.from = '2026-12-01'; } if (s === 'no-messages') { S.from = '2026-12-22'; S.to = '2026-12-27'; } if (s === 'done') { S.to2 = 'claim'; S.from = '2026-12-08'; }
+  if (s === 'not-allowed') { $('#in').innerHTML = `<div class="out"><h2 class="ui-title" style="margin:0">You cannot export this channel</h2><p style="margin:0">Only the people who run it can: Rosa Lind and Malik Osei.</p></div>`; $('#go').innerHTML = '<button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="button" id="askr">Ask Rosa to export it</button>'; $('#see').innerHTML = `<div class="ui-empty">${ui.icon('lock')}<h3>No preview</h3><p>You still read everything in the chat.</p></div>`; return; }
+  form(); draw(); if (s === 'done') done(); });
+</script>
+</body>
+</html>

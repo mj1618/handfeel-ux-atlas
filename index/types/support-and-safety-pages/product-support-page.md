@@ -3,7 +3,7 @@
 
 One page per product: fixes, manual, parts and a person to ask.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/support-and-safety-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/support-and-safety-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Makers of machines, devices and furniture with up to a few hundred products.
@@ -81,3 +81,4 @@ Picture as a strip, the four links two by two, then the same order. File size st
 - [Find by model or serial number](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-and-safety-pages/find-by-serial-number.md): Type or scan the number on the label and get the page for exactly your unit.
 - [Guided troubleshooter](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres/guided-troubleshooter.md) in Help centres, articles and portals: One question at a time leads to the likely cause and its cure, or to a person.
 - [Help article with side navigation](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres/help-article-with-side-navigation.md) in Help centres, articles and portals: The article stands between a list of all articles and the headings of this page.
+- Alternative to [Register a product and see its warranty](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-and-safety-pages/register-and-see-cover.md): Scan or type the serial number, or pick an order. Then see how long it is covered, and start a claim.

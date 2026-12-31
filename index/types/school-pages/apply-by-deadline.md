@@ -3,7 +3,7 @@
 
 Choose when to start. Every step gets its last day, counted back from the deadline.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/school-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/school-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Schools with fixed starts, grants, visas, anything where papers take weeks
@@ -80,4 +80,4 @@ Starts under each other. The date stands above each step, the point at the left 
 - [Can I apply, then a checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-pages/application-checklist.md): Three questions say if you may apply. Then you get a list of only your own papers.
 - [How to apply: ways side by side](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-pages/ways-to-apply-side-by-side.md): Online, by phone or in person next to each other, each with the time it takes.
 - [Course page with start dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-sales-pages/choose-a-start-date.md) in Course sales pages: Choose a group by day and time, see its six dates and the places left, then join it.
-- Alternative to [School admissions page](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-and-club-websites/school-admissions.md) in School and club websites: Visit days are on the first screen. A birthday tells you the start year and the last day to apply.
+- Alternative to [School admissions page](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-and-club-websites/school-admissions.md) in School, club and community websites: Visit days are on the first screen. A birthday tells you the start year and the last day to apply.

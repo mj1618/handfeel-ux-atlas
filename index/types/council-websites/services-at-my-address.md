@@ -3,7 +3,7 @@
 
 Type your address once and see bin day, road works, plans nearby, rates and your councillor.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Residents who come back for the same few facts
@@ -76,4 +76,5 @@ Bins, map, then facts in one column. More opens as a sheet from the bottom.
 - [Search-first government website](https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites/search-first-council-website.md): One large search field. The answer shows under it while you type, with one button.
 - [Today in town](https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites/today-in-town.md): What is open, moved or closed today, what is on, and any other day of the week.
 - Alternative to [Council website with top tasks](https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites/council-website-with-top-tasks.md): Search and the eight things people come for, then news and the next meetings.
+- Alternative to [My account with a public body](https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites/my-letters-and-payments.md): After sign-in: what you must do and by when, your applications, letters, payments and details.
 - Alternative to [Road closure map by day](https://mj1618.github.io/handfeel-ux-atlas/index/types/emergency-and-public-works-pages/road-closure-map.md) in Emergency and public works pages: Pick a day and see which roads are closed, on a numbered map and in a list with the way around.

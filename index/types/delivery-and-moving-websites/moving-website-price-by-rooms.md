@@ -71,5 +71,5 @@ Four days in a row. The price and the button stay at the bottom.
 ## Also consider
 
 - [Moving company website with a video survey](https://mj1618.github.io/handfeel-ux-atlas/index/types/delivery-and-moving-websites/moving-website-video-survey.md): Show the rooms by video call or film them. A list and one fixed price come back.
-- [Checkers and calculators](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md): Let someone put in their own facts and get an answer: may I, how much, what if.
+- [Checkers and calculators](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md): Let someone put in their own facts and get an answer: may I, does it fit, how much, what if.
 - [Preferred time calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/nearest-time-calendar.md) in Booking pages and time slots: Set the time that suits you; every day shows its free time closest to it.

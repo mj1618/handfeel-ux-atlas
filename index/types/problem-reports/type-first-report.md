@@ -3,7 +3,7 @@
 
 Choose what is wrong from six tiles, then only say where it is.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/problem-reports.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/problem-reports.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Councils, landlords and building teams with a known list of problems that go to different crews.
@@ -88,3 +88,4 @@ Tiles stand two in a row. Use my location moves under the address field. Everyth
 - [Page with a reference](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-sent-pages/page-with-a-reference.md) in Form sent and thank-you pages: A page says it is sent, gives a number to keep, and says what happens by which day.
 - [Feedback page](https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-forms/feedback-page.md) in Feedback widgets and forms: A full form: choose problem, idea or praise first, then answer the questions that fit.
 - Alternative to [QR code on the thing](https://mj1618.github.io/handfeel-ux-atlas/index/types/problem-reports/scan-code-report.md): Scan the label on a broken lift or printer. The page already knows which one it is.
+- Alternative to [Send details after a crash](https://mj1618.github.io/handfeel-ux-atlas/index/types/problem-reports/send-details-after-a-crash.md): The app stopped, and the report is already written. See what is in it, send it, or do not.

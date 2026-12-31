@@ -3,7 +3,7 @@
 
 Pick how you come and get the last steps to the right door, with the walk drawn on a map.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Places with several entrances, hard parking or many first-time visitors: museums, hospitals, campuses, venues, offices
@@ -78,4 +78,5 @@ Ways in two columns, the switch below, then steps, then the map. Open in maps st
 - [Office locations page](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages/office-locations-page.md) in Contact pages: A list of branches with hours, phone and distance, next to a map.
 - [Access guide](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages/access-guide.md): Pick what matters to you, such as a wheelchair or quiet, and see only those facts.
 - Alternative to [House book for guests](https://mj1618.github.io/handfeel-ux-atlas/index/types/holiday-rental-websites/house-book-for-guests.md) in Holiday rental websites: Door code, Wi-Fi and how things work, sorted by arriving, in the house and leaving.
+- Alternative to [Next departures near me](https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables/next-departures-near-me.md) in Public timetables: The lines close to where you stand, with minutes to go, the walk to the stop and when to leave.
 - Alternative to [Bus timetable by stop](https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables/departure-timetable.md) in Public timetables: Pick your stop: the next departures large, the full table of stops and trips below.

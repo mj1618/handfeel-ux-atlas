@@ -3,7 +3,7 @@
 
 A strip at the top of the phone page that gets the app, or opens it if you have it.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-contact-marks.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-contact-marks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Services people come back to: bookings, banking, orders, tickets

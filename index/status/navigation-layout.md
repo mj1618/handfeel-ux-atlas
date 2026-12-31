@@ -111,7 +111,7 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | Dialog with steps `multi-step-dialog` | component | 50 | reviewed | `dialogs` | 1 of 3 | A short set-up in one window, step by step |
 | Scroll area `scroll-area` | component | 50 | built | `scroll-areas` | 6 of 12 | A box that scrolls by itself inside a page |
 | Utility navigation `utility-navigation` | section | 50 | built | `navbars` | 1 of 3 | Small links apart from the main menu: help, language, account, phone |
-| App icon `app-icon` | element | 49 | mapped |  | 0 of 4 | Picture that stands for an app |
+| App icon `app-icon` | element | 49 | built | `icons-logos` | 1 of 4 | Picture that stands for an app |
 | Letter index `letter-index` | component | 49 | reviewed | `stacked-lists` `directory-pages` | 2 of 5 | Jumps to a letter in a long list of names |
 | Keyboard navigation through an app `keyboard-navigation` | flow | 48 | reviewed | `keyboard-focus` `popovers-tooltips` | 3 of 4 | Moves, opens and acts without the mouse |
 | Submenu `nested-menu` | component | 48 | reviewed | `menus` | 1 of 3 | A menu row that opens a second menu |
@@ -190,7 +190,7 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | History page `history-page` | page | 32 | built | `back-and-history` | 3 of 3 | What you opened, by day, with search and removal |
 | Tab stuck to the page edge `side-tab-handle` | component | 32 | built | `quick-contact-marks` | 1 of 3 | A small handle at the side that opens feedback, chat or filters |
 | Step by step guide over many pages `step-by-step-navigation` | component | 32 | mapped |  | 0 of 5 | Lists the steps of a long real-life process and links to each page |
-| Embedded page in a frame `embedded-page` | layout | 30 | mapped |  | 0 of 3 | Shows another app or page inside yours, with its own size and scroll |
+| Embedded page in a frame `embedded-page` | layout | 30 | built | `embeds` | 1 of 3 | Shows another app or page inside yours, with its own size and scroll |
 | Find a command in the menus `menu-search` | component | 30 | mapped |  | 1 of 3 | Type a command and see where in the menus it lives |
 | Bar shared by sister sites `network-bar` | section | 30 | mapped |  | 0 of 3 | The same thin bar on every site or service of one organisation |
 | Open in its own window `pop-out-window` | component | 30 | built | `windows-and-panels` | 1 of 5 | Takes a part of the page to a new window or second screen |
@@ -200,7 +200,7 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | Leave this site quickly `quick-exit` | component | 29 | reviewed | `app-shells` | 1 of 6 | Get people in danger off a page at once |
 | Column browser `column-browser` | component | 28 | reviewed | `file-managers` | 1 of 4 | Each choice opens the next column, so the whole path stays in view |
 | Dockable panels `dockable-panels` | layout | 28 | built | `windows-and-panels` | 1 of 9 | Panels people move, stack, float and dock round their work |
-| Go to what needs me next `go-to-next-waiting` | element | 28 | mapped |  | 0 of 2 | One key or count that opens the next job waiting for my answer, at the exact spot, and steps back |
+| Go to what needs me next `go-to-next-waiting` | element | 28 | built | `triage-queues` | 1 of 2 | One key or count that opens the next job waiting for my answer, at the exact spot, and steps back |
 | Saved work layouts `saved-layouts` | component | 28 | built | `windows-and-panels` | 1 of 7 | Keeps arrangements of panels under a name and brings them back |
 | Side dots for page sections `section-dots` | component | 28 | mapped |  | 0 of 3 | Dots at the edge that jump between the bands of a long page |
 | Two tabs side by side `split-tabs` | layout | 28 | built | `windows-and-panels` | 1 of 4 | Shows two open items next to each other in one app |

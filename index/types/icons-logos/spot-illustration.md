@@ -3,7 +3,7 @@
 
 One drawing on an empty page, or a small one for each topic or step.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/icons-logos.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/icons-logos.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: First visit, empty pages, help topics, steps that are easier to show

@@ -3,7 +3,7 @@
 
 A list of reported posts, each with the reason, the writer’s past, Keep and Remove.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams with daily reports, most of them clear: spam, insults, wrong place.
@@ -83,6 +83,6 @@ The buttons stand under each post, Keep and Remove as wide as the screen allows.
 - [Shared queue with claim](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/take-the-next.md) in Work queues and triage: A team works from one list. Take one, and your name on it tells the others.
 - [Moderation case page](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation/moderation-case-page.md): One reported post with its thread, all reports, the person’s past and the rule beside it.
 - [Batch similar items (grouped approval)](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/alike-ones-together.md) in Bulk actions: Similar requests are grouped for one decision; unusual ones are listed separately.
+- Alternative to [Automatic rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation/automatic-rules.md): Write "if a post has this, then hold it", and see which past posts it would have caught.
 - Alternative to [Approve before publishing](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation/approve-before-publishing.md): Posts wait, seen only by their writer and the team, until somebody publishes them.
-- Alternative to [Fraud review queue](https://mj1618.github.io/handfeel-ux-atlas/index/types/fraud-reviews/fraud-review-queue.md) in Fraud reviews: All stopped orders in one list, with the reason and when each has to leave.
-- Alternative to [Likely abuse in its own folder](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads/likely-abuse-kept-apart.md) in Conversations and threads: Hurtful messages skip your chats. They wait covered in a folder until you choose to read them.
+- Alternative to [Close a thread](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation/close-a-thread.md): The thread stays readable but takes no more replies: now, on a day, or after days of silence.

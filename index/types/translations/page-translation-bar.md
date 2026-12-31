@@ -3,7 +3,7 @@
 
 A bar on top offers to translate the page; one press shows the original again.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/translations.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/translations.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Browsers, help pages, marketplaces, reviews and news read across languages.
@@ -80,5 +80,6 @@ The bar has two rows: what happened and close, then language, Show original and 
 - [Language versions of a page](https://mj1618.github.io/handfeel-ux-atlas/index/types/translations/language-versions.md): Languages stand under the title in their own words; each is a page checked by people.
 - [Side by side translation](https://mj1618.github.io/handfeel-ux-atlas/index/types/translations/side-by-side-translation.md): Original and translation in columns; point at a sentence and its partner lights up.
 - [Region suggestion banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/language-region-pickers/region-suggestion-banner.md) in Language and region pickers: A strip on top offers the site for your country and waits for your answer.
+- Alternative to [This page is not in your language](https://mj1618.github.io/handfeel-ux-atlas/index/types/translations/this-page-is-not-in-your-language.md): A notice says that no translation exists and offers a computer translation, the original or a near page.
 - Alternative to [All that exists in your language](https://mj1618.github.io/handfeel-ux-atlas/index/types/translations/all-that-exists-in-your-language.md): Choose your language in its own script and get one page with everything there is in it.
 - Alternative to [Translate selected text](https://mj1618.github.io/handfeel-ux-atlas/index/types/translations/translate-selected-text.md): Mark a word or sentence and see what it means beside it; the page stays as it is.

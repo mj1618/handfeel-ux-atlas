@@ -3,7 +3,7 @@
 
 The new date is on top, with the reason, and you choose to wait, move or cancel.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md
 Rebuild it with the product's own components. 
 
 - Best for: Deliveries, repairs, trips and appointments that people have planned their day around.

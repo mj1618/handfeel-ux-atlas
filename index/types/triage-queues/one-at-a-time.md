@@ -3,7 +3,7 @@
 
 One case fills the screen with its proof and three answers. Then the next one comes.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md
 Rebuild it with the product's own components. 
 
 - Best for: Ten to a hundred decisions of the same kind: refunds, photos, applications, flagged payments.

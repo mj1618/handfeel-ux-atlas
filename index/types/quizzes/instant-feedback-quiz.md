@@ -3,7 +3,7 @@
 
 One question at a time. Press Check and see at once if you were right, and why.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Practice: after a lesson, before a test, for staff training and languages, mostly on a phone
@@ -98,4 +98,4 @@ The layout to design first. The question is on top, the bar with the buttons is 
 - [Card-by-card lesson](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages/card-by-card-lesson.md) in Lesson pages: One small step fills the screen; press Continue, and answer a question now and then.
 - Alternative to [One question per page](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
 - Alternative to [Quiz landing page, one question at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-and-campaign-pages/one-question-at-a-time-quiz.md) in Quiz and campaign pages: The first question stands on the landing page. Five picks later you get one recommendation.
-- Alternative to [Live quiz with a host](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes/live-quiz.md): A host runs the questions on a big screen, and everybody answers on their own phone.
+- Alternative to [Fill the gaps](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes/fill-the-gaps.md): The answer goes into the sentence: choose it, type it or drag it. Each gap is marked alone.

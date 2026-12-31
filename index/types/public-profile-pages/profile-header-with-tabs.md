@@ -99,6 +99,7 @@ Picture of 72 px beside the name, then line, counts, people in common and two eq
 - [Seller page with tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages/seller-page-with-tabs.md) in Seller pages in a marketplace: Cover and name on top; shop, services, reviews and about in tabs below.
 - Alternative to [Link in bio page](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages/link-in-bio-page.md): One narrow column: picture, one line and a short list of large links.
 - Alternative to [Author page, newest first](https://mj1618.github.io/handfeel-ux-atlas/index/types/author-pages/author-page-newest-first.md) in Author pages: Who they are in one sentence, a Follow button, then everything they wrote, newest first.
+- Alternative to [Channel page of one maker](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-galleries/channel-of-one-maker.md) in Video galleries and playlists: All videos of one maker: a short film for newcomers, the newest for followers, then rows by series.
 
 ## Tested by agents, not by people
 

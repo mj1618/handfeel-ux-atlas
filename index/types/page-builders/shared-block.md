@@ -3,7 +3,7 @@
 
 One block stands on many pages. Change it once and it changes everywhere, or detach it on one page.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Texts that must be the same everywhere: delivery terms, opening hours, a newsletter sign-up, a notice.

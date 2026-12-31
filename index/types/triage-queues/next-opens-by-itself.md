@@ -3,7 +3,7 @@
 
 Save a record, and the next one from the list opens in its place. You choose what happens after saving.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tickets, orders, bills and applications that already have their own full page and are worked through from a list.
@@ -89,4 +89,5 @@ One column. The bar at the bottom has the next title on top and the two buttons 
 - [Record page with previous and next](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/through-the-list.md) in Record pages and their headers: A bar with Previous, Next and "7 of 23" walks through the list you came from.
 - [Master-detail](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
 - [Queue with reasons](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/why-its-here.md): One list of everything waiting. Each row says why it is here and when it is due.
+- Alternative to [Jump to the next spot that waits for me](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/jump-to-the-next-spot.md): One key opens the next record that needs you, scrolled to the exact question. Another key goes back.
 - Alternative to [Application review (reader view)](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-forms/application-review.md) in School forms for parents: Staff read one child at a time, give points beside it and offer a place or the waiting list.

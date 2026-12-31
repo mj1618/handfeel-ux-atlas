@@ -3,7 +3,7 @@
 
 See a question, recall it, turn the card, say if you knew it. It returns when due.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Facts that must stay for months: terms, vocabulary, rules, product knowledge, medical and legal facts
@@ -87,3 +87,4 @@ The card is the screen, without a frame. Show answer and the three ratings are a
 - [Quiz with instant feedback](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes/instant-feedback-quiz.md): One question at a time. Press Check and see at once if you were right, and why.
 - [Results with targeted practice](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes/results-with-targeted-practice.md): The result lists topics, weakest first. One button starts a short round on that topic.
 - [Card-by-card lesson](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages/card-by-card-lesson.md) in Lesson pages: One small step fills the screen; press Continue, and answer a question now and then.
+- Alternative to [Fill the gaps](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes/fill-the-gaps.md): The answer goes into the sentence: choose it, type it or drag it. Each gap is marked alone.

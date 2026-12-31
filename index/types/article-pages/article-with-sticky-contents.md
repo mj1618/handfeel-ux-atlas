@@ -3,7 +3,7 @@
 
 A list of the headings stays beside the text and marks the part you are reading.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Guides, explainers, reports and anything over 1,500 words with four or more headings

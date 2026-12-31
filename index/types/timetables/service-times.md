@@ -3,7 +3,7 @@
 
 A few fixed times in large type, with length and who it is for.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Churches, temples, clubs, clinics, guided tours, office hours: one to five fixed times
@@ -70,3 +70,4 @@ Time above the name instead of beside it; the band and the two parts stack.
 - [Visitor information page](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages/visitor-information-page.md) in Plan your visit pages: Hours, price and address on top, then every question people ask, each with a short answer.
 - [Contact and opening hours footer](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers/contact-and-hours.md) in Footers: Open now or closed, a number to call, this week's hours and a map on every page.
 - [Prayer times for today and the month](https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables/daily-prayer-times.md): Today’s five times with the next one marked, and a month table below to print.
+- Alternative to [Church, mosque or temple website](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-and-club-websites/next-service-and-first-visit.md) in School, club and community websites: The next service or prayer on top, then what happens on a first visit, minute by minute.

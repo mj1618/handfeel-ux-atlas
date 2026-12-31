@@ -3,7 +3,7 @@
 
 Press the plus between two parts and pick a block by its picture. It lands right there.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Editors with ten or more small parts: text, picture, button, columns, product. It goes into any page or article editor.
@@ -90,3 +90,4 @@ No hover: press a block and a 44 px plus appears above and below it. The panel i
 - [Section-based page builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/section-builder.md): Build a page from ready sections: a list at the left, the page in the middle, settings at the right.
 - [Drag-and-drop page builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/drag-and-drop-grid.md): Put every heading, text and picture anywhere on a grid, with a separate layout for phones.
 - [Launchers and command menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md): Let someone open any page or record, or start an action, without going through menus.
+- Alternative to [Drag parts from an open panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/drag-from-a-parts-panel.md): All parts stand open beside the page. Drag one over, and a line shows where it will land.

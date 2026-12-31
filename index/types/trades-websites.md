@@ -4,7 +4,7 @@
 See if they do it near you, and ring or book them.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: tradesperson website, contractor website, home services website, plumber website, electrician website, tradie website, emergency callout bar, action links, reserve button, place action links, builder website, construction company website, renovation website, remodeling website, our process page.
+11 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: tradesperson website, contractor website, home services website, plumber website, electrician website, tradie website, emergency callout bar, action links, reserve button, place action links, builder website, construction company website, renovation website, remodeling website, our process page, electrical website, HVAC website, heating and cooling website, air conditioning website, cleaning website, cleaning service website, maid service website, cleaning company site, gardener website, landscaping website, landscaper site, gardening website.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,17 +17,23 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you do large jobs and people compare three firms: **Licences and past jobs first** (`licences-and-past-jobs-first`). Licence, insurance and what was promised and paid can all be checked.
 - If damage grows until you arrive: **What to do until we come** (`first-steps-until-we-come`). Three pictures say what to do now, also to somebody who panics.
 - If the work takes weeks or months and is paid in parts: **Builder website: how a project runs** (`how-a-project-runs`). People see each stage with its length, their decisions and the payment, next to a real job.
+- If you repair and also install, as electricians and heating firms do: **Heating and electrician website: repair or new** (`repair-or-new-one`). A fault and a new system need different questions, and each door asks only its own.
+- If the price depends on size and how often, as in cleaning: **Cleaning website: price by rooms and how often** (`price-by-rooms`). People see the final price and book a day without ringing.
+- If customers do not know what is due, as with gardens: **Gardener website: jobs for this season** (`jobs-for-this-season`). The month says what to do, with a price and a last date.
 
 ## Compare
 
 | Option | What it is | What you see first | Main action | Suits | Upkeep |
 |---|---|---|---|---|---|
 | Tradesperson website with urgent call first | Whole site | Arrival time and number | Call | Emergencies | Arrival time, live |
+| Heating and electrician website: repair or new | Whole site | Two doors: broken or new | Book a visit | Firms that repair and install | Free times, price ranges |
 | Row of round action buttons | Part of a profile | Four or five equal actions | The first is filled | Any place, many kinds | Links that work |
+| Cleaning website: price by rooms and how often | Whole site | A price for your rooms | Pick a day | Work priced by size | Prices, free days |
 | One main button, the others below | Part of a profile | One wide button | Book, order or reserve | One clear main action | Free times, live |
 | Service area check first | Whole site | A field for your suburb | Check, then book | Planned small jobs | Areas and free times |
 | Emergency call bar with waiting time | A bar on every page | How long until somebody comes | Call, or be rung back | Any trade site | Waiting time, live |
 | Builder website: how a project runs | Whole site | Seven stages with weeks and money | Ask for a visit | Work that takes weeks | A new job now and then |
+| Gardener website: jobs for this season | Whole site | This month’s jobs with dates | Add jobs, pick a day | Work with its season | Job dates, once |
 | Licences and past jobs first | Whole site | Papers, and before and after | Ask for a price | Large, costly jobs | A new job each month |
 | What to do until we come | A page or a panel | Three pictures with one step each | Do it, then Done | Water, gas, power | Low: check once a year |
 
@@ -38,37 +44,52 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 The first screen says when somebody can be there and shows the number as one large button. Best for: Plumbers, electricians, locksmiths, roofers: anybody who is called in an emergency. Avoid when: You only do planned work.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites/urgent-call-first-site.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/trades-websites/previews/urgent-call-first-site.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/trades-websites/previews/urgent-call-first-site-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/trades-websites/urgent-call-first-site.html)
 
-### 2. Row of round action buttons (`round-action-buttons`)
+### 2. Heating and electrician website: repair or new (`repair-or-new-one`)
+
+Two doors. A fault gets one thing to try and a visit today, a new system gets a price range. Best for: Heating, cooling, electrical, plumbing and garage door firms that both repair and install. Avoid when: Firms that only do emergencies, or only large projects.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites/repair-or-new-one.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/trades-websites/previews/repair-or-new-one.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/trades-websites/previews/repair-or-new-one-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/trades-websites/repair-or-new-one.html)
+
+### 3. Row of round action buttons (`round-action-buttons`)
 
 Four or five round buttons with a word under each: Book, Call, Quote, Directions, More. Best for: Profiles of places on maps, in directories and in social apps. Avoid when: One action matters far more than all others.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites/round-action-buttons.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/trades-websites/previews/round-action-buttons.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/trades-websites/previews/round-action-buttons-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/trades-websites/round-action-buttons.html)
 
-### 3. One main button, the others below (`one-main-button-others-below`)
+### 4. Cleaning website: price by rooms and how often (`price-by-rooms`)
+
+Set bedrooms, bathrooms, how often and extras. The price changes with each press, then pick a day. Best for: Home cleaning, window cleaning, carpet cleaning, ironing and other work with a size. Avoid when: Every job is different and has to be seen first.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites/price-by-rooms.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/trades-websites/previews/price-by-rooms.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/trades-websites/previews/price-by-rooms-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/trades-websites/price-by-rooms.html)
+
+### 5. One main button, the others below (`one-main-button-others-below`)
 
 One wide button for the main thing. Call, directions and website are rows with their answer. Best for: Profiles where most people come for one thing: book, order or reserve. Avoid when: Four actions are used equally often.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites/one-main-button-others-below.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/trades-websites/previews/one-main-button-others-below.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/trades-websites/previews/one-main-button-others-below-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/trades-websites/one-main-button-others-below.html)
 
-### 4. Service area check first (`check-we-cover-you`)
+### 6. Service area check first (`check-we-cover-you`)
 
 Type your suburb and read yes or no, what coming out costs and the next free times. Best for: Firms with a fixed area and planned small jobs. Avoid when: You go everywhere for the same price.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites/check-we-cover-you.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/trades-websites/previews/check-we-cover-you.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/trades-websites/previews/check-we-cover-you-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/trades-websites/check-we-cover-you.html)
 
-### 5. Emergency call bar with waiting time (`emergency-call-bar`)
+### 7. Emergency call bar with waiting time (`emergency-call-bar`)
 
 A dark bar with the number, how fast they answer and when somebody can be there. Best for: Any trade or service site where some visitors cannot wait. Avoid when: Nobody answers the phone at once.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites/emergency-call-bar.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/trades-websites/previews/emergency-call-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/trades-websites/previews/emergency-call-bar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/trades-websites/emergency-call-bar.html)
 
-### 6. Builder website: how a project runs (`how-a-project-runs`)
+### 8. Builder website: how a project runs (`how-a-project-runs`)
 
 The whole job as a line of stages. Each says how long, what you decide and what you pay. Best for: Extensions, kitchens, new houses, gardens: work of weeks or months, with payments on the way. Avoid when: The job is done in a visit or two, or somebody needs help today.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites/how-a-project-runs.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/trades-websites/previews/how-a-project-runs.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/trades-websites/previews/how-a-project-runs-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/trades-websites/how-a-project-runs.html)
 
-### 7. Licences and past jobs first (`licences-and-past-jobs-first`)
+### 9. Gardener website: jobs for this season (`jobs-for-this-season`)
+
+What needs doing this month, each job with its price and last sensible date. Add some and pick a day. Best for: Gardeners, pool and roof care, chimney sweeps, tyre shops: work that has its time of the year. Avoid when: The work can be done at any time, or is one large project.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites/jobs-for-this-season.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/trades-websites/previews/jobs-for-this-season.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/trades-websites/previews/jobs-for-this-season-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/trades-websites/jobs-for-this-season.html)
+
+### 10. Licences and past jobs first (`licences-and-past-jobs-first`)
 
 Licence, insurance and guarantee to open and check, beside one job before and after. Best for: Bathrooms, roofs, rewiring: large jobs where people compare firms. Avoid when: Something leaks right now.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites/licences-and-past-jobs-first.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/trades-websites/previews/licences-and-past-jobs-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/trades-websites/previews/licences-and-past-jobs-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/trades-websites/licences-and-past-jobs-first.html)
 
-### 8. What to do until we come (`first-steps-until-we-come`)
+### 11. What to do until we come (`first-steps-until-we-come`)
 
 Three large pictures with one step each, and the number always above them. Best for: Water, gas and power: damage grows while people wait. Avoid when: Nothing can be done until somebody comes.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites/first-steps-until-we-come.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/trades-websites/previews/first-steps-until-we-come.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/trades-websites/previews/first-steps-until-we-come-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/trades-websites/first-steps-until-we-come.html)
@@ -85,9 +106,11 @@ Three large pictures with one step each, and the number always above them. Best 
 - First aid as an article of 900 words. Three steps, with pictures.
 - Call as the main button when the place is closed.
 - Our process as five icons with Consult, Design, Build. Say weeks, decisions and money.
+- One contact form for a dead heater and a new one. They need other questions and another speed.
+- A price calculator that ends in “we will send you a quote”. Show the price.
 
 ## Often used with it
 
-[Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [Small business website pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages.md), [Call bars, app badges and open-now marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-contact-marks.md), [Main action on a phone](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-main-actions.md), [Testimonials and social proof](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md), [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md), [Portfolio pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-pages.md), [Courier, freight and moving websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/delivery-and-moving-websites.md)
+[Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [Small business website pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages.md), [Call bars, app badges and open-now marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-contact-marks.md), [Main action on a phone](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-main-actions.md), [Testimonials and social proof](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md), [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md), [Portfolio pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-pages.md), [Checkers and calculators](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md), [Services sections and pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/services-pages.md), [Courier, freight and moving websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/delivery-and-moving-websites.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=trades-websites. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites.json

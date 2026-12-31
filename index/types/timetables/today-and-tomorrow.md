@@ -3,7 +3,7 @@
 
 The next class is the headline. Below it what is left today, and tomorrow beside it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Home pages and phones: pools, gyms, libraries, cinemas, drop-in classes
@@ -75,6 +75,6 @@ One column: headline, today, tomorrow. Labels such as "In 40 min" go under the c
 
 - [Weekly timetable grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables/weekly-timetable-grid.md): Monday to Saturday side by side, morning to evening. Press a class for its details.
 - [Open today, with a day picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages/today-first-visit-page.md) in Plan your visit pages: The headline says "Open today until 5:00 pm". Press another day and the whole page changes.
-- Alternative to [This week at school](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-and-club-websites/this-week-at-school.md) in School and club websites: The heading says what your class needs tomorrow. Below it are five days: bring, events, lunch.
+- Alternative to [Sports club website with next match](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-and-club-websites/next-match-and-last-result.md) in School, club and community websites: Pick a team and see its next match, last result, table and squad on one page.
+- Alternative to [This week at school](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-and-club-websites/this-week-at-school.md) in School, club and community websites: The heading says what your class needs tomorrow. Below it are five days: bring, events, lunch.
 - Alternative to [Cinema showtimes under each film](https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables/times-under-each-film.md): Films one below the other. Under each, its times by cinema. Press a time to choose seats.
-- Alternative to [Prayer times for today and the month](https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables/daily-prayer-times.md): Today’s five times with the next one marked, and a month table below to print.

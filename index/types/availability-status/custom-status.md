@@ -80,6 +80,7 @@ A sheet from your own picture. The three places it shows in are left out in an a
 - desktop: In the menu bar, with the last three statuses.
 - voice: I am at lunch until one.
 - car: Sets Driving by itself and takes it away on arrival.
+- Equivalent to [Open for work badge](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-contact-marks/open-for-work.md) in Call bars, app badges and open-now marks: A dot, the month you can start and the places left. When full, it becomes a waiting list.
 
 ## Also consider
 

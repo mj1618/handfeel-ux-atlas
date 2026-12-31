@@ -71,9 +71,9 @@ The sentence breaks before each list, both full width. Portrait, result and time
 
 ## Also consider
 
-- [Choose your doctor](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinic-websites/choose-your-doctor.md) in Clinic websites: Doctors as rows with a face, what they are good at and their next free times. Three filters.
+- [Choose your doctor](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinic-websites/choose-your-doctor.md) in Clinic, hospital, vet and pharmacy websites: Doctors as rows with a face, what they are good at and their next free times. Three filters.
 - [Booking calendar on the home page](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/booking-first-page.md) in Small business website pages: The next free times are on the first screen. Press one, add name and mobile, done.
 - [Course catalogues](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-catalogues.md): Find a course by subject, level and time.
-- [Course and school websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-pages.md): Judge a course and find out how to get in.
+- [Course and school websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-pages.md): Judge a course and find out if and how you can get in.
 - Alternative to [Language school website with level check](https://mj1618.github.io/handfeel-ux-atlas/index/types/class-and-studio-websites/language-school-level-check.md) in Yoga studio, music and language school websites: Pick the hardest sentence you understand. Your level and its courses appear beside it.
 - Alternative to [Music school website by instrument and teacher](https://mj1618.github.io/handfeel-ux-atlas/index/types/class-and-studio-websites/music-school-teachers.md) in Yoga studio, music and language school websites: Press an instrument: its teachers appear, each with the times they have free every week.

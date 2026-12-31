@@ -3,7 +3,7 @@
 
 Added and removed words stand in the text; one bar on top accepts or rejects each in turn.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md
 Rebuild it with the product's own components. 
 
 - Best for: Contracts, policies, articles and reports where people agree on exact words.

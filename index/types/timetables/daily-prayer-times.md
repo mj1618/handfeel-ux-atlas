@@ -3,7 +3,7 @@
 
 Today’s five times with the next one marked, and a month table below to print.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Mosques and prayer rooms, and anything whose times shift daily: tides, sunset closing, ferries by daylight
@@ -75,3 +75,4 @@ The five stand under each other, times at the right. The month table keeps all s
 
 - [Today and tomorrow](https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables/today-and-tomorrow.md): The next class is the headline. Below it what is left today, and tomorrow beside it.
 - [Service times](https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables/service-times.md): A few fixed times in large type, with length and who it is for.
+- Alternative to [Church, mosque or temple website](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-and-club-websites/next-service-and-first-visit.md) in School, club and community websites: The next service or prayer on top, then what happens on a first visit, minute by minute.

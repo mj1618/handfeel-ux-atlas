@@ -3,7 +3,7 @@
 
 One question, beside it a numbered map of all: answered, open, marked. Hand in once.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tests that count: certificates, licences, courses, hiring, yearly compliance, 15 questions and more
@@ -98,4 +98,5 @@ The map is a sheet from the bottom. A bar at the bottom holds Back, â€œ9 of 20â€
 - [Results with targeted practice](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes/results-with-targeted-practice.md): The result lists topics, weakest first. One button starts a short round on that topic.
 - [Task list form](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/any-order.md) in Multi-step forms: A list of tasks with a status each; do them in any order and come back later.
 - [Review and submit step](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/check-then-send.md) in Multi-step forms: All answers on one page, each with a Change button, before you send.
+- Alternative to [Test that finds your level](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes/find-your-level.md): Questions get harder or easier with each answer until it is clear where you should start.
 - Alternative to [Grade by question](https://mj1618.github.io/handfeel-ux-atlas/index/types/education-screen/grade-by-question.md) in Education screens: One question, all answers. Those that say the same are in one group and get points together.

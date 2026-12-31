@@ -3,7 +3,7 @@
 
 A text box with five buttons on top: bold, italic, two lists and link.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md
 Rebuild it with the product's own components. 
 
 - Best for: Descriptions, answers, notes and instructions inside a form, up to a few paragraphs.
@@ -86,7 +86,7 @@ The same five buttons, 44 px each, stay on top of the box. Text is 16 px so the 
 - [Basic toolbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars/basic-toolbar.md) in Toolbars and menu bars: One row of grouped tools above the content. All of them are always in sight.
 - Alternative to [Add or edit a link](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/add-a-link.md): Mark words, then find a page by name or paste an address. A small bubble shows where a link goes.
 - Alternative to [Rich text styles for editor content](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles/styled-editor-content.md) in Text styles and lists: One container that makes plain HTML from an editor look right, without classes.
-- Alternative to [Show hidden marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/show-hidden-marks.md): A ¶ button shows spaces, tabs, line ends and page breaks as faint signs while you write.
+- Alternative to [Split button that stays on](https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons/on-with-its-last-setting.md) in Buttons: Press to turn it on or off as you last had it. The arrow beside it changes how.
 
 ## Tested by agents, not by people
 

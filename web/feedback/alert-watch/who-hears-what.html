@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who gets which alert</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-page { max-width: 1120px; gap: var(--sp-5); } .ui-page :is(h1, h2, p) { margin: 0; }
+  .test { display: grid; gap: var(--sp-3); padding: var(--sp-4) var(--sp-5); border-radius: var(--r-lg); background: var(--surface-2); } .test__q { display: flex; flex-wrap: wrap; align-items: end; gap: 8px 12px; } .test__q .ui-field { flex: 1 1 260px; max-width: 420px; } .test__q .ui-btn { min-height: var(--h-lg); }
+  .out { display: flex; gap: 10px; } .out > .ui-icon { flex: none; margin-top: 2px; } .out.is-warn > .ui-icon { color: var(--warn); } .out b { font-weight: var(--fw-strong); }
+  .two { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--sp-8); align-items: start; }
+  .rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-press); } .rows > li { display: flex; align-items: flex-start; gap: 10px; padding: 12px 8px; border-bottom: 1px solid var(--line); } .rows > li.is-hit { background: var(--wash-accent); }
+  .n { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: var(--fs-13); font-variant-numeric: tabular-nums; box-shadow: inset 0 0 0 1px var(--line-press); } .is-hit .n { background: var(--primary); color: var(--on-primary); box-shadow: none; }
+  .r { flex: 1; min-width: 0; display: grid; gap: 4px; } .r > b, .pl b { font-weight: var(--fw-strong); } .to { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; color: var(--text); } .to span { display: inline-flex; align-items: center; gap: 6px; } .to .is-bad { color: var(--bad); }
+  .pl { flex: 1; min-width: 0; display: grid; overflow-wrap: anywhere; } .pl small { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .pl .is-bad { color: var(--bad); } .pl .is-good { color: var(--good); } .rows > li > .ui-icon { flex: none; margin-top: 2px; } .rows .ui-btn { flex: none; }
+  .places { display: grid; gap: 8px; }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } } @media (max-width: 640px) { .test { padding: var(--sp-4); } .test__q .ui-field { flex-basis: 100%; } .test__q .ui-btn { width: 100%; } .rows > li { padding-inline: 4px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header><h1 class="ui-title">Who gets which alert</h1><p class="ui-small ui-muted">An alert goes to the first rule that fits.</p></header>
+  <section class="test" aria-label="Try an alert"><div class="test__q"><div class="ui-field"><label class="ui-label" for="ex">Try an alert</label><span class="ui-select"><select id="ex"></select></span></div><button class="ui-btn" id="send"><i data-ui-icon="send"></i>Send it as a test</button></div><div id="out" aria-live="polite"></div></section>
+  <div class="two">
+    <section><div class="ui-heading"><h2>Rules</h2><button class="ui-btn ui-btn--sm" id="addrule"><i data-ui-icon="plus sm"></i>Add rule</button></div><ol class="rows" id="rules"></ol></section>
+    <section><div class="ui-heading"><h2>Places alerts go to</h2><button class="ui-btn ui-btn--sm" id="addplace"><i data-ui-icon="plus sm"></i>Add place</button></div><ul class="rows" id="places"></ul></section>
+  </div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="more" popover aria-label="Rule"><button class="ui-menu__item" data-do="edit"><i data-ui-icon="edit"></i><span>Change</span></button><button class="ui-menu__item" data-do="up"><i data-ui-icon="arrow-up"></i><span>Move up</span></button><button class="ui-menu__item" data-do="down"><i data-ui-icon="arrow-down"></i><span>Move down</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-do="del"><i data-ui-icon="trash"></i><span>Delete rule</span></button></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="rule" aria-labelledby="rule-t"><form id="ruleform" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="rule-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="ui-fields"><div class="ui-field is-half"><label class="ui-label" for="r-g">Alerts about</label><span class="ui-select"><select id="r-g"></select></span></div><div class="ui-field is-half"><label class="ui-label" for="r-s">How bad</label><span class="ui-select"><select id="r-s"><option value="3">Any</option><option value="2">Medium and worse</option><option value="1">High and worse</option><option value="0">Critical only</option></select></span></div></div>
+    <fieldset class="ui-choices"><legend>Send to</legend><div class="places" id="r-p"></div></fieldset><p class="ui-error" id="r-e" hidden><i data-ui-icon="alert sm"></i><span>Choose at least one place</span></p>
+    <label class="ui-choice"><input class="ui-check" type="checkbox" id="r-c"><span class="ui-choice__text"><span>Also go on to the rules below</span><span class="ui-small ui-muted">Without this, the search stops here</span></span></label></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="r-ok">Save rule</button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="place" aria-labelledby="place-t"><form id="placeform" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="place-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="p-k">Kind</label><span class="ui-select"><select id="p-k"></select></span></div><div class="ui-field"><label class="ui-label" for="p-to" id="p-tol"></label><input class="ui-input" id="p-to" autocomplete="off" aria-describedby="p-e"><p class="ui-error" id="p-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="ui-field"><label class="ui-label" for="p-n">Name <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="p-n" autocomplete="off" placeholder="Weekend team"></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Save and send a test</button></div></form></dialog>
+<script>
+  /* Fernhill Homewares, an online shop with one warehouse. Monday 28 December, 10:42 am. The same business in every option of this type. */
+  const $ = (id) => document.getElementById(id), esc = ui.escape, st = ui.state;
+  const SEV = ['Critical', 'High', 'Medium', 'Low'], AREA = ['Website', 'Payments', 'Warehouse', 'Messages', 'Finance'], FROM = ['critical only', 'high and worse', 'medium and worse', ''];
+  const KIND = { call: ['Phone call', 'phone', 'Phone number'], sms: ['Text message', 'mobile', 'Phone number'], mail: ['Email', 'mail', 'Email address'], chat: ['Chat channel', 'chat', 'Channel'], web: ['Web address', 'link', 'Web address'] };
+  let P = [
+    { id: 'call', k: 'call', name: 'On-call phone', to: 'Joel Abara, until Monday 4 January', last: 'Reached today, 10:21 am' },
+    { id: 'pay', k: 'chat', name: 'Payments team', to: '#payments', last: 'Reached today, 10:21 am' },
+    { id: 'wh', k: 'web', name: 'Warehouse screen', to: 'https://screen.fernhill.example/alerts', last: 'Refused since yesterday, 6:12 pm', bad: true, broken: true },
+    { id: 'tom', k: 'sms', name: 'Tomas Lindgren', to: 'Number ending in 318', last: 'Reached on 4 December' },
+    { id: 'shop', k: 'mail', name: 'Shop team', to: 'shop@fernhill.example', last: 'Reached today, 8:00 am' }];
+  let R = [{ g: 'Payments', s: 0, p: ['call', 'pay'] }, { g: '', s: 0, p: ['call'] }, { g: 'Warehouse', s: 3, p: ['wh', 'tom'] }, { g: 'Messages', s: 3, p: ['shop'] }];
+  const REST = { p: ['shop'] };
+  const EX = [['Card payments fail', 'Payments', 0], ['Stock sync has stopped', 'Warehouse', 1], ['The website is slow', 'Website', 2], ['Text message credit runs out', 'Messages', 3], ['The bank feed has stopped', 'Finance', 1]];
+  if (st === 'leads-nowhere') { $('ex').dataset.v = 1; R[2].p = ['wh']; } if (st === 'only-the-last-rule') { R = []; $('ex').dataset.v = 2; }
+  $('ex').innerHTML = EX.map(([n, g, s], i) => `<option value="${i}">${n} (${g}, ${SEV[s].toLowerCase()})</option>`).join(''); $('ex').value = $('ex').dataset.v ?? 0;
+  const place = (id) => P.find((p) => p.id === id), fits = (r, [, g, s]) => (!r.g || r.g === g) && s <= r.s, list = (a) => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`;
+  const title = (r) => `${r.g || 'Anything'}${r.s < 3 ? `, ${FROM[r.s]}` : r.g ? ', any' : ''}`;
+  /** From the top: the first rule that fits, and more only where a rule says to go on. When every place is broken the last rule helps out. */
+  function route(x) { const hit = [], to = []; for (const [i, r] of R.entries()) if (fits(r, x)) { hit.push(i); to.push(...r.p); if (!r.on) break; } if (!hit.length) { hit.push(-1); to.push(...REST.p); } const ids = [...new Set(to)], ok = ids.filter((id) => !place(id).bad), dead = ids.filter((id) => place(id).bad); return { hit, ok, dead, saved: !ok.length }; }
+  const chips = (ids) => `<span class="to">${ids.map((id) => { const p = place(id); return `<span class="${p.bad ? 'is-bad' : ''}">${ui.icon(p.bad ? 'alert' : KIND[p.k][1], 'sm')}${esc(p.name)}${p.bad ? ', refuses' : ''}</span>`; }).join('')}</span>`;
+  function draw() {
+    const x = EX[$('ex').value], w = route(x), gets = w.saved ? REST.p : w.ok;
+    $('rules').innerHTML = R.map((r, i) => `<li class="${w.hit.includes(i) ? 'is-hit' : ''}"><span class="n">${i + 1}</span><div class="r"><b>${title(r)}</b>${chips(r.p)}${r.on ? '<span class="ui-small ui-muted">Then goes on to the rules below</span>' : ''}</div><button class="ui-btn ui-btn--ghost ui-btn--icon" data-r="${i}" data-ui-menu="more" data-ui-align="end" aria-label="More for rule ${i + 1}, ${title(r)}">${ui.icon('more')}</button></li>`).join('') + `<li class="${w.hit[0] === -1 || w.saved ? 'is-hit' : ''}"><span class="n">${R.length + 1}</span><div class="r"><b>Everything else</b>${chips(REST.p)}</div><button class="ui-btn ui-btn--ghost ui-btn--sm" data-rest>Change</button></li>`;
+    $('places').innerHTML = P.map((p) => `<li class="${gets.includes(p.id) ? 'is-hit' : ''}" data-p="${p.id}">${ui.icon(KIND[p.k][1])}<div class="pl"><b>${esc(p.name)}</b><small>${KIND[p.k][0]}. ${esc(p.to)}</small><small class="${p.bad ? 'is-bad' : p.fresh ? 'is-good' : ''}">${p.last}</small></div>${p.broken ? `<button class="ui-btn ui-btn--sm" data-fix="${p.id}">Change</button>` : `<button class="ui-btn ui-btn--sm" data-test="${p.id}" aria-label="Send a test to ${esc(p.name)}">Send test</button>`}</li>`).join('');
+    const names = (a) => `<b>${list(a.map((id) => esc(place(id).name)))}</b>`, no = w.hit.map((i) => i < 0 ? R.length + 1 : i + 1), why = `Rule ${list(no.map(String))} ${no.length > 1 ? 'fit' : 'fits'}.`;
+    $('out').innerHTML = w.saved ? `<div class="out is-warn">${ui.icon('alert')}<p>${why} But ${names(w.dead)} refuses alerts, so nobody there would hear it. It goes to ${names(REST.p)} instead, by the last rule.</p></div>` : `<div class="out">${ui.icon('arrow-right')}<p>Goes to ${names(w.ok)}. ${why}${w.dead.length ? ` ${names(w.dead)} would not get it: it refuses alerts.` : ''}</p></div>`;
+  }
+  const row = (id) => document.querySelector(`[data-p="${id}"]`);
+  function test(ids, back) {
+    ids.forEach((id) => row(id).querySelector('.ui-btn').setAttribute('aria-busy', 'true'));
+    setTimeout(() => { ids.forEach((id) => { const p = place(id); p.bad = !!p.broken; p.fresh = !p.bad; p.last = p.bad ? 'Refused just now: page not found (404)' : { call: 'Test call picked up just now', sms: 'Test arrived on the phone just now', mail: 'Test accepted by the mail server just now', chat: 'Test posted just now', web: 'Test accepted just now' }[p.k]; }); draw(); ui.say(ids.map((id) => `${place(id).name}: ${place(id).last}`).join('. ')); back?.(); }, 900);
+  }
+  $('places').onclick = (e) => { const t = e.target.closest('[data-test]'), f = e.target.closest('[data-fix]'); if (t && !t.getAttribute('aria-busy')) test([t.dataset.test], () => row(t.dataset.test).querySelector('button').focus()); if (f) openPlace(place(f.dataset.fix)); };
+  $('send').onclick = () => { const w = route(EX[$('ex').value]), ids = w.saved ? REST.p : w.ok, b = $('send'); if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); test(ids, () => { b.removeAttribute('aria-busy'); ui.toast(`Test sent to ${list(ids.map((id) => place(id).name))}. It says “Test” first.`); }); };
+  $('ex').onchange = draw;
+  /* rules */
+  let cur = null, menuFor = 0;
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-r]'); if (b) { menuFor = +b.dataset.r; document.querySelector('[data-do="up"]').disabled = !menuFor; document.querySelector('[data-do="down"]').disabled = menuFor === R.length - 1; } }, true);
+  const focusRule = (i) => document.querySelector(`[data-r="${i}"]`)?.focus();
+  $('more').onclick = (e) => { const d = e.target.closest('[data-do]')?.dataset.do; if (!d) return; ui.hide($('more')); const i = menuFor;
+    if (d === 'edit') return openRule(R[i]); if (d === 'del') { const [r] = R.splice(i, 1); draw(); ui.toast('Rule deleted', { action: 'Undo', ms: 10000, onAction() { R.splice(i, 0, r); draw(); focusRule(i); } }); return ($('rules').querySelectorAll('button')[Math.min(i, R.length)]).focus(); }
+    const j = i + (d === 'up' ? -1 : 1); [R[i], R[j]] = [R[j], R[i]]; draw(); focusRule(j); ui.say(`Now rule ${j + 1}`); };
+  function openRule(r) { cur = r; const rest = r === REST; $('rule-t').textContent = rest ? 'Everything else' : r ? 'Change rule' : 'New rule'; $('r-g').innerHTML = '<option value="">Anything</option>' + AREA.map((a) => `<option>${a}</option>`).join(''); $('r-g').value = r?.g ?? 'Website'; $('r-s').value = r?.s ?? 1; $('r-c').checked = !!r?.on; $('rule').querySelector('.ui-fields').hidden = rest; $('r-c').closest('label').hidden = rest;
+    $('r-p').innerHTML = P.map((p) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${p.id}" ${r?.p.includes(p.id) ? 'checked' : ''}><span class="ui-choice__text"><span>${esc(p.name)}</span><span class="ui-small ui-muted">${KIND[p.k][0]}${p.bad ? ', refuses alerts now' : ''}</span></span></label>`).join(''); $('r-e').hidden = true; ui.open('rule'); }
+  $('addrule').onclick = () => openRule(null); $('rules').addEventListener('click', (e) => { if (e.target.closest('[data-rest]')) openRule(REST); });
+  $('r-p').onchange = () => { $('r-e').hidden = true; };
+  $('ruleform').onsubmit = (e) => { e.preventDefault(); const p = [...$('r-p').querySelectorAll(':checked')].map((c) => c.value); if (!p.length) { $('r-e').hidden = false; $('r-p').querySelector('input').focus(); return; }
+    const v = { g: $('r-g').value, s: +$('r-s').value, p, on: $('r-c').checked }; ui.close('rule');
+    if (cur === REST) REST.p = p; else if (cur) Object.assign(cur, v); else { R.unshift(v); ui.toast('Rule added on top, so it is looked at first'); } draw(); };
+  /* places */
+  let pc = null; $('p-k').innerHTML = Object.entries(KIND).map(([k, v]) => `<option value="${k}">${v[0]}</option>`).join('');
+  const label = () => { $('p-tol').textContent = KIND[$('p-k').value][2]; $('p-to').placeholder = { mail: 'team@fernhill.example', chat: '#warehouse', web: 'https://', call: '', sms: '' }[$('p-k').value]; }; $('p-k').onchange = label;
+  function openPlace(p) { pc = p; $('place-t').textContent = p ? `Change ${p.name}` : 'New place'; $('p-k').value = p?.k ?? 'mail'; $('p-to').value = p?.to ?? ''; $('p-n').value = p?.name ?? ''; $('p-e').hidden = true; $('p-to').removeAttribute('aria-invalid'); label(); ui.open('place'); }
+  $('addplace').onclick = () => openPlace(null);
+  $('placeform').onsubmit = (e) => { e.preventDefault(); const k = $('p-k').value, to = $('p-to').value.trim(), bad = !to ? `Write the ${KIND[k][2].toLowerCase()}` : k === 'mail' && !/^\S+@\S+\.\S+$/.test(to) ? 'Write the whole address, such as team@fernhill.example' : k === 'web' && !/^https:\/\/\S+\.\S+/.test(to) ? 'Start with https://' : '';
+    $('p-e').hidden = !bad; $('p-e').querySelector('span').textContent = bad; $('p-to').toggleAttribute('aria-invalid', !!bad); if (bad) { $('p-to').setAttribute('aria-invalid', 'true'); return $('p-to').focus(); }
+    const v = { k, to, name: $('p-n').value.trim() || to }; let id = pc?.id; if (pc) { if (to !== pc.to) pc.broken = false; Object.assign(pc, v); } else { id = 'n' + Date.now(); P.push({ id, ...v, last: 'Never used' }); } ui.close('place'); draw(); test([id]); };
+  draw(); if (st === 'tested') { ['call', 'pay'].forEach((id, i) => Object.assign(place(id), { fresh: true, last: ['Test call picked up just now', 'Test posted just now'][i] })); draw(); }
+  if (st === 'new-rule') addEventListener('load', () => openRule(null));
+</script>
+</body>
+</html>

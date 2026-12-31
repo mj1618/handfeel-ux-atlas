@@ -3,7 +3,7 @@
 
 The small icon in the browser tab, with a dot or sign when something is new.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/icons-logos.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/icons-logos.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every website; signs for mail, chat, support, exports and builds
@@ -83,3 +83,4 @@ Tabs are hidden there, so signs do not help. Supply the 180 px icon for the home
 - [Logo: full and short version](https://mj1618.github.io/handfeel-ux-atlas/index/types/icons-logos/logo-long-and-short.md): Mark and name where there is room, the mark alone where there is not.
 - [Notification bell dropdown](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres/list-from-the-bell.md) in Notification centres: A list opens under the bell, new ones first. Press one to go there.
 - [Progress and long jobs](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md): Start something that takes minutes, carry on, and come back to a clear result.
+- Alternative to [App icon for the home screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/icons-logos/app-icon.md): One square picture that still works when the phone cuts it round, darkens it or makes it one colour.

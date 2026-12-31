@@ -3,7 +3,7 @@
 
 Choose your language in its own script and get one page with everything there is in it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/translations.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/translations.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Councils, health services, schools and shops where only some things are translated
@@ -79,3 +79,4 @@ The list fills the screen. A language opens as a page, with All languages on top
 - [Language versions of a page](https://mj1618.github.io/handfeel-ux-atlas/index/types/translations/language-versions.md): Languages stand under the title in their own words; each is a page checked by people.
 - [Page translation bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/translations/page-translation-bar.md): A bar on top offers to translate the page; one press shows the original again.
 - [Language and region pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/language-region-pickers.md): Let someone read in their language, with the right country, currency and time zone.
+- Alternative to [This page is not in your language](https://mj1618.github.io/handfeel-ux-atlas/index/types/translations/this-page-is-not-in-your-language.md): A notice says that no translation exists and offers a computer translation, the original or a near page.

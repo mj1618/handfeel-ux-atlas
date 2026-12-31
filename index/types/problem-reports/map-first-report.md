@@ -3,7 +3,7 @@
 
 Press the spot on a map and see what others reported there before you write.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/problem-reports.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/problem-reports.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Streets, parks and campuses, where the exact spot matters and many people see the same fault.

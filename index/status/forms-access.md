@@ -179,7 +179,7 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Guided answer (decision tree) `smart-answer` | flow | 32 | reviewed | `help-centres` | 2 of 4 | Lead through questions to one answer that fits |
 | Choose the look at the start `theme-choice-step` | component | 32 | reviewed | `profile-security` | 1 of 2 | Pick light, dark or colours during set-up |
 | Move to a new version `upgrade-wizard` | flow | 32 | mapped |  | 0 of 3 | Prepare, check and move to a new version or plan with little risk |
-| Tick each statement `acknowledgement-checklist` | component | 30 | mapped |  | 0 of 2 | Make sure that every point was seen before going on |
+| Tick each statement `acknowledgement-checklist` | component | 30 | built | `terms-consent` | 1 of 2 | Make sure that every point was seen before going on |
 | Claim a business page `claim-listing` | flow | 30 | mapped |  | 0 of 6 | Prove that a listed business or profile is yours, and take it over |
 | Sign in with a national identity `national-id-sign-in` | element | 30 | built | `sign-in` | 1 of 3 | Use the state's or bank's login for official services |
 | Override a calculated value `override-calculated-value` | element | 30 | built | `dependent-fields` | 0 of 2 | Unlock a worked-out amount and type your own; lock it again and the rule fills it in |
@@ -191,7 +191,7 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Add a fingerprint or face `fingerprint-enrolment` | flow | 28 | mapped |  | 0 of 3 | Scan a finger or face until the device knows it |
 | Support needs and language `other-support-needs` | flow | 28 | built | `field-helpers` | 1 of 3 | Ask what help, format or interpreter someone needs to take part |
 | Grown-up check `parental-gate` | component | 28 | built | `entry-gates` | 1 of 3 | A small task only adults manage before leaving a children's app |
-| Placement test `placement-test` | flow | 28 | mapped |  | 0 of 5 | Find the right level to start from, in a few minutes |
+| Placement test `placement-test` | flow | 28 | built | `quizzes` | 1 of 5 | Find the right level to start from, in a few minutes |
 | Private details warning `private-data-warning` | component | 28 | built | `prompt-checks` | 2 of 4 | Notice card or identity numbers typed into open text |
 | Reduced distraction mode `reduced-distraction` | component | 28 | reviewed | `app-shells` | 1 of 1 | Hides extras so people can focus |
 | Confirm that a value is missing `confirm-value-missing` | element | 27 | mapped |  | 0 of 1 | A required field may stay empty once someone says so and gives the reason |

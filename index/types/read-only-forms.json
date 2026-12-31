@@ -3,7 +3,7 @@
  "name": "Read-only and disabled forms",
  "section": "forms",
  "job": "Show a form to someone who may see it but not change it, and say why.",
- "summary": "Read-only fields, plain text, locked fields, unlock to edit, ask to edit and suggested changes.",
+ "summary": "Read-only fields, plain text, locked fields, unlock, lock after checking, ask to edit, suggestions.",
  "usefulness": 68,
  "aka": [
   "read-only form",
@@ -19,7 +19,16 @@
   "request edit access",
   "edit mode toggle",
   "field-level permissions",
-  "suggest an edit"
+  "suggest an edit",
+  "lock record",
+  "lock form",
+  "freeze record",
+  "data lock",
+  "unlock with reason",
+  "sign and lock",
+  "locked after review",
+  "close the period",
+  "record lock"
  ],
  "tags": [
   "permissions",
@@ -64,6 +73,11 @@
    "if": "People know the right value but must not change it themselves",
    "use": "suggest-a-change",
    "because": "The owner accepts a ready change and retypes nothing."
+  },
+  {
+   "if": "A record has been checked, and every later change must be explained",
+   "use": "lock-after-checking",
+   "because": "The lock carries a name and a day, and opening it again leaves a reason in the history."
   }
  ],
  "compare": {
@@ -123,6 +137,13 @@
     "None, then waiting",
     "Good",
     "High: suggestions and review"
+   ],
+   "lock-after-checking": [
+    "Whoever has the right to unlock",
+    "In the bar, with a name",
+    "One, then a reason",
+    "Good, boxes stay",
+    "High: rights and history"
    ]
   }
  },
@@ -144,7 +165,8 @@
   "Read-only and disabled fields that look the same. One means \"copy me\", the other means \"not now\".",
   "Checking permission only in the page. The server must refuse too, and what was typed must survive the refusal.",
   "Leaving empty fields blank in view mode. Write \"Not given\", so it does not look like a fault.",
-  "Hiding a value without saying so. \"Hidden from your role\" is honest, a missing row is not."
+  "Hiding a value without saying so. \"Hidden from your role\" is honest, a missing row is not.",
+  "A lock that asks for a reason and shows it nowhere. Put it in the bar while the record is open, and in the history for good."
  ],
  "usedIn": [
   "record-pages",
@@ -159,7 +181,9 @@
   "saving-changes",
   "sync-presence",
   "form-layouts",
-  "inline-messages"
+  "inline-messages",
+  "change-history",
+  "approvals"
  ],
  "sources": [
   {
@@ -208,6 +232,30 @@
    "publisher": "GOV.UK Design System",
    "howUsed": "Why disabled controls confuse people and should be rare",
    "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Reviewing and locking data",
+   "url": "https://help.viedoc.net/c/47e0ad/16b39f/en/",
+   "publisher": "Viedoc",
+   "howUsed": "Lock when no more changes are expected, one form, one visit or all, from a review list.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Lock and sign eCRF data",
+   "url": "https://intercom.help/datacapt/en/articles/11940301",
+   "publisher": "Datacapt",
+   "howUsed": "A lock for a form, a visit or everything; it fails while a question is open; a bar with the day, the time and the name.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Unlocking a signed encounter or letter",
+   "url": "https://intercom.help/inputhealth/en/articles/6191941-unlocking-a-signed-encounter",
+   "publisher": "InputHealth CHR",
+   "howUsed": "Unlocking needs the right, the record has to be signed again, and the page shows how often it was unlocked.",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -521,6 +569,10 @@
    "height": 640,
    "linkedFrom": [
     {
+     "ref": "read-only-forms/lock-after-checking",
+     "as": "alternative"
+    },
+    {
      "ref": "single-job-buttons/lock-button",
      "as": "alternative"
     }
@@ -733,6 +785,10 @@
    "height": 560,
    "linkedFrom": [
     {
+     "ref": "read-only-forms/lock-after-checking",
+     "as": "alternative"
+    },
+    {
      "ref": "single-job-buttons/edit-and-done-button",
      "as": "alternative"
     },
@@ -864,6 +920,140 @@
     531
    ],
    "previewPhone": "web/forms/read-only-forms/previews/ask-to-edit-phone.jpg"
+  },
+  {
+   "origin": "sourced",
+   "id": "lock-after-checking",
+   "name": "Lock after checking",
+   "usefulness": 50,
+   "idea": "Somebody checks the record and locks it. Unlocking needs the right and a reason that is kept.",
+   "bestFor": "Records others rely on once they are checked: visits, inspections, treatment notes, timesheets, closed months.",
+   "avoidWhen": "It is only a guard against slips. Then use unlock-to-edit, which asks nobody and keeps nothing.",
+   "tradeoffs": {
+    "gains": [
+     "A checked record stays as it was checked",
+     "Every later change has a name, a time, a reason and the old value",
+     "A whole visit is closed with one press"
+    ],
+    "costs": [
+     "A typing mistake takes four steps to correct",
+     "Needs somebody with the right to unlock when it is urgent",
+     "People lock too early and unlock often, until reasons mean nothing"
+    ]
+   },
+   "seenIn": [
+    "Viedoc",
+    "Datacapt",
+    "InputHealth CHR (signed encounters)"
+   ],
+   "spec": {
+    "anatomy": [
+     "Head: the customer, the visit, and Check and lock 2 records",
+     "The records of this visit, each with its state: To check, Question open, Locked, Open again",
+     "The chosen record: a bar with its state, then the fields, then the history",
+     "Bar when locked: Checked and locked, by whom and when, and Unlock",
+     "The question before unlocking: four reasons, one line on what will be corrected, what is kept, Cancel and Unlock"
+    ],
+    "flow": [
+     "Open a record and compare it with the visit",
+     "Check and lock: the fields become read-only, the bar shows your name and the time",
+     "Or lock everything that is ready at once",
+     "To correct something: Unlock, choose a reason, say what you will correct",
+     "The bar turns to Open for a correction and shows the reason",
+     "Correct it, then Save and lock again. The history lists the change with the old value"
+    ],
+    "behaviour": [
+     "Two rights: locking and unlocking belong to a role. Everybody else sees who can unlock, by name, and can ask them",
+     "A record with an open question cannot be locked. The bar says which question",
+     "Locking everything leaves out records with a question and says so",
+     "A reason and a few words are both needed. Without them it does not unlock",
+     "Unlocking opens one record. The others of the visit stay locked",
+     "Values, reason, name and time go to the history, which nobody can edit",
+     "Undo for 10 seconds after locking. Later it takes a reason",
+     "Records can be read, copied and printed while locked",
+     "The server refuses changes to a locked record as well"
+    ],
+    "states": [
+     "default: one record locked, two to check, one with a question",
+     "to-check",
+     "question-open",
+     "unlocking: the reason",
+     "corrected: open again, with its reason",
+     "visit-locked: all four",
+     "no-right: Ask Imogen to unlock"
+    ],
+    "keyboard": [
+     "Tab: records, then the bar, then the fields",
+     "In the question: arrow keys for the reason, Enter unlocks",
+     "After unlocking the focus is in the first field, after locking on the name of the record",
+     "Escape: closes the question, nothing is unlocked"
+    ],
+    "phone": "The records stand above the form as a list. Choosing one scrolls to it. The question comes as a sheet from the bottom.",
+    "a11y": [
+     "Locked fields use readonly, so they are still read and can be copied",
+     "Typing in a locked field says how to unlock it",
+     "The state of each record is a word beside the sign"
+    ],
+    "copy": [
+     "Checked and locked, not only Locked: it says that somebody looked",
+     "Why does it have to change?",
+     "Unlocked. A typing mistake: phone number"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Lock at the end of the visit, with a finger or a face as the signature"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "The person who checks signs with a pen, and the form closes"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "Files closed for a month: a lock on the folder"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "Only the request: Malik asks to unlock Customer details. Yes or no"
+    }
+   ],
+   "alternatives": [
+    "unlock-to-edit",
+    "some-fields-locked",
+    "saving-changes/ask-for-a-reason",
+    "single-job-buttons/lock-button",
+    "approvals/yes-no-or-ask"
+   ],
+   "states": [
+    "default",
+    "to-check",
+    "question-open",
+    "unlocking",
+    "corrected",
+    "visit-locked",
+    "no-right"
+   ],
+   "height": 680,
+   "width": "container",
+   "apps": [
+    "health",
+    "accounting",
+    "hr",
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/forms/read-only-forms/lock-after-checking.html",
+   "preview": "web/forms/read-only-forms/previews/lock-after-checking.jpg",
+   "previewSize": [
+    920,
+    520
+   ],
+   "previewPhone": "web/forms/read-only-forms/previews/lock-after-checking-phone.jpg"
   },
   {
    "origin": "sourced",

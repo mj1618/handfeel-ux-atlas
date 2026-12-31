@@ -3,7 +3,7 @@
 
 A list of sections at the left that shows each present value, the fields at the right.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Name, web address, language, home page and who can see a site, shop or customer portal

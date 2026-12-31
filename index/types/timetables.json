@@ -3,7 +3,7 @@
  "name": "Public timetables",
  "section": "marketing",
  "job": "Show the public when classes, films, services, prayers or buses are, this week and today.",
- "summary": "Week grid, today and tomorrow, filters, times by class, film showtimes, service, prayer and bus times.",
+ "summary": "Week grid, today, filters, by class, film showtimes, services, prayers, bus times and departures near you.",
  "usefulness": 41,
  "aka": [
   "class schedule",
@@ -20,7 +20,15 @@
   "movie showtimes",
   "film times",
   "session times",
-  "what's on"
+  "what's on",
+  "departure board",
+  "departures board",
+  "live departures",
+  "nearby departures",
+  "next bus",
+  "departure countdown",
+  "tram times",
+  "train times"
  ],
  "tags": [
   "schedule",
@@ -34,7 +42,11 @@
   "school",
   "cinema",
   "film",
-  "theatre"
+  "theatre",
+  "tram",
+  "train",
+  "live",
+  "nearby"
  ],
  "decide": [
   {
@@ -76,6 +88,11 @@
    "if": "People choose a film or show first and buy a seat for one of its times",
    "use": "times-under-each-film",
    "because": "Every time is a button to the seats, with language, format and last seats on it."
+  },
+  {
+   "if": "People stand somewhere and do not know the stop or the line",
+   "use": "next-departures-near-me",
+   "because": "It starts from their place and says when to leave."
   }
  ],
  "compare": {
@@ -142,6 +159,13 @@
     "Yes, holiday service",
     "Good, my stop by hour",
     "High"
+   ],
+   "next-departures-near-me": [
+    "What can I catch from here?",
+    "6 to 20 lines around you",
+    "Yes, live, with delays",
+    "Best: made for it",
+    "High: live data, positions"
    ]
   }
  },
@@ -162,7 +186,8 @@
   "Shrinking the week grid on a phone until nothing can be read.",
   "Colours for ten kinds of classes with a legend: nobody learns it.",
   "Times that say nothing about the last bus, or that a holiday runs another service.",
-  "A film time without its language or format. People find out at the door that it has subtitles."
+  "A film time without its language or format. People find out at the door that it has subtitles.",
+  "A countdown to a bus nobody can reach any more. Take the walk to the stop into account."
  ],
  "usedIn": [
   "local-business-pages",
@@ -176,7 +201,8 @@
   "maps",
   "table-filters",
   "footers",
-  "seat-maps"
+  "seat-maps",
+  "journey-planners"
  ],
  "sources": [
   {
@@ -240,6 +266,22 @@
    "url": "https://www.picturehouses.com/cinema/hackney-picturehouse",
    "publisher": "Picturehouse",
    "howUsed": "One cinema with its films and dates, and a way to choose cinema, film, date and time.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Transit",
+   "url": "https://transitapp.com/",
+   "publisher": "Transit",
+   "howUsed": "All nearby options as soon as the app opens, with live data. Basis for next-departures-near-me.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Live subway times",
+   "url": "https://citymapper.com/news/565/live-subway-times",
+   "publisher": "Citymapper",
+   "howUsed": "The Near tab shows the live departures of nearby stations.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -475,15 +517,15 @@
    ],
    "linkedFrom": [
     {
+     "ref": "school-and-club-websites/next-match-and-last-result",
+     "as": "alternative"
+    },
+    {
      "ref": "school-and-club-websites/this-week-at-school",
      "as": "alternative"
     },
     {
      "ref": "timetables/times-under-each-film",
-     "as": "alternative"
-    },
-    {
-     "ref": "timetables/daily-prayer-times",
      "as": "alternative"
     }
    ],
@@ -724,6 +766,131 @@
    "previewPhone": "web/marketing/timetables/previews/times-by-class-phone.jpg"
   },
   {
+   "id": "next-departures-near-me",
+   "name": "Next departures near me",
+   "usefulness": 37,
+   "idea": "The lines close to where you stand, with minutes to go, the walk to the stop and when to leave.",
+   "bestFor": "Transport sites and apps, and pages of a venue, campus or hotel that say how to get away",
+   "avoidWhen": "People plan a trip for another day, or need the whole timetable of one line",
+   "tradeoffs": {
+    "gains": [
+     "No stop, line or number to know",
+     "Says when to leave, not only when it goes",
+     "Only departures you can still reach"
+    ],
+    "costs": [
+     "Needs the position or a street",
+     "Live data for every line, or honest words when there is none"
+    ]
+   },
+   "seenIn": [
+    "Transit (all nearby options as soon as you open it)",
+    "Citymapper (live departures of nearby stations in its Near tab)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Where you are: field with the street, and Use my location",
+     "By line or By stop",
+     "Rows: line number in a dark box, direction, stop with minutes on foot; at the right the minutes to go in large type and Leave in 5 min below; a button for the other direction",
+     "A row opened: the next six times, where exactly the stop is, live or from the timetable, a departure that is too soon, and the whole timetable",
+     "Map beside the list: you, the stops with their minutes, rings for 5 and 10 minutes on foot",
+     "Under the list: lines that do not run any more today, with the first one tomorrow"
+    ],
+    "flow": [
+     "Open the page: the lines near you, the soonest first.",
+     "Press a row for its next times; its stop is filled on the map.",
+     "The arrows turn a line round.",
+     "By stop: the same departures under each stop, the nearest stop first, both directions."
+    ],
+    "behaviour": [
+     "By line shows each line once, from its nearest stop.",
+     "The large number is the first departure you can still walk to. One that leaves before you could be there is only named in the opened row.",
+     "Leave in is the minutes to go minus the walk. At 0 it says Leave now, below 2 it takes the warning colour.",
+     "Sorted by minutes to go. The list moves on every minute and keeps focus and opened row.",
+     "From 60 minutes on it shows the time of day instead of minutes.",
+     "Stops within 10 minutes on foot. If there are none, the nearest one is named with its walk.",
+     "Live times include the delay. Without live data one message says so and all times come from the timetable."
+    ],
+    "states": [
+     "Default: six lines near 40 Station Street",
+     "line-open: next six times and where the stop is",
+     "by-stop: under each stop",
+     "no-live-times: message, times from the timetable",
+     "last-ones-gone: what still runs, and the first one tomorrow",
+     "nothing-near: the nearest stop, 31 minutes on foot",
+     "no-location: write a street or a stop"
+    ],
+    "keyboard": [
+     "Tab: place, location, order, then each row and its other direction",
+     "Enter or Space on a row: open or close",
+     "Down and Enter in the field: choose a place"
+    ],
+    "phone": "Place and location button in one row, then the list, the map after it. The location button shows only its sign.",
+    "a11y": [
+     "Rows are buttons that say if they are open",
+     "The new direction is read out",
+     "The map has a text; everything on it is also in the list"
+    ],
+    "copy": [
+     "“Leave in 5 min”, “Leave now”",
+     "“to Riverside”, never only the line",
+     "“The one at 10:22 am is too soon to walk to.”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Opens with the list, updated while it is on; a notification when it is time to leave."
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "The next line you can reach and Leave in 5 min."
+    },
+    {
+     "formFactor": "lock screen or widget",
+     "ref": "",
+     "how": "Two lines you use most, with minutes."
+    },
+    {
+     "formFactor": "screen in a lobby",
+     "ref": "",
+     "how": "By stop, for one fixed place, without any press."
+    }
+   ],
+   "alternatives": [
+    "departure-timetable",
+    "journey-planners/route-list-with-time-bars",
+    "visit-pages/getting-here-page"
+   ],
+   "states": [
+    "default",
+    "line-open",
+    "by-stop",
+    "no-live-times",
+    "last-ones-gone",
+    "nothing-near",
+    "no-location"
+   ],
+   "height": 820,
+   "width": "full",
+   "apps": [
+    "any",
+    "logistics",
+    "booking"
+   ],
+   "linkedFrom": [],
+   "path": "web/marketing/timetables/next-departures-near-me.html",
+   "preview": "web/marketing/timetables/previews/next-departures-near-me.jpg",
+   "previewSize": [
+    1200,
+    820
+   ],
+   "previewPhone": "web/marketing/timetables/previews/next-departures-near-me-phone.jpg"
+  },
+  {
    "id": "service-times",
    "name": "Service times",
    "usefulness": 36,
@@ -817,7 +984,12 @@
     "content",
     "booking"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "school-and-club-websites/next-service-and-first-visit",
+     "as": "alternative"
+    }
+   ],
    "path": "web/marketing/timetables/service-times.html",
    "preview": "web/marketing/timetables/previews/service-times.jpg",
    "previewSize": [
@@ -1060,7 +1232,12 @@
     "content",
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "school-and-club-websites/next-service-and-first-visit",
+     "as": "alternative"
+    }
+   ],
    "path": "web/marketing/timetables/daily-prayer-times.html",
    "preview": "web/marketing/timetables/previews/daily-prayer-times.jpg",
    "previewSize": [
@@ -1175,7 +1352,12 @@
     "logistics",
     "booking"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "timetables/next-departures-near-me",
+     "as": "alternative"
+    }
+   ],
    "path": "web/marketing/timetables/departure-timetable.html",
    "preview": "web/marketing/timetables/previews/departure-timetable.jpg",
    "previewSize": [

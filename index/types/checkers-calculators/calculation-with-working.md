@@ -3,7 +3,7 @@
 
 The answer is a sum you can read; press a line to see its source or change it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md
 Rebuild it with the product's own components. 
 
 - Best for: Pay, tax, redundancy, fees and quotes: figures somebody has to check, explain or argue with.

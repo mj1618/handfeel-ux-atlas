@@ -264,7 +264,7 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Picture with a full text version `long-image-description` | component | 32 | built | `images` | 1 of 3 | Gives a complex picture in words nearby |
 | On-screen keyboard `onscreen-keyboard` | component | 32 | built | `on-screen-keyboards` | 5 of 7 | Type by touching drawn keys |
 | Opacity slider `opacity-control` | element | 32 | built | `design-value-fields` | 1 of 1 | Sets how see-through something is |
-| Two logos together `partner-lockup` | element | 32 | mapped |  | 0 of 2 | Shows two bodies that share one service |
+| Two logos together `partner-lockup` | element | 32 | built | `icons-logos` | 1 of 2 | Shows two bodies that share one service |
 | Vehicle plate or VIN field `plate-field` | component | 32 | built | `id-number-fields` | 1 of 4 | Type a plate or chassis number and see the vehicle |
 | Ruler picker `ruler-picker` | component | 32 | built | `height-weight-age-fields` | 2 of 3 | Slide a ruler under a mark to set an amount |
 | Button that acts by itself `timed-button` | component | 32 | built | `buttons` | 1 of 2 | Runs when its time is up unless stopped |
@@ -272,22 +272,22 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Amount with frequency `amount-with-frequency` | component | 30 | mapped |  | 0 of 1 | An amount and how often it is paid |
 | Avatar pair `avatar-pair` | component | 30 | mapped |  | 0 of 0 | Two things tied, such as app and owner |
 | Sweep over checkboxes `drag-select-checkboxes` | component | 30 | built | `checkboxes-switches` | 1 of 2 | Drag down a column to tick many at once |
-| Cases and units field `pack-quantity-field` | component | 30 | mapped |  | 0 of 2 | Order in packs and single pieces and see the total |
-| Hold to repeat `repeat-press-button` | element | 30 | mapped |  | 0 of 1 | Keeps acting while it is held |
-| Reasons as separate points `structured-reasons` | component | 30 | mapped |  | 0 of 1 | Split a long reason into points with evidence |
-| Split button that stays on `toggle-split-button` | component | 30 | mapped |  | 0 of 2 | Turn a feature on or off with its last setting; the arrow changes that setting |
+| Cases and units field `pack-quantity-field` | component | 30 | built | `number-fields` | 1 of 2 | Order in packs and single pieces and see the total |
+| Hold to repeat `repeat-press-button` | element | 30 | built | `buttons` | 1 of 1 | Keeps acting while it is held |
+| Reasons as separate points `structured-reasons` | component | 30 | built | `claims-and-incidents` | 1 of 1 | Split a long reason into points with evidence |
+| Split button that stays on `toggle-split-button` | component | 30 | built | `buttons` | 1 of 2 | Turn a feature on or off with its last setting; the arrow changes that setting |
 | Mixed direction text `bidi-text` | element | 28 | mapped |  | 0 of 2 | Keeps right-to-left and left-to-right names in order |
-| Emergency button `emergency-button` | element | 28 | mapped |  | 0 of 5 | Reaches help or stops everything, hard to press by accident |
-| Slider with fine control `fine-slider` | component | 28 | mapped |  | 0 of 2 | Drag further from the track to move more slowly |
+| Emergency button `emergency-button` | element | 28 | built | `buttons` | 1 of 5 | Reaches help or stops everything, hard to press by accident |
+| Slider with fine control `fine-slider` | component | 28 | built | `number-fields` | 1 of 2 | Drag further from the track to move more slowly |
 | Flip card `flip-card` | component | 28 | built | `loyalty-cards` | 1 of 5 | A card turns over to show its other side |
 | Initial each page `initials-field` | component | 28 | reviewed | `quotes` | 1 of 3 | Mark several places in a document as read |
 | IP address and network field `ip-address-field` | component | 28 | built | `field-helpers` | 1 of 2 | Type a network address and see the range it covers |
-| Formula text `math-text` | element | 28 | mapped |  | 0 of 3 | Shows an equation that can be read aloud |
+| Formula text `math-text` | element | 28 | built | `text-marks` | 1 of 3 | Shows an equation that can be read aloud |
 | Calendar in another system `non-gregorian-calendar` | component | 28 | built | `date-time-fields` | 1 of 3 | Pick dates in the Hijri, Persian, Hebrew or Buddhist calendar |
 | Name your price field `pay-what-you-want` | component | 28 | mapped |  | 0 of 1 | The buyer says what to pay |
 | Portion size picker `portion-field` | component | 28 | mapped |  | 0 of 3 | Say how much you ate |
 | Two at a time `this-or-that` | component | 28 | built | `prioritise-ideas` | 1 of 2 | Compare pairs until an order appears |
-| Watermark `watermark` | element | 28 | mapped |  | 0 of 2 | Repeats a name across content against leaks |
+| Watermark `watermark` | element | 28 | built | `file-viewers` | 1 of 2 | Repeats a name across content against leaks |
 | Point at the picture question `hotspot-question` | component | 27 | mapped |  | 0 of 6 | Answer by pressing a place on a picture |
 | Dose field `dose-field` | component | 26 | reviewed | `insulin-dose-calculator` | 0 of 2 | An amount, unit and how often, inside safe limits |
 | Hands-free questions `hands-free-form` | flow | 26 | built | `voice-input-fields` | 1 of 1 | Answer a form by voice, one question at a time |

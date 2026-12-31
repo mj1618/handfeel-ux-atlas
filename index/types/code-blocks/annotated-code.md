@@ -3,7 +3,7 @@
 
 Numbered notes stand right beside the lines they explain.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One whole example file that people should understand before they change it: tutorials, templates, settings files.
@@ -78,3 +78,4 @@ Each note stands above its lines, over the full width, and long lines wrap. "Cod
 - [Runnable code example](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks/runnable-code.md): Change the code on the page, press Run, and see the result beside it.
 - [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md): Say something about one thing, get an answer, and close the matter.
 - Alternative to [Preview beside the code](https://mj1618.github.io/handfeel-ux-atlas/index/types/component-previews/preview-beside-code.md) in Component previews: Component on the left, code on the right; press a part to find its line.
+- Alternative to [Terminal session that plays](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks/terminal-replay.md): Commands type themselves and answer, as real text. Pause, go step by step, copy any command.

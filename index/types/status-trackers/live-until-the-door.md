@@ -3,7 +3,7 @@
 
 Minutes left in large type, a moving van on a map, and how old its position is.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md
 Rebuild it with the product's own components. 
 
 - Best for: The last hour before somebody arrives: food, parcels, technicians, home visits, rides.

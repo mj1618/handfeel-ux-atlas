@@ -3,7 +3,7 @@
 
 A big picture of the hotel with a date box on it. Choose dates and every room shows its total.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-websites.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One hotel, inn or guesthouse with 5 to 200 rooms
@@ -82,4 +82,4 @@ The card covers the lower edge of a smaller picture, fields under each other. Ro
 - [Booking calendar on the home page](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/booking-first-page.md) in Small business website pages: The next free times are on the first screen. Press one, add name and mobile, done.
 - Alternative to [Holiday home website with full-screen pictures](https://mj1618.github.io/handfeel-ux-atlas/index/types/holiday-rental-websites/holiday-home-full-screen-pictures.md) in Holiday rental websites: Each room fills the screen, one after the other. Dates and price stay in a bar below.
 - Alternative to [Hotel group page with list and map](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-websites/choose-a-hotel-in-the-group.md): Every hotel of the company in a list beside a map, each with its price for your dates.
-- Alternative to [Wedding venue website with date check](https://mj1618.github.io/handfeel-ux-atlas/index/types/wedding-and-catering-websites/wedding-venue-website.md) in Wedding venue and catering websites: A big picture of the place, a date box on it, then spaces, packages with prices and visit times.
+- Alternative to [Guest house website with hosts first](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-websites/meet-your-hosts.md): You meet the hosts, then breakfast, then each room by its name, and send them a question.

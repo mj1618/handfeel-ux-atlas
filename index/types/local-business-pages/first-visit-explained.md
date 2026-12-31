@@ -3,7 +3,7 @@
 
 What happens in the first hour, who meets you, what to bring, and a free time to book.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Gyms, yoga and dance studios, climbing walls, clinics: places people are shy to walk into

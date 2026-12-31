@@ -3,7 +3,7 @@
  "name": "Offline, sync and live presence",
  "section": "feedback",
  "job": "Know that your work is safe and that nobody else is changing the same thing.",
- "summary": "Offline banner, offline by choice, queue, drafts, update prompts, collision warning, edit lock, live cursors.",
+ "summary": "Offline banner, queue, drafts, update prompts, collision warning, edit lock, second tab, live cursors.",
  "usefulness": 60,
  "aka": [
   "offline indicator",
@@ -45,7 +45,15 @@
   "take over a lock",
   "forgotten lock",
   "locked by another user",
-  "check out and check in"
+  "check out and check in",
+  "open in another tab",
+  "duplicate tab",
+  "already open in another tab",
+  "use here",
+  "session open elsewhere",
+  "multiple tabs",
+  "single active tab",
+  "playing on another device"
  ],
  "tags": [
   "offline",
@@ -56,7 +64,8 @@
   "conflict",
   "locking",
   "refresh",
-  "drafts"
+  "drafts",
+  "tabs"
  ],
  "decide": [
   {
@@ -108,6 +117,11 @@
    "if": "People know beforehand that they will be without a signal, or want to choose when their changes go out",
    "use": "go-offline-yourself",
    "because": "They take the work along and switch back themselves. Add it on top of the offline queue. Not tested yet."
+  },
+  {
+   "if": "One person can have the same thing open twice, and the two would write over each other",
+   "use": "open-in-another-tab",
+   "because": "It moves the work, unsaved words included, to where they are now. Not tested yet."
   }
  ],
  "compare": {
@@ -199,6 +213,14 @@
     "The offline queue, copying in advance",
     "Same, switch in its own row",
     "High"
+   ],
+   "open-in-another-tab": [
+    "Where was I working?",
+    "A question over the page",
+    "Yes, until you choose",
+    "A lock between tabs, shared draft",
+    "Same, buttons full width",
+    "Medium"
    ]
   }
  },
@@ -221,7 +243,8 @@
   "Turning everything grey when offline without saying what still works.",
   "Reading every small movement of others out to screen reader users.",
   "Keeping work on the device without saying that it is only there. A lost phone then loses a week of reports.",
-  "Turning a “Work offline” switch on or off by yourself. It then shows two things, what the person chose and what the network does, and nobody can read it."
+  "Turning a “Work offline” switch on or off by yourself. It then shows two things, what the person chose and what the network does, and nobody can read it.",
+  "Treating your own second tab as another person. \"Sam is editing this\" is confusing when you are Sam."
  ],
  "usedIn": [
   "help-desk-screen",
@@ -422,6 +445,14 @@
    "url": "https://tortoisesvn.net/docs/release/TortoiseSVN_en/tsvn-dug-locking.html",
    "publisher": "TortoiseSVN",
    "howUsed": "Breaking and stealing the lock of somebody who is on holiday, and the warning that it can cost work. Confirms the take over and the left-open state of edit-lock.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Web Locks API",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Locks_API",
+   "publisher": "MDN",
+   "howUsed": "One tab holds a named lock, others wait, and the lock can be taken over. It is released when the tab goes away.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -825,6 +856,10 @@
     },
     {
      "ref": "sync-presence/pointers-and-people",
+     "as": "alternative"
+    },
+    {
+     "ref": "sync-presence/open-in-another-tab",
      "as": "alternative"
     }
    ],
@@ -1378,7 +1413,12 @@
     "health",
     "crm"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "sync-presence/open-in-another-tab",
+     "as": "alternative"
+    }
+   ],
    "path": "web/feedback/sync-presence/edit-lock.html",
    "preview": "web/feedback/sync-presence/previews/edit-lock.jpg",
    "previewSize": [
@@ -1785,6 +1825,123 @@
     635
    ],
    "previewPhone": "web/feedback/sync-presence/previews/go-offline-yourself-phone.jpg"
+  },
+  {
+   "id": "open-in-another-tab",
+   "name": "Open in another tab",
+   "usefulness": 37,
+   "idea": "You have this open twice. Use it here, go to the other tab, or only read in this one.",
+   "bestFor": "Editors, long forms, tills and chat apps where one person easily opens the same thing twice",
+   "avoidWhen": "Both tabs can be kept the same at every key. Then let people write in either and say nothing.",
+   "tradeoffs": {
+    "gains": [
+     "Nobody writes over their own work",
+     "Unsaved words come along instead of being lost",
+     "Reading in a second tab stays possible"
+    ],
+    "costs": [
+     "A question before the page can be used",
+     "The tabs must know about each other, and about a phone"
+    ]
+   },
+   "seenIn": [
+    "WhatsApp Web"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "The page behind, readable but not usable",
+     "A box in the middle: \"You have this open in another tab\", then what is not saved there",
+     "Three buttons: Use it here (filled), Go to the other tab, Only read here",
+     "While reading: a line above the form, \"You are only reading here\", with Use it here",
+     "In the tab that was left: the same box, \"You went on in the other tab\""
+    ],
+    "flow": [
+     "Open the same task a second time: the box stands over it",
+     "Use it here: the form opens for writing, what was typed and not saved in the other tab is in it, and the cursor is in the notes",
+     "Go to the other tab: that tab comes to the front, and this one stays as it is",
+     "Only read here: the box goes, the fields are read-only, and changes made in the other tab show up at once",
+     "Close the other tab: this one becomes the one to write in, without a question"
+    ],
+    "behaviour": [
+     "Only one place at a time can write. The newest choice wins at once: it is the same person, so nobody is asked",
+     "What is typed is kept on the device at every key, so it can move",
+     "Never use a name: it is \"you\", not \"Sam is editing\"",
+     "A tab that crashed or was closed lets go by itself within a second",
+     "The question comes only for the same record. Two different tasks in two tabs are fine",
+     "A browser may not allow a page to bring another tab to the front. Then say: \"It is the tab called Order shelving\"",
+     "On another device there is no Go to the other tab, and the box names the device"
+    ],
+    "states": [
+     "Default: the question, with unsaved changes in the other tab",
+     "All saved: the same question, \"Everything there is saved.\"",
+     "Only reading: read-only fields and a line",
+     "Used here: this tab writes, the other waits",
+     "The tab you left: \"You went on in the other tab\"",
+     "On your phone: the other place is a phone"
+    ],
+    "keyboard": [
+     "Focus goes to the box when the tab comes to the front",
+     "Tab: Use it here, Go to the other tab, Only read here",
+     "Escape: only read here",
+     "Left and right on the tabs: change tab"
+    ],
+    "phone": "The box stands at the bottom with full-width buttons. On a phone the second place is mostly a computer.",
+    "a11y": [
+     "The box is an alert dialog with title and text, and the page behind cannot be reached",
+     "Changes from the other tab are announced once",
+     "Read-only fields can still be reached and copied"
+    ],
+    "copy": [
+     "\"You have this open in another tab\"",
+     "\"They come along if you go on here\", said before the choice",
+     "\"Use it here\", not \"Take over\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "A sheet: \"Open on your computer. Use it here?\""
+    },
+    {
+     "formFactor": "tv",
+     "ref": "",
+     "how": "For music and films: \"Playing in the kitchen. Play here instead?\""
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "The program brings its open window to the front instead of asking"
+    }
+   ],
+   "alternatives": [
+    "edit-lock",
+    "colleague-is-on-it",
+    "newer-version-waiting",
+    "saving-changes"
+   ],
+   "states": [
+    "default",
+    "all-saved",
+    "only-reading",
+    "used-here",
+    "the-tab-you-left",
+    "on-your-phone"
+   ],
+   "height": 660,
+   "width": "container",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/feedback/sync-presence/open-in-another-tab.html",
+   "preview": "web/feedback/sync-presence/previews/open-in-another-tab.jpg",
+   "previewSize": [
+    760,
+    512
+   ],
+   "previewPhone": "web/feedback/sync-presence/previews/open-in-another-tab-phone.jpg"
   }
  ],
  "created": "2026-12-28",

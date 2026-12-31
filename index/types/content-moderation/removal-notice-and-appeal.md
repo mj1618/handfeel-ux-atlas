@@ -3,7 +3,7 @@
 
 “Your post was removed”: which words, which rule, who decided, fix it or object.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every removal, by people or by a program.
@@ -80,5 +80,6 @@ The two ways stand below each other with wide buttons. The rest is the same.
 - [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md): Tell one person by email what happened to their thing, and let them act or stop worrying.
 - [Alerts and inline messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages.md): Tell someone what happened or what needs attention, inside the page.
 - [Moderation case page](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation/moderation-case-page.md): One reported post with its thread, all reports, the person’s past and the rule beside it.
+- Alternative to [Close a thread](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation/close-a-thread.md): The thread stays readable but takes no more replies: now, on a day, or after days of silence.
 - Alternative to [Dispute a review](https://mj1618.github.io/handfeel-ux-atlas/index/types/review-management/dispute-a-review.md) in Answering the reviews you receive: Choose the rule the review breaks, add proof, and follow the decision.
 - Alternative to [Not eligible: ask a person to look again](https://mj1618.github.io/handfeel-ux-atlas/index/types/closed-or-not-eligible-pages/ask-for-a-second-look.md) in Closed, full or not eligible: Every rule with the fact on record. Say which one is wrong, and a named person checks it.

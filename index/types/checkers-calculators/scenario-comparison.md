@@ -3,7 +3,7 @@
 
 Keep one case, change something in the other, and read the difference between them.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md
 Rebuild it with the product's own components. 
 
 - Best for: Two offers, two terms, rent or buy, now or later: choices with a price on both sides.

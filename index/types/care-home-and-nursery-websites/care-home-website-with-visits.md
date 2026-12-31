@@ -82,5 +82,5 @@ Heading and times fill the first screen, the picture follows. The dialog is a sh
 
 - [Which care fits: four questions](https://mj1618.github.io/handfeel-ux-atlas/index/types/care-home-and-nursery-websites/which-care-fits.md): Four plain questions, one at a time, end in one kind of care with a price and somebody to talk to.
 - [Care costs explained](https://mj1618.github.io/handfeel-ux-atlas/index/types/care-home-and-nursery-websites/care-costs-explained.md): Choose care and room and see the price for a week, what is not in it, and how long savings last.
-- [Clinic website with online booking](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinic-websites/clinic-website-with-online-booking.md) in Clinic websites: The next free times stand beside the heading; doctors, fees and the map follow below.
-- [Plan your visit pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages.md): Tell people when to come, what it costs, how to get there and whether they can get in.
+- [Clinic website with online booking](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinic-websites/clinic-website-with-online-booking.md) in Clinic, hospital, vet and pharmacy websites: The next free times stand beside the heading; doctors, fees and the map follow below.
+- [Plan your visit pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages.md): Tell people when to come, what to do, what it costs, how to get there and whether they can get in.

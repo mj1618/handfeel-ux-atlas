@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Known problems with a way around</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .wrap { width: 100%; max-width: 1104px; margin-inline: auto; padding-inline: var(--sp-8); }
+  .top { border-bottom: 1px solid var(--line); } .top .wrap { display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; } .brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: inherit; text-decoration: none; font-weight: var(--fw-strong); } .top__end { margin-left: auto; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--sp-6) var(--sp-8); padding-block: var(--sp-8) var(--sp-12); align-items: start; } main > header { grid-column: 1 / -1; } main :is(h1, h2, h3, p) { margin: 0; } h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.012em; } main p { text-wrap: pretty; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; margin: var(--sp-4) 0; } .bar .ui-control { flex: 1 1 220px; } .bar .ui-select { flex: 0 1 200px; }
+  .fold { border-bottom: 1px solid var(--line); } #list { border-top: 1px solid var(--line-press); } .fold > summary { display: flex; align-items: flex-start; gap: var(--sp-3); padding: 14px 4px; cursor: pointer; list-style: none; border-radius: var(--r-md); } .fold > summary::-webkit-details-marker { display: none; } .fold > summary:hover { background: var(--wash-1); } .fold > summary > .ui-icon { flex: none; margin-top: 2px; color: var(--text-muted); transition: rotate var(--dur-2) var(--ease-out); } .fold[open] > summary > .ui-icon { rotate: 180deg; }
+  .fold__m { flex: 1; min-width: 0; display: grid; gap: 2px; } .fold__m b { font-weight: var(--fw-strong); } .fold__m span { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .fix { flex: none; text-align: right; font-size: var(--fs-13); line-height: 20px; max-width: 190px; } .fix b { display: block; font-weight: var(--fw-medium); } .fix span { color: var(--text-muted); } .fix.is-done b { color: var(--good); }
+  .body { display: grid; gap: var(--sp-4); padding: 2px 36px var(--sp-5) 4px; } .until { padding: var(--sp-4); border-radius: var(--r-md); background: var(--surface-2); } .until h3 { font-size: var(--fs-14); line-height: 20px; } .until ol { margin: 6px 0 0; padding-left: 20px; } .until li + li { margin-top: 4px; } .until p { margin-top: 6px; } .do { display: flex; flex-wrap: wrap; gap: 8px; }
+  .side { display: grid; gap: var(--sp-3); } .cap { font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); } .feat { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: var(--sp-4); display: grid; gap: var(--sp-3); } .feat h2 { font-size: var(--fs-16); line-height: 24px; } .hint .ui-link { padding: 3px 0; } .hint { display: flex; gap: 8px; padding-top: var(--sp-3); border-top: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; } .hint .ui-icon { flex: none; margin-top: 2px; color: var(--text-muted); }
+  .none { padding: 32px 0; display: grid; gap: 12px; justify-items: center; text-align: center; }
+  @media (max-width: 860px) { main { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) { .wrap { padding-inline: var(--sp-4); } main { padding-block: var(--sp-5) var(--sp-10); } h1 { font-size: 22px; line-height: 28px; } .fold > summary { flex-wrap: wrap; gap: 2px var(--sp-3); } .fold__m { flex: 1 1 calc(100% - 40px); } .fold > summary > .ui-icon { order: 2; } .fix { order: 3; flex: 1 0 100%; max-width: none; text-align: left; } .fix b { display: inline; margin-right: 8px; } .body { padding-right: 4px; } .bar .ui-select { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="#top"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">H</span><span>Harrow status</span></a><nav class="top__end" aria-label="Status"><a class="ui-link" href="#now" style="display:inline-flex;align-items:center;min-height:44px">Is it down?</a></nav></div></header>
+<main class="wrap">
+  <header><h1>Known problems</h1><p class="ui-muted">Small faults we are working on, and what to do until they are mended. You use version 8.3.</p></header>
+  <section aria-label="List of problems">
+    <div class="ui-tabs" role="tablist" aria-label="Problems"><button class="ui-tab" role="tab" data-value="open" aria-controls="panel">Not mended yet <span class="ui-tab__n" id="n-open"></span></button><button class="ui-tab" role="tab" data-value="done" id="t-done" aria-controls="panel">Mended <span class="ui-tab__n" id="n-done"></span></button></div>
+    <div id="panel"><div class="bar"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="find" aria-label="Find a problem" placeholder="What does not work?"></div><span class="ui-select"><select id="area" aria-label="Part of Harrow"><option value="">All parts</option></select></span></div><div id="list"></div><div class="none" id="none" hidden></div></div>
+  </section>
+  <aside class="side" aria-label="Beside the feature"><p class="cap">The same entry, beside the feature</p><div class="feat"><h2>Labels</h2><p class="ui-muted">12 orders are ready to print.</p><button class="ui-btn" id="print"><i data-ui-icon="printer"></i>Print 12 labels</button><p class="hint" id="hint"><i data-ui-icon="info sm"></i><span>Known problem: the last label can be cut off in Safari. <button class="ui-link" id="way">See the way around</button></span></p></div></aside>
+</main>
+<script>
+// Harrow, the shop software of this whole type. Monday 28 December 2026, 2:46 pm in Sydney.
+const $ = (id) => document.getElementById(id), esc = ui.escape, st = ui.state;
+let D = [
+  { id: 'label', part: 'Orders and shipping labels', t: 'The last label is cut off when you print from Safari', who: 'Safari on a Mac, 10 labels or more at once', n: 214, since: '9 December', ver: '8.4', when: 'Tuesday 12 January', do: ['Open the labels with Download PDF.', 'Print the PDF from Preview.', 'Or print fewer than 10 at a time.'], why: 'No label is lost: the order still shows it, and you can print it again.' },
+  { id: 'stock', part: 'Point of sale', t: 'Stock shows 0 for a minute after a return', who: 'Shops with two or more tills', n: 96, since: '14 December', ver: '8.4', when: 'Tuesday 12 January', do: ['Wait one minute, then pull the list down to refresh it.'], why: 'The count itself is right. Only the till shows it late.' },
+  { id: 'rep', part: 'Reports', t: 'The sales report leaves out gift cards when you choose “Last month”', who: 'Everybody who sells gift cards', n: 57, since: '2 December', ver: '8.5', when: 'in February', do: ['Choose the dates yourself: 1 to 30 November.', 'The figures are then complete.'], why: 'Your tax report is not affected.' },
+  { id: 'mail', part: 'Email and text messages', t: 'Names with an apostrophe look wrong in order emails', who: 'Customers such as O’Brien, in emails only', n: 31, since: '27 November', ver: '8.4', when: 'Tuesday 12 January', do: ['Open Settings, Emails, and take the first name out of the greeting.'], why: 'Invoices and labels show the name correctly.' },
+  { id: 'dark', part: 'Shop admin', t: 'Calendar days are hard to read in dark colours', who: 'Dark colours on Windows', n: 12, since: '18 December', ver: '', when: '', do: null, why: 'There is no way around yet, except light colours. We are looking for the cause and write here by Friday 8 January.' }];
+const DONE = [
+  { id: 'login', part: 'Shop admin', t: 'You were signed out after 10 minutes', who: 'Everybody with sign-in codes switched on', in: '8.3', on: '15 December' },
+  { id: 'csv', part: 'Reports', t: 'Exports opened with strange letters in Excel', who: 'Names with accents', in: '8.3', on: '15 December' },
+  { id: 'photo', part: 'Online stores', t: 'Product photos came in the wrong order', who: 'Products with more than 8 photos', in: '8.2', on: '17 November' }];
+if (st === 'just-mended') { const l = D.shift(); DONE.unshift({ id: 'label', part: l.part, t: l.t, who: l.who, in: '8.4', on: 'today', next: true }); }
+let tab = 'open'; const mine = new Set(), told = new Set();
+$('area').insertAdjacentHTML('beforeend', [...new Set([...D, ...DONE].map((d) => d.part))].map((p) => `<option>${p}</option>`).join(''));
+const fix = (d) => d.in ? `<span class="fix is-done"><b>Mended in ${d.in}</b><span>${d.next ? 'Your update comes tonight' : 'You have this version'}</span></span>` : `<span class="fix"><b>${d.ver ? `Fix comes in ${d.ver}` : 'No date yet'}</b><span>${d.ver ? `${d.when[0].toUpperCase()}${d.when.slice(1)}` : 'Cause not found'}</span></span>`;
+const acts = (d) => `<button class="ui-btn ui-btn--sm ui-btn--toggle" aria-pressed="${mine.has(d.id)}" data-me="${d.id}">I have this too <span class="ui-num">${d.n + mine.has(d.id)}</span></button><button class="ui-btn ui-btn--sm ui-btn--toggle" aria-pressed="${told.has(d.id)}" data-tell="${d.id}">${ui.icon('bell', 'sm')}${told.has(d.id) ? 'We tell you when it is mended' : 'Tell me when it is mended'}</button><button class="ui-btn ui-btn--sm ui-btn--ghost" data-ui-copy="https://status.harrow.example/known/${d.id}">Copy link</button>`;
+const body = (d) => d.in ? `<div class="body"><p>${d.next ? 'You do not need the way around any more once you have version 8.4. It arrives tonight between 1 and 4 am.' : 'If you still see it, press Refresh once. If it stays, write to us: then it is a different fault.'}</p></div>`
+  : `<div class="body"><div class="until"><h3>${d.do ? 'Until then' : 'No way around yet'}</h3>${d.do ? d.do.length > 1 ? `<ol>${d.do.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>` : `<p>${esc(d.do[0])}</p>` : ''}<p class="${d.do ? 'ui-muted' : ''}">${esc(d.why)}</p></div><p class="ui-small ui-muted">Known since ${d.since}. ${d.part}.</p><div class="do">${acts(d)}</div></div>`;
+function draw(open) {
+  const q = $('find').value.trim(), a = $('area').value, all = tab === 'open' ? D : DONE, L = all.filter((d) => (!a || d.part === a) && (!q || ui.matches([d.t, d.who, d.part, ...(d.do ?? [])].join(' '), q)));
+  const was = open ?? [...document.querySelectorAll('.fold[open]')].map((f) => f.dataset.id);
+  $('list').innerHTML = L.map((d) => `<details class="fold" data-id="${d.id}" ${was.includes(d.id) ? 'open' : ''}><summary><span class="fold__m"><b>${ui.mark(d.t, q)}</b><span>${ui.mark(d.who, q)}</span></span>${fix(d)}${ui.icon('chevron-down')}</summary>${body(d)}</details>`).join(''); $('list').hidden = !L.length; $('none').hidden = !!L.length;
+  $('n-open').textContent = D.length; $('n-done').textContent = DONE.length;
+  if (!L.length) { const o = tab === 'open' ? DONE : D, k = q ? o.filter((d) => ui.matches(d.t + ' ' + d.who, q)).length : 0; $('none').innerHTML = `<p><b class="ui-strong">${q ? `Nothing known about “${esc(q)}”` : `Nothing known in ${esc(a)}`}</b></p><p class="ui-muted">${k ? `${k} in the other list.` : 'It may be new. Tell us, and we look at it today.'}</p><div class="do"><button class="ui-btn" data-clear>Clear search</button><button class="ui-btn" data-report>Report a problem</button></div>`; }
+}
+$('find').oninput = () => draw(); $('area').onchange = () => draw();
+document.querySelector('.ui-tabs').addEventListener('ui:change', (e) => { tab = e.detail.value; draw(); });
+$('list').onclick = (e) => { const m = e.target.closest('[data-me]'), t = e.target.closest('[data-tell]'), b = m ?? t; if (!b) return; const id = b.dataset.me ?? b.dataset.tell, set = m ? mine : told, d = D.find((x) => x.id === id); set.has(id) ? set.delete(id) : set.add(id); if (m && mine.has(id) && !told.has(id)) { told.add(id); ui.toast('Counted. We tell you when it is mended.'); } else if (t) ui.toast(told.has(id) ? 'You get one email, when it is mended' : 'You get no email about this'); b.closest('.do').innerHTML = acts(d); document.querySelector(`[data-${m ? 'me' : 'tell'}="${id}"]`).focus(); };
+$('none').onclick = (e) => { if (e.target.closest('[data-clear]')) { $('find').value = ''; $('find').dispatchEvent(new Event('input')); $('area').value = ''; draw(); $('find').focus(); } if (e.target.closest('[data-report]')) ui.toast('The report form opens, with your words in it'); };
+const show = (id) => { $('find').value = $('area').value = ''; document.querySelector('.ui-tab').click(); draw([id]); const f = document.querySelector(`.fold[data-id="${id}"]`); f.scrollIntoView({ block: 'center' }); f.querySelector('summary').focus(); };
+$('way').onclick = () => show('label'); $('print').onclick = () => ui.toast('12 labels sent to the printer');
+if (st === 'just-mended') $('hint').hidden = true;
+draw(st === 'default' ? ['label'] : st === 'no-way-around' ? ['dark'] : st === 'just-mended' ? ['label'] : []);
+if (st === 'mended' || st === 'just-mended') addEventListener('load', () => queueMicrotask(() => { $('t-done').click(); if (st === 'just-mended') draw(['label']); })); if (st === 'not-found') { $('find').value = 'refund'; draw(); }
+</script>
+</body>
+</html>

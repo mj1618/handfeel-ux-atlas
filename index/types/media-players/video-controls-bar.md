@@ -3,7 +3,7 @@
 
 One row over the bottom of the video: play, time line, sound, captions, full screen.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any video in a product: help, lessons, product films, recordings
@@ -91,3 +91,4 @@ Same row with play, time, time line, captions, speed and full screen, 44 px each
 - [Watch page with up next list](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages/player-with-up-next-list.md) in Video and audio pages: The player and its facts on the left, a list of what to watch next on the right.
 - Alternative to [Controls over a picture or video](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/controls-over-the-picture.md): A few round buttons float on the picture itself and fade when nobody uses them.
 - Alternative to [Video quality menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-saver/video-quality-menu.md) in Data saver: A menu in the player: Auto and why, sharper, saving data, or one fixed size, with data per hour.
+- Alternative to [Live camera picture](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/live-camera-picture.md): A live view with its age on it. On a weak line a new still comes every 10 seconds instead.

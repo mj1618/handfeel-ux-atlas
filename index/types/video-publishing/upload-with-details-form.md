@@ -3,7 +3,7 @@
 
 Fill in title, picture and audience beside the video while the file loads.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Video platforms, course sites, help centres and shops that add videos often.
@@ -84,4 +84,5 @@ The video shrinks to a small picture beside the upload line; press it to watch l
 - [Publish a video in steps](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing/publish-in-steps.md): Title, picture, audience, check: one question per screen while the upload runs below.
 - [Upload many files with details](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/details-for-each-file.md) in File uploads: One row per file with its name, type and date. Set a value once for all, and see what is missing.
 - [Background upload queue](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/background-upload-queue.md) in File uploads: Uploads run in a small corner panel while you keep working on other pages.
+- Alternative to [Choose the cover picture of a video](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing/choose-the-cover-picture.md): Take a suggested frame, slide to any moment of the video, or upload a picture of your own.
 - Alternative to [Copyright check before publishing](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing/copyright-check.md): Shows which seconds belong to somebody else, and lets you swap, remove or cut them.

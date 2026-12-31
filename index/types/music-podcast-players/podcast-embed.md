@@ -77,4 +77,4 @@ Cover of 72 px beside the name, play and time line over the full width below, th
 
 - [Audio player](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/audio-player.md) in Audio and video players: Play button, time line and time. In a page, on one line in a list, or as a voice message.
 - [Podcast player with chapters](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-podcast-players/podcast-player.md): For talk: chapters to jump to, 15 seconds back, 30 on, speed, a sleep timer and what comes next.
-- [Embedded content and consent](https://mj1618.github.io/handfeel-ux-atlas/index/types/embeds.md): Show a video, map, post or picture from another company, and load it only when the reader agrees.
+- [Embedded content and consent](https://mj1618.github.io/handfeel-ux-atlas/index/types/embeds.md): Show a video, map, post or whole tool from another company inside your own page.

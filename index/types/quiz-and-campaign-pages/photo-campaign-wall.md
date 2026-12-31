@@ -3,7 +3,7 @@
 
 A wall of pictures from customers. The first place is empty and says "Your cup here".
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-and-campaign-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-and-campaign-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products people use at home, on trips or at events and like to show.
@@ -80,3 +80,4 @@ Two pictures per row. The add box fills the screen, and the camera opens straigh
 
 - [Campaign game with prize and leaderboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-and-campaign-pages/game-with-prize.md): Find six pairs in 60 seconds. Finishing puts you in the draw, and your time on the list.
 - [Testimonials and social proof](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections.md): Let visitors check that others like them were happy, before they sign up or buy.
+- Alternative to [Giveaway page with extra chances](https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-and-campaign-pages/extra-chances-to-win.md): One email puts you in the draw. Small tasks after it each add a chance, and you see the count.

@@ -3,7 +3,7 @@
 
 Take a photo. What it shows and where it is are filled in for you to check.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/problem-reports.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/problem-reports.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People standing in front of the problem with a phone, and types a camera can tell apart.

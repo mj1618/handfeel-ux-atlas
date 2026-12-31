@@ -3,8 +3,8 @@
 
 Save what someone changed, and show that it is saved.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: saving-changes/starts-on-a-day, saving-changes/ask-for-a-reason, saving-changes/deleted-while-you-edited, saving-changes/update-the-template-too.
-11 options, most useful first. Usefulness 85 of 100, which is how likely a normal product needs this. Also called: save button, save and cancel, autosave, auto save, unsaved changes bar, contextual save bar, save bar, sticky save footer, dirty state, draft and publish, scheduled publishing, inline section edit, edit conflict, merge conflict, optimistic locking, leave without saving warning, saved indicator, this event, this and following, all events, apply to existing, edit recurring series, effective date, future-dated change, scheduled price change, change scope, deleted by another user, record was deleted, edit and delete conflict, keep or drop, restore with my changes, record no longer exists, reason for change, change reason, audit reason, justification, edit comment, effective-dated change, scheduled field change, change takes effect later, pending changes, update template, apply changes to template, save changes back to the template, keep original.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: saving-changes/starts-on-a-day, saving-changes/rescued-after-a-crash, saving-changes/ask-for-a-reason, saving-changes/deleted-while-you-edited, saving-changes/update-the-template-too.
+12 options, most useful first. Usefulness 85 of 100, which is how likely a normal product needs this. Also called: save button, save and cancel, autosave, auto save, unsaved changes bar, contextual save bar, save bar, sticky save footer, dirty state, draft and publish, scheduled publishing, inline section edit, edit conflict, merge conflict, optimistic locking, leave without saving warning, saved indicator, this event, this and following, all events, apply to existing, edit recurring series, effective date, future-dated change, scheduled price change, change scope, deleted by another user, record was deleted, edit and delete conflict, keep or drop, restore with my changes, record no longer exists, reason for change, change reason, audit reason, justification, edit comment, effective-dated change, scheduled field change, change takes effect later, pending changes, update template, apply changes to template, save changes back to the template, keep original, crash recovery, document recovery, auto-recover, autorecover, data recovery, recover unsaved changes, restore unsaved work, recovered files.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -20,6 +20,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If prices, pay, rents or rates change on a known day, and more changes are already planned: **Change that starts on a day** (`starts-on-a-day`). The value of today and those to come stand on one line, and each can be moved or withdrawn.
 - If somebody will ask later why a price, a stock count or a date was changed. Add this to any of the others: **Ask for a reason** (`ask-for-a-reason`). The reason is known now and forgotten next week. It asks only for the fields that matter.
 - If people start from a template and adjust it on the way: orders, checklists, workouts, projects: **Update the template too?** (`update-the-template-too`). The question comes once, when the work is done, and shows each difference. Nobody has to edit the template apart.
+- If people work in files, and the program or the computer can stop in the middle. Add this to any of the others: **Recovered work after a crash** (`rescued-after-a-crash`). Autosave protects one open page. After a crash people need a list of what there is, with times.
 
 ## Compare
 
@@ -33,6 +34,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Ask what the change applies to | As far as you choose | 1, or 2 when it asks | Saved, and how many changed | Asks if something changed | One Undo for all of it | Medium to high |
 | Edit conflict: compare and choose | On Save, after choosing | 1, plus 1 per clash | Says what came from whom | Stops: settle or discard first | Undo brings both back | Medium |
 | Change that starts on a day | At midnight on the chosen day | 1 | A new point on the line | Asks nothing: the form is short | Withdraw or move until the day | Medium to high: dated values |
+| Recovered work after a crash | When you save the rescued one | 1 for each file | Not saved yet, then the time | The list waits 14 days | The saved version stays untouched | High: copies in the background |
 | Ask for a reason | On Save, after a reason | 1, plus 2 for the reason | Saved, and in the history | Asks if something changed | Undo, which is recorded too | Low to medium |
 | Deleted while you edited it | When you bring it back | 1, plus 1 to choose | Says it is back, or not | Your changes stay beside the form | Undo leads back to the question | Medium: needs a trash |
 | Update the template too? | For the next run | 0 to keep, 1 to update | A line names the changes | The run is safe already | One Undo for the template | Medium: compare run and template |
@@ -79,17 +81,22 @@ A colleague saved first: see both versions side by side and choose which to keep
 Today’s value and the planned ones stand on a line of dates. Move or withdraw any of them. Best for: Prices, pay, rents, tax rates, opening hours and roles that change on a known day, often more than once. Avoid when: A date is a rare exception. Then a date as one answer after Save is enough: ask-what-it-applies-to. If a whole page goes live on a day, take draft-and-publish.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/starts-on-a-day.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/saving-changes/previews/starts-on-a-day.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/saving-changes/previews/starts-on-a-day-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/saving-changes/starts-on-a-day.html)
 
-### 9. Ask for a reason (`ask-for-a-reason`)
+### 9. Recovered work after a crash (`rescued-after-a-crash`)
+
+At the next start a list shows what was rescued: open it, compare it or throw it away. Best for: Editors where people have several files open: documents, designs, sound, spreadsheets, code. Avoid when: There is only one record and it saves itself. Then one line beside the title is enough: saves-itself.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/rescued-after-a-crash.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/saving-changes/previews/rescued-after-a-crash.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/saving-changes/previews/rescued-after-a-crash-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/saving-changes/rescued-after-a-crash.html)
+
+### 10. Ask for a reason (`ask-for-a-reason`)
 
 Save asks why when a field matters: a short list and a note. The history keeps the answer. Best for: Prices, stock counts, pay, hours, dates and results that somebody checks later: accounting, warehouses, health, labs, payroll. Avoid when: Nobody ever reads the reasons, or the field changes many times a day. Then a history without a question is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/ask-for-a-reason.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/saving-changes/previews/ask-for-a-reason.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/saving-changes/previews/ask-for-a-reason-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/saving-changes/ask-for-a-reason.html)
 
-### 10. Deleted while you edited it (`deleted-while-you-edited`)
+### 11. Deleted while you edited it (`deleted-while-you-edited`)
 
 A colleague deleted what you are editing: bring it back with your changes, or leave it deleted. Best for: Shared records that people can delete: products, customers, tasks, pages. Also after working offline. Avoid when: Deleted things cannot come back, for example by law. Then only offer to copy the changes or start a new record.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/deleted-while-you-edited.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/saving-changes/previews/deleted-while-you-edited.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/saving-changes/previews/deleted-while-you-edited-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/saving-changes/deleted-while-you-edited.html)
 
-### 11. Update the template too? (`update-the-template-too`)
+### 12. Update the template too? (`update-the-template-too`)
 
 When a run is finished it lists what differed from the template, and you tick what to keep. Best for: Work that starts from a template and is adjusted each time: stock orders, checklists, workouts, projects, meeting agendas, invoices. Avoid when: The template is a rule others must follow, such as a safety checklist. Then changes go through its owner. Not for a repeating date either: ask-what-it-applies-to.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/update-the-template-too.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/saving-changes/previews/update-the-template-too.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/saving-changes/previews/update-the-template-too-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/saving-changes/update-the-template-too.html)
@@ -115,6 +122,7 @@ When a run is finished it lists what differed from the template, and you tick wh
 - Asking for a reason at every save. People then press the first line without reading. Ask only for the fields somebody will question later.
 - Asking about the template before the work itself is safe, or at each small change on the way. Finish the run first, then ask once.
 - A planned change that can be seen only on its day. Show it beside the value of today, with who planned it.
+- Rescued work that opens by itself over the saved file. Show both times and let people choose.
 
 ## Test results
 

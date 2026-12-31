@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>Edit bar on the live site</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* The customer's page. Always light, whatever the theme of the editor, and it adapts to its own width, not the window's. */
+  .site.ui-paper { container-type: inline-size; max-width: none; margin: 0; padding: 0; border-radius: 0; box-shadow: none; font-size: 15px; line-height: 1.55; --earth: color-mix(in oklab, var(--c2) 42%, var(--c4)); --sand: color-mix(in oklab, var(--earth) 12%, var(--surface)); --wall: color-mix(in oklab, var(--earth) 20%, var(--surface)); --floor: color-mix(in oklab, var(--earth) 36%, var(--surface)); --sofa: color-mix(in oklab, var(--c1) 62%, var(--surface)); --sofa-2: color-mix(in oklab, var(--c1) 78%, var(--text)); --wood: color-mix(in oklab, var(--c2) 58%, var(--text) 12%); --glow: color-mix(in oklab, var(--c4) 42%, var(--surface)); --leaf: color-mix(in oklab, var(--c6) 66%, var(--surface)); --ink: color-mix(in oklab, var(--text) 82%, var(--surface)); }
+  .site p, .site h2, .site h3, .site ul { margin: 0; padding: 0; } .site h2, .site h3, .s-brand { font-family: ui-serif, Georgia, "Times New Roman", serif; font-weight: 600; letter-spacing: -.012em; text-wrap: balance; overflow-wrap: anywhere; }
+  .site h2 { font-size: 24px; line-height: 1.2; } .site p { text-wrap: pretty; overflow-wrap: anywhere; } .site svg.pic { display: block; width: 100%; height: 100%; }
+  .s-head { display: flex; align-items: center; gap: 6px 20px; padding: 14px 24px; border-bottom: 1px solid var(--line); font-size: 13px; } .s-brand { font-size: 19px; line-height: 24px; } .s-nav { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-left: auto; }
+  .s-banner { display: grid; grid-template-columns: 1fr; } .s-banner .s-copy { display: grid; align-content: center; justify-items: start; gap: 14px; padding: 28px 24px; } .s-banner .s-pic { min-height: 220px; height: 100%; } .s-banner h2 { font-size: 30px; line-height: 1.12; } .s-banner p { font-size: 16px; }
+  .s-btn { display: inline-block; padding: 10px 20px; border-radius: 3px; background: var(--text); color: var(--surface); font-weight: 600; font-size: 14px; line-height: 20px; }
+  .s-part { display: grid; gap: 16px; padding: 28px 24px; } .s-goods { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 14px; list-style: none; } .s-goods .s-pic { aspect-ratio: 1; margin-bottom: 8px; } .s-goods b { display: block; font-weight: 600; font-size: 14px; line-height: 20px; } .s-goods span { font-size: 14px; font-variant-numeric: tabular-nums; } .s-goods s { color: var(--text-muted); margin-left: 6px; }
+  .s-split { display: grid; gap: 18px; padding: 28px 24px; } .s-split .s-pic { aspect-ratio: 4 / 3; } .s-split .s-copy { display: grid; align-content: center; justify-items: start; gap: 10px; }
+  .s-faq > div { border-top: 1px solid var(--line); padding: 12px 0; } .s-faq h3 { font-family: inherit; font-size: 15px; line-height: 22px; letter-spacing: 0; } .s-faq div p { color: var(--text-muted); font-size: 14px; }
+  .s-sign { display: grid; justify-items: start; gap: 12px; padding: 28px 24px; } .s-mail { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; max-width: 420px; } .s-mail > span:first-child { flex: 1 1 160px; padding: 9px 12px; border: 1px solid var(--line-field); border-radius: 3px; background: var(--surface); color: var(--text-muted); font-size: 14px; line-height: 20px; }
+  .s-foot { display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 18px 24px; border-top: 1px solid var(--line); color: var(--text-muted); font-size: 13px; } .s-foot > :first-child { margin-right: auto; } .is-sand { background: var(--sand); } .is-dark { background: var(--text); color: var(--surface); } .is-dark .s-btn { background: var(--surface); color: var(--text); } .is-dark .s-faq p, .is-dark s { color: inherit; }
+  @container (min-width: 540px) { .s-head, .s-foot { padding-inline: 32px; } .s-banner { grid-template-columns: 1fr 1fr; } .s-banner .s-copy { padding: 40px 32px; } .s-banner .s-pic { min-height: 300px; } .s-banner.is-left .s-pic { order: -1; } .s-part, .s-sign { padding: 36px 32px; } .s-goods { grid-template-columns: repeat(4, 1fr); } .s-split { grid-template-columns: 1fr 1fr; gap: 32px; padding: 36px 32px; } .s-split.is-left .s-pic { order: -1; } }
+  @container (min-width: 800px) { .site h2 { font-size: 28px; } .s-head, .s-foot { padding-inline: 48px; } .s-banner h2 { font-size: 42px; } .s-banner p { font-size: 17px; } .s-banner .s-copy { padding: 56px 48px; gap: 18px; } .s-banner .s-pic { min-height: 380px; } .s-part, .s-sign, .s-split { padding: 48px; } .s-split { gap: 48px; } }
+  body { background: var(--surface); }
+  .ed { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100dvh; }
+  .bar { display: flex; align-items: center; gap: 4px; min-height: 56px; padding: 6px 16px 6px 8px; border-bottom: 1px solid var(--line); box-sizing: border-box; } .bar h1 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .bar .ui-two { flex: 1; min-width: 0; } #publish { margin-left: 8px; }
+  .work { display: grid; grid-template-columns: 304px minmax(0, 1fr) 304px; min-height: 0; } .side { min-width: 0; min-height: 0; overflow: auto; background: var(--surface); } .side--l { border-right: 1px solid var(--line); } .side--r { border-left: 1px solid var(--line); }
+  .side h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); overflow-wrap: anywhere; outline: 0; } .side__head { display: flex; align-items: center; gap: 8px; min-height: 32px; padding: 12px 16px 4px; } .side__head h2 { flex: 1; min-width: 0; } .side__p { margin: 0; padding: 0 16px 8px; } .form { display: grid; gap: 18px; padding: 8px 16px 32px; } .form > * { min-width: 0; margin: 0; } .form .ui-segment { display: flex; } .form .ui-segment button { flex: 1; }
+  .stage { min-width: 0; overflow: auto; background: var(--bg); padding: 0 20px 24px; } .page.site.ui-paper { margin: 0 auto; max-width: 1080px; box-shadow: 0 0 0 1px var(--line); }
+  .sec { position: relative; } .sec::after { content: ''; position: absolute; inset: 0; pointer-events: none; } .sec.is-on::after { box-shadow: inset 0 0 0 2px var(--accent); } .sec__tag { position: absolute; z-index: 2; top: 0; left: 0; display: flex; align-items: center; gap: 4px; padding: 2px 8px; background: var(--primary); color: var(--on-primary); font-family: var(--font-ui); font-size: 12px; line-height: 18px; font-weight: var(--fw-medium); }
+  .rows { list-style: none; margin: 0; padding: 0 8px; } .row { position: relative; display: flex; align-items: center; gap: 2px; min-height: 48px; border-radius: var(--r-md); } .row:hover { background: var(--wash-1); } .row.is-on { background: var(--wash-accent); } .row__go { flex: 1; min-width: 0; align-self: stretch; display: flex; align-items: center; gap: 10px; padding: 6px 8px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .row__go .ui-two { flex: 1; } .row .ui-btn { flex: none; }
+  .tabs { display: none; }
+  @media (max-width: 1099px) and (min-width: 861px) { .work { grid-template-columns: 272px minmax(0, 1fr) 272px; } .stage { padding-inline: 12px; } }
+  @media (max-width: 860px) { .ed { grid-template-rows: auto auto minmax(0, 1fr); } .bar { padding-right: 12px; } .bar .slim { display: none; } .tabs { display: block; padding: 8px 16px; border-bottom: 1px solid var(--line); } .tabs .ui-segment { display: flex; } .tabs button { flex: 1; height: 40px; } .work { display: block; overflow: auto; } .side { border: 0; overflow: visible; } .stage { padding: 0 0 24px; overflow: visible; } .row { min-height: 56px; } [data-pane="page"] .side, [data-pane="set"] .stage { display: none; } .side--r { border-top: 1px solid var(--line); } }
+  body { background: var(--surface); } [hidden] { display: none !important; }
+  .eb { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 2px; min-height: 44px; padding: 0 12px; background: var(--strong); color: var(--on-strong); font: 400 14px/20px var(--font-ui); box-sizing: border-box; }
+  .eb-b { display: inline-flex; align-items: center; gap: 8px; min-width: 0; min-height: 44px; padding: 0 12px; border: 0; background: none; color: inherit; font: 500 14px/20px var(--font-ui); text-align: left; cursor: pointer; } @media (hover: hover) { .eb-b:hover { background: color-mix(in oklab, var(--on-strong) 16%, transparent); } } .eb-b[aria-expanded="true"] { background: color-mix(in oklab, var(--on-strong) 22%, transparent); } .eb-b:focus-visible { outline: 2px solid var(--on-strong); outline-offset: -4px; } .eb-b svg { flex: none; } .eb-b.is-main { font-weight: 600; } .eb-b b { font-weight: 600; }
+  .eb .gap { flex: 1; } .eb-t { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 4px 12px; } .eb-no { flex-wrap: wrap; } .eb-no button { min-height: 32px; padding: 0 4px; border: 0; background: none; color: inherit; font: 600 14px/20px var(--font-ui); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; } .eb-no button:focus-visible { outline: 2px solid var(--on-strong); } .who { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--on-strong); color: var(--strong); font-size: 12px; font-weight: 600; }
+  .corner { position: fixed; z-index: 20; right: 20px; bottom: 20px; display: grid; place-items: center; width: 52px; height: 52px; border: 0; border-radius: 50%; background: var(--strong); color: var(--on-strong); box-shadow: var(--shadow); cursor: pointer; } .corner:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .asv { position: fixed; z-index: 20; left: 16px; right: 16px; bottom: 20px; width: max-content; max-width: calc(100% - 32px); margin: 0 auto; display: flex; align-items: center; gap: 12px; padding: 4px 4px 4px 18px; border-radius: 99px; background: var(--strong); color: var(--on-strong); box-shadow: var(--shadow); font: 400 14px/20px var(--font-ui); box-sizing: border-box; } .asv .eb-b { border-radius: 99px; background: color-mix(in oklab, var(--on-strong) 18%, transparent); white-space: nowrap; }
+  #site .s-nav button, #site .s-brand { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; } #site .s-brand { font: 600 19px/24px ui-serif, Georgia, serif; } #site .s-nav button { min-height: 28px; border-bottom: 2px solid transparent; } #site .s-nav button[aria-current] { border-color: currentColor; } #site button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .fig { width: 340px; max-width: calc(100vw - 24px); box-sizing: border-box; display: grid; gap: 12px; } .fig h2 { margin: 0; font-size: 14px; line-height: 20px; } .fig .top b { font-size: 28px; line-height: 34px; font-variant-numeric: tabular-nums; } .fig .top span { display: block; } .fig figure { margin: 0; }
+  #editor .work { grid-template-columns: 340px minmax(0, 1fr); } #editor .side--l { padding-top: 12px; } #editor .stage { padding-top: 20px; }
+  @media (max-width: 860px) { #editor.ed { grid-template-rows: auto minmax(0, 1fr); } #editor .side--l { display: block; border-bottom: 1px solid var(--line); } #editor .stage { padding: 16px; } }
+  @media (max-width: 700px) { .eb { padding: 0 4px; } .eb-b { padding: 0 11px; min-height: 48px; } .eb .slim { display: none; } .eb .gap { min-width: 0; } .eb-no { font-size: 13px; padding: 6px 8px; } #site .s-nav { gap: 2px 14px; } #site .s-nav button { min-height: 44px; } }
+</style>
+</head>
+<body>
+<div id="live">
+  <aside class="eb" id="eb" aria-label="Edit bar, only your team sees it"></aside>
+  <div class="site ui-paper" id="site"></div>
+  <button class="corner" id="corner" data-ui-menu="cm" data-ui-align="end" aria-label="Edit this site" hidden><i data-ui-icon="edit"></i></button>
+  <div class="asv" id="asv" hidden><span>This is what visitors see</span><button class="eb-b" id="asv-b">Back to my bar</button></div>
+</div>
+<div class="ed" id="editor" hidden>
+  <header class="bar"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="leave" aria-label="Back to the live page"><i data-ui-icon="arrow-left"></i></button><div class="ui-two"><h1 id="ed-n"></h1><small id="ed-s"></small></div><button class="ui-btn ui-btn--primary" id="publish">Publish</button></header>
+  <div class="work"><section class="side side--l" aria-label="Words of the banner"><form class="form" id="form" onsubmit="return false"><div class="ui-field"><label class="ui-label" for="f-heading">Heading</label><input class="ui-input" id="f-heading" data-k="heading" autocomplete="off"></div><div class="ui-field"><label class="ui-label" for="f-text">Text</label><textarea class="ui-textarea" id="f-text" data-k="text" rows="4"></textarea></div><div class="ui-field"><label class="ui-label" for="f-button">Button</label><input class="ui-input" id="f-button" data-k="button" autocomplete="off"></div></form></section>
+    <main class="stage"><div class="page site ui-paper" id="ed-page"></div></main></div>
+</div>
+<div class="ui-menu ui-menu--sheet" id="new" popover><div class="ui-menu__label">New</div><button class="ui-menu__item" data-new="page"><i data-ui-icon="file"></i><span id="new-p"></span></button><button class="ui-menu__item" data-new="product"><i data-ui-icon="tag"></i><span>Product</span></button><button class="ui-menu__item" data-new="journal post"><i data-ui-icon="edit"></i><span>Journal post</span></button><button class="ui-menu__item" data-new="picture"><i data-ui-icon="image"></i><span>Picture</span></button></div>
+<div class="ui-menu ui-menu--sheet" id="me" popover><div class="ui-menu__label">Noor Haddad, editor</div><button class="ui-menu__item" data-do="visitor"><i data-ui-icon="eye"></i><span>See as visitor</span></button><button class="ui-menu__item" data-do="corner"><i data-ui-icon="minus"></i><span>Shrink to a button in the corner</span></button><button class="ui-menu__item" data-do="admin"><i data-ui-icon="grid"></i><span>Go to the shop admin</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item" data-do="out"><i data-ui-icon="logout"></i><span>Sign out</span></button></div>
+<div class="ui-menu ui-menu--sheet" id="cm" popover></div>
+<div class="ui-popover ui-popover--sheet fig" id="fig" popover></div>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], by = (id) => document.getElementById(id), esc = ui.escape;
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
+const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+
+/* Drawn pictures, so the demo needs no files. */
+const THING = {
+  sofa: '<path fill="var(--sofa-2)" d="M0 40q0-14 14-14h152q14 0 14 14v46H0z"/><rect fill="var(--sofa)" x="18" y="10" width="70" height="50" rx="12"/><rect fill="var(--sofa)" x="92" y="10" width="70" height="50" rx="12"/><rect fill="var(--sofa)" x="16" y="56" width="148" height="24" rx="8"/><rect fill="var(--sofa-2)" x="-6" y="36" width="24" height="50" rx="11"/><rect fill="var(--sofa-2)" x="162" y="36" width="24" height="50" rx="11"/><path stroke="var(--wood)" stroke-width="5" stroke-linecap="round" d="M10 88v12M170 88v12"/>',
+  chair: '<path stroke="var(--wood)" stroke-width="5" stroke-linecap="round" d="M14 84 6 108M82 84l8 24"/><rect fill="var(--leaf)" x="14" y="0" width="68" height="66" rx="22"/><rect fill="color-mix(in oklab, var(--leaf) 80%, var(--ink))" x="4" y="54" width="88" height="32" rx="14"/>',
+  table: '<path stroke="var(--wood)" stroke-width="6" stroke-linecap="round" d="M14 10 6 64M76 10l8 54M14 40h62"/><rect fill="var(--wood)" x="-4" y="0" width="98" height="10" rx="5"/>',
+  lamp: '<path fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" d="M70 150V50Q70 0 30 8 14 12 10 34"/><path fill="var(--ink)" d="M50 146h40v6H50z"/><path fill="var(--glow)" d="M-12 58Q-10 32 10 32t22 26z"/>',
+  plant: '<path fill="var(--leaf)" d="M24 50Q-6 40 0 8q26 6 24 42zM26 50Q22 10 50-6 60 34 26 50z"/><path fill="var(--wood)" d="M8 48h34l-5 32H13z"/>',
+  rug: '<ellipse fill="var(--sofa)" opacity=".5" cx="0" cy="0" rx="130" ry="26"/><ellipse fill="none" stroke="var(--surface)" stroke-width="3" cx="0" cy="0" rx="108" ry="19"/>',
+  frame: '<rect fill="var(--surface)" stroke="var(--wood)" stroke-width="4" width="56" height="70"/><circle fill="var(--glow)" cx="28" cy="28" r="12"/><path fill="var(--leaf)" d="M6 64 24 44l12 12 8-8 6 16z"/>',
+  shelf: '<path fill="var(--wood)" d="M0 0h110v7H0zM0 58h110v7H0zM0 116h110v7H0zM0 0h7v140H0zM103 0h7v140h-7z"/><path fill="var(--sofa)" d="M16 24h10v34H16zM28 18h8v40h-8z"/><path fill="var(--leaf)" d="M38 28h9v30h-9zM70 86h24v30H70z"/><path fill="var(--glow)" d="M64 34h28v24H64zM16 80h12v36H16z"/>',
+  van: '<path fill="var(--sofa)" d="M0 10Q0 0 10 0h120v84H0z"/><path fill="var(--sofa-2)" d="M130 22h34l28 34v28h-62z"/><path fill="var(--glow)" d="M140 32h20l16 22h-36z"/><circle fill="var(--ink)" cx="38" cy="86" r="16"/><circle fill="var(--ink)" cx="154" cy="86" r="16"/><circle fill="var(--surface)" cx="38" cy="86" r="6"/><circle fill="var(--surface)" cx="154" cy="86" r="6"/>',
+};
+const put = (name, x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">${THING[name]}</g>`;
+const PICS = {
+  room: { name: 'Living room', alt: 'A blue sofa with a floor lamp and a side table', draw: '<path fill="var(--wall)" d="M0 0h400v210H0z"/><path fill="var(--floor)" d="M0 210h400v90H0z"/>' + put('frame', 78, 42) + put('rug', 196, 252) + put('sofa', 74, 134, 1.1) + put('lamp', 272, 78, 1.02) + put('plant', 22, 160, .95) },
+  sofa: { name: 'Linen sofa', alt: 'Blue linen sofa with two seats', draw: '<path fill="var(--sand)" d="M0 0h400v300H0z"/>' + put('sofa', 74, 96, 1.4) },
+  table: { name: 'Side table', alt: 'Round oak side table', draw: '<path fill="var(--sand)" d="M0 0h400v300H0z"/>' + put('table', 118, 96, 1.8) },
+  lamp: { name: 'Floor lamp', alt: 'Curved black floor lamp', draw: '<path fill="var(--sand)" d="M0 0h400v300H0z"/>' + put('lamp', 146, 36, 1.5) },
+  chair: { name: 'Armchair', alt: 'Green armchair on wooden legs', draw: '<path fill="var(--sand)" d="M0 0h400v300H0z"/>' + put('chair', 112, 60, 1.8) },
+  shelf: { name: 'Shelf', alt: 'Oak shelf with books and a vase', draw: '<path fill="var(--wall)" d="M0 0h400v300H0z"/><path fill="var(--floor)" d="M0 236h400v64H0z"/>' + put('shelf', 122, 40, 1.45) },
+  van: { name: 'Delivery van', alt: 'Blue delivery van in front of a house', draw: '<path fill="var(--sand)" d="M0 0h400v230H0z"/><path fill="var(--floor)" d="M0 230h400v70H0z"/><path fill="var(--wall)" d="M210 90h150v140H210z"/><path fill="var(--wood)" d="M196 92 285 34l89 58zM300 160h34v70h-34z"/>' + put('van', 44, 138, 1.05) },
+};
+const pic = (id, alt = '') => `<svg class="pic" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" ${alt ? `role="img" aria-label="${esc(alt)}"` : 'aria-hidden="true"'}>${(PICS[id] || PICS.room).draw}</svg>`;
+const GOODS = [['Linen sofa', 'sofa', 1490, 2190], ['Oak side table', 'table', 189, 270], ['Arc floor lamp', 'lamp', 229, 320], ['Wing armchair', 'chair', 540, 760]].map(([name, pic, price, was]) => ({ name, pic, price, was }));
+const cost = (n) => '$' + n.toLocaleString('en-AU');
+/* Undo and redo over one plain object. Typing in the same field counts as one step until there is a pause. */
+function memory(now, draw) {
+  let past = [], next = [], last = '', at = 0;
+  const go = (from, to) => { if (!from.length) return; const step = from.pop(), key = document.activeElement; to.push({ label: step.label, was: JSON.stringify(now) }); now = JSON.parse(step.was); last = ''; draw(step.label); if (key?.disabled) document.getElementById(key.id === 'undo' ? 'redo' : 'undo')?.focus(); return step.label; };
+  return { get now() { return now; }, get back() { return past.at(-1)?.label; }, get on() { return next.at(-1)?.label; },
+    change(label, fn, key = '') { const was = JSON.stringify(now); fn(now); if (JSON.stringify(now) === was) return; const t = performance.now(); if (!(key && key === last && t - at < 1200)) past.push({ label, was }); next = []; last = key; at = t; draw(label, key); },
+    undo: () => go(past, next), redo: () => go(next, past) };
+}
+const typing = (t) => t.closest?.('input:not([type=checkbox], [type=radio]), textarea, [contenteditable="true"]');
+/* How the sections of the customer's page look. */
+const tag = (name, value, cls = '') => (value ? `<${name}${cls && ` class="${cls}"`}>${esc(value)}</${name}>` : '');
+const bg = (d) => (d.bg ? ' is-' + d.bg : ''), side = (d) => (d.side ? ' is-left' : '');
+const LOOK = {
+  head: () => '<div class="s-head"><b class="s-brand">Fernway</b><span class="s-nav"><span>Living</span><span>Dining</span><span>Lighting</span><span>Sale</span></span></div>',
+  foot: () => '<div class="s-foot"><span>Fernway, 14 Harbour Street, Melbourne</span><span>Delivery</span><span>Returns</span><span>Contact</span></div>',
+  banner: (d) => `<div class="s-banner${side(d)}${bg(d)}"><div class="s-copy">${tag('h2', d.heading)}${tag('p', d.text)}${tag('span', d.button, 's-btn')}</div><div class="s-pic">${pic(d.pic, d.alt)}</div></div>`,
+  goods: (d) => `<div class="s-part${bg(d)}">${tag('h2', d.heading)}<ul class="s-goods">${GOODS.map((g) => `<li><div class="s-pic">${pic(g.pic)}</div><b>${g.name}</b><span>${cost(g.price)}<s>${cost(g.was)}</s></span></li>`).join('')}</ul></div>`,
+  split: (d) => `<div class="s-split${side(d)}${bg(d)}"><div class="s-copy">${tag('h2', d.heading)}${tag('p', d.text)}</div><div class="s-pic">${pic(d.pic, d.alt)}</div></div>`,
+  text: (d) => `<div class="s-part${bg(d)}">${tag('h2', d.heading)}${tag('p', d.text)}</div>`,
+  sign: (d) => `<div class="s-sign${bg(d)}">${tag('h2', d.heading)}<div class="s-mail"><span>Your email</span>${tag('span', d.button, 's-btn')}</div></div>`,
+};
+/* the pages of the site: what is live, a draft if there is one, who may edit, and the visits of the last seven days (today last) */
+const P = {
+  sale: { name: 'Summer sale', nav: 'Sale', d: { heading: 'The summer sale starts Friday', text: 'Up to 40% off sofas, tables and lighting. Ends Sunday 17 January.', button: 'Shop the sale', pic: 'room', bg: 'sand' }, v: [212, 268, 301, 344, 398, 371, 412], top: ['Shop the sale', 96] },
+  living: { name: 'Living', nav: 'Living', d: { heading: 'Sofas and chairs, made to order', text: 'Fourteen fabrics, three depths, and legs in oak or black steel.', button: 'See all sofas', pic: 'sofa', bg: '' }, v: [141, 150, 128, 133, 162, 187, 156], top: ['See all sofas', 58] },
+  dining: { name: 'Dining', nav: 'Dining', d: { heading: 'Tables for four to twelve', text: 'Solid oak and ash, oiled by hand.', button: 'See all tables', pic: 'table', bg: 'sand' }, v: [88, 92, 71, 80, 95, 121, 84], top: ['See all tables', 31] },
+  lighting: { name: 'Lighting', nav: 'Lighting', no: 'Omar', d: { heading: 'Light where you sit', text: 'Floor, table and wall lamps. Bulbs are included.', button: 'See all lamps', pic: 'lamp', bg: '' }, v: [64, 58, 49, 71, 66, 90, 73], top: ['See all lamps', 22] } };
+let at = 'sale', mode = 'top', asked = false; const DAYS = ['Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun', 'Today'];
+const pg = () => P[at], changes = (p = pg()) => (p.draft ? Object.keys(p.d).filter((k) => p.d[k] !== p.draft[k]).length : 0);
+function site(d, nav = true) { return `<div class="s-head">${nav ? '<button class="s-brand" data-page="sale">Fernway</button>' : '<b class="s-brand">Fernway</b>'}<span class="s-nav">${['living', 'dining', 'lighting', 'sale'].map((k) => (nav ? `<button data-page="${k}" ${k === at ? 'aria-current="page"' : ''}>${P[k].nav}</button>` : `<span>${P[k].nav}</span>`)).join('')}</span></div>` + LOOK.banner(d) + LOOK.goods({ heading: at === 'sale' ? 'Popular in the sale' : 'Often bought together' }) + LOOK.split({ heading: 'Delivered to your room', text: 'Large items arrive in 5 to 10 working days. We carry them in and take the packaging away.', pic: 'van', alt: PICS.van.alt, side: 'left' }) + LOOK.foot(); }
+function draw() {
+  const p = pg(), n = changes(); by('eb').hidden = mode !== 'top'; by('corner').hidden = mode !== 'corner'; by('asv').hidden = mode !== 'visitor'; by('site').innerHTML = site(p.d);
+  by('eb').innerHTML = `${p.no ? `<span class="eb-t eb-no">${ui.icon('lock', 'sm')}<span>${p.no} looks after this page.</span>${asked ? '<b>Asked</b>' : `<button id="ask">Ask to edit</button>`}</span>` : `<button class="eb-b is-main" data-do="edit">${ui.icon('edit', 'sm')}<span>${n ? 'Edit draft' : 'Edit this page'}</span></button>`}<button class="eb-b" data-ui-menu="new" aria-label="New">${ui.icon('plus', 'sm')}<span class="slim">New</span></button><button class="eb-b" id="fig-b" data-ui-popover="fig" aria-label="Figures of this page: ${p.v[6]} visits today">${ui.icon('chart', 'sm')}<b class="ui-num">${p.v[6]}</b><span class="slim">visits today</span></button>${n ? `<span class="eb-t slim">${ui.icon('clock', 'sm')}${many(n, 'change')} not live yet</span>` : ''}<span class="gap"></span><span class="eb-t slim">${ui.icon('eye-off', 'sm')}Only your team sees this bar</span><button class="eb-b slim" data-do="visitor">See as visitor</button><button class="eb-b" data-ui-menu="me" data-ui-align="end" aria-label="Noor Haddad, more"><span class="who">NH</span></button>`;
+  by('cm').innerHTML = `<div class="ui-menu__label">${p.name}, only your team sees this</div>${p.no ? `<button class="ui-menu__item" id="ask2" ${asked ? 'disabled' : ''}>${ui.icon('lock')}<span>${asked ? `${p.no} was asked` : `Ask ${p.no} to edit this page`}</span></button>` : `<button class="ui-menu__item" data-do="edit">${ui.icon('edit')}<span>${n ? 'Edit draft' : 'Edit this page'}</span></button>`}<button class="ui-menu__item" data-new="page">${ui.icon('plus')}<span>New page after this one</span></button><button class="ui-menu__item" id="fig-c">${ui.icon('chart')}<span>Figures</span><span class="ui-menu__end">${p.v[6]} today</span></button><button class="ui-menu__item" data-do="visitor">${ui.icon('eye')}<span>See as visitor</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item" data-do="top">${ui.icon('arrow-up')}<span>Put the bar back on top</span></button>`;
+  by('new-p').textContent = `Page after ${p.name}`;
+}
+function figures() { const p = pg(); by('fig').innerHTML = `<h2>${p.name}, this page only</h2><div class="top"><b>${p.v[6]}</b><span class="ui-small ui-muted">visits today until 2:41 pm, ${p.v[5]} in all yesterday</span></div><figure class="ui-chart" id="ch"></figure><p class="ui-small" style="margin:0">Pressed most: <b>${p.top[0]}</b>, ${p.top[1]} times today.</p><button class="ui-btn" data-do="all">All figures of the site</button>`; ui.chart(by('ch'), { type: 'bar', height: 130, labels: DAYS, series: [{ name: 'Visits', values: p.v }] }); }
+by('fig').addEventListener('beforetoggle', (e) => { if (e.newState === 'open') figures(); });
+/* the editor opens on exactly this page; leaving it keeps a draft, publishing goes back to the live page */
+function edit() { const p = pg(); p.draft ||= { ...p.d }; by('live').hidden = true; by('editor').hidden = false; by('ed-n').textContent = p.name; for (const k of ['heading', 'text', 'button']) by('f-' + k).value = p.draft[k]; preview(); scrollTo(0, 0); by('f-heading').focus(); }
+function preview() { const n = changes(); by('ed-page').innerHTML = site(pg().draft, false); by('ed-s').textContent = n ? `${many(n, 'change')}, not live yet` : 'Same as the live page'; by('publish').disabled = !n; }
+function leave(text) { const p = pg(); if (!changes()) delete p.draft; by('editor').hidden = true; by('live').hidden = false; draw(); (mode === 'corner' ? by('corner') : $('.eb [data-do="edit"]')).focus({ preventScroll: true }); if (text) ui.toast(text, { kind: 'good' }); }
+by('form').addEventListener('input', (e) => { pg().draft[e.target.dataset.k] = e.target.value; preview(); });
+const set = (m) => { mode = m; draw(); (m === 'visitor' ? by('asv-b') : m === 'corner' ? by('corner') : $('.eb [data-ui-menu="me"]')).focus({ preventScroll: true }); };
+let before = 'top'; const goBack = () => set(before), ask = () => { asked = true; draw(); ui.toast(`${pg().no} was asked. You get a message when you can edit ${pg().name}`); };
+const DO = { edit, visitor: () => { before = mode; set('visitor'); ui.say('The bar is gone. This is what visitors see'); }, corner: () => set('corner'), top: () => set('top'), admin: () => ui.toast('Opens the shop admin'), all: () => ui.toast('Opens the figures of the whole site'), out: () => { mode = 'gone'; draw(); ui.toast('You are signed out, so the bar is gone', { action: 'Sign in again', ms: 0, onAction: () => set('top') }); } };
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const pop = b.closest('[popover]');
+  if (b.dataset.page) { at = b.dataset.page; draw(); scrollTo(0, 0); $(`#site .s-nav [data-page="${at}"]`).focus({ preventScroll: true }); }
+  if (b.id === 'fig-c') { ui.hide(by('cm')); setTimeout(() => ui.show(by('fig'), by('corner'), { align: 'end' }), 30); return; }
+  if (pop && (b.dataset.do || b.dataset.new || b.id === 'ask2')) ui.hide(pop);
+  if (b.dataset.do) DO[b.dataset.do](); if (b.dataset.new) ui.toast(b.dataset.new === 'page' ? `New page after ${pg().name}: opens in the editor` : `New ${b.dataset.new}: opens in the editor`);
+  if (b.id === 'asv-b') goBack(); if (b.id === 'ask' || b.id === 'ask2') ask(); if (b.id === 'leave') leave(changes() ? 'Draft kept. Visitors still see the old page' : '');
+  if (b.id === 'publish') { const p = pg(), old = p.d; p.d = p.draft; delete p.draft; leave(); ui.toast(`${p.name} is live`, { kind: 'good', action: 'Undo', onAction: () => { p.d = old; draw(); } }); }
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && mode === 'visitor') goBack(); if (e.key.toLowerCase() === 'e' && !e.metaKey && !e.ctrlKey && !e.altKey && !typing(e.target) && !by('live').hidden && ['top', 'corner'].includes(mode) && !pg().no && !$('.ui-menu:popover-open, .ui-popover:popover-open')) { e.preventDefault(); edit(); } });
+const st = ui.state; if (st === 'button-in-a-corner') mode = 'corner'; if (st === 'as-a-visitor') mode = 'visitor'; if (st === 'may-not-edit') at = 'lighting'; if (st === 'draft-waiting') P.sale.draft = { ...P.sale.d, heading: 'The summer sale is on', button: 'Shop now' }; draw(); if (st === 'editor') { P.sale.draft = { ...P.sale.d, heading: 'The summer sale is on' }; edit(); } if (st === 'figures') setTimeout(() => by('fig-b').click(), 60); if (st === 'button-in-a-corner') setTimeout(() => by('corner').click(), 60);
+});
+</script>
+</body>
+</html>

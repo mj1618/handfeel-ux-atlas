@@ -3,7 +3,7 @@
 
 Short entries with times, newest first, below a strip with the latest facts.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Outages, delays, elections, matches, launches: anything whose facts change within the hour
@@ -92,6 +92,7 @@ The strip shows two facts and stays at the top, with a short button "3 new" at i
 - [Single-column article](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages/single-column-article.md): Title, picture and text in one centred column, with nothing beside them.
 - Alternative to [News front page](https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages/newspaper-front-page.md) in Blog and news front pages: Stories in different sizes, placed by an editor: the biggest matters most.
 - Alternative to [Topic page for one running story](https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages/one-running-story.md) in Blog and news front pages: Everything on one story at one address: where it stands, latest posts, background, dates and people.
+- Alternative to [Live match score](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/live-match-score.md) in Progress and status trackers: Two teams, the score in large figures, the minute, and the last goals and cards below.
 
 ## Tested by agents, not by people
 

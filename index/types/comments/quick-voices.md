@@ -3,7 +3,7 @@
 
 One press answers: a thumb under a comment, or a vote in a small poll.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md
 Rebuild it with the product's own components. 
 
 - Best for: Thanks, "seen", "I agree", and small choices in a team.

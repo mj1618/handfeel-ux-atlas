@@ -3,7 +3,7 @@
 
 Equal-width letters on pale grey for a bit of code; a block that keeps every space.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-marks.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-marks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: File names, commands, field names and values in help texts, release notes, settings and chat; console output, receipts and addresses that must keep their lines
@@ -75,3 +75,4 @@ Same look, 0.9 of the text size. Long names wrap. The block scrolls in its box; 
 - [Code block with copy button](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks/copyable-code-block.md) in Code blocks and snippets: A box with code and a Copy button that takes the code only, not the $ or line numbers.
 - [Short ID with copy button](https://mj1618.github.io/handfeel-ux-atlas/index/types/names-ids-in-text/short-id-with-copy-button.md) in Names, IDs and terms in text: Shows the start and end of a long ID, all of it on a press, and copies the whole thing.
 - [Text styles and lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles.md): Make written text easy to scan and easy to read.
+- Alternative to [Formula in the text](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-marks/formula-in-the-text.md): An equation in the sentence or on its own line, as text you can hear, copy and make larger.

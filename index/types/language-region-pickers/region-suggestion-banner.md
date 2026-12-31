@@ -89,7 +89,7 @@ Text on top, the two buttons under each other over the full width, about 200 px 
 - [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md): Tell everyone about something that concerns the whole product or account.
 - Alternative to [Language choice as the first screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates/language-first-screen.md) in Choices before you enter: Before anything else, pick your language from a list written in its own words.
 - Alternative to [Page translation bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/translations/page-translation-bar.md) in Translated pages and texts: A bar on top offers to translate the page; one press shows the original again.
-- Alternative to [Language versions of a page](https://mj1618.github.io/handfeel-ux-atlas/index/types/translations/language-versions.md) in Translated pages and texts: Languages stand under the title in their own words; each is a page checked by people.
+- Alternative to [This page is not in your language](https://mj1618.github.io/handfeel-ux-atlas/index/types/translations/this-page-is-not-in-your-language.md) in Translated pages and texts: A notice says that no translation exists and offers a computer translation, the original or a near page.
 
 ## Tested by agents, not by people
 

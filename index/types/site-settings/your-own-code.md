@@ -3,7 +3,7 @@
 
 One code box for each place on the site, and a preview that runs it before it goes live.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Website builders, shops and portals whose customers add a visit counter, a chat or small changes to the look
@@ -81,5 +81,5 @@ Code and preview take turns. The code is 16 px, so the phone does not zoom, and 
 
 - [Theme settings with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings/theme-settings-live-preview.md): Colours, fonts and header at the left, your real website at the right. It changes as you choose.
 - [Embed a video, map or page](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/embed-from-elsewhere.md) in Text and block editors: Paste an address, and it becomes a player, a map, a card or a plain link.
-- [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md): See what changed in a text, say yes or no to each change, and go back if needed.
+- [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md): See what changed or which way is better, say yes or no, and go back if needed.
 - Alternative to [Cookie notice setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings/cookie-notice-setup.md): The cookies found on your site, sorted by purpose, beside the notice as each country sees it.

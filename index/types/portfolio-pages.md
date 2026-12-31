@@ -3,8 +3,8 @@
 
 Judge somebody’s work in a minute, and get in touch.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-6 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: work samples, our work page, project gallery, designer portfolio, photography site, agency work page, showcase, projects page, project matcher, selected work.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: portfolio-pages/room-by-room.
+7 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: work samples, our work page, project gallery, designer portfolio, photography site, agency work page, showcase, projects page, project matcher, selected work, interior designer website, decorator website, interior design portfolio, kitchen gallery, shop by room, portfolio by room, moodboard request.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the pictures are the product: photographs, film, interiors: **Full-screen slideshow portfolio** (`full-screen-slideshow-portfolio`). Nothing competes with the picture. Keep it under about fifteen, and always offer the overview.
 - If visitors ask “have you done one like mine, and what did it cost?”: **Project matcher** (`projects-like-yours`). It ranks by kind, budget and hard part, says when nothing fits, and writes the enquiry. Only if you will publish costs.
 - If you have a long record, and many projects have no good picture: **Text list with image preview** (`text-list-with-image-preview`). Fifty names fit on one page and can be sorted. With a mouse, pointing at a name shows picture and cost, without a press.
+- If clients plan one room, and your projects have many: **Portfolio by room, for interior designers** (`room-by-room`). All your kitchens stand side by side with size and cost, and the ones they keep come with the first message.
 
 ## Compare
 
@@ -24,6 +25,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Selected case studies | One picture and its story | Only if it is among four | Most: problem, work, result | 3 to 5 in full | Long: about two screens each | Good writing and real results |
 | Before and after gallery | Old and new in one picture | By eye, one after another | The change, cost and time | 4 to 20 | Drag with a thumb, full width | Two pictures from one spot |
 | Full-screen slideshow portfolio | One picture, the whole window | One at a time, or the overview | Name only; the rest behind About | 5 to 15 | Swipe; wide pictures are cut | Excellent large pictures |
+| Portfolio by room, for interior designers | One kind of room, several homes | Direct: choose the room | Size, cost, one sentence | 5 to 40, with several rooms | One picture under the other | A picture and cost per room |
 | Project matcher | Your plan next to the closest | Direct: three answers | Why it fits, cost and time | 8 to 60 | Form first, then the closest | Costs you will publish |
 | Text list with image preview | Names, and one picture | Sort by kind, place or year | One line, cost, time by pointing | 20 to 200 | Small pictures inside the rows | Only names; pictures are optional |
 
@@ -49,12 +51,17 @@ Each project is one picture with a handle; drag it to see the old state. Best fo
 One project fills the window; go on with arrows, keys or a swipe. Best for: Photographers, film makers, interiors and fashion: a few excellent large pictures. Avoid when: People need to compare, look for one kind of work, or have a slow line. In the test: Each job gets the whole window. Looking is a pleasure; looking for something means leaving the slides.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-pages/full-screen-slideshow-portfolio.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/portfolio-pages/previews/full-screen-slideshow-portfolio.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/portfolio-pages/previews/full-screen-slideshow-portfolio-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/portfolio-pages/full-screen-slideshow-portfolio.html)
 
-### 5. Project matcher (`projects-like-yours`)
+### 5. Portfolio by room, for interior designers (`room-by-room`)
+
+Choose kitchen or bedroom, compare it across all homes, and send the ones you like. Best for: Interior designers, kitchen and bathroom builders, decorators and architects who work on homes. Avoid when: Each project is one thing, or the story of the whole house is what you sell.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-pages/room-by-room.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/portfolio-pages/previews/room-by-room.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/portfolio-pages/previews/room-by-room-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/portfolio-pages/room-by-room.html)
+
+### 6. Project matcher (`projects-like-yours`)
 
 New idea, not seen in a product yet. Say what you plan and the budget; the closest projects come first, with the reason. Best for: Builders, architects, agencies and event firms with mixed work, whose visitors ask what theirs would cost. Avoid when: You will not publish costs, have fewer than eight projects, or do one kind of work. In the test: It answers “what would mine cost”, once all three answers are right. The form comes before the work.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-pages/projects-like-yours.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/portfolio-pages/previews/projects-like-yours.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/portfolio-pages/previews/projects-like-yours-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/portfolio-pages/projects-like-yours.html)
 
-### 6. Text list with image preview (`text-list-with-image-preview`)
+### 7. Text list with image preview (`text-list-with-image-preview`)
 
 A sortable list of project names; the picture beside it follows the row you are on. Best for: Long careers, practices with 20 to 200 projects, writers and directors, and projects without pictures. Avoid when: You have ten strong pictures and nobody knows your name yet. In the test: Fast and calm with a mouse. On a phone it is a plain list with small pictures.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-pages/text-list-with-image-preview.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/portfolio-pages/previews/text-list-with-image-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/portfolio-pages/previews/text-list-with-image-preview-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/portfolio-pages/text-list-with-image-preview.html)
@@ -72,6 +79,7 @@ A sortable list of project names; the picture beside it follows the row you are 
 - Coming back from a project to the top of the page instead of to where you were.
 - An overview or panel that looks like a page, but where Back leaves the whole site.
 - Results without a number or a source, such as “the client loved it”.
+- Rooms cut out of their project. Say whose home it was, and lead to its other rooms.
 
 ## Test results
 
@@ -102,6 +110,6 @@ Goals:
 
 ## Often used with it
 
-[Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [Navbars](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md), [Case study and customer story pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-study-pages.md), [Contact pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages.md), [About pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/about-pages.md), [Card grids](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids.md), [Public profile pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages.md), [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Text and content sections on marketing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-sections.md), [Portfolio designs](https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-designs.md), [Websites for local trades](https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites.md), [Personal photo libraries](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-libraries.md)
+[Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [Navbars](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md), [Case study and customer story pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-study-pages.md), [Contact pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages.md), [About pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/about-pages.md), [Card grids](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids.md), [Public profile pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages.md), [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Saved items and wish list pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages.md), [Text and content sections on marketing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-sections.md), [Portfolio designs](https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-designs.md), [Websites for local trades](https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites.md), [Personal photo libraries](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-libraries.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=portfolio-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-pages.json

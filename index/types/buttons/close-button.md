@@ -3,7 +3,7 @@
 
 A cross in the top right corner that takes something away. Escape does the same.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Dialogs, side panels, previews, pictures and messages that people open and leave without a decision.

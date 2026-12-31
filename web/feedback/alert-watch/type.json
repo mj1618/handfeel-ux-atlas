@@ -3,7 +3,7 @@
   "name": "Alerts and monitoring",
   "section": "feedback",
   "job": "Hear about real problems early, and about nothing else.",
-  "summary": "Alert list, grouping, following, limits, muting, retries, missing events, a board, all rules, uptime check set-up.",
+  "summary": "Alert list, grouping, following, limits, muting, retries, missing events, a board, all rules, uptime, who gets what.",
   "usefulness": 45,
   "aka": [
     "monitoring alerts",
@@ -45,7 +45,15 @@
     "health check",
     "ping monitor",
     "API monitor",
-    "website monitoring"
+    "website monitoring",
+    "alert routing",
+    "contact points",
+    "alert contact points",
+    "notification channels for alerts",
+    "notification policies",
+    "routing rules",
+    "send a test alert",
+    "alert destinations"
   ],
   "tags": [
     "alerts",
@@ -112,6 +120,11 @@
       "if": "Nothing is measured yet and you want to know when a website or service is down",
       "use": "watch-an-address",
       "because": "An address is all it takes. The test shows at once whether the check will work."
+    },
+    {
+      "if": "Several teams share the alerts, and each should get only its own",
+      "use": "who-hears-what",
+      "because": "One list of places, one list of rules, and a try-out that shows where an alert would land. Not tested yet."
     }
   ],
   "compare": {
@@ -211,6 +224,14 @@
         "Test it, choose who hears",
         "Good, one column",
         "Low: a check from outside"
+      ],
+      "who-hears-what": [
+        "Who is told, and where?",
+        "Rules from top to bottom",
+        "Sends each to one team",
+        "Add places, test, set rules",
+        "Good, rules then places",
+        "Medium: a sender per channel"
       ]
     }
   },
@@ -238,7 +259,8 @@
     "Telling everybody. The person who can act should hear it first, the others only if nothing happens.",
     "Waking people for what can wait until the morning. Only critical alerts may break the quiet hours.",
     "Closing without a reason. Without “false alarm” the limits never improve.",
-    "Messages without a reason. People cannot tell which of five settings to change, so they switch off all of them."
+    "Messages without a reason. People cannot tell which of five settings to change, so they switch off all of them.",
+    "A place nobody tests. A phone number or a web address that stopped working is found out in the middle of an outage."
   ],
   "usedIn": [
     "app-home-pages",
@@ -412,6 +434,22 @@
       "url": "https://cloud.google.com/monitoring/uptime-checks",
       "publisher": "Google Cloud",
       "howUsed": "Address, how often, from which regions, what the page must contain, whom to tell, and a test before saving.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Notification policies",
+      "url": "https://grafana.com/docs/grafana/latest/alerting/fundamentals/notifications/notification-policies/",
+      "publisher": "Grafana Labs",
+      "howUsed": "A default policy for everything, more precise ones checked from the top, stopping at the first match unless told to go on.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Manage contact points",
+      "url": "https://grafana.com/docs/grafana/latest/alerting/configure-notifications/manage-contact-points/",
+      "publisher": "Grafana Labs",
+      "howUsed": "A list of places with their last delivery, a test notification, and no deleting while a rule uses one.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1652,6 +1690,113 @@
         "watching"
       ],
       "height": 860,
+      "width": "container",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "who-hears-what",
+      "name": "Who gets which alert (routing and test)",
+      "usefulness": 36,
+      "idea": "Rules send each alert to the right team. Try one to see where it lands, and test every place.",
+      "bestFor": "Shops, services and IT teams where several people or teams share the alerts",
+      "avoidWhen": "One or two people get everything. Then a list of names on each alert is enough.",
+      "tradeoffs": {
+        "gains": [
+          "Shows where an alert would land before one is real",
+          "A place that refuses is found on a quiet day",
+          "New alerts find their team without being set up one by one"
+        ],
+        "costs": [
+          "The order of rules matters, and people have to understand that",
+          "Each kind of place needs its own sender and its own test"
+        ]
+      },
+      "seenIn": [
+        "Grafana"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title \"Who gets which alert\" and one line: an alert goes to the first rule that fits",
+          "Try an alert: a choice of example alerts, \"Send it as a test\", and one sentence with the places and the rule",
+          "Rules, numbered: what they catch (area and how bad), below it the places with a sign for their kind, a menu. The last one is always \"Everything else\"",
+          "Places: sign, name, kind with address, when an alert last arrived, and Send test"
+        ],
+        "flow": [
+          "Choose an alert in Try an alert: the rule that fits and the places that get it are marked, and the sentence says it in words",
+          "Press Send test beside a place: after a second it says how it arrived, or why not",
+          "A place that refuses has Change in place of Send test. Correct the address and save: a test goes out at once",
+          "Add rule: area, how bad, places. It goes to the top of the list",
+          "Menu of a rule: change, move up, move down, delete with Undo"
+        ],
+        "behaviour": [
+          "Rules are read from the top and the first that fits is used, unless it says to go on to the rules below",
+          "\"Everything else\" cannot be moved or deleted, so no alert is ever lost",
+          "When all places of a rule refuse, the alert goes to the places of the last rule, and the page says so",
+          "A test goes the same way as a real alert and says \"Test\" first",
+          "\"Reached\" says only what is known: a mail server accepting a message is not somebody reading it",
+          "A place that refuses is red wherever it is named",
+          "Saving a place always sends a test"
+        ],
+        "states": [
+          "Default: a payment alert, caught by rule 1, goes to two places",
+          "Leads nowhere: the only place of the rule refuses, so the last rule takes over",
+          "Tested: both places say how the test arrived",
+          "New rule: the window with area, how bad and places",
+          "Only the last rule: everything goes to one team"
+        ],
+        "keyboard": [
+          "Tab: example, send as a test, then rules, then places",
+          "Enter or space on a rule’s menu, then arrows: change, move, delete",
+          "After a move the focus stays with the rule"
+        ],
+        "phone": "One column: try-out, rules, places. Windows and menus come up from the bottom.",
+        "a11y": [
+          "The sentence with the result is a live region",
+          "The result of a test is announced with the name of the place",
+          "A place that refuses has a sign and the word, not only red",
+          "Moving is done with menu items, so no dragging is needed"
+        ],
+        "copy": [
+          "\"Goes to On-call phone and Payments team. Rule 1 fits.\"",
+          "\"Refused since yesterday, 6:12 pm\", not \"Error\"",
+          "Names of teams for places, not addresses"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Rules and places as two short lists; mostly used to swap who is on call"
+        },
+        {
+          "formFactor": "chat",
+          "ref": "",
+          "how": "\"Send warehouse alerts here\" typed in a channel adds it as a place"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "A test message with one button: Yes, this arrives"
+        }
+      ],
+      "alternatives": [
+        "all-alert-rules",
+        "whose-move",
+        "watch-an-address",
+        "notification-preferences/grid-of-kinds",
+        "rule-builders"
+      ],
+      "states": [
+        "default",
+        "leads-nowhere",
+        "tested",
+        "new-rule",
+        "only-the-last-rule"
+      ],
+      "height": 760,
       "width": "container",
       "apps": [
         "any"

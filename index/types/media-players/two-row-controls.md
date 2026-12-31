@@ -3,7 +3,7 @@
 
 The time line has its own full-width row, cut into chapters, with the buttons below it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Lessons, webinars and recordings of ten minutes and more
@@ -83,3 +83,4 @@ Under 640 px the rows stand below the picture and never fade, so the picture is 
 - [Recording with chapters](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages/chaptered-recording-page.md) in Video and audio pages: The recording is a list of named parts with pictures. Press one to play only that.
 - [Video with chapters beside it](https://mj1618.github.io/handfeel-ux-atlas/index/types/videos-in-pages/video-beside-chapters.md) in Videos inside a page: The parts of the film stand beside it with name and time; press one to start there.
 - Alternative to [Podcast player with chapters](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-podcast-players/podcast-player.md) in Music and podcast players: For talk: chapters to jump to, 15 seconds back, 30 on, speed, a sleep timer and what comes next.
+- Alternative to [Skip intro and next episode](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/skip-this-part.md): A button appears when the intro or recap starts and jumps past it. At the end, the next one counts down.

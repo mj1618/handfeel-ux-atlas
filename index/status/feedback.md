@@ -133,13 +133,13 @@ Generated from `map/feedback.json` and the files. Mapped: we know it exists. Bui
 | Mute an alert `mute-alert` | component | 31 | reviewed | `alert-watch` `notification-centres-on-panel` | 1 of 7 | Quiets one alert for a time, with a reason |
 | Used elsewhere warning `where-used` | component | 31 | mapped |  | 1 of 2 | What else depends on this before you change it |
 | Year in review `year-in-review` | flow | 31 | built | `year-in-review` | 4 of 7 | A playful look back at your own numbers |
-| Crash report prompt `crash-report` | component | 30 | mapped |  | 0 of 3 | Asks to send details after a crash |
+| Crash report prompt `crash-report` | component | 30 | built | `problem-reports` | 1 of 3 | Asks to send details after a crash |
 | First sync `first-sync` | screen | 30 | reviewed | `empty-states` | 1 of 3 | Gets everything from a connected account for the first time |
 | Shimmering loading words `loading-text` | element | 30 | built | `ai-answers` | 1 of 3 | Words with moving light say what is going on |
-| Already open in another tab `open-elsewhere` | page | 30 | mapped |  | 0 of 3 | The app runs in one tab only; use this one or go there |
+| Already open in another tab `open-elsewhere` | page | 30 | built | `sync-presence` | 1 of 3 | The app runs in one tab only; use this one or go there |
 | Gesture hint `gesture-hint` | component | 29 | built | `touch-gestures` | 3 of 3 | Shows how to swipe, hold or pinch the first time |
-| Known issues list `known-issues` | page | 29 | mapped |  | 0 of 3 | Problems we know of, with a way around each |
-| Not available in your language `language-missing` | component | 29 | mapped |  | 0 of 3 | Says a page exists only in another language |
+| Known issues list `known-issues` | page | 29 | built | `status-pages` | 1 of 4 | Problems we know of, with a way around each |
+| Not available in your language `language-missing` | component | 29 | built | `translations` | 1 of 3 | Says a page exists only in another language |
 | Data saver and network use `data-saver` | component | 28 | built | `data-saver` | 5 of 5 | Use less mobile data |
 | Points and levels `points-levels` | component | 28 | built | `badges-and-streaks` | 1 of 4 | Rank and points earned by use, and what they bring |
 | Research invitation `research-invite` | component | 28 | built | `feedback-forms` | 1 of 3 | Asks people to join a study or an interview |

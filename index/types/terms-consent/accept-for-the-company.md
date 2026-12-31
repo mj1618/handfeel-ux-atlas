@@ -3,7 +3,7 @@
 
 Asks name, role and the right to sign, or sends it to a colleague who may. Keeps a signed copy.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Data processing agreements, master terms, partner and reseller terms, and agreements between public bodies, accepted online.

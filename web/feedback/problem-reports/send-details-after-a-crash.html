@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send details after a crash</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.w { max-width: 600px; margin: 0 auto; padding: 32px 24px; display: grid; gap: 20px; } .w > * { min-width: 0; } .w :is(h1, h2, p) { margin: 0; }
+.box { border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); padding: 24px; display: grid; gap: 20px; } .box > * { min-width: 0; }
+.top { display: grid; gap: 6px; } .top h1:focus { outline: 0; } .safe { display: flex; gap: 8px; } .safe .ui-icon { flex: none; color: var(--good); }
+.see { border: 1px solid var(--line); border-radius: var(--r-md); } .see > summary { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; cursor: pointer; list-style: none; font-weight: var(--fw-medium); } .see > summary::-webkit-details-marker { display: none; } .see > summary span { flex: 1; } .see > summary small { font-size: var(--fs-13); font-weight: 400; color: var(--text-muted); } .see > summary .ui-icon { transition: rotate var(--dur-2); } .see[open] > summary .ui-icon { rotate: 180deg; } .see > summary:hover { background: var(--wash-1); }
+.what { list-style: none; margin: 0; padding: 0 12px; } .what li { padding: 10px 0; border-top: 1px solid var(--line); } .what .ui-choice__text { min-width: 0; overflow-wrap: anywhere; } .what ol { margin: 4px 0 0; padding-left: 20px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .never { padding: 10px 12px; border-top: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .what .is-out { text-decoration: line-through; color: var(--text-muted); }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; } .always { padding-top: 16px; border-top: 1px solid var(--line); }
+.form { display: grid; gap: 16px; } .strip { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 16px; border-radius: var(--r-md); background: var(--surface-2); } .strip > p { flex: 1 1 240px; }
+.pic { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid var(--line); border-radius: var(--r-md); } .try { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; font-size: var(--fs-13); color: var(--text-muted); }
+@media (max-width: 480px) { .w { padding: 16px; } .box { padding: 16px; } .acts .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="w">
+  <section class="box" id="ask" aria-labelledby="t">
+    <div class="top"><h1 class="ui-title" id="t" tabindex="-1">The app stopped while you added a photo</h1><p class="safe"><i data-ui-icon="check"></i><span>Your application is safe. It was saved at 10:41 am.</span></p></div>
+    <div class="ui-field"><label class="ui-label" for="say">What did you do just before? <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="say" rows="2" aria-describedby="say-h"></textarea><p class="ui-help" id="say-h">The rest of the report is written already.</p></div>
+    <details class="see" id="see"><summary><span>See what is sent</span><small id="n"></small><i data-ui-icon="chevron-down sm"></i></summary><ul class="what" id="what"></ul><p class="never">Never sent: your answers, your photos, your password.</p></details>
+    <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="send">Send and go on</button><button class="ui-btn ui-btn--lg" id="skip">Go on without sending</button></div>
+    <label class="ui-choice always"><input class="ui-check" type="checkbox" id="always"><span class="ui-choice__text"><span>Always send, without asking</span><span class="ui-small ui-muted">You can change it in the settings</span></span></label>
+  </section>
+  <section class="box" id="after" hidden><div class="strip" id="strip" role="status"></div>
+    <div class="form"><h2 class="ui-title" id="back" tabindex="-1" style="outline:0">Outdoor dining permit</h2><dl class="ui-dl ui-dl--rows"><div><dt>Business</dt><dd>Harbour Bakery</dd></div><div><dt>Tables outside</dt><dd>6</dd></div></dl><div class="pic"><i data-ui-icon="image"></i><span class="ui-two ui-two--wrap" style="flex:1"><span>Photo of the footpath</span><small>This was not added</small></span><button class="ui-btn" id="again">Add photo</button></div></div></section>
+  <div class="try" id="try" hidden><span>Try it.</span><button class="ui-btn ui-btn--sm" id="crash">Let it stop again</button></div>
+</main>
+<script>
+const $ = id => document.getElementById(id), st = ui.state
+/* What a report holds. The first two are needed; the rest can be left out one by one. */
+const W = [
+  { t: 'What went wrong', d: 'Out of memory while a photo of 48 MB was made smaller', must: 1 },
+  { t: 'App and device', d: 'Permits 5.2, Android 16, Pixel 9', must: 1 },
+  { t: 'The last 4 things you pressed', l: ['Opened Outdoor dining permit', 'Continue', 'Add photo', 'Chose a photo of 48 MB'], on: 1 },
+  { t: 'Your email, so we can answer', d: 'office@harbourbakery.example', on: 0 }]
+let always = false, sent = 0, looking = false
+function what() { $('what').innerHTML = W.map((w, i) => `<li><label class="ui-choice"><input class="ui-check" type="checkbox" data-w="${i}" ${w.must || w.on ? 'checked' : ''} ${w.must ? 'disabled' : ''}><span class="ui-choice__text"><span>${w.t}${w.must ? ' <span class="ui-small ui-muted">(needed)</span>' : ''}</span>${w.l ? `<ol>${w.l.map(x => `<li style="border:0;padding:0">${x}</li>`).join('')}</ol>` : `<span class="ui-small ui-muted">${w.d}</span>`}</span></label></li>`).join(''); count() }
+function count() { $('n').textContent = `${W.filter(w => w.must || w.on).length} things, 6 KB` }
+$('what').onchange = e => { W[e.target.dataset.w].on = e.target.checked; count() }
+function go(kind) {
+  $('ask').hidden = true; $('after').hidden = false; $('try').hidden = false; const mail = W[3].on
+  $('strip').innerHTML = { sent: `${ui.icon('check')}<p><b class="ui-strong">Thank you, sent.</b> Report 48-2291. ${mail ? 'We write to you when it is mended.' : 'Photos over 20 MB are the likely cause: a smaller one works.'}</p>`,
+    skip: `${ui.icon('info')}<p>Nothing was sent. Photos over 20 MB are the likely cause: a smaller one works.</p><button class="ui-btn ui-btn--sm" data-do="after-all">Send it after all</button>`,
+    auto: `${ui.icon('info')}<p>The app stopped and a report was sent. Your application is safe.</p><button class="ui-btn ui-btn--sm" data-do="see">See report</button><button class="ui-btn ui-btn--sm" data-do="stop">Ask me again</button>`,
+    asked: `${ui.icon('check')}<p>From now on you are asked each time.</p>`,
+    offline: `${ui.icon('offline')}<p><b class="ui-strong">No connection.</b> The report is kept on this device for 7 days and sent when you are online.</p><button class="ui-btn ui-btn--sm" data-do="drop">Delete it</button>` }[kind]
+}
+function ask(open, look = false) { looking = look; $('send').textContent = look ? 'Go on' : 'Send and go on'; $('skip').hidden = look; $('skip').disabled = false; $('say').closest('.ui-field').hidden = look; $('after').hidden = true; $('try').hidden = true; $('ask').hidden = false; $('see').open = !!open; $('always').checked = always; what() }
+$('send').onclick = () => { const b = $('send'); if (looking) { always = $('always').checked; go(always ? 'auto' : 'asked'); return $('back').focus() } if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); always = $('always').checked; go(st === 'offline' && !sent++ ? 'offline' : 'sent'); $('back').focus(); ui.settle($('after')) }, 800) }
+$('skip').onclick = () => { always = false; go('skip'); $('back').focus(); ui.settle($('after')) }
+$('strip').onclick = e => { const d = e.target.closest('[data-do]')?.dataset.do; if (!d) return
+  if (d === 'after-all') { ask(true); $('t').focus() } if (d === 'see') { ask(true, true); $('t').focus() }
+  if (d === 'stop') { always = false; go('asked'); $('back').focus() } if (d === 'drop') { $('strip').innerHTML = `${ui.icon('check')}<p>The report is deleted. Nothing was sent.</p>`; $('back').focus() } }
+$('again').onclick = () => ui.toast('Choose a photo under 20 MB')
+$('crash').onclick = () => { if (always) { go('auto'); ui.toast('It stopped, and started again by itself'); return } $('say').value = ''; ask(); $('t').focus() }
+$('always').onchange = () => { $('skip').disabled = $('always').checked }
+what(); if (st === 'details') $('see').open = true; if (st === 'sent') go('sent'); if (st === 'always') { always = true; go('auto') } if (st === 'offline') go('offline')
+</script>
+</body>
+</html>

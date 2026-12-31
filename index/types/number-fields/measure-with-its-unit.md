@@ -3,7 +3,7 @@
 
 A number with a unit menu that converts. Or type 5 ft 3 and get 160 cm.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md
+One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Parcel sizes, product weights, body height, room sizes: anything people measure in more than one unit
@@ -94,5 +94,5 @@ Full width, with a decimal keypad and the system's own unit list. The keypad has
 - [Calculator field](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/sums-in-the-field.md): Type a sum such as 12*45+20 and the field works it out.
 - [Auto-formatting field](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields/tidies-what-you-type.md) in Text fields: Type or paste it any way you like. When you leave the box, it is written neatly.
 - Alternative to [Pay with its period](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/pay-with-its-period.md): Pay or a pay range, with per hour, week or year chosen in the same box and converted.
+- Alternative to [Cases and single pieces](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/cases-and-pieces.md): One counter for full cases, one for single pieces, and the total below.
 - Alternative to [Unit and currency switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/numbers-as-text/in-other-units.md) in Numbers, money and changes as text: A switch over the figures shows them in other units or currency. Press one to see all.
-- Alternative to [Height and weight fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/height-weight-age-fields/height-and-weight-fields.md) in Height, weight and age fields: Type 168 cm or 5 ft 6 in. Each field has its own unit switch, and weight can be skipped.

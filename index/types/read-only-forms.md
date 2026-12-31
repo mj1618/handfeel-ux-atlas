@@ -4,7 +4,7 @@
 Show a form to someone who may see it but not change it, and say why.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: read-only form, readonly fields, disabled form, disabled fields, view mode, view-only form, locked form, locked fields, greyed-out fields, no permission to edit, request edit access, edit mode toggle, field-level permissions, suggest an edit.
+8 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: read-only form, readonly fields, disabled form, disabled fields, view mode, view-only form, locked form, locked fields, greyed-out fields, no permission to edit, request edit access, edit mode toggle, field-level permissions, suggest an edit, lock record, lock form, freeze record, data lock, unlock with reason, sign and lock, locked after review, close the period, record lock.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people may edit, but a slip would be costly: **Unlock to edit** (`unlock-to-edit`). One extra press stops accidental changes to live records.
 - If people sometimes need to edit, and somebody else decides who may: **Ask to edit** (`ask-to-edit`). The request is sent from the page where the need arises.
 - If people know the right value but must not change it themselves: **Suggest a change** (`suggest-a-change`). The owner accepts a ready change and retypes nothing.
+- If a record has been checked, and every later change must be explained: **Lock after checking** (`lock-after-checking`). The lock carries a name and a day, and opening it again leaves a reason in the history.
 
 ## Compare
 
@@ -27,6 +28,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Disabled until another answer | Everybody, after one answer | Above the disabled part | One answer | Poor while grey | Low |
 | Unlock to edit | Everybody who can edit | In the bar at the top | One | Good, boxes stay | Medium: lock and timer |
 | Ask to edit | Whoever is let in | In the bar, with names | Two, then waiting | Good, boxes stay | High: requests and answers |
+| Lock after checking | Whoever has the right to unlock | In the bar, with a name | One, then a reason | Good, boxes stay | High: rights and history |
 | Suggest a change | You suggest, the owner decides | In the bar at the top | None, then waiting | Good | High: suggestions and review |
 
 ## Options
@@ -61,7 +63,12 @@ The form is locked until you press "Unlock to edit". Saving locks it again. Best
 You can only view. "Ask to edit" sends a request, and the form opens once it is accepted. Best for: Teams with roles, where people now and then need to change something outside their own. Avoid when: Nobody answers such requests within a day, or one single value is wrong: let people suggest it.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/read-only-forms/ask-to-edit.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/read-only-forms/previews/ask-to-edit.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/read-only-forms/previews/ask-to-edit-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/read-only-forms/ask-to-edit.html)
 
-### 7. Suggest a change (`suggest-a-change`)
+### 7. Lock after checking (`lock-after-checking`)
+
+Somebody checks the record and locks it. Unlocking needs the right and a reason that is kept. Best for: Records others rely on once they are checked: visits, inspections, treatment notes, timesheets, closed months. Avoid when: It is only a guard against slips. Then use unlock-to-edit, which asks nobody and keeps nothing.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/read-only-forms/lock-after-checking.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/read-only-forms/previews/lock-after-checking.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/read-only-forms/previews/lock-after-checking-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/read-only-forms/lock-after-checking.html)
+
+### 8. Suggest a change (`suggest-a-change`)
 
 Fill in the new value. It is sent as a suggestion, and the owner accepts or declines it. Best for: Records with one owner and many people who hear about changes first: customers, staff details, prices, help pages. Avoid when: Changes are urgent, or nobody owns the record.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/read-only-forms/suggest-a-change.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/read-only-forms/previews/suggest-a-change.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/read-only-forms/previews/suggest-a-change-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/read-only-forms/suggest-a-change.html)
@@ -77,9 +84,10 @@ Fill in the new value. It is sent as a suggestion, and the owner accepts or decl
 - Checking permission only in the page. The server must refuse too, and what was typed must survive the refusal.
 - Leaving empty fields blank in view mode. Write "Not given", so it does not look like a fault.
 - Hiding a value without saying so. "Hidden from your role" is honest, a missing row is not.
+- A lock that asks for a reason and shows it nowhere. Put it in the bar while the record is open, and in the history for good.
 
 ## Often used with it
 
-[Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Orders and dispatch](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md), [Profile and account security](https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security.md), [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md), [Details and inline editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists.md), [Saving changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md), [Offline, sync and live presence](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md), [Form layouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages.md), [Archive, print, swap, lock and other single-job buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/single-job-buttons.md), [Documents made from answers](https://mj1618.github.io/handfeel-ux-atlas/index/types/document-makers.md)
+[Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Orders and dispatch](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md), [Profile and account security](https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security.md), [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md), [Details and inline editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists.md), [Saving changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md), [Offline, sync and live presence](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md), [Form layouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Archive, print, swap, lock and other single-job buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/single-job-buttons.md), [Documents made from answers](https://mj1618.github.io/handfeel-ux-atlas/index/types/document-makers.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=read-only-forms. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/read-only-forms.json

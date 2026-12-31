@@ -4,7 +4,7 @@
 Choose a room and book it with the hotel itself.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 38 of 100, which is how likely a normal product needs this. Also called: hotel website, resort website, guesthouse website, bed and breakfast website, vacation rental site, stay site, rooms and rates section, accommodation list, room types, direct booking website.
+7 options, most useful first. Usefulness 38 of 100, which is how likely a normal product needs this. Also called: hotel website, resort website, guesthouse website, bed and breakfast website, vacation rental site, stay site, rooms and rates section, accommodation list, room types, direct booking website, guest house website, b&b website, meet your hosts, holiday let site, homestay website, room request form.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If prices change by night and guests can move their dates: **Room price calendar** (`room-price-calendar`). Every room and night is on one screen, so the cheap nights show without searching.
 - If the company has several hotels and people do not know which one: **Hotel group page with list and map** (`choose-a-hotel-in-the-group`). Place and price of every hotel are seen together, on a list and a map.
 - If you sell dinners, a spa or tours as well as beds: **Stay planner by day** (`plan-your-stay`). Guests fill their days and see one total before they book.
+- If you have three to six rooms and guests choose you for the people: **Guest house website with hosts first** (`meet-your-hosts`). Faces, breakfast and the house come before the rooms, and a question goes straight to the hosts.
 
 ## Compare
 
@@ -24,6 +25,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Room cards with prices | Big pictures of rooms | Look at rooms | From-price, then the whole stay | Choose by looks | Good, but long |
 | Room price calendar | A price for every night | Press first and last night | At once, every night | Can move their dates | One room, one month |
 | Hotel group page with list and map | Hotels and a map | Choose a hotel | From-price of each hotel | Do not know the area | List or map, not both |
+| Guest house website with hosts first | The two hosts | Read, then ask | At each room, breakfast included | Want a home and a talk | Good: hosts, breakfast, rooms |
 | Room comparison table | Rooms in columns | Read across a row | From-price, then the whole stay | Hesitate between two rooms | Two rooms at a time |
 | Stay planner by day | Days with things in them | Pick a ready-made plan | One total for everything | Want more than a bed | Days under each other |
 
@@ -49,12 +51,17 @@ Rooms down, nights across, a price in every cell. Press the first and the last n
 Every hotel of the company in a list beside a map, each with its price for your dates. Best for: Companies with 4 to 60 hotels, holiday parks or holiday homes. Avoid when: There are two or three hotels: put them side by side on the home page instead.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-websites/choose-a-hotel-in-the-group.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/hotel-websites/previews/choose-a-hotel-in-the-group.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/hotel-websites/previews/choose-a-hotel-in-the-group-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/hotel-websites/choose-a-hotel-in-the-group.html)
 
-### 5. Room comparison table (`room-comparison-table`)
+### 5. Guest house website with hosts first (`meet-your-hosts`)
+
+You meet the hosts, then breakfast, then each room by its name, and send them a question. Best for: Guest houses, farm stays and bed and breakfasts with three to six rooms and owners who live there. Avoid when: More than about ten rooms, or guests who book at midnight for tomorrow: take the booking bar.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-websites/meet-your-hosts.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/hotel-websites/previews/meet-your-hosts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/hotel-websites/previews/meet-your-hosts-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/hotel-websites/meet-your-hosts.html)
+
+### 6. Room comparison table (`room-comparison-table`)
 
 Rooms side by side in columns, one line each for size, bed, view and noise, with plans to scale. Best for: Three to five kinds of room whose price differs more than their pictures do. Avoid when: There is one kind of room, or more than five.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-websites/room-comparison-table.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/hotel-websites/previews/room-comparison-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/hotel-websites/previews/room-comparison-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/hotel-websites/room-comparison-table.html)
 
-### 6. Stay planner by day (`plan-your-stay`)
+### 7. Stay planner by day (`plan-your-stay`)
 
 New idea, not seen in a product yet. Your days as columns. Add breakfast, dinner or a boat trip to a day and see one total. Best for: Hotels, resorts and lodges that sell meals, spa or tours besides the bed. Avoid when: You only sell rooms and breakfast: one tick in the booking is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-websites/plan-your-stay.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/hotel-websites/previews/plan-your-stay.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/hotel-websites/previews/plan-your-stay-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/hotel-websites/plan-your-stay.html)
@@ -68,9 +75,10 @@ New idea, not seen in a product yet. Your days as columns. Add breakfast, dinner
 - The booking opens on another site with another look, and the dates are gone. Carry dates and guests along.
 - Check-in time, parking, lift and cancelling are hard to find. They decide a booking as often as the picture.
 - A room that is too small for the party can still be booked.
+- A guest house that hides who runs it. Show the people, and say by when they answer.
 
 ## Often used with it
 
-[Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [Travel and availability results pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-results-pages.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md), [Booking payment, extras and rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-extras.md), [My bookings and trips pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages.md), [Plan your visit pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages.md), [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md), [Product picture galleries](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-galleries.md), [3D models and floor plans](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-and-plan-viewers.md), [Holiday rental websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/holiday-rental-websites.md)
+[Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [Travel and availability results pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-results-pages.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md), [Booking payment, extras and rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-extras.md), [My bookings and trips pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages.md), [Plan your visit pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages.md), [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md), [Product picture galleries](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-galleries.md), [Holiday rental websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/holiday-rental-websites.md), [3D models and floor plans](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-and-plan-viewers.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=hotel-websites. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-websites.json

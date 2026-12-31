@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comment on a cell</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { margin: 0; background: var(--surface); } h1, h2, p, ol { margin: 0; } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  .shell { display: grid; grid-template-columns: minmax(0, 1fr) 320px; min-height: 100dvh; } .left { min-width: 0; padding: 20px 24px 40px; } .top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 16px; } .top .ui-two { flex: 1 1 200px; } .top h1 { font-size: var(--fs-20); line-height: 28px; }
+  .side { min-width: 0; padding: 20px 0; border-left: 1px solid var(--line); background: var(--surface); } .side h2, .sheet h2 { font-size: var(--fs-16); line-height: 28px; } .side > h2 { padding: 0 16px; } .seg { margin: 10px 16px 6px; }
+  .scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-lg); } table { width: 100%; min-width: 600px; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; } th { padding: 0 8px; height: 40px; border-bottom: 1px solid var(--line-press); background: var(--surface-2); font-size: var(--fs-13); font-weight: var(--fw-medium); text-align: left; } th.r .ui-sort { flex-direction: row-reverse; margin-left: auto; }
+  td { position: relative; height: 44px; padding: 6px 14px; border-bottom: 1px solid var(--line); cursor: default; background: var(--surface); } tr:last-child td { border-bottom: 0; } td + td, th + th { border-left: 1px solid var(--line); } td.r, th.r { text-align: right; white-space: nowrap; } td:hover { background: linear-gradient(var(--wash-1), var(--wash-1)), var(--surface); } td:focus { outline: 2px solid var(--accent); outline-offset: -2px; z-index: 1; } td.is-open { background: linear-gradient(var(--wash-accent), var(--wash-accent)), var(--surface); box-shadow: inset 0 0 0 2px var(--accent); }
+  td.has::after { position: absolute; top: 0; right: 0; border: 6px solid var(--accent); border-bottom-color: transparent; border-left-color: transparent; content: ""; } td.has.is-solved::after { content: none; } th:first-child, td:first-child { position: sticky; left: 0; z-index: 2; } td:first-child { font-weight: var(--fw-medium); }
+  .li { padding: 0; list-style: none; } .li button { display: grid; gap: 2px; width: 100%; padding: 12px 16px; border: 0; border-top: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .li button:hover { background: var(--wash-1); } .li [aria-current=true] { background: var(--wash-accent); } .li .where { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 8px; font-size: var(--fs-13); color: var(--text-muted); } .li .where b { color: var(--text); font-weight: var(--fw-strong); } .li p { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  .talk { width: 340px; max-width: calc(100vw - 16px); max-height: min(460px, calc(100dvh - 24px)); overflow-y: auto; } .talk .hd { display: flex; align-items: center; gap: 4px; margin-bottom: 4px; } .talk .hd b { flex: 1; min-width: 0; overflow-wrap: anywhere; } .cm { padding: 8px 0; } .cm .ui-comment__body { overflow-wrap: anywhere; } .chg { margin: 4px 0; padding: 8px 10px; border-radius: var(--r-md); background: var(--surface-2); font-size: var(--fs-13); } .wr { display: grid; gap: 8px; margin-top: 8px; } .wr textarea { min-height: 40px; field-sizing: content; max-height: 140px; } .wr div { display: flex; gap: 8px; justify-content: flex-end; }
+  .keys { margin-top: 12px; } .open2 { display: none; }
+  @media (max-width: 960px) { .shell { grid-template-columns: minmax(0, 1fr); } .side { display: none; } .open2 { display: inline-flex; } .left { padding: 16px 16px 32px; } .keys { display: none; } }
+  @media (max-width: 640px) { th:first-child, td:first-child { width: 128px; min-width: 128px; } td { padding: 6px 10px; } .talk { width: 100%; max-width: none; } }
+</style>
+</head>
+<body>
+<main class="shell">
+  <div class="left"><header class="top"><span class="ui-two"><h1>New year sale prices</h1><small>8 products, on the page from Friday</small></span><button class="ui-btn" id="add"><i data-ui-icon="chat"></i>Comment</button><button class="ui-btn open2" data-ui-dialog="all" id="lst"></button></header>
+    <div class="scroll" id="scroll"><table role="grid" aria-label="Sale prices" id="grid"><thead><tr id="hd"></tr></thead><tbody id="tb"></tbody></table></div>
+    <p class="ui-small ui-muted keys">Arrow keys move between cells. <kbd class="ui-kbd">C</kbd> comments on the chosen cell.</p></div>
+  <aside class="side" aria-labelledby="sh"><h2 id="sh">Comments</h2><div class="seg"><span class="ui-segment" role="group" aria-label="Which comments"><button aria-pressed="true" data-value="open">Open</button><button aria-pressed="false" data-value="solved">Resolved</button></span></div><ol class="li" data-list></ol></aside>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="all" aria-labelledby="alh"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="alh">Comments</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><ol class="li" data-list></ol></div></dialog>
+<div class="ui-popover ui-popover--sheet talk" id="talk" popover aria-label="Comment"></div>
+<script>
+/* Fairlane Furniture, Monday 28 December 2026, 2:45 pm. You are Imogen Kerr. */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui;
+const PEOPLE = { me: ['Imogen Kerr', 1], priya: ['Priya Raghunathan', 5], malik: ['Malik Osei', 2], yuki: ['Yuki Tanabe', 6], lena: ['Lena Fischer', 4] };
+const face = p => `<span class="ui-avatar ui-avatar--sm ui-avatar--${PEOPLE[p][1]}" aria-hidden="true">${PEOPLE[p][0].split(' ').map(w => w[0]).join('')}</span>`;
+const COLS = [['name', 'Product'], ['stock', 'In stock'], ['was', 'Normal price'], ['now', 'Sale price'], ['off', 'Off'], ['ends', 'Ends']];
+const ROWS = [['table', 'Oak dining table', 14, 1180, 890, '17 Jan'], ['shelf', 'Wall shelf, three boards', 41, 190, 126, '17 Jan'], ['sofa', 'Blue sofa, two seats', 6, 2150, 1720, '17 Jan'], ['chair', 'Reading chair', 22, 640, 448, '17 Jan'], ['lamp', 'Brass floor lamp', 0, 285, 199, '17 Jan'], ['bench', 'Hallway bench', 9, 420, 336, '18 Jan'], ['desk', 'Folding desk', 17, 530, 424, '17 Jan'], ['rug', 'Wool rug, 200 by 300', 11, 780, 585, '17 Jan']].map(([id, name, stock, was, now, ends]) => ({ id, name, stock, was, now, ends }));
+let C = [ { id: 1, r: 'shelf', c: 'now', v: '$162', m: [['yuki', '11:20 am', '$162 here, but $126 in the price list. Which one is right?'], ['me', '11:32 am', 'The price list. I have changed it.']] },
+  { id: 2, r: 'lamp', c: 'stock', v: '0', m: [['malik', '9:12 am', 'The next 30 arrive on 6 January. Can we say so on the page?']] },
+  { id: 3, r: 'bench', c: 'ends', v: '18 Jan', m: [['priya', 'Thu 24 Dec', 'All the others end on Sunday the 17th.']] },
+  { id: 4, r: 'sofa', c: 'name', v: 'Blue sofa, two seats', m: [['lena', 'Wed 23 Dec', 'I need a larger picture for this row.']], solved: true } ];
+let sort = null, up = true, view = 'open', at = ['table', 'name'], open = null, draft = {}, serial = 10;
+if (ui.state === 'none') C = [];
+const row = id => ROWS.find(r => r.id === id), val = (r, c) => c === 'was' || c === 'now' ? '$' + r[c].toLocaleString('en-AU') : c === 'off' ? Math.round((1 - r.now / r.was) * 100) + '%' : String(r[c]);
+const num = (r, c) => c === 'off' ? 1 - r.now / r.was : c === 'ends' ? parseInt(r.ends) : r[c], title = c => COLS.find(x => x[0] === c)[1], place = c => c.c === 'name' ? `${row(c.r).name}, whole row` : `${row(c.r).name}, ${title(c.c).toLowerCase()}`;
+const cell = (r, c) => $(`td[data-r="${r}"][data-c="${c}"]`), of = (r, c) => C.find(x => x.r === r && x.c === c && !x.solved);
+function head() { $('#hd').innerHTML = COLS.map(([k, n], i) => `<th scope="col" class="${i && k !== 'ends' ? 'r' : ''}" aria-sort="${sort === k ? (up ? 'ascending' : 'descending') : 'none'}"><button class="ui-sort" data-s="${k}">${n}${icon(sort === k && up ? 'arrow-up' : 'arrow-down')}</button></th>`).join(''); }
+function draw() { const L = [...ROWS]; if (sort) L.sort((a, b) => { const x = num(a, sort), y = num(b, sort); return (typeof x === 'string' ? x.localeCompare(y) : x - y) * (up ? 1 : -1); });
+  $('#tb').innerHTML = L.map(r => `<tr>${COLS.map(([k], i) => { const c = of(r.id, k), on = open && open.r === r.id && open.c === k; return `<td role="gridcell" class="${i && k !== 'ends' ? 'r' : ''}${c ? ' has' : ''}${on ? ' is-open' : ''}" data-r="${r.id}" data-c="${k}" tabindex="${at[0] === r.id && at[1] === k ? 0 : -1}">${esc(val(r, k))}${c ? `<span class="ui-sr">, ${c.m.length} comment${c.m.length > 1 ? 's' : ''}</span>` : ''}</td>`; }).join('')}</tr>`).join(''); list(); }
+function list() { const n = C.filter(c => !c.solved).length; $('#lst').textContent = `${n} open`; $('#sh').textContent = `Comments`; $$('.seg button').forEach(b => { b.textContent = b.dataset.value === 'open' ? `Open ${n}` : `Resolved ${C.length - n}`; });
+  const L = C.filter(c => view === 'solved' ? c.solved : !c.solved); $$('[data-list]').forEach(o => o.innerHTML = L.map(c => `<li><button data-id="${c.id}" aria-current="${open?.id === c.id}"><span class="where"><b>${esc(place(c))}</b><span>${val(row(c.r), c.c)}</span></span><p>${esc(c.m[0][2])}</p><span class="where"><span>${PEOPLE[c.m[0][0]][0]}, ${c.m[0][1]}</span>${c.m.length > 1 ? `<span>${c.m.length - 1} ${c.m.length > 2 ? 'answers' : 'answer'}</span>` : ''}</span></button></li>`).join('') || `<li style="padding:12px 16px" class="ui-muted">${view === 'solved' ? 'Nothing resolved yet.' : C.length ? 'All resolved.' : 'No comments yet. Choose a cell and press Comment.'}</li>`); }
+const key = o => `${o.r}/${o.c}`;
+function talk(o, quiet) { const c = o.id ? C.find(x => x.id === o.id) : of(o.r, o.c); open = c || { r: o.r, c: o.c }; at = [open.r, open.c]; draw(); const td = cell(open.r, open.c); td.scrollIntoView({ block: 'nearest', inline: 'nearest' }); const v = val(row(open.r), open.c), T = $('#talk');
+  T.innerHTML = `<div class="hd"><b>${esc(place(open))}</b>${c ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-solve>${c.solved ? 'Open again' : 'Resolve'}</button>` : ''}<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-x aria-label="Close">${icon('x', 'sm')}</button></div>${c && c.v !== v ? `<p class="chg">It was <b>${esc(c.v)}</b> when this was written. Now it is <b>${esc(v)}</b>.</p>` : ''}<div data-m></div>${c?.solved ? '' : `<form class="wr"><label class="ui-sr" for="tx">${c ? 'Answer' : 'Comment'}</label><textarea class="ui-textarea" id="tx" rows="1" placeholder="${c ? 'Answer' : 'What about this value?'}"></textarea><div><button class="ui-btn ui-btn--primary ui-btn--sm" disabled>${c ? 'Answer' : 'Comment'}</button></div></form>`}`;
+  said(); const x = $('#tx'); if (x) { x.value = draft[key(open)] || ''; $('.wr button').disabled = !x.value.trim(); } ui.show(T, td, { align: 'end' }); if (!quiet) (x || $('[data-solve]', T))?.focus({ preventScroll: true }); }
+const said = () => { $('[data-m]').innerHTML = (open.m || []).map(([p, w, t]) => `<div class="ui-comment cm">${face(p)}<div class="ui-comment__head"><b>${PEOPLE[p][0]}</b><time>${w}</time></div><p class="ui-comment__body">${esc(t)}</p></div>`).join(''); };
+const T = $('#talk'), shut = () => ui.hide(T);
+T.addEventListener('toggle', e => { if (e.newState !== 'closed' || !open) return; const [r, c] = at, inside = !document.activeElement || document.activeElement === document.body || T.contains(document.activeElement); open = null; draw(); if (inside) cell(r, c)?.focus({ preventScroll: true }); });
+T.addEventListener('input', e => { draft[key(open)] = e.target.value; $('.wr button').disabled = !e.target.value.trim(); });
+T.addEventListener('keydown', e => { if (e.target.id === 'tx' && ui.isKey(e, 'mod+enter')) { e.preventDefault(); $('.wr').requestSubmit(); } });
+T.addEventListener('submit', e => { e.preventDefault(); const t = $('#tx').value.trim(); if (!t) return; draft[key(open)] = ''; if (open.id) open.m.push(['me', 'Just now', t]); else { const c = { id: ++serial, r: open.r, c: open.c, v: val(row(open.r), open.c), m: [['me', 'Just now', t]] }; C.unshift(c); view = 'open'; talk(c); ui.say('Comment added'); return; } said(); $('#tx').value = ''; $('.wr button').disabled = true; $('#tx').focus(); draw(); ui.say('Answer added'); });
+T.addEventListener('click', e => { if (e.target.closest('[data-x]')) shut(); if (e.target.closest('[data-solve]')) { const c = open; c.solved = !c.solved; if (c.solved) { shut(); ui.toast('Resolved. The mark is gone from the cell', { action: 'Undo', onAction() { c.solved = false; draw(); } }); } else { view = 'open'; segs(); talk(c); } } });
+const segs = () => $$('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === view));
+$('.seg').addEventListener('ui:change', e => { view = e.detail.value; list(); });
+$('#hd').onclick = e => { const k = e.target.closest('[data-s]')?.dataset.s; if (!k) return; if (sort === k && !up) { sort = null; up = true; } else if (sort === k) up = false; else { sort = k; up = true; } head(); draw(); $(`[data-s="${k}"]`).focus(); ui.say(sort ? `Sorted by ${title(k).toLowerCase()}` : 'In the first order'); };
+$('#tb').onclick = e => { const td = e.target.closest('td'); if (!td) return; at = [td.dataset.r, td.dataset.c]; if (of(...at)) talk({ r: at[0], c: at[1] }); else { $$('td').forEach(x => x.tabIndex = x === td ? 0 : -1); td.focus(); } };
+$('#tb').ondblclick = e => { const td = e.target.closest('td'); if (td && !T.matches(':popover-open')) talk({ r: td.dataset.r, c: td.dataset.c }); };
+$('#tb').oncontextmenu = e => { const td = e.target.closest('td'); if (!td) return; e.preventDefault(); talk({ r: td.dataset.r, c: td.dataset.c }); };
+$('#tb').onkeydown = e => { const td = e.target.closest('td'); if (!td) return; const tr = td.parentElement, i = td.cellIndex, go = { ArrowRight: tr.cells[i + 1], ArrowLeft: tr.cells[i - 1], ArrowDown: tr.nextElementSibling?.cells[i], ArrowUp: tr.previousElementSibling?.cells[i], Home: tr.cells[0], End: tr.cells[tr.cells.length - 1] }; if (e.key in go) { e.preventDefault(); const n = go[e.key]; if (n) { td.tabIndex = -1; n.tabIndex = 0; at = [n.dataset.r, n.dataset.c]; n.focus(); } } if (e.key === 'Enter' || (e.key.toLowerCase() === 'c' && !e.metaKey && !e.ctrlKey)) { e.preventDefault(); talk({ r: td.dataset.r, c: td.dataset.c }); } };
+$('#add').onclick = () => talk({ r: at[0], c: at[1] });
+$$('[data-list]').forEach(o => o.onclick = e => { const id = +e.target.closest('button')?.dataset.id; if (!id) return; if ($('#all').open) { ui.close('all'); setTimeout(() => talk({ id }), 80); } else talk({ id }); });
+document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'sorted') { sort = 'now'; } if (s === 'resolved') { view = 'solved'; segs(); } head(); draw(); requestAnimationFrame(() => requestAnimationFrame(() => { if (s === 'default' || s === 'sorted') talk({ id: 1 }, true); if (s === 'new-comment') talk({ r: 'chair', c: 'now' }, true); })); });
+</script>
+</body>
+</html>

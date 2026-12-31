@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fill the gaps</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p { margin: 0; } [tabindex="-1"]:focus { outline: 0; }
+  .top { display: flex; align-items: center; gap: var(--sp-3); min-height: 56px; padding: 6px var(--sp-6) 6px var(--sp-4); border-bottom: 1px solid var(--line); } .top b { font-size: var(--fs-14); font-weight: var(--fw-strong); }
+  .stage { max-width: 720px; margin: 0 auto; padding: var(--sp-8) var(--sp-4) var(--sp-10); } h1 { font-family: var(--font-display); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; }
+  .ex { margin-top: var(--sp-8); } .ex h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .ex .text { margin-top: var(--sp-2); font-size: 18px; line-height: 48px; }
+  .gap { display: inline-flex; align-items: center; gap: 6px; vertical-align: middle; max-width: 100%; line-height: 24px; } .gap > .ui-icon { flex: none; width: 20px; height: 20px; } .gap.is-right { color: var(--good); } .gap.is-wrong { color: var(--bad); }
+  .gap :is(.ui-input, .ui-select) { width: 150px; max-width: 100%; } .gap .ui-input, span.slot { text-align: center; } .gap.is-right :is(.ui-input, select, .slot) { border-color: var(--good); } .gap.is-wrong :is(.ui-input, select, .slot) { border-color: var(--bad); }
+  .slot { min-width: 132px; max-width: 100%; min-height: 36px; padding: 5px 12px; border: 1.5px dashed var(--line-field); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-16); line-height: 24px; cursor: pointer; } .slot.is-full { border-style: solid; font-weight: var(--fw-medium); } .slot.is-next, .slot.is-over { border-color: var(--accent); background: var(--wash-accent); } .slot:disabled { cursor: default; }
+  .bank { display: flex; flex-wrap: wrap; gap: var(--sp-2); min-height: 60px; margin-top: var(--sp-3); padding: var(--sp-3); border-radius: var(--r-lg); background: var(--surface-2); } .word { min-height: 36px; padding: 5px 14px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-medium); cursor: grab; touch-action: none; user-select: none; } .word:hover { border-color: var(--text-muted); } .ghost { position: fixed; z-index: 50; margin: 0; pointer-events: none; box-shadow: var(--shadow); cursor: grabbing; } .word.is-out { visibility: hidden; }
+  .hints { margin: var(--sp-3) 0 0; padding: 0; list-style: none; display: grid; gap: 6px; } .hints li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; } .hints b { font-weight: var(--fw-strong); }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); margin-top: var(--sp-8); padding-top: var(--sp-5); border-top: 1px solid var(--line); } .foot p { flex: 1 1 220px; font-size: var(--fs-16); line-height: 24px; } .foot b { font-weight: var(--fw-strong); }
+  @media (max-width: 640px) { .stage { padding-top: var(--sp-5); } h1 { font-size: 22px; line-height: 28px; } .ex .text { line-height: 54px; } .slot, .word { min-height: 44px; padding-block: 9px; } .foot .ui-btn { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<header class="top"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="leave" aria-label="Back to the course"><i data-ui-icon="arrow-left"></i></button><b>Security basics</b></header>
+<main class="stage"><h1 tabindex="-1" id="h">Fill the gaps</h1><form id="f" novalidate autocomplete="off"></form></main>
+<script>
+{
+  const $ = (id) => document.getElementById(id), esc = ui.escape;
+  /* {n} in a text is a gap. a = accepted answers, the first is shown. o = choices. h = the hint after a miss. */
+  const EX = [
+    { kind: 'choose', t: 'Choose the right words', x: 'A message that asks for a password is usually {0}. Open the sender’s site {1}, and never {2}.', gaps: [{ a: ['fake'], o: ['fake', 'urgent', 'private'], h: 'Real companies never ask for it.' }, { a: ['yourself'], o: ['from the link', 'yourself', 'later'], h: 'Use a way in that you already know.' }, { a: ['reply'], o: ['report it', 'delete it', 'reply'], h: 'What tells the sender that somebody is reading?' }] },
+    { kind: 'type', t: 'Type the missing words', x: 'You lost your work phone on Saturday. Tell {0} right away, so that they can {1} it.', gaps: [{ a: ['IT', 'the IT team', 'IT support', 'the IT line'], h: 'Two letters. They answer at the weekend too.' }, { a: ['lock', 'wipe', 'block', 'lock and wipe'], h: 'What keeps strangers out of a phone?' }] },
+    { kind: 'drag', t: 'Drag each word to its place, or press it', x: 'A strong password is {0} and not used {1}. If your phone asks about a sign-in that is not yours, press {2} and tell IT.', gaps: [{ a: ['long'], h: 'Signs matter less than this.' }, { a: ['twice'], h: 'Think of one stolen password and ten accounts.' }, { a: ['Deny'], h: 'Whoever signs in should not get in.' }], bank: ['Approve', 'twice', 'short', 'Deny', 'long'] } ];
+  const G = EX.flatMap((e, i) => e.gaps.map((g, k) => ({ ...g, kind: e.kind, e: i, k, id: `g${i}${k}` }))), DRAG = G.filter((g) => g.kind === 'drag');
+  let val, mark, phase, next;
+  /* spaces, capitals and a final stop do not count */
+  const plain = (s) => s.trim().toLowerCase().replace(/[.,!]+$/, '').replace(/\s+/g, ' '), good = (g) => g.a.some((a) => plain(a) === plain(val[g.id] || ''));
+  const num = (g) => G.indexOf(g) + 1, name = (g) => `Gap ${num(g)}`;
+  function inner(g) {
+    const done = mark[g.id] === true || phase === 'over', v = val[g.id] || '';
+    if (g.kind === 'choose') return done ? `<span class="slot is-full">${esc(v)}</span>` : `<span class="ui-select"><select id="${g.id}" aria-label="${name(g)}"><option value="">Choose</option>${g.o.map((o) => `<option${o === v ? ' selected' : ''}>${o}</option>`).join('')}</select></span>`;
+    if (g.kind === 'type') return done ? `<span class="slot is-full">${esc(v)}</span>` : `<input class="ui-input" id="${g.id}" aria-label="${name(g)}" value="${esc(v)}" autocapitalize="off" spellcheck="false">`;
+    return done ? `<span class="slot is-full">${esc(v)}</span>` : `<button class="slot${v ? ' is-full' : ''}${next === g.id ? ' is-next' : ''}" type="button" id="${g.id}" data-slot aria-label="${name(g)}, ${v ? `${esc(v)}. Press to take it out` : 'empty. Press to fill it next'}">${v ? esc(v) : num(g)}</button>`;
+  }
+  const paintGap = (g) => { const el = document.querySelector(`[data-gap="${g.id}"]`), m = mark[g.id]; el.className = `gap${m === true ? ' is-right' : m === false ? ' is-wrong' : ''}`; el.innerHTML = inner(g) + (m === undefined ? '' : `${ui.icon(m ? 'check' : 'x')}<span class="ui-sr">${m ? 'right' : 'not right'}</span>`); };
+  function paintBank() { const used = DRAG.map((g) => val[g.id]), b = $('bank'); b.hidden = phase === 'over' || DRAG.every((g) => mark[g.id]); b.innerHTML = EX[2].bank.filter((w) => !used.includes(w)).map((w) => `<button class="word" type="button" data-word="${w}">${w}</button>`).join(''); }
+  function paintEnd() {
+    const right = G.filter((g) => mark[g.id] === true).length, tried = Object.keys(mark).length;
+    EX.forEach((e, i) => { const miss = G.filter((g) => g.e === i && mark[g.id] === false); $(`hints${i}`).innerHTML = miss.map((g) => `<li><b>Gap ${num(g)}</b><span>${phase === 'over' ? `The answer is “${g.a[0]}”.` : g.h}</span></li>`).join(''); });
+    const all = right === G.length; $('sum').innerHTML = !tried ? '' : all ? '<b>All 8 gaps are right.</b>' : phase === 'over' ? `<b>You had ${right} of ${G.length} right.</b>` : `<b>${right} of ${G.length} gaps are right.</b> Change the others and check again.`;
+    $('go').innerHTML = all || phase === 'over' ? '<button class="ui-btn" type="button" data-do="again">Start again</button><button class="ui-btn ui-btn--primary" type="button" data-do="next">Next exercise</button>' : `${tried ? '<button class="ui-btn" type="button" data-do="show">Show answers</button>' : ''}<button class="ui-btn ui-btn--primary">Check</button>`;
+  }
+  function draw() {
+    $('f').innerHTML = EX.map((e, i) => `<section class="ex" aria-labelledby="t${i}"><h2 id="t${i}">${e.t}</h2><p class="text">${e.x.replace(/\{(\d)\}/g, (_, k) => `<span data-gap="g${i}${k}"></span>`)}</p>${e.kind === 'drag' ? '<div class="bank" id="bank" role="group" aria-label="Words"></div>' : ''}<ul class="hints" id="hints${i}"></ul></section>`).join('') + '<div class="foot"><p id="sum" role="status"></p><div class="ui-row ui-row--wrap" id="go"></div></div>';
+    G.forEach(paintGap); paintBank(); paintEnd();
+  }
+  const unmark = (g) => { if (mark[g.id] === false) { delete mark[g.id]; const el = document.querySelector(`[data-gap="${g.id}"]`); el.className = 'gap'; el.querySelectorAll(':scope > .ui-icon, :scope > .ui-sr').forEach((x) => x.remove()); } };
+  /* one word, one gap. A word dropped on a full gap sends the old one back */
+  function put(word, id) { const g = G.find((x) => x.id === id); if (!g || mark[id] === true) return; val[id] = word; next = null; unmark(g); DRAG.filter((x) => mark[x.id] !== true).forEach(paintGap); paintBank(); ui.say(`${word} in gap ${num(g)}`); }
+  const free = () => next || DRAG.find((g) => !val[g.id])?.id;
+  function check() {
+    const empty = G.find((g) => !val[g.id]?.trim()); if (empty) { $('sum').innerHTML = `<b>Gap ${num(empty)} is still empty.</b> A guess costs nothing.`; $(empty.id).focus(); return; }
+    G.forEach((g) => { mark[g.id] = good(g); }); next = null; G.forEach(paintGap); paintBank(); paintEnd(); const miss = G.find((g) => !mark[g.id]); miss ? $(miss.id).focus() : $('go').querySelector('[data-do="next"]').focus(); ui.settle($('go'));
+  }
+  const reset = () => { val = {}; mark = {}; phase = 'open'; next = null; };
+  $('f').addEventListener('submit', (e) => { e.preventDefault(); if (phase !== 'over') check(); });
+  $('f').addEventListener('input', (e) => { const g = G.find((x) => x.id === e.target.id); if (g) { val[g.id] = e.target.value; unmark(g); } });
+  $('f').addEventListener('click', (e) => {
+    const s = e.target.closest('[data-slot]'), d = e.target.closest('[data-do]')?.dataset.do;
+    if (s) { const g = G.find((x) => x.id === s.id); if (val[g.id]) { delete val[g.id]; unmark(g); next = g.id; } else next = next === g.id ? null : g.id; DRAG.filter((x) => mark[x.id] !== true).forEach(paintGap); paintBank(); $(g.id).focus(); }
+    if (d === 'again') { reset(); draw(); $('h').focus(); scrollTo(0, 0); } if (d === 'next') ui.toast('The next exercise opens here.'); if (d === 'show') { phase = 'over'; G.forEach((g) => { if (!mark[g.id]) val[g.id] = val[g.id] || 'empty'; paintGap(g); }); paintBank(); paintEnd(); $('go').querySelector('.ui-btn--primary').focus(); } });
+  /* the pointer: a short press puts the word in the next gap, a drag puts it where it is let go */
+  let drag = null; const over = (x, y) => document.elementsFromPoint(x, y).map((n) => n.closest?.('[data-slot]')).find(Boolean);
+  $('f').addEventListener('pointerdown', (e) => { const w = e.target.closest('.word'); if (w && !e.button) { drag = { w, x: e.clientX, y: e.clientY, g: null }; } });
+  addEventListener('pointermove', (e) => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (!drag.g && Math.hypot(dx, dy) < 6) return; if (!drag.g) { const r = drag.w.getBoundingClientRect(); drag.g = drag.w.cloneNode(true); drag.g.classList.add('ghost'); drag.g.style.cssText = `left:${r.left}px;top:${r.top}px`; document.body.append(drag.g); drag.w.classList.add('is-out'); } drag.g.style.transform = `translate(${dx}px, ${dy}px)`; const s = over(e.clientX, e.clientY); document.querySelectorAll('.slot.is-over').forEach((n) => n !== s && n.classList.remove('is-over')); s?.classList.add('is-over'); });
+  const drop = (e) => { if (!drag) return; const d = drag; drag = null; if (!d.g) return; d.g.remove(); d.w.classList.remove('is-out'); const s = e.type === 'pointerup' && over(e.clientX, e.clientY); document.querySelectorAll('.is-over').forEach((n) => n.classList.remove('is-over')); if (s) put(d.w.dataset.word, s.id); drop.at = Date.now(); };
+  addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
+  $('f').addEventListener('click', (e) => { const w = e.target.closest('.word'); if (!w || Date.now() - (drop.at || 0) < 80) return; const id = free(); if (!id) { ui.say('All gaps are full. Take a word out first.'); return; } const at = [...$('bank').children].indexOf(w); put(w.dataset.word, id); ($('bank').children[Math.min(at, $('bank').children.length - 1)] || $(id)).focus(); });
+  $('leave').onclick = () => ui.toast('Your answers are kept. The course opens here.');
+  document.addEventListener('ui:state', () => { const s = hf.preview && ui.state === 'default' ? 'checked' : ui.state; reset(); if (s !== 'default') { val = { g00: 'fake', g01: 'from the link', g02: 'reply', g10: 'IT', g11: 'lock', g20: 'long', g21: 'twice', g22: 'Approve' }; if (s === 'all-right') { val.g01 = 'yourself'; val.g22 = 'Deny'; } if (s === 'part-done') { delete val.g11; delete val.g21; delete val.g22; } else G.forEach((g) => { mark[g.id] = good(g); }); if (s === 'answers-shown') phase = 'over'; } draw(); });
+}
+</script>
+</body>
+</html>

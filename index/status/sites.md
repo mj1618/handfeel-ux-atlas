@@ -98,7 +98,7 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | AI product screens `ai-screen` | screen | 51 | built | `ai-screen` | 6 of 6 | Whole screens built round an AI helper |
 | Personal blog `blog-website` | page | 51 | reviewed | `blog-index-pages` | 2 of 2 | Whole site: posts, about, subscribe |
 | Mission and values section `mission-values-section` | section | 51 | reviewed | `about-pages` | 0 of 3 | What the group stands for, in a few words |
-| Project page in a portfolio `project-detail-page` | page | 51 | reviewed | `portfolio-pages` | 1 of 3 | One work: task, pictures, facts and people |
+| Project page in a portfolio `project-detail-page` | page | 51 | built | `portfolio-pages` | 1 of 3 | One work: task, pictures, facts and people |
 | Branch page `branch-page` | page | 50 | reviewed | `local-business-pages` `contact-pages` `maps` | 2 of 4 | One shop or office: hours, people, services, way there |
 | Case study section `case-study-section` | section | 50 | reviewed | `proof-sections` | 2 of 3 | One customer's result, with a link to the whole story |
 | Company history timeline `company-timeline-section` | section | 50 | reviewed | `about-pages` `timelines` | 2 of 3 | Big moments of a firm by year |
@@ -225,7 +225,7 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Scrollytelling `scrollytelling` | layout | 38 | reviewed | `feature-sections` `article-pages` | 1 of 6 | A story told while you scroll; the picture beside the text changes |
 | Classes and courses section `class-cards-section` | section | 37 | built | `course-catalogues` | 3 of 3 | Kinds of training with level, length and teacher |
 | Country and language page `country-selector-page` | page | 37 | reviewed | `language-region-pickers` | 1 of 4 | Choose where you are before the site opens |
-| FAQ editor `faq-editor` | page | 37 | mapped |  | 0 of 0 | Write and order questions and answers |
+| FAQ editor `faq-editor` | page | 37 | built | `site-settings` | 1 of 1 | Write and order questions and answers |
 | Fashion shop website `fashion-shop-website` | page | 37 | built | `shop-home-designs` | 1 of 2 | New things, looks, sizes |
 | Hairdresser website `hairdresser-website` | page | 37 | reviewed | `local-business-pages` | 3 of 5 | Whole site: services, prices, stylists, booking |
 | Impact numbers section `impact-section` | section | 37 | reviewed | `about-pages` | 1 of 3 | What gifts or work achieved |
@@ -300,11 +300,11 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Wedding website `wedding-website` | page | 32 | built | `event-pages` | 1 of 3 | Day, place, reply, gifts and travel for guests |
 | Where to buy page `where-to-buy-page` | page | 32 | built | `store-finders` | 2 of 2 | Shops and sites that sell a maker's goods |
 | Annual report page `annual-report-site` | page | 31 | built | `investor-pages` | 3 of 6 | A year in words and figures |
-| Open for work badge `availability-status-badge` | element | 31 | mapped |  | 0 of 2 | Says if a person or studio takes new work, and from when |
+| Open for work badge `availability-status-badge` | element | 31 | built | `quick-contact-marks` | 1 of 3 | Says if a person or studio takes new work, and from when |
 | Bank website `bank-website` | page | 31 | built | `bank-and-insurance-websites` | 2 of 3 | Products, rates, sign-in and help |
 | Car rental website `car-rental-website` | page | 31 | built | `car-hire-and-taxi-websites` | 3 of 3 | Whole site: place, dates, cars, extras |
-| Cleaning service website `cleaning-website` | page | 31 | mapped |  | 1 of 2 | Whole site: home or office, price, booking |
-| Works with your device page `compatibility-page` | page | 31 | mapped |  | 1 of 2 | Checks if a product fits your device, car or system |
+| Cleaning service website `cleaning-website` | page | 31 | reviewed | `trades-websites` `local-business-pages` | 2 of 2 | Whole site: home or office, price, booking |
+| Works with your device page `compatibility-page` | page | 31 | reviewed | `checkers-calculators` | 2 of 2 | Checks if a product fits your device, car or system |
 | Emergency information page `emergency-hub` | page | 31 | built | `emergency-and-public-works-pages` | 4 of 4 | All help for one emergency: what to do now, updates, numbers |
 | Employer profile page `employer-profile-page` | page | 31 | mapped |  | 0 of 2 | A company as a workplace: score, pay, reviews, jobs |
 | Insurance website `insurance-website` | page | 31 | built | `bank-and-insurance-websites` | 2 of 2 | Whole site: kinds of cover, quote, claims |
@@ -314,14 +314,14 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Skills section `skills-section` | section | 31 | mapped |  | 0 of 4 | What a person can do |
 | Community network website `social-network-website` | page | 31 | reviewed | `forum-home-pages` | 1 of 2 | Whole site: members, groups, stream |
 | University website `university-website` | page | 31 | built | `school-pages` | 1 of 4 | Whole site: courses, campus, applying, research |
-| Volunteer page `volunteer-page` | page | 31 | mapped |  | 0 of 2 | Roles, hours needed and signing up to help |
+| Volunteer page `volunteer-page` | page | 31 | built | `ways-to-give` | 1 of 2 | Roles, hours needed and signing up to help |
 | Product review website `affiliate-review-website` | page | 30 | reviewed | `comparisons` | 1 of 2 | Whole site: tests, best lists, links |
-| Bar and pub website `bar-website` | page | 30 | mapped |  | 0 of 2 | Whole site: drinks, events, hours, tables |
+| Bar and pub website `bar-website` | page | 30 | built | `local-business-pages` | 1 of 2 | Whole site: drinks, events, hours, tables |
 | Classified ads website `classifieds-website` | page | 30 | built | `selling-forms` | 2 of 3 | Whole site: groups, ads near me, post an ad |
 | Company policy or statement page `company-statement-page` | page | 30 | mapped |  | 0 of 3 | One approved text such as slavery, tax or environment, with year, signature and old versions |
-| Contest and giveaway page `contest-page` | page | 30 | mapped |  | 0 of 10 | Enter, get extra chances, read the rules |
+| Contest and giveaway page `contest-page` | page | 30 | built | `quiz-and-campaign-pages` | 2 of 10 | Enter, get extra chances, read the rules |
 | Courier website `courier-website` | page | 30 | built | `delivery-and-moving-websites` | 2 of 2 | Whole site: send, track, prices, drop-off points |
-| Church, mosque or temple website `faith-community-website` | page | 30 | mapped |  | 0 of 4 | Whole site: service times, first visit, talks, giving |
+| Church, mosque or temple website `faith-community-website` | page | 30 | built | `school-and-club-websites` | 1 of 4 | Whole site: service times, first visit, talks, giving |
 | Insurance landing page `insurance-quote-landing` | page | 30 | built | `bank-and-insurance-websites` | 2 of 2 | Cover in short and a price from few questions |
 | Investors section `investors-section` | section | 30 | reviewed | `proof-sections` | 1 of 3 | Who has put money into a young firm |
 | IT services website `it-services-website` | page | 30 | built | `manufacturer-and-it-firm-websites` | 2 of 2 | Whole site: support, projects, cases, contact |
@@ -332,8 +332,8 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Plumber website `plumber-website` | page | 30 | built | `trades-websites` | 2 of 3 | Urgent help, prices, call |
 | Product video page `product-video-page` | page | 30 | reviewed | `video-pages` | 1 of 2 | One film of the product with the next step |
 | Public works project page `public-works-project-page` | page | 30 | built | `emergency-and-public-works-pages` | 3 of 3 | What is being built in a place, why, the stage, and what it disrupts |
-| Spa and massage website `spa-website` | page | 30 | mapped |  | 0 of 3 | Whole site: treatments, packages, vouchers, booking |
-| Sports club website `sports-club-website` | page | 30 | mapped |  | 0 of 3 | Whole site: teams, matches, results, join |
+| Spa and massage website `spa-website` | page | 30 | built | `local-business-pages` | 1 of 3 | Whole site: treatments, packages, vouchers, booking |
+| Sports club website `sports-club-website` | page | 30 | built | `school-and-club-websites` | 2 of 3 | Whole site: teams, matches, results, join |
 | Theatre and concert hall website `theatre-website` | page | 30 | built | `cinema-and-theatre-websites` | 2 of 2 | Whole site: programme, seats, tickets, visit |
 | Therapist website `therapist-website` | page | 30 | built | `coach-and-therapist-websites` | 3 of 3 | Whole site: approach, topics, fees, first talk |
 | Yoga and Pilates studio website `yoga-studio-website` | page | 30 | built | `class-and-studio-websites` | 2 of 2 | Whole site: timetable, passes, teachers, first class |
@@ -342,42 +342,42 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Book page `book-page` | page | 29 | built | `book-pages` | 2 of 2 | Cover, blurb, sample, editions and shops |
 | Cinema website `cinema-website` | page | 29 | built | `cinema-and-theatre-websites` | 3 of 3 | Whole site: films, times, seats, snacks |
 | Coach website `coach-website` | page | 29 | built | `coach-and-therapist-websites` | 2 of 2 | Whole site: method, offers, free first talk |
-| Electrician website `electrician-website` | page | 29 | mapped |  | 1 of 2 | Services, emergency, certificates, call |
+| Electrician website `electrician-website` | page | 29 | reviewed | `trades-websites` `local-business-pages` | 2 of 2 | Services, emergency, certificates, call |
 | Electronics shop website `electronics-shop-website` | page | 29 | built | `shop-home-designs` | 1 of 2 | Whole site: specs, compare, deals |
-| Entry requirements by qualification `entry-requirements-by-qualification` | section | 29 | mapped |  | 0 of 3 | Shows which grades or papers a course asks for, for your country |
+| Entry requirements by qualification `entry-requirements-by-qualification` | section | 29 | built | `school-pages` | 1 of 3 | Shows which grades or papers a course asks for, for your country |
 | Food blog `food-blog` | page | 29 | built | `meal-planners` | 2 of 3 | Whole site: recipes by course, season and time |
 | Furniture shop website `furniture-website` | page | 29 | built | `beauty-furniture-and-flower-shops` | 2 of 2 | Whole site: rooms, materials, delivery |
-| Hospital website `hospital-website` | page | 29 | mapped |  | 0 of 3 | Whole site: departments, find a doctor, visitors, emergency |
+| Hospital website `hospital-website` | page | 29 | built | `clinic-websites` | 1 of 3 | Whole site: departments, find a doctor, visitors, emergency |
 | Personal trainer website `personal-trainer-website` | page | 29 | built | `coach-and-therapist-websites` | 2 of 2 | Whole site: plans, results, booking |
-| Physiotherapist website `physiotherapist-website` | page | 29 | mapped |  | 1 of 2 | Whole site: complaints, treatments, team, booking |
+| Physiotherapist website `physiotherapist-website` | page | 29 | reviewed | `clinic-websites` `local-business-pages` | 2 of 2 | Whole site: complaints, treatments, team, booking |
 | Recruitment agency website `recruitment-agency-website` | page | 29 | reviewed | `landing-pages` | 2 of 2 | Whole site: jobs, employers, send a CV |
 | Tutor website `tutor-website` | page | 29 | built | `coach-and-therapist-websites` | 2 of 2 | Whole site: subjects, results, trial lesson |
-| Vet website `vet-website` | page | 29 | mapped |  | 1 of 3 | Whole site: animals, services, emergency, booking |
+| Vet website `vet-website` | page | 29 | reviewed | `clinic-websites` `local-business-pages` | 2 of 3 | Whole site: animals, services, emergency, booking |
 | Author and speaker website `author-website` | page | 28 | built | `book-pages` | 2 of 2 | Whole site: books, talks, mailing list |
 | Background decoration `background-decoration` | component | 28 | mapped |  | 0 of 0 | Shape that only dresses a corner or background |
-| Bed and breakfast website `bed-and-breakfast-website` | page | 28 | mapped |  | 1 of 2 | Whole site: few rooms, breakfast, hosts, booking |
+| Bed and breakfast website `bed-and-breakfast-website` | page | 28 | reviewed | `hotel-websites` `local-business-pages` | 2 of 2 | Whole site: few rooms, breakfast, hosts, booking |
 | Book section `book-promo-section` | section | 28 | built | `book-pages` | 1 of 2 | A book with cover, blurb and where to buy |
 | Business update post `business-update-post` | component | 28 | mapped |  | 0 of 3 | News, offer or event a firm puts on its profile |
 | Care home and home care website `care-home-website` | page | 28 | built | `care-home-and-nursery-websites` | 3 of 3 | Whole site: care kinds, rooms, costs, visit |
 | Catering website `catering-website` | page | 28 | built | `wedding-and-catering-websites` | 2 of 2 | Whole site: menus, number of people, events, quote |
 | Gift and craft shop website `craft-shop-website` | page | 28 | built | `shop-home-designs` | 1 of 2 | Whole site: makers, made to order, gift wrap |
-| Destination and tourist board website `destination-website` | page | 28 | mapped |  | 1 of 3 | Whole site: sights, events, stays, planning a trip |
+| Destination and tourist board website `destination-website` | page | 28 | reviewed | `visit-pages` `landing-page-designs` | 2 of 3 | Whole site: sights, events, stays, planning a trip |
 | Event recap page `event-recap-page` | page | 28 | built | `event-pages` | 1 of 2 | Pictures, talks and results after an event |
 | Film page `film-page` | page | 28 | built | `cinema-and-theatre-websites` | 2 of 2 | Trailer, cast, times and where to watch |
 | Film maker website `filmmaker-website` | page | 28 | built | `portfolio-designs` | 1 of 2 | Whole site: showreel, projects, services |
 | Florist website `florist-website` | page | 28 | built | `beauty-furniture-and-flower-shops` | 2 of 2 | Bunches, delivery date, occasions |
 | Video game website `game-website` | page | 28 | built | `music-and-game-websites` | 3 of 3 | Whole site: trailer, features, news, buy |
-| Gardener and landscaper website `gardener-website` | page | 28 | mapped |  | 0 of 2 | Whole site: services, projects, seasons, quote |
-| Heating and air conditioning website `heating-cooling-website` | page | 28 | mapped |  | 0 of 2 | Whole site: repair, new system, plans, quote |
+| Gardener and landscaper website `gardener-website` | page | 28 | built | `trades-websites` | 2 of 2 | Whole site: services, projects, seasons, quote |
+| Heating and air conditioning website `heating-cooling-website` | page | 28 | built | `trades-websites` | 1 of 2 | Whole site: repair, new system, plans, quote |
 | Industrial supplier website `industrial-supplier-website` | page | 28 | built | `shop-home-designs` | 2 of 2 | Whole site: catalogue, data sheets, reorder, quote |
-| Interior designer website `interior-designer-website` | page | 28 | mapped |  | 1 of 3 | Whole site: rooms, ways of working, first talk |
+| Interior designer website `interior-designer-website` | page | 28 | reviewed | `portfolio-pages` | 2 of 3 | Whole site: rooms, ways of working, first talk |
 | Investor relations page `investor-page` | page | 28 | built | `investor-pages` | 3 of 3 | Results, reports, share price and dates for owners |
 | Jewellery website `jewellery-website` | page | 28 | built | `beauty-furniture-and-flower-shops` | 2 of 2 | Whole site: pieces, ring size, made to measure |
 | Language, music or dance school website `language-music-school-website` | page | 28 | built | `class-and-studio-websites` | 4 of 5 | Whole site: courses, levels, teachers, trial lesson |
-| Library website `library-website` | page | 28 | mapped |  | 0 of 2 | Whole site: catalogue, opening hours, events, my loans |
+| Library website `library-website` | page | 28 | built | `council-websites` | 1 of 2 | Whole site: catalogue, opening hours, events, my loans |
 | Freight and logistics website `logistics-website` | page | 28 | built | `delivery-and-moving-websites` | 2 of 2 | Whole site: services, quote, tracking |
 | Moving company website `moving-company-website` | page | 28 | built | `delivery-and-moving-websites` | 2 of 2 | Price by home and date, packing, storage |
-| Pharmacy website `pharmacy-website` | page | 28 | mapped |  | 0 of 3 | Whole site: refill, products, advice, branches |
+| Pharmacy website `pharmacy-website` | page | 28 | built | `clinic-websites` | 1 of 3 | Whole site: refill, products, advice, branches |
 | Popular times `popular-times` | component | 28 | mapped |  | 1 of 8 | How busy a place is by hour, and now |
 | Department page `public-body-page` | page | 28 | built | `council-websites` | 1 of 3 | What a public body does, news, people, contacts |
 | Rates page `rate-comparison-page` | page | 28 | built | `bank-and-insurance-websites` | 2 of 2 | Interest or exchange rates with terms and date |

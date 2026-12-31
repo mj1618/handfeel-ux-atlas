@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clickable prototype</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  html, body { height: 100%; } body { background: var(--surface-2); } h1, h2, h3, p { margin: 0; }
+  .app { height: 100dvh; min-height: 480px; display: grid; grid-template: auto minmax(0, 1fr) / 264px minmax(0, 1fr); grid-template-areas: "top top" "flows stage"; }
+  .top { grid-area: top; display: flex; align-items: center; gap: 8px 16px; min-height: 56px; padding: 8px 16px 8px 20px; border-bottom: 1px solid var(--line); background: var(--surface); } .top > div { flex: 1; min-width: 0; } .top h1 { font-size: var(--fs-14); line-height: 20px; } .top label { display: flex; align-items: center; gap: 8px; }
+  .hints { display: flex; align-items: center; gap: 8px; }
+  .flows { grid-area: flows; min-width: 0; overflow: auto; padding: 20px 12px; border-right: 1px solid var(--line); background: var(--surface); } .flows h2, .sheet h2 { padding: 0 8px 8px; font-size: var(--fs-13); font-weight: var(--fw-strong); }
+  .flow { display: grid; gap: 2px; width: 100%; padding: 10px 8px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .flow:hover { background: var(--wash-1); } .flow[aria-pressed=true] { background: var(--wash-accent); } .flow b { font-weight: var(--fw-strong); }
+  .stage { grid-area: stage; min-width: 0; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+  #room { min-width: 0; min-height: 0; overflow: hidden; display: grid; place-items: center; padding: 20px 20px 4px; }
+  .hold { position: relative; } .device { position: absolute; left: 0; top: 0; transform-origin: 0 0; overflow: hidden; background: var(--surface); } .has-frame .device { border: 11px solid var(--strong); border-radius: 48px; box-shadow: var(--shadow); } .no-frame .device { border: 1px solid var(--line-press); }
+  .ctl { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 8px; padding: 8px 16px 14px; } .ctl p { min-width: 210px; text-align: center; } .ctl p b { font-weight: var(--fw-strong); } .say { flex-basis: 100%; display: flex; justify-content: center; align-items: center; gap: 8px; min-height: 24px; text-align: center; }
+  /* The drawn screens: 390 by 780. In a product these come from the design file. */
+  .scr { position: absolute; inset: 0; overflow: auto; scrollbar-width: none; background: var(--surface); color: var(--text); font-size: 16px; line-height: 1.5; cursor: default; user-select: none; } .scr.over { background: var(--scrim); display: grid; align-items: end; } .scr.over.side { align-items: stretch; justify-items: start; }
+  .scr header { display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 20px; border-bottom: 1px solid var(--line); font-weight: 650; } .scr header > :nth-child(2) { flex: 1; } .in { padding: 20px; display: grid; gap: 14px; } .scr h3 { font-size: 27px; line-height: 1.15; letter-spacing: -.02em; font-weight: 650; text-wrap: balance; } .scr h4 { margin: 0; font-size: 19px; } .scr svg.room { display: block; width: 100%; height: auto; border-radius: 12px; }
+  .hot { position: relative; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; padding: 0; } .hot:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .hot::after { content: ''; position: absolute; inset: -5px; border-radius: 12px; border: 3px solid var(--accent); background: color-mix(in srgb, var(--accent) 20%, transparent); opacity: 0; pointer-events: none; transition: opacity var(--dur-2); } .is-hint .hot::after, .hot:hover::after { opacity: 1; } .no-hint .hot::after { opacity: 0 !important; }
+  .big { display: block; width: 100%; padding: 14px 20px; border-radius: 10px; background: var(--text); color: var(--surface); font-weight: 600; text-align: center; } .ico { display: grid; place-items: center; width: 40px; height: 40px; margin: 0 -4px 0 -8px; }
+  .line { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 12px; align-items: center; } .thumb { overflow: hidden; border-radius: 8px; } .row { display: flex; justify-content: space-between; gap: 12px; width: 100%; padding: 14px 0; border-bottom: 1px solid var(--line); } .day { display: flex; justify-content: space-between; width: 100%; padding: 14px 16px; border: 1px solid var(--line-press); border-radius: 10px; } .day.on { border-color: var(--text); box-shadow: inset 0 0 0 1px var(--text); font-weight: 600; }
+  .sw { display: flex; gap: 10px; } .sw i { width: 32px; height: 32px; border-radius: 50%; background: var(--accent-2); } .sw i + i { background: color-mix(in oklab, var(--accent-2) 45%, var(--text)); } .sw i:first-child { box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--text); }
+  .up { padding: 24px 20px 32px; border-radius: 20px 20px 0 0; background: var(--surface); display: grid; gap: 14px; } .left { width: 290px; padding: 12px 24px; background: var(--surface); }
+  .find { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid var(--line-field); border-radius: 10px; }
+  @media (prefers-reduced-motion: no-preference) { .scr.is-new { animation: push .24s var(--ease-out); } .scr.is-back { animation: pull .24s var(--ease-out); } .scr.over.is-new { animation: fade .18s; } @keyframes push { from { transform: translateX(100%); } } @keyframes pull { from { transform: translateX(-40%); opacity: .4; } } @keyframes fade { from { opacity: 0; } } }
+  .small { display: none; }
+  @media (max-width: 860px) { .app { grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); grid-template-areas: "top" "stage"; } .flows, .top .wide { display: none; } .small { display: inline-flex; } .top { padding: 6px 8px 6px 16px; } .ctl { padding: 6px 8px 10px; background: var(--surface); border-top: 1px solid var(--line); } .ctl p:not(.say) { min-width: 0; flex: 1; } #room { padding: 12px; } .set { display: grid; gap: 20px; } .set .flow { padding: 12px 8px; } }
+  @media (max-width: 640px) { #room { padding: 0; } .no-frame .device { border: 0; } }
+</style>
+</head>
+<body>
+<div class="app no-hint" id="app">
+  <header class="top"><div><h1 class="ui-truncate">Buying a desk on a phone</h1><p class="ui-small ui-muted ui-truncate">Drawn by Malik Osei, version 4</p></div>
+    <span class="hints wide"><span class="ui-small ui-muted" id="hl">Show where to press</span><span class="ui-segment" role="group" aria-labelledby="hl" data-hints><button type="button" value="miss">After a miss</button><button type="button" value="always">Always</button><button type="button" value="never">Never</button></span></span>
+    <label class="wide"><input class="ui-switch" type="checkbox" role="switch" id="frame" checked>Phone frame</label>
+    <button class="ui-btn ui-btn--icon ui-btn--ghost small" type="button" data-ui-dialog="more" aria-label="Flows and hints"><i data-ui-icon="menu"></i></button></header>
+  <nav class="flows" aria-label="Flows"><h2>Start from</h2><div data-flows></div></nav>
+  <main class="stage"><div class="room" id="room"><div class="hold" id="hold"><div class="device" id="device" role="group" aria-label="Prototype"></div></div></div>
+    <div class="ctl"><button class="ui-btn ui-btn--icon" type="button" id="prev" aria-label="Screen before"><i data-ui-icon="arrow-left"></i></button><p id="where" role="status"></p><button class="ui-btn ui-btn--icon" type="button" id="next" aria-label="Next screen"><i data-ui-icon="arrow-right"></i></button><button class="ui-btn" type="button" id="again" data-ui-key="r"><i data-ui-icon="refresh"></i>Restart</button><p class="say ui-small ui-muted" id="say" role="status"></p></div></main>
+</div>
+<dialog class="ui-dialog ui-dialog--sheet" id="more"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Flows and hints</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body set"><div data-flows></div><div><p class="ui-small ui-muted" id="hl2" style="margin-bottom:8px">Show where to press</p><span class="ui-segment" role="group" aria-labelledby="hl2" data-hints><button type="button" value="miss">After a miss</button><button type="button" value="always">Always</button><button type="button" value="never">Never</button></span></div></div></dialog>
+<script>
+{
+  const $ = (id) => document.getElementById(id), all = (s, r = document) => [...r.querySelectorAll(s)], I = ui.icon;
+  const pic = '<svg class="room" viewBox="0 0 480 300" role="img" aria-label="A fold-down desk below a window"><rect width="480" height="300" fill="color-mix(in oklab, var(--accent) 16%, var(--surface))"/><rect y="240" width="480" height="60" fill="color-mix(in oklab, var(--accent-2) 24%, var(--surface))"/><rect x="56" y="36" width="120" height="126" rx="4" fill="var(--surface)"/><path d="M116 36v126M56 99h120" stroke="color-mix(in oklab, var(--accent) 45%, var(--surface))" stroke-width="5"/><rect x="170" y="168" width="250" height="12" rx="3" fill="var(--accent-2)"/><path d="M190 180l34 60M400 180l-34 60" stroke="var(--accent-2)" stroke-width="8"/><rect x="262" y="96" width="104" height="60" rx="5" fill="var(--text)"/><path d="M314 156v12M292 168h44" stroke="var(--text)" stroke-width="6"/><path d="M206 168v-48l24-24" fill="none" stroke="var(--accent)" stroke-width="6"/><path d="M216 82l34 26-22 14-24-18z" fill="var(--accent)"/></svg>';
+  /* `hot` is a place that leads on. Everything else is only drawn. */
+  const hot = (go, inner, c = '', how = '', label = '') => `<button class="hot ${c}" type="button" data-go="${go}" data-how="${how}" ${label ? `aria-label="${label}"` : ''}>${inner}</button>`;
+  const bar = (back, t = 'Harrow Street Office') => `<header>${back ? hot(back, I('arrow-left'), 'ico', 'back', 'Back') : hot('menu', I('menu'), 'ico', 'over', 'Menu')}<span>${t}</span><span>${I('cart')}</span></header>`;
+  const item = `<div class="line"><span class="thumb">${pic}</span><span><b>Fold-down desk</b><br>Oak, 90 cm</span><b>$389</b></div>`;
+  const S = {
+    guide: ['Guide', () => `${bar()}<div class="in">${pic}<h3>How to set up a home office in a small room</h3><p>You need less space than you think: a wall of 90 cm, a window beside you and one good lamp.</p>${hot('desk', 'See the fold-down desk', 'big')}<h4>Measure the wall first</h4><p>Stand where the chair will go and pull it back as if you were getting up. You need 75 cm behind the desk.</p></div>`],
+    desk: ['Fold-down desk', () => `${bar('guide', 'Desks')}<div class="in">${pic}<div><h3>Fold-down desk</h3><p>90 cm wide, folds to 12 cm</p></div><h4>$389</h4><div class="sw" role="img" aria-label="Oak or walnut"><i></i><i></i></div><p>In stock. Delivered in 3 days.</p>${hot('added', 'Add to basket', 'big', 'over')}</div>`],
+    added: ['Added to basket', () => `<div class="up"><h4>In your basket</h4>${item}${hot('basket', 'Go to basket', 'big')}${hot('desk', '<b>Keep looking</b>', '', 'back')}</div>`, 'over'],
+    basket: ['Basket', () => `${bar('desk', 'Basket')}<div class="in">${item}<div class="row"><span>Delivery</span><span>Free</span></div><div class="row"><b>Total</b><b>$389</b></div><p>Have a voucher?</p>${hot('delivery', 'Choose a delivery day', 'big')}</div>`],
+    delivery: ['Delivery day', () => `${bar('basket', 'Delivery')}<div class="in"><h3>When shall we come?</h3><div class="day"><span>Wed 30 December</span><span>8 to 12</span></div>${hot('done', '<span>Thu 31 December</span><span>12 to 4</span>', 'day on')}<div class="day"><span>Sat 2 January</span><span>8 to 12</span></div><p>We call half an hour before.</p></div>`],
+    done: ['Order placed', () => `<header><span></span><span>Harrow Street Office</span></header><div class="in"><h3>Thank you, we come on Thursday</h3><p>31 December, 12 to 4. We call half an hour before.</p>${item}</div>`],
+    menu: ['Menu', () => `<div class="left">${hot('guide', I('x'), 'ico', 'back', 'Close menu')}<div>${hot('desk', '<b>Desks</b>', 'row')}<div class="row">Chairs</div>${hot('find', '<b>Guides</b>', 'row')}<div class="row">Orders</div></div></div>`, 'over side'],
+    find: ['Guides', () => `${bar('', 'Guides')}<div class="in"><div class="find">${I('search')}<span>small room</span></div><p>2 guides</p>${hot('guide', `<span class="line"><span class="thumb">${pic}</span><span><b>How to set up a home office in a small room</b><br>4 minutes</span></span>`)}<div class="line"><span class="thumb">${pic}</span><span><b>Light for a room without windows</b><br>3 minutes</span></div></div>`],
+  };
+  const FLOWS = [['Buy a desk', 'From the guide to the delivery day', ['guide', 'desk', 'added', 'basket', 'delivery', 'done']], ['Find a guide', 'From the list to the page', ['find', 'guide']]];
+  let flow = 0, trail = [], hints = 'miss', first = true, framed = true, flash;
+  const here = () => trail.at(-1), over = (s) => S[s][2] || '';
+  all('[data-flows]').forEach((b) => { b.innerHTML = FLOWS.map(([n, d, l], i) => `<button class="flow" type="button" data-flow="${i}"><b>${n}</b><span class="ui-small ui-muted">${d}, ${l.length} screens</span></button>`).join(''); });
+  function screens(how) {
+    const under = over(here()) ? trail.findLast((s) => !over(s)) : null, dev = $('device'), had = dev.contains(document.activeElement);
+    dev.innerHTML = (under ? `<div class="scr" inert>${S[under][1]()}</div>` : '') + `<div class="scr ${over(here())} ${how ? 'is-' + how : ''}" data-s="${here()}">${S[here()][1]()}</div>`;
+    if (had) { const f = dev.querySelector('.scr:not([inert]) .hot'); f ? f.focus({ preventScroll: true }) : $('again').focus({ preventScroll: true }); }
+  }
+  function draw(how) { screens(how); state(); fit(); }
+  function state() {
+    const list = FLOWS[flow][2], at = list.indexOf(here()), end = !$('device').querySelector('.scr:not([inert]) .hot');
+    $('where').innerHTML = `<b>${S[here()][0]}</b> <span class="ui-muted ui-num">${at < 0 ? 'beside the flow' : `${at + 1} of ${list.length}`}</span>`; $('prev').disabled = trail.length < 2 && at <= 0; $('next').disabled = at === list.length - 1;
+    const show = hints === 'always' || (hints === 'miss' && first); $('app').classList.toggle('is-hint', show); $('app').classList.toggle('no-hint', hints === 'never');
+    $('say').textContent = end ? 'This is the end of the flow.' : show ? 'Press a marked place.' : hints === 'never' ? '' : 'Press anywhere else to see what works.';
+    all('[data-hints] button').forEach((b) => b.setAttribute('aria-pressed', b.value === hints)); all('[data-flow]').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.flow === flow));
+  }
+  function go(to, how) { first = false; clearTimeout(flash); if (how === 'back') { const i = trail.lastIndexOf(to); trail = i >= 0 ? trail.slice(0, i + 1) : [to]; } else trail.push(to); draw(how === 'back' ? 'back' : 'new'); ui.say(S[to][0]); }
+  function start(f = flow) { flow = f; trail = [FLOWS[f][2][0]]; first = true; draw(); }
+  function step(d) { const l = FLOWS[flow][2], i = l.indexOf(here()); if (d < 0 && trail.length > 1) { trail.pop(); first = false; draw('back'); } else if (d < 0 && i > 0) { trail = [l[i - 1]]; draw('back'); } else if (d > 0 && i < l.length - 1) go(i < 0 ? l[0] : l[i + 1]); }
+  function miss() { if (hints === 'never') return; clearTimeout(flash); const any = $('device').querySelector('.scr:not([inert]) .hot'); if (!any) { $('say').textContent = 'Nothing leads on from here. Restart to go again.'; return; } $('app').classList.add('is-hint'); $('say').textContent = 'Nothing happens there. The marked places work.'; flash = setTimeout(state, 1400); }
+  $('device').addEventListener('click', (e) => { const h = e.target.closest('.hot'); if (h) { go(h.dataset.go, h.dataset.how); ui.settle($('device').lastElementChild, 250); } else miss(); });
+  document.addEventListener('ui:change', (e) => { if (e.target.closest('[data-hints]')) { hints = e.detail.value; first = false; state(); } });
+  document.addEventListener('click', (e) => { const f = e.target.closest('[data-flow]'); if (f) { start(+f.dataset.flow); if ($('more').open) ui.close('more'); } });
+  $('prev').onclick = () => step(-1); $('next').onclick = () => step(1); $('again').onclick = () => start(); $('frame').onchange = (e) => { framed = e.target.checked; fit(); };
+  addEventListener('keydown', (e) => { if (e.target.closest('.ui-segment, dialog, input')) return; if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
+  /* The frame has the size of a phone and is made smaller to fit. On a phone the prototype takes the screen. */
+  function fit() { const r = $('room'), cs = getComputedStyle(r), w = r.clientWidth - parseFloat(cs.paddingLeft) * 2, h = r.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom), small = innerWidth <= 640, f = framed && !small; $('app').classList.toggle('has-frame', f); $('app').classList.toggle('no-frame', !f);
+    const b = f ? 22 : small ? 0 : 2, dw = small ? w : 390 + b, k = small ? Math.min(1, w / 390) : Math.min(1, w / dw, h / (780 + b)), dh = small ? h / k : 780 + b, d = $('device'); d.style.cssText = `width:${small ? w / k : dw}px;height:${dh}px;transform:scale(${k});box-sizing:border-box`; $('hold').style.cssText = `width:${small ? w : dw * k}px;height:${dh * k}px`; }
+  new ResizeObserver(fit).observe($('room'));
+  document.addEventListener('ui:state', () => { const s = ui.state; hints = 'miss'; framed = s !== 'no-frame'; $('frame').checked = framed; start(0); const jump = { missed: 2, overlay: 3, end: 6, 'no-frame': 5 }[s]; if (jump) { trail = FLOWS[0][2].slice(0, jump); first = false; draw(); } if (s === 'missed') { miss(); clearTimeout(flash); } if (s === 'no-frame') { hints = 'always'; state(); } });
+}
+</script>
+</body>
+</html>

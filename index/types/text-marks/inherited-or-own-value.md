@@ -3,7 +3,7 @@
 
 Each field says whether it follows the company or has its own value, and can go back.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-marks.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-marks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Branches, teams, stores, projects or pages that take their settings from a level above and differ in a few

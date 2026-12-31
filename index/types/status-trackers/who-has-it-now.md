@@ -3,7 +3,7 @@
 
 The steps are people: who said yes, whose turn it is and how long they have had it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md
 Rebuild it with the product's own components. 
 
 - Best for: Purchase orders, expenses, leave, contracts and content that need a yes from several people in turn.

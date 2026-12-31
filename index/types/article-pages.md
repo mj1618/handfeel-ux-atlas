@@ -3,8 +3,8 @@
 
 Let someone read an article, or find one part of it, without distraction.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-6 options, most useful first. Usefulness 71 of 100, which is how likely a normal product needs this. Also called: blog post, blog post layout, article template, reading page, story page, long read, news article, post detail page, scrollytelling, live blog, sidenotes, article layout with table of contents, longform article, footnotes.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: article-pages/told-in-pictures.
+7 options, most useful first. Usefulness 71 of 100, which is how likely a normal product needs this. Also called: blog post, blog post layout, article template, reading page, story page, long read, news article, post detail page, scrollytelling, live blog, sidenotes, article layout with table of contents, longform article, footnotes, infographic, visual summary, fact sheet, data story, key figures page, in numbers.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If something is happening now and the facts will be different in an hour: **Live updates page (live blog)** (`live-updates-page`). Each entry can be published in a minute, the state of things stays on top, and nobody has to find out what changed in a rewritten text. Write a normal article once it is over.
 - If the point is a change over time or a place, and you can draw it: **Full-width visual story (scrollytelling)** (`full-width-visual-story`). One picture that changes with the text shows cause and effect better than six pictures between paragraphs. It costs days for each story and is half as long again to scroll, so save it for a few a year.
 - If readers check sources, or the asides are half the pleasure: essays, law, research, annotated guides: **Article with margin notes (sidenotes)** (`article-with-margin-notes`). A note is read with one move of the eye and the place in the text is never lost. With fewer than about four notes, put them at the end of a single column.
+- If a few figures are the story, and people will pass it on as a picture: **Facts told in pictures (infographic)** (`told-in-pictures`). Six figures with a drawing each are read in a minute and still make sense without the page. Not tested yet.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Full-width visual story (scrollytelling) | 5 to 8 steps, plus text | Skip link, then scroll | The picture carries the text | Press down, press back | After the end | Picture on top, text below | Days of drawing and testing |
 | Live updates page (live blog) | 10 to 100 short entries | By time or key moment | Facts, summary, filters | Under the newest figure only | The full article, later | Facts stay on top | Someone on duty throughout |
 | Article with margin notes (sidenotes) | 1,000 words and up | Scroll or search | Notes, level with their lines | No press, look right | After the end | Notes open under the paragraph | Short notes to write |
+| Facts told in pictures (infographic) | 4 to 8 facts, one sentence each | Look: all in one or two screens | Nothing, the page is the picture | One source line at the end | Link to the full story | One fact under the other | A drawing for each fact |
 
 ## Options
 
@@ -59,6 +61,11 @@ Short entries with times, newest first, below a strip with the latest facts. Bes
 Footnotes stand in the margin, next to the line they belong to. Best for: Essays, research, law, history and annotated guides with five notes or more. Avoid when: Most readers are on phones, or the piece has two footnotes. In the test: Checking a source costs a glance. For everything else it is a plain column.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages/article-with-margin-notes.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-pages/previews/article-with-margin-notes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-pages/previews/article-with-margin-notes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-pages/article-with-margin-notes.html)
 
+### 7. Facts told in pictures (infographic) (`told-in-pictures`)
+
+Six numbered facts, each with a drawing, a large figure and one sentence. Save it as a picture. Best for: Results, yearly figures, surveys and explanations that people share in slides, chats and posts. Avoid when: The reasons matter more than the figures. Then write the article, and put one of these figures in it.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages/told-in-pictures.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-pages/previews/told-in-pictures.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-pages/previews/told-in-pictures-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-pages/told-in-pictures.html)
+
 ## Pitfalls
 
 - Jumps inside the page that leave no trace in the history. After a note or a part, Back has to return to the line, not leave the article.
@@ -73,6 +80,7 @@ Footnotes stand in the margin, next to the line they belong to. Best for: Essays
 - Tables, code and long words that push a phone page sideways. Let the block scroll by itself, never the page.
 - New entries that push a live page down under the reader.
 - Forgetting print: header, buttons and side column out, notes and link targets in.
+- An infographic that is only an image: no text for screen readers and search, and too small to read on a phone. Build it from text and drawings, and make the picture from that.
 
 ## Test results
 
@@ -103,6 +111,6 @@ Goals:
 
 ## Often used with it
 
-[Blog and news front pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [Case study and customer story pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-study-pages.md), [Changelog and release pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages.md), [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md), [Navbars](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md), [Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md), [Links](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-links.md), [Images and captions](https://mj1618.github.io/handfeel-ux-atlas/index/types/images.md), [Text styles and lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles.md), [Light and dark mode switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/light-dark-switches.md), [Sign in to continue and guest access](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-walls.md), [Calls to action, newsletter and contact](https://mj1618.github.io/handfeel-ux-atlas/index/types/calls-to-action.md)
+[Blog and news front pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [Case study and customer story pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-study-pages.md), [Changelog and release pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages.md), [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md), [Navbars](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md), [Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md), [Heat maps, scatter plots, histograms and risk matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts.md), [Sharing and discussing charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/sharing-charts.md), [Links](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-links.md), [Images and captions](https://mj1618.github.io/handfeel-ux-atlas/index/types/images.md), [Text styles and lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles.md), [Light and dark mode switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/light-dark-switches.md), [Sign in to continue and guest access](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-walls.md), [Calls to action, newsletter and contact](https://mj1618.github.io/handfeel-ux-atlas/index/types/calls-to-action.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=article-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.json

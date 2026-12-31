@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test that finds your level</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p, ol, ul { margin: 0; } [tabindex="-1"]:focus { outline: 0; }
+  .top { display: flex; align-items: center; gap: var(--sp-3); min-height: 56px; padding: 6px var(--sp-6) 6px var(--sp-4); border-bottom: 1px solid var(--line); } .top b { font-size: var(--fs-14); font-weight: var(--fw-strong); min-width: 0; } .top .ui-btn:last-child { margin-left: auto; }
+  .stage { max-width: 720px; margin: 0 auto; padding: var(--sp-8) var(--sp-4) var(--sp-10); } .big { font-family: var(--font-display); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; } .lead { margin-top: 6px; font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; }
+  /* the scale: five parts, those still possible are tinted */
+  .scale { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; padding: 0; list-style: none; } .scale li { display: grid; align-content: start; gap: 6px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); overflow-wrap: anywhere; hyphens: auto; } .scale li::before { content: ''; height: 10px; border-radius: 5px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-press); } .scale li.is-open { color: var(--text); } .scale li.is-open::before { background: color-mix(in oklab, var(--accent) 38%, var(--surface)); box-shadow: none; }
+  .where { margin: var(--sp-3) 0 var(--sp-8); color: var(--text-muted); font-size: var(--fs-14); }
+  .q { min-width: 0; margin: 0; padding: 0; border: 0; } .q legend { padding: 0; font-size: var(--fs-20); line-height: 30px; font-weight: var(--fw-strong); text-wrap: pretty; } .opts { display: grid; gap: var(--sp-2); margin-top: var(--sp-4); }
+  .opt { display: grid; grid-template-columns: 20px minmax(0, 1fr); align-items: center; gap: 12px; min-height: 48px; padding: 11px 14px; border: 1px solid var(--line-press); border-radius: var(--r-md); font-size: var(--fs-16); line-height: 24px; cursor: pointer; overflow-wrap: anywhere; } .opt .ui-radio { margin: 0; } .opt:hover { background: var(--wash-1); } .opt:has(:checked) { border-color: var(--accent); background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); } .opt:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; } .opt :focus-visible { outline: 0; }
+  .go { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-6); } .ui-error { margin-top: var(--sp-3); }
+  .parts { margin-top: var(--sp-6); padding: 0; list-style: none; border-top: 1px solid var(--line-press); } .parts li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; gap: var(--sp-3); min-height: 60px; padding: 10px 0; border-bottom: 1px solid var(--line); } .parts li > .ui-icon { width: 24px; height: 24px; color: var(--text-muted); } .parts b { font-weight: var(--fw-medium); } .parts .is-here b { font-weight: var(--fw-strong); } .parts .is-here > .ui-icon { color: var(--accent); } .parts small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  @media (max-width: 640px) { .stage { padding-top: var(--sp-5); } .big { font-size: 22px; line-height: 28px; } .scale li { font-size: 0; gap: 0; } .go .ui-btn { flex: 1 1 auto; min-height: 48px; } .where { margin-bottom: var(--sp-6); } }
+</style>
+</head>
+<body>
+<header class="top"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="leave" aria-label="Back to the course"><i data-ui-icon="arrow-left"></i></button><b>Security basics</b><button class="ui-btn ui-btn--ghost" type="button" id="stop" hidden>Stop here</button></header>
+<main class="stage" id="stage"></main>
+<script>
+{
+  const $ = (id) => document.getElementById(id), esc = ui.escape, S = $('stage');
+  const PART = [['First steps', 'Passwords and locked screens, 20 minutes'], ['Fake messages', 'Emails, texts and calls, 25 minutes'], ['Customer data', 'What may be shared, and how, 30 minutes'], ['Working away', 'Networks, devices and travel, 20 minutes'], ['Helping others', 'What to do when something happened, 25 minutes']];
+  /* level: a right answer speaks for having passed this part. The first answer is the right one; they are mixed when shown. */
+  const Q = [
+    [1, 'You leave your desk for a coffee. What do you do with your screen?', 'Lock it', 'Turn it down', 'Leave it, it is only a minute', 'Close the lid halfway'], [1, 'Which password is the hardest to guess?', 'lamp-otter-velvet-prune', 'Summer2026!', 'P@ssw0rd-Sales', 'qwerty-8841'], [1, 'A colleague needs your password for a moment. What do you say?', 'No, and you ask IT to give her access', 'Yes, but only today', 'Yes, on paper', 'Yes, by chat'], [1, 'How often may you use the same password?', 'For one account only', 'For all work accounts', 'For two or three', 'As often as you like if it is long'],
+    [2, 'A text message says your bank account is locked and gives a link. What do you do?', 'Open the bank’s app yourself', 'Open the link and look', 'Reply STOP', 'Call the number in the message'], [2, 'What shows most clearly that an email is fake?', 'The address after the @ is not theirs', 'It has a button', 'It does not use your name', 'It is about a parcel'], [2, 'Your phone asks you to approve a sign-in that is not yours. What do you do?', 'Deny it and tell IT', 'Approve it, so that it stops', 'Leave it', 'Switch the phone off'], [2, 'You opened a link in a fake email, but typed nothing. What now?', 'Report it now', 'Nothing, because you typed nothing', 'Delete the email', 'Restart the computer'],
+    [3, 'A customer asks by phone for the address you have for her. What comes first?', 'Check that it is her', 'Read it out', 'Send it by email', 'Say that you have none'], [3, 'You need a list of customers for a mailing. Which columns do you export?', 'Only those the mailing needs', 'All, to be safe', 'All but the phone number', 'It makes no difference'], [3, 'You sent an invoice to the wrong customer. Who has to know?', 'The person in charge of data protection', 'Nobody, if it was small', 'Only the wrong customer', 'Only your team'], [3, 'An old customer list lies in your downloads. What do you do?', 'Delete it, the system has the current one', 'Keep it for later', 'Move it to the shared folder', 'Email it to yourself'],
+    [4, 'You work in a café. What protects a customer file best?', 'Your phone’s own connection and a privacy screen', 'The café’s password', 'A seat in the corner', 'Working fast'], [4, 'You find a USB stick in the car park. What do you do with it?', 'Give it to IT without plugging it in', 'Plug it in to find out whose it is', 'Try it in an old computer', 'Leave it at reception'], [4, 'Border staff ask you to unlock your work laptop. What was the best preparation?', 'Travelling with a laptop that holds no customer files', 'A long password', 'Switching it off', 'A sticker with the company name'], [4, 'You lost your work phone on Saturday evening. When do you report it?', 'Right away', 'On Monday morning', 'After looking for two days', 'When you have a new one'],
+  ].map(([level, q, ...a], i) => ({ level, q, a, i, turn: (i * 7) % 4 }));
+  const MOST = 9; let odds, asked, view, now, hits;
+  /* How likely each starting part is. After each answer the odds shift; a guess is right one time in four. */
+  const known = (part, level) => [.2, .22, .25, .35, .85, .95, .97, .98][Math.max(0, Math.min(7, part - level + 3))], sum = (l) => l.reduce((s, x) => s + x, 0), best = () => odds.indexOf(Math.max(...odds)) + 1;
+  const open = () => odds.map((p, i) => [i + 1, p]).filter(([, p]) => p >= .09).map(([i]) => i);
+  function pick() { /* the question that splits what is still possible most evenly */
+    const left = Q.filter((q) => !asked.includes(q.i)), gap = (q) => Math.abs(sum(odds.filter((_, i) => i + 1 > q.level)) - .5); return left.sort((a, b) => gap(a) - gap(b) || a.i - b.i)[0]; }
+  function answer(right) { hits += right; asked.push(now.i); odds = odds.map((p, i) => p * (right === null || !right ? 1 - known(i + 1, now.level) : known(i + 1, now.level))); const t = sum(odds); odds = odds.map((p) => p / t); if (Math.max(...odds) >= .74 || asked.length >= MOST) return end(); now = pick(); view = 'ask'; draw(); }
+  const reset = () => { odds = [.2, .2, .2, .2, .2]; asked = []; hits = 0; now = pick(); view = 'start'; };
+  const end = (why = '') => { view = why || 'result'; draw(); };
+  const scale = () => { const o = open(); return `<ol class="scale" aria-hidden="true">${PART.map(([n], i) => `<li class="${o.includes(i + 1) ? 'is-open' : ''}">${n}</li>`).join('')}</ol>`; };
+  const span = () => { const o = open(); return o.length === 5 ? 'You could start at any of the five parts.' : o.length === 1 ? `It looks like part ${o[0]}, ${PART[o[0] - 1][0]}.` : `It is between part ${o[0]}, ${PART[o[0] - 1][0]}, and part ${o.at(-1)}, ${PART[o.at(-1) - 1][0]}.`; };
+  const list = (here, each) => `<ol class="parts">${PART.map(([n, d], i) => `<li class="${i + 1 === here ? 'is-here' : ''}">${ui.icon(i + 1 < here ? 'check' : i + 1 === here ? 'arrow-right' : 'circle')}<span><b>${i + 1}. ${n}</b><small>${i + 1 < here ? 'You can skip it. It stays open.' : d}</small></span>${each(i + 1)}</li>`).join('')}</ol>`;
+  function draw(focus = true) {
+    $('stop').hidden = view !== 'ask' || !asked.length;
+    if (view === 'start') S.innerHTML = `<h1 class="big" tabindex="-1">Find out where to start</h1><p class="lead">Up to ${MOST} questions, about 3 minutes. They get harder or easier with your answers, and it is no exam: nobody sees them.</p><div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-do="ask">Find my level</button><button class="ui-btn ui-btn--lg" type="button" data-do="choose">I know where to start</button></div>`;
+    else if (view === 'ask') { const a = now.a.map((t, i) => [t, i]), m = a.slice(now.turn).concat(a.slice(0, now.turn));
+      S.innerHTML = `${scale()}<p class="where" id="where">${span()}</p><form novalidate><fieldset class="q"><legend tabindex="-1" id="lg">${now.q}</legend><div class="opts">${m.map(([t, i]) => `<label class="opt"><input class="ui-radio" type="radio" name="a" value="${i}"><span>${t}</span></label>`).join('')}</div></fieldset><p class="ui-error" id="e" hidden>${ui.icon('alert', 'sm')}<span>Choose an answer, or say that you do not know.</span></p><div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg">Next</button><button class="ui-btn ui-btn--ghost ui-btn--lg" type="button" data-do="dunno">I do not know</button></div></form>`; }
+    else if (view === 'choose') S.innerHTML = `<h1 class="big" tabindex="-1">Where do you want to start?</h1>${list(0, (i) => `<button class="ui-btn" type="button" data-part="${i}" aria-label="Start at part ${i}">Start</button>`)}<div class="go"><button class="ui-btn ui-btn--ghost" type="button" data-do="start">Take the short test instead</button></div>`;
+    else { const b = best(), early = view === 'stopped'; S.innerHTML = `<h1 class="big" tabindex="-1">Start at part ${b}: ${PART[b - 1][0]}</h1><p class="lead">${early ? `You stopped after ${asked.length === 1 ? 'one question' : `${asked.length} questions`}, so this is a first guess. If it is too easy or too hard, change it.` : b === 1 ? 'The course begins with what you were not sure about.' : b === 5 ? 'You know the first four parts. Only the last one is left.' : `You know what comes before it. The harder questions show that part ${b} is new to you.`}</p>
+      <div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-part="${b}">Start part ${b}</button>${early ? '<button class="ui-btn ui-btn--lg" type="button" data-do="ask">Go on with the questions</button>' : ''}</div>${list(b, (i) => (i === b ? '' : `<button class="ui-btn ui-btn--ghost" type="button" data-part="${i}" aria-label="Start at part ${i} instead">Start here</button>`))}<div class="go"><button class="ui-btn ui-btn--ghost" type="button" data-do="again">Take the test again</button></div>`; }
+    if (focus) { scrollTo(0, 0); (S.querySelector('legend') || S.querySelector('h1')).focus({ preventScroll: true }); ui.settle(S); }
+  }
+  S.addEventListener('submit', (e) => { e.preventDefault(); const c = S.querySelector('input:checked'); if (!c) { $('e').hidden = false; S.querySelector('input').focus(); ui.say('Choose an answer, or say that you do not know.'); return; } answer(c.value === '0'); ui.say(view === 'ask' ? span() : ''); });
+  S.addEventListener('change', () => { if ($('e')) $('e').hidden = true; });
+  S.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (d.part) return ui.toast(`Part ${d.part}, ${PART[d.part - 1][0]}, opens here.`); if (d.do === 'dunno') answer(false); else if (d.do === 'again') { reset(); view = 'ask'; draw(); } else if (d.do) { view = d.do; draw(); } });
+  $('stop').onclick = () => end('stopped'); $('leave').onclick = () => ui.toast('Your answers are kept. The course opens here.');
+  document.addEventListener('keydown', (e) => { if (view === 'ask' && /^[1-4]$/.test(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey) { const r = S.querySelectorAll('input[type=radio]')[e.key - 1]; r.checked = true; r.focus(); $('e').hidden = true; } });
+  document.addEventListener('ui:state', () => { const s = hf.preview && ui.state === 'default' ? 'harder' : ui.state; reset(); const run = (l) => { view = 'ask'; l.forEach((r) => { if (view === 'ask') answer(r); }); };
+    if (s === 'question') view = 'ask'; if (s === 'harder') run([true]); if (s === 'easier') run([false, false]); if (s === 'result') { view = 'ask'; while (view === 'ask') answer(now.level < 3); } if (s === 'stopped') { run([true, false]); view = 'stopped'; } if (s === 'choose') view = 'choose'; draw(false); });
+}
+</script>
+</body>
+</html>

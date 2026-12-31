@@ -134,7 +134,7 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Delete a choice and move its records `delete-value-and-move-records` | component | 37 | built | `project-settings` | 2 of 4 | A category or stage still in use is deleted: choose where its records go |
 | Ranked picks list `listicle` | page | 37 | reviewed | `comparisons` | 1 of 3 | A numbered list of the best choices with a reason for each |
 | Report viewer `report-viewer` | screen | 37 | built | `file-viewers` | 0 of 3 | Read, page through, print and export a finished report |
-| Comment on a cell `cell-comment` | component | 36 | mapped |  | 0 of 2 | A note or talk tied to one cell or row |
+| Comment on a cell `cell-comment` | component | 36 | built | `comments` | 1 of 2 | A note or talk tied to one cell or row |
 | Drag between lists `drag-between-lists` | component | 36 | reviewed | `multi-selects` | 1 of 3 | Move or assign things by dragging from one list to another |
 | Field history `field-history` | component | 36 | reviewed | `change-history` | 1 of 2 | Earlier values of one field, with who and when |
 | Fill handle `fill-handle` | element | 36 | reviewed | `editable-grids` | 3 of 3 | Drag a corner to copy a value or go on with a series |
@@ -159,7 +159,7 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Chart data range and series `chart-data-source` | component | 30 | built | `spreadsheet-parts` | 2 of 4 | Choose which cells feed a chart: rows or columns, each series, its name and order |
 | Formula help while typing `formula-help` | component | 30 | built | `spreadsheet-parts` | 2 of 6 | Suggests functions and explains each part as it is typed |
 | Property grid `property-grid` | component | 30 | built | `side-panels` | 2 of 2 | Every setting of a thing as a name and a value to edit |
-| Lock a record `record-lock` | element | 30 | mapped |  | 0 of 3 | Close a reviewed record against change; unlocking needs the right and sometimes a reason |
+| Lock a record `record-lock` | element | 30 | built | `read-only-forms` | 1 of 3 | Close a reviewed record against change; unlocking needs the right and sometimes a reason |
 | Pause live updates `refresh-paused` | component | 30 | reviewed | `data-tables` `log-explorers` | 2 of 2 | Stop the rows from moving while someone reads |
 | Scenarios `scenario-manager` | screen | 30 | built | `budgets-forecasts` | 1 of 3 | Named sets of inputs to swap and compare |
 | Sheet tabs `sheet-tabs` | component | 30 | built | `spreadsheet-parts` | 1 of 4 | Several sheets of one file, as tabs along the bottom |
@@ -170,7 +170,7 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Formula bar `formula-bar` | component | 28 | built | `spreadsheet-parts` | 1 of 4 | Shows and edits what is really in the chosen cell |
 | What I changed today `my-recent-changes` | screen | 28 | reviewed | `change-history` | 1 of 1 | Someone's own edits on all records, each to put back |
 | Remove duplicate rows `remove-duplicate-rows` | component | 28 | built | `spreadsheet-parts` | 1 of 3 | Choose what counts as the same and see how many rows go |
-| League table `standings` | component | 28 | mapped |  | 0 of 6 | Teams by points, with form and who goes up or down |
+| League table `standings` | component | 28 | built | `stacked-lists` | 1 of 6 | Teams by points, with form and who goes up or down |
 | Turned table `transposed-table` | component | 28 | mapped |  | 1 of 2 | Records as columns and their facts as rows |
 | Value that flashes on change `value-flash` | element | 28 | reviewed | `data-tables` | 2 of 5 | A figure lights up briefly when it changes |
 | Weather page `weather-page` | screen | 28 | built | `weather-forecasts` | 5 of 5 | Now, the next hours and the days ahead |

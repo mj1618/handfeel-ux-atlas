@@ -71,4 +71,4 @@ The picture stays on top at 42 percent of the height and moves by itself to the 
 
 - [Accessibility issue report](https://mj1618.github.io/handfeel-ux-atlas/index/types/reading-settings/accessibility-issue-list.md): Problems with the worst first. Each opens to show the place, who it affects and the fix.
 - [Inspections and safety checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections.md): Go through the same checks on the spot, record what is wrong with proof, and get it put right.
-- [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md): See what changed in a text, say yes or no to each change, and go back if needed.
+- [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md): See what changed or which way is better, say yes or no, and go back if needed.

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recovered work after a crash</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p { margin: 0; } h1:focus { outline: 0; }
+  .ui-page { max-width: 976px; margin-inline: auto; width: 100%; gap: var(--sp-5); } .ui-pagehead h1 { overflow-wrap: anywhere; text-wrap: balance; }
+  .files { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-press); } .files li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 4px var(--sp-4); align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); } .files li > .ui-icon { width: 24px; height: 24px; color: var(--text-muted); } .files b { display: block; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .files p { line-height: 21px; } .files small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .do { display: flex; flex-wrap: wrap; gap: var(--sp-2); justify-content: flex-end; }
+  .foot { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5); } .ver { display: flex; flex-direction: column; border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; } .ver header { padding: 12px 16px; border-bottom: 1px solid var(--line); background: var(--surface-2); } .ver header b { display: block; font-size: var(--fs-16); line-height: 24px; } .ver header small { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .ver .text { flex: 1; padding: 16px; } .ver footer { padding: 0 16px 16px; }
+  .text p { margin: 0 0 12px; line-height: 24px; overflow-wrap: anywhere; } ins { text-decoration: none; background: color-mix(in oklab, var(--good) 18%, var(--surface)); border-radius: 3px; padding: 1px 2px; } del { background: color-mix(in oklab, var(--bad) 13%, var(--surface)); border-radius: 3px; padding: 1px 2px; }
+  .doc { max-width: 720px; } .doc textarea { min-height: 260px; line-height: 24px; } .doc .ui-alert { flex-wrap: wrap; margin-bottom: var(--sp-4); } .doc .ui-alert__body { flex: 1 1 260px; }
+  @media (max-width: 720px) { .two { grid-template-columns: minmax(0, 1fr); } .two .ver:first-child { order: 2; } .files li { grid-template-columns: 24px minmax(0, 1fr); } .do { grid-column: 2; justify-content: flex-start; margin-top: 8px; } .foot .ui-btn { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#x"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">N</span>Northfield Goods</a><nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#x">Products</a><a class="ui-tab" href="#x" aria-current="page">Documents</a></nav><div class="ui-navbar__end"><span class="ui-avatar ui-avatar--sm ui-avatar--5" role="img" aria-label="Signed in as Sam Taylor">ST</span></div></header>
+<header class="ui-topbar"><span class="ui-truncate">Documents</span></header>
+<main class="ui-page"><div class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="h1" tabindex="-1"></h1></div><p class="ui-pagehead__lead" id="lead"></p></div><div id="body" class="ui-stack ui-stack--lg"></div></main>
+<script>
+{
+  const $ = (id) => document.getElementById(id), esc = ui.escape;
+  /* old = last saved, text = rescued. No old: the file was never saved. */
+  const START = () => [
+    { id: 'mug', name: 'Product text, ceramic mug', at: '9:57 am', saved: '9:12 am', more: '25 words more', old: 'A sturdy everyday mug with a wide handle. It holds 350 ml.\n\nWash it by hand.\n\nMade in Bendigo.', text: 'A sturdy everyday mug with a wide handle. It holds 350 ml and stacks neatly.\n\nSafe in the dishwasher.\n\nMade in Bendigo. Every mug is glazed by hand, so no two are quite the same. Small marks in the glaze are not a fault.' },
+    { id: 'price', name: 'Letter to shops about the new prices for 2027', at: '9:56 am', saved: 'yesterday, 5:40 pm', more: '10 words less', old: 'From 1 January our prices go up by 4%. We are sorry about this and hope that you understand.\n\nOrders placed until 31 December keep the old price.', text: 'From 1 January our prices go up by 4%.\n\nOrders placed until 15 January keep the old price.' },
+    { id: 'none', name: 'Untitled document', at: '9:41 am', saved: null, more: '20 words', old: null, text: 'Ideas for the stall in March: the blue glaze, a set of four cups, and a price for damaged pieces.' } ];
+  const LATER = '11 January'; let F, view, cur, from;
+  const n = (c, w = 'document') => `${c} ${c === 1 ? w : `${w}s`}`, btn = (d, t, more = '', id = '') => `<button class="ui-btn ${more}" type="button" data-do="${d}"${id ? ` data-id="${id}"` : ''}>${t}</button>`;
+  const paras = (t) => t.split('\n\n').map((p) => `<p>${p}</p>`).join('');
+  /* word by word: the longest run of words that both have */
+  function marks(a, b) { const A = a.split(/(\s+|[.,])/).filter(Boolean), B = b.split(/(\s+|[.,])/).filter(Boolean), L = Array.from({ length: A.length + 1 }, () => Array(B.length + 1).fill(0)); for (let i = A.length - 1; i >= 0; i--) for (let j = B.length - 1; j >= 0; j--) L[i][j] = A[i] === B[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+    let i = 0, j = 0; const l = [], r = []; while (i < A.length || j < B.length) { if (i < A.length && j < B.length && A[i] === B[j]) { l.push([0, A[i++]]); r.push([0, B[j++]]); } else if (j >= B.length || i < A.length && L[i + 1][j] >= L[i][j + 1]) l.push([1, A[i++]]); else r.push([1, B[j++]]); }
+    const out = (list, tag) => { let s = '', on = 0; list.forEach(([m, w], k) => { const gap = /^\s+$/.test(w), brk = w.includes('\n'); const want = gap ? (brk ? 0 : on && list[k + 1]?.[0] ? 1 : 0) : m; if (want !== on) { s += want ? `<${tag}>` : `</${tag}>`; on = want; } s += esc(w); }); return paras(s + (on ? `</${tag}>` : '')); }; return [out(l, 'del'), out(r, 'ins')]; }
+  const row = (f) => `<li>${ui.icon('file')}<div><b>${esc(f.name)}</b><p>Rescued from ${f.at}, ${f.more}</p><small>${f.saved ? `Last saved ${/am|pm/.test(f.saved) && !/yes/.test(f.saved) ? `today, ${f.saved}` : f.saved}` : 'Never saved: this is the only copy'}</small></div><div class="do">${btn('open', 'Open', '', f.id)}${f.old ? btn('compare', 'Compare', 'ui-btn--ghost', f.id) : ''}<button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-do="drop" data-id="${f.id}" aria-label="Throw away the rescued ${esc(f.name)}">${ui.icon('trash')}</button></div></li>`;
+  function draw(focus = true) {
+    const f = F.find((x) => x.id === cur), H = $('h1'), L = $('lead'), B = $('body');
+    if (view === 'list') { H.textContent = `We rescued ${n(F.length)} for you`; L.textContent = 'The program closed unexpectedly today at 9:58 am. ' + (F.length > 1 ? 'These had changes that were not saved.' : 'It had changes that were not saved.'); B.innerHTML = `<ul class="files">${F.map(row).join('')}</ul><div class="foot">${F.length > 1 ? btn('all', `Open all ${F.length}`, 'ui-btn--primary') : ''}${btn('later', 'Decide later')}</div>`; }
+    if (view === 'compare') { const [a, b] = marks(f.old, f.text); H.textContent = f.name; L.textContent = 'Which one do you want to go on with? Nothing is deleted until you choose.'; B.innerHTML = `<div class="two"><section class="ver"><header><b>Last saved</b><small>${/yes/.test(f.saved) ? 'Yesterday, 5:40 pm' : `Today, ${f.saved}`}</small></header><div class="text">${a}</div><footer>${btn('old', 'Use the saved one')}</footer></section><section class="ver"><header><b>Rescued</b><small>Today, ${f.at}, ${f.more}</small></header><div class="text">${b}</div><footer>${btn('new', 'Use the rescued one', 'ui-btn--primary')}</footer></section></div><div class="foot">${btn('both', 'Keep both')}${btn('back', 'Back to the list', 'ui-btn--ghost')}</div>`; }
+    if (view === 'doc') { H.textContent = f.name; L.textContent = f.done ? 'Saved today, 10:06 am' : 'Not saved yet'; B.innerHTML = `<div class="doc">${f.done ? '' : `<div class="ui-alert ui-alert--info">${ui.icon('history')}<div class="ui-alert__body"><p class="ui-alert__title">This is the rescued version from ${f.at}</p><p>${f.old ? 'The last saved one stays as it is until you save.' : 'It was never saved. Give it a place now.'}</p></div>${btn('save', 'Save', 'ui-btn--primary')}${f.old ? btn('compare', 'Compare', '', f.id) : ''}</div>`}<textarea class="ui-textarea" id="t" aria-label="Text of the document">${esc(f.text)}</textarea><div class="foot" style="margin-top:var(--sp-4)">${F.some((x) => !x.done) ? btn('back', f.done ? 'Back to the rescued documents' : 'Back to the list', 'ui-btn--ghost') : btn('home', 'All documents', 'ui-btn--ghost')}</div></div>`; }
+    if (view === 'home') { H.textContent = 'Documents'; L.textContent = ''; B.innerHTML = `${F.length ? `<div class="ui-alert">${ui.icon('history')}<div class="ui-alert__body"><p class="ui-alert__title">${n(F.length, 'rescued document')} waiting</p><p>Kept until ${LATER}.</p></div>${btn('back', 'Show')}</div>` : ''}<ul class="files">${[['Product text, ceramic mug', 'Today'], ['Letter to shops about the new prices for 2027', 'Yesterday'], ['Return address labels', '14 December']].map(([a, d]) => `<li>${ui.icon('file')}<div><b>${a}</b><small>Saved ${d.toLowerCase()}</small></div></li>`).join('')}</ul>`; }
+    if (focus) { scrollTo(0, 0); $('h1').focus({ preventScroll: true }); ui.settle(B); }
+  }
+  const go = (v, id = cur) => { view = v; cur = id; draw(); }, rest = () => { F = F.filter((x) => !x.done); go(F.length ? 'list' : 'home'); };
+  const settle = (t, keep) => { const old = [...F]; F = F.filter((x) => x.id !== cur); go(F.length ? 'list' : 'home'); ui.toast(t, { action: 'Undo', ms: 10000, onAction() { F = old; go('list'); } }); };
+  $('body').addEventListener('input', (e) => { if (e.target.id === 't') F.find((x) => x.id === cur).text = e.target.value; });
+  $('body').addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b) return; const d = b.dataset.do, id = b.dataset.id;
+    if (d === 'open') go('doc', id); if (d === 'compare') go('compare', id); if (d === 'back') rest(); if (d === 'home') { F = []; go('home'); } if (d === 'later') { go('home'); }
+    if (d === 'new') go('doc'); if (d === 'old') settle('You go on with the saved one. The rescued one is gone.'); if (d === 'both') settle(`Saved beside it as “${F.find((x) => x.id === cur).name}, rescued”`);
+    if (d === 'drop') { cur = id; settle(F.find((x) => x.id === id).old ? 'Rescued version thrown away' : 'Untitled document thrown away'); }
+    if (d === 'save') { F.find((x) => x.id === cur).done = true; draw(); ui.toast('Saved'); }
+    if (d === 'all') { const c = F.length; go('doc', F[0].id); ui.toast(`${c} documents are open, each in its own tab. None is saved yet.`); } });
+  document.addEventListener('ui:state', () => { const s = ui.state; F = START(); cur = 'mug'; view = { compare: 'compare', opened: 'doc', later: 'home', 'all-settled': 'home' }[s] || 'list'; if (s === 'all-settled') F = []; if (s === 'only-one') F = [F[2]]; draw(false); });
+}
+</script>
+</body>
+</html>

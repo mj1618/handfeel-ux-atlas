@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Document tray to file later</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  html { height: 100%; } body { height: 100%; background: var(--surface); } .brand svg { width: 22px; height: 22px; color: var(--accent); } h1, h2, h3, p { margin: 0; } [hidden] { display: none !important; }
+  .page { max-width: 1280px; margin: 0 auto; padding: 20px 32px 32px; } .page > header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 16px; } .page > header h1 { margin-right: auto; }
+  .work { display: grid; grid-template-columns: 300px minmax(0, 1fr) 300px; gap: 24px; align-items: start; }
+  .tray { min-width: 0; display: grid; gap: 12px; } .docs { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .doc { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; width: 100%; padding: 10px 8px; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .doc:hover { background: var(--wash-1); } .doc[aria-current=true] { background: var(--wash-accent); } .doc .ui-icon { margin-top: 1px; color: var(--text-muted); } .doc:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .doc b { font-weight: var(--fw-medium); }
+  .self { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .look { min-width: 0; padding: 20px; border-radius: var(--r-lg); background: var(--surface-2); display: grid; justify-items: center; } .ui-paper { width: min(100%, 460px); min-height: 520px; padding: 32px; box-sizing: border-box; font-size: 13px; line-height: 20px; overflow-wrap: anywhere; } .ui-paper h3 { font-size: 20px; line-height: 28px; margin: 18px 0 10px; } .ui-paper table { width: 100%; border-collapse: collapse; margin: 14px 0; } .ui-paper td { padding: 6px 0; border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent); vertical-align: top; } .ui-paper td:last-child { text-align: right; white-space: nowrap; padding-left: 12px; } .ui-paper .r { text-align: right; }
+  .ui-paper.is-scan { transform: rotate(-1.1deg); } .ui-paper.is-faint { color: light-dark(var(--text-muted), color-mix(in oklab, var(--bg) 70%, var(--text))); filter: blur(1.1px); } .nolook { display: grid; justify-items: center; align-content: center; gap: 8px; min-height: 360px; text-align: center; }
+  .form { display: grid; gap: 16px; } .form h2 { font-size: var(--fs-16); } .from { overflow-wrap: anywhere; } .act { display: flex; gap: 8px; } .act .ui-btn--primary { flex: 1; }
+  .addr { margin: 0; padding: 0; list-style: none; } .addr li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; } .addr b { display: block; font-weight: var(--fw-medium); }
+  .back { display: none; }
+  @media (max-width: 1080px) { .work { grid-template-columns: 260px minmax(0, 1fr); } .form { grid-column: 2; } .look { grid-column: 2; } .tray { grid-row: 1 / 3; } }
+  @media (max-width: 760px) { .page { padding: 16px; } .page > header h1 { flex: 1; } .work { grid-template-columns: minmax(0, 1fr); gap: 16px; } .look, .form { grid-column: 1; } .tray { grid-row: auto; } .work:not(.is-open) :is(.look, .form) { display: none; } .work.is-open .tray { display: none; } .work.is-open .back { display: flex; justify-self: start; } .look { padding: 12px; } .ui-paper { min-height: 0; max-height: 300px; overflow: auto; padding: 20px; } .act { position: sticky; bottom: 0; padding: 12px 0; background: var(--surface); } .doc { padding-block: 12px; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand brand" href="#x"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M10 16.500C4 12.500 5 5.500 10 2.500c5 3 6 10 0 14ZM10 18.500V8"/></svg>Fern Lane</a><nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#x">Orders</a><a class="ui-tab" href="#x">Products</a><a class="ui-tab" href="#x">Customers</a><a class="ui-tab" href="#x" aria-current="page">Files</a></nav><div class="ui-navbar__end"><span class="ui-avatar ui-avatar--sm ui-avatar--3" role="img" aria-label="Signed in as Priya">PR</span></div></header>
+<header class="ui-topbar"><span class="ui-truncate">Files</span></header>
+<main class="page">
+  <header><h1 class="ui-title">Tray</h1><button class="ui-btn" type="button" data-ui-dialog="mail"><i data-ui-icon="mail"></i>Addresses</button><label class="ui-btn"><i data-ui-icon="upload"></i>Add files<input class="ui-sr" type="file" multiple id="pick"></label></header>
+  <div class="work" id="work">
+    <section class="tray" aria-label="Files to sort"><span class="ui-segment" role="group" aria-label="Whose tray" id="whose" style="display:flex"><button type="button" value="shared" style="flex:1">Shared</button><button type="button" value="mine" style="flex:1">Only me</button></span>
+      <label class="ui-drop ui-drop--sm" id="drop"><i data-ui-icon="upload"></i><span>Drop files, sort them later</span><input type="file" multiple aria-label="Choose files for the tray"></label>
+      <ul class="docs" id="docs"></ul><p class="self" id="self"></p></section>
+    <button class="ui-btn ui-btn--ghost back" type="button" id="back"><i data-ui-icon="arrow-left"></i>Tray</button>
+    <section class="look" id="look" aria-label="The document"></section>
+    <form class="form" id="form" aria-label="Name and file"><h2 id="f-h" tabindex="-1" style="outline:0">Name and file it</h2><p class="ui-small ui-muted from" id="from"></p>
+      <div class="ui-field"><label class="ui-label" for="name">Name</label><textarea class="ui-textarea" id="name" rows="2" style="min-height:64px" aria-describedby="name-h"></textarea><p class="ui-help" id="name-h"></p></div>
+      <div class="ui-field"><label class="ui-label" for="folder">Folder</label><div class="ui-combo" data-ui-combo id="combo"><div class="ui-control"><i data-ui-icon="folder"></i><input class="ui-input" id="folder" placeholder="Find a folder"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show folders"><i data-ui-icon="up-down sm"></i></button></div><div class="ui-listbox" role="listbox" aria-label="Folders" id="folders"></div></div><p class="ui-error" id="folder-e" hidden><i data-ui-icon="alert sm"></i><span>Choose a folder first</span></p></div>
+      <label class="ui-choice" id="always-l"><input class="ui-check" type="checkbox" id="always"><span id="always-t"></span></label>
+      <div class="act"><button class="ui-btn ui-btn--primary" id="file">File and next</button><button class="ui-btn" type="button" id="later">Later</button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="del" aria-label="Delete"><i data-ui-icon="trash"></i></button></div></form>
+    <section class="ui-empty" id="none" hidden style="grid-column: 2 / -1"><i data-ui-art="done"></i><h3>The tray is empty</h3><p id="none-t"></p></section>
+  </div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="mail"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Send files in by email</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><p>Files sent to the tray wait here. A folder with its own address files them by itself.</p><ul class="addr" id="addr"></ul></div></dialog>
+<script>
+{
+  const $ = (id) => document.getElementById(id), esc = ui.escape, I = ui.icon;
+  const FOLDERS = ['Suppliers / Birchwell Ceramics', 'Suppliers / Harden Lighting', 'Finance / Bills 2026', 'Finance / Receipts December', 'Shop / Lease', 'Team / Contracts', 'Marketing / Winter sale 2026'];
+  const MAIL = [['Tray', 'tray@files.fernlane.example', 'waits to be sorted'], [FOLDERS[0], 'birchwell@files.fernlane.example', '3 filed by itself this week'], [FOLDERS[3], 'receipts@files.fernlane.example', '1 filed by itself this week'], [FOLDERS[4], 'lease@files.fernlane.example', 'nothing yet']];
+  const lines = (a) => `<table>${a.map(([x, y]) => `<tr><td>${x}</td><td>${y}</td></tr>`).join('')}</table>`;
+  /* `name` and `folder` are read from the page and only suggested */
+  const DOCS = () => [
+    { id: 1, tray: 'shared', file: 'scan_0412.pdf', by: 'office@birchwell.example', how: 'mail', at: '9:12 am', name: 'Birchwell invoice 2291, 18 December 2026', folder: 0, page: `<b>Birchwell Ceramics</b><br>4 Kiln Lane, Castlemaine<h3>Tax invoice 2291</h3><p>18 December 2026</p><p>To Fern Lane, 22 Rose Street, Fitzroy</p>${lines([['Mug, sage, 48 pieces', '$624.00'], ['Bowl, large, 12 pieces', '$288.00'], ['Freight', '$45.00'], ['<b>Total with GST</b>', '<b>$1,052.70</b>']])}<p>Please pay by 17 January 2027.</p>` },
+    { id: 2, tray: 'shared', file: 'IMG_7781.jpg', by: 'Malik Osei', how: 'phone', at: '8:40 am', name: 'Taxi receipt, 27 December 2026', folder: 3, scan: true, page: `<p style="text-align:center"><b>Northside Cabs</b><br>Receipt 88213</p>${lines([['27 Dec 2026, 6:52 pm', ''], ['Fitzroy to Castlemaine Road', ''], ['Fare', '$31.40'], ['Card fee', '$0.60'], ['<b>Paid by card</b>', '<b>$32.00</b>']])}<p style="text-align:center">Thank you</p>` },
+    { id: 3, tray: 'shared', file: 'Document (3).pdf', by: 'Noor Haddad', how: 'upload', at: 'Yesterday', name: 'Shop lease, rent from March 2027', folder: 4, page: `<p>Rose Street Property<br>21 December 2026</p><h3>Your rent from 1 March 2027</h3><p>Dear Priya</p><p>The rent for the shop at 22 Rose Street goes from $3,850 to $3,960 a month on 1 March 2027. Everything else in the lease stays the same.</p><p>Please sign the copy and send it back by 31 January.</p><p>Helen Marsh</p>` },
+    { id: 4, tray: 'shared', file: 'fax-2026-12-23-1140.tif', by: 'Scanner in the office', how: 'scan', at: '23 Dec', name: '', folder: null, faint: true, page: `<h3>Delivery n te</h3><p>Harden Li ht ng</p>${lines([['Pendant, 6', ''], ['Table la p, 4', '']])}<p>Received by</p>` },
+    { id: 5, tray: 'shared', file: 'winter-sale-photos-from-birchwell-all-originals-unedited.zip', by: 'office@birchwell.example', how: 'mail', at: '22 Dec', name: 'Winter sale photos from Birchwell', folder: 6, none: '64 photos, 210 MB' },
+    { id: 6, tray: 'mine', file: 'scan_0398.pdf', by: 'You', how: 'scan', at: '19 Dec', name: 'Work contract Elliot Vance, signed', folder: 5, page: `<h3>Work contract</h3><p>Between Fern Lane and Elliot Vance</p>${lines([['Starts', '1 February 2027'], ['Hours a week', '30'], ['Place', 'Fitzroy']])}<p>Signed on 18 December 2026.</p>` },
+  ];
+  const HOW = { mail: 'mail', phone: 'mobile', upload: 'upload', scan: 'printer' }; let docs, tray, at, filed, seq = 100;
+  const mine = () => docs.filter((d) => d.tray === tray), cur = () => docs.find((d) => d.id === at), can = (d) => d && !d.busy;
+  $('folders').innerHTML = FOLDERS.map((f, i) => { const [a, b] = f.split(' / '); return `<div class="ui-option" role="option" data-value="${i}" data-label="${f}"><span class="ui-two"><span>${b}</span><small>${a}</small></span></div>`; }).join('');
+  $('addr').innerHTML = MAIL.map(([f, a, n], i) => `<li><span><b>${f}</b><span id="a${i}">${a}</span><br><span class="ui-small ui-muted">${n}</span></span><button class="ui-btn ui-btn--sm" type="button" data-ui-copy="#a${i}" aria-label="Copy the address of ${f}">Copy</button></li>`).join('');
+  function side() {
+    const l = mine(); document.querySelectorAll('#whose button').forEach((b) => { b.textContent = `${b.value === 'mine' ? 'Only me' : 'Shared'} (${docs.filter((d) => d.tray === b.value).length})`; b.setAttribute('aria-pressed', b.value === tray); });
+    $('docs').innerHTML = l.map((d) => `<li><button class="doc" type="button" data-id="${d.id}" aria-current="${d.id === at}">${I(HOW[d.how])}<span class="ui-two"><b class="ui-truncate">${esc(d.file)}</b><small>${esc(d.by)}, ${d.at}</small></span></button></li>`).join(''); $('docs').hidden = !l.length;
+    $('self').textContent = tray === 'mine' ? 'Nobody else sees these files until you file them.' : `Everybody in the team sees these files. ${4 + filed} more went to their folder by themselves this week.`;
+  }
+  function open(id, focus) {
+    at = id; const d = cur(), no = !d; $('look').hidden = $('form').hidden = no; $('none').hidden = !no; side(); if (no) { $('work').classList.remove('is-open'); $('none-t').textContent = tray === 'mine' ? 'Files you add here are yours alone until you file them.' : 'New files arrive by email, from phones and from the scanner.'; if (focus) document.querySelector('#whose [aria-pressed=true]').focus(); return; }
+    $('look').innerHTML = d.none ? `<div class="nolook">${I('file')}<b>No preview for this kind of file</b><span class="ui-small ui-muted">${d.none}</span></div>` : `<article class="ui-paper ${d.scan ? 'is-scan' : ''} ${d.faint ? 'is-faint' : ''}" tabindex="0" aria-label="${esc(d.file)}">${d.page}</article>`;
+    $('from').textContent = `${d.file}, from ${d.by}`; $('name').value = d.typed ?? d.name; $('name-h').textContent = d.name ? 'Suggested from what the page says.' : 'The page could not be read. Type a name.'; $('folder-e').hidden = true; $('always').checked = false; $('always-l').hidden = d.how !== 'mail'; $('always-t').textContent = `Always file mail from ${d.by} there`;
+    const v = d.folderNow ?? d.folder; if ($('combo').uiSet) $('combo').uiSet(v === null ? '' : String(v)); if (focus) { ($('name').value ? $('f-h') : $('name')).focus({ preventScroll: true }); }
+  }
+  const keep = () => { const d = cur(); if (d) { d.typed = $('name').value; const v = $('combo').uiValue; d.folderNow = v === '' || v == null ? null : +v; } };
+  function take(text) { const d = cur(), l = mine(), i = l.indexOf(d), before = [...docs], n = filed; docs = docs.filter((x) => x !== d); const next = mine()[Math.min(i, mine().length - 1)]; open(next?.id, true); ui.settle($('form')); ui.toast(text, { action: 'Undo', ms: 10000, onAction() { docs = before; filed = n; open(d.id, true); } }); }
+  $('form').onsubmit = (e) => { e.preventDefault(); keep(); const d = cur(); if (d.folderNow === null) { $('folder-e').hidden = false; $('folder').focus(); return; } if (!d.typed.trim()) { $('name').focus(); $('name-h').textContent = 'Type a name first.'; return; } const all = $('always').checked && docs.filter((x) => x !== d && x.by === d.by).length; take(`Filed in ${FOLDERS[d.folderNow].split(' / ')[1]}${$('always').checked ? `. Mail from ${d.by} goes there from now on` : ''}`); };
+  $('later').onclick = () => { keep(); const l = mine(), i = l.indexOf(cur()), n = l[(i + 1) % l.length]; if (l.length < 2) { ui.toast('It stays in the tray. It is the only one.'); return; } open(n.id, true); ui.say(`Stays in the tray. Now ${n.file}`); };
+  $('del').onclick = () => take('Moved to the trash');
+  $('combo').addEventListener('ui:change', () => { $('folder-e').hidden = true; });
+  $('docs').addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (!b) return; keep(); open(+b.dataset.id); $('work').classList.add('is-open'); if (innerWidth <= 760) $('f-h').focus({ preventScroll: true }); else $('docs').querySelector(`[data-id="${at}"]`).focus(); scrollTo(0, 0); });
+  $('back').onclick = () => { keep(); $('work').classList.remove('is-open'); $('docs').querySelector(`[data-id="${at}"]`)?.focus(); };
+  $('whose').addEventListener('ui:change', (e) => { keep(); tray = e.detail.value; $('work').classList.remove('is-open'); open(mine()[0]?.id); });
+  function add(files) { keep(); const l = [...files].map((f) => ({ id: seq++, tray, file: f.name, by: 'You', how: 'upload', at: 'Now', name: f.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' '), folder: null, none: `${Math.max(1, Math.round(f.size / 1024))} KB` })); if (!l.length) return; docs = [...l, ...docs]; open(at ?? l[0].id); ui.toast(`${l.length === 1 ? '1 file is' : `${l.length} files are`} in the ${tray === 'mine' ? 'tray only you see' : 'shared tray'}`); }
+  $('drop').addEventListener('ui:files', (e) => add(e.detail.files)); $('pick').onchange = (e) => { add(e.target.files); e.target.value = ''; };
+  document.addEventListener('ui:state', () => queueMicrotask(() => { const s = ui.state; ui.toast.clear(); docs = DOCS(); filed = 0; tray = s === 'only-me' ? 'mine' : 'shared'; if (s === 'empty') docs = []; open({ unreadable: 4, 'no-preview': 5 }[s] ?? mine()[0]?.id); $('work').classList.toggle('is-open', ['unreadable', 'no-preview', 'filed', 'open'].includes(s)); if (s === 'addresses') ui.open('mail'); if (s === 'filed') $('form').requestSubmit(); }));
+}
+</script>
+</body>
+</html>

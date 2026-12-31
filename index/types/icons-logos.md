@@ -4,7 +4,7 @@
 Use small pictures that people recognise, and that still make sense without the picture.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 91 of 100, which is how likely a normal product needs this. Also called: icon, icons, iconography, icon set, icon with text, icon button, glyph, pictogram, logo, logotype, wordmark, logomark, brand mark, company logo, logo fallback, monogram, initials, favicon, tab icon, favicon badge, app icon, illustration, spot illustration, empty state illustration.
+8 options, most useful first. Usefulness 91 of 100, which is how likely a normal product needs this. Also called: icon, icons, iconography, icon set, icon with text, icon button, glyph, pictogram, logo, logotype, wordmark, logomark, brand mark, company logo, logo fallback, monogram, initials, favicon, tab icon, favicon badge, app icon, illustration, spot illustration, empty state illustration, launcher icon, home screen icon, adaptive icon, maskable icon, touch icon, themed icon, tinted icon, co-branding, partner branding, co-brand header, partner lock-up, logo lockup, powered by.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If your product lives in a browser tab: **Browser tab icon (favicon)** (`browser-tab-icon`). With twenty tabs open only the icon is left to find you by.
 - If you show customers, suppliers or partners by their logos: **Company logo with fallback** (`partner-logo-with-fallback`). Logos have every shape and some are missing. Equal boxes and letters keep the list calm.
 - If a page is empty, or a step is easier to show than to say: **Spot illustration and pictogram** (`spot-illustration`). One drawing makes an empty page look meant, not broken.
+- If people put your app or web app on their home screen: **App icon for the home screen** (`app-icon`). The phone cuts the shape and changes the colours. One picture has to survive all of it.
+- If two companies or public bodies offer one service: **Two logos together** (`two-logos-together`). People see who is behind it, and whom to ask, before they enter anything.
 
 ## Compare
 
@@ -26,6 +28,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Browser tab icon (favicon) | Shape and colour | 16 px | Browser tab, bookmarks | A grey globe | A whole name at 16 px |
 | Company logo with fallback | The name beside it | 40 px, tiles 88 px | Lists, records, partner pages | Two letters | Wide logos too small |
 | Spot illustration and pictogram | The words below it | 48 to 160 px | Empty pages, steps, topics | Nothing is lost | Decoration that fills the screen |
+| App icon for the home screen | One mark and one colour | 1024 px, shown at 24 to 60 | Home screen, store, notices | A letter on grey | Edges cut off by the phone |
+| Two logos together | Both names | 24 to 32 px high | Header, sign-in, emails, footer | Write both names as text | Nobody knows who is responsible |
 
 ## Options
 
@@ -59,6 +63,16 @@ Logos of other firms in equal boxes, with two letters when there is none. Best f
 One drawing on an empty page, or a small one for each topic or step. Best for: First visit, empty pages, help topics, steps that are easier to show. Avoid when: A panel, a table or a search result is empty, or people see the page every day.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/icons-logos/spot-illustration.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/icons-logos/previews/spot-illustration.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/icons-logos/previews/spot-illustration-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/icons-logos/spot-illustration.html)
 
+### 7. App icon for the home screen (`app-icon`)
+
+One square picture that still works when the phone cuts it round, darkens it or makes it one colour. Best for: Phone apps, and web apps that can be installed. Avoid when: The product only lives in a browser tab: the favicon is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/icons-logos/app-icon.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/icons-logos/previews/app-icon.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/icons-logos/previews/app-icon-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/icons-logos/app-icon.html)
+
+### 8. Two logos together (`two-logos-together`)
+
+Side by side with a thin line when both are equal, or one logo leads and “Delivery by” names the other. Best for: Joint programmes, bank and insurer, shop and carrier, a service run by another company. Avoid when: There are three or more (one logo and a line of words), or the other one only supplies a part nobody sees.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/icons-logos/two-logos-together.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/icons-logos/previews/two-logos-together.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/icons-logos/previews/two-logos-together-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/icons-logos/two-logos-together.html)
+
 ## Pitfalls
 
 - Icons that only the team understands. Outside about ten well-known ones, write the word
@@ -72,9 +86,11 @@ One drawing on an empty page, or a small one for each topic or step. Best for: F
 - The full company name in the browser tab icon
 - A large cheerful drawing on an error page
 - Alt text such as "icon" or "logo image"
+- An app icon with its own round corners or a transparent ground. The phone cuts again, and a frame appears
+- Two logos of the same height. The wide one looks twice as large
 
 ## Often used with it
 
-[Sidebars](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars.md), [Toolbars and menu bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars.md), [Navbars](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md), [Empty states](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [Sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md), [Invoice editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md), [Buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons.md), [Links](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-links.md), [People and avatars](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars.md), [Images and captions](https://mj1618.github.io/handfeel-ux-atlas/index/types/images.md), [Count badges, unread and new marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/count-badges.md), [Tooltips and popovers](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips.md), [Text for screen readers](https://mj1618.github.io/handfeel-ux-atlas/index/types/screen-reader-text.md), [QR codes, barcodes, date tiles, icon tiles and level marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-marks.md), [Brand kits](https://mj1618.github.io/handfeel-ux-atlas/index/types/brand-kits.md)
+[Sidebars](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars.md), [Toolbars and menu bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars.md), [Navbars](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md), [Empty states](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [Sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md), [Invoice editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md), [Buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons.md), [Links](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-links.md), [People and avatars](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars.md), [Images and captions](https://mj1618.github.io/handfeel-ux-atlas/index/types/images.md), [Count badges, unread and new marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/count-badges.md), [Tooltips and popovers](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips.md), [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md), [Text for screen readers](https://mj1618.github.io/handfeel-ux-atlas/index/types/screen-reader-text.md), [QR codes, barcodes, date tiles, icon tiles and level marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-marks.md), [Brand kits](https://mj1618.github.io/handfeel-ux-atlas/index/types/brand-kits.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=icons-logos. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/icons-logos.json

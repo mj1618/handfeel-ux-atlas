@@ -78,4 +78,4 @@ One column. Price, day and the button stand in a bar at the bottom while the for
 
 - [Carrier rate comparison table](https://mj1618.github.io/handfeel-ux-atlas/index/types/freight-shipping/carrier-rate-table.md): Carriers in rows with arrival, record of being on time and price. Late ones stand below a line.
 - [Ask carriers for bids](https://mj1618.github.io/handfeel-ux-atlas/index/types/freight-shipping/ask-carriers-for-bids.md): Send one load to several carriers. Their prices arrive until a set time, and you accept one.
-- [Checkers and calculators](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md): Let someone put in their own facts and get an answer: may I, how much, what if.
+- [Checkers and calculators](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md): Let someone put in their own facts and get an answer: may I, does it fit, how much, what if.

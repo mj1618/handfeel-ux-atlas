@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hold to repeat button</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { margin-inline: auto; padding: 32px 24px; }
+  .cell { min-width: 0; border-top: 1px solid var(--line); padding-top: 10px; }
+  .cell > h2 { margin: 0 0 14px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .tell { margin: 12px 0 0; min-width: 0; min-height: 36px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); text-wrap: pretty; }
+  main { max-width: 928px; display: grid; grid-template-columns: 1.35fr 1fr 1fr; grid-template-rows: auto 1fr; gap: 32px 28px; }
+  .is-main { grid-row: span 2; }
+  .hold { display: flex; align-items: center; justify-content: space-between; gap: 4px; border: 1px solid var(--line-press); border-radius: var(--r-md); width: 172px; max-width: 100%; }
+  .hold output { flex: 1; min-width: 0; text-align: center; font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .hold .ui-btn { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
+  .hold .ui-btn.is-held { background: var(--wash-3); }
+  .is-main .hold { width: 260px; } .is-main .hold output { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); } .is-main .hold .ui-btn { width: 60px; height: 60px; }
+  .is-main .hold .ui-btn .ui-icon { width: 24px; height: 24px; }
+  /* What happens while it is held: the part that is running now is dark */
+  .speed { list-style: none; margin: 22px 0 0; padding: 0; max-width: 300px; display: grid; gap: 10px; }
+  .speed li { display: grid; grid-template-columns: 108px minmax(0, 1fr); gap: 12px; align-items: center; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .ticks { display: flex; align-items: center; height: 14px; overflow: hidden; } .ticks i { flex: none; width: 2px; height: 14px; background: var(--line-field); }
+  .speed li:nth-child(1) i + i { display: none; } .speed li:nth-child(2) i { margin-right: 12px; } .speed li:nth-child(3) i { margin-right: 4px; }
+  .speed li.is-now { color: var(--text); font-weight: var(--fw-medium); } .speed li.is-now i { background: var(--accent); }
+  .page { display: grid; place-items: center; overflow: hidden; height: 84px; margin-top: 12px; background: var(--surface-2); border-radius: var(--r-md); }
+  .sheet { width: 56px; height: 72px; padding: 8px 7px; background: var(--surface); box-shadow: var(--shadow); display: grid; align-content: start; gap: 5px; scale: var(--z, 1); } .sheet i { height: 3px; background: var(--line-press); } .sheet i:first-child { width: 60%; height: 5px; background: var(--text); }
+  @media (max-width: 860px) { main { grid-template-columns: 1fr 1fr; grid-template-rows: none; } .is-main { grid-column: 1 / -1; grid-row: auto; } }
+  @media (max-width: 640px) { main { padding: 16px 16px 32px; gap: 24px; grid-template-columns: minmax(0, 1fr); } .cell > h2 { margin-bottom: 10px; } .is-main .hold { width: 100%; } .hold { width: 220px; } .tell { min-height: 18px; } .speed { max-width: none; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main>
+<section class="cell is-main"><h2>Press for one, hold to keep going</h2>
+  <div class="hold" id="qty" role="group" aria-label="Quantity"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-by="-1" aria-label="Fewer"><i data-ui-icon="minus"></i></button><output></output><button class="ui-btn ui-btn--ghost ui-btn--icon" data-by="1" aria-label="More"><i data-ui-icon="plus"></i></button></div>
+  <p class="tell"></p>
+  <ol class="speed" id="speed" aria-hidden="true"><li><span>A press</span><span class="ticks"></span></li><li><span>Held for 0.4 s</span><span class="ticks"></span></li><li><span>Held for 2 s</span><span class="ticks"></span></li></ol></section>
+<section class="cell"><h2>Zoom</h2>
+  <div class="hold" id="zoom" role="group" aria-label="Zoom"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-by="-1" aria-label="Smaller"><i data-ui-icon="minus"></i></button><output></output><button class="ui-btn ui-btn--ghost ui-btn--icon" data-by="1" aria-label="Larger"><i data-ui-icon="plus"></i></button></div>
+  <div class="page" aria-hidden="true"><div class="sheet" id="sheet"><i></i><i></i><i></i><i></i><i></i></div></div><p class="tell" style="min-height:0"></p></section>
+<section class="cell"><h2>Arrows through the months</h2>
+  <div class="hold" id="month" role="group" aria-label="Month"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-by="-1" aria-label="Month before"><i data-ui-icon="chevron-left"></i></button><output></output><button class="ui-btn ui-btn--ghost ui-btn--icon" data-by="1" aria-label="Next month"><i data-ui-icon="chevron-right"></i></button></div>
+  <p class="tell"></p></section>
+<section class="cell"><h2>Time, in steps of 5 minutes</h2>
+  <div class="hold" id="time" role="group" aria-label="Start time"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-by="-1" aria-label="Earlier"><i data-ui-icon="minus"></i></button><output></output><button class="ui-btn ui-btn--ghost ui-btn--icon" data-by="1" aria-label="Later"><i data-ui-icon="plus"></i></button></div>
+  <p class="tell"></p></section>
+<section class="cell"><h2>At the end</h2>
+  <div class="hold" id="end" role="group" aria-label="Seats"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-by="-1" aria-label="Fewer seats"><i data-ui-icon="minus"></i></button><output></output><button class="ui-btn ui-btn--ghost ui-btn--icon" data-by="1" aria-label="More seats"><i data-ui-icon="plus"></i></button></div>
+  <p class="tell"></p></section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+(() => {
+  const WAIT = 400, SLOW = 120, FAST = 80, FAST_AFTER = 2000;
+  const { MONTHS } = ui.date, clock = (m) => `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`;
+  /* big: the step once it is fast. The value then runs over round numbers, so it is easy to stop on one */
+  const SETS = {
+    qty: { v: 24, min: 1, max: 999, step: 1, big: 10, rest: 'Let go and it stops.', text: String },
+    zoom: { v: 100, min: 50, max: 200, step: 5, big: 5, rest: '', text: (v) => v + '%', draw: (v) => document.getElementById('sheet').style.setProperty('--z', v / 100) },
+    month: { v: 2026 * 12 + 11, min: 2016 * 12, max: 2036 * 12 + 11, step: 1, big: 1, rest: 'Hold to go back a year in about two seconds.', text: (v) => `${MONTHS[v % 12].slice(0, 3)} ${Math.floor(v / 12)}` },
+    time: { v: 540, min: 0, max: 1435, step: 5, big: 30, rest: 'Held longer, it runs in half hours.', text: clock },
+    end: { v: 10, min: 1, max: 10, step: 1, big: 1, rest: '10 is the most on this plan.', text: String } };
+  document.querySelector('#speed').querySelectorAll('.ticks').forEach((t) => { t.innerHTML = '<i></i>'.repeat(24); });
+  const phase = (n) => document.querySelectorAll('#speed li').forEach((li, i) => li.classList.toggle('is-now', i === n));
+  const all = {};
+  for (const [id, s] of Object.entries(SETS)) {
+    const box = document.getElementById(id), out = box.querySelector('output'), tell = box.parentElement.querySelector('.tell'), [less, more] = box.querySelectorAll('button');
+    out.setAttribute('aria-live', 'off'); /* only the value it stops at is read out */
+    let held = null, timer, from = s.v, at = 0, over = true, byHand = false;
+    const draw = () => {
+      out.textContent = s.text(s.v); s.draw?.(s.v);
+      less.setAttribute('aria-disabled', s.v <= s.min); more.setAttribute('aria-disabled', s.v >= s.max);
+    };
+    const say = (html) => { tell.innerHTML = html; };
+    const step = (dir) => {
+      const fast = held && performance.now() - at > FAST_AFTER, by = fast ? s.big : s.step;
+      let v = s.v + dir * by; if (fast) v = dir > 0 ? Math.floor(v / by) * by : Math.ceil(v / by) * by; /* on to round numbers */
+      v = Math.min(s.max, Math.max(s.min, v)); if (v === s.v) return false; s.v = v; draw();
+      if (id === 'qty' && held) phase(fast ? 2 : performance.now() - at > WAIT - 20 ? 1 : 0);
+      return v > s.min && v < s.max;
+    };
+    const run = () => { if (!held) return; if (over && !step(+held.dataset.by)) { finish(); return; } timer = setTimeout(run, performance.now() - at > FAST_AFTER ? FAST : SLOW); };
+    const start = (b) => { finish(); from = s.v; held = b; at = performance.now(); over = true; b.classList.add('is-held'); if (!step(+b.dataset.by)) { finish(); return; } timer = setTimeout(run, WAIT); };
+    function finish() {
+      clearTimeout(timer); if (!held) return; const b = held, long = performance.now() - at > WAIT; held = null; b.classList.remove('is-held'); if (id === 'qty') phase(-1);
+      const end = s.v >= s.max ? `${s.text(s.max)} is the most.` : s.v <= s.min ? `${s.text(s.min)} is the least.` : '';
+      /* A long hold easily runs too far, so the value from before is one press away */
+      if (long && s.v !== from) say(`${end ? end + ' ' : ''}<button class="ui-link" type="button" data-back="${from}">Back to ${s.text(from)}</button>`); else say(end || s.rest);
+      ui.say(s.text(s.v) + (end ? '. ' + end : ''));
+    }
+    for (const b of [less, more]) {
+      b.addEventListener('pointerdown', (e) => { if (e.button) return; byHand = true; b.setPointerCapture(e.pointerId); if (b.getAttribute('aria-disabled') === 'true') { say(+b.dataset.by > 0 ? `${s.text(s.max)} is the most.` : `${s.text(s.min)} is the least.`); return; } start(b); });
+      /* Sliding off the button pauses it, sliding back goes on */
+      b.addEventListener('pointermove', (e) => { if (!held) return; const r = b.getBoundingClientRect(); over = e.clientX > r.left - 12 && e.clientX < r.right + 12 && e.clientY > r.top - 12 && e.clientY < r.bottom + 12; b.classList.toggle('is-held', over); });
+      for (const t of ['pointerup', 'pointercancel', 'lostpointercapture', 'blur']) b.addEventListener(t, finish);
+      b.addEventListener('contextmenu', (e) => e.preventDefault());
+      b.addEventListener('keydown', (e) => { if (e.key !== 'Enter' && e.key !== ' ') return; e.preventDefault(); if (!e.repeat) start(b); });
+      b.addEventListener('keyup', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); finish(); } });
+      /* A press from a screen reader or by voice has no "down": it counts as one step */
+      b.addEventListener('click', () => { if (byHand) { byHand = false; return; } from = s.v; step(+b.dataset.by); say(s.rest); ui.say(s.text(s.v)); });
+    }
+    tell.addEventListener('click', (e) => { const b = e.target.closest('[data-back]'); if (!b) return; s.v = +b.dataset.back; draw(); say(s.rest); more.focus({ focusVisible: false }); ui.say(s.text(s.v)); });
+    addEventListener('blur', finish); document.addEventListener('visibilitychange', finish);
+    say(s.rest); draw(); all[id] = { s, draw, say, more };
+  }
+  document.addEventListener('ui:state', ({ detail: { state } }) => {
+    const q = all.qty;
+    if (state === 'held') { q.s.v = 180; q.draw(); q.more.classList.add('is-held'); phase(2); }
+    if (state === 'let-go') { q.s.v = 260; q.draw(); q.say('<button class="ui-link" type="button" data-back="24">Back to 24</button>'); }
+  });
+})();
+</script>
+</body>
+</html>

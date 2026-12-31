@@ -85,3 +85,4 @@ Names stay at the right with 44 px targets. Places are written only in the first
 - [Multi-line chart with direct labels](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/several-named-lines.md): Each line has its name and value at its end; press one to turn the others grey.
 - [Indexed line chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/common-start.md): Every line starts at 0% and shows how much it grew since the day you pick.
 - [Line chart with one line highlighted by search](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/find-one-line-among-many.md): All lines are grey. Type a name and its line lights up, with the rest still there to compare.
+- Alternative to [League table with zones](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/league-table.md) in Lists and feeds: Teams by points with their last five results; thick lines mark who goes up or down.

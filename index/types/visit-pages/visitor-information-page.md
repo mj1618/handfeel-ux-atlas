@@ -3,7 +3,7 @@
 
 Hours, price and address on top, then every question people ask, each with a short answer.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Museums, zoos, pools, theatres, churches, campuses and any place with visitors who plan ahead
@@ -81,5 +81,5 @@ The facts stand under each other. The list goes away. Each part shows question a
 - [Opening hours and address first](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/visit-information-first.md) in Small business website pages: The headline says open or closed. Address, directions and phone are right under it.
 - [Office locations page](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages/office-locations-page.md) in Contact pages: A list of branches with hours, phone and distance, next to a map.
 - Alternative to [House rules with times first](https://mj1618.github.io/handfeel-ux-atlas/index/types/holiday-rental-websites/house-rules-with-times.md) in Holiday rental websites: Arrive, quiet and leave are the largest words, with a line through the day below.
-- Alternative to [School life stories](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-and-club-websites/school-life-stories.md) in School and club websites: Go through one school day by the clock, for Prep, Year 2 or Year 6, in large pictures.
-- Alternative to [Service times](https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables/service-times.md) in Public timetables: A few fixed times in large type, with length and who it is for.
+- Alternative to [Church, mosque or temple website](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-and-club-websites/next-service-and-first-visit.md) in School, club and community websites: The next service or prayer on top, then what happens on a first visit, minute by minute.
+- Alternative to [School life stories](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-and-club-websites/school-life-stories.md) in School, club and community websites: Go through one school day by the clock, for Prep, Year 2 or Year 6, in large pictures.

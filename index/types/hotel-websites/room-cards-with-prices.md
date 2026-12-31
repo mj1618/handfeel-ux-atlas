@@ -3,7 +3,7 @@
 
 One large card per kind of room: pictures, size, bed, how many it sleeps, and the price.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-websites.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The rooms page or section of any hotel with two to eight kinds of room
@@ -80,3 +80,4 @@ One column, picture 3 to 2, Choose takes the full width beside Details. The dial
 - [Room price calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-websites/room-price-calendar.md): Rooms down, nights across, a price in every cell. Press the first and the last night.
 - Alternative to [Hotel website with booking bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-websites/hotel-website-with-booking-bar.md): A big picture of the hotel with a date box on it. Choose dates and every room shows its total.
 - Alternative to [Site plan with units to rent](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-and-plan-viewers/clickable-units.md) in 3D models and floor plans: All offices of a floor on a plan with their price. Press one for details, or filter by size.
+- Alternative to [Guest house website with hosts first](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-websites/meet-your-hosts.md): You meet the hosts, then breakfast, then each room by its name, and send them a question.

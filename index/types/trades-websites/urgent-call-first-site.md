@@ -3,7 +3,7 @@
 
 The first screen says when somebody can be there and shows the number as one large button.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Plumbers, electricians, locksmiths, roofers: anybody who is called in an emergency
@@ -81,5 +81,6 @@ Question, time, number and Book a time on the first screen, then the picture. A 
 - [Request a quote page](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/request-a-quote-page.md) in Small business website pages: Two questions and a photo. It says the usual cost and by when you get a price.
 - [Opening hours and address first](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/visit-information-first.md) in Small business website pages: The headline says open or closed. Address, directions and phone are right under it.
 - [Emergency call bar with waiting time](https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites/emergency-call-bar.md): A dark bar with the number, how fast they answer and when somebody can be there.
+- Alternative to [Heating and electrician website: repair or new](https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites/repair-or-new-one.md): Two doors. A fault gets one thing to try and a visit today, a new system gets a price range.
 - Alternative to [What to do until we come](https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites/first-steps-until-we-come.md): Three large pictures with one step each, and the number always above them.
 - Alternative to [Taxi website with the phone number first](https://mj1618.github.io/handfeel-ux-atlas/index/types/car-hire-and-taxi-websites/taxi-call-first.md) in Car hire and taxi websites: One huge phone number and how soon a taxi comes. Below it, a price list for usual trips.

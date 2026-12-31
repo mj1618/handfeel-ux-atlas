@@ -101,6 +101,7 @@ The side menu goes away. The first page is the overview, and under the two block
 - [Settings with side menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/menu-and-page.md) in Settings pages: Topics at the side, one page of fields each, and a save bar when something changed.
 - [Portal with tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages/portal-with-tabs.md) in Client portal pages: An overview lists what is waiting. Each kind of thing has its own tab with a count.
 - Alternative to [Subscription management page](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages/subscription-control-page.md): Opens on the next delivery: swap, skip, reschedule or pause it, and see the price.
+- Alternative to [My account with a public body](https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites/my-letters-and-payments.md) in Council and government websites: After sign-in: what you must do and by when, your applications, letters, payments and details.
 
 ## Tested by agents, not by people
 

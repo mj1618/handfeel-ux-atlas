@@ -3,7 +3,7 @@
 
 A private talk on a page. Write @ and a name, and that person can read it once you send.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Most talks start between two people, and a third one is needed now and then.

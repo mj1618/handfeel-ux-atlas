@@ -97,6 +97,7 @@ Two columns, no more. Two selects on top choose who is left and right, with name
 - [Feature comparison table](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/everything-compared.md) in Pricing and plan pickers: Every feature on its own row, with plan names and buttons that stay on top.
 - [Key facts first listing](https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages/key-facts-first-listing.md) in Property and rental listings: search and pages: A table of costs, size, rules and gaps comes first; pictures stand beside it.
 - Alternative to [Compare with similar products](https://mj1618.github.io/handfeel-ux-atlas/index/types/related-products/compare-with-similar-products.md) in Related products and add-ons: A table with this product first and three similar ones beside it, line by line.
+- Alternative to [Portfolio by room, for interior designers](https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-pages/room-by-room.md) in Portfolio pages: Choose kitchen or bedroom, compare it across all homes, and send the ones you like.
 
 ## Tested by agents, not by people
 

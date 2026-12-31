@@ -3,7 +3,7 @@
 
 Removed lines in red, added lines in green, in one column or side by side.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Code review, history of settings and templates, showing what an update or an AI assistant will change.

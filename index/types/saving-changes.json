@@ -4,7 +4,7 @@
  "section": "forms",
  "usefulness": 85,
  "job": "Save what someone changed, and show that it is saved.",
- "summary": "Save, unsaved changes bar, autosave, drafts, conflicts, reasons, start dates, templates, what a change applies to.",
+ "summary": "Save, changes bar, autosave, crash recovery, drafts, conflicts, reasons, start dates, templates, scope.",
  "aka": [
   "save button",
   "save and cancel",
@@ -48,7 +48,15 @@
   "update template",
   "apply changes to template",
   "save changes back to the template",
-  "keep original"
+  "keep original",
+  "crash recovery",
+  "document recovery",
+  "auto-recover",
+  "autorecover",
+  "data recovery",
+  "recover unsaved changes",
+  "restore unsaved work",
+  "recovered files"
  ],
  "tags": [
   "form",
@@ -114,6 +122,11 @@
    "if": "People start from a template and adjust it on the way: orders, checklists, workouts, projects",
    "use": "update-the-template-too",
    "because": "The question comes once, when the work is done, and shows each difference. Nobody has to edit the template apart."
+  },
+  {
+   "if": "People work in files, and the program or the computer can stop in the middle. Add this to any of the others",
+   "use": "rescued-after-a-crash",
+   "because": "Autosave protects one open page. After a crash people need a list of what there is, with times."
   }
  ],
  "compare": {
@@ -213,6 +226,14 @@
     "The run is safe already",
     "One Undo for the template",
     "Medium: compare run and template"
+   ],
+   "rescued-after-a-crash": [
+    "When you save the rescued one",
+    "1 for each file",
+    "Not saved yet, then the time",
+    "The list waits 14 days",
+    "The saved version stays untouched",
+    "High: copies in the background"
    ]
   }
  },
@@ -246,7 +267,8 @@
   "Saving over a deletion without a word. The record is back, and the person who deleted it finds out from a customer.",
   "Asking for a reason at every save. People then press the first line without reading. Ask only for the fields somebody will question later.",
   "Asking about the template before the work itself is safe, or at each small change on the way. Finish the run first, then ask once.",
-  "A planned change that can be seen only on its day. Show it beside the value of today, with who planned it."
+  "A planned change that can be seen only on its day. Show it beside the value of today, with who planned it.",
+  "Rescued work that opens by itself over the saved file. Show both times and let people choose."
  ],
  "usedIn": [
   "settings-pages",
@@ -460,6 +482,22 @@
    "url": "https://docs.stripe.com/billing/subscriptions/subscription-schedules",
    "publisher": "Stripe",
    "howUsed": "Changes follow each other in phases; coming ones can be edited, and a schedule can be released.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Recover your Word files and documents",
+   "url": "https://support.microsoft.com/topic/5851ef9c-dcd6-4c42-9364-ad3416d8497d",
+   "publisher": "Microsoft",
+   "howUsed": "The list at the next start with a time for each version, open or delete, and the choice to look at the rest later.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Data recovery",
+   "url": "https://www.aseprite.org/docs/data-recovery/",
+   "publisher": "Aseprite",
+   "howUsed": "A copy every 2 minutes, a Recover Files tab on the start page, and copies kept for a week or more.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -1681,6 +1719,127 @@
    "previewPhone": "web/forms/saving-changes/previews/starts-on-a-day-phone.jpg"
   },
   {
+   "origin": "sourced",
+   "id": "rescued-after-a-crash",
+   "name": "Recovered work after a crash",
+   "usefulness": 46,
+   "idea": "At the next start a list shows what was rescued: open it, compare it or throw it away.",
+   "bestFor": "Editors where people have several files open: documents, designs, sound, spreadsheets, code.",
+   "avoidWhen": "There is only one record and it saves itself. Then one line beside the title is enough: saves-itself.",
+   "tradeoffs": {
+    "gains": [
+     "People see at once that their work is not lost",
+     "The last saved version stays untouched until they choose",
+     "Works for files that never had a name"
+    ],
+    "costs": [
+     "Copies have to be written in the background all the time",
+     "The last seconds before the crash can still be missing",
+     "One more question at the start, when people are upset"
+    ]
+   },
+   "seenIn": [
+    "Microsoft Word, Excel and PowerPoint (Document Recovery)",
+    "Aseprite (Recover Files)"
+   ],
+   "spec": {
+    "anatomy": [
+     "Title: We rescued 3 documents for you",
+     "One line: when the program closed, and that these had changes not saved",
+     "One row for each: name, when it was rescued, how much more or less text, when it was last saved, then Open, Compare and a bin",
+     "Open all 3, and Decide later",
+     "Compare: last saved at the left, rescued at the right, differences marked, a button under each, and Keep both",
+     "An opened one: a bar says that it is the rescued version, with Save and Compare"
+    ],
+    "flow": [
+     "Start the program after a crash. The list is the first thing you see",
+     "Open one: it is the rescued version, not saved yet",
+     "Unsure: Compare, then use one of the two or keep both",
+     "Not needed: throw it away, with Undo",
+     "Or Decide later: the list waits on the start page as one line",
+     "When all are settled the list does not come back"
+    ],
+    "behaviour": [
+     "A copy of each open file is written in the background every minute, apart from the file itself",
+     "Only files that differ from their last saved version are listed. If there are none, the program starts as usual",
+     "The newest is on top",
+     "Nothing replaces a saved file until somebody presses Save",
+     "More or less text is counted in words, so that people see which version is fuller",
+     "A file that was never saved says so: This is the only copy. It has no Compare",
+     "Throw away can be undone for 10 seconds",
+     "Rescued files are kept for 14 days, and the start page says until when",
+     "Keep both saves the rescued one beside the other, with rescued in its name",
+     "If the program closes again while one of them is opened, start with the list and open nothing by itself"
+    ],
+    "states": [
+     "default: three rescued",
+     "only-one: never saved",
+     "compare",
+     "opened: the rescued version, not saved",
+     "later: one line on the start page",
+     "all-settled: the usual start page"
+    ],
+    "keyboard": [
+     "Tab: Open, Compare and the bin of each row, then the two buttons below",
+     "Each new view puts the focus on its title"
+    ],
+    "phone": "The buttons go under each name. In Compare the rescued version is on top and the saved one below it.",
+    "a11y": [
+     "The list is a list, and the bin names its file",
+     "Differences are marked as inserted and deleted text, not only with colour",
+     "The title says how many were rescued"
+    ],
+    "copy": [
+     "We rescued 3 documents for you. No An unexpected error has occurred",
+     "Rescued from 9:57 am and Last saved today, 9:12 am: both times, always",
+     "Use the rescued one, Use the saved one. Not Yes and No"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Opens where you were, with one line: Rescued from 9:57 am. Compare"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "The same as on a phone, with the drawing as a small picture"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "A pane beside the document with the list"
+    }
+   ],
+   "alternatives": [
+    "saves-itself",
+    "versions-suggestions/side-by-side-diff",
+    "change-history/restore-previous-version"
+   ],
+   "states": [
+    "default",
+    "only-one",
+    "compare",
+    "opened",
+    "later",
+    "all-settled"
+   ],
+   "height": 640,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/forms/saving-changes/rescued-after-a-crash.html",
+   "preview": "web/forms/saving-changes/previews/rescued-after-a-crash.jpg",
+   "previewSize": [
+    1200,
+    640
+   ],
+   "previewPhone": "web/forms/saving-changes/previews/rescued-after-a-crash-phone.jpg"
+  },
+  {
    "id": "ask-for-a-reason",
    "name": "Ask for a reason",
    "usefulness": 45,
@@ -1805,7 +1964,12 @@
     "health",
     "logistics"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "read-only-forms/lock-after-checking",
+     "as": "alternative"
+    }
+   ],
    "path": "web/forms/saving-changes/ask-for-a-reason.html",
    "preview": "web/forms/saving-changes/previews/ask-for-a-reason.jpg",
    "previewSize": [

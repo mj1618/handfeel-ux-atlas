@@ -3,7 +3,7 @@
 
 Long sentences and difficult words are marked where they stand. Press one to change it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/draft-previews.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/draft-previews.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Help texts, letters, public information and anything that has to be easy to read
@@ -78,4 +78,4 @@ The card stands at the bottom of the screen, with the arrows, the suggestion and
 
 - [Content score with a checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/draft-previews/content-score.md): A score from 0 to 100 beside your text, and the one thing to do next.
 - [Text and block editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md): Let someone write and format text, from a short field to a long page.
-- [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md): See what changed in a text, say yes or no to each change, and go back if needed.
+- [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md): See what changed or which way is better, say yes or no, and go back if needed.

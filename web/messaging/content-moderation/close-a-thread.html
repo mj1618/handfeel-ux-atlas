@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Close a thread</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every option of this type */
+h1, h2, h3, p, ul, blockquote { margin: 0; } h1:focus, h2:focus, h3:focus { outline: 0; }
+  .wrap { width: 100%; max-width: 760px; margin-inline: auto; padding: var(--sp-6) var(--sp-8) var(--sp-16); display: grid; gap: var(--sp-5); align-content: start; }
+  .wrap--wide { max-width: 1180px; }
+  .top { display: grid; gap: 4px; } .top h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.01em; text-wrap: balance; } .top p { color: var(--text-muted); text-wrap: pretty; }
+  .post { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 0 12px; padding: var(--sp-4) 0; border-top: 1px solid var(--line); }
+  .post > .ui-avatar { margin-top: 2px; }
+  .post__body { min-width: 0; display: grid; gap: 6px; }
+  .post__head { display: flex; align-items: center; gap: 2px 8px; min-height: 28px; } .post__who { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; gap: 0 8px; align-items: baseline; } .post__who span { color: var(--text-muted); font-size: var(--fs-13); }
+  .post__text { font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; overflow-wrap: anywhere; max-width: 65ch; }
+  .hid { display: flex; align-items: center; gap: 4px 12px; flex-wrap: wrap; min-height: 48px; padding: var(--sp-3) 0; border-top: 1px solid var(--line); color: var(--text-muted); } .hid > span { flex: 1 1 200px; min-width: 0; } .hid > .ui-icon { flex: none; }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-4) var(--sp-4) 88px; } .top h1 { font-size: 22px; line-height: 28px; } .ui-btn:not(.ui-control *) { min-height: 44px; } }
+
+/* This option */
+[hidden] { display: none !important; } .two { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--sp-8); align-items: start; } .th { min-width: 0; } .th > .post:first-child { border-top: 0; padding-top: 0; } .panel { display: grid; gap: var(--sp-4); padding: var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); } .panel h2 { font-size: var(--fs-16); line-height: 24px; } .panel > * { min-width: 0; }
+.panel .sub { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; padding-left: 28px; } .panel .sub > * { min-width: 0; } .panel .days { padding-left: 28px; } .end { border-top: 1px solid var(--line-press); padding-top: var(--sp-4); display: grid; gap: var(--sp-3); }
+.shut { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 4px 12px; padding: var(--sp-4); border-radius: var(--r-md); background: var(--surface-2); } .shut > div { display: grid; gap: 4px; justify-items: start; } .shut b { font-size: var(--fs-16); line-height: 22px; } .soon { display: flex; gap: 8px; align-items: flex-start; font-size: var(--fs-13); } .soon svg { flex: none; margin-top: 1px; } .say { display: grid; gap: 8px; } .say .ui-btn { justify-self: end; } .kept { width: 100%; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line-press); }
+.as { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; } .as > div { flex: 1 1 300px; min-width: 0; } .open2 { display: none; }
+@media (max-width: 900px) { .two { grid-template-columns: minmax(0, 1fr); } #slot { display: none; } .open2 { display: inline-flex; } }
+</style>
+</head>
+<body>
+<main class="wrap wrap--wide" style="max-width:1080px">
+  <header class="as"><div class="top"><h1 id="h" tabindex="-1"></h1><p>Invoices, 4 posts, 212 views</p></div><button class="ui-btn open2" id="openp" data-ui-dialog="sheet"></button><span class="ui-segment" role="group" aria-label="See it as" id="as"><button aria-pressed="true" data-value="mod">Moderator</button><button aria-pressed="false" data-value="member">Member</button></span></header>
+  <div class="two" id="two"><section class="th" aria-label="Thread"><div id="posts"></div><div class="end" id="end"></div></section><div id="slot"><form class="panel" id="p" novalidate></form></div></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="sheet" aria-labelledby="ph"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__body" id="inner"></div></dialog>
+<script>
+/* ---- The same in every option of this type ---- */
+/* A community where customers of an accounting app help each other. Monday 28 December, 10:25 am. */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+const PEOPLE = {
+  priya: ['Priya Raghunathan', 'PR', 5, 'Member since 2023'], marcus: ['Marcus Whitlam', 'MW', 3, 'Member since May 2025'],
+  dean: ['Dean Corrigan', 'DC', 2, 'Joined yesterday'], hyejin: ['Hye-jin Park', 'HP', 4, 'Member since 2024'],
+  tomasz: ['Tomasz Wierzbicki', 'TW', 6, 'Member since March'], nadia: ['Nadia Haddad', 'NH', 1, 'Joined today'],
+  owen: ['Owen Achterberg-Lindqvist', 'OA', 2, 'Joined today'], tess: ['Tess Vandermeer', 'TV', 3, 'Community team'] };
+const face = (id, size = '') => `<span class="ui-avatar ${size && 'ui-avatar--' + size} ui-avatar--${PEOPLE[id][2]}" aria-hidden="true">${PEOPLE[id][1]}</span>`;
+const nameOf = (id) => PEOPLE[id][0], first = (id) => nameOf(id).split(' ')[0];
+const TOPIC = 'How do I record a deposit before the job is done?';
+const POSTS = {
+  ask: ['priya', 'Yesterday, 4:12 pm', 'A customer paid 30% up front for work in February. Do I put it on the final invoice, or does it need an invoice of its own?'],
+  good: ['tomasz', 'Yesterday, 5:03 pm', 'Make a deposit invoice for the 30%. When the job is done, the final invoice takes it off by itself.'],
+  rude: ['marcus', 'Yesterday, 6:40 pm', 'Are you really this stupid? It is on the first page of the manual. Stop wasting everybody’s time.'],
+  spam: ['dean', 'Today, 7:55 am', 'Why wait for customers to pay? We buy your unpaid invoices for cash, 3% fee. Go to quickcash-factoring.example or text me.'],
+  priv: ['hyejin', 'Today, 8:31 am', 'Mine looks like this and it works: Rosa Delgado, BSB 000-000, account 1234 5678, deposit $1,240 on 3 December.'],
+  off: ['tomasz', 'Today, 9:02 am', 'Different question: does anybody know a good plumber in Fitzroy?'],
+  fine: ['priya', 'Today, 9:20 am', 'I do not agree with the tutorial. It leaves out GST on deposits, and that cost me a day.'] };
+const post = (key, { end = '', under = '', text } = {}) => { const [who, at, words] = POSTS[key];
+  return `<article class="post" data-post="${key}">${face(who)}<div class="post__body"><div class="post__head"><div class="post__who"><b>${nameOf(who)}</b><span>${at}</span></div>${end}</div><p class="post__text">${text || esc(words)}</p>${under}</div></article>`; };
+
+/* ---- This option ---- */
+/* It is 10:25 am. st: null, or how the thread is or will be closed */
+const NOW = new Date(2026, 11, 28, 10, 25), D = ui.date, WHY = { done: ['The question is answered', 'The question is answered. The answer is marked above.'], heat: ['It has turned into an argument', 'This went from invoices to insults. Read it again tomorrow, then we go on.'], old: ['There is a newer thread', 'Out of date. The rules changed in January, see the newer thread on deposits.'], own: ['Something else', ''] };
+let st = null, as = 'mod', extra = [], F = { mode: 'now', day: '2026-12-31', time: '5:00 pm', days: 7, why: 'heat', text: '', again: 0 }, draft = '';
+const DAYN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], long = d => `${DAYN[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}`;
+const last = () => extra.length ? '10:25 am' : '9:20 am', quiet = n => D.addDays(new Date(2026, 11, 28), n);
+const reason = f => f.why === 'own' ? f.text.trim() : WHY[f.why][1];
+const when = f => f.mode === 'now' ? 'now' : f.mode === 'time' ? `on ${long(D.fromIso(f.day))} at ${f.time}` : `on ${long(quiet(f.days))} at ${last()}`;
+$('#h').textContent = TOPIC;
+const reply = (w, i) => `<article class="post">${face('tess')}<div class="post__body"><div class="post__head"><div class="post__who"><b>${as === 'mod' ? 'You' : 'Tess Vandermeer'}</b><span>Just now</span></div></div><p class="post__text">${esc(w)}</p></div></article>`;
+function thread() { $('#posts').innerHTML = post('ask') + post('good', { end: '<span class="ui-badge ui-badge--good">Answer</span>' }) + post('rude') + post('fine') + extra.map(reply).join(''); end(); }
+const box = () => `<form class="say" id="say"><label class="ui-sr" for="tx">Your reply</label><textarea class="ui-textarea" id="tx" rows="2" placeholder="Write a reply"></textarea><button class="ui-btn">Reply</button></form>`;
+function end() { const mod = as === 'mod', E = $('#end'); if (st?.closed) { E.innerHTML = `<div class="shut">${icon('lock')}<div><b>No new replies</b><p>${esc(reason(st))}</p><p class="ui-small ui-muted">${st.auto ? `Closed by itself, ${st.auto}` : 'Closed by Tess, community team, today at 10:25 am'}.${st.again ? ` Opens again ${long(quiet(st.again))} at 10:25 am.` : ''} You can still read, search and link to it.</p>${mod ? '<button class="ui-btn ui-btn--sm" id="reopen" style="margin-top:8px">Open again</button>' : '<button class="ui-btn ui-btn--sm" id="ask" style="margin-top:8px">Ask a new question</button>'}${draft.trim() ? `<div class="kept ui-stack ui-stack--sm" style="justify-items:start"><p class="ui-small"><b>You had started to write.</b> It is kept for you:</p><p>${esc(draft)}</p><button class="ui-btn ui-btn--sm" data-ui-copy="${esc(draft)}">Copy my words</button></div>` : ''}</div></div>`; ui.enhance(E); return; }
+  const soon = st ? `<p class="soon">${icon('clock', 'sm')}<span>${st.mode === 'time' ? `Replies close <b>${when(st)}</b>.` : `Closes <b>${when(st)}</b>, unless somebody replies before.`} ${esc(reason(st))}</span></p>` : ''; E.innerHTML = soon + box(); $('#tx').value = draft; }
+function panel() { const P = $('#p'), r = (v, t, s) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="m" value="${v}" ${F.mode === v ? 'checked' : ''}><span class="ui-choice__text"><span>${t}</span>${s ? `<span class="ui-small ui-muted">${s}</span>` : ''}</span></label>`;
+  $('#openp').innerHTML = st?.closed ? `${icon('lock', 'sm')}Closed` : st ? `${icon('clock', 'sm')}Set to close` : 'Close thread';
+  if (st) { P.innerHTML = `<h2 id="ph" tabindex="-1">${st.closed ? 'This thread is closed' : 'Set to close'}</h2><p>${st.closed ? 'Nobody can reply. Moderators can still write a note.' : `It closes ${when(st)}. Until then everybody can reply${st.mode === 'quiet' ? ', and each reply starts the wait again' : ''}.`}</p>${st.closed ? '' : '<button class="ui-btn" type="button" id="nowbtn">Close it now</button>'}<button class="ui-btn" type="button" id="${st.closed ? 'reopen2' : 'cancel'}">${st.closed ? 'Open again' : 'Do not close it'}</button>`; return; }
+  P.innerHTML = `<h2 id="ph" tabindex="-1">Close this thread</h2><div class="ui-choices" role="radiogroup" aria-label="When">${r('now', 'Now')}${r('time', 'At a set time')}<div class="sub" id="f-time" hidden><div class="ui-control" data-ui-date><input class="ui-input" id="day" aria-label="Day" data-value="${F.day}" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${icon('calendar')}</button></div><span class="ui-select"><select id="time" aria-label="Time">${['9:00 am', '12:00 noon', '5:00 pm', '10:00 pm'].map(t => `<option ${t === F.time ? 'selected' : ''}>${t}</option>`).join('')}</select></span></div>${r('quiet', 'After days without a reply')}<div class="days" id="f-quiet" hidden><span class="ui-segment" role="group" aria-label="Days" id="days">${[3, 7, 14, 30].map(n => `<button type="button" data-value="${n}" aria-pressed="${n === F.days}">${n}</button>`).join('')}</span></div></div>
+  <div class="ui-field"><label class="ui-label" for="why">Why</label><span class="ui-select"><select id="why">${Object.entries(WHY).map(([k, [t]]) => `<option value="${k}" ${k === F.why ? 'selected' : ''}>${t}</option>`).join('')}</select></span></div>
+  <div class="ui-field" id="f-own" hidden><label class="ui-label" for="own">Everybody reads this</label><textarea class="ui-textarea" id="own" rows="2" maxlength="200"></textarea></div><p class="ui-small ui-muted" id="see"></p>
+  <div class="ui-field" id="f-again"><label class="ui-label" for="again">Open again</label><span class="ui-select"><select id="again">${[[0, 'Only by hand'], [1, 'After 1 day'], [3, 'After 3 days']].map(([v, t]) => `<option value="${v}" ${v === F.again ? 'selected' : ''}>${t}</option>`).join('')}</select></span></div>
+  <button class="ui-btn ui-btn--primary ui-btn--block" id="go"></button>`; ui.enhance(P); $('#own').value = F.text; $('#sm')?.remove(); fields(); }
+function fields() { $('#f-time').hidden = F.mode !== 'time'; $('#f-quiet').hidden = F.mode !== 'quiet'; $('#f-own').hidden = F.why !== 'own'; $('#f-again').hidden = F.mode !== 'now'; $('#see').hidden = F.why === 'own'; $('#see').textContent = `Everybody reads: “${WHY[F.why][1]}”`; const t = when(F); $('#go').textContent = F.mode === 'now' ? 'Close now' : F.mode === 'time' ? `Close on ${long(D.fromIso(F.day)).replace(/^\w+ /, '')}` : `Close after ${F.days} quiet days`; }
+const P = $('#p'), draw = () => { thread(); panel(); }, leave = () => { if ($('#sheet').open) ui.close('sheet'); };
+P.addEventListener('change', e => { const t = e.target; if (t.name === 'm') { F.mode = t.value; if (!F.own) { F.why = F.mode === 'now' ? 'heat' : 'done'; $('#why').value = F.why; } } if (t.id === 'why') { F.own = true; F.why = t.value; if (F.why === 'own') { fields(); $('#own').focus(); return; } } if (t.id === 'time') F.time = t.value; if (t.id === 'again') F.again = +t.value; fields(); });
+P.addEventListener('ui:change', e => { if (e.target.closest('#days')) { F.days = +e.detail.value; fields(); } if (e.target.closest('[data-ui-date]') && e.detail.value) { F.day = e.detail.value; fields(); } });
+P.addEventListener('input', e => { if (e.target.id === 'own') { F.text = e.target.value; e.target.removeAttribute('aria-invalid'); } });
+P.addEventListener('submit', e => { e.preventDefault(); if (st) return; if (F.why === 'own' && !F.text.trim()) { $('#own').setAttribute('aria-invalid', 'true'); $('#own').focus(); ui.say('Write why. Everybody reads it.'); return; } if (F.mode === 'time' && $('#day').getAttribute('aria-invalid') === 'true') { $('#day').focus(); return; } set({ ...F, closed: F.mode === 'now' }, F.mode === 'now' ? 'Closed. Nobody can reply now' : `It closes ${when(F)}`); });
+function set(n, words) { const was = st; st = n; leave(); draw(); ui.settle($('#p')); (matchMedia('(max-width: 900px)').matches ? $('#openp') : $('#ph')).focus(); ui.toast(words, { action: 'Undo', onAction() { st = was; draw(); } }); }
+document.addEventListener('click', e => { const id = e.target.closest('button')?.id; if (id === 'reopen' || id === 'reopen2') set(null, 'Open again. Everybody can reply'); if (id === 'cancel') set(null, 'It stays open'); if (id === 'nowbtn') set({ ...st, mode: 'now', closed: true, again: 0 }, 'Closed. Nobody can reply now'); if (id === 'ask') ui.toast('A new question opens, with a link to this thread', { replace: true }); });
+$('#end').addEventListener('input', e => { if (e.target.id === 'tx') draft = e.target.value; });
+$('#end').addEventListener('submit', e => { e.preventDefault(); if (!draft.trim()) return $('#tx').focus(); extra.push(draft.trim()); draft = ''; draw(); $('#tx').focus(); ui.say(st?.mode === 'quiet' ? `Reply sent. The thread now closes ${when(st)}` : 'Reply sent'); });
+function view() { const mod = as === 'mod'; $('#slot').hidden = !mod; $('#openp').hidden = !mod; $('#two').style.gridTemplateColumns = mod ? '' : 'minmax(0, 720px)'; thread(); }
+$('#as').addEventListener('ui:change', e => { as = e.detail.value; view(); });
+/* on a phone the same form stands in a sheet */
+const mq = matchMedia('(max-width: 900px)'), home = () => (mq.matches ? $('#inner') : $('#slot')).append($('#p')); mq.onchange = () => { leave(); home(); }; home();
+const s = ui.state; if (s === 'closed') st = { ...F, closed: true, again: 1 }; if (s === 'set-time') st = { ...F, mode: 'time', why: 'done' }; if (s === 'after-silence') st = { ...F, mode: 'quiet', why: 'done' }; if (s === 'member') { st = { ...F, closed: true, again: 1 }; as = 'member'; draft = 'You can also turn the quote into a deposit invoice.'; $$('#as button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === 'member')); }
+draw(); view();
+</script>
+</body>
+</html>

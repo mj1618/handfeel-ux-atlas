@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eastbank Hospital: find a department</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; } @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { background: var(--surface); } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; } h1, h2, h3 { text-wrap: balance; }
+  h1, h2 { font-family: var(--font-display); font-weight: var(--fw-strong); } h1 { font-size: 44px; line-height: 50px; letter-spacing: -.028em; } h2 { font-size: 28px; line-height: 34px; letter-spacing: -.018em; } h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .wrap { width: min(1200px, 100% - 64px); margin-inline: auto; } .muted { color: var(--text-muted); } .num { font-variant-numeric: tabular-nums; white-space: nowrap; } .lead { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); }
+  .site { background: var(--surface); border-bottom: 1px solid var(--line); } .site .wrap { display: flex; align-items: center; gap: var(--sp-6); min-height: 64px; } .brand { font-size: var(--fs-16); font-weight: var(--fw-strong); color: var(--text); text-decoration: none; margin-right: auto; }
+  .site nav { display: flex; gap: var(--sp-6); } .site a { color: var(--text); text-decoration: none; padding-block: 8px; } .site a:hover { text-decoration: underline; }
+  .pic { display: block; width: 100%; height: 100%; } .shot { border-radius: var(--r-lg); overflow: clip; background: var(--surface-2); } section { margin-top: 72px; } .hd { margin-bottom: 20px; display: grid; gap: 4px; }
+  .foot { margin-top: 72px; border-top: 1px solid var(--line); padding-block: 28px 40px; } .foot .wrap { display: flex; flex-wrap: wrap; gap: 8px 40px; justify-content: space-between; } .foot a { color: inherit; padding-block: 4px; }
+  .lines > li, .lines > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 20px; padding: 14px 0; border-top: 1px solid var(--line); align-items: center; } .ticks { display: grid; gap: 10px; } .ticks li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; }
+  .ok { display: grid; gap: 10px; } .ok h2, .dlg-t { font-size: var(--fs-20); line-height: 28px; letter-spacing: 0; font-family: inherit; } .chosen { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: var(--r-md); background: var(--surface-2); margin-bottom: 20px; } .chosen p { line-height: 20px; } .face { width: 48px; height: 48px; border-radius: 50%; overflow: clip; flex: none; }
+  @media (max-width: 860px) { .wrap { width: calc(100% - 32px); } h1 { font-size: 30px; line-height: 36px; } h2 { font-size: 24px; line-height: 30px; } .site nav { display: none; } .site .wrap { gap: var(--sp-3); min-height: 56px; } section { margin-top: 48px; } .foot { margin-top: 48px; } }
+  @media (max-width: 640px) { .foot a, .site a { min-height: 44px; display: inline-flex; align-items: center; } }
+  .sos { position: sticky; top: 0; z-index: 4; background: var(--strong); color: var(--on-strong); } .sos .wrap { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); min-height: 64px; align-items: center; } .sos p { line-height: 20px; } .sos b { display: block; } .sos p + p { padding-left: 24px; border-left: 1px solid color-mix(in oklab, var(--on-strong) 35%, transparent); } .sos a { color: inherit; font-weight: var(--fw-strong); }
+  .top { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 24px 64px; padding-top: 40px; align-items: start; } .top > * { min-width: 0; } .seek { margin-top: 20px; display: grid; gap: 12px; } .seek .ui-control { max-width: 640px; } .seek .ui-row { gap: 6px 14px; } .res { margin-top: 20px; } .none { padding: 24px 0; border-top: 1px solid var(--line); display: grid; gap: 6px; }
+  .dep { border-top: 1px solid var(--line); } .deps { border-bottom: 1px solid var(--line); } .dep > button, .ill > button { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) 168px 20px; gap: 0 16px; align-items: center; min-height: 56px; padding: 8px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .dep > button:hover, .ill > button:hover { background: var(--wash-1); } .dep .ui-icon { transition: rotate var(--dur-1); color: var(--text-muted); } .dep.is-open > button .ui-icon { rotate: 180deg; } .dep .nm { font-weight: var(--fw-strong); } .dep small, .ill small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); font-weight: 400; }
+  .in { padding: 4px 0 24px; display: grid; gap: 20px; } .in[hidden] { display: none; } .in dl { display: grid; gap: 8px; } .in dl > div { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 12px; } .in dt { color: var(--text-muted); } .route { font-weight: var(--fw-medium); }
+  .house { position: sticky; top: 88px; } .house h2 { font-size: var(--fs-16); line-height: 24px; font-family: inherit; letter-spacing: 0; margin-bottom: 8px; } .board { display: grid; grid-template-columns: 176px minmax(0, 1fr); gap: 0 16px; } .board svg { width: 176px; height: 520px; display: block; } .lv { display: grid; grid-template-rows: 58px repeat(7, 60px) 42px; } .lv button { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 8px; align-items: center; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; font-size: var(--fs-13); line-height: 17px; text-align: left; cursor: pointer; padding: 0 6px; border-radius: 0; } .lv button:hover { background: var(--wash-1); } .lv b { font-size: var(--fs-20); font-variant-numeric: tabular-nums; } .lv .is-on { background: var(--primary); color: var(--on-primary); border-radius: var(--r-md); }
+  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 48px; } .cols h2 { font-size: 22px; line-height: 28px; margin-bottom: 12px; } .cols .lines > li { padding: 10px 0; }
+  @media (max-width: 1000px) { .top { grid-template-columns: minmax(0, 1fr); padding-top: 24px; } .house { position: static; } .cols { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) { .sos .wrap { grid-template-columns: minmax(0, 1fr); gap: 6px; padding-block: 10px; } .sos p + p { padding: 6px 0 0; border: 0; border-top: 1px solid color-mix(in oklab, var(--on-strong) 35%, transparent); } .dep > button, .ill > button { grid-template-columns: minmax(0, 1fr) 20px; min-height: 64px; } .dep > button > span:nth-child(2) { grid-row: 2; color: var(--text-muted); font-size: var(--fs-13); } .dep > button > .ui-icon { grid-column: 2; grid-row: 1 / 3; } .board { grid-template-columns: 132px minmax(0, 1fr); } .board svg { width: 132px; } .in dl > div { grid-template-columns: 96px minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="brand" href="#top">Eastbank Hospital</a><nav aria-label="Main"><a href="#visit">Visiting</a><a href="#stay">Your stay</a><a href="#there">Getting here</a></nav><a class="num" href="tel:+61355502000">(03) 5550 2000</a></div></header>
+<div class="sos"><div class="wrap"><p><b>Emergency: open day and night</b>Entrance on Mill Street. Life in danger? Call <a class="num" href="tel:000">000</a></p><p><b>Visiting today</b><span class="num">10:00 am to 8:00 pm</span></p></div></div>
+<main id="top"><div class="wrap">
+  <div class="top"><div><h1>Find a department</h1>
+      <div class="seek"><div class="ui-control ui-control--xl"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" placeholder="Illness, body part or doctor" aria-label="Illness, body part, doctor or department" autocomplete="off" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+        <div class="ui-row ui-row--wrap"><span class="muted">Often looked for:</span><button class="ui-btn ui-btn--link" type="button" data-say="knee">knee</button><button class="ui-btn ui-btn--link" type="button" data-say="kidney stones">kidney stones</button><button class="ui-btn ui-btn--link" type="button" data-say="pregnancy">pregnancy</button><button class="ui-btn ui-btn--link" type="button" data-say="blood test">blood test</button></div>
+        <div class="ui-tabs" role="tablist" aria-label="Browse" id="tabs"><button class="ui-tab" role="tab" aria-controls="res" data-value="deps">Departments</button><button class="ui-tab" role="tab" aria-controls="res" data-value="ills">Illnesses</button><button class="ui-tab" role="tab" aria-controls="res" data-value="docs">Doctors</button></div></div>
+      <p class="muted" id="n" role="status" style="margin-top:16px"></p><div class="res" id="res" style="margin-top:8px"></div></div>
+    <aside class="house" aria-labelledby="hh"><h2 id="hh"></h2><div class="board"><div id="pic"></div><div class="lv" id="lv"></div></div></aside></div>
+  <div class="cols"><section id="visit"><h2>Visiting</h2><ul class="lines"><li><span>Most wards</span><span class="num">10:00 am to 8:00 pm</span></li><li><span>Maternity</span><span class="num">2:00 to 7:00 pm</span></li><li><span>Intensive care</span><span>Call first</span></li></ul></section>
+    <section id="stay"><h2>Your stay</h2><ul class="lines"><li><span>Bring your letter, your card and a list of your medicines</span><span></span></li><li><span>Ask for an interpreter, it is free</span><span></span></li><li><span>One person may stay with a child overnight</span><span></span></li></ul></section>
+    <section id="there"><h2>Getting here</h2><ul class="lines"><li><span>Main entrance</span><span>200 Quay Street</span></li><li><span>Car park</span><span>$6 an hour, $18 a day</span></li><li><span>Bus 12 and 48</span><span>At the door</span></li></ul></section></div>
+</div></main>
+<footer class="foot"><div class="wrap muted"><span>200 Quay Street, Eastbank</span><span>Example data, not medical advice.</span><a class="num" href="tel:+61355502000">(03) 5550 2000</a></div></footer>
+<script>
+const $ = (s, el = document) => el.querySelector(s), esc = ui.escape, ic = (n, s) => ui.icon(n, s);
+const R = (x, y, w, h, f, r = 0, more = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" rx="${r}" ${more}/>`;
+/* id | name | level | lift | last digits of the phone | hours | who may come | illnesses | body and other words | doctors */
+const DEPS = `em|Emergency|0||2911|Day and night|Walk in|chest pain, stroke, heavy bleeding, bad burns, broken bone|accident, urgent, casualty|Dr Samuel Okoro
+im|X-ray and scans|0|A|2140|7:00 am to 8:00 pm|With a letter from a doctor|broken bone|x-ray, scan, ultrasound, imaging|Dr Petra Lindgren
+bl|Blood tests|1|A|2155|7:00 am to 3:00 pm|With the form from your doctor|low iron|blood test, pathology, sample|Dr Petra Lindgren
+bo|Bones and joints|1|B|2170|8:00 am to 5:00 pm|With a letter from a doctor|arthritis, broken bone, torn ligament, hip replacement|knee, hip, shoulder, back, ankle, orthopaedics, fracture clinic|Dr Marcus Feld, Dr Anjali Deshpande
+ch|Children|2|A|2205|Ward open day and night|With a letter, or through Emergency|asthma in children, croup, high fever|child, baby, kids, paediatrics|Dr Tobias Lindqvist, Dr Noor Rahimi
+da|Day surgery|2|B|2230|7:00 am to 6:00 pm|With an appointment|hernia, cataract, tonsils|operation, eye, anaesthetic|Dr Anjali Deshpande
+ki|Kidneys and bladder|3|B|2310|8:00 am to 4:30 pm|With a letter from a doctor|kidney stones, kidney failure, bladder infection|urology, dialysis, prostate|Dr Helena Marsh
+st|Stomach and bowel|3|A|2335|8:00 am to 4:30 pm|With a letter from a doctor|stomach ulcer, bowel cancer, coeliac disease, gallstones|belly, liver, gut, gastroenterology|Dr Ivan Petrov
+he|Heart|4|A|2400|8:00 am to 5:00 pm|With a letter from a doctor|heart attack, high blood pressure, irregular heartbeat|chest, cardiology, circulation|Dr Lian Zhou, Dr Ivan Petrov
+lu|Lungs and breathing|4|B|2425|8:00 am to 4:30 pm|With a letter from a doctor|asthma, pneumonia, sleep apnoea|chest, breath, respiratory|Dr Noor Rahimi
+ma|Maternity|5|B|2500|Day and night|Call when labour starts|pregnancy, birth, high blood pressure in pregnancy|baby, midwife, pregnant, antenatal|Dr Grace Mbatha
+br|Brain and nerves|5|A|2530|8:00 am to 4:30 pm|With a letter from a doctor|stroke, epilepsy, migraine, Parkinson’s disease|head, neurology, memory|Dr Helena Marsh
+ca|Cancer centre|6|A|2600|8:00 am to 6:00 pm|With a letter from a doctor|breast cancer, bowel cancer, leukaemia, skin cancer|oncology, chemotherapy, lump|Dr Shanthi Ramanathan-Cole
+ic|Intensive care|6|B|2650|Day and night|Visitors call first|||Dr Samuel Okoro`.split('\n').map((l) => { const [id, name, lv, lift, tel, hours, come, ill, words, docs] = l.split('|'); return { id, name, lv: +lv, lift, tel: `(03) 5550 ${tel}`, hours, come, ill: ill ? ill.split(', ') : [], words: words ? words.split(', ') : [], docs: docs.split(', ') }; });
+const VISIT = { ma: '2:00 to 7:00 pm', ic: 'Call first, any time', em: 'One person with each patient', im: '', bl: '', bo: '', da: 'One person may wait with you' }, dep = (id) => DEPS.find((d) => d.id === id), big = (s) => s[0].toUpperCase() + s.slice(1);
+const where = (d) => d.lv ? `Level ${d.lv}, lift ${d.lift}` : d.id === 'em' ? 'Level 0, Mill Street' : 'Level 0, by the entrance';
+const route = (d) => d.id === 'em' ? 'Go in from Mill Street, not through the main entrance.' : d.lv ? `From the main entrance take lift ${d.lift}, on the ${d.lift === 'A' ? 'left' : 'right'}, to level ${d.lv}.` : 'From the main entrance it is the first door on the left.';
+let tab = { illnesses: 'ills' }[ui.state] ?? 'deps', open = null, level = null;
+/* Best reason first: the name, an illness, a doctor, then another word for it */
+function why(d, q) { if (!q) return { rank: 0, text: '' }; if (ui.matches(d.name, q)) return { rank: 0, text: '' }; const i = d.ill.find((x) => ui.matches(x, q)); if (i) return { rank: 1, text: `Treats ${ui.mark(i, q)}` }; const p = d.docs.find((x) => ui.matches(x, q)); if (p) return { rank: 2, text: `${ui.mark(p, q)} works here` }; const w = d.words.find((x) => ui.matches(x, q)); return w ? { rank: 3, text: `For: ${ui.mark(w, q)}` } : null; }
+const more = (d) => `<div class="in" id="in-${d.id}" ${open === d.id ? '' : 'hidden'}><p class="route">${route(d)}</p><dl><div><dt>Open</dt><dd>${d.hours}</dd></div><div><dt>Coming here</dt><dd>${d.come}</dd></div>${VISIT[d.id] === '' ? '' : `<div><dt>Visiting</dt><dd>${VISIT[d.id] ?? '10:00 am to 8:00 pm'}</dd></div>`}${d.ill.length ? `<div><dt>Treats</dt><dd>${big(d.ill.join(', '))}</dd></div>` : ''}<div><dt>Doctors</dt><dd>${d.docs.join(', ')}</dd></div></dl><div><a class="ui-btn" href="tel:+61${d.tel.replace(/\D/g, '').slice(1)}">${ic('phone')}Call ${d.tel}</a></div></div>`;
+const card = (d, text) => `<li class="dep ${open === d.id ? 'is-open' : ''}"><button type="button" data-dep="${d.id}" aria-expanded="${open === d.id}" aria-controls="in-${d.id}"><span><span class="nm">${d.name}</span>${text ? `<small>${text}</small>` : ''}</span><span>${where(d)}</span>${ic('chevron-down', 'sm')}</button>${more(d)}</li>`;
+function draw() {
+  const q = $('#q').value.trim(); let html = '', n = '';
+  $('#tabs').hidden = !!q;
+  if (q || tab === 'deps') {
+    const hit = DEPS.map((d) => ({ d, w: why(d, q) })).filter((x) => x.w).sort((a, b) => q ? a.w.rank - b.w.rank : a.d.name.localeCompare(b.d.name));
+    if (q && hit.length && !hit.some((x) => x.d.id === open)) open = hit[0].d.id;                     // the best answer is open: floor, way and phone without another press
+    n = q ? `${hit.length} ${hit.length === 1 ? 'department' : 'departments'} for “${esc(q)}”` : `${DEPS.length} departments, A to Z`;
+    html = hit.length ? `<ul class="deps">${hit.map((x) => card(x.d, x.w.text)).join('')}</ul>` : `<div class="none"><b>Nothing found for “${esc(q)}”</b><span>Try another word, or ask the front desk: <a class="ui-link num" href="tel:+61355502000">(03) 5550 2000</a></span></div>`; if (!hit.length) { n = ''; open = null; }
+  } else {
+    const all = {}; for (const d of DEPS) for (const x of tab === 'ills' ? d.ill : d.docs) (all[x] ??= []).push(d); const last = (s) => tab === 'docs' ? s.split(' ').at(-1) : s, keys = Object.keys(all).sort((a, b) => last(a).localeCompare(last(b))); open = null;
+    n = tab === 'ills' ? `${keys.length} illnesses, A to Z` : `${keys.length} doctors, by last name`; html = `<ul class="deps">${keys.map((k) => `<li class="ill dep"><button type="button" data-to="${esc(k)}"><span class="nm">${big(k)}</span><span>${all[k].map((d) => d.name).join(', ')}</span>${ic('chevron-right', 'sm')}</button></li>`).join('')}</ul>`;
+  }
+  $('#n').innerHTML = n; $('#res').innerHTML = html; level = open ? dep(open).lv : null; house();
+}
+/* The building: seven floors, two lifts, and the way to the open department */
+function house() {
+  const d = open && dep(open), y = (l) => 58 + (6 - l) * 60; let b = R(0, 0, 176, 520, 'none') + R(58, 34, 60, 24, 'var(--line-press)', 2) + R(84, 6, 8, 28, 'var(--bad)', 1) + R(74, 16, 28, 8, 'var(--bad)', 1);
+  for (let l = 6; l >= 0; l--) { const on = d && d.lv === l; b += R(8, y(l), 160, 60, on ? 'color-mix(in oklab, var(--accent) 24%, var(--surface))' : 'var(--surface-2)') + R(8, y(l) + 58, 160, 2, 'var(--line-press)') + (l ? [46, 70, 94, 118].map((x) => R(x, y(l) + 16, 14, 24, on ? 'color-mix(in oklab, var(--accent) 75%, var(--surface))' : 'color-mix(in oklab, var(--c1) 26%, var(--surface))', 1)).join('') : R(70, y(0) + 14, 36, 46, 'color-mix(in oklab, var(--c1) 45%, var(--surface))', 2) + R(87, y(0) + 14, 2, 46, 'var(--surface)')); }
+  b += [['A', 16], ['B', 142]].map(([n, x]) => R(x, 58, 18, 420, 'color-mix(in oklab, var(--text) 14%, var(--surface))') + `<text x="${x + 9}" y="74" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text)" font-family="inherit">${n}</text>`).join('') + R(0, 478, 176, 4, 'var(--text)');
+  if (d) { const x = d.lift === 'B' ? 151 : 25, top = y(d.lv) + 48; b += `<path d="${d.id === 'em' ? 'M4 500H40V466' : d.lv ? `M88 504V466H${x}V${top}H88` : 'M88 504V466H48'}" fill="none" stroke="var(--bad)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="1 7"/><circle cx="${d.id === 'em' ? 40 : d.lv ? 88 : 48}" cy="${d.lv ? top : 466}" r="7" fill="var(--bad)" stroke="var(--surface)" stroke-width="2"/>`; }
+  $('#pic').innerHTML = `<svg viewBox="0 0 176 520" preserveAspectRatio="none" role="img" aria-label="${d ? `The way to ${d.name}: ${where(d)}` : 'The building: seven levels, lift A on the left and lift B on the right'}">${b}</svg>`;
+  $('#hh').textContent = d ? where(d) : 'What is on each level'; $('#lv').innerHTML = `<span></span>${[6, 5, 4, 3, 2, 1, 0].map((l) => `<button type="button" data-lv="${l}" class="${level === l ? 'is-on' : ''}"><b>${l}</b><span>${DEPS.filter((x) => x.lv === l).map((x) => x.name).join(', ')}</span></button>`).join('')}`;
+}
+const show = (id) => { open = id; draw(); };
+$('#res').addEventListener('click', (e) => { const b = e.target.closest('[data-dep]'), to = e.target.closest('[data-to]'); if (to) { $('#q').value = to.dataset.to; open = null; draw(); $('#q').focus(); return; } if (!b) return; const top = b.getBoundingClientRect().top, id = b.dataset.dep; const closing = open === id; open = closing ? null : id; if ($('#q').value.trim() && closing) { b.setAttribute('aria-expanded', 'false'); b.parentElement.classList.remove('is-open'); $(`#in-${id}`).hidden = true; level = null; house(); return; } draw(); const n = $(`[data-dep="${id}"]`); scrollBy(0, n.getBoundingClientRect().top - top); n.focus({ preventScroll: true }); });
+$('#lv').addEventListener('click', (e) => { const b = e.target.closest('[data-lv]'); if (!b) return; const on = DEPS.filter((d) => d.lv === +b.dataset.lv), next = on[(on.findIndex((d) => d.id === open) + 1) % on.length]; $('#q').value = ''; $('#q').dispatchEvent(new Event('input', { bubbles: true })); tab = 'deps'; $('#tabs').children[0].click(); show(next.id); $(`[data-dep="${next.id}"]`).focus(); });
+$('#q').addEventListener('input', () => { open = null; draw(); }); $('#tabs').addEventListener('ui:change', (e) => { tab = e.detail.value; draw(); });
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-say]'); if (b) { $('#q').value = b.dataset.say; open = null; draw(); $('#q').focus({ focusVisible: false }); } });
+$('#q').value = { 'by-illness': 'kidney stones', 'by-doctor': 'Zhou', 'nothing-found': 'tattoo' }[ui.state] ?? ''; if (ui.state === 'illnesses') queueMicrotask(() => $('#tabs').children[1].setAttribute('aria-selected', 'true')); if (ui.state === 'default') open = 'bo';
+draw();
+</script>
+</body>
+</html>

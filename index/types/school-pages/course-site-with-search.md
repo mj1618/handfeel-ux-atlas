@@ -3,7 +3,7 @@
 
 One large search field, subjects under it, then the courses that start soon.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/school-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/school-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Colleges and course platforms with more than about ten courses
@@ -84,3 +84,4 @@ Cards become rows with a small picture. Subjects scroll sideways. On the course 
 - [Search hero](https://mj1618.github.io/handfeel-ux-atlas/index/types/heroes/search-hero.md) in Hero sections: A large search bar under the headline; its button says how many results are waiting.
 - [Continue where you left off](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages/continue-where-you-left-off.md) in Course home pages: The next lesson fills the top with one large button. Everything else is short below it.
 - [Course page with open curriculum](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-sales-pages/course-page-with-curriculum.md) in Course sales pages: Every week and lesson is listed with its length. Price and join button stay beside it.
+- Alternative to [Entry requirements by country and exam](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-pages/entry-grades-for-your-country.md): Choose your country and exam. Every course then shows the grade it asks for in your own scale.

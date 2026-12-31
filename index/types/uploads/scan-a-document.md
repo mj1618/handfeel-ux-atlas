@@ -83,6 +83,8 @@ This is a phone tool first. The camera fills the width, pages stand under it in 
 - desktop: The computer shows a code, the phone scans the pages, the PDF arrives in the form. See [Upload from phone by QR code](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/upload-from-phone-by-qr-code.md): Scan a code with your phone, take a photo there, and it appears in the form on your computer.
 - tablet: Camera on the left, pages on the right.
 - kiosk: A camera above a marked area; the page is taken as soon as the hand is gone.
+- Equivalent to [Document tray to file later](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers/tray-to-file-later.md) in File managers: Files land unsorted in a tray; look at each one, give it a name and folder, and the next opens.
+- Equivalent to [Old photo repair](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/old-photo-repair.md) in Image editors: One press mends scratches and adds colour; compare with the original and refuse any repair.
 
 ## Also consider
 

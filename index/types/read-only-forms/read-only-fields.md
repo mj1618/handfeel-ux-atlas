@@ -3,7 +3,7 @@
 
 The same form with quiet boxes: you can select and copy, but not type.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/read-only-forms.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/read-only-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Forms that the same person can edit at other times, or that a colleague is editing right now.

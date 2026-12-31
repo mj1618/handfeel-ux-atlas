@@ -3,7 +3,7 @@
 
 Press the button for the usual action, or the arrow for other versions of it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons.md
 Rebuild it with the product's own components. 
 
 - Best for: One action with two to five versions, where one is chosen most of the time
@@ -84,6 +84,7 @@ The main part takes the full width and the arrow is 56 px wide. The list comes u
 - [Radio button list](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/plain-list.md) in Radio groups and choice cards: Labels under a question, one line each. Click a line to select it.
 - Alternative to [Button group](https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons/button-group.md): Related buttons in one joined strip or one row. What does not fit goes behind More.
 - Alternative to [Split New button that follows the page](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-create/split-new-button.md) in New button and create menu: The button creates what the page lists; its arrow offers everything else.
+- Alternative to [Split button that stays on](https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons/on-with-its-last-setting.md): Press to turn it on or off as you last had it. The arrow beside it changes how.
 
 ## Tested by agents, not by people
 

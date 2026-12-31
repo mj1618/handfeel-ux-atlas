@@ -3,7 +3,7 @@
 
 The words light up as they are spoken; press a word to hear it, search to jump there.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md
 Rebuild it with the product's own components. 
 
 - Best for: Phone calls, meetings and interviews without a picture, where somebody looks for one thing that was said.

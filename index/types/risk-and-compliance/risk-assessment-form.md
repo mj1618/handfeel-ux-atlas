@@ -78,5 +78,5 @@ One column. The five choices keep their explanations. The two questions at the e
 ## Also consider
 
 - [Risk register with a matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance/risk-register.md): A table of risks, the biggest first, with a small chance and harm matrix that filters it.
-- [Checkers and calculators](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md): Let someone put in their own facts and get an answer: may I, how much, what if.
+- [Checkers and calculators](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md): Let someone put in their own facts and get an answer: may I, does it fit, how much, what if.
 - [One question per page](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.

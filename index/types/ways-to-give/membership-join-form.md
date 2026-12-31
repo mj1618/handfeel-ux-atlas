@@ -3,7 +3,7 @@
 
 Compare the levels, pick one, add who lives with you, and pay for the year.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Associations, clubs, museums, gyms and community centres with two to four levels.
@@ -82,3 +82,4 @@ The cards stand below each other, and only the chosen one shows its benefits. Th
 - [Family sign-up for a season](https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give/family-season-sign-up.md): Add each person first, then tick what each one does. The family price adds up beside it.
 - [Pricing cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/three-cards.md) in Pricing and plan pickers: Two to four plans side by side, each with price, limits and a button.
 - [Loyalty points, referrals and delivery pass](https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals.md): See what you have earned or saved, use it, and invite friends for a reward.
+- Alternative to [Tip a maker](https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give/tip-a-maker.md): A small card beside the work: three sums, a few words to the maker, once or every month.

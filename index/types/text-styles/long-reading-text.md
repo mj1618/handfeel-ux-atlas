@@ -84,3 +84,4 @@ Rebuild it with the product's own components. Not tested yet.
 - [Rich text styles for editor content](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles/styled-editor-content.md): One container that makes plain HTML from an editor look right, without classes.
 - [Interface text styles](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles/interface-text.md): Seven sizes and weights for a whole product, each with one job.
 - Alternative to [Eyebrow and lead paragraph](https://mj1618.github.io/handfeel-ux-atlas/index/types/names-ids-in-text/eyebrow-and-lead-paragraph.md) in Names, IDs and terms in text: A few words above the title say what it is; a larger first paragraph gives the answer.
+- Alternative to [Formula in the text](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-marks/formula-in-the-text.md) in Marks on text and rows: An equation in the sentence or on its own line, as text you can hear, copy and make larger.

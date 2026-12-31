@@ -3,7 +3,7 @@
 
 All calls by day, newest first, missed ones in red, with a Call button on each row.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-recordings.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-recordings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any product with a phone in it: help desks, CRM, bookings, medical practices.
@@ -79,3 +79,4 @@ The same list; Call becomes a round-sized square with only the phone sign. The s
 - [Calls grouped by person](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-recordings/calls-grouped-by-person.md): People at the left, all calls with the chosen person at the right.
 - [Missed calls to call back](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-recordings/missed-calls-to-return.md): Who still waits for a call, the longest first. They leave the list when somebody reached them.
 - [Incoming call card](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens/incoming-call-card.md) in Voice and video calls: A card in the corner says who calls and why: answer, decline or reply.
+- Alternative to [Voicemail as text](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-recordings/voicemail-as-text.md): Messages from callers as text you can read; press a word to hear it, then call back or tick off.

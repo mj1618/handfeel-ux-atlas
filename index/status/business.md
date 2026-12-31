@@ -375,7 +375,7 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Case list page `case-list-page` | screen | 31 | built | `triage-queues` | 0 of 0 | My cases, filters, due badge |
 | Case page for caseworkers `case-page-for-caseworkers` | layout | 31 | built | `case-files` | 1 of 1 | Summary, tabs, timeline, actions |
 | Cash out a balance `cash-out-a-balance` | flow | 31 | built | `payouts` | 1 of 3 | Moves app money to a bank account |
-| Citizen account home `citizen-account-home` | page | 31 | mapped |  | 0 of 0 | Letters, claims, payments, details |
+| Citizen account home `citizen-account-home` | page | 31 | built | `council-websites` | 1 of 1 | Letters, claims, payments, details |
 | Clinical risk calculator `clinical-risk-calculator` | component | 31 | built | `medical-calculators` | 2 of 2 | A few inputs give a risk score and advice |
 | Contact data enrichment `contact-data-enrichment` | component | 31 | built | `customer-lists` | 1 of 1 | Fill company facts from a name or domain |
 | Cost estimate builder `cost-estimate-builder` | screen | 31 | built | `job-costing` | 3 of 6 | Items by trade with quantity, unit cost, markup |
@@ -393,7 +393,7 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Nearby places `nearby-places` | section | 31 | reviewed | `listing-detail-pages` | 1 of 1 | Schools, shops and transport near an address |
 | On-call schedule `on-call-schedule` | screen | 31 | built | `on-call-schedules` | 4 of 5 | Who is on duty now and next |
 | Pain scale `pain-scale` | component | 31 | built | `health-diaries` | 1 of 6 | Rate pain 0 to 10 or with faces |
-| Research repository `research-repository` | screen | 31 | mapped |  | 0 of 0 | Notes, clips, tags, themes |
+| Research repository `research-repository` | screen | 31 | built | `affinity-maps` | 1 of 1 | Notes, clips, tags, themes |
 | Shipment tracking map `shipment-tracking-map` | screen | 31 | built | `freight-shipping` | 1 of 1 | Position, planned route and arrival |
 | Sleep summary `sleep-summary` | screen | 31 | mapped |  | 0 of 2 | Time asleep, stages and score |
 | Software licence register `software-licence-register` | screen | 31 | built | `seats-licences` | 1 of 1 | Apps, seats, used, renew date |

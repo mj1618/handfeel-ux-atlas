@@ -2,8 +2,8 @@
   "id": "conversation-tools",
   "name": "Search, pins and files of a conversation",
   "section": "messaging",
-  "job": "Find, keep and quieten things in a long conversation, and find other conversations.",
-  "summary": "Search in chat, message search with filters, pinned messages, shared files, mute or leave, channel directory.",
+  "job": "Find, keep, quieten or take out things in a long conversation, and find other conversations.",
+  "summary": "Search in chat, search with filters, pins, shared files, mute or leave, export, channel directory.",
   "usefulness": 48,
   "aka": [
     "chat search",
@@ -25,7 +25,15 @@
     "channel browser",
     "browse channels",
     "join channel",
-    "room directory"
+    "room directory",
+    "chat export",
+    "export conversation",
+    "export chat",
+    "chat transcript",
+    "download chat history",
+    "save conversation as PDF",
+    "archive conversation",
+    "conversation as evidence"
   ],
   "tags": [
     "chat",
@@ -33,7 +41,10 @@
     "pins",
     "files",
     "mute",
-    "channels"
+    "channels",
+    "export",
+    "transcript",
+    "record"
   ],
   "decide": [
     {
@@ -70,6 +81,11 @@
       "if": "There are more rooms than people know about",
       "use": "channel-directory",
       "because": "Purpose, size and activity tell which one is worth joining."
+    },
+    {
+      "if": "A conversation is needed outside the chat: for a case, a customer or the files",
+      "use": "take-the-conversation-out",
+      "because": "One document with dates, names and numbered messages. Screenshots leave out things and prove little."
     }
   ],
   "compare": {
@@ -137,6 +153,14 @@
         "Own page",
         "Cards that scroll, then rows",
         "Medium"
+      ],
+      "take-the-conversation-out": [
+        "A copy of the conversation",
+        "Nobody: all messages",
+        "You, and whoever gets it",
+        "Own page or dialog",
+        "Form, then the preview",
+        "Medium: pages and files"
       ]
     }
   },
@@ -181,7 +205,8 @@
     "notification-centres",
     "file-managers",
     "team-members",
-    "message-kinds"
+    "message-kinds",
+    "imports-exports"
   ],
   "sources": [
     {
@@ -270,6 +295,22 @@
       "publisher": "Zulip",
       "howUsed": "Available channels in a list that is filtered by name or description. A conversation can be read without subscribing.",
       "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Export your conversations data",
+      "url": "https://www.intercom.com/help/en/articles/2046229-export-your-conversations-data",
+      "publisher": "Intercom",
+      "howUsed": "One conversation as text or PDF, with times and everybody who took part, without the notes of the team. Basis for take-the-conversation-out.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Chat Export Tool, Better Notifications and More",
+      "url": "https://telegram.org/blog/export-and-more",
+      "publisher": "Telegram",
+      "howUsed": "Some or all chats are saved with photos and other files, to read without the app.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -957,6 +998,114 @@
         "any",
         "support",
         "projects"
+      ]
+    },
+    {
+      "id": "take-the-conversation-out",
+      "name": "Export a conversation",
+      "usefulness": 44,
+      "idea": "Choose dates and what goes along, see the pages, and get the chat as one PDF or text.",
+      "bestFor": "Complaints, handovers, contracts agreed in chat, and records a company has to keep.",
+      "avoidWhen": "Somebody only needs one message. Copy a link to it.",
+      "tradeoffs": {
+        "gains": [
+          "The preview is the document, so nothing surprises",
+          "Numbered messages can be quoted: \"see message 14\"",
+          "Names can stay out"
+        ],
+        "costs": [
+          "A copy leaves the chat, and nobody can call it back",
+          "Names inside the messages stay"
+        ]
+      },
+      "seenIn": [
+        "Intercom",
+        "Telegram"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Form at the left: dates with three shortcuts, what goes in, the kind of document, where to",
+          "Put in: names, times, files and pictures with their number",
+          "As: PDF with numbered messages, or plain text",
+          "Where to: this computer, or a case or order",
+          "Button with the number of messages, and who is told",
+          "Preview at the right: the pages as they will be. The first page has the dates, people, number of messages, who exported it and when, and what was left out"
+        ],
+        "flow": [
+          "Choose Everything, December or Last 7 days, or two dates",
+          "Take ticks away. The pages change at once",
+          "Press Export. A bar counts the messages",
+          "The file is saved, or stands at the case. The form shows its name, pages and size"
+        ],
+        "behaviour": [
+          "Everything is chosen at the start: all dates, names, times and files",
+          "Without names people become Person A, Person B, the same letter all the way through. Names inside messages stay: say so",
+          "Every change to the content is written on the first page: \"Names replaced by letters. 7 files left out\"",
+          "The number of a message counts within the export",
+          "A file that is left out is still named as left out, at its message",
+          "Days without messages: say so and name the last day that has some. The button goes",
+          "Notes of the team never go into an export for somebody outside",
+          "The people who run the channel are told, and it is in the log",
+          "Large exports are made in the background, and a message says when they are ready"
+        ],
+        "states": [
+          "Default: everything as PDF, three pages",
+          "As text",
+          "Without names or files, December only",
+          "No messages on these days",
+          "Done: added to a case",
+          "Not allowed: who can, and a button to ask"
+        ],
+        "keyboard": [
+          "Tab: dates, ticks, kind, where to, Export",
+          "Enter in the form exports",
+          "The preview takes the focus and scrolls with the arrows"
+        ],
+        "phone": "The form fills the screen. Preview at the top changes to the pages and back.",
+        "a11y": [
+          "The number of messages is in the button, and is announced after a shortcut",
+          "Each page is an article named \"Page 2\"",
+          "After the export the focus is on \"Saved to your downloads\""
+        ],
+        "copy": [
+          "File name: chat and dates, \"spring-catalogue, 2 Nov to 28 Dec.pdf\"",
+          "\"Export: 24 messages\", not \"Generate transcript\"",
+          "\"It is a copy of today. What is written or changed later is not in it.\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Export in the menu of the chat, then the share sheet of the phone"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "Print, with the same pages"
+        }
+      ],
+      "alternatives": [
+        "imports-exports",
+        "export-presets",
+        "search-in-conversation"
+      ],
+      "states": [
+        "default",
+        "as-text",
+        "without-names",
+        "no-messages",
+        "done",
+        "not-allowed"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "support",
+        "projects",
+        "crm",
+        "hr"
       ]
     },
     {

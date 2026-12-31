@@ -3,7 +3,7 @@
 
 Drag the block and both ends move together; the length stays the same.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md
+One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A stretch whose length matters more than its place: a delivery window, a visit, opening hours, three months to compare.

@@ -3,7 +3,7 @@
 
 Languages stand under the title in their own words; each is a page checked by people.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/translations.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/translations.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Your own website: terms, help, health, councils, universities, shops in several countries.
@@ -76,4 +76,5 @@ The row wraps, each language 44 px high. Notes stand above their paragraph.
 - [Page translation bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/translations/page-translation-bar.md): A bar on top offers to translate the page; one press shows the original again.
 - [Language menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/language-region-pickers/language-menu.md) in Language and region pickers: A button with the current language opens a short list, each written in its own words.
 - [Region suggestion banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/language-region-pickers/region-suggestion-banner.md) in Language and region pickers: A strip on top offers the site for your country and waits for your answer.
+- Alternative to [This page is not in your language](https://mj1618.github.io/handfeel-ux-atlas/index/types/translations/this-page-is-not-in-your-language.md): A notice says that no translation exists and offers a computer translation, the original or a near page.
 - Alternative to [All that exists in your language](https://mj1618.github.io/handfeel-ux-atlas/index/types/translations/all-that-exists-in-your-language.md): Choose your language in its own script and get one page with everything there is in it.

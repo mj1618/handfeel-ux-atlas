@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voicemail as text</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1, h2, p, ul { margin: 0; } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  .vm { padding: 0; list-style: none; } .vm > li { display: grid; grid-template-columns: 10px 32px minmax(0, 1fr); gap: 0 10px; padding: 14px 0; border-top: 1px solid var(--line); } .vm > li:first-child { border-top: 0; } .dot { width: 8px; height: 8px; margin-top: 12px; border-radius: 50%; background: var(--accent); } .is-old .dot { background: none; }
+  .b { min-width: 0; } .open { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .open b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } li:not(.is-old) .open b { font-weight: var(--fw-strong); } .open small { color: var(--text-muted); font-size: var(--fs-13); } .open:hover b { text-decoration: underline; } .open .when { display: grid; justify-items: end; font-size: var(--fs-13); color: var(--text-muted); }
+  .short { display: -webkit-box; grid-column: 1 / -1; overflow: hidden; margin-top: 4px; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  .text { margin: 10px 0 0; font-size: var(--fs-16); line-height: 28px; text-wrap: pretty; } .w { padding: 3px 1px; border-radius: 4px; cursor: pointer; } .w:hover { background: var(--wash-2); } .w.is-now { background: var(--primary); color: var(--on-primary); } .w.is-doubt { text-decoration: underline dotted var(--text-muted); text-underline-offset: 5px; }
+  .hint { margin-top: 4px; } .play { display: grid; grid-template-columns: auto minmax(60px, 1fr) auto auto; gap: 10px; align-items: center; margin-top: 12px; } .play .ui-btn--icon { border-radius: 50%; } .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; } .rang { margin-top: 10px; }
+  .now { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; gap: 12px; margin-top: auto; padding: 12px 32px; border-top: 1px solid var(--line-press); background: var(--surface); } .now .ui-two { flex: 1; min-width: 0; } body { display: flex; flex-direction: column; min-height: 100dvh; } main { width: 100%; }
+  @media (max-width: 640px) { .now { padding: 10px 16px; } .vm > li { grid-template-columns: 8px minmax(0, 1fr); } .vm .ui-avatar { display: none; } .play .ui-btn--sm { min-width: 44px; } .acts .ui-btn:not(.ui-btn--icon) { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--narrow">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="h" tabindex="-1">Voicemail</h1></div></header>
+  <div class="ui-tabs" role="tablist" aria-label="Voicemail"><button class="ui-tab" role="tab" aria-controls="box" data-value="todo">To answer <span class="ui-tab__n" id="n1"></span></button><button class="ui-tab" role="tab" aria-controls="box" data-value="done">Done <span class="ui-tab__n" id="n2"></span></button></div>
+  <div id="box"><ul class="vm" id="list"></ul></div>
+</main>
+<section class="now" id="now" aria-label="Call" hidden></section>
+<div class="ui-menu ui-menu--sheet" id="more" popover aria-label="More"><button class="ui-menu__item" data-m="copy"><i data-ui-icon="copy"></i><span>Copy the text</span></button><button class="ui-menu__item" data-m="send"><i data-ui-icon="send"></i><span>Send to a colleague</span></button><button class="ui-menu__item" data-m="save"><i data-ui-icon="download"></i><span>Save the sound</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-m="del"><i data-ui-icon="trash"></i><span>Delete</span></button></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], icon = ui.icon, esc = ui.escape;
+/* Monday 28 December, 2:15 pm. ~word: the program was not sure */
+let V = [
+  { id: 1, name: 'Colleen Marchetti', co: 'Bellbird Primary School', tone: 4, at: '1:52 pm', len: 27, isNew: true, text: 'Hi Imogen, Colleen at Bellbird. The seventh does not work after all, the ~caretaker is away that day. Could the driver come on Friday the eighth, before ten, to the ~side ~gate? Please call me back today, I am in a meeting from four.' },
+  { id: 2, name: '(03) 7010 0552', co: 'Not in your contacts', at: '10:46 am', len: 13, isNew: true, text: 'Hi, are you open on 2 January? I would like to pick up two lamps. You can reach me on this number.' },
+  { id: 3, name: 'Daniel Okafor', co: 'Okafor and Daughters', tone: 3, at: '9:05 am', len: 21, text: 'Hello Imogen, it is Daniel. I have a question about the second payment for invoice INV-2046. Can I pay it on 5 February instead of 31 January? I am here until three.' },
+  { id: 4, name: 'Sam Abara', co: 'Courier', tone: 5, at: 'Thu 24 Dec', len: 8, done: 'Tom called back', text: 'Morning, Sam here. The truck is ten minutes late. See you at the ~dock.' },
+  { id: 5, name: 'Anneliese Pell-Rowe', co: 'Pellrowe Interiors', tone: 6, at: 'Tue 22 Dec', len: 16, done: 'You called back', text: 'Hello, Anneliese here. The new price list is in your email. Could we go through it tomorrow at eleven?' } ];
+let tab = 'todo', open = 1, target = 0; const P = { id: 0, t: 0, on: false, rate: 1 };
+if (ui.state === 'being-written') { V.unshift({ id: 9, name: 'Jae Park', co: 'Warehouse', tone: 1, at: '2:14 pm', len: 19, isNew: true, busy: true, text: '' }); open = 9; }
+if (ui.state === 'no-text') { Object.assign(V[1], { text: '', none: true }); open = 2; } if (ui.state === 'all-done') V.forEach(v => { v.isNew = false; v.done ||= 'You called back'; });
+const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`, get = id => V.find(v => v.id === id);
+/* where each word starts, by its length */
+const parts = v => { if (v.w) return v.w; const a = v.text.split(' ').filter(Boolean), size = a.map(x => x.replace('~', '').length + 2 + (/[.,?]$/.test(x) ? 4 : 0)), all = size.reduce((x, y) => x + y, 0); let at = 0; return v.w = a.map((x, i) => { const s = at / all * v.len; at += size[i]; return { x: x.replace('~', ''), doubt: x[0] === '~', s }; }); };
+const plain = v => v.text.replaceAll('~', ''), wordAt = v => parts(v).findLastIndex(w => w.s <= P.t + .01);
+const face = v => `<span class="ui-avatar ${v.tone ? 'ui-avatar--' + v.tone : ''}" aria-hidden="true">${v.tone ? v.name.split(/[ -]/).slice(0, 2).map(x => x[0]).join('') : icon('user', 'sm')}</span>`;
+const shown = () => V.filter(v => (tab === 'done') === !!v.done);
+function item(v) { const o = open === v.id, sure = !parts(v).some(w => w.doubt), playing = P.id === v.id && P.on;
+  return `<li class="${v.isNew ? '' : 'is-old'}" data-id="${v.id}"><span class="dot">${v.isNew ? '<span class="ui-sr">New</span>' : ''}</span>${face(v)}<div class="b"><button class="open" data-open="${v.id}" aria-expanded="${o}"><span><b>${esc(v.name)}</b><br><small>${esc(v.co)}</small></span><span class="when"><span>${v.at}</span><span class="ui-num">${clock(v.len)}</span></span>${o ? '' : `<span class="short">${v.none ? '<span class="ui-muted">Could not be written down. Listen to it.</span>' : esc(plain(v))}</span>`}</button>
+  ${o ? `${v.busy ? '<p class="text ui-muted ui-row" role="status"><span class="ui-spinner ui-spinner--sm" style="flex:none"></span><span>The text is being written. You can listen already.</span></p>' : v.none ? '<p class="text">This one could not be written down: too much noise. Listen to it.</p>' : `<p class="text" data-text>${parts(v).map((w, i) => `<span class="w${w.doubt ? ' is-doubt' : ''}" data-w="${i}">${esc(w.x)}</span>`).join(' ')}</p><p class="ui-small ui-muted hint">Press a word to hear it.${sure ? '' : ' Dotted words may be wrong.'}</p>`}
+  <div class="play"><button class="ui-btn ui-btn--icon" data-play aria-label="${playing ? 'Pause' : 'Play'}">${icon(playing ? 'pause' : 'play')}</button><input class="ui-range" type="range" min="0" max="${v.len}" step="0.1" value="${P.id === v.id ? P.t : 0}" aria-label="Place in the message"><span class="ui-num ui-small" data-c></span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-rate aria-label="Speed">${P.rate}×</button></div>
+  ${v.done ? `<p class="ui-small ui-muted rang">${v.done}</p>` : v.rang ? '<p class="ui-small rang">You called at 2:15 pm. Did that sort it out?</p>' : ''}<div class="acts"><button class="ui-btn ${v.done || v.rang ? '' : 'ui-btn--primary'}" data-call aria-label="Call back ${esc(v.name)}">${icon('phone')}Call back</button><button class="ui-btn ${v.rang && !v.done ? 'ui-btn--primary' : ''}" data-done>${v.done ? 'Still to answer' : 'Mark as done'}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-more data-ui-menu="more" aria-label="More for ${esc(v.name)}">${icon('more')}</button></div>` : ''}</div></li>`; }
+function draw() { const L = shown(), todo = V.filter(v => !v.done).length; $('#n1').textContent = todo; $('#n2').textContent = V.length - todo;
+  $('#list').innerHTML = L.map(item).join('') || `<li style="display:block"><div class="ui-empty">${ui.art('done')}<h2 class="ui-title">Everybody has an answer</h2><p>New messages on (03) 7010 0400 turn up here as text.</p></div></li>`; paint(); }
+/* only the marks move while it plays, so nothing is drawn again */
+function paint() { const v = get(open), li = v && $(`li[data-id="${v.id}"]`); if (!li) return; const on = P.id === v.id, t = on ? P.t : 0, i = on && (P.on || t > 0) && v.text ? wordAt(v) : -1; $('.w.is-now', li)?.classList.remove('is-now'); if (i >= 0) $(`[data-w="${i}"]`, li).classList.add('is-now'); $('[data-c]', li).textContent = `${clock(t)} / ${clock(v.len)}`; const r = $('.ui-range', li); r.value = t; r.setAttribute('aria-valuetext', `${clock(t)} of ${clock(v.len)}${i >= 0 ? ', ' + parts(v)[i].x : ''}`); const b = $('[data-play]', li), want = on && P.on ? 'Pause' : 'Play'; if (b.getAttribute('aria-label') !== want) { b.setAttribute('aria-label', want); b.innerHTML = icon(want.toLowerCase()); } }
+function play(v, t) { if (P.id !== v.id) P.t = 0; P.id = v.id; if (t != null) P.t = t; if (P.t >= v.len) P.t = 0; P.on = true; heard(v); paint(); }
+function heard(v) { if (!v.isNew) return; v.isNew = false; const li = $(`li[data-id="${v.id}"]`); li.classList.add('is-old'); $('.dot', li).textContent = ''; }
+setInterval(() => { if (!P.on || hf?.paused) return; const v = get(P.id); if (!v) { P.on = false; return; } P.t = Math.min(v.len, P.t + .1 * P.rate); if (P.t >= v.len) { P.on = false; P.t = 0; } paint(); }, 100);
+const next = (v) => { const L = shown(), i = L.indexOf(v); return L[i + 1] || L[i - 1]; };
+function done(v) { const n = next(v), was = { done: v.done, isNew: v.isNew }; v.done = v.done ? '' : 'Marked as done by you'; v.isNew = false; P.on = false; open = n?.id || 0; draw(); ui.settle($('#list')); (n ? $(`[data-open="${n.id}"]`) : $('#h')).focus(); ui.toast(v.done ? `${v.name}: done` : `${v.name} is back in To answer`, { action: 'Undo', onAction() { Object.assign(v, was); open = v.id; draw(); $(`[data-open="${v.id}"]`)?.focus(); } }); }
+$('#list').addEventListener('click', e => { const li = e.target.closest('li[data-id]'); if (!li) return; const v = get(+li.dataset.id), w = e.target.closest('.w'), b = e.target.closest('button'); if (w) return play(v, parts(v)[+w.dataset.w].s); if (!b) return; const d = b.dataset;
+  if (d.open) { const was = open === v.id; P.on = false; open = was ? 0 : v.id; if (!was && v.text) v.isNew = false; draw(); $(`[data-open="${v.id}"]`).focus(); }
+  if ('play' in d) { if (P.id === v.id && P.on) { P.on = false; paint(); } else play(v); } if ('rate' in d) { P.rate = { 1: 1.5, 1.5: 2, 2: 1 }[P.rate]; b.textContent = P.rate + '×'; } if ('call' in d) call(v); if ('done' in d) done(v); if ('more' in d) target = v.id; });
+$('#list').addEventListener('input', e => { if (!e.target.matches('.ui-range')) return; const v = get(open); if (P.id !== v.id) { P.id = v.id; P.on = false; } P.t = +e.target.value; paint(); });
+$('#list').addEventListener('keydown', e => { if (!e.target.matches('.ui-range') || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return; const v = get(open); if (!v.text) return; e.preventDefault(); if (P.id !== v.id) { P.id = v.id; P.on = false; P.t = 0; } const W = parts(v), i = Math.max(0, Math.min(W.length - 1, wordAt(v) + (e.key === 'ArrowRight' ? 1 : -1))); P.t = W[i].s; paint(); });
+$('#more').addEventListener('click', e => { const m = e.target.closest('[data-m]')?.dataset.m, v = get(target); if (!m) return; ui.hide($('#more')); if (m === 'copy') { navigator.clipboard?.writeText(plain(v)).catch(() => {}); ui.toast('Text copied', { replace: true }); } if (m === 'send') ui.toast('Choose who gets the text and the sound', { replace: true }); if (m === 'save') ui.toast(`Saved: ${v.name}, ${v.at}.mp3`, { replace: true }); if (m === 'del') { const i = V.indexOf(v), n = next(v); V.splice(i, 1); P.on = false; open = n?.id || 0; draw(); (n ? $(`[data-open="${n.id}"]`) : $('#h')).focus(); ui.toast('Message deleted', { action: 'Undo', onAction() { V.splice(i, 0, v); open = v.id; draw(); } }); } });
+let C = null; function call(v) { if (C) return; P.on = false; paint(); C = { v, t: -2 }; $('#now').hidden = false; $('#now').innerHTML = `${face(v)}<span class="ui-two"><span>${esc(v.name)}</span><small id="nt" role="status">Ringing</small></span><button class="ui-btn ui-btn--danger" id="hang">Hang up</button>`; document.documentElement.style.setProperty('--bar-bottom', '76px'); $('#hang').focus({ preventScroll: true }); }
+setInterval(() => { if (C && !hf?.paused && ++C.t >= 0) { $('#nt').removeAttribute('role'); $('#nt').textContent = clock(C.t); } }, 1000);
+$('#now').addEventListener('click', e => { if (!e.target.closest('#hang')) return; const v = C.v; C = null; $('#now').hidden = true; document.documentElement.style.setProperty('--bar-bottom', '0px'); if (!v.done) v.rang = true; open = v.id; draw(); $(`li[data-id="${v.id}"] ${v.done ? '[data-call]' : '[data-done]'}`).focus(); });
+$('.ui-tabs').addEventListener('ui:change', e => { if (tab === e.detail.value) return; tab = e.detail.value; P.on = false; open = shown()[0]?.id || 0; draw(); });
+draw(); if (ui.state === 'playing') { P.id = 1; P.t = parts(V[0])[20].s; P.on = true; paint(); }
+</script>
+</body>
+</html>

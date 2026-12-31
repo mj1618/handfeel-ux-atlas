@@ -3,7 +3,7 @@
 
 A dot shows a setting is not the default, and an arrow puts the default back.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-marks.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-marks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Long settings pages, templates, filters and themes where somebody asks "what did we change here?"

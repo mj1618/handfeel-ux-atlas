@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>League table with zones</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .show { max-width: 960px; width: 100%; margin-inline: auto; display: grid; gap: var(--sp-4); grid-template-columns: minmax(0, 1fr); } p, h1, h2 { margin: 0; } [hidden] { display: none !important; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); } .bar .ui-choice { margin-left: auto; min-height: var(--h-md); }
+  .lg { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } .lg th { font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); text-align: right; padding: 10px 8px; border-bottom: 1px solid var(--line); } .lg th abbr { text-decoration: none; cursor: help; }
+  .lg td { height: 40px; padding: 0 8px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; } .lg .no { width: 40px; padding-left: 16px; } .lg th.tm, .lg td.tm { text-align: left; } .lg td.no { font-weight: var(--fw-strong); } .lg .pts { font-weight: var(--fw-strong); font-size: var(--fs-16); } .lg th.pts { font-size: var(--fs-13); }
+  .lg .fm { text-align: right; padding-right: 16px; width: 164px; } .lg tr:last-child td { border-bottom: 0; } .tm { width: 99%; } .lg td.tm { white-space: normal; }
+  /* The line between two zones is thick, and the words under it say what it means */
+  .lg .zone th { height: 32px; padding: 6px 16px 4px; text-align: left; border-top: 2px solid var(--text); border-bottom: 1px solid var(--line); background: var(--wash-1); color: var(--text); font-size: var(--fs-12); line-height: 16px; font-weight: var(--fw-medium); } .lg .zone:first-child th { border-top: 0; }
+  .club { border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-medium); text-align: left; padding: 8px 0; min-height: 36px; cursor: pointer; white-space: normal; overflow-wrap: anywhere; } .sub { white-space: nowrap; } .club.is-text { cursor: default; } button.club:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .is-mine td { background: color-mix(in oklab, var(--accent) 11%, var(--surface)); }
+  .form { display: inline-flex; gap: 4px; } .form i { width: 24px; height: 24px; border-radius: var(--r-sm); display: grid; place-items: center; font-style: normal; font-size: var(--fs-12); line-height: 1; border: 1px solid var(--line-press); } .form .W { background: var(--text); color: var(--surface); border-color: var(--text); } .form .D { background: var(--wash-3); border-color: transparent; } .form i:last-child { box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--line-field); }
+  .now { display: inline-flex; align-items: center; gap: 6px; margin: 0 4px 0 8px; font-size: var(--fs-13); white-space: nowrap; } .now::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--good); }
+  .mv { font-size: var(--fs-12); color: var(--text-muted); font-weight: var(--fw-regular); display: inline-flex; align-items: center; vertical-align: middle; }
+  .note { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5); } .groups h2 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); padding: 12px 16px 0; } .groups .fm, .groups .full { display: none; } .groups .zone th { height: 26px; padding-block: 3px; }
+  .chart { display: grid; grid-template-columns: 24px minmax(0, 1fr) 184px; padding: var(--sp-4); gap: 0 8px; } .chart > * { min-width: 0; } .chart svg { width: 100%; height: 432px; overflow: visible; display: block; } .ranks { display: grid; grid-template-rows: repeat(12, 36px); text-align: right; font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .ranks > * { align-self: center; }
+  .chart path { fill: none; stroke: var(--line-field); stroke-width: 1.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; } .chart path.mine { stroke: var(--accent); stroke-width: 4; } .chart path.over { stroke: var(--text); stroke-width: 2.5; } .chart line { stroke: var(--text); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+  .names { display: grid; grid-template-rows: repeat(12, 36px); } .names button { justify-self: start; max-width: 100%; border: 0; background: none; color: inherit; font: inherit; padding: 0 8px; height: 32px; align-self: center; border-radius: var(--r-md); cursor: pointer; text-align: left; } .names button:hover { background: var(--wash-1); } .names button[aria-pressed="true"] { background: color-mix(in oklab, var(--accent) 14%, var(--surface)); font-weight: var(--fw-strong); }
+  .rounds { grid-column: 2; display: flex; justify-content: space-between; font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; padding-top: 8px; } .rounds span { width: 0; display: flex; justify-content: center; }
+  .short { display: none; }
+  @media (max-width: 720px) {
+    .ui-page { padding: var(--sp-5) var(--sp-4) var(--sp-10); } .ui-page .ui-card { margin-inline: calc(var(--sp-4) * -1); border-inline: 0; border-radius: 0; } .groups { grid-template-columns: minmax(0, 1fr); } .bar .ui-choice { margin-left: 0; min-height: 44px; } .bar > .ui-segment { flex: 1 1 100%; } .bar > .ui-segment button { flex: 1; } .bar > .ui-select { flex: 1 1 100%; } .sub { display: flex; align-items: center; min-height: 18px; margin: -10px 0 8px; } .now { margin: 0 4px 0 0; }
+    .short { display: inline-flex; } .lg td { height: 44px; padding: 0 6px; } .lg th { padding-inline: 6px; } .lg .no { width: 30px; padding-left: 12px; } .club { min-height: 44px; } .is-short .full, .is-short .fm { display: none; } .is-short td:last-of-type, .is-short .pts { padding-right: 16px; }
+    .is-full { overflow-x: auto; position: relative; } .is-full .lg { width: max-content; min-width: 100%; } .is-full .tm { position: sticky; left: 34px; width: 120px; min-width: 120px; background: var(--surface); z-index: 1; border-right: 1px solid var(--line); } .is-full .is-mine .tm, .is-full .is-mine td.no { background: color-mix(in oklab, var(--accent) 11%, var(--surface)); } .is-full .zone span { position: sticky; left: 16px; } .is-full td.no, .is-full th.no { position: sticky; left: 0; width: 34px; min-width: 34px; background: var(--surface); z-index: 1; } .is-full .club { max-width: 108px; }
+    .chart { grid-template-columns: 20px minmax(0, 1fr) 112px; padding: var(--sp-4) var(--sp-2) var(--sp-4) var(--sp-3); gap: 0 4px; } .names button { font-size: var(--fs-13); line-height: 15px; padding: 0 6px; height: 36px; } .rounds span:nth-child(even) { visibility: hidden; }
+  }
+</style>
+</head>
+<body>
+<main class="ui-page"><div class="show">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="title"></h1></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <div class="bar">
+    <span class="ui-select"><select id="comp" aria-label="Competition"><option value="league">Northern Division</option><option value="cup">Regional Cup, groups</option></select></span>
+    <span class="ui-segment" id="view" role="group" aria-label="View"><button type="button" data-value="table">Table</button><button type="button" data-value="rounds">Place by round</button></span>
+    <span class="ui-segment short" id="width" role="group" aria-label="Columns"><button type="button" data-value="short" aria-pressed="true">Short</button><button type="button" data-value="full" aria-pressed="false">All columns</button></span>
+    <label class="ui-choice" id="livebox"><input class="ui-switch" type="checkbox" role="switch" id="live"><span>Count games being played</span></label>
+  </div>
+  <p id="mine" role="status"></p>
+  <div id="out"></div>
+  <p class="note" id="foot"></p>
+</div></main>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const TEAMS = ['Ashford Athletic', 'Brookvale United', 'Carlow Rovers', 'Dunmore City', 'Eastbank Wanderers', 'Fernhill Town', 'Glenroy Albion', 'Harbour Rangers', 'Ironbridge and District', 'Kingsmere Park', 'Lakeside Villa', 'Millbrook Juniors'], CUP = [...TEAMS, 'Northgate Stars', 'Oakleigh Hill', 'Pinewood FC', 'Quarry Street'];
+const POWER = [1.9, 1.15, 1.5, 1.7, 1.45, .95, 1.25, 1.75, 1.1, .8, 1.3, .7];
+/* Invented results, the same every time: every team plays every other, 15 rounds of 22 are over */
+let seed = 20; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, goals = (p) => { let n = 0, x = Math.exp(-p), s = x, r = rnd(); while (r > s && n < 6) { n += 1; x *= p / n; s += x; } return n; };
+const FIX = []; { let ring = [...TEAMS.keys()]; for (let r = 0; r < 22; r++) { for (let i = 0; i < 6; i++) { let [a, b] = [ring[i], ring[11 - i]]; if ((r + i) % 2 !== (r > 10 ? 1 : 0)) [a, b] = [b, a]; FIX.push({ r: r + 1, a, b, ga: goals(POWER[a] * 1.12), gb: goals(POWER[b] * .92) }); } ring = [0, ring[11], ...ring.slice(1, 11)]; } }
+const PLAYED = 15, NOW = FIX.filter((g) => g.r === PLAYED + 1).slice(1, 3).map((g, i) => ({ ...g, ga: i, gb: i ? 1 : 2, min: [62, 58][i] }));
+/* Order: points, then goal difference, then goals scored, then the name */
+const order = (x, y) => y.pts - x.pts || y.gd - x.gd || y.gf - x.gf || x.name.localeCompare(y.name);
+function table(teams, games) {
+  const T = teams.map((name, i) => ({ i, name, p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0, form: [] }));
+  for (const g of games) for (const [me, other, f, a] of [[g.a, g.b, g.ga, g.gb], [g.b, g.a, g.gb, g.ga]]) { const t = T[me]; if (!t) continue; const k = f > a ? 'W' : f < a ? 'L' : 'D'; t.p++; t[k.toLowerCase()]++; t.gf += f; t.ga += a; t.pts += { W: 3, D: 1, L: 0 }[k]; t.form.push({ k, text: `${{ W: 'Won', D: 'Drew', L: 'Lost' }[k]} ${f}–${a} against ${teams[other]}` }); }
+  T.forEach((t) => { t.gd = t.gf - t.ga; }); return T.sort(order).map((t, n) => ({ ...t, n: n + 1 }));
+}
+const upTo = (r) => FIX.filter((g) => g.r <= r), HISTORY = Array.from({ length: PLAYED }, (_, r) => table(TEAMS, upTo(r + 1))), placeAt = (i, r) => HISTORY[r - 1].find((t) => t.i === i).n;
+const ZONES = [[1, 'Places 1 and 2 go up'], [3, 'Places 3 to 6 play for one more place'], [7, 'Stay in this division'], [11, 'Places 11 and 12 go down']], LINES = [2, 6, 10];
+let comp = ui.state === 'groups' ? 'cup' : 'league', view = ui.state === 'place-by-round' ? 'rounds' : 'table', live = ui.state === 'live', full = false, mine = 4; const before = ui.state === 'before-the-first-game';
+const nth = (n) => `${n}${n > 10 && n < 14 ? 'th' : { 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] ?? 'th'}`, sign = (n) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : '0');
+const HEAD = `<thead><tr><th class="no" scope="col"><span class="ui-sr">Place</span></th><th class="tm" scope="col">Team</th>${[['P', 'Played', ''], ['W', 'Won', 'full'], ['D', 'Drawn', 'full'], ['L', 'Lost', 'full'], ['GF', 'Goals for', 'full'], ['GA', 'Goals against', 'full'], ['GD', 'Goal difference', ''], ['Pts', 'Points', 'pts']].map(([s, t, c]) => `<th class="${c}" scope="col"><abbr title="${t}" aria-label="${t}">${s}</abbr></th>`).join('')}<th class="fm" scope="col">Last 5, newest right</th></tr></thead>`;
+const row = (t, o = {}) => { const g = o.live && NOW.find((x) => x.a === t.i || x.b === t.i), was = o.live ? placeAt(t.i, PLAYED) : t.n, up = was - t.n;
+  return `<tr class="${t.name === TEAMS[mine] ? 'is-mine' : ''}"><td class="no">${t.n}</td><td class="tm">${comp === 'cup' ? `<span class="club is-text">${esc(t.name)}</span>` : `<button class="club" type="button" data-team="${esc(t.name)}" aria-pressed="${t.name === TEAMS[mine]}">${esc(t.name)}</button>`}${g || up ? `<span class="sub">${g ? `<span class="now">${g.a === t.i ? `${g.ga}–${g.gb}` : `${g.gb}–${g.ga}`}<span class="ui-sr"> now,</span> ${g.min}′</span>` : ''}${up ? ` <span class="mv">${ui.icon(up > 0 ? 'arrow-up' : 'arrow-down', 'sm')}${Math.abs(up)}<span class="ui-sr"> ${up > 0 ? 'up' : 'down'}</span></span>` : ''}</span>` : ''}</td><td>${t.p}</td><td class="full">${t.w}</td><td class="full">${t.d}</td><td class="full">${t.l}</td><td class="full">${t.gf}</td><td class="full">${t.ga}</td><td>${sign(t.gd)}</td><td class="pts">${t.pts}</td><td class="fm">${t.form.length ? `<span class="form">${t.form.slice(-5).map((f) => `<i class="${f.k}" title="${esc(f.text)}"><span aria-hidden="true">${f.k}</span><span class="ui-sr">${esc(f.text)}. </span></i>`).join('')}</span>` : ''}</td></tr>`; };
+const body = (T, zones, o) => T.map((t) => { const z = zones.find(([n]) => n === t.n); return (z ? `<tr class="zone"><th colspan="11" scope="rowgroup"><span>${z[1]}</span></th></tr>` : '') + row(t, o); }).join('');
+function drawTable() {
+  const T = before ? table(TEAMS, []) : table(TEAMS, live ? [...upTo(PLAYED), ...NOW] : upTo(PLAYED));
+  $('out').innerHTML = `<div class="ui-card ${full ? 'is-full' : 'is-short'}"${full ? ' tabindex="0" role="region" aria-label="All columns"' : ''}><table class="lg"><caption class="ui-sr">Northern Division, ${live ? 'with the games being played' : `after round ${before ? 0 : PLAYED}`}</caption>${HEAD}<tbody>${body(T, ZONES, { live })}</tbody></table></div>`;
+  const me = T.find((t) => t.i === mine), edge = me.n <= 2 ? T[2] : me.n <= 6 ? T[1] : T[5], gap = Math.abs(edge.pts - me.pts), low = me.n > 10, p = (n) => `${n} ${n === 1 ? 'point' : 'points'}`;
+  $('mine').innerHTML = before ? 'No games yet. Until then the teams stand in order of their names.' : `<b>${esc(me.name)}</b> ${live ? 'would be' : me.n < 3 ? 'stays' : 'is'} ${nth(me.n)}, ${me.n <= 2 ? `${gap ? p(gap) : 'level on points,'} ahead of 3rd place.` : low ? `${T[9].pts > me.pts ? `${p(T[9].pts - me.pts)} from` : 'level on points with'} 10th place, which is safe.` : `${gap ? `${p(gap)} from` : 'level on points with'} ${nth(edge.n)} place.`}`;
+  $('foot').textContent = `Three points for a win, one for a draw. Level on points: goal difference decides, then goals scored.${live ? ' Places can change until the games end.' : ''}`;
+}
+function drawRounds() {
+  const last = HISTORY.at(-1), X = (r) => ((r - 1) / (PLAYED - 1)) * 1000, Y = (n) => (n - .5) * 36;
+  const path = (i, c = '') => `<path data-i="${i}" class="${c}" d="${HISTORY.map((_, r) => `${r ? 'L' : 'M'}${X(r + 1).toFixed(1)} ${Y(placeAt(i, r + 1))}`).join('')}"/>`;
+  const run = HISTORY.map((_, r) => placeAt(mine, r + 1)), best = Math.min(...run), worst = Math.max(...run);
+  $('out').innerHTML = `<div class="ui-card"><div class="chart"><div class="ranks" aria-hidden="true">${last.map((t) => `<span>${t.n}</span>`).join('')}</div>
+    <svg viewBox="0 0 1000 432" preserveAspectRatio="none" role="img" aria-label="Place of ${esc(TEAMS[mine])} after each round: ${run.join(', ')}">${LINES.map((n) => `<line x1="-10" x2="1010" y1="${n * 36}" y2="${n * 36}"/>`).join('')}${last.filter((t) => t.i !== mine).map((t) => path(t.i)).join('')}${path(mine, 'mine')}</svg>
+    <div class="names" role="group" aria-label="Show one team">${last.map((t) => `<button type="button" data-team="${esc(t.name)}" aria-pressed="${t.i === mine}">${esc(t.name)}</button>`).join('')}</div><div class="rounds" aria-hidden="true">${HISTORY.map((_, r) => `<span>${r + 1}</span>`).join('')}</div></div></div>`;
+  const at = (n) => run.lastIndexOf(n) + 1;
+  $('mine').innerHTML = `<b>${esc(TEAMS[mine])}</b> is ${nth(run.at(-1))}. Best: ${nth(best)} after round ${at(best)}. Lowest: ${nth(worst)} after round ${at(worst)}.`;
+  $('foot').textContent = 'Place after each round, 1 to 15. The thick lines are the same as in the table: above the first go up, below the last go down.';
+}
+function drawCup() {
+  const G = [[0, 5, 8, 12], [3, 6, 9, 13], [4, 7, 10, 14], [1, 2, 11, 15]]; seed = 77;
+  $('out').innerHTML = `<div class="groups">${G.map((ids, g) => { const names = ids.map((i) => CUP[i]), games = [[0, 1], [2, 3], [0, 2], [1, 3]].map(([a, b]) => ({ a, b, ga: goals(1.6), gb: goals(1.1) })); return `<section class="ui-card is-short" aria-labelledby="g${g}"><h2 id="g${g}">Group ${'ABCD'[g]}</h2><table class="lg">${HEAD}<tbody>${body(table(names, games), [[1, 'First two go to the quarter-finals'], [3, 'Out']], {})}</tbody></table></section>`; }).join('')}</div>`;
+  $('mine').textContent = 'Two of three games are played in each group.'; $('foot').textContent = 'Three points for a win, one for a draw. Level on points: goal difference decides, then goals scored.';
+}
+function draw() {
+  $('comp').value = comp; const cup = comp === 'cup'; $('title').textContent = cup ? 'Regional Cup' : 'Northern Division'; $('lead').textContent = cup ? 'Group stage, 16 teams' : before ? 'The season starts on Saturday 2 January' : `After round ${PLAYED} of 22`;
+  for (const [id, v] of [['view', view], ['width', full ? 'full' : 'short']]) for (const b of $(id).children) b.setAttribute('aria-pressed', b.dataset.value === v);
+  $('view').hidden = cup || before; $('livebox').hidden = cup || before || view === 'rounds'; $('width').hidden = cup || view === 'rounds'; $('live').checked = live;
+  cup ? drawCup() : view === 'rounds' ? drawRounds() : drawTable();
+}
+$('view').addEventListener('ui:change', (e) => { view = e.detail.value; draw(); }); $('width').addEventListener('ui:change', (e) => { full = e.detail.value === 'full'; draw(); });
+$('comp').addEventListener('change', () => { comp = $('comp').value; draw(); }); $('live').addEventListener('change', () => { live = $('live').checked; draw(); });
+$('out').addEventListener('click', (e) => { const b = e.target.closest('[data-team]'); if (!b) return; const i = TEAMS.indexOf(b.dataset.team); if (i < 0) return; mine = i; const x = $('out').firstElementChild.scrollLeft; draw(); $('out').firstElementChild.scrollLeft = x; $('out').querySelector(`[data-team="${CSS.escape(TEAMS[i])}"]`)?.focus({ preventScroll: true }); });
+/* Pointing at a name in the chart brings out its line */
+for (const [on, off] of [['mouseover', 'mouseout'], ['focusin', 'focusout']]) { $('out').addEventListener(on, (e) => { const b = e.target.closest('.names [data-team]'); if (b) $('out').querySelector(`path[data-i="${TEAMS.indexOf(b.dataset.team)}"]`)?.classList.add('over'); }); $('out').addEventListener(off, () => $('out').querySelectorAll('.over').forEach((p) => p.classList.remove('over'))); }
+draw();
+</script>
+</body>
+</html>

@@ -178,14 +178,14 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Security dashboard `security-dashboard` | page | 30 | built | `security-vulnerabilities` | 3 of 3 | Risks, alerts and open problems |
 | Set a goal for a figure `set-a-goal-for-a-figure` | flow | 30 | mapped |  | 0 of 3 | Say what number to reach, by when, and who owns it |
 | AI usage and cost page `ai-usage-and-cost-page` | page | 29 | built | `usage-cost-reports` | 2 of 3 | Requests, tokens and cost by model and person |
-| Alert contact points `alert-contact-points` | section | 29 | mapped |  | 0 of 3 | Where alerts are sent, with a test button |
+| Alert contact points `alert-contact-points` | section | 29 | built | `alert-watch` | 1 of 3 | Where alerts are sent, with a test button |
 | Bump chart `bump-chart` | component | 29 | built | `trend-charts` | 1 of 2 | How places in a ranking change over time |
 | Call centre dashboard `call-centre-dashboard` | page | 29 | mapped |  | 0 of 3 | Calls waiting, wait time and who is free, now |
 | Chart in a message `chart-in-a-message` | component | 29 | built | `sharing-charts` | 2 of 4 | A small chart inside a chat or an email |
 | Comments on a chart `comments-on-a-chart` | component | 29 | built | `sharing-charts` | 2 of 2 | Talk about a point or a chart where it is |
-| Decision tree `decision-tree` | component | 29 | mapped |  | 0 of 3 | Yes and no splits that lead to an answer |
+| Decision tree `decision-tree` | component | 29 | reviewed | `checkers-calculators` | 2 of 3 | Yes and no splits that lead to an answer |
 | Dot plot `dot-plot` | component | 29 | built | `bar-share-charts` | 1 of 2 | Compare values by place of a dot on a shared line |
-| Infographic `infographic` | page | 29 | mapped |  | 0 of 3 | Facts told in pictures and few words |
+| Infographic `infographic` | page | 29 | built | `article-pages` | 1 of 3 | Facts told in pictures and few words |
 | Metric alert on a figure `metric-alert-on-a-figure` | component | 29 | built | `alert-watch` | 0 of 2 | Watch one figure and get told when it passes a point |
 | Metric definitions `metric-definitions` | screen | 29 | built | `where-figures-come-from` | 4 of 5 | What a number means and how it is made |
 | Pareto chart `pareto-chart` | component | 29 | built | `bar-share-charts` | 1 of 2 | Ranked bars with a running share, to find the few that matter |

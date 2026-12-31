@@ -74,4 +74,4 @@ The camera goes from edge to edge, the shutter right below it, then the last pho
 ## Also consider
 
 - [Pose outline with self-timer](https://mj1618.github.io/handfeel-ux-atlas/index/types/guided-photos/pose-outline-with-timer.md): Step into an outline; it counts down and takes front, side and back by itself.
-- [Image editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md): Make a photo fit for its place without leaving the app.
+- [Image editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md): Make a photo, or several, fit for its place without leaving the app.

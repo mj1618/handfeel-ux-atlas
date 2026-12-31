@@ -3,7 +3,7 @@
 
 Your problems on top, then what others are on, what recovers by itself, and what is coming up.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch.md
 Rebuild it with the product's own components. Not tested yet.
 
 A new idea of this atlas, not seen in a product yet. Alert lists sort by severity and show the owner as a column, so each person reads every row to find out whether it is their turn. Here the owner is the order, and “recovering by itself” and “coming up” are owners too. The closest are the acknowledged state in PagerDuty and saved searches by owner in Opsgenie. It fails if problems are not passed on, or if someone takes a problem and does nothing: that is why each hand-over ends at a time.
@@ -85,3 +85,4 @@ One column in the same order. The two buttons of your problems share the width. 
 - [Next best action cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights/do-this-next.md) in To-do cards and insights: Each card names one thing to do, why, and a button that does it.
 - Alternative to [Follow a task (watchers)](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch/follow-a-task.md): A bell and the faces of who follows. Followers hear about changes, one person stays in charge.
 - Alternative to [Team notification recipients](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences/team-recipients.md) in Notification preferences: Each work event with the people who are really told about it, and a warning when it is nobody.
+- Alternative to [Who gets which alert (routing and test)](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch/who-hears-what.md): Rules send each alert to the right team. Try one to see where it lands, and test every place.

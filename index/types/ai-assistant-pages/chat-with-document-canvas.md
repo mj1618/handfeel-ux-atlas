@@ -100,7 +100,7 @@ One at a time, with a switch at the top: Chat, Document. Finishing a version nev
 - [Chat with a history sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages/chat-with-history-sidebar.md): One conversation fills the page. All earlier ones are in a list at the side.
 - [AI project workspace](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages/ai-project-workspace.md): One page holds the files, instructions and chats of one project.
 - [Writing and filling-in help](https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help.md): Let someone get help with words or form fields right where they type, and stay in charge of the result.
-- [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md): See what changed in a text, say yes or no to each change, and go back if needed.
+- [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md): See what changed or which way is better, say yes or no, and go back if needed.
 - [Text and block editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md): Let someone write and format text, from a short field to a long page.
 - [Chat with document canvas](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-screen/chat-with-document-canvas.md) in AI product pages: Talk at the left, the document grows at the right, and every change is marked until you keep it.
 - Alternative to [AI chat answer](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/chat-answer.md) in AI answers and sources: Your question, then a written answer you can stop, retry, copy or ask differently.

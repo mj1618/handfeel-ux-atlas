@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automatic rules</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every option of this type */
+h1, h2, h3, p, ul, blockquote { margin: 0; } h1:focus, h2:focus, h3:focus { outline: 0; }
+  .wrap { width: 100%; max-width: 760px; margin-inline: auto; padding: var(--sp-6) var(--sp-8) var(--sp-16); display: grid; gap: var(--sp-5); align-content: start; }
+  .wrap--wide { max-width: 1180px; }
+  .top { display: grid; gap: 4px; } .top h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.01em; text-wrap: balance; } .top p { color: var(--text-muted); text-wrap: pretty; }
+  .post { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 0 12px; padding: var(--sp-4) 0; border-top: 1px solid var(--line); }
+  .post > .ui-avatar { margin-top: 2px; }
+  .post__body { min-width: 0; display: grid; gap: 6px; }
+  .post__head { display: flex; align-items: center; gap: 2px 8px; min-height: 28px; } .post__who { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; gap: 0 8px; align-items: baseline; } .post__who span { color: var(--text-muted); font-size: var(--fs-13); }
+  .post__text { font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; overflow-wrap: anywhere; max-width: 65ch; }
+  .hid { display: flex; align-items: center; gap: 4px 12px; flex-wrap: wrap; min-height: 48px; padding: var(--sp-3) 0; border-top: 1px solid var(--line); color: var(--text-muted); } .hid > span { flex: 1 1 200px; min-width: 0; } .hid > .ui-icon { flex: none; }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-4) var(--sp-4) 88px; } .top h1 { font-size: 22px; line-height: 28px; } .ui-btn:not(.ui-control *) { min-height: 44px; } }
+
+/* This option */
+[hidden] { display: none !important; } .two { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: var(--sp-8); align-items: start; } .rl { padding: 0; list-style: none; } .rl button { display: grid; gap: 2px; width: 100%; padding: 12px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .rl button:hover { background: var(--wash-1); } .rl [aria-current=true] { background: var(--wash-accent); } .rl b { font-weight: var(--fw-medium); } .rl small { display: flex; justify-content: space-between; gap: 8px; font-size: var(--fs-13); color: var(--text-muted); } .side { display: grid; gap: var(--sp-2); } .side .ui-btn { justify-self: start; }
+.card { min-width: 0; display: grid; gap: var(--sp-5); padding: var(--sp-6); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); } .card > * { min-width: 0; } .part { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 8px 12px; } .part > b { padding-top: 7px; font-size: var(--fs-16); } .part > div { display: grid; gap: 10px; justify-items: start; min-width: 0; } .part > div > * { max-width: 100%; }
+.c { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; width: 100%; } .c .ui-select { flex: 0 1 230px; min-width: 0; } .c .ui-input { flex: 1 1 160px; min-width: 0; } .c .ui-input--num { flex: 0 0 72px; } .full { width: 100%; }
+.try { display: grid; gap: var(--sp-3); padding-top: var(--sp-5); border-top: 1px solid var(--line-press); } .try h2 { font-size: var(--fs-16); line-height: 24px; } .hits { padding: 0; list-style: none; } .hits li { display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: 4px 16px; padding: 10px 0; border-top: 1px solid var(--line); } .hits p { overflow-wrap: anywhere; } .hits .v { display: flex; gap: 6px; align-items: flex-start; font-size: var(--fs-13); } .hits .v svg { flex: none; margin-top: 2px; } .v.bad { color: var(--warn); font-weight: var(--fw-medium); } .v.good svg { color: var(--good); }
+.foot { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; align-items: center; } .foot > span { flex: 1 1 160px; } .pickr { display: none; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); } .side { display: none; } .pickr { display: flex; gap: 8px; } .pickr .ui-select { flex: 1; min-width: 0; } .card { padding: var(--sp-4); } .part { grid-template-columns: minmax(0, 1fr); } .part > b { padding: 0; } .hits li { grid-template-columns: minmax(0, 1fr); } .c .ui-select { flex: 1 1 calc(100% - 60px); } .c .ui-btn--icon { order: 1; } .c .ui-input, .c .ui-input + span { order: 2; } .foot .ui-btn { flex: 1 1 130px; } }
+</style>
+</head>
+<body>
+<main class="wrap wrap--wide">
+  <header class="top"><h1 id="h" tabindex="-1">Automatic rules</h1><p>They act the moment a post is sent. You see every step in the log and can take it back.</p></header>
+  <div class="pickr"><span class="ui-select"><select id="sel" aria-label="Rule"></select></span><button class="ui-btn ui-btn--lg" data-new><i data-ui-icon="plus"></i>New</button></div>
+  <div class="two"><nav class="side" aria-label="Rules"><ul class="rl" id="rl"></ul><button class="ui-btn" data-new><i data-ui-icon="plus"></i>New rule</button></nav>
+    <form class="card" id="f" novalidate></form></div>
+</main>
+<script>
+/* ---- The same in every option of this type ---- */
+/* A community where customers of an accounting app help each other. Monday 28 December, 10:25 am. */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+const PEOPLE = {
+  priya: ['Priya Raghunathan', 'PR', 5, 'Member since 2023'], marcus: ['Marcus Whitlam', 'MW', 3, 'Member since May 2025'],
+  dean: ['Dean Corrigan', 'DC', 2, 'Joined yesterday'], hyejin: ['Hye-jin Park', 'HP', 4, 'Member since 2024'],
+  tomasz: ['Tomasz Wierzbicki', 'TW', 6, 'Member since March'], nadia: ['Nadia Haddad', 'NH', 1, 'Joined today'],
+  owen: ['Owen Achterberg-Lindqvist', 'OA', 2, 'Joined today'], tess: ['Tess Vandermeer', 'TV', 3, 'Community team'] };
+const face = (id, size = '') => `<span class="ui-avatar ${size && 'ui-avatar--' + size} ui-avatar--${PEOPLE[id][2]}" aria-hidden="true">${PEOPLE[id][1]}</span>`;
+const nameOf = (id) => PEOPLE[id][0], first = (id) => nameOf(id).split(' ')[0];
+const TOPIC = 'How do I record a deposit before the job is done?';
+const POSTS = {
+  ask: ['priya', 'Yesterday, 4:12 pm', 'A customer paid 30% up front for work in February. Do I put it on the final invoice, or does it need an invoice of its own?'],
+  good: ['tomasz', 'Yesterday, 5:03 pm', 'Make a deposit invoice for the 30%. When the job is done, the final invoice takes it off by itself.'],
+  rude: ['marcus', 'Yesterday, 6:40 pm', 'Are you really this stupid? It is on the first page of the manual. Stop wasting everybody’s time.'],
+  spam: ['dean', 'Today, 7:55 am', 'Why wait for customers to pay? We buy your unpaid invoices for cash, 3% fee. Go to quickcash-factoring.example or text me.'],
+  priv: ['hyejin', 'Today, 8:31 am', 'Mine looks like this and it works: Rosa Delgado, BSB 000-000, account 1234 5678, deposit $1,240 on 3 December.'],
+  off: ['tomasz', 'Today, 9:02 am', 'Different question: does anybody know a good plumber in Fitzroy?'],
+  fine: ['priya', 'Today, 9:20 am', 'I do not agree with the tutorial. It leaves out GST on deposits, and that cost me a day.'] };
+const post = (key, { end = '', under = '', text } = {}) => { const [who, at, words] = POSTS[key];
+  return `<article class="post" data-post="${key}">${face(who)}<div class="post__body"><div class="post__head"><div class="post__who"><b>${nameOf(who)}</b><span>${at}</span></div>${end}</div><p class="post__text">${text || esc(words)}</p>${under}</div></article>`; };
+
+/* ---- This option ---- */
+/* Posts of the last 30 days that stand for the rest: writer, days a member, text, reports, what the team did */
+const PAST = [
+  ['Dean Corrigan', 1, 'We buy your unpaid invoices for cash, 3% fee. Go to quickcash-factoring.example or text me.', 4, 'removed'],
+  ['Owen Achterberg-Lindqvist', 0, 'There is a good explanation here: depositguide.example/tax. It covers GST too.', 0, 'kept'],
+  ['Bea Stanhope', 2, 'Earn $900 a week from home. All you need is at easy-weekly.example', 5, 'removed'],
+  ['Marcus Whitlam', 590, 'Are you really this stupid? It is on the first page of the manual.', 2, 'removed'],
+  ['Hye-jin Park', 800, 'Mine looks like this: Rosa Delgado, BSB 000-000, account 1234 5678, deposit $1,240.', 1, 'removed'],
+  ['Tomasz Wierzbicki', 280, 'The guide at help.ledgerline.example/deposits shows it with pictures.', 0, 'kept'],
+  ['Lou Brannigan', 3, 'I am locked out since this morning. How do I reset my password?', 0, 'kept'],
+  ['Priya Raghunathan', 1200, 'I do not agree with the tutorial. It leaves out GST on deposits.', 1, 'kept'],
+  ['Nadia Haddad', 0, 'I forgot my password and the email does not arrive.', 0, 'kept'],
+  ['Kit Marlow', 5, 'Best rates for loans, ask me: fast-loans.example', 3, 'removed'],
+  ['Marcus Whitlam', 560, 'Only an idiot would send that invoice twice.', 1, 'removed'],
+  ['Sana Iqbal', 90, 'I was so stupid, I had the wrong year selected. Solved!', 0, 'kept'],
+  ['Joel Tran', 40, 'My payment reference is 8841 2207 and it never shows up in the bank feed.', 0, 'kept'],
+  ['Rosa Lind', 400, 'WHY IS THE BANK FEED DOWN AGAIN', 1, 'kept'] ].map(([who, days, text, reports, did]) => ({ who, days, text, reports, did }));
+const TOTAL = 412;
+const IF = { words: ['has one of these words', 'words'], link: ['has a link'], young: ['is by a member newer than', 'days'], reports: ['was reported by at least', 'people'], number: ['looks like it has an account number'], caps: ['is all in capitals'] };
+const DO = { hold: ['Hold it for the team', 'held', 'What the writer reads'], remove: ['Remove it', 'removed', 'What the writer reads'], answer: ['Answer it', 'answered', 'The answer'] };
+const LEVEL = { low: ['Low', ['this stupid', 'idiot']], mid: ['Medium', ['this stupid', 'idiot', 'stupid']], high: ['High', ['this stupid', 'idiot', 'stupid', 'why is', 'do not agree']] };
+const SAY = { hold: 'Your post is waiting for the team, usually less than 2 hours. Only you see it until then.', remove: 'Your post was removed because it breaks a rule of this community. You can correct it and post again.', answer: 'You can set a new password at Sign in, Forgot password. If no email arrives, look in the spam folder.' };
+let RULES = [
+  { id: 1, name: 'Links from new members', on: true, all: true, c: [{ k: 'link' }, { k: 'young', v: 7 }], act: 'hold' },
+  { id: 2, name: 'Account numbers', on: true, all: true, c: [{ k: 'number' }], act: 'hold', msg: 'Your post seems to show an account number. We hold it so that nobody misuses it. Take the number out and post again.' },
+  { id: 3, name: 'Forgotten passwords', on: true, all: false, c: [{ k: 'words', v: 'password, locked out' }], act: 'answer' },
+  { id: 4, name: 'Insults', on: true, ready: 'mid', act: 'hold' },
+  { id: 5, name: 'Reported three times', on: false, all: true, c: [{ k: 'reports', v: 3 }], act: 'remove' } ];
+let cur, edit; const copy = r => JSON.parse(JSON.stringify(r));
+const wordsOf = v => String(v || '').split(',').map(x => x.trim().toLowerCase()).filter(Boolean);
+/* what in the text sets off a condition: a list of hits, or null */
+const test = { words: (p, v) => { const h = wordsOf(v).filter(w => p.text.toLowerCase().includes(w)); return h.length ? h : null; }, link: p => p.text.match(/[\w-]+(\.[\w-]+)*\.example(\/\w+)?/g), young: (p, v) => p.days < (+v || 0) ? [] : null, reports: (p, v) => +v && p.reports >= +v ? [] : null, number: p => p.text.match(/\d{4} \d{4}/g), caps: p => p.text === p.text.toUpperCase() ? [] : null };
+function hit(r, p) { if (r.ready) return test.words(p, LEVEL[r.ready][1].join(',')); const a = r.c.map(c => test[c.k](p, c.v)); return a.length && (r.all ? a.every(Boolean) : a.some(Boolean)) ? a.filter(Boolean).flat() : null; }
+const found = r => PAST.map(p => [p, hit(r, p)]).filter(x => x[1]);
+const sum = r => r.ready ? `Ready filter, ${LEVEL[r.ready][0].toLowerCase()}` : DO[r.act][0];
+function side() { $('#rl').innerHTML = RULES.map(r => `<li><button type="button" data-id="${r.id}" aria-current="${r.id === cur}"><b>${esc(r.name || 'New rule')}</b><small><span>${sum(r)}</span><span>${r.on ? `On, ${found(r).length} in 30 days` : 'Off'}</span></small></button></li>`).join(''); $('#sel').innerHTML = RULES.map(r => `<option value="${r.id}" ${r.id === cur ? 'selected' : ''}>${esc(r.name || 'New rule')}${r.on ? '' : ' (off)'}</option>`).join(''); }
+const cond = (c, i) => `<div class="c"><span class="ui-select"><select data-k="${i}" aria-label="Condition ${i + 1}">${Object.entries(IF).map(([k, [t]]) => `<option value="${k}" ${k === c.k ? 'selected' : ''}>${t}</option>`).join('')}</select></span>${IF[c.k][1] === 'words' ? `<input class="ui-input" data-v="${i}" value="${esc(c.v || '')}" aria-label="Words, with commas between" placeholder="refund, invoice">` : IF[c.k][1] ? `<input class="ui-input ui-input--num" data-v="${i}" inputmode="numeric" value="${c.v || ''}" aria-label="Number of ${IF[c.k][1]}"><span>${IF[c.k][1]}</span>` : ''}${edit.c.length > 1 ? `<button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-x="${i}" aria-label="Take condition ${i + 1} away">${icon('x', 'sm')}</button>` : ''}</div>`;
+function form(focus) { const r = edit; $('#f').innerHTML = `<div class="ui-field"><label class="ui-label" for="nm">Name</label><input class="ui-input" id="nm" value="${esc(r.name)}" autocomplete="off"></div>
+  <div class="part"><b>If</b><div>${r.ready ? `<p style="padding-top:8px">a post reads like an insult</p><span class="ui-segment" role="group" aria-label="Strength" id="lev">${Object.entries(LEVEL).map(([k, [t]]) => `<button type="button" data-value="${k}" aria-pressed="${k === r.ready}">${t}</button>`).join('')}</span><p class="ui-small ui-muted">Low finds the worst only. High finds more, and more that is harmless.</p>` : `${r.c.length > 1 ? `<span class="ui-segment" role="group" aria-label="How many must be true" id="all"><button type="button" data-value="1" aria-pressed="${r.all}">all are true</button><button type="button" data-value="" aria-pressed="${!r.all}">any is true</button></span>` : '<p style="padding-top:8px">a post</p>'}${r.c.map(cond).join('')}<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="plus">${icon('plus', 'sm')}Add a condition</button>`}</div></div>
+  <div class="part"><b>Then</b><div><span class="ui-segment" role="group" aria-label="What happens" id="act">${Object.entries(DO).map(([k, [t]]) => `<button type="button" data-value="${k}" aria-pressed="${k === r.act}">${t.replace(' for the team', '')}</button>`).join('')}</span><div class="ui-field full"><label class="ui-label" for="msg" id="ml"></label><textarea class="ui-textarea" id="msg" rows="2"></textarea></div></div></div>
+  <section class="try" aria-labelledby="th"><h2 id="th" aria-live="polite"></h2><div id="res"></div></section>
+  <div class="foot" id="foot"></div>`; $('#msg').value = r.msg ?? SAY[r.act]; ui.enhance($('#f')); $('#ml').textContent = DO[r.act][2]; trial(); if (focus) $(focus)?.focus(); }
+const mark = (t, h) => { const L = h.filter(Boolean).map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')); return L.length ? t.split(new RegExp(`(${L.join('|')})`, 'i')).map((x, i) => i % 2 ? `<mark>${esc(x)}</mark>` : esc(x)).join('') : esc(t); };
+function trial() { const r = edit, F = found(r), good = F.filter(([p]) => p.did === 'kept'), past = DO[r.act][1], ans = r.act === 'answer', blank = !r.ready && r.c.some(c => IF[c.k][1] && !String(c.v || '').trim());
+  $('#th').textContent = blank ? 'Fill in the condition to try it' : F.length ? `${F.length} of the last ${TOTAL} posts would have been ${past}` : `None of the last ${TOTAL} posts would have been ${past}`;
+  $('#res').innerHTML = blank ? '' : `${!ans && good.length ? `<div class="ui-alert ui-alert--warn">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">${good.length === 1 ? 'The team kept one of them' : `The team kept ${good.length} of them`}</p><p>${r.act === 'remove' ? 'A rule that removes should hit bad posts only.' : 'Somebody has to let good posts through by hand.'}</p></div>${r.act === 'remove' ? '<button class="ui-btn ui-btn--sm" type="button" id="soft">Hold instead</button>' : ''}</div>` : ''}<ul class="hits">${F.sort((a, b) => (b[0].did === 'kept') - (a[0].did === 'kept')).map(([p, h]) => `<li><div><p>${mark(p.text, h)}</p><small class="ui-small ui-muted">${esc(p.who)}, ${!p.days ? 'joined that day' : `member for ${p.days === 1 ? '1 day' : p.days + ' days'}`}${p.reports ? `, ${p.reports} report${p.reports > 1 ? 's' : ''}` : ''}</small></div>${ans ? '' : `<span class="v ${p.did === 'kept' ? 'bad' : 'good'}">${icon(p.did === 'kept' ? 'alert' : 'check', 'sm')}${p.did === 'kept' ? 'The team kept it' : 'The team removed it'}</span>`}</li>`).join('')}</ul>`;
+  buttons(blank); }
+function buttons(blank) { const s = RULES.find(x => x.id === cur), now = $('#msg') ? { ...edit, msg: edit.msg } : edit, same = JSON.stringify(now) === JSON.stringify(s); $('#foot').innerHTML = `<span class="ui-small ui-muted">${s.on ? same ? `On since ${s.since || '3 December'}` : 'The old version works until you save' : 'Off. Nothing happens yet'}</span>${s.on ? '<button class="ui-btn" type="button" id="off">Turn off</button>' : ''}<button class="ui-btn ui-btn--primary" id="save" ${(s.on && same) || blank ? 'disabled' : ''}>${s.on ? 'Save changes' : 'Turn on'}</button>`; }
+const pick = (id, focus) => { cur = id; edit = copy(RULES.find(r => r.id === id)); side(); form(focus); };
+document.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.id) { pick(+b.dataset.id); $(`[data-id="${cur}"]`).focus(); } if ('new' in b.dataset) { const old = RULES.find(r => !r.name); if (!old) RULES.push({ id: Date.now(), name: '', on: false, all: true, c: [{ k: 'words', v: '' }], act: 'hold' }); pick((old || RULES.at(-1)).id, '#nm'); }
+  if (b.id === 'plus') { edit.c.push({ k: ['link', 'young', 'reports', 'words'].find(k => !edit.c.some(c => c.k === k)) || 'caps', v: '' }); form(`[data-k="${edit.c.length - 1}"]`); } if (b.dataset.x) { edit.c.splice(+b.dataset.x, 1); form('#plus'); } if (b.id === 'soft') { act('hold'); $('#act [aria-pressed=true]').focus(); }
+  if (b.id === 'off') { const r = RULES.find(x => x.id === cur); r.on = false; edit.on = false; side(); buttons(); $('#save').focus(); ui.toast(`“${r.name}” is off`, { action: 'Undo', onAction() { r.on = true; if (cur === r.id) { edit.on = true; buttons(); } side(); } }); } });
+function act(k) { const own = edit.msg !== undefined && edit.msg !== SAY[edit.act]; edit.act = k; if (!own) { delete edit.msg; ui.write($('#msg'), SAY[k]); } $('#ml').textContent = DO[k][2]; $$('#act button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === k)); trial(); }
+$('#f').addEventListener('ui:change', e => { const s = e.target.closest('.ui-segment')?.id, v = e.detail.value; if (s === 'act') act(v); if (s === 'lev') { edit.ready = v; trial(); } if (s === 'all') { edit.all = !!e.target.dataset.value; trial(); } });
+$('#f').addEventListener('change', e => { if (e.target.dataset.k) { const i = +e.target.dataset.k; edit.c[i] = { k: e.target.value, v: { young: 7, reports: 3 }[e.target.value] || '' }; form(`[data-k="${i}"]`); } });
+$('#f').addEventListener('input', e => { const d = e.target.dataset; if (d.v) { edit.c[+d.v].v = e.target.value; trial(); } if (e.target.id === 'nm') { edit.name = e.target.value; e.target.removeAttribute('aria-invalid'); buttons(); } if (e.target.id === 'msg') { edit.msg = e.target.value; if (edit.msg === SAY[edit.act]) delete edit.msg; buttons(); } });
+$('#f').addEventListener('submit', e => { e.preventDefault(); if (!edit.name.trim()) { $('#nm').setAttribute('aria-invalid', 'true'); $('#nm').focus(); ui.toast('Give the rule a name first', { replace: true }); return; } const i = RULES.findIndex(r => r.id === cur), was = RULES[i].on; edit.on = true; if (!was) edit.since = 'today'; RULES[i] = copy(edit); side(); buttons(); $('#off').focus(); ui.toast(was ? 'Saved. It works from the next post on' : `“${edit.name}” is on, from the next post on`, { kind: 'good', replace: true }); });
+$('#sel').onchange = e => pick(+e.target.value);
+const s = ui.state; if (s === 'new-rule') { RULES.push({ id: 9, name: '', on: false, all: true, c: [{ k: 'words', v: '' }], act: 'hold' }); } pick(s === 'good-post-caught' ? 5 : s === 'ready-filter' ? 4 : s === 'new-rule' ? 9 : 1); if (s === 'good-post-caught') { edit.c = [{ k: 'words', v: 'stupid, idiot' }]; edit.name = 'Rude words'; form(); }
+</script>
+</body>
+</html>

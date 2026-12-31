@@ -3,7 +3,7 @@
 
 Needed terms come first. News, calls and sharing are separate boxes you may leave empty.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sign-ups where marketing, calls or sharing with others are asked at the same time
@@ -80,4 +80,4 @@ The same order in one column. The button is at the end, not fixed, so nobody pre
 - [Cookie consent banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners/consent-choices.md) in Banners and site-wide notices: A panel at the bottom asks about cookies, with equal buttons for yes and no.
 - Alternative to [Just-in-time consent](https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent/just-in-time-consent.md): Nothing is asked at sign-up. The question comes when you first use the feature it is for.
 - Alternative to [Cookies page](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages/cookies-page.md) in Legal and policy pages: Names every cookie by kind, with a Yes or No beside each kind and one Save button.
-- Alternative to [AI training consent](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings/ai-training-consent.md) in AI settings: Asked once, at first use: may your chats improve the AI? Two equal answers, changeable later.
+- Alternative to [Tick every point](https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent/tick-every-point.md): Each statement has its own box, or its own page. The button works after the last one.

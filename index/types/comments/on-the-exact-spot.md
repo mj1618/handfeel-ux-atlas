@@ -3,7 +3,7 @@
 
 Click a spot on a picture or page to leave a numbered pin with a comment.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md
 Rebuild it with the product's own components. 
 
 - Best for: Designs, photos, floor plans, PDFs and web pages that several people review.
@@ -90,9 +90,9 @@ The page fills the screen. At the bottom: "Comments, 5 open" for the list, and "
 - [Before and after for each comment](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments/before-and-after-check.md): A new version comes back: each comment shows its spot before and after. Say right or not yet.
 - [Assigned comments](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments/comment-with-a-job.md): Name a person and a day in a comment; it stays on their list until it is done.
 - [Player with timed comments](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages/player-with-timed-comments.md) in Video and audio pages: Comments hang at their second: faces on the time line, the talk beside the video.
+- Alternative to [Comment on a cell](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments/on-a-table-cell.md): A small corner mark on a table cell; press it to read and answer beside the value.
+- Alternative to [Jump to the next spot that waits for me](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/jump-to-the-next-spot.md) in Work queues and triage: One key opens the next record that needs you, scrolled to the exact question. Another key goes back.
 - Alternative to [Feedback with a marked screenshot](https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-forms/marked-screenshot.md) in Feedback widgets and forms: Press or draw on a picture of the page to show what is wrong, and cover what is private.
-- Alternative to [Image annotation](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/annotate.md) in Image editors: Draw arrows, boxes and text on the photo, and cover what is private.
-- Alternative to [Image hotspot editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-labelling/hotspot-editor.md) in Marking places on a picture: Press the picture to place a numbered dot, then give it a title, text and link.
 
 ## Tested by agents, not by people
 

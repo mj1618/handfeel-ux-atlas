@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slider that slows down</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } p { margin: 0; }
+  .stage { max-width: 760px; margin: 0 auto; padding: 48px 32px; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .top { display: flex; align-items: end; justify-content: space-between; gap: var(--sp-4); } .top .ui-label { font-size: var(--fs-16); }
+  .time { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  /* The area below the line belongs to the slider: that is where the finger goes to slow down */
+  .area { position: relative; height: 196px; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: pointer; }
+  .rail { position: absolute; left: 0; right: 0; top: 18px; height: 6px; border-radius: 3px; background: var(--wash-3); } .rail > i { position: absolute; inset: 0 auto 0 0; width: var(--v); border-radius: 3px; background: var(--primary); }
+  .knob { position: absolute; top: 9px; left: var(--v); width: 24px; height: 24px; margin-left: -12px; border-radius: 50%; background: var(--surface-float); border: 2px solid var(--primary); box-shadow: var(--shadow); z-index: 2; outline-offset: 3px; }
+  .band { position: absolute; left: 0; right: 0; border-top: 1px dashed var(--line-press); padding-top: 6px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); pointer-events: none; }
+  .band:nth-of-type(1) { top: 64px; } .band:nth-of-type(2) { top: 130px; } .band.is-on { border-top: 2px solid var(--accent); padding-top: 5px; color: var(--text); font-weight: var(--fw-strong); }
+  .pull { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; } .pull line { stroke: var(--accent); stroke-width: 2; stroke-dasharray: 3 4; } .pull circle { fill: color-mix(in oklab, var(--accent) 18%, transparent); stroke: var(--accent); stroke-width: 2; }
+  .foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-4); align-items: center; padding-top: var(--sp-4); border-top: 1px solid var(--line); min-height: 76px; }
+  .ends { display: flex; justify-content: space-between; font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; margin-bottom: -12px; }
+  @media (max-width: 640px) { .stage { padding: 24px 20px; } .foot { grid-template-columns: minmax(0, 1fr); } .foot .ui-btn-group { display: flex; } .foot .ui-btn-group .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <div class="top"><span class="ui-label" id="lab">Place in the recording</span><output class="time" id="time"></output></div>
+  <div class="ends" aria-hidden="true"><span>0:00:00</span><span>1:32:40</span></div>
+  <div class="area" id="area"><span class="rail"><i></i></span><p class="band"><span>Pull down to here: 4 times slower</span></p><p class="band"><span>Down here: 20 times slower</span></p>
+    <svg class="pull" id="pull" aria-hidden="true" hidden><line></line><circle r="18"></circle></svg>
+    <span class="knob" id="knob" role="slider" tabindex="0" aria-labelledby="lab" aria-describedby="keys" aria-valuemin="0" aria-valuemax="5560"></span></div>
+  <div class="foot"><p id="line" class="ui-two ui-two--wrap"><span id="said"></span><small id="who"></small></p>
+    <span class="ui-btn-group" role="group" aria-label="One second"><button class="ui-btn" type="button" data-by="-1">− 1 second</button><button class="ui-btn" type="button" data-by="1">+ 1 second</button></span></div>
+  <p class="ui-help" id="keys">With a mouse you can also hold Shift while you drag. Arrow keys go one second, Page Up and Page Down one minute.</p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), END = 5560, area = $('area'), knob = $('knob'), bands = [...document.querySelectorAll('.band')];
+/* What was said in the meeting, so that a second matters */
+const SAID = `0|Priya|Good morning. Three things today: the Norrland bill, stock for January, and the new packing table.
+312|Malik|December was good. Bowls are nearly gone, we have nine left.
+905|Tess|The courier picks up at four now, not at five.
+1604|Priya|Then we order bowls this week and napkins after New Year.
+2188|Malik|The packing table is 180 centimetres wide. It fits under the window.
+2795|Tess|Now the Norrland bill. Did anybody check it?
+2826|Malik|I did. It is 240 dollars more than the order.
+2832|Priya|Which line is it?
+2835|Malik|24 side plates. We never ordered them.
+2841|Priya|Then please send it back today.
+2849|Tess|I will write to them after lunch.
+3390|Malik|Returns are down to four in a hundred.
+4075|Priya|Friday is a holiday, so the last parcels go on Thursday.
+4870|Tess|Who has the key to the store room on Thursday?
+5410|Priya|That is all. Thank you both.`.split('\n').map((l) => { const [t, who, text] = l.split('|'); return { t: +t, who, text }; });
+const clock = (s) => `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+const spoken = (s) => [[Math.floor(s / 3600), 'hour'], [Math.floor(s / 60) % 60, 'minute'], [s % 60, 'second']].filter(([n], i) => n || i === 2).map(([n, w]) => `${n} ${w}${n === 1 ? '' : 's'}`).join(' ');
+const SPEED = [1, 1 / 4, 1 / 20], WORDS = ['', '4 times slower', '20 times slower'], EDGE = [64, 130];
+let now = 2835, drag = null;
+function draw() {
+  const s = Math.round(now); area.style.setProperty('--v', `${(now / END) * 100}%`); $('time').textContent = clock(s);
+  knob.setAttribute('aria-valuenow', s); knob.setAttribute('aria-valuetext', spoken(s));
+  const at = SAID.filter((l) => l.t <= s).at(-1); if ($('said').textContent !== `“${at.text}”`) { $('said').textContent = `“${at.text}”`; } $('who').textContent = `${at.who}, from ${clock(at.t)}`;
+  const on = drag ? drag.zone : 0; bands.forEach((b, i) => { b.classList.toggle('is-on', on === i + 1); b.firstElementChild.textContent = on === i + 1 ? `Now ${WORDS[i + 1]}` : i ? 'Down here: 20 times slower' : 'Pull down to here: 4 times slower'; });
+  $('pull').toggleAttribute('hidden', !on); if (on) { const [l, c] = $('pull').children, w = area.clientWidth, x = (now / END) * w; l.setAttribute('x1', x); l.setAttribute('y1', 33); l.setAttribute('x2', drag.x); l.setAttribute('y2', drag.y); c.setAttribute('cx', drag.x); c.setAttribute('cy', drag.y); }
+}
+const go = (v) => { now = Math.min(END, Math.max(0, v)); draw(); };
+/** The distance from the line sets the speed, above it as well as below. Shift is the slowest. */
+const zoneAt = (y, shift) => { const far = Math.abs(y - 21) + 21; return shift || far >= EDGE[1] ? 2 : far >= EDGE[0] ? 1 : 0; };
+const at = (e) => { const r = area.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+area.addEventListener('pointerdown', (e) => {
+  if (e.button) return; const p = at(e), w = area.clientWidth, x = (now / END) * w; if (p.y > 46) return;          // the room below is for a drag that has begun on the line
+  e.preventDefault(); knob.focus({ preventScroll: true, focusVisible: false }); area.setPointerCapture(e.pointerId);
+  if (Math.abs(p.x - x) > 22) now = Math.min(END, Math.max(0, Math.round((p.x / w) * END)));                       // on the handle: nothing jumps
+  drag = { ...p, zone: 0 }; draw();
+});
+area.addEventListener('pointermove', (e) => { if (!drag) return; const p = at(e), zone = zoneAt(p.y, e.shiftKey), by = ((p.x - drag.x) / area.clientWidth) * END * SPEED[zone]; if (zone !== drag.zone && zone) ui.say(WORDS[zone]); Object.assign(drag, p, { zone }); go(now + by); });
+const end = () => { if (!drag) return; drag = null; go(Math.round(now)); }; for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) area.addEventListener(t, end);
+/* A held arrow key speeds up after a second. With Shift it never does. */
+let held = 0; knob.addEventListener('keyup', () => { held = 0; });
+knob.addEventListener('keydown', (e) => { held = e.repeat ? held + 1 : 0; const one = held > 25 && !e.shiftKey ? 10 : 1, to = { ArrowRight: now + one, ArrowUp: now + one, ArrowLeft: now - one, ArrowDown: now - one, PageUp: now + 60, PageDown: now - 60, Home: 0, End: END }[e.key]; if (to !== undefined) { e.preventDefault(); go(Math.round(to)); } });
+document.querySelector('.foot').addEventListener('click', (e) => { const b = e.target.closest('[data-by]'); if (b) { go(Math.round(now) + Number(b.dataset.by)); ui.say(spoken(Math.round(now))); } });
+addEventListener('resize', draw);
+addEventListener('DOMContentLoaded', () => { const w = area.clientWidth, x = (now / END) * w;
+  ({ 'four-times-slower': () => { drag = { x: Math.min(w - 20, x + w * .16), y: 98, zone: 1 }; now = 2947; }, 'twenty-times-slower': () => { drag = { x: x + w * .2, y: 166, zone: 2 }; now = 2841; }, end: () => { now = END; } })[ui.state]?.(); draw(); });
+</script>
+</body>
+</html>

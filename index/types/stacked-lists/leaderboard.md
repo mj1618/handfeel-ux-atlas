@@ -3,7 +3,7 @@
 
 People in order of their score: the top five, then your own place with its neighbours.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sales teams, best-selling products, learning, fitness, games and communities: a score everybody understands, for a week, a month or a year
@@ -91,5 +91,6 @@ The same row without the bar; the score stays at the right and long names wrap. 
 - [Ranked list by votes](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages/ranked-list-by-votes.md) in Directory pages: Entries are numbered by votes, for the week, the month or the year.
 - [Sortable table with sticky header](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/sort-and-compare.md) in Data tables: Click a column header to sort. Header, first column and totals stay in view.
 - [Two-line list](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/two-line-rows.md): A name, a quiet second line and a fact at the end. Press the row to open it.
+- Alternative to [League table with zones](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/league-table.md): Teams by points with their last five results; thick lines mark who goes up or down.
 - Alternative to [Group challenge with ranking](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans/group-challenge.md) in Workout plans and challenges: A month of moving 30 minutes a day. See your place, log today, cheer the others.
 - Alternative to [Team step race](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans/team-step-race.md) in Workout plans and challenges: Teams race along a track by steps per person. Phones count, nobody has to log.

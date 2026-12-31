@@ -3,7 +3,7 @@
 
 The real page at full size, with a bar that says Draft and lets you edit or publish.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/draft-previews.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/draft-previews.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The last look before publishing, for articles, products, events and landing pages
@@ -77,4 +77,5 @@ The bar moves to the bottom in two rows: label and text, then View as, Edit and 
 - [Secret preview link](https://mj1618.github.io/handfeel-ux-atlas/index/types/draft-previews/share-preview-link.md): Make a link that shows the draft to anybody who has it, until a day you choose.
 - [Live preview beside the editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/draft-previews/side-by-side-preview.md): Fields at the left, the page at the right. It changes with every key.
 - [Publish checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/publish-checklist.md) in Page builders and publishing: Before a page goes live: what to fix, when it goes live, and how it looks in search results.
-- [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md): See what changed in a text, say yes or no to each change, and go back if needed.
+- [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md): See what changed or which way is better, say yes or no, and go back if needed.
+- Alternative to [Edit bar on the live site](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/edit-bar-on-the-live-site.md) in Page builders and publishing: Signed-in people see a thin bar on their own website: Edit this page, New, and visits today.

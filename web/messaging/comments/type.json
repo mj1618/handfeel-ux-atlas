@@ -3,7 +3,7 @@
   "name": "Comments and mentions",
   "section": "messaging",
   "job": "Say something about one thing, get an answer, and close the matter.",
-  "summary": "A comment box, a thread, remarks beside text or on a picture, edits, jobs, private talks, separate test readers.",
+  "summary": "A comment box, a thread, remarks beside text, on a picture or a cell, edits, jobs, private talks.",
   "usefulness": 67,
   "aka": [
     "comment thread",
@@ -39,7 +39,13 @@
     "blind comments",
     "independent feedback",
     "comments only the author sees",
-    "private annotations"
+    "private annotations",
+    "cell comment",
+    "cell note",
+    "comment on a cell",
+    "spreadsheet comments",
+    "row comment",
+    "table comments"
   ],
   "tags": [
     "comments",
@@ -56,7 +62,10 @@
     "reactions",
     "private",
     "access",
-    "invite"
+    "invite",
+    "cell",
+    "table",
+    "spreadsheet"
   ],
   "decide": [
     {
@@ -108,6 +117,11 @@
       "if": "You ask several people for their own opinion of a text",
       "use": "only-your-own-remarks",
       "because": "Nobody follows the first comment, and three remarks on the same words mean something."
+    },
+    {
+      "if": "They talk about single values in a table, a price list or a budget",
+      "use": "on-a-table-cell",
+      "because": "The comment knows its row and column, moves along when the table is sorted, and says when the value has changed."
     }
   ],
   "compare": {
@@ -199,6 +213,14 @@
         "Same words, one card",
         "Under each paragraph",
         "The same remark many times"
+      ],
+      "on-a-table-cell": [
+        "One value, or a row",
+        "Yes, row and column",
+        "Resolve takes the mark off",
+        "The list at the side",
+        "Marks, then a sheet",
+        "The value changes underneath"
       ]
     }
   },
@@ -254,7 +276,9 @@
     "change-history",
     "text-editors",
     "text-fields",
-    "form-validation"
+    "form-validation",
+    "data-tables",
+    "table-cells"
   ],
   "sources": [
     {
@@ -422,6 +446,22 @@
       "url": "https://docs.sudowrite.com/using-sudowrite/1ow1qkGqof9rtcyGnrWUBS/collaboration-options/4dqKfy8aTHoaefw151arNW",
       "publisher": "Sudowrite",
       "howUsed": "Each reader gets a clean copy, never sees the comments of others, but does see the author’s answers to their own. Basis for only-your-own-remarks.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Insert comments and notes in Excel",
+      "url": "https://support.microsoft.com/en-us/office/insert-comments-and-notes-in-excel-bdcc9f5d-38e2-45b4-9a92-0b2b5c7bf6f8",
+      "publisher": "Microsoft",
+      "howUsed": "A mark in the corner of the cell, the comment beside it, and answers below. Basis for on-a-table-cell.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Cell Notes",
+      "url": "https://developer.mescius.com/wijmo/demos/Grid/CustomCells/CellNotes/purejs",
+      "publisher": "Wijmo",
+      "howUsed": "Notes on the cells of a data grid, with a mark in the corner.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1163,6 +1203,117 @@
       "width": "full",
       "apps": [
         "any"
+      ]
+    },
+    {
+      "id": "on-a-table-cell",
+      "name": "Comment on a cell",
+      "usefulness": 52,
+      "idea": "A small corner mark on a table cell; press it to read and answer beside the value.",
+      "bestFor": "Price lists, budgets, stock, timesheets and any table that several people check.",
+      "avoidWhen": "The remark is about the whole record. Then write under it.",
+      "tradeoffs": {
+        "gains": [
+          "Nobody has to write \"row 14, third column\"",
+          "The mark follows the value when the table is sorted",
+          "Shows what the value was when the comment was written"
+        ],
+        "costs": [
+          "Marks are small and easy to miss, so the list at the side is needed",
+          "Rows that are deleted leave comments without a place"
+        ]
+      },
+      "seenIn": [
+        "Microsoft Excel",
+        "Google Sheets"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Table with a heading per column that sorts",
+          "A filled corner at the top right of each cell with an open comment",
+          "The talk: a card beside the cell with product and column as its title, Resolve, close, the comments, and a box to answer",
+          "Panel at the right: all comments, Open and Resolved with counts. Each names its cell, the value, the words and the writer",
+          "Comment button above the table, for the chosen cell"
+        ],
+        "flow": [
+          "Press a marked cell: the talk opens beside it, and its cell and its row in the panel are lit",
+          "For a new one: choose a cell and press Comment, or C, or double-click, or right-click",
+          "Write and send. The corner appears, and the comment is first in the panel",
+          "Press a comment in the panel: the table scrolls to the cell and opens the talk",
+          "Resolve: the corner goes, the comment moves to Resolved, and can be undone or opened again"
+        ],
+        "behaviour": [
+          "A comment belongs to a row and a column by their ids, never to a place on the screen. Sorting, filtering and new rows do not move it",
+          "A comment on the name of a row is about the whole row",
+          "When the value has changed since, the talk says: \"It was $162 when this was written. Now it is $126.\"",
+          "A half-written answer is kept for each cell until it is sent",
+          "One talk per cell. A second comment is an answer",
+          "A deleted row keeps its comments in the panel under Resolved, with the old value",
+          "Pressing a cell without a comment only chooses it"
+        ],
+        "states": [
+          "Default: a talk is open on a value that has changed",
+          "Sorted by sale price: the mark went along",
+          "New comment: an empty box beside a cell",
+          "Resolved: the panel shows what is closed",
+          "None: no marks, and how to start"
+        ],
+        "keyboard": [
+          "Arrows, Home, End: move between cells",
+          "Enter or C: open or start the talk at the cell",
+          "Ctrl or Cmd with Enter: send",
+          "Escape: close, the focus is back on the cell"
+        ],
+        "phone": "The table scrolls sideways with the first column fixed. Tapping a marked cell opens the talk as a sheet. \"3 open\" above the table opens the list.",
+        "a11y": [
+          "The table is a grid; a cell with a comment says so after its value",
+          "The card is named by product and column",
+          "Sorting and sending are announced"
+        ],
+        "copy": [
+          "Title of a talk: \"Wall shelf, sale price\"",
+          "\"What about this value?\" in the empty box",
+          "\"Open again\", not \"Unresolve\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Hold a cell to comment, the talk comes up as a sheet"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Tap with the pen on a cell and write by hand; the card shows the text"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "The same mark in a spreadsheet app, with the notes printed at the end if you want"
+        }
+      ],
+      "alternatives": [
+        "under-the-record",
+        "on-the-exact-spot",
+        "comment-with-a-job",
+        "table-cells"
+      ],
+      "states": [
+        "default",
+        "sorted",
+        "new-comment",
+        "resolved",
+        "none"
+      ],
+      "height": 640,
+      "width": "full",
+      "apps": [
+        "accounting",
+        "commerce",
+        "projects",
+        "analytics"
       ]
     },
     {

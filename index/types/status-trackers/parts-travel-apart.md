@@ -3,7 +3,7 @@
 
 One order in several parcels: each has its own date, progress and contents.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md
 Rebuild it with the product's own components. 
 
 - Best for: Orders that leave from different places or on different days: furniture, groceries, wholesale, spare parts.

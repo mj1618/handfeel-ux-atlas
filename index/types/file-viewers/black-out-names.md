@@ -3,7 +3,7 @@
 
 Personal details are marked for you; untick, add, check the preview, save a copy without them.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md
 Rebuild it with the product's own components. 
 
 - Best for: Handing documents to others: applications, health and staff records, bank papers, answers to requests for records.
@@ -90,6 +90,7 @@ The pages use the width, and a tap on a word marks it. At the foot: the list wit
 - [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md): Let the right people see or change something, and be sure nobody else can.
 - Alternative to [Mark up and fill in a PDF](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/mark-up-a-pdf.md): Highlight, draw, type, stamp and measure on the page, and fill in its form fields.
 - Alternative to [Screenshot markup editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/screenshot-tools/screenshot-markup-editor.md) in Screenshots and drawing on the screen: Draw arrows, boxes, numbers and text on the shot, and blur what is private.
+- Alternative to [Watermark with the reader’s name](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/name-across-the-page.md): The name and time of whoever reads it repeat across the page, or one word such as Draft.
 
 ## Tested by agents, not by people
 

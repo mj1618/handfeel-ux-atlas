@@ -75,7 +75,7 @@ The button goes across the full width under the text. The live chart gets the wi
 ## Also consider
 
 - [Chart in an article](https://mj1618.github.io/handfeel-ux-atlas/index/types/digests/chart-in-article.md): A chart inside the text with title, key, note and source. Point at it for the figures.
-- [Embedded content and consent](https://mj1618.github.io/handfeel-ux-atlas/index/types/embeds.md): Show a video, map, post or picture from another company, and load it only when the reader agrees.
+- [Embedded content and consent](https://mj1618.github.io/handfeel-ux-atlas/index/types/embeds.md): Show a video, map, post or whole tool from another company inside your own page.
 - [Privacy settings and data requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md): See what is kept about me, change what it is used for, and get a copy or have it deleted.
 - [Share menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/share-menu.md) in Sharing and access: Copy the link, send it by email or text, show a QR code, or get the code to embed it.
 - Alternative to [Live chart card in chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/sharing-charts/live-chart-card.md) in Sharing and discussing charts: Paste a chart link in the chat and it unfolds into a live chart with a button to open it.

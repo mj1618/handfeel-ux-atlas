@@ -83,9 +83,9 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - course-catalogues (school programme; course catalogue by level): group-bookings, quizzes
 - course-sales-pages (online course landing; workshop page): proof-sections, calls-to-action, landing-page-designs
 - partner-pages (Partner, sponsor and referral; reseller page): proof-sections, calls-to-action, enquiry-forms
-- visit-pages (Plan your visit; visitor information): timetables, maps, quick-contact-marks, footers
+- visit-pages (Plan your visit; visitor information): timetables, maps, quick-contact-marks, journey-planners, hotel-websites, footers
 - school-pages (Course and school websites; online course website): checkers-calculators, footers
-- quiz-and-campaign-pages (find your type; assessment page): quizzes, calls-to-action, proof-sections
+- quiz-and-campaign-pages (find your type; assessment page): quizzes, calls-to-action, proof-sections, terms-consent
 - emergency-and-public-works-pages (crisis page; disaster page): council-websites, timelines, address-fields, ways-to-give
 - investor-pages (Investor and annual report; stock page): trend-charts, footers
 
@@ -101,6 +101,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - education-screen (LMS page; learning management system): course-home-pages, lesson-pages, quizzes, editable-grids, triage-queues, comments, file-viewers, status-trackers
 - forum-home-pages (discussion board; community page): message-threads, search-boxes
 - community-groups (group page; connections list): post-composers, avatars, content-moderation
+- call-recordings (recent calls; callback list): meeting-notes, media-players, search-boxes, transcription
 - meeting-controls (Waiting room, people, screen sharing and webinar controls; lobby): polls, meeting-notes
 - add-friends (Finding and adding friends; friend requests): device-permission-prompts, message-threads
 
@@ -118,7 +119,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 ## Files and content
 
 - uploads (file upload; dropzone): imports-exports, form-validation, editable-grids, media-players, long-jobs
-- article-pages (Article and blog post; reading page): wayfinding, navbars, comments, footers, share-dialogs
+- article-pages (Article and blog post; reading page): wayfinding, navbars, comments, pattern-charts, sharing-charts, footers, share-dialogs
 - docs-pages (Documentation pages; API reference): launchers, wayfinding, sidebars, accordions, tabs
 - content-freshness (last updated; out of date): date-time-text, change-history, versions-suggestions, status-labels, where-figures-come-from
 - blog-index-pages (Blog and news front; post list): card-grids, search-boxes, tabs, pagination, table-filters, calls-to-action, timelines, footers
@@ -132,7 +133,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - article-parts (post header; featured image): text-styles, names-ids-in-text, images, comments, scroll-areas, share-dialogs
 - video-pages (watch page; player page): comments, search-boxes
 - site-settings (Website settings and menus; menu management): trees-reordering, connect-and-verify, editable-grids
-- draft-previews (preview page; secret link): text-editors, versions-suggestions, segmented-controls, share-dialogs
+- draft-previews (preview page; secret link): text-editors, versions-suggestions, segmented-controls, design-editors, share-dialogs
 - live-stream-pages (livestream; webinar page): media-players, message-threads, polls
 - presentation-editors (slide editor; slides viewer): versions-suggestions, share-dialogs
 - code-reviews (pull request; change review): versions-suggestions, code-editors, comments, change-history
@@ -140,8 +141,8 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - author-pages (writer page; contributor page): avatars, social-posts
 - brand-kits (style guide; styleguide): colour-pickers, font-pickers, icons-logos, share-dialogs
 - glossary-pages (dictionary; A to Z of terms): names-ids-in-text, search-boxes
-- streaming-homes (Film and music start; film and series home): media-players, video-galleries
-- support-and-safety-pages (manuals and downloads; serial number lookup): help-blocks, content-moderation, post-composers
+- embeds (Embedded content and consent; two-click embed): social-posts, proof-sections, integrations
+- support-and-safety-pages (manuals and downloads; serial number lookup): help-blocks, content-moderation, post-composers, complaints-and-warranty
 - translations (Translated pages and texts; translate this): language-region-pickers, message-kinds
 - pull-requests (pull request list; merge box): table-filters, comments, status-trackers
 - music-libraries (album grid; song library): music-podcast-players, trees-reordering, bulk-actions, menus

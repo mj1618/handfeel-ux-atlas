@@ -3,7 +3,7 @@
 
 One press sorts all notes into named groups. You check them, then keep or discard.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/affinity-maps.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/affinity-maps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Twenty or more notes, answers or ideas that nobody has time to sort
@@ -82,4 +82,5 @@ The groups stand under each other. The bar sticks to the bottom with Keep groups
 - [Comments grouped by theme](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses/text-themes.md) in Form and survey responses: Comments are sorted into themes with counts; open one to read the words, move what is wrong.
 - [Suggested tab groups](https://mj1618.github.io/handfeel-ux-atlas/index/types/affinity-maps/suggested-tab-groups.md): The browser proposes named groups for your open tabs. Accept them with one button.
 - [Affinity map](https://mj1618.github.io/handfeel-ux-atlas/index/types/affinity-maps/affinity-map.md): Loose sticky notes on a surface. Drop one on another and they become a group.
+- Alternative to [Themes with their proof (research repository)](https://mj1618.github.io/handfeel-ux-atlas/index/types/affinity-maps/themes-with-their-clips.md): Each theme says how many people said it, and holds their quotes and clips from every study.
 - Alternative to [Sort one at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/affinity-maps/sort-one-at-a-time.md): One note in the middle, the groups as big buttons below. Press one, the next note comes.

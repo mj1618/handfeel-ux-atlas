@@ -3,7 +3,7 @@
 
 Tests your connection and puts it beside the service status: is it you or them?.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Products used behind office firewalls, VPNs or weak networks, where many reports turn out to be local.

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cases and single pieces</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h2, p { margin: 0; }
+  .stage { max-width: 860px; margin: 0 auto; padding: 48px 24px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--sp-10); align-items: start; }
+  .cap { margin-bottom: 14px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); font-weight: var(--fw-regular); }
+  .item { margin-bottom: var(--sp-4); } .item b { font-size: var(--fs-16); font-weight: var(--fw-strong); }
+  .pair { display: flex; flex-wrap: wrap; gap: var(--sp-4) var(--sp-5); align-items: end; }
+  .ui-stepper { width: max-content; } .ui-stepper .ui-btn { --_h: calc(var(--h-xl) - 2px); user-select: none; -webkit-user-select: none; } .ui-stepper .ui-btn[aria-disabled="true"] { background: none; }
+  .ui-stepper > .ui-input.ui-input { width: 60px; height: calc(var(--h-xl) - 2px); font-size: var(--fs-16); }
+  .stage .ui-stepper.ui-stepper:has([aria-invalid="true"]) { border-color: var(--bad); }
+  .sum { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 var(--sp-4); margin-top: var(--sp-5); padding-top: var(--sp-4); border-top: 1px solid var(--line); }
+  .sum b { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; } .sum span { font-size: var(--fs-16); }
+  .how { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .msg { min-height: 68px; margin-top: var(--sp-3); display: grid; gap: 6px; justify-items: start; align-content: start; } .msg .ui-btn { min-height: 32px; }
+  .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .need { width: 128px; }
+  @media (max-width: 760px) { .stage { grid-template-columns: minmax(0, 1fr); padding: 24px 16px; gap: var(--sp-8); } .msg .ui-btn { min-height: 44px; } .msg { min-height: 0; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <section aria-labelledby="c1"><h2 class="cap" id="c1">Cases and single pieces</h2>
+    <p class="item"><b>Ceramic mug, white</b><br><span class="ui-muted">12 in a case</span></p>
+    <div class="pair" id="two"></div>
+    <div class="sum"><b class="ui-num" id="mugs"></b><span class="ui-num" id="cost"></span></div><p class="how" id="how"></p>
+    <div class="msg" id="m1" role="status"></div>
+  </section>
+  <section aria-labelledby="c2"><h2 class="cap" id="c2">Full cases only</h2>
+    <p class="item"><b>Water glass, 300 ml</b><br><span class="ui-muted">24 in a case, not sold singly</span></p>
+    <div class="ui-field"><label class="ui-label" for="need">How many do you need?</label><div class="ui-control ui-control--xl need"><input class="ui-input ui-num" id="need" inputmode="numeric" autocomplete="off" aria-describedby="how2 m2"></div></div>
+    <div class="sum"><b class="ui-num" id="cases2"></b><span class="ui-num" id="cost2"></span></div><p class="how" id="how2"></p>
+    <div class="msg" id="m2" role="status"></div>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), money = ui.money, SIZE = 12, STOCK = 101, CASE = 61.2, ONE = 5.8;
+const many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`, whole = (t) => /^\d{1,5}$/.test(t = t.replace(/[\s,]/g, '')) ? Number(t) : null;
+const FIELDS = [['cases', 'Cases of 12', 'case'], ['singles', 'Single pieces', 'piece']];
+$('two').innerHTML = FIELDS.map(([id, label, one]) => `<div class="ui-field"><label class="ui-label" for="${id}">${label}</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-for="${id}" data-by="-1" aria-label="One ${one} fewer">${ui.icon('minus', 'sm')}</button><input class="ui-input" id="${id}" inputmode="numeric" autocomplete="off" aria-describedby="how m1"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-for="${id}" data-by="1" aria-label="One ${one} more">${ui.icon('plus', 'sm')}</button></div></div>`).join('');
+let q = { cases: 3, singles: 8 }, fresh = true;
+const total = () => q.cases * SIZE + q.singles, price = (c, s) => c * CASE + s * ONE;
+const say = (id, kind, text, acts = []) => { const box = $(id), html = text ? `<p class="${kind === 'bad' ? 'ui-error' : 'ui-help'}">${kind === 'bad' ? ui.icon('alert', 'sm') : ''}<span>${text}</span></p>${acts.length ? `<div class="acts">${acts.map(([t], i) => `<button class="ui-btn ui-btn--sm" type="button" data-act="${i}">${t}</button>`).join('')}</div>` : ''}` : ''; box.acts = acts; if (box.said !== html) box.innerHTML = box.said = html; };      // the same line stays, so a press that leaves the field still lands on its button
+for (const id of ['m1', 'm2']) $(id).addEventListener('click', (e) => { const b = e.target.closest('[data-act]'); if (b) $(id).acts[b.dataset.act][1](); });
+
+/* One case and one piece are two numbers, but only one amount: the total stands below and counts for stock and price. */
+function draw(note) {
+  for (const [id] of FIELDS) { const el = $(id); if (whole(el.value) !== q[id]) ui.write(el, String(q[id])); el.removeAttribute('aria-invalid'); }
+  const n = total(), to = SIZE - q.singles, extra = price(q.cases + 1, 0) - price(q.cases, q.singles);
+  $('mugs').textContent = many(n, 'mug'); $('cost').textContent = money(price(q.cases, q.singles));
+  $('how').textContent = !n ? `${money(CASE)} a case, ${money(ONE)} a piece` : [q.cases && `${many(q.cases, 'case')} at ${money(CASE)}`, q.singles && `${many(q.singles, 'piece')} at ${money(ONE)}`].filter(Boolean).join(' + ');
+  for (const b of document.querySelectorAll('[data-by]')) { const step = b.dataset.for === 'cases' ? SIZE : 1; b.setAttribute('aria-disabled', b.dataset.by < 0 ? (b.dataset.for === 'cases' ? !q.cases : !n) : n + step > STOCK); }
+  if (note) say('m1', 'help', note);
+  else if (n === STOCK) say('m1', 'help', `That is all we have: ${many(STOCK, 'mug')}.`);
+  else if (q.singles >= 7 && n + to <= STOCK) say('m1', 'help', `${to} more ${to === 1 ? 'fills' : 'fill'} the case, for ${money(extra)}.`, [[`Make it ${many(q.cases + 1, 'case')}`, () => { q = { cases: q.cases + 1, singles: 0 }; draw(`Now ${many(q.cases, 'full case')}.`); $('cases').focus(); $('cases').select(); }]]);
+  else say('m1', 'help', '');
+}
+function set(id, v) {
+  const next = { ...q, [id]: v }, n = next.cases * SIZE + next.singles;
+  if (n > STOCK) return refuse(id, v, n);
+  let note = '';
+  if (next.singles >= SIZE) { const c = Math.floor(next.singles / SIZE); note = `${next.singles} pieces are ${many(c, 'case')}${next.singles % SIZE ? ` and ${next.singles % SIZE}` : ''}, so they moved to Cases.`; next.cases += c; next.singles %= SIZE; }
+  q = next; draw(note);
+}
+/* Too many: what was typed stays, and one button takes everything there is. */
+function refuse(id, v, n) { const el = $(id); ui.write(el, String(v)); el.setAttribute('aria-invalid', 'true'); $('mugs').textContent = many(n, 'mug'); $('cost').textContent = 'Not in stock'; $('how').textContent = '';
+  say('m1', 'bad', `Only ${STOCK} in stock: 8 cases and 5 pieces.`, [[`Take all ${STOCK}`, () => { q = { cases: 8, singles: 5 }; draw(); $(id).focus(); $(id).select(); }]]); }
+function settle(id) { const t = $(id).value.trim(), v = t ? whole(t) : 0; if (v === null) { $(id).setAttribute('aria-invalid', 'true'); $('mugs').textContent = 'No total yet'; $('cost').textContent = ''; $('how').textContent = ''; return say('m1', 'bad', `Write a whole number of ${id === 'cases' ? 'cases' : 'pieces'}.`, [[`Back to ${q[id]}`, () => { ui.write($(id), String(q[id])); draw(); $(id).focus(); }]]); } if (v !== q[id] || $(id).hasAttribute('aria-invalid') || !t) set(id, v); }
+/** One piece fewer than none opens a case: 3 cases and 0 pieces become 2 cases and 11. */
+function step(id, by) {
+  if ($(id).hasAttribute('aria-invalid')) { const shown = whole($(id).value); if (shown !== null) { set(id, Math.max(0, shown + by)); return false; } draw(); } else settle(id);
+  if (id === 'singles' && by < 0 && !q.singles) { if (!q.cases) return false; q = { cases: q.cases - 1, singles: SIZE - 1 }; draw('One case was opened: 11 pieces of it are left.'); return true; }
+  const v = q[id] + by; if (v < 0 || total() + by * (id === 'cases' ? SIZE : 1) > STOCK) return false;
+  set(id, v); return true;
+}
+for (const [id] of FIELDS) { const el = $(id);
+  el.addEventListener('blur', () => setTimeout(() => { if (!document.activeElement?.closest?.('#m1')) settle(id); }));
+  el.addEventListener('keydown', (e) => { if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); step(id, e.key === 'ArrowUp' ? 1 : -1); el.select(); } else if (e.key === 'Enter') { settle(id); el.select(); } else if (e.key === 'Escape') { ui.write(el, String(q[id])); draw(); el.select(); } }); }
+for (const b of document.querySelectorAll('[data-by]')) { let timer, held = 0; const id = b.dataset.for, by = Number(b.dataset.by), stop = () => clearTimeout(timer), go = () => { held += 1; if (step(id, by)) timer = setTimeout(go, held > 8 ? 60 : 130); };
+  b.addEventListener('pointerdown', (e) => { if (e.button) return; held = 0; timer = setTimeout(go, 400); }); for (const t of ['pointerup', 'pointerleave', 'pointercancel']) b.addEventListener(t, stop);
+  b.addEventListener('contextmenu', (e) => e.preventDefault()); b.addEventListener('click', () => { if (!held) step(id, by); held = 0; }); }
+
+/* The second form: type what is needed, and see what has to be ordered. The typed number is never changed. */
+const S2 = 24, P2 = 43.2, el2 = $('need');
+function draw2(leaving) {
+  const t = el2.value.trim(), n = t ? whole(t) : 0; el2.removeAttribute('aria-invalid');
+  if (n === null) { $('cases2').textContent = 'No cases yet'; $('cost2').textContent = ''; $('how2').textContent = ''; if (leaving) { el2.setAttribute('aria-invalid', 'true'); say('m2', 'bad', 'Write a whole number, such as 60.'); } else say('m2', 'help', ''); return; }
+  const c = Math.ceil(n / S2), over = c * S2 - n; $('cases2').textContent = many(c, 'case'); $('cost2').textContent = money(c * P2);
+  $('how2').textContent = n ? `${c * S2} glasses${over ? `, ${over} more than you need` : ', exactly what you need'}` : `${money(P2)} a case`;
+  if (over && c > 1) say('m2', 'help', `${many(c - 1, 'case')} would leave you ${S2 - over} short.`, [[`Order ${(c - 1) * S2} instead`, () => { ui.write(el2, String((c - 1) * S2)); draw2(); el2.focus(); el2.select(); }]]); else say('m2', 'help', '');
+}
+el2.addEventListener('input', () => draw2()); el2.addEventListener('blur', () => draw2(true));
+el2.addEventListener('keydown', (e) => { const n = whole(el2.value); if (n !== null && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) { e.preventDefault(); ui.write(el2, String(Math.max(0, e.key === 'ArrowUp' ? (Math.floor(n / S2) + 1) * S2 : (Math.ceil(n / S2) - 1) * S2))); draw2(); el2.select(); } });
+el2.addEventListener('click', () => { if (fresh) el2.select(); fresh = false; }); el2.addEventListener('blur', () => { fresh = true; });
+addEventListener('DOMContentLoaded', () => { el2.value = '60'; draw2(); draw();
+  ({ 'pieces-become-a-case': () => { q = { cases: 3, singles: 8 }; set('singles', 14); }, 'too-many': () => { q = { cases: 8, singles: 0 }; draw(); set('singles', 9); }, empty: () => { q = { cases: 0, singles: 0 }; draw(); el2.value = ''; draw2(); } })[ui.state]?.(); });
+</script>
+</body>
+</html>

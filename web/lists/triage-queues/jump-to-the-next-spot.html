@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jump to what waits for you</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every option of this type */
+  .facts { display: grid; gap: 6px; margin: 0; } .facts > div { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 12px; }
+  .facts dt { color: var(--text-muted); } .facts dd { margin: 0; text-wrap: pretty; }
+
+/* This option */
+  html { scroll-padding-top: 88px; } body { background: var(--surface); } h1, h2, p { margin: 0; } h1 { outline: 0; } [hidden] { display: none !important; }
+  .top { position: sticky; top: 0; z-index: 5; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 460px) minmax(0, 1fr); gap: var(--sp-4); align-items: center; padding: 10px var(--sp-6); background: var(--surface); border-bottom: 1px solid var(--line); }
+  .find { display: flex; align-items: center; gap: 8px; width: 100%; height: var(--h-lg); padding: 0 6px 0 12px; border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); color: var(--text-muted); font: inherit; cursor: pointer; text-align: left; } .find:hover { background: var(--wash-1); } .find > span:first-of-type { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .jump { justify-self: end; }
+  .page { max-width: 760px; width: 100%; margin-inline: auto; padding: var(--sp-6) var(--sp-6) 45vh; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+  .from { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: var(--fs-13); color: var(--text-muted); min-height: 32px; } .page h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); margin-bottom: 10px; }
+  .lines { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .lines > li { border-bottom: 1px solid var(--line); padding: 10px 0; } .ln { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; } .ln > :last-child { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .says { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; align-items: start; } .says small { color: var(--text-muted); font-size: var(--fs-13); } .says p { text-wrap: pretty; }
+  /* The exact place: a frame, not a new page. It stays until it is answered */
+  .spot { scroll-margin: 120px; border-radius: var(--r-lg); border: 1px solid var(--line-press); padding: var(--sp-4); margin-top: 10px; display: grid; gap: var(--sp-3); background: var(--surface); outline: 0; } .spot.is-here { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); background: color-mix(in oklab, var(--accent) 6%, var(--surface)); }
+  @media (prefers-reduced-motion: no-preference) { .spot.is-new { animation: arrive .7s var(--ease-out); } @keyframes arrive { from { box-shadow: 0 0 0 10px color-mix(in oklab, var(--accent) 35%, transparent); } } }
+  .done { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; color: var(--text-muted); } .done > .ui-icon { color: var(--good); flex: none; } .done > span { flex: 1 1 200px; }
+  .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .thumb { display: none; }
+  .ui-option .why { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; white-space: normal; }
+  @media (max-width: 760px) { html { --bar-bottom: 72px; scroll-padding-top: 72px; } .top { grid-template-columns: minmax(0, 1fr); padding: 8px var(--sp-4); } .top > nav, .top > .jump { display: none; } .find .ui-kbd { display: none; } .page { padding: var(--sp-5) var(--sp-4) 50vh; }
+    .thumb { position: fixed; inset: auto 0 0; z-index: 5; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; padding: 12px var(--sp-4) max(12px, env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line); } .facts > div { grid-template-columns: 116px minmax(0, 1fr); } .acts .ui-btn { flex: 1 1 auto; min-height: 44px; } }
+</style>
+</head>
+<body>
+<header class="top"><nav aria-label="Breadcrumb" style="min-width:0"><ol class="ui-crumbs" id="crumbs"></ol></nav>
+  <button class="find" type="button" id="find" aria-haspopup="dialog"><i data-ui-icon="search sm"></i><span id="findtext"></span><span class="ui-count ui-count--accent" id="count" aria-hidden="true"></span><kbd class="ui-kbd" data-ui-kbd="mod+k"></kbd></button>
+  <span class="ui-btn-group jump" role="group" aria-label="What waits for you"><button class="ui-btn ui-btn--icon" type="button" data-go="back" data-ui-tip="Go back" data-ui-tip-key="Shift F8" data-ui-tip-side="bottom"><i data-ui-icon="arrow-left sm"></i></button><button class="ui-btn" type="button" data-go="next"><span class="lbl"></span><kbd class="ui-kbd">F8</kbd></button></span></header>
+<main class="page" id="page"></main>
+<div class="thumb" data-ui-foot><button class="ui-btn ui-btn--icon ui-btn--xl" type="button" data-go="back" aria-label="Go back"><i data-ui-icon="arrow-left"></i></button><button class="ui-btn ui-btn--xl" type="button" data-go="next"><span class="lbl"></span></button></div>
+<dialog class="ui-dialog ui-dialog--command" id="cmd" aria-label="Search, or go to what waits for you"><div class="ui-command">
+  <div class="ui-command__head"><i data-ui-icon="search"></i><input class="ui-command__input" id="q" type="search" role="combobox" aria-expanded="true" aria-controls="hits" aria-label="Search" placeholder="Search orders, bills and people" autocomplete="off" autofocus></div>
+  <div class="ui-listbox" id="hits" role="listbox" aria-label="Results"></div><div class="ui-command__foot">F8 opens the next one from any page. Shift F8 goes back.</div></div></dialog>
+<script>
+/* ---- The shop's work, the same people and amounts as in every option of this type. Monday 28 December, 10:25 am. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, money = ui.money;
+document.addEventListener('mousedown', (e) => { if (e.detail > 1 && !e.target.closest('input, textarea')) e.preventDefault(); });
+const say = (who, n, when, text) => `<li><div class="says"><span class="ui-avatar ui-avatar--sm ui-avatar--${n}" aria-hidden="true">${who.split(' ').map((w) => w[0]).join('')}</span><div><b>${who}</b> <small>${when}</small><p>${text}</p></div></div>`;
+const list = (rows) => `<ul class="lines">${rows.join('')}</ul>`, line = (a, b, small = '') => `<li><div class="ln"><span class="ui-two ui-two--wrap"><span>${a}</span>${small ? `<small>${small}</small>` : ''}</span><span>${b}</span></div>`;
+const facts = (o) => `<dl class="facts">${o.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`, sec = (h, html) => `<section><h2>${h}</h2>${html}</section>`, SPOT = '<div data-spot></div>';
+/* Every record is a long ordinary page. SPOT is the one place in it that waits for this person. */
+const PAGES = {
+  napkins: { in: 'Products', name: 'Linen napkins, set of 4', html: () => sec('Details', facts([['Price', '$28.00'], ['In stock', '12'], ['Supplier', 'Tidewell Linen'], ['Sold this month', '46']])) + sec('Description', '<div class="ui-field"><label class="ui-label" for="desc">Shown in the shop</label><textarea class="ui-textarea" id="desc" rows="5" data-keep="desc"></textarea></div>') + sec('Colours', list([line('Sand', '7'), line('Olive', '5'), line('Chalk', '0', 'Back on 11 January')])) + sec('Photos', '<p class="ui-muted">Four photos, the first one is the cover.</p>') },
+  norrland: { in: 'Bills', name: 'Norrland Ceramics, $1,480.00', html: () => sec('Bill', facts([['Bill number', 'NC-20871'], ['Received', '23 December'], ['Pay by', '6 January'], ['Ordered', '$1,240.00'], ['Billed', '$1,480.00']])) + sec('Lines', list([line('Stoneware bowl, 48', '$432.00', 'As ordered'), line('Dinner plate, 48', '$528.00', 'As ordered'), line('Jug, 1.2 litres, 14', '$280.00', 'As ordered'), line('Side plate, 24', '$240.00', 'Not on the order') + SPOT + '</li>', line('Freight', '$0.00', 'Free over $1,000')])) + sec('History', list([line('Bill arrived by email', '23 Dec, 4:12 pm'), line('Matched with order 2210', '23 Dec, 4:13 pm')])) },
+  derek: { in: 'Orders', name: 'Order 4197, Derek Mbeki', html: () => sec('Items', list([line('Cast iron pot, 5 litres', '$289.00'), line('Knife block, walnut', '$395.00')])) + sec('Delivery', facts([['To', 'Mount Lawley, Perth'], ['Courier', 'Coastline Freight'], ['Promised', '31 December']])) + sec('Customer', facts([['Since', '26 December, first order'], ['Email', 'derek@mbeki.example']])) + sec('Payment', facts([['Card', 'Issued in Ireland'], ['Amount', '$684.00'], ['State', 'Held']]) + SPOT) + sec('Packing', '<p class="ui-muted">Starts when the payment is released.</p>') },
+  yusuf: { in: 'Messages', name: 'Yusuf Demir', html: () => sec('Conversation', list([say('Yusuf Demir', 4, '22 Dec, 9:14 am', 'Will my order come before New Year?') + '</li>', say('Malik Osei', 2, '22 Dec, 9:40 am', 'Yes. Order 4199 is packed on Monday the 28th and arrives a day later.') + '</li>', say('Yusuf Demir', 4, '22 Dec, 9:52 am', 'Perfect, thank you.') + '</li>', say('Yusuf Demir', 4, 'Today, 9:31 am', 'Can you send it to my work address instead? 88 Lygon Street, Carlton.') + SPOT + '</li>'])) + sec('His orders', list([line('Order 4199', 'Packed today, 1:00 pm'), line('Order 3820', 'Delivered in August')])) },
+  rosa: { in: 'Refunds', name: 'Rosa Delgado, order 4163', html: () => sec('What she wrote', '<p>“Four of the bowls arrived cracked. The box was crushed on one side.”</p>') + sec('Order', list([line('Stoneware dinner set, 16 pieces', '$248.00', 'Bought 9 days ago')])) + sec('Checks', list([line('Within 30 days', 'Yes'), line('Photo', 'Shows the item'), line('Refunds this year', 'None'), line('Amount', 'Over $200') + SPOT + '</li>'])) + sec('Return', '<p class="ui-muted">Nothing has to come back.</p>') },
+  tidewell: { in: 'Bills', name: 'Tidewell Linen, $2,305.00', html: () => sec('Bill', facts([['Bill number', 'TL-0419'], ['Pay by', '11 January'], ['Ordered', '$2,305.00'], ['Billed', '$2,305.00']])) + sec('Lines', list([line('Quilt cover, queen, 10', '$1,150.00'), line('Bath towels, 30', '$945.00'), line('Napkins, 30', '$210.00')])) + sec('Approvals', list([say('Malik Osei', 2, 'Today, 8:50 am', 'Approved. Goods are here and counted.') + '</li>', '<li>' + SPOT + '</li>'])) },
+};
+/* The waiting places, most urgent first: what is asked, and the answers with what is said afterwards */
+const WAIT = [
+  { id: 'yusuf', ask: 'Answer Yusuf before his order is packed at 1:00 pm', why: 'Waiting for 54 minutes', reply: 'Hello Yusuf, done: order 4199 now goes to 88 Lygon Street, Carlton.', acts: [['Send this answer', 'Answer sent to Yusuf Demir']] },
+  { id: 'rosa', ask: 'Refund Rosa Delgado $248.00?', why: 'Over $200, so a person decides', acts: [['Refund $248.00', 'Refunded $248.00 to Rosa Delgado'], ['Decline', 'Refund for Rosa Delgado declined']] },
+  { id: 'derek', ask: 'Release the payment of $684.00?', why: 'Card from Ireland, delivery in Perth', acts: [['Release it', 'Payment for order 4197 released'], ['Cancel the order', 'Order 4197 cancelled']] },
+  { id: 'norrland', ask: 'Malik asks: did you order these 24 side plates?', why: 'Bill is $240.00 more than the order', acts: [['Yes, I did', 'You told Malik: yes, ordered by phone'], ['No, take them off', 'You told Malik: no, take them off the bill']] },
+  { id: 'tidewell', ask: 'Second approval for $2,305.00', why: 'Over $2,000, so two people approve', acts: [['Approve $2,305.00', 'Approved $2,305.00 for Tidewell Linen'], ['Send it back', 'Bill sent back to Tidewell Linen']] }];
+const said = new Map(), kept = { desc: 'Soft washed linen that gets better with every wash. Hemmed by hand.' }, trail = [];
+let here = 'napkins', fresh = false; const left = () => WAIT.filter((w) => !said.has(w.id)), num = ['No', 'One', 'Two', 'Three', 'Four', 'Five'];
+function spot(w) {
+  const s = said.get(w.id);
+  if (s) return `<div class="spot" tabindex="-1" id="spot"><div class="done">${ui.icon('check-circle')}<span>${esc(s)}</span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-undo>Undo</button>${left().length ? `<button class="ui-btn ui-btn--sm" type="button" data-go="next">Next: ${esc(PAGES[after(w.id).id].name.split(',')[0])}</button>` : ''}</div></div>`;
+  return `<div class="spot is-here ${fresh ? 'is-new' : ''}" tabindex="-1" id="spot" role="group" aria-labelledby="ask"><p id="ask"><b>${esc(w.ask)}</b><br><span class="ui-small ui-muted">${esc(w.why)}</span></p>${w.reply ? `<div class="ui-field"><label class="ui-label" for="re">Your answer</label><textarea class="ui-textarea" id="re" rows="3" data-keep="${w.id}"></textarea></div>` : ''}<div class="acts">${w.acts.map(([t], i) => `<button class="ui-btn ${i ? '' : 'ui-btn--primary'}" type="button" data-answer="${i}">${esc(t)}</button>`).join('')}</div></div>`;
+}
+/** Next is the most urgent one after this place, and from the end it starts again at the top. */
+function after(id) { const i = WAIT.findIndex((w) => w.id === id), order = [...WAIT.slice(i + 1), ...WAIT.slice(0, i + 1)]; return order.find((w) => !said.has(w.id) && w.id !== id) ?? order.find((w) => !said.has(w.id)); }
+function bar() {
+  const n = left().length, start = trail[0]; $('#findtext').textContent = n ? 'Search, or see what waits for you' : 'Search'; $('#count').textContent = n; $('#count').hidden = !n;
+  $('#find').setAttribute('aria-label', n ? `Search. ${n} ${n === 1 ? 'thing waits' : 'things wait'} for you` : 'Search');
+  $$('.lbl').forEach((l) => { l.textContent = n ? `Next of ${n} waiting` : 'Nothing waits for you'; }); $$('.top [data-go], .thumb [data-go]').forEach((b) => { b.disabled = b.dataset.go === 'next' ? !n : !trail.length; });
+  $$('.jump .ui-kbd').forEach((k) => { k.hidden = !n; });
+  const p = PAGES[here]; $('#crumbs').innerHTML = `<li><a href="#x">${p.in}</a></li><li aria-current="page">${esc(p.name)}</li>`; document.title = `${p.name}${n ? ` (${n} waiting)` : ''}`;
+  $('#from')?.remove(); if (start) $('#page').insertAdjacentHTML('afterbegin', `<p class="from" id="from"><button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--wrap" type="button" data-home>${ui.icon('undo', 'sm')}Back to ${esc(PAGES[start.id].name)}, where you were</button></p>`);
+}
+function show(id, y) {
+  const p = PAGES[id], w = WAIT.find((x) => x.id === id); here = id; fresh = y === undefined;
+  $('#page').innerHTML = `<header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1">${esc(p.name)}</h1></div></header>${p.html()}`; const at = $('[data-spot]'); if (at) at.outerHTML = spot(w);
+  $$('[data-keep]').forEach((el) => { el.value = kept[el.dataset.keep] ?? w?.reply ?? ''; }); bar();
+  if (y !== undefined) { scrollTo(0, y.top); (y.focus && $(y.focus) || $('h1')).focus({ preventScroll: true }); if (y.sel) $(y.focus)?.setSelectionRange(...y.sel); return; }
+  const s = $('#spot'); s ? s.scrollIntoView({ block: 'center' }) : scrollTo(0, 0); (s ?? $('h1')).focus({ preventScroll: true }); ui.settle(s ?? $('h1')); if (w) ui.say(`${p.name}. ${w.ask}`);
+}
+const place = () => { const a = document.activeElement; return { id: here, top: scrollY, focus: a?.id && a.closest('#page') ? `#${a.id}` : '', sel: a?.matches?.('textarea') ? [a.selectionStart, a.selectionEnd] : null }; };
+function go(id) { if (id !== here) { trail.push(place()); if (trail.length > 50) trail.splice(1, 1); show(id); } else { const s = $('#spot'); if (!s) return; s.scrollIntoView({ block: 'center' }); s.focus({ preventScroll: true }); s.classList.remove('is-new'); void s.offsetWidth; s.classList.add('is-new'); } }
+const next = () => { const w = after(here); w ? go(w.id) : ui.toast('Nothing waits for you'); }, back = () => { const t = trail.pop(); t ? show(t.id, t) : ui.toast('You are where you started'); };
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button, a'); if (!b) return; if (b.matches('.ui-crumbs a')) return e.preventDefault();
+  if (b.dataset.go) return b.dataset.go === 'next' ? next() : back();
+  if (b.dataset.home !== undefined) { const t = trail[0]; trail.length = 0; return show(t.id, t); }
+  if (b.dataset.answer) { const w = WAIT.find((x) => x.id === here); said.set(here, w.acts[b.dataset.answer][1]); redo(w); ui.say(`${said.get(here)}. ${left().length} left`); if (!left().length) ui.toast('That was the last one', { kind: 'good' }); }
+  if (b.dataset.undo !== undefined) { const w = WAIT.find((x) => x.id === here); said.delete(here); fresh = false; redo(w); $$('[data-keep]').forEach((el) => { el.value = kept[el.dataset.keep] ?? w.reply ?? ''; }); }
+});
+/* The answer stands where the question stood, and the page does not move */
+function redo(w) { const top = $('#spot').getBoundingClientRect().top; $('#spot').outerHTML = spot(w); bar(); scrollBy(0, $('#spot').getBoundingClientRect().top - top); ui.settle($('#spot')); ($('#spot [data-go]') ?? $('#spot')).focus({ preventScroll: true }); }
+document.addEventListener('input', (e) => { if (e.target.dataset.keep) kept[e.target.dataset.keep] = e.target.value; });      // a half-written answer is there when you come back
+document.addEventListener('keydown', (e) => { if (e.key !== 'F8' || e.repeat) return; e.preventDefault(); if ($('#cmd').open) ui.close('cmd'); e.shiftKey ? back() : next(); });
+/* The search field opens with the waiting ones on top */
+const opt = (id, w) => `<div class="ui-option" role="option" data-id="${id}">${ui.icon({ Bills: 'receipt', Orders: 'box', Messages: 'chat', Refunds: 'undo', Products: 'tag' }[PAGES[id].in], 'sm')}<span class="ui-option__text">${esc(w ? w.ask : PAGES[id].name)}${w ? `<br><span class="why">${esc(w.why)}</span>` : ''}</span><span class="ui-option__end">${PAGES[id].in}</span></div>`;
+const hits = () => { const q = $('#q').value, w = left().filter((x) => ui.matches(`${x.ask} ${x.why} ${PAGES[x.id].name} ${PAGES[x.id].in}`, q)), rest = Object.keys(PAGES).filter((id) => !w.some((x) => x.id === id) && ui.matches(`${PAGES[id].name} ${PAGES[id].in}`, q));
+  $('#hits').innerHTML = (w.length ? `<div class="ui-listbox__label">Waits for you</div>${w.map((x) => opt(x.id, x)).join('')}` : '') + (rest.length ? `<div class="ui-listbox__label">${q ? 'Everything else' : 'Opened lately'}</div>${rest.map((id) => opt(id)).join('')}` : '') || '<p class="ui-menu__none">Nothing found. Try a name or a number.</p>'; };
+hits(); const nav = ui.listbox($('#q'), $('#hits'), { first: true, pick(o) { ui.close('cmd'); setTimeout(() => go(o.dataset.id)); } });
+$('#q').addEventListener('input', () => { hits(); nav.refresh(); }); const open = () => { $('#q').value = ''; hits(); ui.open('cmd', $('#find')); nav.refresh(); }; $('#find').addEventListener('click', open);
+document.addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+k')) { e.preventDefault(); if (!$('#cmd').open) open(); } });
+show('napkins', { top: 0 });
+addEventListener('DOMContentLoaded', () => { const answer = (id) => said.set(id, WAIT.find((w) => w.id === id).acts[0][1]);
+  ({ 'just-working': () => {}, answered: () => { next(); setTimeout(() => $('[data-answer]').click(), 600); }, 'search-open': open, 'none-left': () => { WAIT.forEach((w) => answer(w.id)); show('napkins', { top: 0 }); } }[ui.state] ?? (() => { answer('yusuf'); answer('rosa'); answer('derek'); next(); }))(); });
+</script>
+</body>
+</html>

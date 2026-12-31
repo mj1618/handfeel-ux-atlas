@@ -74,4 +74,5 @@ The picture stays at the top while the steps scroll under it, so each press can 
 
 - [Content Credentials badge](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-content-checks/content-credentials-badge.md): A small label beside a picture says where it comes from. Press it for the details.
 - [Restore previous version](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/restore-previous-version.md) in Change history and audit logs: Pick a version from a list, see the record as it was, and restore all or some fields.
-- [Image editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md): Make a photo fit for its place without leaving the app.
+- [Image editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md): Make a photo, or several, fit for its place without leaving the app.
+- Alternative to [Old photo repair](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/old-photo-repair.md) in Image editors: One press mends scratches and adds colour; compare with the original and refuse any repair.

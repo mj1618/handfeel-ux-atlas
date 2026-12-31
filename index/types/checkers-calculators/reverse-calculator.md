@@ -3,7 +3,7 @@
 
 Type the result you can live with and see which inputs would get you there.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md
 Rebuild it with the product's own components. 
 
 - Best for: A fixed budget or date: what can I buy for $3,400 a month, how much must I save, when must I start.

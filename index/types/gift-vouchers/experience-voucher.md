@@ -74,3 +74,4 @@ Experiences are rows with a small picture at the left. The preview comes after t
 
 - [Gift card form with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-vouchers/gift-card-form.md): Pick amount, design and date in a form; the card beside it shows what they will get.
 - [Booking details forms and widgets](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-forms.md): Give the last details and finish a booking, also from somebody else’s website.
+- Alternative to [Spa website, choose how you want to feel](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/how-do-you-want-to-feel.md) in Small business website pages: Press rested, less sore, fresh or time for two, and see fitting treatments with time and price.

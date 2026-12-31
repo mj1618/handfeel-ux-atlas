@@ -3,7 +3,7 @@
 
 A sortable list of project names; the picture beside it follows the row you are on.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Long careers, practices with 20 to 200 projects, writers and directors, and projects without pictures.

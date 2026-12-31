@@ -3,7 +3,7 @@
  "name": "Code blocks and snippets",
  "section": "data-display",
  "job": "Let someone read, copy and adapt code.",
- "summary": "Copy button, language tabs, your own values, diffs, notes, running code and a JSON tree.",
+ "summary": "Copy button, language tabs, your own values, diffs, notes, running code, a JSON tree and a session that plays.",
  "usefulness": 46,
  "aka": [
   "code snippet",
@@ -21,7 +21,14 @@
   "live code editor",
   "json viewer",
   "json tree",
-  "api example"
+  "api example",
+  "terminal replay",
+  "terminal recording",
+  "terminal session player",
+  "asciinema",
+  "animated terminal",
+  "typed terminal demo",
+  "replay session"
  ],
  "tags": [
   "code",
@@ -67,6 +74,11 @@
    "if": "People learn by trying, and a mistake does no harm",
    "use": "runnable-code",
    "because": "They change a value and see the result without setting anything up."
+  },
+  {
+   "if": "You show how a command line tool feels: what is typed, and what answers",
+   "use": "terminal-replay",
+   "because": "People see order and waiting time, and each command can still be copied. Not tested yet."
   }
  ],
  "compare": {
@@ -126,6 +138,13 @@
     "2: choose, then copy",
     "Good: large rows, path below",
     "Medium"
+   ],
+   "terminal-replay": [
+    "See a session happen",
+    "One command, or marked text",
+    "1 for each command",
+    "Good: controls below, steps under it",
+    "Medium: a recording with times"
    ]
   }
  },
@@ -167,7 +186,9 @@
   "toasts",
   "description-lists",
   "log-explorers",
-  "versions-suggestions"
+  "versions-suggestions",
+  "media-players",
+  "feature-sections"
  ],
  "sources": [
   {
@@ -285,6 +306,22 @@
    "publisher": "Mozilla",
    "howUsed": "A tree with folded lists and objects, a search box, and the raw text beside it. Basis for json-viewer.",
    "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Player options",
+   "url": "https://docs.asciinema.org/manual/player/options/",
+   "publisher": "asciinema",
+   "howUsed": "A still frame before playing, long pauses shortened, named markers on the bar and stopping at each marker.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Player keyboard shortcuts",
+   "url": "https://docs.asciinema.org/manual/player/shortcuts/",
+   "publisher": "asciinema",
+   "howUsed": "Space to pause, arrows for 5 seconds, [ and ] for the marker before and after.",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -996,6 +1033,10 @@
     {
      "ref": "component-previews/preview-beside-code",
      "as": "alternative"
+    },
+    {
+     "ref": "code-blocks/terminal-replay",
+     "as": "alternative"
     }
    ],
    "origin": "sourced",
@@ -1127,6 +1168,121 @@
     428
    ],
    "previewPhone": "web/data-display/code-blocks/previews/runnable-code-phone.jpg"
+  },
+  {
+   "id": "terminal-replay",
+   "name": "Terminal session that plays",
+   "usefulness": 28,
+   "idea": "Commands type themselves and answer, as real text. Pause, go step by step, copy any command.",
+   "bestFor": "The home page or first guide of a command line tool, where people want to see it work before they install it",
+   "avoidWhen": "There is one command only, or people come to look something up. Then a code block they can copy is quicker.",
+   "tradeoffs": {
+    "gains": [
+     "Shows order, waiting time and answers, which a code block cannot",
+     "Text stays sharp, can be marked and searched, and weighs almost nothing",
+     "The whole session can be read without playing it"
+    ],
+    "costs": [
+     "Someone has to record it again when the tool changes",
+     "Watching takes longer than reading"
+    ]
+   },
+   "seenIn": [
+    "asciinema"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Terminal: a head with what the session does, then the text: \"$\" before each command, the answer below in a quieter colour",
+     "Bar under it: step back, Play or Pause (the one filled button), next step, position with a mark where each command starts, time, speed",
+     "Beside it \"4 commands\": number, name and the command in one line, each with a copy button",
+     "Under the list a switch: Stop after each command"
+    ],
+    "flow": [
+     "On arrival the finished session stands there to be read. Nothing moves by itself",
+     "Press Play: it starts from the beginning. The command is typed, a short wait, then the answer line by line",
+     "The list marks the command that is playing",
+     "Press a command in the list: it plays from there",
+     "Press Next step: the command and its whole answer appear at once",
+     "Press copy beside a command: only the command is copied, without \"$\""
+    ],
+    "behaviour": [
+     "A recording is text with times, not a video: about 40 ms a letter, 180 ms a line, 1.5 seconds to read before the next command",
+     "Waits longer than a second are shortened to about a second",
+     "The terminal has its full height from the start: nothing on the page moves while it plays",
+     "Marking text pauses it",
+     "With Stop after each command it pauses at the end of each answer, and Play goes on with the next",
+     "Speed is 1× or 2×",
+     "Next step finishes the command that is under way first",
+     "A long command wraps, and is copied as one line"
+    ],
+    "states": [
+     "Default: the finished session, with Play",
+     "Playing: a text cursor, Pause, the command marked in the list",
+     "Step by step: stands after the second answer, the switch is on",
+     "Copied: a check in place of the copy sign for 2 seconds",
+     "Copying refused: the command is selected, and a message names the keys"
+    ],
+    "keyboard": [
+     "Space: play or pause",
+     "[ and ]: step back, next step",
+     "Left and right: 5 seconds back or on",
+     "Tab: terminal text, step back, Play, next step, position, speed, then the list"
+    ],
+    "phone": "The terminal fills the width and commands wrap. The position bar takes a line of its own above the buttons. The list of commands stands below.",
+    "a11y": [
+     "The text is real text; what has not been typed yet is hidden from screen readers",
+     "Each new command is announced by number and name, not letter by letter",
+     "The position slider says \"Command 2 of 4, Sign in\"",
+     "With reduced motion commands and answers appear whole, without typing"
+    ],
+    "copy": [
+     "Head: what you get, \"Send your first invoice\", not \"Demo\"",
+     "Steps are named after what they do: Install, Sign in, Send it"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same player; next step is a large button and most people step through"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "The recording plays in the terminal itself, with space to pause"
+    },
+    {
+     "formFactor": "document",
+     "ref": "code-blocks/copyable-code-block",
+     "how": "On paper and in a README the finished session as a plain block"
+    }
+   ],
+   "alternatives": [
+    "copyable-code-block",
+    "runnable-code",
+    "annotated-code",
+    "session-replays/session-replay-player"
+   ],
+   "states": [
+    "default",
+    "playing",
+    "step-by-step",
+    "copied"
+   ],
+   "height": 560,
+   "width": "container",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/data-display/code-blocks/terminal-replay.html",
+   "preview": "web/data-display/code-blocks/previews/terminal-replay.jpg",
+   "previewSize": [
+    1184,
+    509
+   ],
+   "previewPhone": "web/data-display/code-blocks/previews/terminal-replay-phone.jpg"
   }
  ],
  "created": "2026-12-28",

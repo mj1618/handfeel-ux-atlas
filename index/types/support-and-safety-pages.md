@@ -4,7 +4,7 @@
 Get help with the thing you own, spot a scam, and know the rules of a community.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 36 of 100, which is how likely a normal product needs this. Also called: manuals and downloads, product support page, serial number lookup, security hub, scam alerts page, fraud awareness page, scam checker, phishing quiz, community guidelines, group rules, membership questions, posting guidelines.
+9 options, most useful first. Usefulness 36 of 100, which is how likely a normal product needs this. Also called: manuals and downloads, product support page, serial number lookup, security hub, scam alerts page, fraud awareness page, scam checker, phishing quiz, community guidelines, group rules, membership questions, posting guidelines, register product, product registration, warranty registration, warranty check, warranty information, check coverage, warranty sign-up, warranty status.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If anybody may join, but should know the rules: **Community rules with a tick** (`rules-before-joining`). Five short rules and one tick, and the person is in.
 - If the group is private, or sellers and robots keep asking to join: **Membership questions** (`join-questions`). Three answers let an admin decide in seconds.
 - If most trouble comes from first posts, not from bad intent: **Rules at the first post** (`first-post-reminder`). The rule shows up while it can still be followed.
+- If you sell through shops, and owners ask if theirs is still covered: **Register a product and see its warranty** (`register-and-see-cover`). One number gives the end date, keeps the receipt, and leads to the claim.
 
 ## Compare
 
@@ -30,6 +31,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Community rules with a tick | Five rules | One tick | Before joining | Low | Good, the tick stays in sight |
 | Membership questions | Three questions | Three answers and a day | Before joining | An admin every day | Good |
 | Rules at the first post | The empty post | Nothing extra | While writing | Medium: tune what is noticed | Good, tips above the field |
+| Register a product and see its warranty | One field and their orders | Serial number and a date | After buying, and when it breaks | A record of every unit | Best: scan the label |
 
 ## Options
 
@@ -73,6 +75,11 @@ Answer three questions, and an admin reads them before letting you in. Best for:
 Three rules stand beside your first post and tick themselves off as you write. Best for: Forums, comment sections and marketplaces with many newcomers who mean well. Avoid when: The rules cannot be seen in the text, such as whether a photo is your own.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-and-safety-pages/first-post-reminder.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/support-and-safety-pages/previews/first-post-reminder.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/support-and-safety-pages/previews/first-post-reminder-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/support-and-safety-pages/first-post-reminder.html)
 
+### 9. Register a product and see its warranty (`register-and-see-cover`)
+
+Scan or type the serial number, or pick an order. Then see how long it is covered, and start a claim. Best for: Makers of machines, tools and devices that sell through shops and do not know who owns them. Avoid when: Everything is bought in your own shop. Then register it by yourself and show the cover in the order.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-and-safety-pages/register-and-see-cover.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/support-and-safety-pages/previews/register-and-see-cover.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/support-and-safety-pages/previews/register-and-see-cover-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/support-and-safety-pages/register-and-see-cover.html)
+
 ## Pitfalls
 
 - Manuals only behind a sign-in or a registration.
@@ -87,9 +94,10 @@ Three rules stand beside your first post and tick themselves off as you write. B
 - Asking for the rules again on every visit instead of only when one is new.
 - Leaving people waiting for an admin without a word on how long.
 - Blocking a first post because of a guess. Offer the fix, and let them say no.
+- Writing that people lose their rights if they do not register. In many places that is wrong.
 
 ## Often used with it
 
-[Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [Groups and followers](https://mj1618.github.io/handfeel-ux-atlas/index/types/community-groups.md), [Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md), [Need help blocks and help menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-blocks.md), [Contact pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages.md), [Reporting and moderating content](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation.md), [Post and broadcast composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers.md), [FAQ pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages.md), [Sending and asking for money](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money.md), [Reporting a problem and putting it right](https://mj1618.github.io/handfeel-ux-atlas/index/types/problem-reports.md)
+[Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [Groups and followers](https://mj1618.github.io/handfeel-ux-atlas/index/types/community-groups.md), [Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md), [Need help blocks and help menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-blocks.md), [Contact pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages.md), [Reporting and moderating content](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation.md), [Post and broadcast composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers.md), [FAQ pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages.md), [Complaints, disputes and warranty cases](https://mj1618.github.io/handfeel-ux-atlas/index/types/complaints-and-warranty.md), [Sending and asking for money](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money.md), [Reporting a problem and putting it right](https://mj1618.github.io/handfeel-ux-atlas/index/types/problem-reports.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=support-and-safety-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/support-and-safety-pages.json

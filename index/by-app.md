@@ -41,7 +41,7 @@ For somebody starting a product. These types have options made for that kind of 
 ## HR: staff, leave, rosters, pay
 
 - Screens: team-wiki-pages, hr-screen, job-board-pages, education-screen, course-home-pages, lesson-pages, candidate-pages, attendance
-- Parts: change-history, leave, pay-runs, hiring, performance-reviews, staff-news, course-builders, staff-recognition
+- Parts: leave, pay-runs, hiring, performance-reviews, staff-news, quizzes, course-builders, staff-recognition
 
 ## Analytics: reports, charts, metrics
 
@@ -51,7 +51,7 @@ For somebody starting a product. These types have options made for that kind of 
 ## Content: articles, pages, media
 
 - Screens: content-screen, page-builders, site-settings, draft-previews, streaming-homes, quiz-and-campaign-pages, music-libraries, book-pages
-- Parts: text-editors, share-dialogs, gantt, video-galleries, design-editors, music-podcast-players, rulers-and-guides, meal-planners
+- Parts: text-editors, share-dialogs, content-moderation, image-editors, media-players, design-editors, rulers-and-guides, meal-planners
 
 ## Health: patients, records, appointments
 
@@ -60,8 +60,8 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## Education: courses, lessons, students
 
-- Screens: slot-pickers, social-feeds, event-pages, page-builders, education-screen, course-home-pages, forum-home-pages, lesson-pages
-- Parts: text-editors, campaigns, content-moderation, hiring, media-players, course-builders, door-check-in, student-records
+- Screens: social-feeds, event-pages, page-builders, education-screen, course-home-pages, forum-home-pages, lesson-pages, video-galleries
+- Parts: text-editors, content-moderation, campaigns, media-players, hiring, quizzes, door-check-in, student-records
 
 ## Property: listings, tenants, viewings
 

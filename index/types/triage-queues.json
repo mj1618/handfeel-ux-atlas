@@ -3,7 +3,7 @@
  "name": "Work queues and triage",
  "section": "lists",
  "job": "Work through what is waiting, in the right order, without losing any of it.",
- "summary": "Reasons on each row, one case at a time, next opens after saving, a shared queue, snooze, a stop line, dismissing.",
+ "summary": "Reasons on rows, one at a time, next after saving, shared queue, snooze, a stop line, jump to the next spot.",
  "usefulness": 69,
  "aka": [
   "inbox",
@@ -28,7 +28,15 @@
   "next in overview",
   "auto-advance",
   "next ticket",
-  "after saving"
+  "after saving",
+  "next waiting request",
+  "next needs attention",
+  "jump to next pending",
+  "go to next unread",
+  "next unresolved",
+  "jump to next comment",
+  "waiting for me",
+  "F8 next"
  ],
  "tags": [
   "queue",
@@ -40,7 +48,9 @@
   "overdue",
   "dismiss",
   "undo",
-  "keyboard"
+  "keyboard",
+  "jump",
+  "shortcut"
  ],
  "decide": [
   {
@@ -82,6 +92,11 @@
    "if": "The list holds suggestions people often refuse",
    "use": "no-with-a-scope",
    "because": "The same unwanted suggestion stops coming back."
+  },
+  {
+   "if": "Questions for one person are scattered inside many records, and they work elsewhere",
+   "use": "jump-to-the-next-spot",
+   "because": "One key goes to the exact place and back again, so nobody has to open the queue."
   }
  ],
  "compare": {
@@ -157,6 +172,14 @@
     "Not noticing the page changed",
     "Good: buttons under the thumb",
     "Low: remember list and order"
+   ],
+   "jump-to-the-next-spot": [
+    "The record, scrolled to the question",
+    "2: jump, answer",
+    "1 to 15 for you",
+    "Losing your place, so keep it",
+    "Good: a bar under the thumb",
+    "Medium: places inside records"
    ]
   }
  },
@@ -179,7 +202,9 @@
   "Counting to zero when new work arrives all day. Say what has to be done today instead.",
   "Snoozing past the deadline without a warning.",
   "An empty list when loading failed. Say that it failed, or people think they are done.",
-  "Opening the next record without saying what happened to the last one. Name what was saved, with Undo."
+  "Opening the next record without saying what happened to the last one. Name what was saved, with Undo.",
+  "A link that opens the record at its top, and the person searches for the question again. Go to the exact place.",
+  "No way back after a jump. Bring back the page, the scroll position and the cursor."
  ],
  "usedIn": [
   "help-desk-screen",
@@ -195,7 +220,9 @@
   "toasts",
   "table-filters",
   "empty-states",
-  "record-pages"
+  "record-pages",
+  "launchers",
+  "comments"
  ],
  "sources": [
   {
@@ -329,6 +356,30 @@
    "url": "https://user-docs.zammad.org/en/latest/advanced/tabs.html",
    "publisher": "Zammad",
    "howUsed": "After updating a ticket: close the tab, go to the next one in the overview in the same tab, or stay. The choice is remembered, and next only works when the ticket came from an overview.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "The Kepler interface",
+   "url": "https://help.gitkraken.com/kepler/kepler-interface/",
+   "publisher": "GitKraken",
+   "howUsed": "F8 opens the next task that needs you at the session that waits, Shift F8 steps back, and the search field counts what needs you and opens with those first. Basis for jump-to-the-next-spot.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Slack keyboard shortcuts",
+   "url": "https://slack.com/help/articles/201374536-Slack-keyboard-shortcuts",
+   "publisher": "Slack",
+   "howUsed": "Jump to the next or previous unread conversation, and to the latest unread message in one.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Code navigation",
+   "url": "https://code.visualstudio.com/docs/editing/editingevolved",
+   "publisher": "Visual Studio Code",
+   "howUsed": "F8 with Alt goes through the errors in a file and shows the fix at the place itself.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -763,6 +814,10 @@
    ],
    "linkedFrom": [
     {
+     "ref": "triage-queues/jump-to-the-next-spot",
+     "as": "alternative"
+    },
+    {
      "ref": "school-forms/application-review",
      "as": "alternative"
     }
@@ -1067,6 +1122,139 @@
     670
    ],
    "previewPhone": "web/lists/triage-queues/previews/later-with-a-date-phone.jpg"
+  },
+  {
+   "id": "jump-to-the-next-spot",
+   "name": "Jump to the next spot that waits for me",
+   "usefulness": 52,
+   "idea": "One key opens the next record that needs you, scrolled to the exact question. Another key goes back.",
+   "bestFor": "Managers, editors and owners who do their own work and are asked something inside bills, orders, comments and documents.",
+   "avoidWhen": "Answering is the whole job: start from a queue. Or everything can be answered without its record: use a list with the answer in the row.",
+   "tradeoffs": {
+    "gains": [
+     "The question is answered where it stands, with everything around it",
+     "No list to open, no search inside the record",
+     "You come back to the word you were typing"
+    ],
+    "costs": [
+     "You do not choose the order",
+     "Each kind of record must know its waiting places",
+     "A key has to be learned; the button beside it teaches it"
+    ]
+   },
+   "seenIn": [
+    "GitKraken Kepler (F8 and Shift F8)",
+    "Slack (next unread conversation)",
+    "Visual Studio Code (next problem)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Top bar on every page: path, search field, two buttons",
+     "The search field holds the count of what waits for you",
+     "The buttons: back, and \"Next of 5 waiting\" with its key",
+     "The record: its ordinary page, nothing left out",
+     "The spot: a frame at the place itself (under a line of the bill, under a message, under the payment) with the question, why it waits, and the answers",
+     "Top of the record: \"Back to Linen napkins, where you were\""
+    ],
+    "flow": [
+     "You write a product text and see \"Next of 5 waiting\"",
+     "Press F8 or the button: the conversation with Yusuf opens, scrolled to his question, with your answer ready to edit",
+     "Answer. The frame says what was done, with Undo and \"Next: Rosa Delgado\". The page does not move",
+     "Press F8 again for the next one, or Shift F8 to step back",
+     "\"Back to Linen napkins\" returns to the first page, at the same height, with the cursor where it was",
+     "Or press the search field: the waiting ones stand on top, with their reason, before you type a word"
+    ],
+    "behaviour": [
+     "Order: most urgent first. Next means the next one after this place; after the last it begins at the top",
+     "What you skip stays in the count and comes round again",
+     "F8 works while typing too. A half-written answer is kept in its place",
+     "Back is a trail of pages with scroll position, focus and cursor, up to 50 steps",
+     "Jumping never answers anything and never marks anything as read",
+     "The spot takes no press for half a second after it appears",
+     "If the record is already open, F8 only scrolls to the spot and lights the frame up once",
+     "New questions raise the count without a jump or a sound",
+     "On Apple keyboards F8 may need Fn: let people choose another key"
+    ],
+    "states": [
+     "At the spot: the third question inside a bill",
+     "Just working: a product page, 5 waiting",
+     "Answered: what was done, and the next one named",
+     "Search open: the waiting ones on top",
+     "None left: \"Nothing waits for you\", the button is off"
+    ],
+    "keyboard": [
+     "F8: next place that waits",
+     "Shift F8: one step back",
+     "Ctrl or Command K: search, with the waiting ones first",
+     "Enter in the search: opens the marked one at its spot",
+     "Tab from the spot: its field, then its answers"
+    ],
+    "phone": "The two buttons move to a bar at the bottom: back at the left, \"Next of 5 waiting\" across the rest. The search field with the count stays at the top.",
+    "a11y": [
+     "The spot gets the focus and is a group named by its question",
+     "Record and question are announced after a jump",
+     "The count is part of the name of the search field: \"Search. 5 things wait for you\"",
+     "The frame lights up once, and not with reduced motion"
+    ],
+    "copy": [
+     "Say what is asked, with a name: \"Malik asks: did you order these 24 side plates?\"",
+     "Buttons are the answers: \"Yes, I did\", \"No, take them off\"",
+     "\"Next of 5 waiting\", not \"5 pending items\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "A bar at the bottom of every page: Next, and back."
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "The icon in the menu bar shows the count and opens the window at the place."
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "The question alone with its two answers, one after the other."
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "\"What needs me next?\" It reads the question and takes the answer."
+    }
+   ],
+   "alternatives": [
+    "why-its-here",
+    "next-opens-by-itself",
+    "notification-centres/answer-on-the-spot",
+    "comments/on-the-exact-spot",
+    "launchers/command-palette"
+   ],
+   "states": [
+    "default",
+    "just-working",
+    "answered",
+    "search-open",
+    "none-left"
+   ],
+   "height": 800,
+   "width": "full",
+   "apps": [
+    "any",
+    "projects",
+    "accounting",
+    "support"
+   ],
+   "linkedFrom": [],
+   "path": "web/lists/triage-queues/jump-to-the-next-spot.html",
+   "preview": "web/lists/triage-queues/previews/jump-to-the-next-spot.jpg",
+   "previewSize": [
+    1200,
+    800
+   ],
+   "previewPhone": "web/lists/triage-queues/previews/jump-to-the-next-spot-phone.jpg"
   },
   {
    "id": "safe-to-stop",

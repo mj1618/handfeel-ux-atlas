@@ -81,5 +81,5 @@ The current week comes first as a list of days with small pictures, then the oth
 
 - [Weekly meal planner](https://mj1618.github.io/handfeel-ux-atlas/index/types/meal-planners/weekly-meal-planner.md): Seven days with lunch and dinner. Drag dishes in, and the shopping list writes itself.
 - [Repeat and weekday pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-rules.md): Say how often something happens, when it stops, and which dates a change touches.
-- [School and club websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-and-club-websites.md): See what is on this week, do the usual things, and find out how to join.
+- [School, club and community websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-and-club-websites.md): See what is on next, do the usual things, and find out how to join or visit.
 - Alternative to [Meal plan made for you](https://mj1618.github.io/handfeel-ux-atlas/index/types/meal-planners/meal-plan-generator.md): Answer four short questions and get a week of dinners. Keep some, swap the rest.

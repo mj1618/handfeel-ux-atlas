@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Works with your device</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p { margin: 0; }
+  .wrap { max-width: 1040px; margin-inline: auto; padding: var(--sp-10) var(--sp-8) var(--sp-12); }
+  h1 { font-family: var(--font-display); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; }
+  .pick { display: flex; flex-wrap: wrap; align-items: end; gap: var(--sp-3); margin: var(--sp-5) 0 var(--sp-6); } .pick .ui-field { flex: 0 1 360px; min-width: 0; }
+  .say { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 2px var(--sp-3); margin-bottom: var(--sp-5); } .say > .ui-icon { width: 28px; height: 28px; color: var(--ink); } .say h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .say p { grid-column: 2; }
+  .is-yes { --ink: var(--good); } .is-part { --ink: var(--warn); } .is-no { --ink: var(--bad); } .is-none { --ink: var(--text-muted); }
+  table { width: 100%; border-collapse: collapse; } th, td { padding: 11px var(--sp-3); border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; } thead th { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); vertical-align: bottom; border-color: var(--line-press); } tbody th { font-weight: var(--fw-regular); }
+  tr.is-kind th { padding-top: var(--sp-5); font-weight: var(--fw-strong); } td .m { display: flex; gap: 6px; align-items: flex-start; } td .m .ui-icon { flex: none; margin-top: 2px; color: var(--text); } td .m.no { color: var(--text-muted); } td .m.no .ui-icon { color: var(--text-muted); }
+  tr.is-mine > * { background: var(--wash-accent); border-bottom: 0; padding-block: var(--sp-4); } tr.is-mine th { font-weight: var(--fw-strong); border-radius: var(--r-md) 0 0 var(--r-md); } tr.is-mine td:last-child { border-radius: 0 var(--r-md) var(--r-md) 0; } tr.is-mine small { display: block; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .src { margin-top: var(--sp-6); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .sum { display: none; }
+  @media (max-width: 760px) {
+    .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-8); } .pick .ui-field { flex-basis: 100%; } #clear { margin-left: -16px; }
+    table, tbody { display: block; } thead { display: none; } tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-3); padding: 12px 0; border-bottom: 1px solid var(--line); } th, td { display: block; padding: 0; border: 0; } tr.is-kind { padding-bottom: 6px; } tr:not(.is-mine) td:not(.sum) { display: none; } .sum { display: block; }
+    tr.is-mine { padding: var(--sp-4); border: 0; border-radius: var(--r-lg); background: var(--wash-accent); grid-template-columns: minmax(0, 1fr); } tr.is-mine > * { background: none; padding: 0; } tr.is-mine td { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-3); padding: 9px 0; border-top: 1px solid var(--line); } tr.is-mine td::before { content: attr(data-t); } tr.is-mine th { padding-bottom: 10px; } tr.is-mine .sum { display: none; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Does the card reader work with your device?</h1>
+  <div class="pick"><div class="ui-field"><label class="ui-label" for="dev">Your phone, tablet or computer</label>
+    <div class="ui-combo" data-ui-combo id="combo"><div class="ui-control"><input class="ui-input" id="dev" placeholder="Type or choose a model"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show models"><i data-ui-icon="up-down sm"></i></button></div><div class="ui-listbox" role="listbox" aria-label="Models" id="opts"></div></div></div>
+    <button class="ui-btn ui-btn--ghost ui-btn--lg" type="button" id="clear" hidden>Show all alike</button></div>
+  <div id="say" role="status"></div>
+  <table><caption class="ui-sr">What works with each device</caption><thead><tr id="cols"></tr></thead><tbody id="rows"></tbody></table>
+  <p class="src">Example data. The reader and all models are invented.</p>
+</main>
+<script>
+{
+  const $ = (id) => document.getElementById(id), COLS = ['Take cards', 'Tap on the screen', 'Print receipts', 'Work offline'], UP = 'After the update';
+  /* 1 works, 0 does not, a text says what is needed. The last entry is what has to be done before anything works. */
+  const D = [
+    ['Phones', 'Lumo 9', [1, 1, 1, 1]], ['Phones', 'Lumo 9 Mini', [1, 1, 1, 1]], ['Phones', 'Lumo 7', [UP, 0, UP, UP], 'LumoOS 14 or newer. This phone can have it.'], ['Phones', 'Lumo 5', [0, 0, 0, 0], 'LumoOS 14, which this phone cannot have.'], ['Phones', 'Orba X2', [1, 1, 1, 1]], ['Phones', 'Orba Lite', [1, 0, 1, 1]],
+    ['Tablets', 'Lumo Tab 11', [1, 0, 1, 1]], ['Tablets', 'Orba Pad', [1, 0, 1, 'Not without a SIM card']],
+    ['Computers', 'Lumo Book', ['With the USB cable', 0, 1, 0]], ['Computers', 'Orba Desk', ['With the USB cable', 0, 1, 0]], ['Computers', 'Kite Book', [0, 0, 0, 0], 'a phone or tablet beside it. There is no app for it yet.'],
+  ].map(([kind, name, can, need]) => ({ kind, name, can, need }));
+  const all = (d) => (d.can.every((c) => c === 0) ? 'no' : d.need || d.can.some((c) => c === 0 || (c !== 1 && !/USB/.test(c))) ? 'part' : 'yes');
+  const m = (c) => (c === 0 ? `<span class="m no">${ui.icon('x', 'sm')}<span>No</span></span>` : c === 1 ? `<span class="m">${ui.icon('check', 'sm')}<span>Yes</span></span>` : `<span class="m">${ui.icon('info', 'sm')}<span>${c}</span></span>`);
+  const line = (d, mine) => `<tr class="${mine ? 'is-mine' : ''}"><th scope="row">${d.name}${mine ? '<small>Your device</small>' : ''}</th>${d.can.map((c, i) => `<td data-t="${COLS[i]}">${m(c)}</td>`).join('')}<td class="sum">${{ yes: 'Everything works', part: 'Partly', no: 'Does not work' }[all(d)]}</td></tr>`;
+  const list = (l) => l.join(', ').replace(/, ([^,]*)$/, ' and $1').toLowerCase();
+  let mine = null;
+  function draw() {
+    const d = D.find((x) => x.name === mine), rest = D.filter((x) => x !== d); $('clear').hidden = !mine;
+    $('rows').innerHTML = (d ? line(d, true) : '') + ['Phones', 'Tablets', 'Computers'].map((k) => `<tr class="is-kind"><th colspan="5" scope="rowgroup">${d && d.kind === k ? `Other ${k.toLowerCase()}` : k}</th></tr>${rest.filter((x) => x.kind === k).map((x) => line(x)).join('')}`).join('');
+    if (!mine) { $('say').innerHTML = ''; return; }
+    if (!d) { $('say').innerHTML = `<div class="say is-none">${ui.icon('help')}<h2>We have not tried your device</h2><p>It should work if it has Bluetooth 5 and LumoOS 14 or OrbaOS 12, or anything newer. You find both under Settings, About. If it does not work, you can send the reader back within 30 days.</p></div>`; return; }
+    const v = all(d), off = COLS.filter((c, i) => d.can[i] === 0), usb = d.can.some((c) => /USB/.test(c));
+    const head = v === 'yes' ? 'Yes, everything works' : v === 'no' ? 'No, it does not work' : d.need ? 'Yes, after an update' : `Yes, but not everything`;
+    const text = v === 'yes' ? 'Connect it over Bluetooth. You need nothing else.' : v === 'no' ? `It needs ${d.need}` : `${d.need ? `It needs ${d.need} ` : ''}${usb ? 'Use the USB cable from the box. ' : ''}${off.length ? `${off.length > 1 ? 'These do' : 'This does'} not work on it: ${list(off)}.` : ''}`;
+    $('say').innerHTML = `<div class="say is-${v}">${ui.icon(v === 'no' ? 'x-circle' : v === 'yes' ? 'check-circle' : 'alert')}<h2>${head}</h2><p>${text}</p></div>`;
+  }
+  $('cols').innerHTML = `<th scope="col" style="width:26%">Device</th>${COLS.map((c) => `<th scope="col">${c}</th>`).join('')}<th class="sum" scope="col">In short</th>`;
+  $('opts').innerHTML = ['Phones', 'Tablets', 'Computers'].map((k) => `<div class="ui-listbox__label">${k}</div>${D.filter((d) => d.kind === k).map((d) => `<div class="ui-option" role="option" data-value="${d.name}"><span class="ui-option__text">${d.name}</span></div>`).join('')}`).join('') + '<div class="ui-listbox__label">Something else</div><div class="ui-option" role="option" data-value="other"><span class="ui-option__text">Mine is not in the list</span></div>';
+  $('combo').addEventListener('ui:change', (e) => { mine = e.detail.value || null; draw(); });
+  $('clear').onclick = () => { mine = null; $('combo').uiSet(''); draw(); $('dev').focus(); };
+  document.addEventListener('ui:state', () => { const s = hf.preview && ui.state === 'default' ? 'some-of-it' : ui.state; mine = { works: 'Lumo 9', 'some-of-it': 'Orba Lite', 'needs-an-update': 'Lumo 7', 'does-not-work': 'Lumo 5', 'not-listed': 'other' }[s] || null; draw(); queueMicrotask(() => setTimeout(() => $('combo').uiSet?.(mine || ''))); });
+}
+</script>
+</body>
+</html>

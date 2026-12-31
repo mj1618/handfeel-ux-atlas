@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Line between free and paid text</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); min-height: 100vh; }
+  .top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 8px 16px; background: var(--surface); border-bottom: 1px solid var(--line); } .top__end { margin-left: auto; display: flex; align-items: center; gap: 8px; } .saved { color: var(--text-muted); font-size: var(--fs-13); }
+  .work { display: grid; grid-template-columns: minmax(0, 680px) 320px; justify-content: center; gap: 56px; padding: 32px 32px 80px; align-items: start; } .work.is-read { grid-template-columns: minmax(0, 680px); }
+  .sheet { position: relative; padding: 0 24px; margin: 0 -24px; min-width: 0; }
+  .sheet h1, .page h1 { margin: 0 0 16px; font-size: 28px; line-height: 36px; letter-spacing: -.01em; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .doc { position: relative; z-index: 1; font-size: var(--fs-16); line-height: 26px; outline: 0; overflow-wrap: anywhere; }
+  .doc p, .doc ul, .doc ol, .doc figure { margin: 0 0 16px; } .doc h2 { margin: 28px 0 8px; font-size: 20px; line-height: 28px; font-weight: var(--fw-strong); } .doc > :first-child { margin-top: 0; }
+  .doc ul, .doc ol { padding-left: 24px; } .doc ul { list-style: disc; } .doc ol { list-style: decimal; } .doc li { margin-bottom: 4px; padding-left: 4px; } .doc figure { padding: 0; } .doc figcaption { margin-top: 8px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .parts { display: flex; gap: 2px; height: 44px; } .parts i { flex: var(--v) 1 0; border-radius: 4px; background: color-mix(in oklab, var(--c1) var(--m), var(--surface)); }
+  /* the line, and the ground under everything that is paid */
+  .paid { position: absolute; z-index: 0; left: 0; right: 0; bottom: -16px; border-radius: 0 0 var(--r-lg) var(--r-lg); background: var(--bg); }
+  .cut { position: absolute; z-index: 2; left: 0; right: 0; height: 44px; display: flex; align-items: center; gap: 4px; padding: 0 6px 0 0; border-radius: var(--r-md); background: var(--primary); color: var(--on-primary); touch-action: none; user-select: none; -webkit-user-select: none; }
+  .cut__grip { flex: 1; min-width: 0; align-self: stretch; display: flex; align-items: center; gap: 8px; padding: 0 8px; border: 0; border-radius: inherit; background: none; color: inherit; font: inherit; text-align: start; cursor: grab; touch-action: none; } .cut__grip b { font-weight: var(--fw-strong); white-space: nowrap; } .cut__grip span { margin-left: auto; font-size: var(--fs-13); line-height: 18px; text-align: end; font-variant-numeric: tabular-nums; } .cut__grip:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; } .is-moving .cut__grip { cursor: grabbing; } .is-moving .cut { box-shadow: var(--shadow); }
+  .cut__more { display: grid; place-items: center; width: 32px; height: 32px; flex: none; border: 0; border-radius: var(--r-md); background: none; color: inherit; cursor: pointer; } .cut__more:hover { background: color-mix(in oklab, var(--on-primary) 18%, var(--primary)); } .cut__more:focus-visible { outline: 2px solid var(--on-primary); outline-offset: -2px; }
+  .none { margin: 24px 0 0; }
+  .seen { position: sticky; top: 88px; display: grid; gap: 12px; } .seen h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .mini { max-height: min(560px, calc(100vh - 210px)); overflow-y: auto; border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 20px; background: var(--surface); } .mini h1 { margin: 0 0 8px; font-size: 18px; line-height: 24px; } .mini .doc { font-size: var(--fs-13); line-height: 20px; } .mini .doc h2 { font-size: var(--fs-14); line-height: 20px; margin: 16px 0 4px; } .mini .doc :is(p, ul, ol, figure) { margin-bottom: 10px; }
+  .wall { display: grid; gap: 4px; justify-items: center; margin-top: 16px; padding: 20px 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); text-align: center; line-height: 20px; } .wall p { margin: 0; } .wall .ui-link { min-height: 24px; } .wall .t { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .wall .go { margin: 12px 0 0; min-width: 0; max-width: 100%; } .page .wall { padding: 32px 24px; }
+  .foot { display: none; }
+  @media (max-width: 1023px) { .work { grid-template-columns: minmax(0, 680px); } .seen { display: none; } .foot { position: sticky; bottom: 0; z-index: 4; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; background: var(--surface); border-top: 1px solid var(--line-press); font-size: var(--fs-13); } }
+  @media (max-width: 640px) { .work { padding: 20px 16px 56px; } .sheet { padding: 0 8px; margin: 0 -8px; } .sheet h1, .page h1 { font-size: 24px; line-height: 32px; } .saved { display: none; } .cut__more { width: 44px; height: 44px; } .cut { height: 52px; padding: 0; } .cut__grip { gap: 6px; } .cut__grip span { font-size: var(--fs-12); } }
+</style>
+<style id="gap"></style>
+</head>
+<body>
+<header class="top"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="back" aria-label="Back to posts"><i data-ui-icon="arrow-left"></i></button><span class="saved" id="saved" role="status">Saved</span>
+  <div class="top__end"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="undo" data-ui-tip="Undo" data-ui-tip-key="mod+z"><i data-ui-icon="undo"></i></button><button class="ui-btn ui-btn--primary" type="button" id="publish" data-ui-popover="out" data-ui-align="end">Publish</button></div></header>
+<div class="ui-popover ui-popover--sheet" id="out" popover autofocus tabindex="-1"><p class="ui-strong" id="out-t" style="margin:0 0 4px"></p><p class="ui-small ui-muted" id="out-p" style="margin:0 0 16px;max-width:300px"></p><button class="ui-btn ui-btn--primary ui-btn--block" type="button" id="send">Publish now</button></div>
+<div class="work" id="work">
+  <main class="sheet" id="sheet"><h1 id="title">What a return really costs your shop</h1>
+    <div class="paid" id="paid"></div>
+    <div class="doc" id="doc" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Text of the post" spellcheck="false"></div>
+    <div class="cut" id="cut"><button class="cut__grip" type="button" id="grip" role="slider" aria-orientation="vertical" aria-valuemin="0" aria-label="Paid from here. Arrow keys move the line"><i data-ui-icon="grip"></i><b>Paid from here</b><span id="share"></span></button><button class="cut__more" type="button" id="dots" data-ui-menu="how" data-ui-align="end" aria-label="More for this line"><i data-ui-icon="more"></i></button></div>
+    <div class="none" id="none" hidden><button class="ui-btn" type="button" id="add"><i data-ui-icon="lock"></i>Add a paid line</button></div></main>
+  <main class="page" id="page" hidden></main>
+  <aside class="seen" id="seen"><h2>What a visitor reads</h2><div class="mini" id="mini" tabindex="0" role="region" aria-label="What a visitor reads"></div><button class="ui-btn" type="button" data-see>See the whole page</button></aside>
+</div>
+<div class="foot" data-ui-foot id="foot"><span id="foot-t"></span><button class="ui-btn" type="button" data-see>See as a visitor</button></div>
+<div class="ui-menu ui-menu--sheet" id="how" popover><div class="ui-menu__label">Free part</div><button class="ui-menu__item" data-to="first"><span>Only the first paragraph</span></button><button class="ui-menu__item" data-to=".25"><span>About a quarter</span></button><button class="ui-menu__item" data-to=".5"><span>About half</span></button><div class="ui-menu__sep"></div><div class="ui-menu__label">Who reads the rest</div><button class="ui-menu__item" role="menuitemradio" aria-checked="true" data-who="paid"><i data-ui-icon="check"></i><span>Paying members</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-who="free"><i data-ui-icon="check"></i><span>Everybody who signs up, free</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item" data-to="off"><i data-ui-icon="x"></i><span>Take the line out</span></button></div>
+<script>
+const $ = (n) => document.getElementById(n), doc = $('doc');
+const TEXT = `<p>A returned parcel looks like a small loss. You pay the postage and put the item back on the shelf. Last year I wrote down every cost of 200 returns, and the postage was less than half of it.</p><h2>What I counted</h2><p>I followed each parcel from the first message until the item was sold again. That took between 4 and 61 days. I counted:</p><ul><li>postage, both ways</li><li>the minutes somebody spent on it</li><li>a new box, a label and tape</li><li>what came off the price in the end</li></ul><h2>The real cost of one return</h2><p>One return cost $23.40 on average. Only $9.80 of that was postage. The rest was time and lower prices, and neither has a line of its own in the accounts.</p><figure contenteditable="false"><div class="parts" role="img" aria-label="Postage $9.80, time $6.90, lower price $5.20, box $1.50"><i style="--v:98;--m:90%"></i><i style="--v:69;--m:64%"></i><i style="--v:52;--m:42%"></i><i style="--v:15;--m:24%"></i></div><figcaption>Postage $9.80, time $6.90, lower price $5.20, box $1.50</figcaption></figure><h2>Three changes that paid for themselves</h2><ol><li>Sizes in centimetres on every product page, with one photo of the item in a hand.</li><li>A question before the label is printed: another size, a credit, or the money back?</li><li>One fixed shelf for returns, emptied every Tuesday.</li></ol><p>With these three, returns went from 11 to 7 in every 100 orders. The size question alone turned a third of them into exchanges.</p><h2>What did not work</h2><p>A returns fee. Fewer parcels came back, but so did fewer customers. I took it away after six weeks.</p>`;
+let first = null, last = 0, who = 'paid', moves = [], redo = [], view = 'write';   /* first: the first paid part. The line is not in the text, so typing can never damage it */
+const kids = () => [...doc.children], at = () => { if (!first) return -1; if (!first.isConnected || first.parentNode !== doc) first = kids()[Math.min(last, kids().length - 1)] ?? null; return last = kids().indexOf(first); };
+const count = (list) => list.reduce((n, e) => n + (e.textContent.match(/\S+/g)?.length ?? 0), 0), words = (w) => `${w} ${w === 1 ? 'word' : 'words'}`;
+/* a line right under a heading would leave the heading alone, so that place does not exist */
+const places = () => kids().map((_, i) => i).filter((i) => !i || !/^H\d$/.test(kids()[i - 1].tagName));
+const GAP = () => innerWidth <= 640 ? 88 : 80;
+function facts() { const i = at(), l = kids(), all = count(l), free = i < 0 ? all : count(l.slice(0, i)); return { i, all, free, pct: Math.round(free / Math.max(all, 1) * 100), rest: i < 0 ? [] : l.slice(i) }; }
+const wall = (f) => { const pics = f.rest.filter((e) => e.tagName === 'FIGURE').length; return f.i < 0 ? '' : `<div class="wall"><p class="t">${who === 'paid' ? 'The rest is for members' : 'Sign up to read on'}</p><p class="ui-small ui-muted">${f.all - f.free} more words${pics ? ` and ${pics === 1 ? 'a chart' : pics + ' charts'}` : ''}</p><p class="go"><button class="ui-btn ui-btn--primary ui-btn--wrap" type="button" data-join>${who === 'paid' ? 'Join for $6 a month' : 'Sign up, free'}</button></p><p class="ui-small ui-muted">Already a member? <button class="ui-link" type="button" data-join>Sign in</button></p></div>`; };
+const asRead = (f) => `<h1>${ui.escape($('title').textContent)}</h1><div class="doc">${kids().slice(0, f.i < 0 ? undefined : f.i).map((e) => e.outerHTML).join('')}</div>${wall(f)}`;
+function draw(follow = true) {
+  const f = facts(), on = f.i >= 0, gap = GAP();
+  $('gap').textContent = on ? `#doc > :nth-child(${f.i + 1}) { margin-top: ${gap + (f.i ? 0 : 8)}px; }` : '';
+  $('cut').hidden = $('paid').hidden = !on; $('none').hidden = on;
+  if (on) { const y = first.offsetTop + doc.offsetTop - gap + (f.i ? 16 : 4); $('cut').style.top = `${y}px`; $('paid').style.top = `${y + 20}px`; }
+  $('share').textContent = f.free ? `${f.pct}% is free` : 'Only the title is free'; $('grip').setAttribute('aria-valuemax', kids().length - 1); $('grip').setAttribute('aria-valuenow', Math.max(0, f.i)); $('grip').setAttribute('aria-valuetext', f.free ? `${f.pct} percent is free, ${words(f.free)}` : 'Only the title is free');
+  $('mini').innerHTML = asRead(f).replaceAll('ui-btn ui-btn--primary', 'ui-btn'); if (follow) $('mini').scrollTop = on ? 1e5 : 0;
+  $('foot-t').textContent = on ? f.free ? `${f.free} of ${f.all} words are free` : 'Only the title is free' : 'Everybody reads all of it';
+  $('undo').disabled = !moves.length && !typed; document.querySelectorAll('[data-who]').forEach((b) => b.setAttribute('aria-checked', b.dataset.who === who));
+}
+let typed = false, saver; const save = () => { $('saved').textContent = 'Saving'; clearTimeout(saver); saver = setTimeout(() => { $('saved').textContent = 'Saved'; }, 700); };
+const put = (i) => { first = i < 0 ? null : kids()[i]; last = i; };
+function move(to, from = at()) { if (to === from) return draw(); moves.push({ from, to, html: doc.innerHTML }); redo = []; put(to); draw(); save(); ui.say(to < 0 ? 'The line is out. Everybody reads all of it' : $('grip').getAttribute('aria-valuetext')); }
+/* one history: when the text is as it was at the last move, undo takes the move back, else the typing */
+function back(again) { const from = again ? redo : moves, to = again ? moves : redo, m = from.at(-1); if (m && m.html === doc.innerHTML) { from.pop(); to.push(m); put(again ? m.to : m.from); draw(); save(); } else { doc.focus({ preventScroll: true }); document.execCommand(again ? 'redo' : 'undo'); } }
+document.addEventListener('keydown', (e) => { if ((e.metaKey || e.ctrlKey) && !e.altKey && e.key.toLowerCase() === 'z' && view === 'write') { e.preventDefault(); back(e.shiftKey); } });
+$('undo').onclick = () => back();
+doc.addEventListener('input', (e) => { typed = true; if (!/^history/.test(e.inputType)) redo = [];
+  const n = getSelection().anchorNode, b = kids().find((k) => k.contains(n)); if (b && b.textContent.trim() === '/paid') { const i = kids().indexOf(b), old = at(); const r = document.createRange(); r.selectNodeContents(b); getSelection().removeAllRanges(); getSelection().addRange(r); document.execCommand('delete'); move(Math.min(i + 1, kids().length - 1), old); }
+  at(); draw(false); save(); });
+doc.addEventListener('paste', (e) => { e.preventDefault(); document.execCommand('insertText', false, e.clipboardData.getData('text/plain')); });
+/* moving: where the parts stand without the gap is measured once, so nothing jumps under the pointer */
+let drag = null; const grip = $('grip');
+grip.addEventListener('pointerdown', (e) => { if (e.button) return; grip.setPointerCapture(e.pointerId); const from = at(); $('gap').textContent = ''; const top = doc.getBoundingClientRect().top + scrollY, base = places().map((i) => [i, kids()[i].offsetTop + top - 8]); drag = { from, base, y: e.clientY }; draw(false); });
+const follow = () => { if (!drag) return; const y = drag.y + scrollY - GAP() / 2; let best = drag.base[0]; for (const b of drag.base) if (Math.abs(b[1] - y) < Math.abs(best[1] - y)) best = b; if (best[0] !== at()) { put(best[0]); draw(); } };
+grip.addEventListener('pointermove', (e) => { if (!drag) return; if (!drag.on && Math.abs(e.clientY - drag.y) < 4) return; if (!drag.on) { drag.on = true; $('sheet').classList.add('is-moving'); requestAnimationFrame(creep); } drag.y = e.clientY; follow(); });
+function creep() { if (!drag) return; const d = drag.y < 100 ? -8 : drag.y > innerHeight - 80 ? 8 : 0; if (d) { scrollBy(0, d); follow(); } requestAnimationFrame(creep); }
+const drop = (ok) => { if (!drag) return; const { from, on } = drag, to = at(); drag = null; $('sheet').classList.remove('is-moving'); if (!on) return; put(from); ok ? move(to, from) : draw(); };
+grip.addEventListener('pointerup', () => drop(true)); grip.addEventListener('pointercancel', () => drop(false));
+grip.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drag) return drop(false); const p = places(), i = p.indexOf(at()), n = { ArrowUp: i - 1, ArrowLeft: i - 1, ArrowDown: i + 1, ArrowRight: i + 1, Home: 0, End: p.length - 1 }[e.key]; if (n === undefined) return; e.preventDefault(); const to = p[Math.min(p.length - 1, Math.max(0, n))]; if (to !== at()) { move(to); $('cut').scrollIntoView({ block: 'nearest' }); } });
+const nearest = (share) => { const all = count(kids()); return places().slice(1).reduce((b, i) => Math.abs(count(kids().slice(0, i)) / all - share) < Math.abs(count(kids().slice(0, b)) / all - share) ? i : b); };
+$('how').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; ui.hide($('how')); if (b.dataset.who) { who = b.dataset.who; draw(); save(); } else if (b.dataset.to === 'off') { move(-1); $('add').focus(); } else if (b.dataset.to) { move(b.dataset.to === 'first' ? places()[1] : nearest(+b.dataset.to)); $('cut').scrollIntoView({ block: 'center' }); } });
+$('add').onclick = () => { move(nearest(.4)); grip.focus({ preventScroll: true }); $('cut').scrollIntoView({ block: 'center' }); };
+function read(on) { view = on ? 'read' : 'write'; $('sheet').hidden = $('seen').hidden = on; $('page').hidden = !on; $('work').classList.toggle('is-read', on); $('foot').hidden = on; $('undo').hidden = $('publish').hidden = on; $('saved').textContent = on ? 'This is what a visitor reads' : 'Saved'; $('saved').style.display = on ? 'block' : ''; $('back').setAttribute('aria-label', on ? 'Back to writing' : 'Back to posts'); if (on) $('page').innerHTML = asRead(facts()); else draw(); scrollTo(0, 0); }
+document.addEventListener('click', (e) => { if (e.target.closest('[data-see]')) { read(true); $('back').focus(); } if (e.target.closest('[data-join]')) ui.toast('Opens the page where people join'); });
+$('back').onclick = () => { if (view === 'read') read(false); else ui.toast('Would go back to your posts. Everything is saved'); };
+$('out').addEventListener('toggle', (e) => { if (e.newState !== 'open') return; const f = facts(), whom = who === 'paid' ? 'Paying members' : 'People who sign up'; $('out-t').textContent = f.i < 0 ? 'Everybody reads all of it' : f.free ? `Everybody reads the first ${words(f.free)}` : 'Everybody reads only the title'; $('out-p').textContent = f.i < 0 ? 'There is no paid line in this post.' : `${whom} read all ${f.all}. The email stops at the same line for everybody else.`; });
+$('send').onclick = () => { ui.hide($('out')); ui.toast('Published', { kind: 'good' }); };
+function go(s) { read(false); doc.innerHTML = TEXT; moves = []; redo = []; typed = false; who = s === 'sign-up' ? 'free' : 'paid'; put(s === 'everything-free' ? -1 : s === 'only-the-title' ? 0 : 6); draw(); if (s === 'as-a-visitor') read(true); }
+let up = false; document.addEventListener('ui:state', () => { if (up) go(ui.state); }); addEventListener('load', () => { up = true; go(ui.state); new ResizeObserver(() => { if (!drag && view === 'write') draw(false); }).observe($('sheet')); });
+</script>
+</body>
+</html>

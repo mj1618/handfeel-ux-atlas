@@ -3,7 +3,7 @@
 
 Make a link that shows the draft to anybody who has it, until a day you choose.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/draft-previews.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/draft-previews.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clients, lawyers, guest authors and managers without an account
@@ -80,4 +80,5 @@ One column: settings first, the guest view below. In a product this is a sheet, 
 
 - [Preview with a draft bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/draft-previews/draft-bar-preview.md): The real page at full size, with a bar that says Draft and lets you edit or publish.
 - [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md): Let the right people see or change something, and be sure nobody else can.
-- [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md): See what changed in a text, say yes or no to each change, and go back if needed.
+- [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md): See what changed or which way is better, say yes or no, and go back if needed.
+- Alternative to [Clickable prototype](https://mj1618.github.io/handfeel-ux-atlas/index/types/draft-previews/clickable-prototype.md): Drawn screens in a phone frame that you press through; places that work light up.

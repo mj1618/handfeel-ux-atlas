@@ -3,7 +3,7 @@
 
 Mark words, then find a page by name or paste an address. A small bubble shows where a link goes.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every editor whose texts link to other pages: help articles, shop pages, wikis, emails, announcements.

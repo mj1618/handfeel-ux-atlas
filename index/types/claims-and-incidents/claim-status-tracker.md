@@ -3,7 +3,7 @@
 
 The title says whose turn it is; below it stand the steps, the days and the money.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The page every message about a claim, a dispute or a complaint links to.
@@ -80,3 +80,4 @@ One column: case, title, button, steps, then money, contact and files.
 - [Approval chain tracker](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/who-has-it-now.md) in Progress and status trackers: The steps are people: who said yes, whose turn it is and how long they have had it.
 - [Dispute a card payment, by reason](https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents/card-dispute-by-reason.md): Pick the payment, then the reason; the reason decides the questions and the proof.
 - Alternative to [Complaint form with answer dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages/formal-complaint.md) in Contact pages: What happened, what would put it right, and the days on which you get an answer.
+- Alternative to [Reasons point by point](https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents/reasons-point-by-point.md): Write one reason at a time, each with its own proof, then order the list and send it.

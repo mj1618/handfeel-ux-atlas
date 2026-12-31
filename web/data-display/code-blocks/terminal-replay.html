@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terminal session that plays</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.page { max-width: 1120px; margin: 0 auto; padding: var(--sp-6); display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--sp-6); align-items: start; }
+.t-c { color: var(--text-muted); }
+.play { min-width: 0; } .play .ui-code__head { min-height: 44px; } .play .ui-code__head span { flex: 1; min-width: 0; }
+#screen { margin: 0; padding: var(--sp-4); white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; line-height: 21px; cursor: text; }
+#screen:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.st { display: block; } .st + .st { margin-top: 12px; } .cmd::before { content: "$ "; color: var(--text-muted); } .cmd { display: block; font-weight: 500; } .o { display: block; color: var(--text-muted); } .o.good { color: var(--good); }
+.no { visibility: hidden; } .cmd.no::before { content: "$ "; }
+.cur { display: inline-block; width: 8px; height: 16px; margin-right: -8px; vertical-align: -3px; background: var(--text); }
+.bar { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; padding: 10px 12px; border-top: 1px solid var(--line); background: var(--surface); border-radius: 0 0 var(--r-lg) var(--r-lg); }
+.track { position: relative; flex: 1 1 160px; min-width: 0; display: flex; align-items: center; } .track input { width: 100%; }
+.track i { position: absolute; top: 50%; width: 2px; height: 14px; margin-top: -7px; background: var(--line-field); pointer-events: none; }
+.time { font-size: var(--fs-13); color: var(--text-muted); min-width: 78px; text-align: right; }
+.steps h2 { margin: 0 0 var(--sp-2); font-size: var(--fs-16); line-height: 24px; } .steps ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.steps li { display: flex; align-items: center; gap: 4px; border-bottom: 1px solid var(--line); padding-right: 4px; } .steps li.is-now { background: var(--wash-accent); }
+.go { flex: 1; min-width: 0; display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 0 6px; padding: 10px 8px; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .go:hover { background: var(--wash-1); } .go:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: var(--r-md); }
+.go b { font-weight: var(--fw-strong); } .go span { color: var(--text-muted); font-variant-numeric: tabular-nums; } .go code { grid-column: 2; padding: 0; background: none; font: 12px/18px var(--font-mono); color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.each { margin: var(--sp-4) 0 0; } .is-ok { color: var(--good); }
+@media (max-width: 860px) { .page { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .page { padding: var(--sp-4); } .track { order: -1; flex: 1 0 100%; min-height: 32px; } .bar .ui-btn { min-height: 44px; } .bar .ui-btn--icon { min-width: 44px; } .time { margin-left: auto; min-width: 0; } #screen { padding: 12px; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <h1 class="ui-sr">Terminal session that plays</h1>
+  <section class="ui-code play" id="play" aria-label="Terminal session, 4 commands">
+    <div class="ui-code__head"><span>Send your first invoice</span></div>
+    <pre id="screen" tabindex="0" aria-label="Terminal text"></pre>
+    <div class="bar">
+      <button class="ui-btn ui-btn--ghost ui-btn--icon" id="back" aria-label="Step back" data-ui-tip="Step back" data-ui-tip-key="["><i data-ui-icon="chevron-left"></i></button>
+      <button class="ui-btn ui-btn--primary" id="pp"></button>
+      <button class="ui-btn ui-btn--ghost ui-btn--icon" id="next" aria-label="Next step" data-ui-tip="Next step" data-ui-tip-key="]"><i data-ui-icon="chevron-right"></i></button>
+      <div class="track" id="track"><input class="ui-range" type="range" id="pos" min="0" step="100" aria-label="Position"></div>
+      <span class="time ui-num" id="time"></span>
+      <button class="ui-btn ui-btn--ghost" id="speed" aria-pressed="false" aria-label="Twice as fast">1×</button>
+    </div>
+  </section>
+  <aside class="steps" aria-labelledby="sh"><h2 id="sh">4 commands</h2><ol id="list"></ol>
+    <p class="each"><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="each"><span>Stop after each command</span></label></p></aside>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* A recording is text with times: when each command is typed, and when each line of the answer came. */
+const S = [
+  { name: 'Install', cmd: 'npm install -g @harrow/cli', wait: 900, out: ['added 1 package in 2s'] },
+  { name: 'Sign in', cmd: 'harrow login --test', wait: 700, out: ['Signed in as office@harrow.example', 'Test account: nothing reaches real customers'] },
+  { name: 'Create an invoice', cmd: 'harrow invoices create --customer cus_2841 --due 2027-01-27 --line "Website care, January: 480"', wait: 600, out: ['Draft INV-2046 for Bellbird Primary School', 'Website care, January     $480.00', 'GST 10%                    $48.00', 'Total                     $528.00'] },
+  { name: 'Send it', cmd: 'harrow invoices send INV-2046', wait: 800, out: ['+Sent to accounts@bellbird.example', 'Due 27 January 2027'] }];
+const KEY = 38, LINE = 180, READ = 1500; let at = 0;
+S.forEach((s) => { s.start = at; s.typed = at + 300; s.outAt = s.typed + s.cmd.length * KEY + s.wait; s.end = s.outAt + s.out.length * LINE; at = s.end + READ; });
+const TOTAL = S.at(-1).end;
+let t = TOTAL, on = false, fast = false, stopAt = null, last = 0, touched = false;
+$('screen').innerHTML = S.map((s, i) => `<span class="st"><span class="cmd" data-c="${i}"><span></span><i class="cur" hidden></i><span class="no"></span></span>${s.out.map((o) => `<span class="o${o[0] === '+' ? ' good' : ''}">${esc(o.replace(/^\+/, ''))}</span>`).join('')}</span>`).join('');
+$('pos').max = TOTAL; S.slice(1).forEach((s) => $('track').insertAdjacentHTML('beforeend', `<i style="left:${(s.start / TOTAL * 100).toFixed(2)}%"></i>`));
+$('list').innerHTML = S.map((s, i) => `<li><button class="go" data-go="${i}" aria-label="Play from command ${i + 1}, ${s.name}"><span>${i + 1}</span><b>${s.name}</b><code>${esc(s.cmd)}</code></button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-copy="${i}" aria-label="Copy command ${i + 1}, ${s.name}">${ui.icon('copy')}</button></li>`).join('');
+const now = () => Math.max(0, S.findLastIndex((s) => t >= s.start)), clock = (ms) => `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, '0')}`;
+const seen = [];
+function draw() {
+  S.forEach((s, i) => {
+    const n = Math.max(0, Math.min(s.cmd.length, Math.floor((t - s.typed) / KEY))), k = Math.max(0, Math.min(s.out.length, Math.floor((t - s.outAt) / LINE) + (t >= s.outAt ? 1 : 0))), cur = i === now() && t < s.end, key = `${n}.${k}.${cur}.${t >= s.start}`;
+    if (seen[i] === key) return; seen[i] = key;
+    const st = $('screen').children[i], [a, c, b] = st.firstChild.children; st.firstChild.classList.toggle('no', t < s.start); a.textContent = s.cmd.slice(0, n); b.textContent = s.cmd.slice(n); c.hidden = !cur;
+    [...st.children].slice(1).forEach((o, j) => o.classList.toggle('no', j >= k));
+  });
+  $('pos').value = t; $('pos').setAttribute('aria-valuetext', `Command ${now() + 1} of 4, ${S[now()].name}`); $('time').textContent = `${clock(t)} / ${clock(TOTAL)}`;
+  [...$('list').children].forEach((l, i) => { const is = i === now() && (touched || on); l.classList.toggle('is-now', is); l.firstChild.toggleAttribute('aria-current', is); });
+}
+function button() { const end = t >= TOTAL; $('pp').innerHTML = `${ui.icon(on ? 'pause' : 'play')}${on ? 'Pause' : end && touched ? 'Play again' : 'Play'}`; }
+function play() { if (t >= TOTAL) t = 0; touched = on = true; last = performance.now(); stopAt = $('each').checked ? S[now()].end <= t ? S[Math.min(3, now() + 1)].end : S[now()].end : null; button(); requestAnimationFrame(tick); }
+function pause() { on = false; button(); draw(); }
+function tick(n) {
+  if (!on) return; const was = now(); t += (n - last) * (fast ? 2 : 1); last = n;
+  if (calm) { const s = S[now()]; if (t > s.typed && t < s.outAt) t = s.outAt; if (t < s.end && t >= s.outAt) t = s.end; }
+  if (was !== now()) ui.say(`Command ${now() + 1}, ${S[now()].name}`);
+  if (stopAt && t >= stopAt) { t = stopAt; draw(); return pause(); }
+  if (t >= TOTAL) { t = TOTAL; draw(); pause(); return ui.say('The end'); }
+  draw(); requestAnimationFrame(tick);
+}
+/* One step shows a whole command with its answer at once. */
+function step(d) { touched = true; const i = now(), done = t >= S[i].end; const to = d > 0 ? (done ? i + 1 : i) : i - 1; on = false; t = to < 0 ? 0 : S[Math.min(3, to)].end; draw(); button(); ui.say(to < 0 ? 'Start' : `Command ${Math.min(3, to) + 1}: ${S[Math.min(3, to)].cmd}. ${S[Math.min(3, to)].out.join('. ').replace('+', '')}`); }
+function move(ms) { touched = true; t = Math.max(0, Math.min(TOTAL, t + ms)); stopAt = null; draw(); if (!on) button(); }
+$('pp').onclick = () => on ? pause() : play();
+$('back').onclick = () => step(-1); $('next').onclick = () => step(1);
+$('pos').oninput = (e) => { touched = true; t = +e.target.value; stopAt = null; draw(); if (!on) button(); };
+$('speed').onclick = () => { fast = !fast; $('speed').textContent = fast ? '2×' : '1×'; $('speed').setAttribute('aria-pressed', fast); };
+$('each').onchange = () => { if (on) { stopAt = $('each').checked ? S[now()].end : null; } };
+document.addEventListener('keydown', (e) => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return; const b = e.target.closest('button, .ui-switch'), inside = e.target === document.body || e.target.closest('main'); if (!inside) return;
+  if (e.key === ' ' && !b) { e.preventDefault(); on ? pause() : play(); } else if (e.key === '[') step(-1); else if (e.key === ']') step(1);
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { if (e.target.matches('.ui-switch')) return; e.preventDefault(); move(e.key === 'ArrowLeft' ? -5000 : 5000); }
+});
+/* Marking text stops the film: nobody can copy from something that moves. */
+document.addEventListener('selectionchange', () => { const s = getSelection(); if (on && !s.isCollapsed && $('screen').contains(s.anchorNode)) pause(); });
+async function toClipboard(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch { /* try the old way */ }
+  const back = document.activeElement, x = Object.assign(document.createElement('textarea'), { value: text }); x.style.cssText = 'position:fixed;top:0;left:-99px'; document.body.append(x); x.select(); let ok = false; try { ok = document.execCommand('copy'); } catch { /* no */ } x.remove(); back?.focus({ preventScroll: true }); return ok;
+}
+function copied(b, stay) { clearTimeout(b.timer); b.innerHTML = ui.icon('check'); b.classList.add('is-ok'); if (!stay) b.timer = setTimeout(() => { b.innerHTML = ui.icon('copy'); b.classList.remove('is-ok'); }, 2000); }
+$('list').onclick = async (e) => {
+  const c = e.target.closest('[data-copy]'), g = e.target.closest('[data-go]');
+  if (c) { const s = S[c.dataset.copy]; if (await toClipboard(s.cmd)) { copied(c); ui.toast(`Copied: ${s.cmd.length > 40 ? s.cmd.slice(0, 38) + '...' : s.cmd}`); } else { pause(); t = Math.max(t, s.end); draw(); const r = document.createRange(); r.selectNodeContents($('screen').children[c.dataset.copy].firstChild.firstChild); getSelection().removeAllRanges(); getSelection().addRange(r); ui.toast(`Copying was blocked. It is selected: press ${ui.keyText('mod+c')}`); } }
+  if (g) { t = S[g.dataset.go].start; draw(); on = false; play(); }
+};
+window.hf?.on?.('pause', () => on && pause());
+if (ui.state === 'playing') { t = S[2].start; draw(); if (window.hf?.paused) { t += 2000; touched = true; } else play(); }
+if (ui.state === 'step-by-step') { $('each').checked = true; touched = true; t = S[1].end; }
+if (ui.state === 'copied') { t = S[2].typed + 1800; touched = true; copied(document.querySelector('[data-copy="2"]'), true); }
+draw(); button();
+</script>
+</body>
+</html>

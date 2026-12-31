@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tick every point</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1[tabindex], h2[tabindex] { outline: none; }
+  .stage { max-width: 688px; margin: 0 auto; padding: 32px 24px 48px; } .stage p { margin: 0; }
+  .ways { margin-bottom: 28px; }
+  .top { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; } .top h1 { margin: 0; } .lead { margin-top: 4px !important; }
+  .points { list-style: none; margin: 20px 0 0; padding: 0; border-top: 1px solid var(--line); } .points li { border-bottom: 1px solid var(--line); }
+  .points .ui-choice { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 14px; align-items: start; padding: 16px 0; cursor: pointer; } .points b { display: block; font-weight: var(--fw-strong); font-size: var(--fs-16); line-height: 24px; } .points .ui-check { margin-top: 2px; }
+  .points small { display: block; margin-top: 2px; font-size: var(--fs-14); line-height: 20px; color: var(--text-muted); text-wrap: pretty; } .points .ui-error { margin: -8px 0 14px 34px; }
+  .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 24px; } .acts .left { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .acts .ui-btn[aria-disabled="true"] { --_bg: var(--surface-2); --_line: transparent; --_fg: var(--text-muted); background: var(--surface-2); color: var(--text-muted); border-color: transparent; }
+  .bar { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin: 12px 0 0; } .bar i { height: 4px; border-radius: 2px; background: var(--surface-2); } .bar i.is-done { background: var(--accent); }
+  .one { min-height: 172px; margin-top: 32px; } .one h2 { margin: 0; font-size: 24px; line-height: 32px; text-wrap: balance; } .one p { margin-top: 12px; font-size: 16px; line-height: 26px; color: var(--text-muted); text-wrap: pretty; }
+  .ok { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 10px; } .ok > .ui-icon { color: var(--good); } .ok p { grid-column: 2; } .ok h2 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); }
+  .said { margin: 20px 0 0; border-top: 1px solid var(--line); } .said div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--line); } .said dt, .said dd { margin: 0; } .said dd { color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  @media (max-width: 640px) { .stage { padding: 16px 16px 32px; } .ways { display: flex; margin-bottom: 20px; } .ways button { flex: 1; } .acts .ui-btn { flex: 1 1 100%; } .acts .left { flex-basis: 100%; order: -1; } .one { min-height: 236px; margin-top: 24px; } .acts.is-pair .ui-btn { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="stage">
+  <span class="ui-segment ways" id="ways" role="group" aria-label="How the points are shown"><button aria-pressed="true" data-value="list">All on one page</button><button aria-pressed="false" data-value="pages">One per page</button></span>
+  <div id="view"></div>
+  <p class="ui-small ui-muted" style="margin-top:32px">Example terms, not legal advice.</p>
+</main>
+<!-- handfeel:component:end -->
+<script>
+(() => {
+  const POINTS = [
+    ['The plan renews every month', 'You pay $49.00 in advance until you stop it. It then ends with the paid month.'],
+    ['Each person needs their own login', 'Sharing one login closes the account for everybody.'],
+    ['An unpaid bill can close the account', 'After 60 days and two reminders.'],
+    ['Your data is deleted 90 days after you leave', 'You can download all of it until then. After that nobody can bring it back.'],
+    ['We answer for damage up to one year of fees', 'If you need more cover, talk to us before you start.']];
+  const TIMES = ['2:41:08 pm', '2:41:15 pm', '2:41:22 pm', '2:41:37 pm', '2:41:46 pm'], N = POINTS.length;
+  const view = document.getElementById('view'), ways = document.getElementById('ways'), $ = (id) => document.getElementById(id);
+  let way = 'list', ticked = Array(N).fill(false), page = 0, stage = 'ask';
+  const left = () => ticked.filter((t) => !t).length, many = (n) => n === 1 ? '1 point left' : `${n} points left`;
+  function draw(focus) {
+    ways.hidden = stage !== 'ask'; ways.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === way));
+    if (stage === 'done') {
+      view.innerHTML = `<div class="ok">${ui.icon('check-circle')}<h2 id="t" tabindex="-1">Confirmed, your account is open</h2><p class="ui-muted">We emailed this list to priya@bellbird.example.</p></div><dl class="said">${POINTS.map((p, i) => `<div><dt>${p[0]}</dt><dd>${TIMES[i]}</dd></div>`).join('')}</dl><div class="acts"><button class="ui-btn" id="again">Start again</button></div>`;
+      $('again').onclick = () => { ticked.fill(false); page = 0; stage = 'ask'; draw(true); };
+    } else if (stage === 'stopped') {
+      view.innerHTML = `<h1 class="ui-title" id="t" tabindex="-1" style="margin:0">Nothing is agreed yet</h1><p class="ui-muted lead">Your ${N - left()} of ${N} points are kept until 11 January. Questions? Write to help@pellrowe.example and a person answers within a day.</p><div class="acts"><button class="ui-btn ui-btn--primary" id="on">Go on where I stopped</button></div>`;
+      $('on').onclick = () => { stage = 'ask'; draw(true); };
+    } else if (way === 'list') {
+      view.innerHTML = `<div class="top"><h1 class="ui-title" id="t" tabindex="-1">Before your account opens</h1><span class="ui-small ui-muted ui-num" id="n"></span></div><p class="ui-muted lead">Please tick each point to show that you have seen it.</p>
+        <ul class="points" role="list">${POINTS.map((p, i) => `<li><label class="ui-choice"><input class="ui-check ui-check--lg" type="checkbox" id="p${i}" ${ticked[i] ? 'checked' : ''} aria-describedby="d${i} e${i}"><span><b>${p[0]}</b><small id="d${i}">${p[1]}</small></span></label><p class="ui-error" id="e${i}" hidden>${ui.icon('alert', 'sm')}<span>Tick this point to go on, or stop here.</span></p></li>`).join('')}</ul>
+        <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="go" aria-describedby="left">Confirm and open account</button><button class="ui-btn ui-btn--ghost ui-btn--lg" id="stop">Stop here</button><span class="left" id="left"></span></div>`;
+      const fresh = () => { const n = left(); $('n').textContent = `${N - n} of ${N} ticked`; $('go').setAttribute('aria-disabled', n > 0); $('left').textContent = n ? many(n) : 'All points ticked'; };
+      view.querySelectorAll('.ui-check').forEach((c, i) => c.addEventListener('change', () => { ticked[i] = c.checked; if (c.checked) { $('e' + i).hidden = true; c.removeAttribute('aria-invalid'); } fresh(); if (!left()) ui.say('All points ticked. You can confirm now.'); }));
+      /* The button can always be pressed. As long as something is missing it leads to the first open point */
+      $('go').onclick = () => { if (!left()) { stage = 'done'; draw(true); return; } ticked.forEach((t, i) => { $('e' + i).hidden = t; $('p' + i).toggleAttribute('aria-invalid', false); if (!t) $('p' + i).setAttribute('aria-invalid', 'true'); }); const f = $('p' + ticked.indexOf(false)); f.focus(); f.closest('li').scrollIntoView({ block: 'nearest' }); };
+      $('stop').onclick = halt; fresh();
+    } else {
+      const p = POINTS[page], last = page === N;
+      view.innerHTML = last
+        ? `<div class="top"><h1 class="ui-title" id="t" tabindex="-1">You have seen all ${N} points</h1></div><p class="ui-muted lead">Nothing counts until you confirm.</p><dl class="said">${POINTS.map((q, i) => `<div><dt>${q[0]}</dt><dd><button class="ui-link" data-to="${i}" aria-label="Read again: ${q[0]}">Read again</button></dd></div>`).join('')}</dl><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Confirm and open account</button><button class="ui-btn ui-btn--ghost ui-btn--lg" id="stop">Stop here</button></div>`
+        : `<div class="top"><span class="ui-small ui-muted">Before your account opens</span><span class="ui-small ui-muted ui-num">Point ${page + 1} of ${N}</span></div><div class="bar" aria-hidden="true">${POINTS.map((_, i) => `<i class="${ticked[i] ? 'is-done' : ''}"></i>`).join('')}</div>
+          <div class="one"><h2 id="t" tabindex="-1">${p[0]}</h2><p>${p[1]}</p></div><div class="acts is-pair">${page ? '<button class="ui-btn ui-btn--lg" id="back">Back</button>' : ''}<button class="ui-btn ui-btn--primary ui-btn--lg" id="yes">${ticked[page] ? 'Next' : 'I understand this'}</button><button class="ui-btn ui-btn--ghost ui-btn--lg" id="stop">Stop here</button></div>`;
+      if (last) { $('go').onclick = () => { stage = 'done'; draw(true); }; view.querySelectorAll('[data-to]').forEach((b) => { b.onclick = () => { page = +b.dataset.to; draw(true); }; }); }
+      else { $('yes').onclick = () => { const was = ticked[page]; ticked[page] = true; page = left() ? (was ? page + 1 : ticked.indexOf(false, page) < 0 ? ticked.indexOf(false) : ticked.indexOf(false, page)) : N; draw(true); }; if (page) $('back').onclick = () => { page -= 1; draw(true); }; }
+      $('stop').onclick = halt;
+    }
+    if (focus) { $('t').focus({ preventScroll: true }); scrollTo(0, 0); ui.settle(view.querySelector('.acts'), 400); } /* a double press must not agree to the next point */
+  }
+  const halt = () => { stage = 'stopped'; draw(true); };
+  ways.addEventListener('ui:change', (e) => { way = e.detail.value; page = left() ? ticked.indexOf(false) : N; draw(false); });
+  document.addEventListener('ui:state', ({ detail: { state } }) => {
+    ticked.fill(false); page = 0; way = 'list'; stage = 'ask'; if (state === 'default') ticked[0] = ticked[1] = true;
+    if (state === 'one-per-page') { way = 'pages'; ticked[0] = ticked[1] = true; page = 2; } if (state === 'last-page') { way = 'pages'; ticked.fill(true); page = N; }
+    if (state === 'all-ticked' || state === 'confirmed') ticked.fill(true); if (state === 'confirmed') stage = 'done'; if (state === 'stopped') { ticked[0] = ticked[1] = true; stage = 'stopped'; }
+    if (state === 'forgotten') ticked[0] = ticked[1] = ticked[3] = true;
+    draw(false); if (state === 'forgotten') { $('go').click(); document.activeElement.blur(); }
+  });
+})();
+</script>
+</body>
+</html>

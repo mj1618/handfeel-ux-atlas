@@ -3,7 +3,7 @@
 
 Paste an address, and it becomes a player, a map, a card or a plain link.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Posts, help pages and wikis that show videos, maps, forms or documents kept on another site
@@ -95,3 +95,4 @@ Embeds take the full width. The bar stands at the bottom of the screen, and the 
 - [Video and audio pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages.md): Watch or listen to a recording, find a moment in it again, and go on to the next one.
 - [Block editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/block-editor.md): Every paragraph, list point and picture is a block you can add with /, move or change.
 - Alternative to [Your own code](https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings/your-own-code.md) in Website settings and menus: One code box for each place on the site, and a preview that runs it before it goes live.
+- Alternative to [Line between free and paid text](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/paid-from-here-on.md): Drag a line through the text: everybody reads what is above it, members read the rest.

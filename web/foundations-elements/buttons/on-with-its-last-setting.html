@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split button that stays on</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { margin-inline: auto; padding: 32px 24px; }
+  .cell { min-width: 0; border-top: 1px solid var(--line); padding-top: 10px; }
+  .cell > h2 { margin: 0 0 14px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .tell { margin: 12px 0 0; min-height: 36px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); text-wrap: pretty; }
+  main { max-width: 928px; display: grid; grid-template-columns: 1.35fr 1fr 1fr; grid-template-rows: auto 1fr; gap: 32px 28px; }
+  .is-main { grid-row: span 2; }
+  .split > [data-ui-menu] { width: 32px; } .split > .ui-btn--lg[data-ui-menu] { width: 34px; } .split > .ui-btn--xl[data-ui-menu] { width: 40px; }
+  .split.is-on > .ui-btn { --_bg: color-mix(in oklab, var(--accent) 11%, var(--surface)); --_line: color-mix(in oklab, var(--accent) 35%, var(--surface)); --_fg: var(--accent); }
+  .doc { margin-top: 14px; padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--r-md); font-size: 16px; line-height: 28px; min-height: 118px; }
+  .doc ul { margin: 0; padding: 0; list-style: none; } .doc li { display: flex; gap: 10px; } .doc .m { flex: none; min-width: 16px; color: var(--accent); font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; } .doc .m:empty { display: none; } .doc p { margin: 0; }
+  .ink { position: relative; display: grid; justify-items: center; gap: 1px; } .ink b { font-size: 15px; line-height: 16px; font-weight: var(--fw-strong); color: var(--text); } .ink i { width: 18px; height: 4px; border-radius: 1px; background: var(--ink); }
+  .hl { --ink: var(--hl); background: color-mix(in oklab, var(--hl) 24%, var(--surface)); color: var(--text); }
+  .sw { width: 16px; height: 16px; flex: none; border-radius: 4px; background: color-mix(in oklab, var(--hl) 60%, var(--surface)); border: 1px solid var(--hl); }
+  .line { margin: 12px 0 0; min-height: 28px; font-size: 16px; line-height: 28px; }   .line mark { text-decoration: none; box-shadow: none; border: 0; border-radius: 3px; padding: 2px 3px; margin-inline: -3px; } .line mark:not(.hl) { background: none; color: inherit; }
+  .mine { min-width: 200px; } .mine .m { width: 20px; text-align: center; color: var(--text-muted); }
+  @media (max-width: 860px) { main { grid-template-columns: 1fr 1fr; grid-template-rows: none; } .is-main { grid-column: 1 / -1; grid-row: auto; } }
+  @media (max-width: 640px) { main { padding: 16px 16px 32px; gap: 24px; grid-template-columns: minmax(0, 1fr); } .cell > h2 { margin-bottom: 10px; } .tell { min-height: 18px; } .split > .ui-btn[data-ui-menu] { width: 44px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main>
+<section class="cell is-main" id="list"><h2>On and off with the button, the style with the arrow</h2></section>
+<section class="cell" id="mark"><h2>The colour shows on the button</h2></section>
+<section class="cell" id="remind"><h2>With words: it says how it is set</h2></section>
+<section class="cell" id="late"><h2>Off, but it remembers</h2></section>
+<section class="cell" id="off"><h2>Not possible here</h2></section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+(() => {
+  const LINES = ['Measure the kitchen', 'Send the quote to Okafor and Daughters', 'Order the benchtop'];
+  const NUM = { bullets: () => '•', dashes: () => '–', numbers: (i) => i + 1 + '.', letters: (i) => 'abc'[i] + ')' };
+  const SETS = {
+    list: { name: 'List', on: true, now: 'bullets', size: 'ui-btn--xl ui-btn--icon', more: 'List style', off: 'No list',
+      ways: [['bullets', 'Bullets'], ['dashes', 'Dashes'], ['numbers', 'Numbers'], ['letters', 'Letters']], lead: (k) => `<span class="m" aria-hidden="true">${{ bullets: '•', dashes: '–', numbers: '1.', letters: 'a)' }[k]}</span>`,
+      face: (s) => ui.icon(s.now === 'numbers' || s.now === 'letters' ? 'list-number' : 'list'),
+      body: (s) => `<div class="doc">${s.on ? `<ul role="list">${LINES.map((l, i) => `<li><span class="m">${NUM[s.now](i)}</span><span>${l}</span></li>`).join('')}</ul>` : LINES.map((l) => `<p>${l}</p>`).join('')}</div>`,
+      tell: (s) => s.on ? 'Press the button to take the list away.' : `Press to get your ${s.label().toLowerCase()} back.` },
+    mark: { name: 'Highlight', on: true, now: 'c6', size: 'ui-btn--lg ui-btn--icon', more: 'Highlight colour', off: 'No highlight',
+      ways: [['c6', 'Green'], ['c4', 'Amber'], ['c1', 'Blue'], ['c5', 'Pink']], lead: (k) => `<span class="sw" style="--hl:var(--${k})" aria-hidden="true"></span>`,
+      face: (s) => `<span class="ink" style="--ink:var(--${s.now})" aria-hidden="true"><b>A</b><i></i></span>`,
+      body: (s) => `<p class="line">Pay by <mark class="${s.on ? 'hl' : ''}" style="--hl:var(--${s.now})">Friday 15 January</mark></p>` },
+    remind: { name: 'Remind', on: true, now: '7', size: 'ui-btn--lg', more: 'When to remind', off: 'No reminder', icon: 'bell',
+      ways: [['3', '3 days late'], ['7', '7 days late'], ['14', '14 days late']], word: { 3: 'after 3 days', 7: 'after 7 days', 14: 'after 14 days' },
+      tell: (s) => s.on ? `The customer gets one email when an invoice is ${s.label()}.` : 'No reminders go out.' },
+    late: { name: 'Group', on: false, now: 'customer', size: 'ui-btn--lg', more: 'What to group by', off: 'No groups', icon: 'layers',
+      ways: [['customer', 'By customer'], ['month', 'By month'], ['status', 'By status']], word: { customer: 'by customer', month: 'by month', status: 'by status' },
+      tell: (s) => s.on ? `The list is grouped ${s.word[s.now]}.` : `Last time it was ${s.word[s.now]}. One press brings that back.` },
+    off: { name: 'List', on: false, now: 'bullets', size: 'ui-btn--lg ui-btn--icon', more: 'List style', disabled: true, off: 'No list', ways: [['bullets', 'Bullets']], face: () => ui.icon('list'), tell: () => 'Both parts are off. A heading cannot be a list.' } };
+  const all = {};
+  for (const [id, s] of Object.entries(SETS)) {
+    const cell = document.getElementById(id); s.label = () => s.ways.find((w) => w[0] === s.now)[1];
+    cell.insertAdjacentHTML('beforeend', `<span class="ui-btn-group split" role="group" aria-label="${s.name}"><button class="ui-btn ${s.size}" data-face${s.disabled ? ' disabled' : ''}></button><button class="ui-btn ${s.size.replace(' ui-btn--icon', '')} ui-btn--icon" data-ui-menu="m-${id}" data-ui-align="start" aria-label="${s.more}"${s.disabled ? ' disabled' : ''}>${ui.icon('chevron-down', 'sm')}</button></span><div data-body></div><p class="tell"></p>`);
+    document.body.insertAdjacentHTML('beforeend', `<div class="ui-menu ui-menu--sheet mine" id="m-${id}" popover aria-label="${s.more}"></div>`);
+    const split = cell.querySelector('.split'), face = split.firstElementChild, menu = document.getElementById('m-' + id), body = cell.querySelector('[data-body]'), tell = cell.querySelector('.tell'); let at = -1e3;
+    const item = (k, name, lead, on) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${on}" data-k="${k}">${ui.icon('check')}${lead}<span>${name}</span></button>`;
+    const draw = () => {
+      split.classList.toggle('is-on', s.on); face.setAttribute('aria-pressed', s.on);
+      if (s.face) { face.innerHTML = s.face(s); face.setAttribute('aria-label', `${s.name}, ${s.label().toLowerCase()}`); }
+      else face.innerHTML = `${ui.icon(s.icon)}<span>${s.name}${s.on ? ' ' + s.word[s.now] : ''}</span>`;
+      if (s.body) body.innerHTML = s.body(s); tell.textContent = s.tell ? s.tell(s) : '';
+      /* the tick is only there while it is on. The last item turns it off, for people who came through the arrow */
+      menu.innerHTML = s.ways.map((w) => item(w[0], w[1], s.lead ? s.lead(w[0]) : '', s.on && w[0] === s.now)).join('') + `<div class="ui-menu__sep"></div>${item('', s.off, '', !s.on)}`;
+    };
+    const say = () => ui.say(s.on ? `${s.name} on, ${s.label()}` : `${s.name} off`);
+    face.addEventListener('click', () => { if (performance.now() - at < 350) return; at = performance.now(); s.on = !s.on; draw(); say(); }); /* a double-click is one press */
+    face.addEventListener('keydown', (e) => { if (e.repeat && e.key === 'Enter') e.preventDefault(); if (e.key === 'ArrowDown' && (e.altKey || !e.metaKey)) { e.preventDefault(); split.lastElementChild.click(); } });
+    menu.addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (!b) return; const k = b.dataset.k; ui.hide(menu); if (k) { s.now = k; s.on = true; } else s.on = false; draw(); say(); });
+    draw(); all[id] = { s, draw, menu, arrow: split.lastElementChild };
+  }
+  document.addEventListener('ui:state', ({ detail: { state } }) => {
+    if (hf.preview && state === 'default') setTimeout(() => { if (innerWidth > 640) ui.show(all.list.menu, all.list.arrow, { align: 'start' }); }, 60);
+    if (state === 'open') setTimeout(() => all.list.arrow.click(), 60);
+    if (state === 'all-off') Object.values(all).forEach((x) => { x.s.on = false; x.draw(); });
+    if (state === 'numbers') { all.list.s.now = 'numbers'; all.list.draw(); }
+  });
+})();
+</script>
+</body>
+</html>

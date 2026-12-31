@@ -3,7 +3,7 @@
 
 Who still waits for a call, the longest first. They leave the list when somebody reached them.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-recordings.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-recordings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams with one number: practices, shops, workshops, help desks.
@@ -79,3 +79,4 @@ Call back is as wide as the screen under each entry.
 
 - [Call history](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-recordings/call-history.md): All calls by day, newest first, missed ones in red, with a Call button on each row.
 - [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md): Let a support team answer the right customer next, with the order and history at hand.
+- Alternative to [Voicemail as text](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-recordings/voicemail-as-text.md): Messages from callers as text you can read; press a word to hear it, then call back or tick off.

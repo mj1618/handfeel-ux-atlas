@@ -81,5 +81,5 @@ One question fills the screen. Your answers stand under it.
 
 - [Care costs explained](https://mj1618.github.io/handfeel-ux-atlas/index/types/care-home-and-nursery-websites/care-costs-explained.md): Choose care and room and see the price for a week, what is not in it, and how long savings last.
 - [Care home website with visits first](https://mj1618.github.io/handfeel-ux-atlas/index/types/care-home-and-nursery-websites/care-home-website-with-visits.md): The next visits, with coffee or lunch, stand beside the heading. Care, rooms, costs and people follow.
-- [Urgent, routine or advice](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinic-websites/urgent-routine-or-advice.md) in Clinic websites: Three columns sorted by how soon: a time today, a day this week, or a nurse who calls back.
+- [Urgent, routine or advice](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinic-websites/urgent-routine-or-advice.md) in Clinic, hospital, vet and pharmacy websites: Three columns sorted by how soon: a time today, a day this week, or a nurse who calls back.
 - [Quiz and campaign pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-and-campaign-pages.md): Take part in something short and leave with a result, a prize or something to pass on.

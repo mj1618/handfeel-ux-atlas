@@ -79,5 +79,5 @@ Photo on top, the small ones in two columns, the two buttons fixed at the bottom
 ## Also consider
 
 - [Duplicate finder, best copy marked](https://mj1618.github.io/handfeel-ux-atlas/index/types/duplicate-files/duplicate-finder.md): Groups of identical files. The best copy is ticked to stay, the rest go to the bin together.
-- [Image editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md): Make a photo fit for its place without leaving the app.
+- [Image editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md): Make a photo, or several, fit for its place without leaving the app.
 - [Work queues and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.

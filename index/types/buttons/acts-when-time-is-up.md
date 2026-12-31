@@ -3,7 +3,7 @@
 
 The button fills up and runs when its time is over, unless you stop it or press earlier.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The next part of a course, film or queue, and other small steps that nearly everybody takes
@@ -88,3 +88,4 @@ Both buttons share one row at the bottom of the card. There is no pointer to pau
 - [Toast with undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts/toast-with-undo.md) in Toasts and undo messages: Says what happened and gives you a few seconds to take it back.
 - [Scheduled deletion with grace period](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/wait-then-gone.md) in Confirmations and undo: It is erased on a set date, and anyone can stop it until then.
 - [Watch page with up next list](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages/player-with-up-next-list.md) in Video and audio pages: The player and its facts on the left, a list of what to watch next on the right.
+- Alternative to [Emergency button](https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons/emergency-button.md): Hold it, press twice or lift its cover. A countdown gives you a few seconds to stop it.

@@ -3,7 +3,7 @@
 
 New posts wait behind a button, and the end tells you that you are up to date.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists.md
 Rebuild it with the product's own components. 
 
 - Best for: Team news, announcements and class or customer updates that are read, not worked off

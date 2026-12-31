@@ -269,7 +269,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Open with `open-with` | component | 29 | built | `in-between-pages` | 1 of 5 | Chooses which app or tool opens this file or link |
 | Who viewed my record `record-access-log` | page | 29 | reviewed | `privacy-choices` | 1 of 1 | Everyone who opened a personal record |
 | Percentage rollout `rollout-slider` | component | 29 | built | `experiments-rollouts` | 0 of 2 | Give a change to a share of the people, more each day |
-| Admin bar on the public site `admin-bar` | component | 28 | mapped |  | 0 of 2 | Thin bar with edit links, only for owners |
+| Admin bar on the public site `admin-bar` | component | 28 | built | `page-builders` | 1 of 2 | Thin bar with edit links, only for owners |
 | Caption style settings `caption-settings` | component | 28 | built | `media-players` | 1 of 4 | Size, colour and backing of subtitles |
 | Channel permission overrides `channel-permission-overrides` | screen | 28 | mapped |  | 0 of 2 | Give a role or person more or fewer rights in one room only: allow, inherit or deny |
 | Data location choice `data-residency` | component | 28 | mapped |  | 0 of 3 | Say or see in which country data is kept |

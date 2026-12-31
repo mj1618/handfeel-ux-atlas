@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open in another tab</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { width: 100%; max-width: 760px; margin: 0 auto; padding: var(--sp-6); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); }
+  .win { min-width: 0; border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: clip; background: var(--surface); }
+  .tabs { display: flex; gap: 4px; padding: 8px 8px 0; background: var(--surface-2); } .tabs button { display: flex; align-items: center; gap: 8px; flex: 0 1 250px; min-width: 0; min-height: 36px; padding: 0 12px; border: 0; border-radius: var(--r-md) var(--r-md) 0 0; background: none; color: var(--text-muted); font: inherit; font-size: var(--fs-13); cursor: pointer; } .tabs button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .tabs button[aria-selected="true"] { background: var(--surface); color: var(--text); font-weight: var(--fw-medium); } .tabs button:hover:not([aria-selected="true"]) { background: var(--wash-2); } .tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .tabs .ui-icon { flex: none; }
+  .win__head { padding: var(--sp-4) var(--sp-5) var(--sp-3); } .win__head h1 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); }
+  .body { position: relative; } .strip { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px var(--sp-5); border-block: 1px solid var(--line); background: var(--surface-2); } .strip p { flex: 1 1 260px; margin: 0; } .strip .ui-icon { flex: none; } .strip[hidden] { display: none; } .strip:focus { outline: 0; }
+  .fields { padding: var(--sp-5); } .fields [readonly], .fields .ui-control:has([readonly]) { background: var(--bg); border-color: var(--line); } .fields .is-news { background: var(--wash-accent) !important; }
+  .end { display: flex; align-items: center; gap: var(--sp-2); min-height: 64px; padding: var(--sp-3) var(--sp-5); border-top: 1px solid var(--line); } .end p { flex: 1; margin: 0; } .end[hidden] { display: none; }
+  .over { position: absolute; inset: 0; display: grid; place-items: center; padding: var(--sp-4); background: color-mix(in oklab, var(--surface) 82%, transparent); } .over[hidden] { display: none; }
+  .ask { width: 100%; max-width: 440px; padding: var(--sp-5); border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); display: grid; gap: var(--sp-3); } .ask :is(h2, p) { margin: 0; text-wrap: pretty; } .ask h2 { font-size: var(--fs-20); line-height: var(--lh-20); } .ask h2:focus { outline: 0; } .ask__do { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .try { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 640px) { .demo { padding: var(--sp-3); } .win__head, .strip, .fields, .end { padding-inline: var(--sp-4); } .tabs button { min-height: 44px; flex: 1 1 0; } .over { place-items: end stretch; padding: var(--sp-3); } .ask { padding: var(--sp-4); max-width: none; } .ask__do .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <div class="win">
+    <div class="tabs" role="tablist" aria-label="Browser tabs" id="tabs"></div>
+    <div id="page" role="tabpanel" aria-label="Page in this tab"><div class="win__head"><h1>Order shelving for the back wall</h1></div>
+      <div class="body"><div class="strip" id="strip" tabindex="-1" hidden></div>
+        <form id="form" novalidate aria-label="Task"><div class="ui-fields fields">
+          <div class="ui-field is-half"><label class="ui-label" for="f-owner">Owner</label><input class="ui-input" id="f-owner" autocomplete="off"></div>
+          <div class="ui-field is-half"><label class="ui-label" for="f-supplier">Supplier</label><input class="ui-input" id="f-supplier" autocomplete="off"></div>
+          <div class="ui-field is-half is-keep"><label class="ui-label" for="f-due">Due</label><input class="ui-input" id="f-due" autocomplete="off"></div>
+          <div class="ui-field is-half is-keep"><label class="ui-label" for="f-quote">Quote</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="f-quote" inputmode="decimal" autocomplete="off"></div></div>
+          <div class="ui-field"><label class="ui-label" for="f-notes">Notes</label><textarea class="ui-textarea" id="f-notes" rows="3"></textarea></div>
+        </div><div class="end" id="end"><p class="ui-small ui-muted" id="say" role="status"></p><button class="ui-btn ui-btn--primary" id="save">Save</button></div></form>
+        <div class="over" id="over" hidden><section class="ask" id="ask" role="alertdialog" aria-modal="true" aria-labelledby="ask-t" aria-describedby="ask-p"></section></div></div></div>
+  </div>
+  <div class="try" id="try"><span>Try it.</span><button class="ui-btn ui-btn--sm" type="button" id="ev"></button></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, st = ui.state, KEYS = ['owner', 'supplier', 'due', 'quote', 'notes'];
+/* You are Sam. One task, open twice. Only one place at a time may write; what is typed there and not saved travels with it. */
+let live = { owner: 'Priya Raghunathan', supplier: 'Harbour Shelving', due: 'Wed 6 Jan 2027', quote: '3,950.00', notes: 'Six bays, white. Delivery to the back door. Ask for the longer rails.' };
+let dirty = true, writer = 0, view = 1, open = [true, true], reading = [false, false], moved = [false, false], news = [], phone = st === 'on-your-phone';
+if (phone) { open = [false, true]; writer = -1; }
+const other = () => phone ? 'on your phone' : 'in another tab';
+function draw() {
+  const el = document.activeElement, mine = writer === view, had = $('over').contains(el);
+  $('tabs').innerHTML = [0, 1].filter((i) => open[i]).map((i) => `<button type="button" role="tab" aria-selected="${i === view}" data-tab="${i}" id="tab${i}" aria-controls="page">${ui.icon(i === writer ? 'edit' : reading[i] ? 'eye' : 'pause', 'sm')}<span>${i === writer ? 'Order shelving' : reading[i] ? 'Order shelving, reading' : 'Order shelving, waiting'}</span></button>`).join('');
+  $('page').setAttribute('aria-labelledby', `tab${view}`);
+  KEYS.forEach((k) => { const f = $(`f-${k}`); if (f.value !== live[k]) f.value = live[k]; f.readOnly = !mine; (f.closest('.ui-control') ?? f).classList.toggle('is-news', news.includes(k)); }); news = [];
+  $('end').hidden = !mine; $('say').textContent = dirty ? 'Not saved yet' : 'Saved'; $('save').disabled = !dirty;
+  const asks = !mine && !reading[view]; $('over').hidden = !asks; $('form').inert = asks;
+  $('strip').hidden = mine || asks; if (!mine && !asks) $('strip').innerHTML = `${ui.icon('eye')}<p><b class="ui-strong">You are only reading here.</b> What you type ${phone ? 'on your phone' : 'in the other tab'} shows up at once.</p><button class="ui-btn" type="button" data-do="here">Use it here</button>`;
+  if (asks) $('ask').innerHTML = moved[view] ? `<h2 id="ask-t" tabindex="-1">You went on ${phone ? 'on your phone' : 'in the other tab'}</h2><p id="ask-p">This one waits, so that you do not write over yourself. Nothing is lost.</p>${buttons()}`
+    : `<h2 id="ask-t" tabindex="-1">You have this open ${other()}</h2><p id="ask-p">${dirty ? 'Your quote and note there are not saved yet. They come along if you go on here.' : 'Everything there is saved.'}</p>${buttons()}`;
+  if (had && !asks) (mine ? $('f-notes') : $('strip')).focus();
+  const ev = phone ? null : view === 1 && writer === 0 && open[0] ? reading[1] ? 'Type in the other tab' : 'Close the other tab' : null; $('try').hidden = !ev; $('try').style.display = ev ? '' : 'none'; $('ev').textContent = ev ?? '';
+}
+const buttons = () => `<div class="ask__do"><button class="ui-btn ui-btn--primary" type="button" data-do="here">Use it here</button>${phone ? '' : '<button class="ui-btn" type="button" data-do="there">Go to the other tab</button>'}<button class="ui-btn ui-btn--ghost" type="button" data-do="read">Only read here</button></div>`;
+function here() { if (writer >= 0 && writer !== view) { moved[writer] = true; reading[writer] = false; } writer = view; moved[view] = reading[view] = false; if (phone) phone = false; draw(); $('f-notes').focus(); ui.toast(dirty ? 'You go on here. What was not saved came along.' : 'You go on here'); }
+function go(i, focus = true) { view = i; draw(); if (!$('over').hidden) $('ask-t').focus(); else if (focus) $(`tab${i}`)?.focus(); }
+document.querySelector('.body').addEventListener('click', (e) => { const d = e.target.closest('[data-do]')?.dataset.do; if (d === 'here') here(); if (d === 'there') { go(writer, false); $('f-notes').focus(); ui.say('You are in the other tab'); } if (d === 'read') { reading[view] = true; draw(); $('strip').focus(); ui.say('You are only reading here'); } });
+$('over').addEventListener('keydown', (e) => { if (e.key === 'Escape') { reading[view] = true; draw(); $('strip').focus(); } });
+$('tabs').onclick = (e) => { const b = e.target.closest('button'); if (b) go(+b.dataset.tab); };
+$('tabs').onkeydown = (e) => { if (/Arrow(Left|Right)/.test(e.key) && open[0] && open[1]) { e.preventDefault(); view = 1 - view; draw(); $(`tab${view}`).focus(); } };
+$('form').oninput = (e) => { live[e.target.id.slice(2)] = e.target.value; dirty = true; $('say').textContent = 'Not saved yet'; $('save').disabled = false; };
+$('form').onsubmit = (e) => { e.preventDefault(); dirty = false; draw(); ui.say('Saved'); };
+$('ev').onclick = () => {
+  if (reading[1]) { live.notes = live.notes.includes('Call') ? live.notes.replace(' Call before 4 pm.', '') : `${live.notes} Call before 4 pm.`; dirty = true; news = ['notes']; draw(); ui.say('Notes changed in the other tab'); return; }
+  open[0] = false; writer = 1; draw(); $('f-notes').focus(); ui.toast(dirty ? 'The other tab is closed. What was not saved is here.' : 'The other tab is closed. You go on here.');
+};
+if (st === 'only-reading') reading[1] = true; if (st === 'used-here') { writer = 1; moved[0] = true; } if (st === 'the-tab-you-left') { writer = 1; view = 0; moved[0] = true; } if (st === 'all-saved') dirty = false;
+draw();
+</script>
+</body>
+</html>

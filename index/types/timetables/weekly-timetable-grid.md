@@ -3,7 +3,7 @@
 
 Monday to Saturday side by side, morning to evening. Press a class for its details.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Gyms, studios, pools, community centres and schools with 10 to 50 classes a week
@@ -78,5 +78,5 @@ Under 860 px: six day buttons on top, today chosen, and the classes of that day 
 - [Week timetable](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-catalogues/week-timetable.md) in Course catalogues: Monday to Saturday side by side, morning to evening. Press a class for teacher and price.
 - [Class timetable with Book buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/class-timetable.md) in Classes, guest lists and helpers: A week of days on top, the classes of one day below, each with places left and one button.
 - Alternative to [Today and tomorrow](https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables/today-and-tomorrow.md): The next class is the headline. Below it what is left today, and tomorrow beside it.
-- Alternative to [This week at school](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-and-club-websites/this-week-at-school.md) in School and club websites: The heading says what your class needs tomorrow. Below it are five days: bring, events, lunch.
+- Alternative to [This week at school](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-and-club-websites/this-week-at-school.md) in School, club and community websites: The heading says what your class needs tomorrow. Below it are five days: bring, events, lunch.
 - Alternative to [Yoga studio website with timetable](https://mj1618.github.io/handfeel-ux-atlas/index/types/class-and-studio-websites/yoga-studio-website.md) in Yoga studio, music and language school websites: Today’s classes with a Book button right under the hero, then passes, teachers and a word for new people.

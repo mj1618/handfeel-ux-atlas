@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>Controls on the lock screen and keys</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 24px; } main { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; } h2 { margin: 0 0 8px; font-size: var(--fs-13); line-height: 20px; font-weight: 500; color: var(--text-muted); } p { margin: 0; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; } .top .ui-segment { max-width: 100%; }
+  .places { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 28px 36px; align-items: start; } .left { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; min-width: 0; }
+  /* one card, three places */
+  .np { min-width: 0; } .np-top { display: flex; align-items: center; gap: 12px; min-width: 0; } .np-cover { flex: none; width: 56px; height: 56px; border-radius: 8px; overflow: hidden; } .np-cover svg { display: block; width: 100%; height: 100%; } .np-name { min-width: 0; } .np-name b, .np-name span { display: block; overflow-wrap: anywhere; } .np-name b { font-size: 14px; line-height: 20px; font-weight: 600; } .np-name span { font-size: 13px; line-height: 18px; }
+  .np-line { margin-top: 10px; } .np-seek { --at: 0%; appearance: none; -webkit-appearance: none; display: block; width: 100%; height: 24px; margin: 0; background: transparent; cursor: pointer; border-radius: 4px; }
+  .np-seek::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, currentColor var(--at), color-mix(in oklab, currentColor 32%, transparent) var(--at)); } .np-seek::-moz-range-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, currentColor var(--at), color-mix(in oklab, currentColor 32%, transparent) var(--at)); }
+  .np-seek::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; margin-top: -4px; border-radius: 50%; background: currentColor; } .np-seek::-moz-range-thumb { width: 12px; height: 12px; border: 0; border-radius: 50%; background: currentColor; } .np-seek:focus-visible { outline: 2px solid currentColor; outline-offset: 0; }
+  .np-t { display: flex; justify-content: space-between; font-size: 12px; line-height: 16px; font-variant-numeric: tabular-nums; } .np-keys { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 6px; }
+  .np-b { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; } .np-b svg { width: 24px; height: 24px; } .np-b svg text { font: 700 7px var(--font-ui); fill: currentColor; stroke: none; } .np-b[data-act="play"] svg { width: 30px; height: 30px; }
+  @media (hover: hover) { .np-b:hover { background: color-mix(in oklab, currentColor 14%, transparent); } } .np-b:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+  /* the phone */
+  .phone { --n1: oklch(0.36 0.07 265); --n2: oklch(0.24 0.05 285); --day: oklch(0.985 0.004 265); position: relative; display: flex; flex-direction: column; height: 540px; padding: 14px; border: 8px solid oklch(0.2 0.01 265); border-radius: 40px; background: linear-gradient(165deg, var(--n1), var(--n2)); color: var(--day); box-sizing: border-box; } .phone .day { margin-top: 26px; text-align: center; font-size: 15px; line-height: 20px; } .phone .hour { text-align: center; font-size: 72px; line-height: 76px; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .phone .grow { flex: 1; }
+  .phone .np, .callbox { padding: 14px; border-radius: 22px; background: oklch(0.33 0.035 275); } .callbox { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; } .callbox p { flex: 1; min-width: 0; font-size: 14px; line-height: 19px; } .callbox small { display: block; font-size: 13px; } .hang { min-height: 44px; padding: 0 14px; border: 0; border-radius: 99px; background: oklch(0.52 0.19 27); color: var(--day); font: 600 14px/20px var(--font-ui); cursor: pointer; } .hang:focus-visible { outline: 2px solid var(--day); outline-offset: 2px; }
+  .phone .foot { margin-top: 14px; text-align: center; font-size: 13px; line-height: 18px; }
+  /* the computer */
+  .win { border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; background: var(--surface); } .tabs { display: flex; gap: 2px; align-items: end; padding: 8px 8px 0; background: var(--surface-2); } .wtab { display: flex; align-items: center; gap: 6px; min-width: 0; min-height: 36px; padding: 6px 12px; border: 0; border-radius: 8px 8px 0 0; background: transparent; color: var(--text); font: 400 13px/20px var(--font-ui); cursor: pointer; } .wtab span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .wtab[aria-selected="true"] { background: var(--surface); font-weight: 600; } .wtab:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .wtab svg { flex: none; }
+  .addr { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-bottom: 1px solid var(--line); } .addr > span { flex: 1; min-width: 0; padding: 5px 12px; border-radius: 99px; background: var(--surface-2); font-size: 13px; line-height: 18px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .view { position: relative; min-height: 262px; } .inv { padding: 16px 20px; } .inv h3, .ep h3 { margin: 0 0 8px; font-size: 16px; line-height: 24px; } .inv ul { list-style: none; margin: 0; padding: 0; } .inv li { display: flex; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 14px; line-height: 20px; } .inv li span:nth-child(2) { flex: 1; min-width: 0; }
+  .panel { position: absolute; z-index: 2; top: 8px; right: 10px; width: min(340px, calc(100% - 20px)); padding: 14px 16px 10px; border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); box-sizing: border-box; } .panel .site { margin-bottom: 8px; font-size: 12px; line-height: 16px; color: var(--text-muted); } .ep { display: grid; justify-items: start; gap: 10px; padding: 24px 20px; }
+  /* the keys */
+  .keys { display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px 28px; } .kbd { display: flex; gap: 6px; } .kk { position: relative; display: grid; place-items: center; width: 64px; height: 56px; padding: 0 0 8px; border: 1px solid var(--line-press); border-bottom-width: 4px; border-radius: 9px; background: var(--surface); color: var(--text); cursor: pointer; } .kk small { position: absolute; left: 7px; bottom: 3px; font-size: 12px; line-height: 14px; color: var(--text-muted); } .kk:active, .kk.is-down { border-bottom-width: 1px; translate: 0 3px; background: var(--wash-2); } .kk:focus-visible, .ears:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .kk .ui-icon { width: 22px; height: 22px; }
+  .ears { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 6px 16px 6px 12px; border: 1px solid var(--line-press); border-radius: 30px; background: var(--surface); color: var(--text); font: 400 13px/18px var(--font-ui); text-align: left; cursor: pointer; } .ears b { display: block; font-weight: 600; font-size: 14px; line-height: 20px; } .ears:active { background: var(--wash-2); } .ears svg { flex: none; width: 34px; height: 34px; }
+  .last { min-height: 20px; margin-top: 8px; font-size: 13px; line-height: 20px; color: var(--text-muted); }
+  @media (max-width: 860px) { .places { grid-template-columns: minmax(0, 1fr); } .phonebox { order: -1; justify-self: center; width: 100%; max-width: 340px; } }
+  @media (max-width: 639px) { body { padding: 16px; } .phone { height: 480px; } .top .ui-segment { display: flex; width: 100%; } .top .ui-segment button { flex: 1; } .kk { width: 72px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><span class="ui-segment" role="group" aria-label="What is playing" id="kind"><button aria-pressed="true" data-value="talk">Episode</button><button aria-pressed="false" data-value="album">Album</button><button aria-pressed="false" data-value="bare">No data</button></span><p class="ui-small ui-muted" id="why"></p></div>
+  <div class="places">
+    <div class="left">
+      <section aria-labelledby="h1"><h2 id="h1">In the browser, from any tab</h2>
+        <div class="win"><div class="tabs" role="tablist" aria-label="Browser tabs"><button class="wtab" role="tab" id="t-inv" aria-selected="true" aria-controls="v-inv"><i data-ui-icon="receipt sm"></i><span>Invoices</span></button><button class="wtab" role="tab" id="t-ep" aria-selected="false" aria-controls="v-ep" tabindex="-1"><span id="t-ep-n"></span><i id="t-ep-i"></i></button></div>
+          <div class="addr"><span id="addr"></span><button class="ui-btn ui-btn--ghost ui-btn--icon" id="hub" aria-expanded="true" aria-controls="panel" aria-label="What is playing"><i data-ui-icon="list"></i></button></div>
+          <div class="view"><div class="inv" id="v-inv" role="tabpanel" aria-labelledby="t-inv"><h3>Invoices</h3><ul><li><span class="ui-num">INV-2046</span><span>Bellbird Primary School</span><span class="ui-num">$3,175.00</span></li><li><span class="ui-num">INV-2045</span><span>Okafor and Daughters Joinery</span><span class="ui-num">$412.50</span></li><li><span class="ui-num">INV-2044</span><span>Ailsa McKinnon</span><span class="ui-num">$88.00</span></li><li><span class="ui-num">INV-2043</span><span>Harbour Dental</span><span class="ui-num">$1,240.00</span></li></ul></div>
+            <div class="ep" id="v-ep" role="tabpanel" aria-labelledby="t-ep" hidden><h3 id="ep-n"></h3><p class="ui-muted" id="ep-b"></p><button class="ui-btn ui-btn--primary" id="ep-play" data-act="play"></button><p class="ui-small ui-muted">The same player: the page and the controls outside always agree.</p></div>
+            <div class="panel" id="panel" role="region" aria-label="What is playing"><p class="site" id="site"></p><div class="np" data-np="panel"></div></div></div></div></section>
+      <section aria-labelledby="h2"><h2 id="h2">On the keyboard and the headphones</h2>
+        <div class="keys"><div class="kbd" id="kbd"></div><button class="ears" id="ears"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 21v-4a12 12 0 0 1 24 0v4"/><rect x="3" y="19" width="6" height="10" rx="3"/><rect x="25" y="19" width="6" height="10" rx="3"/></svg><span><b>Button on the headphones</b><span id="ears-t"></span></span></button></div>
+        <p class="last" id="last" role="status"></p></section>
+    </div>
+    <section class="phonebox" aria-labelledby="h3"><h2 id="h3">On the lock screen of a phone</h2>
+      <div class="phone"><p class="day" id="day"></p><p class="hour">2:41</p><div class="grow"></div><div class="callbox" id="call" hidden><p>Ailsa McKinnon<small>Phone call, 0:42</small></p><button class="hang" id="hang">End call</button></div><div class="np" data-np="phone"></div><p class="foot">Locked</p></div></section>
+  </div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), own = (d) => `<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const IC = { play: own('<path d="M6 3.500v13l10.500-6.500z" fill="currentColor"/>'), pause: own('<path d="M6.500 4v12M13.500 4v12" stroke-width="3.200"/>'), back: own('<path d="M5.200 6.200A6.500 6.500 0 1 1 3.500 10.500M5.300 2.600v3.800h3.800"/><text x="10" y="13" text-anchor="middle">15</text>'), fwd: own('<path d="M14.800 6.200A6.500 6.500 0 1 0 16.500 10.500M14.700 2.600v3.800h-3.800"/><text x="10" y="13" text-anchor="middle">30</text>'), prev: own('<path d="M16 4v12l-9-6z" fill="currentColor"/><path d="M4.500 4v12" stroke-width="2.200"/>'), next: own('<path d="M4 4v12l9-6z" fill="currentColor"/><path d="M15.500 4v12" stroke-width="2.200"/>'), sound: own('<path d="M3 7.500v5h3l4 3.500V4L6 7.500zM13 7.500a3.500 3.500 0 0 1 0 5M15.300 5a7 7 0 0 1 0 10"/>') };
+const wave = '<svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" fill="oklch(0.42 0.09 255)"/><g fill="oklch(0.86 0.09 80)"><rect x="20" y="52" width="10" height="16" rx="5"/><rect x="37" y="38" width="10" height="44" rx="5"/><rect x="54" y="24" width="10" height="72" rx="5"/><rect x="71" y="42" width="10" height="36" rx="5"/><rect x="88" y="50" width="10" height="20" rx="5"/></g></svg>';
+const sea = '<svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" fill="oklch(0.83 0.08 70)"/><circle cx="78" cy="46" r="20" fill="oklch(0.66 0.15 40)"/><path d="M0 74q15-10 30 0t30 0 30 0 30 0v46H0z" fill="oklch(0.48 0.08 220)"/><path d="M0 92q15-10 30 0t30 0 30 0 30 0v28H0z" fill="oklch(0.37 0.07 230)"/></svg>';
+const none = '<svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" fill="oklch(0.62 0.01 265)"/><g fill="none" stroke="oklch(0.98 0 0)" stroke-width="5"><circle cx="60" cy="60" r="28"/><path d="M32 60h56M60 32c-18 18-18 38 0 56M60 32c18 18 18 38 0 56"/></g></svg>';
+/* what the page tells the system: name, who, cover, length, and which buttons it can answer */
+const KIND = {
+  talk: { list: [['What accountants look at first', 1458, 503]], by: 'The Small Business Hour, episode 41', cover: wave, tab: 'The Small Business Hour', site: 'smallbusinesshour.example', side: ['back', 'fwd'], ears: 'Once: play or pause. Twice: 30 seconds on', why: 'For talk, the buttons at the sides skip seconds.' },
+  album: { list: [['Low tide', 214, 96], ['The long way round the bay', 252, 0], ['Lanterns', 187, 0]], by: 'Lena Marsh Trio, Harbour Lights', cover: sea, tab: 'Harbour Lights, Lena Marsh Trio', site: 'harbourlights.example', side: ['prev', 'next'], ears: 'Once: play or pause. Twice: next song', why: 'For music, the buttons at the sides change the song.' },
+  bare: { list: [['Episode 41 | The Small Business Hour | Podcasts for owners', 0, 0]], by: 'smallbusinesshour.example', cover: none, tab: 'Episode 41 | The Small Business Hour', site: 'smallbusinesshour.example', side: [], ears: 'Once: play or pause', why: 'Without your data the system shows the tab title, and only Play.' }
+};
+const WORD = { back: 'Back 15 seconds', fwd: 'Forward 30 seconds', prev: 'Previous song', next: 'Next song' };
+const clock = (t) => { t = Math.max(0, Math.floor(t + .001)); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; }, spoken = (t) => `${Math.floor(t / 60)} minutes ${Math.floor(t % 60)} seconds`;
+let kind = 'talk', n = 0, t = 503, on = true, held = false, last = 0, drawn = '';
+const K = () => KIND[kind], song = () => K().list[n], nps = [...document.querySelectorAll('[data-np]')];
+$('day').textContent = ui.date.today().toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long', timeZone: ui.date.today().getUTCHours() === 0 ? 'UTC' : undefined });
+$('kbd').innerHTML = [['prev', 'F7', 'Key: back'], ['play', 'F8', 'Key: play or pause'], ['next', 'F9', 'Key: forward']].map(([a, k, name]) => `<button class="kk" data-key="${a}" aria-label="${name}">${a === 'play' ? own('<path d="M3 4.500v11l7.500-5.500z" fill="currentColor"/><path d="M13.500 5v10M17 5v10" stroke-width="2.200"/>') : IC[a]}<small aria-hidden="true">${k}</small></button>`).join('');
+/* the frame of a card is drawn once for each thing that plays; after that only the time and the play button change */
+function frame() {
+  const k = K(), [name, dur] = song(), [a, b] = k.side; drawn = kind + n;
+  for (const el of nps) { const keep = el.contains(document.activeElement) ? document.activeElement.dataset.act : ''; el.innerHTML = `<div class="np-top"><span class="np-cover">${k.cover}</span><div class="np-name"><b>${name}</b><span>${k.by}</span></div></div>${dur ? `<div class="np-line"><input class="np-seek" type="range" min="0" max="${dur}" step="1" aria-label="Position in ${name}"><div class="np-t"><span data-t="at"></span><span data-t="left"></span></div></div>` : ''}<div class="np-keys">${a ? `<button class="np-b" data-act="${a}" aria-label="${WORD[a]}">${IC[a]}</button>` : ''}<button class="np-b" data-act="play"></button>${b ? `<button class="np-b" data-act="${b}" aria-label="${WORD[b]}">${IC[b]}</button>` : ''}</div>`; if (keep) (el.querySelector(`[data-act="${keep}"]`) || el.querySelector('[data-act="play"]')).focus(); }
+  $('ep-n').textContent = name; $('ep-b').textContent = k.by; $('t-ep-n').textContent = k.tab; $('site').textContent = k.site; $('ears-t').textContent = k.ears; $('why').textContent = k.why;
+}
+function paint() {
+  if (drawn !== kind + n) frame(); const dur = song()[1];
+  for (const s of document.querySelectorAll('.np-seek')) { s.value = t; s.style.setProperty('--at', t / dur * 100 + '%'); s.setAttribute('aria-valuetext', `${spoken(t)} of ${spoken(dur)}`); } for (const x of document.querySelectorAll('[data-t]')) { const w = x.dataset.t === 'at' ? clock(t) : `-${clock(dur - t)}`; if (x.textContent !== w) x.textContent = w; }
+  const face = on ? 'Pause' : 'Play'; for (const b of document.querySelectorAll('.np-b[data-act="play"]')) if (b.dataset.face !== face) { b.dataset.face = face; b.innerHTML = on ? IC.pause : IC.play; b.setAttribute('aria-label', face); }
+  if ($('ep-play').textContent !== face) $('ep-play').textContent = face; if ($('t-ep-i').dataset.on !== String(on)) { $('t-ep-i').dataset.on = on; $('t-ep-i').innerHTML = on ? IC.sound : ''; $('t-ep').setAttribute('aria-label', `${K().tab}${on ? ', playing' : ''}`); }
+}
+function tick(now) { if (!on) return; if (!(window.hf && hf.paused)) t += Math.min(1, (now - last) / 1000); last = now; const dur = song()[1]; if (dur && t >= dur) { if (n < K().list.length - 1) { n++; t = 0; } else { on = false; t = 0; } } paint(); if (on) requestAnimationFrame(tick); }
+const start = () => { if (!on) { on = true; last = performance.now(); requestAnimationFrame(tick); } }, WHO = { phone: 'Lock screen', panel: 'Browser', page: 'Page', key: 'Keyboard', ears: 'Headphones' };
+/* every place ends here, so the page and all controls agree */
+function act(a, from) {
+  let did = ''; const dur = song()[1], [l, r] = K().side; if (held) { held = false; $('call').hidden = true; } if (from === 'key' || from === 'ears') a = a === 'prev' ? l : a === 'next' ? r : a;
+  if (!a) did = 'nothing, the page did not offer it';
+  else if (a === 'play') { if (on) on = false; else start(); did = on ? 'playing' : `paused${dur ? ' at ' + clock(t) : ''}`; }
+  else if (a === 'back' || a === 'fwd') { t = Math.min(dur - 1, Math.max(0, t + (a === 'back' ? -15 : 30))); did = `${a === 'back' ? 'back 15' : 'forward 30'} seconds, now ${clock(t)}`; }
+  else { if (a === 'prev' && t > 3) t = 0; else { n = (n + (a === 'prev' ? K().list.length - 1 : 1)) % K().list.length; t = 0; } did = song()[0]; }
+  paint(); $('last').textContent = `${WHO[from]}: ${did}`;
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-act]'); if (b) act(b.dataset.act, b.id === 'ep-play' ? 'page' : b.closest('[data-np]').dataset.np); const k = e.target.closest('[data-key]'); if (k) act(k.dataset.key, 'key');
+});
+document.addEventListener('input', (e) => { if (e.target.matches('.np-seek')) { t = Math.min(song()[1] - .1, +e.target.value); paint(); } });
+/* headphones: count the presses, answer when no more come */
+let presses = 0, later; $('ears').addEventListener('click', () => { presses++; clearTimeout(later); later = setTimeout(() => { act(['', 'play', 'next', 'prev'][Math.min(3, presses)], 'ears'); presses = 0; }, 420); });
+/* real media keys, where the browser passes them on */
+document.addEventListener('keydown', (e) => { const a = { MediaPlayPause: 'play', MediaTrackNext: 'next', MediaTrackPrevious: 'prev', F7: 'prev', F8: 'play', F9: 'next' }[e.key]; if (!a || e.metaKey || e.ctrlKey) return; e.preventDefault(); const k = document.querySelector(`[data-key="${a}"]`); k.classList.add('is-down'); setTimeout(() => k.classList.remove('is-down'), 140); act(a, 'key'); });
+const panel = (o) => { $('panel').hidden = !o; $('hub').setAttribute('aria-expanded', o); }; $('hub').addEventListener('click', () => panel($('panel').hidden));
+$('panel').addEventListener('keydown', (e) => { if (e.key === 'Escape') { panel(false); $('hub').focus(); } });
+const tab = (ep) => { for (const [b, v, y] of [['t-ep', 'v-ep', ep], ['t-inv', 'v-inv', !ep]]) { $(b).setAttribute('aria-selected', y); $(b).tabIndex = y ? 0 : -1; $(v).hidden = !y; } $('addr').textContent = ep ? K().site : 'accounts.harrowstreet.example/invoices'; panel(!ep); };
+$('t-inv').addEventListener('click', () => tab(false)); $('t-ep').addEventListener('click', () => tab(true)); for (const [a, b] of [['t-inv', 't-ep'], ['t-ep', 't-inv']]) $(a).addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { $(b).focus(); $(b).click(); } });
+const play = (k) => { kind = k; n = 0; t = song()[2]; for (const b of document.querySelectorAll('#kind button')) b.setAttribute('aria-pressed', b.dataset.value === k); if (!$('v-ep').hidden) $('addr').textContent = K().site; $('last').textContent = 'Press any button here. All of them move the same player.'; paint(); };
+$('kind').addEventListener('ui:change', (e) => play(e.detail.value));
+$('hang').addEventListener('click', () => { held = false; $('call').hidden = true; start(); paint(); $('last').textContent = `Call ended: playing again from ${clock(t)}`; document.querySelector('.phone [data-act="play"]').focus(); });
+function show(s) { on = false; held = s === 'phone-call'; $('call').hidden = !held; tab(s === 'back-on-the-page'); play({ album: 'album', 'page-says-nothing': 'bare' }[s] || 'talk'); if (!['paused', 'phone-call'].includes(s)) { on = false; start(); } if (held) $('last').textContent = 'A phone call: the sound pauses by itself and goes on afterwards'; paint(); }
+document.addEventListener('ui:state', () => show(ui.state)); show(ui.state);
+</script>
+</body>
+</html>

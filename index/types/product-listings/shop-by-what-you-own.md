@@ -105,6 +105,7 @@ The bar stands above the list with its two buttons side by side under the text. 
 - [Required accessory check](https://mj1618.github.io/handfeel-ux-atlas/index/types/related-products/required-accessory-check.md) in Related products and add-ons: Lists what the product cannot run without; for each, add one that fits or say you have it.
 - [Specification-first product page](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages/specification-first-product-page.md) in Product pages: Measurements, a fit check and documents come first. The picture is small.
 - [Quick add from the list](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/buy-from-the-list.md): Choose version, pack and quantity on the card. The basket stays open beside it.
+- Alternative to [Works with your device](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/works-with-mine.md) in Checkers and calculators: Choose your model; its row comes to the top of the full table with what works and what does not.
 
 ## Tested by agents, not by people
 

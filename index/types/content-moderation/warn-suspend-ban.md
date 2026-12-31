@@ -3,7 +3,7 @@
 
 Four steps as cards: what each takes away, for how long, and the message sent.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: After a removal, when the same person does it again.
@@ -79,3 +79,4 @@ Cards, length, then message, one below the other. Both buttons stay at the botto
 - [Moderation case page](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation/moderation-case-page.md): One reported post with its thread, all reports, the person’s past and the rule beside it.
 - [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md): Decide who may see and do what, and check that it is right.
 - [Team members and invitations](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md): See who has access, let people in, and take access away cleanly.
+- Alternative to [Close a thread](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation/close-a-thread.md): The thread stays readable but takes no more replies: now, on a day, or after days of silence.

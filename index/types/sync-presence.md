@@ -4,7 +4,7 @@
 Know that your work is safe and that nobody else is changing the same thing.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-10 options, most useful first. Usefulness 60 of 100, which is how likely a normal product needs this. Also called: offline indicator, connection lost, reconnecting banner, sync status, offline queue, outbox, collision detection, presence, edit lock, record locking, collaboration cursors, multiplayer cursors, live updates, new version available, reload to update, real-time updates, offline drafts, unsent reports, offline forms, offline mode, saved on this device, offline work queue, collaboration bar, collaborative toolbar, shared toolbar, multiplayer toolbar, floating toolbar with avatars, whiteboard toolbar, work offline switch, go offline, switch to offline mode, offline on purpose, available offline, download for offline, break the lock, steal the lock, take over a lock, forgotten lock, locked by another user, check out and check in.
+11 options, most useful first. Usefulness 60 of 100, which is how likely a normal product needs this. Also called: offline indicator, connection lost, reconnecting banner, sync status, offline queue, outbox, collision detection, presence, edit lock, record locking, collaboration cursors, multiplayer cursors, live updates, new version available, reload to update, real-time updates, offline drafts, unsent reports, offline forms, offline mode, saved on this device, offline work queue, collaboration bar, collaborative toolbar, shared toolbar, multiplayer toolbar, floating toolbar with avatars, whiteboard toolbar, work offline switch, go offline, switch to offline mode, offline on purpose, available offline, download for offline, break the lock, steal the lock, take over a lock, forgotten lock, locked by another user, check out and check in, open in another tab, duplicate tab, already open in another tab, use here, session open elsewhere, multiple tabs, single active tab, playing on another device.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -19,6 +19,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people arrange or draw something together at the same moment: **Live cursors** (`pointers-and-people`). The pointer shows what somebody means, faster than words.
 - If people write whole reports or forms without a signal and check them before they go: **Offline drafts** (`work-made-offline`). They keep half-finished work and decide when it is sent. Not tested yet.
 - If people know beforehand that they will be without a signal, or want to choose when their changes go out: **Work offline switch** (`go-offline-yourself`). They take the work along and switch back themselves. Add it on top of the offline queue. Not tested yet.
+- If one person can have the same thing open twice, and the two would write over each other: **Open in another tab** (`open-in-another-tab`). It moves the work, unsaved words included, to where they are now. Not tested yet.
 
 ## Compare
 
@@ -34,6 +35,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Shared editing toolbar | Who does what here? | One bar with tools and faces | No | Live presence, undo per person | Made for it, one people button | Medium to high |
 | Live cursors | Where are the others? | Named pointers that move | No | Live positions, many per second | Look and follow, few pointers | High |
 | Work offline switch | Do I want to be connected? | A switch and a strip | No | The offline queue, copying in advance | Same, switch in its own row | High |
+| Open in another tab | Where was I working? | A question over the page | Yes, until you choose | A lock between tabs, shared draft | Same, buttons full width | Medium |
 
 ## Options
 
@@ -87,6 +89,11 @@ Everybody’s pointer moves over the page with a name; press a face to follow it
 A switch “Work offline”: you decide when to leave the net and when your changes are sent. Best for: People who plan for a flight, a train or a building site, pay for data, or want to finish before others see it. Avoid when: Connections only drop by accident. Then the queue that works by itself is enough, and a switch is one more thing to forget.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence/go-offline-yourself.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/sync-presence/previews/go-offline-yourself.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/sync-presence/previews/go-offline-yourself-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/sync-presence/go-offline-yourself.html)
 
+### 11. Open in another tab (`open-in-another-tab`)
+
+You have this open twice. Use it here, go to the other tab, or only read in this one. Best for: Editors, long forms, tills and chat apps where one person easily opens the same thing twice. Avoid when: Both tabs can be kept the same at every key. Then let people write in either and say nothing.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence/open-in-another-tab.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/sync-presence/previews/open-in-another-tab.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/sync-presence/previews/open-in-another-tab-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/sync-presence/open-in-another-tab.html)
+
 ## Pitfalls
 
 - Showing the offline notice for every gap of a second. Wait about 2 seconds first.
@@ -100,6 +107,7 @@ A switch “Work offline”: you decide when to leave the net and when your chan
 - Reading every small movement of others out to screen reader users.
 - Keeping work on the device without saying that it is only there. A lost phone then loses a week of reports.
 - Turning a “Work offline” switch on or off by yourself. It then shows two things, what the person chose and what the network does, and nobody can read it.
+- Treating your own second tab as another person. "Sam is editing this" is confusing when you are Sam.
 
 ## Often used with it
 

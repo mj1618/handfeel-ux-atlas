@@ -3,7 +3,7 @@
 
 Rooms side by side in columns, one line each for size, bed, view and noise, with plans to scale.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-websites.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Three to five kinds of room whose price differs more than their pictures do

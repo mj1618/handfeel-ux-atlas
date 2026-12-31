@@ -3,7 +3,7 @@
 
 A few round buttons float on the picture itself and fade when nobody uses them.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Pictures, slides, maps, live video and short silent clips that need two to six buttons and no time line.
@@ -85,3 +85,4 @@ Tap to show, tap again to hide. Buttons are 44 px. Smaller and larger go, becaus
 - [Video player with one control row](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/video-controls-bar.md): One row over the bottom of the video: play, time line, sound, captions, full screen.
 - [Image lightbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/picture-in-full.md) in File viewers, galleries and players: Press a photo and it fills the dark screen; arrows step through the set, a press zooms in.
 - [Image gallery with thumbnails](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/image-gallery-with-thumbnails.md) in File viewers, galleries and players: One large picture in the page with small ones below it; press a small one to swap.
+- Alternative to [Live camera picture](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/live-camera-picture.md): A live view with its age on it. On a weak line a new still comes every 10 seconds instead.

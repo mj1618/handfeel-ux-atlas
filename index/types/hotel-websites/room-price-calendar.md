@@ -3,7 +3,7 @@
 
 Rooms down, nights across, a price in every cell. Press the first and the last night.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-websites.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Hotels with prices that change by night, and guests who can move their dates

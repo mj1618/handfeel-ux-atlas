@@ -82,3 +82,4 @@ Made for the phone: picture, then the code or password in large letters with its
 - [My bookings and trips pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages.md): See what I have booked, get there, and change it if I must.
 - [Getting here, by train, car or bike](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages/getting-here-page.md) in Plan your visit pages: Pick how you come and get the last steps to the right door, with the walk drawn on a map.
 - [House rules with times first](https://mj1618.github.io/handfeel-ux-atlas/index/types/holiday-rental-websites/house-rules-with-times.md): Arrive, quiet and leave are the largest words, with a line through the day below.
+- Alternative to [Guest house website with hosts first](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-websites/meet-your-hosts.md) in Hotel websites: You meet the hosts, then breakfast, then each room by its name, and send them a question.

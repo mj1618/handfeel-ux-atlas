@@ -3,7 +3,7 @@
 
 One large search field. The answer shows under it while you type, with one button.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Bodies with many services whose visitors know what they want
@@ -79,3 +79,4 @@ Field and answer fit on the first screen above the keyboard.
 - [Command palette that answers sums and conversions](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/answers-as-you-type.md) in Launchers and command menus: Type a sum, a unit, a currency, a time or a date. The answer is the first row, Enter copies it.
 - [Council website with top tasks](https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites/council-website-with-top-tasks.md): Search and the eight things people come for, then news and the next meetings.
 - Alternative to [My address: services at your home](https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites/services-at-my-address.md): Type your address once and see bin day, road works, plans nearby, rates and your councillor.
+- Alternative to [Library website with catalogue and loans](https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites/library-search-and-loans.md): Search the catalogue, see which branch has it now and reserve it. Your loans stand beside it.

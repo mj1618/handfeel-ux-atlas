@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lock a record after checking</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p { margin: 0; } h2:focus { outline: 0; }
+  .stage { max-width: 920px; margin: 0 auto; padding: 32px 24px 40px; } .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; } .head h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .head p { color: var(--text-muted); }
+  .two { display: grid; grid-template-columns: 264px minmax(0, 1fr); gap: 32px; align-items: start; }
+  .recs { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .recs li { border-bottom: 1px solid var(--line); } .recs button { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 12px; width: 100%; padding: 12px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .recs button:hover { background: var(--wash-1); } .recs button[aria-current] { background: var(--wash-2); } .recs b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .recs [aria-current] b { font-weight: var(--fw-strong); } .recs small { grid-column: 2; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 12px 0 24px; padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--r-lg); } .bar > .ui-icon { flex: none; } .bar__text { flex: 1 1 220px; min-width: 0; } .bar__text b { font-weight: var(--fw-strong); } .bar.is-locked { background: var(--surface-2); border-color: transparent; } .bar.is-open { background: var(--wash-accent); border-color: transparent; }
+  .rec h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .q { margin-top: 20px; }
+  .log { margin-top: 28px; } .log summary { min-height: 36px; display: flex; align-items: center; gap: 6px; cursor: pointer; font-weight: var(--fw-medium); } .log summary::-webkit-details-marker { display: none; } .log[open] summary .ui-icon { transform: rotate(90deg); } .log ol { margin: 4px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .log li { padding: 10px 0; border-bottom: 1px solid var(--line); } .log small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .src { margin-top: 24px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  @media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); gap: 24px; } } @media (max-width: 640px) { .stage { padding: 20px 16px 32px; } .bar > .ui-btn, .head .ui-btn { flex: 1 1 auto; } .log summary { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <div class="head"><div><h1>Bellbird Trading Pty Ltd</h1><p>Site visit on 17 December</p></div><button class="ui-btn" type="button" id="all"></button></div>
+  <div class="two"><nav aria-label="Records of this visit"><ul class="recs" id="recs"></ul></nav><section class="rec" id="rec" aria-labelledby="rh"></section></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="why" data-ui-strict><button class="ui-sheet__grip" type="button"></button>
+  <form id="wf" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="wt">Unlock this record?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><p id="wl"></p>
+    <fieldset class="ui-choices" id="rs"><legend>Why does it have to change?</legend></fieldset>
+    <div class="ui-field"><label class="ui-label" for="note">What will you correct?</label><input class="ui-input" id="note" autocomplete="off" aria-describedby="we"></div><p class="ui-error" id="we" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Unlock</button></div></form>
+</dialog>
+<script>
+{
+  const $ = (id) => document.getElementById(id), esc = ui.escape, WHY = ['A typing mistake', 'The customer sent a correction', 'Something was left out', 'Another reason'];
+  $('rs').insertAdjacentHTML('beforeend', WHY.map((w, i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="r" value="${i}"><span>${w}</span></label>`).join(''));
+  /* fields: [id, label, value, half] */
+  const START = () => [
+    { t: 'Customer details', f: [['company', 'Company name', 'Bellbird Trading Pty Ltd'], ['email', 'Invoice email', 'accounts@bellbird.example', 1], ['phone', 'Phone', '0491 570 006', 1], ['terms', 'Payment terms', '30 days', 1], ['limit', 'Credit limit', '$5,000.00', 1]], log: [['Checked and locked', 'Imogen Kerr, 18 December, 9:20 am']], by: 'Imogen Kerr, 18 December, 9:20 am' },
+    { t: 'Delivery access', f: [['door', 'Entrance', 'Side door on Harrow Street'], ['days', 'Closed on', 'Mondays', 1], ['height', 'Height limit', '3.2 m', 1]], log: [['Filled in', 'Malik Osei, 17 December, 2:05 pm']] },
+    { t: 'Equipment on site', f: [['rack', 'Racks', '14', 1], ['fork', 'Forklift', 'Yes, 2 tonnes', 1], ['cond', 'Condition', 'Good. One rack has a bent foot.']], log: [['Filled in', 'Malik Osei, 17 December, 2:20 pm']] },
+    { t: 'Contact people', f: [['c1', 'Orders', 'Ailsa McKinnon', 1], ['c2', 'Invoices', '', 1]], log: [['Filled in', 'Malik Osei, 17 December, 2:31 pm']], ask: 'Who gets the invoices? The field is empty.' } ];
+  let R, at, may, now = '10:14 am';
+  const ME = 'Imogen Kerr', stamp = () => `${ME}, 28 December, ${now}`, can = (r) => !r.by && !r.ask, state = (r) => (r.by ? 'Locked' : r.why ? 'Open again' : r.ask ? 'Question open' : 'To check');
+  function draw() {
+    const r = R[at], locked = !!r.by, ready = R.filter(can), left = R.filter((x) => !x.by).length;
+    $('all').hidden = !may || ready.length < 2; $('all').textContent = ready.length === left ? 'Check and lock the whole visit' : `Check and lock ${ready.length} records`;
+    $('recs').innerHTML = R.map((x, i) => `<li><button type="button" data-r="${i}"${i === at ? ' aria-current="true"' : ''}>${ui.icon(x.by ? 'lock' : x.ask ? 'help' : x.why ? 'edit' : 'circle')}<b>${x.t}</b><small>${state(x)}</small></button></li>`).join('');
+    const bar = locked ? ['is-locked', 'lock', 'Checked and locked', r.by, may ? '<button class="ui-btn" type="button" data-do="unlock">Unlock</button>' : `<button class="ui-btn" type="button" data-do="ask"${r.asked ? ' aria-disabled="true"' : ''}>${r.asked ? 'Imogen was asked' : 'Ask Imogen to unlock'}</button>`]
+      : r.ask ? ['', 'help', 'Answer the question first', r.ask, '']
+      : r.why ? ['is-open', 'edit', 'Open for a correction', `${r.why}. Unlocked by ${r.openBy}`, may ? '<button class="ui-btn ui-btn--primary" type="button" data-do="lock">Save and lock again</button>' : '']
+      : ['', 'list-check', 'Compare it with the visit, then lock it', 'After that nobody can change it without a reason', may ? '<button class="ui-btn ui-btn--primary" type="button" data-do="lock">Check and lock</button>' : ''];
+    $('rec').innerHTML = `<h2 id="rh" tabindex="-1">${r.t}</h2><div class="bar ${bar[0]}">${ui.icon(bar[1])}<div class="bar__text"><b>${bar[2]}</b><p class="ui-small">${esc(bar[3])}</p></div>${bar[4]}</div>
+      <form class="ui-fields" id="flds">${r.f.map(([id, l, v, half]) => `<div class="ui-field${half ? ' is-half' : ''}"><label class="ui-label" for="${id}">${l}</label><input class="ui-input" id="${id}" value="${esc(v)}" autocomplete="off"${locked ? ' readonly' : ''}></div>`).join('')}</form>
+      <details class="log"${r.log.length > 2 ? ' open' : ''}><summary>${ui.icon('chevron-right', 'sm')}History, ${r.log.length} ${r.log.length === 1 ? 'entry' : 'entries'}</summary><ol>${[...r.log].reverse().map(([w, who]) => `<li>${esc(w)}<small>${who}</small></li>`).join('')}</ol></details>${may ? '' : '<p class="src">Your role is Sales. Accounts can unlock: Imogen Kerr and Priya Raghunathan.</p>'}`;
+  }
+  /* what was corrected is written down with the old value */
+  const diff = (r) => (r.was ? r.f.filter(([, , v], i) => v !== r.was[i]).map(([, l, v]) => `${l}: ${r.was[r.f.findIndex((x) => x[1] === l)] || 'empty'} is now ${v || 'empty'}`) : []);
+  const lock = (r) => { const d = diff(r); d.forEach((x) => r.log.push([x, stamp()])); r.log.push([r.why ? 'Locked again' : 'Checked and locked', stamp()]); r.by = stamp(); r.why = r.was = null; };
+  const unlock = (r, why) => { r.by = null; r.why = why; r.openBy = stamp(); r.was = r.f.map((x) => x[2]); r.log.push([`Unlocked. ${why}`, stamp()]); };
+  const copy = () => JSON.parse(JSON.stringify(R));
+  $('recs').addEventListener('click', (e) => { const b = e.target.closest('[data-r]'); if (b) { at = +b.dataset.r; draw(); $('recs').querySelector(`[data-r="${at}"]`).focus(); if (innerWidth <= 760) $('rec').scrollIntoView({ block: 'start' }); } });
+  $('rec').addEventListener('input', (e) => { const f = R[at].f.find((x) => x[0] === e.target.id); if (f) f[2] = e.target.value; });
+  $('rec').addEventListener('change', () => { const r = R[at]; if (r.ask && r.f[1][2].trim()) { r.ask = null; r.log.push(['Question answered', stamp()]); setTimeout(() => { draw(); ui.say('The question is answered. You can lock the record now.'); }); } });
+  $('rec').addEventListener('submit', (e) => e.preventDefault());
+  $('rec').addEventListener('keydown', (e) => { if (R[at].by && e.target.matches('.ui-input') && e.key.length === 1 && !e.metaKey && !e.ctrlKey && !e.altKey) ui.say('Locked. Press Unlock at the top first.'); });
+  $('rec').addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b) return; const r = R[at], d = b.dataset.do;
+    if (d === 'unlock') ask(b); if (d === 'ask' && !r.asked) { r.asked = true; draw(); $('rh').focus(); ui.toast('Imogen gets your request with a link to this record.'); }
+    if (d === 'lock') { const old = copy(), t = r.t; lock(r); draw(); $('rh').focus(); ui.settle($('rec')); ui.toast(`${t} is locked`, { action: 'Undo', ms: 10000, onAction() { R = old; draw(); $('rh').focus(); } }); } });
+  $('all').onclick = () => { const old = copy(), l = R.filter(can); l.forEach(lock); draw(); $('rh').focus(); const q = R.find((x) => x.ask); ui.toast(q ? `${l.length} records locked. ${q.t} still has a question.` : 'The whole visit is locked', { action: 'Undo', ms: 10000, onAction() { R = old; draw(); } }); };
+  const bad = (t) => { $('we').hidden = !t; $('we').querySelector('span').textContent = t; };
+  function ask(by) { $('wf').reset(); bad(''); $('wt').textContent = `Unlock ${R[at].t.toLowerCase()}?`; $('wl').textContent = 'Your name, the time and the reason are kept in the history. The record has to be checked and locked again.'; ui.open('why', by); $('rs').querySelector('input').focus(); }
+  $('wf').addEventListener('submit', (e) => { e.preventDefault(); const c = $('rs').querySelector(':checked'), n = $('note').value.trim(); if (!c) { bad('Choose a reason.'); $('rs').querySelector('input').focus(); return; } if (!n) { bad('Say in a few words what you will correct.'); $('note').setAttribute('aria-invalid', 'true'); $('note').focus(); return; }
+    $('note').removeAttribute('aria-invalid'); unlock(R[at], `${WHY[c.value]}: ${n}`); ui.close('why', 'ok'); draw(); setTimeout(() => $('rec').querySelector('.ui-input').focus(), 30); ui.say('Unlocked. You can correct it now.'); });
+  document.addEventListener('ui:state', () => { const s = ui.state; R = START(); at = 0; may = s !== 'no-right';
+    if (s === 'to-check') at = 1; if (s === 'question-open') at = 3; if (s === 'corrected') { unlock(R[0], 'The customer sent a correction: new invoice email'); R[0].f[1][2] = 'invoices@bellbird.example'; } if (s === 'visit-locked') { R[3].ask = null; R[3].f[1][2] = 'Tom Adeyemi'; R.filter(can).forEach(lock); }
+    draw(); if (s === 'unlocking') queueMicrotask(() => setTimeout(() => ask($('rec').querySelector('[data-do]')))); });
+}
+</script>
+</body>
+</html>

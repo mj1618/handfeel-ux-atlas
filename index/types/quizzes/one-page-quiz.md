@@ -3,7 +3,7 @@
 
 All questions stand on one page like a form. Hand in once, then see each one marked.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Short checks of up to ten questions after a lesson, a policy or a training video
@@ -90,5 +90,5 @@ The same single column with 16 px at the sides. Each answer row is at least 48 p
 - [Single-column form](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/one-column.md) in Form layouts: All fields stand one below the other, with the button at the end.
 - [One question per page](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
 - Alternative to [Scorecard quiz, result before email](https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-and-campaign-pages/score-before-email.md) in Quiz and campaign pages: Eight yes, partly or no checks on one page. You see the whole score before anybody asks for an email.
+- Alternative to [Fill the gaps](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes/fill-the-gaps.md): The answer goes into the sentence: choose it, type it or drag it. Each gap is marked alone.
 - Alternative to [Course fit check](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-sales-pages/tick-what-you-can-do.md) in Course sales pages: Tick what you can already do and see which weeks are new to you, or a course that fits better.
-- Alternative to [Live quiz with a host](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes/live-quiz.md): A host runs the questions on a big screen, and everybody answers on their own phone.

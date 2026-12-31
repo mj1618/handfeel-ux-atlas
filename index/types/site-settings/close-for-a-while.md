@@ -3,7 +3,7 @@
 
 One switch closes the whole site or a part, with a message and a time when it opens again.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Stocktakes, moves, repairs and a site that is not ready yet

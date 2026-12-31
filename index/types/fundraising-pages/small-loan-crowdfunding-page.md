@@ -77,4 +77,4 @@ Title and picture, then the box with total and amounts, then story and risks.
 
 - [Crowdfunding page with rewards](https://mj1618.github.io/handfeel-ux-atlas/index/types/fundraising-pages/crowdfunding-page-with-rewards.md): The story on the left, the total and the reward levels to choose from on the right.
 - [Fundraiser page with a goal bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/fundraising-pages/goal-bar-donation-page.md): One column: a big total with its bar, a Donate button, then the story and who gave.
-- [Checkers and calculators](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md): Let someone put in their own facts and get an answer: may I, how much, what if.
+- [Checkers and calculators](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md): Let someone put in their own facts and get an answer: may I, does it fit, how much, what if.

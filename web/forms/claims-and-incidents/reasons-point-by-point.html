@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Object to a decision, reason by reason</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p { margin: 0; } h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); text-wrap: balance; } h1:focus, h2:focus { outline: 0; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 40px 24px 64px; display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); } .wrap > section { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); } .wrap > [hidden] { display: none; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .said { padding: 16px; border-radius: var(--r-lg); background: var(--surface-2); display: grid; gap: 4px; }
+  .why { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-press); } .why > li { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 4px 12px; padding: 16px 0; border-bottom: 1px solid var(--line); } .why .n { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-2); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .why b { display: block; line-height: 24px; font-size: var(--fs-16); font-weight: var(--fw-strong); overflow-wrap: anywhere; } .why p { overflow-wrap: anywhere; margin-top: 2px; } .why .pf { display: flex; gap: 6px; align-items: flex-start; margin-top: 8px; font-size: var(--fs-13); line-height: 20px; } .why .pf .ui-icon { flex: none; margin-top: 2px; } .why .pf.is-none { color: var(--text-muted); } .why .do { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 0 -10px; } .why .mv { display: flex; }
+  .form { padding: 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); } .pts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 4px; }
+  .files { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .files .ui-token { max-width: 100%; overflow-wrap: anywhere; } .pick { position: relative; overflow: hidden; } .pick input { position: absolute; inset: 0; opacity: 0; cursor: pointer; } .pick:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; } .go { display: flex; flex-wrap: wrap; gap: 8px; }
+  @media (max-width: 480px) { .wrap { padding: 20px 16px 40px; gap: 24px; } .form { padding: 16px; } .go .ui-btn { flex: 1 1 100%; } .why .mv { flex-direction: column; margin-right: -10px; } .pts .ui-btn { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="main">
+  <h1 tabindex="-1" id="h">Why is the decision wrong?</h1>
+  <div class="said" id="said"><b>What we decided on 22 December</b><p>You do not get the $640.00 for the office chairs back. Marlow Office Chairs showed a delivery slip signed by M. Osei on 9 December.</p></div>
+  <section id="s-list" hidden><h2 id="list-h"></h2><ol class="why" id="list"></ol></section>
+  <section id="s-form" hidden><form class="form" id="form" novalidate></form></section>
+  <section id="s-go" hidden><div class="go" id="go"></div><p class="ui-small ui-muted" id="after"></p></section>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), esc = ui.escape, MOST = 8;
+  const POINTS = ['The delivery slip', 'The day of the delivery', 'Something you did not look at'];
+  const R = { slip: { what: 'The delivery slip', why: 'The signature is not mine. I was at a customer in Geelong all day on 9 December.', files: ['Work calendar, 9 December.pdf'] }, five: { what: 'Only two of six chairs came', why: 'The slip says one parcel. Six chairs are three parcels, and the other two never came.', files: ['Photo of the two chairs.jpg', 'Order.pdf'] }, asked: { what: 'Something you did not look at', why: 'I wrote to the business three times and got no answer. This was not in your letter.', files: [] } };
+  const clone = (x) => JSON.parse(JSON.stringify(x)); let list = [], edit = null, draft = null, view = 'write';
+  const known = () => [...new Set(list.flatMap((r) => r.files))], n = (c, w) => `${c} ${c === 1 ? w : `${w}s`}`;
+  const err = (id, t) => { const p = $(`${id}-e`); p.hidden = !t; p.querySelector('span').textContent = t || ''; t ? $(id).setAttribute('aria-invalid', 'true') : $(id).removeAttribute('aria-invalid'); };
+  const error = (id) => `<p class="ui-error" id="${id}-e" hidden>${ui.icon('alert', 'sm')}<span></span></p>`;
+  function files() {
+    const more = known().filter((f) => !draft.files.includes(f));
+    $('files').innerHTML = draft.files.map((f, i) => `<span class="ui-token">${esc(f)}<button type="button" data-off="${i}" aria-label="Remove ${esc(f)}">${ui.icon('x', 'sm')}</button></span>`).join('') + `<label class="ui-btn pick">${ui.icon('paperclip')}Add a file or photo<input type="file" id="file" aria-label="Add a file or photo for this reason"></label>` + more.map((f) => `<button class="ui-btn ui-btn--ghost ui-btn--wrap" type="button" data-same="${esc(f)}">${ui.icon('plus', 'sm')}${esc(f)}</button>`).join('');
+  }
+  function form() {
+    const no = edit === null ? list.length + 1 : edit + 1;
+    $('form').innerHTML = `<h2 id="fh">Reason ${no}</h2>
+      <div class="ui-field"><label class="ui-label" for="what">What do you disagree with?</label><div class="pts">${POINTS.map((p) => `<button class="ui-btn ui-btn--sm" type="button" data-point="${p}">${p}</button>`).join('')}</div><input class="ui-input" id="what" autocomplete="off" value="${esc(draft.what)}" aria-describedby="what-e">${error('what')}</div>
+      <div class="ui-field"><label class="ui-label" for="why">Why is it wrong?</label><textarea class="ui-textarea" id="why" rows="3" aria-describedby="why-h why-e">${esc(draft.why)}</textarea><p class="ui-help" id="why-h">Two or three sentences are enough. Only this one point.</p>${error('why')}</div>
+      <div class="ui-field"><span class="ui-label" id="pfl">Proof for this reason <span class="ui-label__hint">Optional</span></span><div class="files" id="files" role="group" aria-labelledby="pfl"></div></div>
+      <div class="go"><button class="ui-btn ui-btn--primary">${edit === null ? 'Add this reason' : 'Save this reason'}</button>${list.length ? '<button class="ui-btn" type="button" data-cancel>Cancel</button>' : ''}</div>`;
+    files();
+  }
+  function draw() {
+    const writing = view === 'write', sent = view === 'sent';
+    $('h').textContent = sent ? 'Your objection is sent' : writing ? 'Why is the decision wrong?' : 'Check your reasons and send'; $('said').hidden = !writing || list.length > 0;
+    $('s-form').hidden = !writing; $('s-list').hidden = !list.length; $('s-go').hidden = writing;
+    $('list-h').textContent = sent ? 'What we got from you' : writing ? `${n(list.length, 'reason')} so far` : list.length > 1 ? 'Put the strongest one first' : 'Your reason';
+    $('list').innerHTML = list.map((r, i) => (writing && i === edit ? '' : `<li data-i="${i}"><span class="n">${i + 1}</span><div><b>${esc(r.what)}</b>${writing ? '' : `<p>${esc(r.why)}</p>`}${r.files.length ? r.files.map((f) => `<span class="pf">${ui.icon('paperclip', 'sm')}<span>${esc(f)}</span></span>`).join('') : `<span class="pf is-none">${ui.icon('info', 'sm')}<span>No proof added</span></span>`}</div>${view === 'check' && list.length > 1 ? `<div class="mv"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-mv="-1" aria-label="Move reason ${i + 1} up"${i ? '' : ' disabled'}>${ui.icon('arrow-up')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-mv="1" aria-label="Move reason ${i + 1} down"${i < list.length - 1 ? '' : ' disabled'}>${ui.icon('arrow-down')}</button></div>` : ''}${view === 'check' ? `<div class="do"><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-edit aria-label="Change reason ${i + 1}">Change</button>${r.files.length ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-edit="file" aria-label="Add proof to reason ${i + 1}">Add proof</button>`}<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-del aria-label="Remove reason ${i + 1}">Remove</button></div>` : ''}</li>`)).join('');
+    if (writing) form();
+    $('go').innerHTML = sent ? '<button class="ui-btn ui-btn--lg" type="button" data-again>Back to the case</button>' : `<button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-send>Send ${n(list.length, 'reason')}</button>${list.length < MOST ? '<button class="ui-btn ui-btn--lg" type="button" data-more>Add another reason</button>' : ''}`;
+    $('after').textContent = sent ? 'Somebody who was not part of the first decision answers each reason by Friday 8 January.' : 'Somebody who was not part of the first decision looks at each reason. You can object until 21 January.';
+  }
+  const write = (i = null, focus = 'what') => { edit = i; draft = i === null ? { what: '', why: '', files: [] } : clone(list[i]); view = 'write'; draw(); $('s-form').scrollIntoView({ block: 'nearest' }); $(focus)?.focus(); };
+  const check = () => { edit = null; view = 'check'; draw(); scrollTo(0, 0); $('h').focus(); ui.settle($('s-go')); };
+  $('form').addEventListener('input', (e) => { if (e.target.id === 'what' || e.target.id === 'why') { draft[e.target.id] = e.target.value; err(e.target.id, ''); } });
+  $('form').addEventListener('change', (e) => { if (e.target.id === 'file' && e.target.files[0]) { draft.files.push(e.target.files[0].name); files(); $('file').focus(); ui.say('File added'); } });
+  $('form').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+    if (d.point) { ui.write($('what'), d.point); draft.what = d.point; err('what', ''); $('why').focus(); } if (d.same) { draft.files.push(d.same); files(); $('file').focus(); ui.say('File added'); } if (d.off) { draft.files.splice(+d.off, 1); files(); $('file').focus(); } if ('cancel' in d) check(); });
+  $('form').addEventListener('submit', (e) => { e.preventDefault(); const what = draft.what.trim(), why = draft.why.trim(); err('what', what ? '' : 'Name the point in a few words, such as “The delivery slip”.'); err('why', why ? '' : 'Say in a sentence why this point is wrong.'); if (!what || !why) { $(what ? 'why' : 'what').focus(); return; } const r = { ...draft, what, why }; edit === null ? list.push(r) : list[edit] = r; check(); });
+  $('list').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const i = +b.closest('li').dataset.i, d = b.dataset;
+    if ('edit' in d) write(i, d.edit === 'file' ? 'file' : 'what');
+    if (d.mv) { const j = i + +d.mv; [list[i], list[j]] = [list[j], list[i]]; draw(); const li = $('list').children[j]; (li.querySelector(`[data-mv="${d.mv}"]:not(:disabled)`) || li.querySelector('[data-mv]:not(:disabled)')).focus(); ui.say(`Now reason ${j + 1}`); }
+    if ('del' in d) { const old = clone(list); list.splice(i, 1); const undo = { action: 'Undo', ms: 10000, onAction() { list = old; check(); } }; list.length ? (draw(), $('h').focus()) : write(); ui.toast('Reason removed', undo); } });
+  $('go').addEventListener('click', (e) => { const d = e.target.closest('button')?.dataset; if (!d) return; if ('more' in d) write(); if ('again' in d) { list = []; write(); scrollTo(0, 0); } if ('send' in d) { e.target.closest('button').setAttribute('aria-busy', 'true'); setTimeout(() => { view = 'sent'; draw(); scrollTo(0, 0); $('h').focus(); }, 600); } });
+  const s = hf.preview && ui.state === 'default' ? 'second-reason' : ui.state; draft = { what: '', why: '', files: [] };
+  if (s === 'second-reason') { list = [clone(R.slip)]; draft = { ...clone(R.five), files: ['Photo of the two chairs.jpg'] }; }
+  if (s === 'check' || s === 'sent') { list = clone([R.slip, R.five, R.asked]); view = s; }
+  draw(); if (s === 'something-missing') $('form').requestSubmit();
+});
+</script>
+</body>
+</html>

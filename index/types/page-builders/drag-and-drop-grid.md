@@ -3,7 +3,7 @@
 
 Put every heading, text and picture anywhere on a grid, with a separate layout for phones.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Designers and keen owners who want a page that looks like no other: portfolios, events, campaign pages.

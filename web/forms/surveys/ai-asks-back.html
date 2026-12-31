@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interview by an AI that asks back</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p { margin: 0; } [tabindex="-1"] { outline: none; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 32px 40px; }
+  .top { display: flex; align-items: center; gap: 16px; padding: 18px 0; font-size: var(--fs-13); } .top b { white-space: nowrap; } .top .ui-progress { flex: 1; min-width: 40px; } .top span { color: var(--text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 64px; margin-top: 40px; align-items: start; }
+  .before { padding-left: 16px; border-left: 2px solid var(--line); margin-bottom: 28px; } .before p { font-size: 16px; line-height: 26px; overflow-wrap: anywhere; } .before small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .before .ui-btn { margin-left: -10px; }
+  .before mark, .q mark, .deep mark { background: color-mix(in oklab, var(--accent) 16%, var(--surface)); color: inherit; text-decoration: none; font-weight: inherit; border-radius: 3px; padding: 1px 3px; margin-inline: -1px; }
+  .q { font-size: 26px; line-height: 36px; font-weight: var(--fw-strong); text-wrap: pretty; overflow-wrap: anywhere; } .why { margin-top: 8px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .how { margin: 24px 0 16px; } .how .ui-icon { width: 16px; height: 16px; }
+  .talk { display: flex; align-items: center; gap: 20px; min-height: 112px; } .mic { flex: none; display: grid; place-items: center; width: 80px; height: 80px; border: 0; border-radius: 50%; background: var(--primary); color: var(--on-primary); cursor: pointer; } .mic .ui-icon { width: 32px; height: 32px; } .mic:hover { background: color-mix(in oklab, var(--primary) 88%, var(--text)); }
+  .mic.is-on { background: var(--surface); color: var(--text); border: 1px solid var(--line-press); box-shadow: 0 0 0 calc(4px + 10px * var(--loud, 0)) color-mix(in oklab, var(--accent) 22%, var(--surface)); transition: box-shadow 120ms linear; }
+  .heard { min-width: 0; font-size: 16px; line-height: 26px; } .heard small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .write { display: grid; gap: 12px; } .write .ui-textarea { min-height: 100px; font-size: 16px; line-height: 26px; } .ui-row { flex-wrap: wrap; }
+  .ends { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line); } .ends .ui-btn:first-child { margin-left: -12px; }
+  .notes h2 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .notes ol { list-style: none; margin: 12px 0; padding: 0; border-top: 1px solid var(--line); } .notes li { padding: 12px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; } .notes li small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; margin-bottom: 2px; }
+  .start { max-width: 600px; margin: 56px auto 0; } .start h1 { font-size: 28px; line-height: 38px; } .facts { list-style: none; padding: 0; margin: 20px 0 28px; display: grid; gap: 14px; } .facts li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px; font-size: 16px; line-height: 24px; } .facts .ui-icon { margin-top: 2px; color: var(--text-muted); }
+  .check { list-style: none; margin: 24px 0; padding: 0; display: grid; gap: 24px; } .check .ui-textarea { min-height: 72px; } .check .ui-label { display: flex; justify-content: space-between; align-items: center; gap: 12px; } .check details { margin-top: 6px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .check summary { cursor: pointer; padding: 4px 0; } .check details p { padding: 2px 0 4px; }
+  .foot { margin-top: 32px; } .deep { margin: 14px 0 0; padding-left: 16px; border-left: 2px solid var(--line); }
+  @media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 20px; } }
+  @media (max-width: 640px) { .wrap { padding: 0 16px 32px; } .top { gap: 12px; padding: 14px 0; } .q { font-size: 22px; line-height: 30px; } .start { margin-top: 24px; } .start h1 { font-size: 24px; line-height: 32px; } .how { display: flex; } .how button { flex: 1; } .start .ui-btn, .send .ui-btn { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="wrap"><header class="top"><b>Harrow Office</b><progress class="ui-progress" id="bar" max="6" value="0" aria-label="How far you are"></progress><span id="n"></span></header><div id="view"></div>
+<p class="foot ui-small ui-muted" id="foot">Example. The microphone is played, nothing is recorded or sent.</p></main>
+<!-- handfeel:component:end -->
+<script>
+(() => {
+  const $ = (s) => document.getElementById(s), view = $('view'), esc = ui.escape;
+  const TOPICS = [
+    { name: 'Your last order', q: 'How did your last order go?', say: 'It came in two parts, and nobody told me the day before.', note: 'The last order came in two parts, without a word before.' },
+    { name: 'How you order', q: 'How do you find out what you need to order?', say: 'I walk along the shelves and write a list, then I look everything up again on your website.', note: 'Writes a list at the shelves, then looks up every item on the website.' },
+    { name: 'What would help', q: 'What would make ordering from us easier for you?', say: 'A list I can order again, with the prices we agreed.', note: 'Wants a list to order again, with the agreed prices.' }];
+  /* What the interviewer picks up. In a real product a language model does this; the rules around it are the same */
+  const PICK = [
+    [/nobody told me|no(?:body| one) (?:told|said)[^,.]*|without (?:a word|notice)/i, (m) => `You say ${m}. How did you find out that the rest was still to come?`, 'The driver said so. I had to call you to ask when it would arrive.', 'Heard it from the driver and had to call us.'],
+    [/look(?:ed)? everything up(?: again)?|on (?:your|the) website|search(?:ing)?/i, (m) => `You ${/^look/i.test(m.replace(/<[^>]+>/g, '')) ? '' : 'mention '}${m}. What takes the longest there?`, 'The product names. Yours are different from the ones on the box.', 'Product names on the website differ from those on the box.'],
+    [/order again|a list|same things/i, (m) => `You say ${m}. What would be on it in a normal month?`, 'Paper, toner and cleaning things. About ten items, always the same.', 'About ten items, the same every month.'],
+    [/in two parts|too late|late|delay(?:ed)?|broken|damaged|missing/i, (m) => `You say ${m}. What did that change for you that day?`, 'We had no paper for a morning.', 'No paper for a morning.'],
+    [/expensive|prices?|costs?/i, (m) => `You mention ${m}. Which prices do you mean?`, 'Mostly paper. It went up twice this year.', 'Paper went up twice this year.'],
+    [/invoices?|bills?/i, (m) => `You mention ${m}. What goes wrong with them?`, 'They come without our order number.', 'Invoices come without the order number.']];
+  let stage = 'start', mode = 'speak', i = 0, back = false, words = [], log = [], heard = '', timer, draft = '', blocked = false, editing = false;
+  const now = () => log[i] ||= { a: '', b: '' };
+  const NONE = /^(no|nothing|not sure|no idea|i do ?n.?t know)\b.{0,12}$/i;
+  /* one question back for each topic, never two. None when somebody has nothing to say */
+  function ask(a) {
+    if (NONE.test(a.trim())) return null;
+    for (const [re, q, say, note] of PICK) { const m = a.match(re); if (m) return { hit: m[0], q: q(`<mark>“${esc(m[0])}”</mark>`), say, note }; }
+    const w = a.trim().split(/\s+/), hit = w.slice(0, 6).join(' ').replace(/[.,;:!?]+$/, ''); return { hit, q: w.length < 4 ? `<mark>“${esc(hit)}”</mark>. Can you give me one example?` : `You say <mark>“${esc(hit)}${w.length > 6 ? ' …' : ''}”</mark>. Can you tell me about the last time that happened?`, say: 'It happened again last week, on Tuesday.', note: 'It happened again last week.' };
+  }
+  const first = (t) => { const s = t.trim(); return s.length > 140 ? s.slice(0, 137).replace(/\s\S*$/, '') + ' …' : s; };
+  const note = (k) => { const l = log[k]; if (!l || !l.a) return ''; if (l.note !== undefined) return l.note; const t = TOPICS[k]; return [l.a === t.say ? t.note : first(l.a), l.b ? (l.ask && l.b === l.ask.say ? l.ask.note : first(l.b)) : ''].filter(Boolean).join(' '); };
+  const notes = () => { const have = TOPICS.map((t, k) => [t, note(k)]).filter((x) => x[1]); return `<aside class="notes" aria-label="My notes so far"><h2>My notes so far</h2>${have.length ? `<ol>${have.map(([t, x]) => `<li><small>${t.name}</small>${esc(x)}</li>`).join('')}</ol>` : '<p class="ui-small ui-muted" style="margin:8px 0">Nothing yet.</p>'}<p class="ui-small ui-muted">You can correct them before anything is sent.</p></aside>`; };
+  const mark = (t, hit) => { const k = hit ? t.indexOf(hit) : -1; return k < 0 ? esc(t) : esc(t.slice(0, k)) + `<mark>${esc(hit)}</mark>` + esc(t.slice(k + hit.length)); };
+  function answer(sample) {
+    const seg = `<span class="ui-segment how" id="how" role="group" aria-label="How you answer"><button aria-pressed="${mode === 'speak'}" data-value="speak">${ui.icon('mic', 'sm')}Speak</button><button aria-pressed="${mode === 'write'}" data-value="write">${ui.icon('edit', 'sm')}Write</button></span>`;
+    if (blocked && mode === 'speak') return seg + `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">The microphone is blocked</p><p>Allow it beside the web address, or write your answer.</p></div><button class="ui-btn ui-btn--sm" id="towrite">Write</button></div>`;
+    if (mode === 'speak') return seg + `<div class="talk"><button class="mic${stage === 'listen' ? ' is-on' : ''}" id="mic" type="button" aria-label="${stage === 'listen' ? 'Done, that is my answer' : 'Answer by voice'}">${ui.icon(stage === 'listen' ? 'check' : 'mic')}</button><p class="heard" id="heard">${stage === 'listen' ? `<span id="w">${esc(heard)}</span><small>I am listening, take your time. Press when you are done.</small>` : 'Press and talk<small>As long or as short as you like. You see the words as you speak.</small>'}</p></div>`;
+    return seg + `<form class="write" id="form"><textarea class="ui-textarea" id="text" maxlength="1000" aria-labelledby="t" placeholder="A few words are enough"></textarea><div class="ui-row"><button class="ui-btn ui-btn--primary ui-btn--lg">Answer</button><span class="ui-small ui-muted"><kbd class="ui-kbd" data-ui-kbd="mod+enter"></kbd></span></div></form>`;
+  }
+  function draw(focus) {
+    clearInterval(timer); const l = now(), step = stage === 'start' ? 0 : stage === 'check' || stage === 'sent' ? 6 : i * 2 + (back ? 1 : 0); $('bar').value = step; $('bar').hidden = stage === 'form'; $('foot').hidden = stage === 'form';
+    $('n').textContent = stage === 'start' ? 'About 4 minutes' : stage === 'check' ? 'Your notes' : stage === 'sent' ? 'Sent' : stage === 'form' ? 'Question 8 of 8' : `Topic ${i + 1} of 3`;
+    if (stage === 'start') view.innerHTML = `<section class="start"><h1 id="t" tabindex="-1">Tell us how ordering from us works for you</h1><ul class="facts" role="list"><li>${ui.icon('chat')}<span>An AI asks, not a person. Its next question depends on what you say.</span></li><li>${ui.icon('clock')}<span>Three topics, about 4 minutes. Stop whenever you like.</span></li><li>${ui.icon('eye')}<span>You read its notes and correct them. Only then are they sent.</span></li><li>${ui.icon('mic')}<span>Your voice is turned into text and not kept.</span></li></ul><div class="ui-row"><button class="ui-btn ui-btn--primary ui-btn--lg" data-go="speak">${ui.icon('mic')}Start talking</button><button class="ui-btn ui-btn--lg" data-go="write">Write instead</button></div></section>`;
+    else if (stage === 'ask' || stage === 'listen') view.innerHTML = `<div class="cols"><section>${back ? `<div class="before"><small>${TOPICS[i].q}</small><p>${mark(l.a, l.ask.hit)}</p><button class="ui-btn ui-btn--ghost ui-btn--sm" id="fix" aria-label="Correct my answer">Not what I said</button></div>` : ''}<h1 class="q" id="t" tabindex="-1">${back ? l.ask.q : TOPICS[i].q}</h1>${back ? '<p class="why">I ask this because of what you just said.</p>' : ''}${answer()}<div class="ends"><button class="ui-btn ui-btn--ghost" id="skip">Skip this question</button><button class="ui-btn ui-btn--ghost" id="end">Finish now</button></div></section>${notes()}</div>`;
+    else if (stage === 'check') { const have = TOPICS.map((t, k) => [t, note(k), k]).filter((x) => x[1]); view.innerHTML = `<section class="start" style="margin-top:32px"><h1 id="t" tabindex="-1">${have.length ? 'Did I get this right?' : 'There are no notes'}</h1><p class="ui-muted" style="margin-top:4px">${have.length ? 'Change what is wrong. We only get what stands here.' : 'Nothing will be sent. You can go back to the questions.'}</p><ul class="check" role="list">${have.map(([t, x, k]) => `<li><div class="ui-label"><label for="k${k}">${t.name}</label><button class="ui-btn ui-btn--ghost ui-btn--sm" data-del="${k}" aria-label="Leave out: ${t.name}">Leave out</button></div><textarea class="ui-textarea" id="k${k}" data-k="${k}">${esc(x)}</textarea><details><summary>What you said</summary><p>${esc(log[k].a)}</p>${log[k].b ? `<p>${esc(log[k].b)}</p>` : ''}</details></li>`).join('')}</ul><div class="ui-row send">${have.length ? `<button class="ui-btn ui-btn--primary ui-btn--lg" id="send">Send ${have.length === 1 ? 'this note' : `these ${have.length} notes`}</button>` : ''}<button class="ui-btn ui-btn--lg" id="again">Back to the questions</button></div></section>`; }
+    else if (stage === 'sent') view.innerHTML = `<section class="start"><h1 id="t" tabindex="-1">Thank you, your notes have arrived</h1><p style="margin-top:8px">A person in our team reads them. We publish what we change because of them on Monday 1 February.</p><div class="ui-row" style="margin-top:24px"><button class="ui-btn" id="undo">Take them back</button></div><p class="ui-small ui-muted" style="margin-top:8px">Possible until Friday 15 January.</p></section>`;
+    else if (stage === 'form') { view.innerHTML = `<section class="start"><div class="ui-field"><label class="ui-label q" for="f1" id="t" tabindex="-1">What should we improve first?</label><textarea class="ui-textarea" id="f1" maxlength="1000"></textarea></div><div id="deep" aria-live="polite"></div><div class="ui-row" style="margin-top:24px"><button class="ui-btn ui-btn--primary ui-btn--lg" id="fsend">Send survey</button></div><p class="ui-small ui-muted" style="margin-top:16px">The second question comes from an AI and may stay empty.</p></section>`;
+      const f = $('f1'); let last = ''; const dig = () => { const v = f.value.trim(); if (v === last) return; last = v; const a = v && ask(v); $('deep').innerHTML = a ? `<div class="deep ui-field"><label class="ui-label" for="f2"><span>${a.q}</span></label><textarea class="ui-textarea" id="f2" maxlength="1000" placeholder="Optional"></textarea></div>` : ''; };
+      f.addEventListener('change', dig); f.value = 'The delivery'; dig(); $('fsend').onclick = () => { stage = 'sent'; draw(true); }; }
+    if ($('text')) $('text').value = draft;
+    if (focus) { ($('text') && focus === 'field' ? $('text') : $('t')).focus({ preventScroll: true }); if (focus !== 'field') scrollTo(0, 0); }
+  }
+  function give(text) {
+    const l = now(); heard = ''; draft = ''; stage = 'ask'; delete l.note;
+    if (back) { l.b = text; go(); return; }
+    l.a = text; l.b = ''; if (NONE.test(text)) l.note = ''; /* nothing to note */ l.ask = text ? ask(text) : null; if (l.ask) { back = true; draw(true); ui.settle(view, 300); say(); } else go();
+  }
+  function go() { back = false; if (i < 2) { i += 1; draw(true); ui.settle(view, 300); say(); } else { stage = 'check'; draw(true); } }
+  const say = () => ui.say($('t').textContent);
+  function listen() {
+    stage = 'listen'; heard = ''; draw(false); $('mic').focus({ focusVisible: false }); const w = (back ? now().ask.say : TOPICS[i].say).split(' '); let k = 0;
+    timer = setInterval(() => { const m = $('mic'); if (k < w.length) { heard = w.slice(0, ++k).join(' '); $('w').textContent = heard; m.style.setProperty('--loud', (k * 7 % 5) / 5 + .2); } else m.style.setProperty('--loud', 0); }, 190);
+  }
+  view.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+    if (d.go) { mode = d.go; stage = 'ask'; i = 0; back = false; log = []; draw(true); say(); }
+    else if (b.id === 'mic') { if (stage === 'listen') { clearInterval(timer); if (heard) give(heard); else { stage = 'ask'; draw(true); } } else listen(); }
+    else if (b.id === 'towrite') { mode = 'write'; draw('field'); }
+    else if (b.id === 'fix') { back = false; mode = 'write'; stage = 'ask'; draft = now().a; draw('field'); }
+    else if (b.id === 'skip') { if (stage === 'listen') { stage = 'ask'; heard = ''; } if (!back) { now().a = ''; now().b = ''; } draft = ''; go(); }
+    else if (b.id === 'end') { stage = 'check'; back = false; heard = draft = ''; draw(true); }
+    else if (d.del) { log[+d.del].note = ''; const n = log[+d.del]; draw(true); ui.toast('Left out', { action: 'Undo', onAction() { delete n.note; if (stage === 'check') draw(true); } }); }
+    else if (b.id === 'send') { ui.toast.clear(); stage = 'sent'; draw(true); } else if (b.id === 'undo') { stage = 'check'; draw(true); ui.toast('Taken back. Nothing is with us now.'); }
+    else if (b.id === 'again') { stage = 'ask'; const open = TOPICS.findIndex((t, k) => !log[k]?.a); i = open < 0 ? 0 : open; back = false; draft = mode === 'write' ? now().a : ''; draw(true); }
+  });
+  view.addEventListener('ui:change', (e) => { if (!e.target.closest('#how')) return; clearInterval(timer); if (stage === 'listen') { draft = heard; stage = 'ask'; } mode = e.detail.value; draw(false); if (mode === 'write') $('text').focus(); else ($('mic') || $('towrite')).focus(); });
+  view.addEventListener('input', (e) => { if (e.target.id === 'text') draft = e.target.value; if (e.target.dataset.k) log[+e.target.dataset.k].note = e.target.value; });
+  view.addEventListener('submit', (e) => { e.preventDefault(); const v = $('text').value.trim(); if (v) give(v); else $('text').focus(); });
+  view.addEventListener('keydown', (e) => { if (e.target.id === 'text' && ui.isKey(e, 'mod+enter')) { e.preventDefault(); $('form').requestSubmit(); } if (e.key === 'Escape' && stage === 'listen') { stage = 'ask'; heard = ''; draw(false); $('mic').focus(); } });
+  const full = (n) => { log = TOPICS.slice(0, n).map((t) => { const a = ask(t.say); return { a: t.say, ask: a, b: a.say }; }); };
+  document.addEventListener('ui:state', ({ detail: { state } }) => {
+    clearInterval(timer); blocked = false; mode = 'speak'; stage = 'ask'; i = 0; back = true; full(1); log[0].b = ''; heard = draft = '';
+    if (state === 'start') stage = 'start'; if (state === 'writing') { mode = 'write'; draft = 'The driver said so.'; }
+    if (state === 'listening') { stage = 'listen'; heard = 'The driver said so. I had to call'; }
+    if (state === 'short-answer') { mode = 'write'; full(1); i = 1; log[1] = { a: 'Badly.', b: '', ask: ask('Badly.') }; }
+    if (state === 'no-microphone') blocked = true; if (state === 'check-notes') { full(3); stage = 'check'; } if (state === 'sent') { full(3); stage = 'sent'; } if (state === 'in-a-form') stage = 'form';
+    draw(false);
+  });
+})();
+</script>
+</body>
+</html>

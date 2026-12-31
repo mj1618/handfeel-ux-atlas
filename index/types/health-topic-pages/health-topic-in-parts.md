@@ -72,3 +72,4 @@ The list folds into one row, "Part 2 of 6: Symptoms". Press it for all parts. Pr
 - [Health topic page](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-topic-pages/health-topic-page.md): One page: symptoms, when to get help, treatment, how long it takes and causes, in that order.
 - [Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md): Find the exact piece I need, copy it, and get back to work.
 - [Legal and policy pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages.md): Read what applies to me, find one point, and see what changed.
+- Alternative to [Where does it hurt](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinic-websites/where-does-it-hurt.md) in Clinic, hospital, vet and pharmacy websites: Press the place on a body: complaints, how treatment goes and who treats it, with free times.

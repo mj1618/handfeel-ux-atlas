@@ -3,7 +3,7 @@
 
 Every rule with a switch, its last alert and how often it alerted in 30 days, noisiest first.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams with more than ten rules, made by several people over the years
@@ -87,3 +87,4 @@ Each row becomes a card: switch, name and condition, then last alert and who is 
 - [Alert threshold with history preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch/threshold-with-history.md): Drag the limit over the last 14 days and see how often it would have alerted you.
 - [Notification preferences](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences.md): Let someone choose which notifications they get, where, and when.
 - [Automation overviews and runs](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-runs.md): See that automations work, find out why one did not, and put it right.
+- Alternative to [Who gets which alert (routing and test)](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch/who-hears-what.md): Rules send each alert to the right team. Try one to see where it lands, and test every place.

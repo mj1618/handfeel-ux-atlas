@@ -76,6 +76,6 @@ Words, styles three in a row, shapes, number, button, then the pictures in two c
 ## Also consider
 
 - [Image prompt box with chips](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators/image-prompt-chips.md): One box for the words, with chips for style, shape and number. Samples below start you off.
-- [Image editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md): Make a photo fit for its place without leaving the app.
+- [Image editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md): Make a photo, or several, fit for its place without leaving the app.
 - [Prompt gallery with results](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries/prompt-gallery.md) in Prompt libraries and playgrounds: Cards show what comes out; press one to see its prompt and try it with your own words.
 - Alternative to [AI product photo](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators/product-in-a-scene.md): Start with a photo of your item and choose or describe a scene. Only what is around it changes.

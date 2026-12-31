@@ -82,7 +82,7 @@ The same single column with full-width answers. The first four answers fit witho
 ## Also consider
 
 - [One question per page](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
-- [Checkers and calculators](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md): Let someone put in their own facts and get an answer: may I, how much, what if.
+- [Checkers and calculators](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md): Let someone put in their own facts and get an answer: may I, does it fit, how much, what if.
 - [Enquiry and quote request forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms.md): Tell a business what you want, once, and know what happens next and when.
 - [Closed, full or not eligible](https://mj1618.github.io/handfeel-ux-atlas/index/types/closed-or-not-eligible-pages.md): Tell people that they cannot apply or sign up here, why, and what they can do instead.
 - Alternative to [Case evaluation: take or decline](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files/take-or-decline-review.md): Each enquiry with time limit, conflict and fit already checked, beside Take and Decline.

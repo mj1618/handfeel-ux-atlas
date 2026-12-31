@@ -3,7 +3,7 @@
 
 Posts wait, seen only by their writer and the team, until somebody publishes them.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: First posts, links from new members, children, health, reviews, shop questions.
@@ -78,5 +78,6 @@ A switch at the top shows either the team’s list or the writer’s view. In a 
 - [Moderation queue](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation/moderation-queue.md): A list of reported posts, each with the reason, the writer’s past, Keep and Remove.
 - [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
 - [One-at-a-time review](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
+- Alternative to [Automatic rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation/automatic-rules.md): Write "if a post has this, then hold it", and see which past posts it would have caught.
 - Alternative to [Email held before it goes, with a notice](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/held-for-a-while.md) in Message composers: A risky email is stopped after Send. A notice comes back: change it, send it as it is, or do not send.
 - Alternative to [Rules at the first post](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-and-safety-pages/first-post-reminder.md) in Product support and safety pages: Three rules stand beside your first post and tick themselves off as you write.

@@ -3,7 +3,7 @@
 
 Say when you are back. A line in the list shows how far you must get before you can stop.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md
 Rebuild it with the product's own components. 
 
 A new idea of this atlas, not seen in a product yet. Queues count to zero, which never comes, so people stay late or leave with a bad feeling. This one asks when you are back and draws the line where nothing goes late before then. Closest: deadline sorting in help desks, and UiPath, which predicts missed deadlines for a manager. None found shows the worker where to stop. It could fail if due times are wrong, if minutes are guessed, or if new urgent work keeps moving the line.

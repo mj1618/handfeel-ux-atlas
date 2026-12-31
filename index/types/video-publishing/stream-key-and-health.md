@@ -3,7 +3,7 @@
 
 Copy an address and a key into your streaming software, wait for the picture, go live.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams with their own streaming software, cameras or a sound desk: events, sport, churches.

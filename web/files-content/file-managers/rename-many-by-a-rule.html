@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rename many files by a rule</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } .brand svg { width: 22px; height: 22px; color: var(--accent); } h1, h2, p { margin: 0; } [hidden] { display: none !important; }
+  .page { max-width: 1160px; margin: 0 auto; padding: 24px 32px 0; } .page > header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; } .page > header > div { min-width: 0; }
+  .two { display: grid; grid-template-columns: 288px minmax(0, 1fr); gap: 32px; align-items: start; } .rule { display: grid; gap: 20px; } .rule .ui-segment { display: flex; } .rule .ui-segment button { flex: 1; padding-inline: 6px; } .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .rule > div:not(.ui-field) { display: grid; gap: 20px; }
+  .list { border-top: 1px solid var(--line-press); } .list ul { margin: 0; padding: 0; list-style: none; } .head, .list li { display: grid; grid-template-columns: 28px minmax(0, 1fr) 20px minmax(0, 1.25fr); gap: 4px 12px; align-items: center; padding: 0 8px; } .head { min-height: 40px; color: var(--text-muted); font-size: var(--fs-13); border-bottom: 1px solid var(--line); }
+  .list li { min-height: 44px; padding-block: 6px; border-bottom: 1px solid var(--line); } .list li > * { min-width: 0; overflow-wrap: anywhere; } .list li > .ui-icon { color: var(--text-muted); } .old { color: var(--text-muted); } .new { font-weight: var(--fw-medium); } .new mark { background: var(--wash-accent); color: inherit; border-radius: 3px; padding: 1px 0; } .new small { display: flex; align-items: center; gap: 6px; font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--bad); } .is-off .new { color: var(--text-muted); font-weight: var(--fw-regular); }
+  .is-clash { background: color-mix(in oklab, var(--bad) 6%, var(--surface)); }
+  .foot { position: sticky; bottom: 0; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 20px -32px 0; padding: 12px 32px; border-top: 1px solid var(--line); background: var(--surface); } .foot p { flex: 1 1 260px; display: flex; gap: 8px; align-items: center; } .foot .bad { color: var(--bad); font-weight: var(--fw-medium); } .foot .ui-icon { flex: none; }
+  @media (max-width: 860px) { .page { padding: 16px 16px 0; } .two { grid-template-columns: minmax(0, 1fr); gap: 24px; } .foot { margin-inline: -16px; padding-inline: 16px; } }
+  @media (max-width: 640px) { .head > :nth-child(n + 3) { display: none; } .head > :nth-child(2) { grid-column: 2 / 4; } .head, .list li { grid-template-columns: 28px 20px minmax(0, 1fr); padding: 10px 0; } .list li .old { grid-column: 2 / 4; } .list li > .ui-icon { grid-column: 2; } .list li .new { grid-column: 3; } .foot .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand brand" href="#x"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M10 16.500C4 12.500 5 5.500 10 2.500c5 3 6 10 0 14ZM10 18.500V8"/></svg>Fern Lane</a><nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#x">Orders</a><a class="ui-tab" href="#x">Products</a><a class="ui-tab" href="#x">Customers</a><a class="ui-tab" href="#x" aria-current="page">Files</a></nav><div class="ui-navbar__end"><span class="ui-avatar ui-avatar--sm ui-avatar--3" role="img" aria-label="Signed in as Priya">PR</span></div></header>
+<header class="ui-topbar"><span class="ui-truncate">Files</span></header>
+<main class="page">
+  <header><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="back" aria-label="Back to the folder"><i data-ui-icon="arrow-left"></i></button><div><h1 class="ui-title" id="h1" tabindex="-1" style="outline:0"></h1><p class="ui-small ui-muted">Marketing, Winter sale 2026</p></div></header>
+  <div class="two">
+    <form class="rule" id="rule" aria-label="Rule">
+      <span class="ui-segment" role="group" aria-label="Kind of rule" id="kind"><button type="button" value="number">Number</button><button type="button" value="replace">Replace</button><button type="button" value="add">Add</button></span>
+      <div data-for="number"><div class="ui-field"><label class="ui-label" for="base">New name</label><input class="ui-input" id="base" autocomplete="off" spellcheck="false" aria-describedby="base-h"><p class="ui-help" id="base-h">The number comes after it.</p></div>
+        <div class="pair"><div class="ui-field"><label class="ui-label" for="from">Start at</label><input class="ui-input ui-input--num" id="from" inputmode="numeric" autocomplete="off"></div><div class="ui-field"><label class="ui-label" for="digits">Digits</label><span class="ui-select"><select id="digits"><option value="1">1</option><option value="2">01</option><option value="3">001</option></select></span></div></div>
+        <div class="ui-field"><label class="ui-label" for="order">Count in the order of</label><span class="ui-select"><select id="order"><option value="taken">Time taken</option><option value="name">Name now</option></select></span></div>
+        <label class="ui-choice"><input class="ui-check" type="checkbox" id="skip"><span>Skip names that are taken</span></label></div>
+      <div data-for="replace"><div class="ui-field"><label class="ui-label" for="find">Find</label><input class="ui-input" id="find" autocomplete="off" spellcheck="false"></div><div class="ui-field"><label class="ui-label" for="into">Replace with</label><input class="ui-input" id="into" autocomplete="off" spellcheck="false" aria-describedby="into-h"><p class="ui-help" id="into-h">Leave it empty to take the text out.</p></div><label class="ui-choice"><input class="ui-check" type="checkbox" id="case"><span>Same capitals only</span></label></div>
+      <div data-for="add"><div class="ui-field"><label class="ui-label" for="text">Text</label><input class="ui-input" id="text" autocomplete="off" spellcheck="false"></div><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Where"><label class="ui-choice"><input class="ui-radio" type="radio" name="at" value="before"><span>Before the name</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="at" value="after"><span>After the name</span></label></div></div>
+      <p class="ui-error" id="err" role="alert" hidden></p>
+    </form>
+    <section class="list" aria-label="Names now and after"><div class="head"><input class="ui-check" type="checkbox" id="all" aria-label="Rename all"><span>Name now</span><span></span><span>New name</span></div><ul id="rows"></ul></section>
+  </div>
+  <footer class="foot" data-ui-foot><p id="sum" role="status"></p><button class="ui-btn" type="button" id="fix" hidden>Skip taken names</button><button class="ui-btn ui-btn--primary" type="button" id="go"></button></footer>
+</main>
+<script>
+{
+  const $ = (id) => document.getElementById(id), esc = ui.escape, I = ui.icon, list = $('rows');
+  const START = () => [['IMG_4471.jpg', 1], ['IMG_4472.jpg', 2], ['IMG_4475.jpg', 4], ['IMG_4473 copy.jpg', 3], ['IMG_4480.jpg', 5], ['IMG_4481.jpg', 6], ['DSC00912 Birchwell mugs on the long table, second try.jpeg', 7], ['IMG_4490.jpg', 8], ['IMG_4490.png', 9]].map(([name, taken], id) => ({ id, name, taken, on: true }));
+  /* Other files in the same folder. Their names are taken. */
+  const OTHERS = ['winter-sale-03.jpg', 'winter-sale-banner.jpg', 'Winter sale plan.docx'];
+  let files, r, renamed;
+  const cut = (n) => { const i = n.lastIndexOf('.'); return [n.slice(0, i), n.slice(i)]; }, key = (n) => n.toLowerCase(), count = (n, w = 'file') => `${n} ${w}${n === 1 ? '' : 's'}`;
+  /* Gives every ticked file its new name, as parts: [text, changed]. The ending never changes. */
+  function names() {
+    const on = files.filter((f) => f.on), left = files.filter((f) => !f.on).map((f) => key(f.name)), taken = new Set([...OTHERS.map(key), ...left]), out = new Map();
+    const order = [...on].sort((a, b) => (r.order === 'taken' ? a.taken - b.taken : a.name.localeCompare(b.name, 'en', { numeric: true }))); let n = Math.max(0, parseInt(r.from, 10) || 0);
+    for (const f of order) { const [b, e] = cut(f.name); let p;
+      if (r.kind === 'number') { const at = () => r.base + String(n).padStart(+r.digits, '0'); if (r.skip) while (taken.has(key(at() + e))) n++; p = [[at(), 1]]; n++; }
+      else if (r.kind === 'add') p = r.text ? (r.at === 'before' ? [[r.text, 1], [b, 0]] : [[b, 0], [r.text, 1]]) : [[b, 0]];
+      else { p = []; let i = 0; const hay = r.case ? b : b.toLowerCase(), nd = r.case ? r.find : r.find.toLowerCase(); if (nd) for (let k; (k = hay.indexOf(nd, i)) >= 0; i = k + nd.length) p.push([b.slice(i, k), 0], [r.into, 1]); p.push([b.slice(i), 0]); }
+      const nw = p.map((x) => x[0]).join(''); out.set(f.id, { p, e, name: nw + e, same: nw + e === f.name, empty: !nw.trim() }); }
+    const seen = {}; for (const f of on) (seen[key(out.get(f.id).name)] ??= []).push(f.id);
+    for (const f of on) { const o = out.get(f.id); o.bad = o.empty ? 'The name would be empty' : taken.has(key(o.name)) ? 'Already in this folder' : seen[key(o.name)].length > 1 ? `${seen[key(o.name)].length === 2 ? 'Two files' : count(seen[key(o.name)].length)} would get this name` : ''; }
+    return out;
+  }
+  function rows() { list.innerHTML = files.map((f) => `<li data-id="${f.id}"><input class="ui-check" type="checkbox" aria-label="Rename ${esc(f.name)}"><span class="old">${esc(f.name)}</span>${I('arrow-right', 'sm')}<span class="new"></span></li>`).join(''); }
+  /* Only the cells change while somebody types, never the fields. */
+  function draw() {
+    const out = names(), on = files.filter((f) => f.on), bad = on.filter((f) => out.get(f.id).bad), change = on.filter((f) => !out.get(f.id).same), field = r.kind === 'number' ? 'base' : r.kind === 'add' ? 'text' : 'into', wrong = (r[field].match(/[\\/:*?"<>|]/) || [])[0];
+    for (const li of list.children) { const f = files.find((x) => x.id === +li.dataset.id), o = out.get(f.id); li.querySelector('input').checked = f.on; li.classList.toggle('is-off', !f.on || (o.same && !o.bad)); li.classList.toggle('is-clash', !!o?.bad);
+      li.querySelector('.new').innerHTML = !f.on ? 'Stays as it is' : o.same && !o.bad ? 'No change' : `<span>${o.p.map(([t, c]) => (c && t ? `<mark>${esc(t)}</mark>` : esc(t))).join('')}${esc(o.e)}</span>${o.bad ? `<small>${I('alert', 'sm')}${o.bad}</small>` : ''}`; }
+    const a = $('all'); a.checked = on.length === files.length; a.indeterminate = on.length > 0 && on.length < files.length;
+    $('err').hidden = !wrong; $('err').innerHTML = wrong ? `${I('alert', 'sm')}<span>A file name cannot hold ${esc(wrong)}</span>` : ''; $(field).setAttribute('aria-invalid', !!wrong);
+    document.querySelectorAll('[data-for]').forEach((d) => { d.hidden = d.dataset.for !== r.kind; }); document.querySelectorAll('#kind button').forEach((b) => b.setAttribute('aria-pressed', b.value === r.kind));
+    const s = $('sum'); s.className = bad.length ? 'bad' : 'ui-muted'; s.innerHTML = wrong ? '<span>Nothing is renamed until the name is allowed.</span>' : bad.length ? `${I('alert')}<span>${count(bad.length, 'name')} cannot be used. Nothing is renamed until that is solved.</span>` : change.length ? '<span>Links to these files keep working.</span>' : `<span>${on.length ? 'The rule changes no name.' : 'Tick the files to rename.'}</span>`;
+    $('fix').hidden = !(r.kind === 'number' && !r.skip && bad.some((f) => out.get(f.id).bad.startsWith('Already'))); $('go').textContent = change.length ? `Rename ${count(change.length)}` : 'Rename'; $('go').disabled = !!(bad.length || wrong || !change.length); $('h1').textContent = `Rename ${count(files.length)}`;
+  }
+  const IDS = ['base', 'from', 'digits', 'order', 'find', 'into', 'text'];
+  function fill() { IDS.forEach((k) => { $(k).value = r[k]; }); $('skip').checked = r.skip; $('case').checked = r.case; document.querySelector(`[name=at][value=${r.at}]`).checked = true; }
+  $('rule').addEventListener('input', (e) => { const k = e.target.id; if (IDS.includes(k)) r[k] = e.target.value; if (k === 'skip' || k === 'case') r[k] = e.target.checked; if (e.target.name === 'at') r.at = e.target.value; draw(); });
+  $('rule').onsubmit = (e) => e.preventDefault(); $('from').addEventListener('change', () => { r.from = String(Math.max(0, parseInt(r.from, 10) || 0)); $('from').value = r.from; draw(); });
+  $('kind').addEventListener('ui:change', (e) => { r.kind = e.detail.value; draw(); });
+  list.addEventListener('change', (e) => { files.find((f) => f.id === +e.target.closest('li').dataset.id).on = e.target.checked; draw(); }); $('all').onchange = (e) => { files.forEach((f) => { f.on = e.target.checked; }); draw(); };
+  $('fix').onclick = () => { r.skip = true; $('skip').checked = true; draw(); $('go').focus(); ui.say('Taken names are skipped'); };
+  $('go').onclick = () => { const out = names(), was = files.map((f) => ({ ...f })), rule = { ...r }; let n = 0; files = files.map((f) => { const o = f.on && out.get(f.id); if (!o || o.same) return f; n++; return { ...f, name: o.name }; }).sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true })); r = { ...r, kind: 'replace', find: '', into: '' }; fill(); rows(); draw(); $('h1').focus();
+    ui.toast(`${count(n)} renamed`, { kind: 'good', action: 'Undo', ms: 10000, onAction() { files = was; r = rule; fill(); rows(); draw(); $('h1').focus(); } }); };
+  $('back').onclick = () => ui.toast('Back to the folder. No name was changed.');
+  document.addEventListener('ui:state', () => { const s = ui.state; ui.toast.clear(); files = START(); r = { kind: 'number', base: 'winter-sale-', from: '1', digits: '2', order: 'taken', skip: false, find: 'IMG_', into: 'mugs-', case: false, text: '2026-12 ', at: 'before' };
+    if (s === 'solved' || s === 'renamed') r.skip = true; if (s === 'replace') r.kind = 'replace'; if (s === 'same-name') { r.kind = 'replace'; r.find = ' copy'; r.into = ''; files[2].name = 'IMG_4473.jpg'; } if (s === 'add') r.kind = 'add'; if (s === 'not-allowed') { r.kind = 'add'; r.text = '28/12 '; } if (s === 'some') files.forEach((f, i) => { f.on = i < 4; });
+    fill(); rows(); draw(); if (s === 'renamed') queueMicrotask(() => $('go').click()); });
+}
+</script>
+</body>
+</html>

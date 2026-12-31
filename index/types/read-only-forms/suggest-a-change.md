@@ -3,7 +3,7 @@
 
 Fill in the new value. It is sent as a suggestion, and the owner accepts or declines it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/read-only-forms.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/read-only-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Records with one owner and many people who hear about changes first: customers, staff details, prices, help pages.
@@ -81,4 +81,4 @@ One column. Accept and Decline share the width under each change.
 - [Ask to edit](https://mj1618.github.io/handfeel-ux-atlas/index/types/read-only-forms/ask-to-edit.md): You can only view. "Ask to edit" sends a request, and the form opens once it is accepted.
 - [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
 - [Draft and publish](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/draft-and-publish.md) in Saving changes: Edits go into a draft. The live page changes only when you press Publish.
-- [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md): See what changed in a text, say yes or no to each change, and go back if needed.
+- [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md): See what changed or which way is better, say yes or no, and go back if needed.

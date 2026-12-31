@@ -3,8 +3,8 @@
 
 See whether a local business does what you need, what it costs and when it is open, then book or go there.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: local-business-pages/order-ahead-for-a-day, local-business-pages/first-visit-explained.
-8 options, most useful first. Usefulness 57 of 100, which is how likely a normal product needs this. Also called: local business website, small business homepage, salon website, restaurant website, tradesman website, clinic website, one-page website, opening hours page, price list page, quote form page, online check-in, gym website, fitness studio website, yoga studio website, climbing wall website, first visit page, what to expect page, trial class page, free trial page, new here page, bakery website, cake shop website, florist website, order for pickup, click and collect, pre-order page, beauty salon website, nail salon website, lash studio website, style gallery, lookbook, book from a photo.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: local-business-pages/order-ahead-for-a-day, local-business-pages/first-visit-explained, local-business-pages/on-tonight-first, local-business-pages/how-do-you-want-to-feel.
+10 options, most useful first. Usefulness 57 of 100, which is how likely a normal product needs this. Also called: local business website, small business homepage, salon website, restaurant website, tradesman website, clinic website, one-page website, opening hours page, price list page, quote form page, online check-in, gym website, fitness studio website, yoga studio website, climbing wall website, first visit page, what to expect page, trial class page, free trial page, new here page, bakery website, cake shop website, florist website, order for pickup, click and collect, pre-order page, beauty salon website, nail salon website, lash studio website, style gallery, lookbook, book from a photo, bar website, pub website, what is on tonight, pub quiz page, live music tonight, spa website, massage website, wellness website, treatment finder, spa packages.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people turn up without an appointment and wait: **Walk-in page with live wait times** (`walk-in-wait-times-page`). They pick the quieter branch and queue from home with two presses and two fields. Only with somebody who keeps the list right.
 - If new people hesitate because they do not know what happens: gym, yoga, climbing, clinic: **First visit, minute by minute** (`first-visit-explained`). It goes through the first hour minute by minute, shows the person who meets them, and books that hour.
 - If you make things for a day, and people collect them: bread, cakes, flowers, meat: **Order ahead for a day** (`order-ahead-for-a-day`). The day comes first, so people see only what is made then and until when they can order it.
+- If every evening is different: pub, bar, small stage: **Pub website, on tonight first** (`on-tonight-first`). It answers “what is on, until when, is there a table” for tonight, and the next six evenings are one press away.
+- If people know how they want to feel, but not what the treatment is called: **Spa website, choose how you want to feel** (`how-do-you-want-to-feel`). One picture leads to three fitting treatments with time and price, for them or as a gift.
 
 ## Compare
 
@@ -29,6 +31,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Request a quote page | Kinds of job, usual cost | 5, or a price by message | A range, exact later | Good: examples with prices | Answer promised for next day | High: answers every day |
 | Order ahead for a day | Days, and what is made then | No booking: order for Saturday | Yes, at every product | Shows what you make when | Orders until the cut-off | Days, amounts and cut-offs |
 | First visit, minute by minute | The first hour, step by step | 2, plus the name | Free visit first, prices below | The whole page is for them | Next free first visits | Steps, coach and times |
+| Pub website, on tonight first | Tonight’s event, hours, tables | 3, plus the name | Drinks further down | Shows the mood of tonight | Next open evening | High: every evening |
+| Spa website, choose how you want to feel | Four feelings as pictures | 2, plus 2 fields | On every treatment | Good: no names to know | Works the same | Low: treatments rarely change |
 | Walk-in page with live wait times | Wait at each branch | 5, or 2 to queue today | Cuts first, full list below | Fine for simple jobs | First free time to book | Highest: list kept all day |
 
 ## Options
@@ -68,7 +72,17 @@ Choose the day you collect, see what is made then, and reserve it with your name
 What happens in the first hour, who meets you, what to bring, and a free time to book. Best for: Gyms, yoga and dance studios, climbing walls, clinics: places people are shy to walk into. Avoid when: Everybody knows how it goes, as in a café: then hours and address come first.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/first-visit-explained.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/local-business-pages/previews/first-visit-explained.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/local-business-pages/previews/first-visit-explained-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/local-business-pages/first-visit-explained.html)
 
-### 8. Walk-in page with live wait times (`walk-in-wait-times-page`)
+### 8. Pub website, on tonight first (`on-tonight-first`)
+
+The first screen is tonight: what is on, until when it is open, and if a table is free. Best for: Pubs, bars, small stages and cafés with something different every evening. Avoid when: Every evening is the same: then hours and address come first.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/on-tonight-first.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/local-business-pages/previews/on-tonight-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/local-business-pages/previews/on-tonight-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/local-business-pages/on-tonight-first.html)
+
+### 9. Spa website, choose how you want to feel (`how-do-you-want-to-feel`)
+
+Press rested, less sore, fresh or time for two, and see fitting treatments with time and price. Best for: Spas, massage and beauty houses with many treatments, and places people give as a present. Avoid when: Guests are regulars who ask for one treatment by name: take the price list.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/how-do-you-want-to-feel.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/local-business-pages/previews/how-do-you-want-to-feel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/local-business-pages/previews/how-do-you-want-to-feel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/local-business-pages/how-do-you-want-to-feel.html)
+
+### 10. Walk-in page with live wait times (`walk-in-wait-times-page`)
 
 Shows the wait at each branch now, and lets you join the queue from home. Best for: Barbers, walk-in clinics, repair counters and restaurants without reservations. Avoid when: Nobody can keep the list up to date, or almost everything is booked ahead. In the test: Two big numbers, one choice, and you are in the queue. Anything but a cut today is a side door.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/walk-in-wait-times-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/local-business-pages/previews/walk-in-wait-times-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/local-business-pages/previews/walk-in-wait-times-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/local-business-pages/walk-in-wait-times-page.html)
@@ -90,6 +104,7 @@ Shows the wait at each branch now, and lets you join the queue from home. Best f
 - "We will get back to you" without a time.
 - A wait shown from an hour ago as if it were now.
 - A chat bubble or newsletter pop-up over the Call button on a phone.
+- An event from last week on the first screen. Without an event, say it is a quiet night.
 
 ## Test results
 
@@ -120,6 +135,6 @@ Goals:
 
 ## Often used with it
 
-[Appointment booking pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen.md), [Contact pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [FAQ pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages.md), [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md), [Hero sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/heroes.md), [Testimonials and social proof](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections.md), [Navbars](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md), [About pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/about-pages.md), [Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [Landing page designs](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-page-designs.md), [Calls to action, newsletter and contact](https://mj1618.github.io/handfeel-ux-atlas/index/types/calls-to-action.md), [Services sections and pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/services-pages.md), [Shop home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages.md), [Directory pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages.md)
+[Appointment booking pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen.md), [Contact pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [FAQ pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages.md), [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md), [Hero sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/heroes.md), [Testimonials and social proof](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections.md), [Navbars](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md), [About pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/about-pages.md), [Event listing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-discovery-pages.md), [Gift cards and vouchers](https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-vouchers.md), [Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [Landing page designs](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-page-designs.md), [Calls to action, newsletter and contact](https://mj1618.github.io/handfeel-ux-atlas/index/types/calls-to-action.md), [Services sections and pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/services-pages.md), [Shop home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages.md), [Directory pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=local-business-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages.json

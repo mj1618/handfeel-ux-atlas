@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which home loan is for you? A decision tree</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, p { margin: 0; }
+  .wrap { max-width: 1216px; margin-inline: auto; padding: var(--sp-8) var(--sp-8) var(--sp-10); }
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-6); } h1 { font-family: var(--font-display); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; }
+  .tree { position: relative; margin-top: var(--sp-6); } .tree svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; } .tree path { fill: none; stroke: var(--line-press); stroke-width: 1.5; } .tree path.is-on { stroke: var(--accent); stroke-width: 4; }
+  .q, .out { display: flex; flex-direction: column; justify-content: center; padding: 8px 12px; font: inherit; font-size: var(--fs-14); line-height: 20px; text-align: left; color: var(--text); overflow-wrap: anywhere; cursor: pointer; }
+  .q { border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); } .out { border: 1px solid transparent; border-radius: var(--r-lg); background: var(--surface-2); font-weight: var(--fw-strong); } .q small, .out small { font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .q:hover, .out:hover { border-color: var(--text-muted); } .q.is-on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); } .out.is-on { background: var(--accent); color: var(--on-accent); } .out.is-on small { color: inherit; }
+  .a { min-height: 32px; padding: 4px 9px; border: 1px solid var(--line-press); border-radius: 99px; background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); white-space: nowrap; cursor: pointer; font-variant-numeric: tabular-nums; } .a:hover { background: color-mix(in oklab, var(--text) 6%, var(--surface)); } .a.is-on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .tree > :is(.q, .out, .a) { position: absolute; } .tree > .q, .tree > .out { width: var(--w); min-height: 64px; transform: translateY(-50%); } .tree > .a { transform: translate(-100%, -50%); }
+  .down { display: none; margin: var(--sp-5) 0 0; } .down ul { margin: 0; padding: 0; list-style: none; } .down li { margin-top: var(--sp-2); } .down .q, .down .out { width: 100%; min-height: 44px; } .down li > .hop { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--sp-2); align-items: center; } .down .a { min-height: 44px; min-width: 64px; } .down li > ul { margin-left: 14px; padding-left: 12px; border-left: 2px solid var(--line-press); } .down li.is-on > ul { border-color: var(--accent); }
+  .way { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-5); min-height: 72px; margin-top: var(--sp-6); padding: var(--sp-4) 0 0; border-top: 1px solid var(--line); } .way > div { flex: 1 1 340px; min-width: 0; } .way b { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .way p { text-wrap: pretty; } .way__b { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .src { margin-top: var(--sp-4); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  @media (max-width: 1139px) { .wrap { max-width: 640px; } .tree { display: none; } .down { display: block; } }
+  @media (max-width: 640px) { html { --bar-bottom: 150px; } .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-6); } .way { position: sticky; bottom: 0; margin-inline: calc(-1 * var(--sp-4)); padding: var(--sp-3) var(--sp-4); min-height: 0; background: var(--surface); } .way > div { flex-basis: 100%; } .way .ui-btn { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top"><h1>Which home loan is for you?</h1><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="counts"><span>Show how many went each way</span></label></div>
+  <div class="tree" id="tree" role="group" aria-label="Decision tree"></div>
+  <div class="down" id="down"></div>
+  <div class="way" id="way" role="status"></div>
+  <p class="src">Example rules of an invented lender. A guide, not an offer.</p>
+</main>
+<script>
+{
+  const $ = (id) => document.getElementById(id);
+  /* A question has answers, [word, people, what follows]. An outcome has none. n = people last month. */
+  const T = { q: 'Will you live in the home yourself?', s: 'Live in it', to: [
+    ['Yes', { q: 'Is a buyer a citizen or permanent resident?', s: 'Citizen or resident', to: [
+      ['Yes', { q: 'Is your income from a business under 2 years old?', s: 'New business', to: [
+        ['No', { q: 'Are repayments and debts under 35% of income?', s: 'Under 35%', to: [
+          ['Yes', { o: 'This home loan', p: 'You can probably get it, from a deposit of 5%.', b: 'Apply for this loan', n: 612 }],
+          ['No', { o: 'A smaller loan', p: 'A cheaper home, a larger deposit or fewer debts can make it fit.', b: 'See what would fit', n: 208 }]] }],
+        ['Yes', { o: 'Talk to us first', p: 'We look at your business figures together. It takes 15 minutes.', b: 'Book a call', n: 74 }]] }],
+      ['Not sure', { o: 'Check your visa', p: 'Send us your visa letter. We tell you the same day.', b: 'Send the letter', n: 31 }],
+      ['No', { o: 'Visa home loan', p: 'For buyers on a temporary visa, from a deposit of 20%.', b: 'See the visa home loan', n: 95 }]] }],
+    ['No', { o: 'Rental property loan', p: 'For homes you rent out, from a deposit of 10%.', b: 'See the rental property loan', n: 220 }]] };
+  const all = []; let row = 0, on = null, counts = false; const W = 138, GAP = 96, STEP = 93;
+  (function walk(n, up, word, depth) { n.id = all.length; n.up = up; n.word = word; n.depth = depth; all.push(n); if (n.to) { n.to.forEach(([w, c]) => walk(c, n, w, depth + 1)); n.n = n.to.reduce((s, [, c]) => s + c.n, 0); n.y = (n.to[0][1].y + n.to.at(-1)[1].y) / 2; } else n.y = STEP * row++ + 42; n.x = depth * (W + GAP); })(T, null, '', 0);
+  const route = (n) => { const r = []; for (; n; n = n.up) r.unshift(n); return r; }, share = (n) => `${Math.round((n.n / n.up.n) * 100)}%`, num = (n) => n.toLocaleString('en-AU');
+  const box = (n, lit) => `<button type="button" class="${n.to ? 'q' : 'out'}${lit ? ' is-on' : ''}" data-n="${n.id}"${lit ? ' aria-current="true"' : ''}><span>${n.q || n.o}</span>${counts ? `<small>${num(n.n)} people</small>` : ''}</button>`;
+  const pill = (n, lit) => `<button type="button" class="a${lit ? ' is-on' : ''}" data-n="${n.id}" aria-pressed="${lit}" aria-label="${n.up.s}: ${n.word}${counts ? `, ${share(n)}` : ''}">${n.word}${counts ? ` ${share(n)}` : ''}</button>`;
+  const at = (html, x, y) => html.replace('<button ', `<button style="left:${x}px;top:${y}px" `);
+  function draw() {
+    const r = on === null ? [] : route(all[on]), lit = (n) => r.includes(n);
+    const line = (n) => { const x1 = n.up.x + W, x2 = n.x, m = x1 + 18; return `<path d="M${x1} ${n.up.y} H${m - 8} Q${m} ${n.up.y} ${m} ${n.up.y + Math.sign(n.y - n.up.y) * Math.min(8, Math.abs(n.y - n.up.y))} V${n.y - Math.sign(n.y - n.up.y) * Math.min(8, Math.abs(n.y - n.up.y))} Q${m} ${n.y} ${m + 8} ${n.y} H${x2}" class="${lit(n) ? 'is-on' : ''}"${counts ? ` style="stroke-width:${Math.max(1.5, (n.n / T.n) * 14)}"` : ''}/>`; };
+    const kids = all.slice(1); $('tree').style.cssText = `--w:${W}px;height:${STEP * row}px;width:${4 * (W + GAP) + W}px`;
+    $('tree').innerHTML = `<svg aria-hidden="true">${kids.filter((n) => !lit(n)).map(line).join('')}${kids.filter(lit).map(line).join('')}</svg>` + all.map((n) => (n.up ? at(pill(n, lit(n)), n.x - 5, n.y) : '') + at(box(n, lit(n)), n.x, n.y)).join('');
+    /* narrow: the same tree from top to bottom. Short branches first, so that a question stays near its answers */
+    const li = (n) => `<li class="${lit(n) ? 'is-on' : ''}"><div class="hop">${pill(n, lit(n))}${box(n, lit(n))}</div>${n.to ? kidsOf(n) : ''}</li>`, kidsOf = (n) => `<ul>${[...n.to].map(([, c]) => c).sort((a, b) => !!a.to - !!b.to).map(li).join('')}</ul>`;
+    $('down').innerHTML = `<ul><li class="${lit(T) ? 'is-on' : ''}">${box(T, lit(T))}${kidsOf(T)}</li></ul>`;
+    const n = all[on]; $('way').innerHTML = !n || n === T ? '<div><p class="ui-muted">Press an answer, or go straight to a result to see what leads there.</p></div>'
+      : `<div><b>${n.o || `Next: ${n.q}`}</b><p>${n.p || ''} <span class="ui-muted">${r.slice(1).map((x) => `${x.up.s}: ${x.word.toLowerCase()}`).join(', ')}.</span></p></div><div class="way__b"><button class="ui-btn" type="button" data-clear>Clear</button>${n.b ? `<button class="ui-btn ui-btn--primary" type="button" data-go>${n.b}</button>` : ''}</div>`;
+  }
+  const light = (id, el) => { const pillHad = el?.classList.contains('a'), root = el?.closest('.tree, .down'), same = el?.dataset.n; on = id; draw(); if (root) root.querySelector(`${pillHad ? '.a' : ':is(.q, .out)'}[data-n="${same}"]`)?.focus({ preventScroll: true }); };
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-n]'); if (b) { light(+b.dataset.n === on ? null : +b.dataset.n, b); return; } if (e.target.closest('[data-clear]')) { on = null; draw(); [...document.querySelectorAll('[data-n="0"]')].find((x) => x.offsetParent)?.focus(); } if (e.target.closest('[data-go]')) ui.toast(`${all[on].o} opens here, with your answers.`); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && on !== null) { on = null; draw(); [...document.querySelectorAll('[data-n="0"]')].find((x) => x.offsetParent)?.focus({ preventScroll: true }); } });
+  $('counts').onchange = (e) => { counts = e.target.checked; draw(); };
+  document.addEventListener('ui:state', () => { const s = hf.preview && ui.state === 'default' ? 'result' : ui.state, find = (o) => all.find((n) => n.o === o).id; counts = s === 'with-counts'; $('counts').checked = counts; on = s === 'result' ? find('This home loan') : s === 'another-answer' ? find('Visa home loan') : s === 'halfway' ? 2 : null; draw(); });
+}
+</script>
+</body>
+</html>

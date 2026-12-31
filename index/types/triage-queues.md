@@ -3,8 +3,8 @@
 
 Work through what is waiting, in the right order, without losing any of it.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: triage-queues/next-opens-by-itself.
-8 options, most useful first. Usefulness 69 of 100, which is how likely a normal product needs this. Also called: inbox, review queue, triage, worklist, to-do queue, moderation queue, approval queue, needs attention, action items, play mode, snooze, claim queue, shared inbox queue, remind me later, defer, reschedule all, recommendations list, save and next, open next after saving, next in overview, auto-advance, next ticket, after saving.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: triage-queues/next-opens-by-itself, triage-queues/jump-to-the-next-spot.
+9 options, most useful first. Usefulness 69 of 100, which is how likely a normal product needs this. Also called: inbox, review queue, triage, worklist, to-do queue, moderation queue, approval queue, needs attention, action items, play mode, snooze, claim queue, shared inbox queue, remind me later, defer, reschedule all, recommendations list, save and next, open next after saving, next in overview, auto-advance, next ticket, after saving, next waiting request, next needs attention, jump to next pending, go to next unread, next unresolved, jump to next comment, waiting for me, F8 next.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the list is never empty and things have deadlines: **Queue with a stop line** (`safe-to-stop`). It answers when the day is done. The other lists leave the counting to you.
 - If somebody returns to a pile of late work: **Reschedule overdue items** (`spread-the-overdue`). One plan replaces changing dates one by one.
 - If the list holds suggestions people often refuse: **Dismiss with scope** (`no-with-a-scope`). The same unwanted suggestion stops coming back.
+- If questions for one person are scattered inside many records, and they work elsewhere: **Jump to the next spot that waits for me** (`jump-to-the-next-spot`). One key goes to the exact place and back again, so nobody has to open the queue.
 
 ## Compare
 
@@ -27,6 +28,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Next one opens after saving | One full record, the next named | 2: choose, save | 5 to 100, any kind | Not noticing the page changed | Good: buttons under the thumb | Low: remember list and order |
 | Shared queue with claim | List, names, and your own | 2: take, answer | Any, always refilling | Work held but not done | Good: yours on top | High: live, holds, clashes |
 | Snooze until date or reply | A short list, minus the waiting | 2: open, answer | Up to 50 | Putting off again and again | Good: days in a sheet | Medium: needs events |
+| Jump to the next spot that waits for me | The record, scrolled to the question | 2: jump, answer | 1 to 15 for you | Losing your place, so keep it | Good: a bar under the thumb | Medium: places inside records |
 | Queue with a stop line | Today, a line, the rest | 2: open, answer | 20 to 400 with due times | Wrong due times or estimates | Good: answer on top | Medium: due times, minutes |
 | Reschedule overdue items | Five days side by side | None, it only plans | 5 to 50 late | New dates that slip too | Fair: days stacked | Medium: needs planned hours |
 | Dismiss with scope | Suggestions, how far no goes | 1 | 3 to 30 | Silencing too much | Good: choices stacked | Low |
@@ -58,17 +60,22 @@ A team works from one list. Take one, and your name on it tells the others. Best
 Put a row away until a day you choose. It comes back sooner if the person writes. Best for: Work that waits for a photo, an answer or a delivery, in any inbox or task list. Avoid when: The thing could be decided now, or others need to see it all the time. In the test: Two presses and it is gone, with a sentence that says when it returns. That sentence makes it easy to let go.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/later-with-a-date.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/lists/triage-queues/previews/later-with-a-date.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/lists/triage-queues/previews/later-with-a-date-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/lists/triage-queues/later-with-a-date.html)
 
-### 6. Queue with a stop line (`safe-to-stop`)
+### 6. Jump to the next spot that waits for me (`jump-to-the-next-spot`)
+
+One key opens the next record that needs you, scrolled to the exact question. Another key goes back. Best for: Managers, editors and owners who do their own work and are asked something inside bills, orders, comments and documents. Avoid when: Answering is the whole job: start from a queue. Or everything can be answered without its record: use a list with the answer in the row.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/jump-to-the-next-spot.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/lists/triage-queues/previews/jump-to-the-next-spot.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/lists/triage-queues/previews/jump-to-the-next-spot-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/lists/triage-queues/jump-to-the-next-spot.html)
+
+### 7. Queue with a stop line (`safe-to-stop`)
 
 New idea, not seen in a product yet. Say when you are back. A line in the list shows how far you must get before you can stop. Best for: Queues that never run empty and have due times: support, orders, claims, back office. Avoid when: Items have no due time, or everything has to be done today anyway. In the test: The title answers the question people have at the end of a day. Everything else works like a plain list.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/safe-to-stop.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/lists/triage-queues/previews/safe-to-stop.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/lists/triage-queues/previews/safe-to-stop-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/lists/triage-queues/safe-to-stop.html)
 
-### 7. Reschedule overdue items (`spread-the-overdue`)
+### 8. Reschedule overdue items (`spread-the-overdue`)
 
 Late work is laid over the coming days that have room. You see every new date first. Best for: The first morning after a holiday or an illness, or after a week that went wrong. Avoid when: The dates are fixed by law or by a contract. Then nothing may move, only be done. In the test: A pile of 14 turns into a week that looks possible. It is a planning step, not a place to work.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/spread-the-overdue.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/lists/triage-queues/previews/spread-the-overdue.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/lists/triage-queues/previews/spread-the-overdue-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/lists/triage-queues/spread-the-overdue.html)
 
-### 8. Dismiss with scope (`no-with-a-scope`)
+### 9. Dismiss with scope (`no-with-a-scope`)
 
 Press No thanks, then choose how far it goes: this time, until October, or always. Best for: Suggestions, tips and automatic warnings that come back again and again. Avoid when: Each item is a real decision about one person or one payment. There a no is just a no. In the test: A plain no is still one press, and the wider choices are there without asking for attention.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/no-with-a-scope.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/lists/triage-queues/previews/no-with-a-scope.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/lists/triage-queues/previews/no-with-a-scope-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/lists/triage-queues/no-with-a-scope.html)
@@ -86,6 +93,8 @@ Press No thanks, then choose how far it goes: this time, until October, or alway
 - Snoozing past the deadline without a warning.
 - An empty list when loading failed. Say that it failed, or people think they are done.
 - Opening the next record without saying what happened to the last one. Name what was saved, with Undo.
+- A link that opens the record at its top, and the person searches for the question again. Go to the exact place.
+- No way back after a jump. Bring back the page, the scroll position and the cursor.
 
 ## Test results
 
@@ -118,6 +127,6 @@ Goals:
 
 ## Often used with it
 
-[Help desk pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen.md), [CRM screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md), [Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Shop admin order pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Notification centres](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md), [List with detail and split views](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail.md), [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Empty states](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Sorting a list](https://mj1618.github.io/handfeel-ux-atlas/index/types/sorting.md), [Payments in and reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md), [To-do cards and insights](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Appointment booking pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen.md), [Focus rings and keyboard focus](https://mj1618.github.io/handfeel-ux-atlas/index/types/keyboard-focus.md)
+[Help desk pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen.md), [CRM screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md), [Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Shop admin order pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Notification centres](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md), [List with detail and split views](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail.md), [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Empty states](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Launchers and command menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Sorting a list](https://mj1618.github.io/handfeel-ux-atlas/index/types/sorting.md), [Payments in and reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md), [To-do cards and insights](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Appointment booking pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen.md), [Focus rings and keyboard focus](https://mj1618.github.io/handfeel-ux-atlas/index/types/keyboard-focus.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=triage-queues. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.json

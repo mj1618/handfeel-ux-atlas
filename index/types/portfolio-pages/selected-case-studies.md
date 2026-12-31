@@ -3,7 +3,7 @@
 
 Three to five projects told in full on the page, each beside a large picture.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Agencies, consultants, product designers and architects, where one client is worth weeks of writing.

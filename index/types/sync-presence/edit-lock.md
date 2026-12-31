@@ -3,7 +3,7 @@
 
 One person edits; the others see the form as read-only and can ask or take over.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Contracts, articles, price lists, case notes: records one person should finish before the next.
@@ -87,5 +87,6 @@ The line stacks: face and words, then two buttons side by side. Your unsaved tex
 
 - [Collision warning](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence/colleague-is-on-it.md): “Priya is writing a reply” stands above your own reply, before you answer twice.
 - [Edit conflict: compare and choose](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/someone-else-changed-it.md) in Saving changes: A colleague saved first: see both versions side by side and choose which to keep.
-- [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md): See what changed in a text, say yes or no to each change, and go back if needed.
+- [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md): See what changed or which way is better, say yes or no, and go back if needed.
 - [Live presence avatars](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars/who-is-here-now.md) in People and avatars: Shows who has the page open right now; press an avatar to follow them.
+- Alternative to [Open in another tab](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence/open-in-another-tab.md): You have this open twice. Use it here, go to the other tab, or only read in this one.

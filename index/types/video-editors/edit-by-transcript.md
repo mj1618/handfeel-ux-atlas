@@ -3,7 +3,7 @@
 
 Delete words in the transcript and they are cut from the video.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Talks, lessons, interviews, screen recordings and calls, edited by people who are not film editors
@@ -80,3 +80,4 @@ The video sticks to the top. One tap chooses a word, a second tap chooses everyt
 - [Cut on the sound wave](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors/sound-wave-cutter.md): Drag across the wave to remove any piece. Long silences go with one press.
 - [Player with transcript](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages/player-with-transcript.md) in Video and audio pages: Everything that is said stands beside the video. Search it, press a sentence, hear it.
 - [Text and block editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md): Let someone write and format text, from a short field to a long page.
+- Alternative to [Clip from chosen lines](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors/clip-from-chosen-lines.md): Mark lines in the text of a long recording and get a short clip of them with captions.
