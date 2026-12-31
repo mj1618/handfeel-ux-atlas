@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search earlier translations</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+[hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+h1, h2, h3, p, ul, ol { margin: 0; } main ul, main ol { padding: 0; list-style: none; } p { text-wrap: pretty; }
+h1 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.wrap { width: min(var(--w, 1080px), 100% - 64px); margin-inline: auto; } main { padding-block: 32px 56px; }
+.bar { border-bottom: 1px solid var(--line); } .bar .wrap { display: flex; align-items: center; gap: 4px 12px; min-height: 56px; } .bar p { color: var(--text-muted); } .bar .pos { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+.lg { color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-medium); display: block; margin-bottom: 6px; }
+.src { font-size: 22px; line-height: 32px; letter-spacing: -.005em; margin-bottom: 24px; overflow-wrap: anywhere; } textarea.de { font-size: 18px; line-height: 28px; padding: 12px 14px; min-height: 112px; resize: vertical; }
+.act { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
+@media (max-width: 860px) { .wrap { width: calc(100% - 32px); } main { padding-block: 20px 40px; } .src { font-size: 20px; line-height: 28px; margin-bottom: 16px; } .bar .wrap { min-height: 52px; } .bar .lang { display: none; } }
+/* this option */
+.wrap { --w: 960px; } .find { max-width: 520px; } .now { padding-bottom: 24px; margin-bottom: 24px; border-bottom: 1px solid var(--line); } .now .src { margin: 0; } .w { font: inherit; color: inherit; letter-spacing: inherit; border: 0; background: none; padding: 2px 1px; margin: 0; border-radius: 4px; cursor: pointer; } .w:hover { background: var(--wash-2); } .w[aria-pressed="true"] { background: var(--wash-accent); box-shadow: inset 0 -2px var(--accent); }
+.ways { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 8px; } .ways button { display: grid; justify-items: start; gap: 0; padding: 10px 16px; min-width: 132px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; } .ways b { font-size: 18px; line-height: 26px; overflow-wrap: anywhere; } .ways span { color: var(--text-muted); font-size: var(--fs-13); } .ways button:hover { background: var(--wash-1); } .ways button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); }
+.hits > li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 4px 28px; padding: 14px 0; border-top: 1px solid var(--line); align-items: start; } .hits p { font-size: var(--fs-16); line-height: 24px; } .hits small { grid-column: 1 / 3; color: var(--text-muted); font-size: var(--fs-13); } .hits mark { background: none; color: inherit; font-weight: var(--fw-strong); padding: 0; } .hits .ui-btn { grid-column: 3; grid-row: 1 / span 2; } .cnt { margin: 12px 0 8px; color: var(--text-muted); }
+@media (max-width: 700px) { .hits > li { grid-template-columns: minmax(0, 1fr) auto; } .hits p { grid-column: 1; } .hits small { grid-column: 1; } .hits .ui-btn { grid-column: 2; grid-row: 1 / span 3; } .hits .en { color: var(--text-muted); order: 1; font-size: 14px; } .hits .de { order: 0; } .hits small { order: 2; } .ways button { flex: 1 1 auto; min-width: 104px; padding: 8px 14px; } .ways b { font-size: 16px; line-height: 24px; } .w { padding-block: 4px; } }
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap"><h1>Invoices help page</h1><p class="lang">English to German</p></div></header>
+<main class="wrap"><section class="now"><span class="lg" id="sl">Press a word to see how it was translated before</span><p class="src" id="src" role="toolbar" aria-labelledby="sl"></p></section>
+<div class="ui-field find"><label class="ui-label" for="q">Search earlier translations</label><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" placeholder="English or German" autocomplete="off" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></div>
+<div class="ways" id="ways" role="group" aria-label="Translated as"></div><p class="cnt" id="cnt" role="status"></p><ul class="hits" id="hits"></ul></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+/* the page to translate */
+const DOC = [
+  ['Send the invoice to your customer by email.', 'Senden Sie die Rechnung per E-Mail an Ihren Kunden.'],
+  ['You can change the due date until the invoice is paid.', 'Sie können das Fälligkeitsdatum ändern, bis die Rechnung bezahlt ist.'],
+  ['Harrow Pay sends a reminder three days after the due date.', 'Harrow Pay sendet drei Tage nach dem Fälligkeitsdatum eine Zahlungserinnerung.'],
+  ['Create a credit note if the customer returns an item.', 'Erstellen Sie eine Gutschrift, wenn der Kunde einen Artikel zurückgibt.'],
+  ['Drafts are deleted after 90 days.', 'Entwürfe werden nach 90 Tagen gelöscht.'],
+  ['Only the owner can cancel an invoice.', 'Nur der Inhaber kann eine Rechnung stornieren.'],
+  ['The customer pays by card or bank transfer.', 'Der Kunde zahlt per Karte oder Überweisung.'],
+  ['Choose a date and press Save.', 'Wählen Sie ein Datum und drücken Sie auf Speichern.']];
+/* earlier translations: English, German, where from, who, when */
+const TM = [
+  ['Harrow Pay sends a reminder seven days after the due date.', 'Harrow Pay sendet sieben Tage nach dem Fälligkeitsdatum eine Zahlungserinnerung.', 'Payments help page', 'Jana Vogt', '12 November 2026'],
+  ['Harrow Pay sends a receipt after the payment.', 'Harrow Pay sendet nach der Zahlung eine Quittung.', 'Payments help page', 'Jana Vogt', '12 November 2026'],
+  ['Send the invoice to your customer by email.', 'Senden Sie die Rechnung per E-Mail an Ihren Kunden.', 'First steps', 'Jana Vogt', '3 October 2026'],
+  ['Send the invoice to your customer by email.', 'Schicken Sie Ihrem Kunden die Rechnung per Mail.', 'Newsletter May', 'Oliver Brandt', '6 May 2025'],
+  ['Send the invoice to your customer by post.', 'Senden Sie die Rechnung per Post an Ihren Kunden.', 'First steps', 'Jana Vogt', '3 October 2026'],
+  ['You can change the due date until the invoice is sent.', 'Sie können das Fälligkeitsdatum ändern, bis die Rechnung gesendet ist.', 'First steps', 'Jana Vogt', '3 October 2026'],
+  ['Create a credit note if the customer returns the goods.', 'Erstellen Sie eine Gutschrift, wenn der Kunde die Ware zurückgibt.', 'Returns help page', 'Oliver Brandt', '18 August 2026'],
+  ['Drafts are deleted after 30 days.', 'Entwürfe werden nach 30 Tagen gelöscht.', 'Settings', 'Jana Vogt', '9 September 2026'],
+  ['Only the owner can delete an invoice.', 'Nur der Inhaber kann eine Rechnung löschen.', 'Roles and rights', 'Jana Vogt', '21 July 2026'],
+  ['The customer pays by card.', 'Der Kunde zahlt per Karte.', 'Payments help page', 'Jana Vogt', '12 November 2026']].map(([en, de, from, who, when]) => ({ en, de, from, who, when }));
+const toks = (s) => s.toLowerCase().replace(/[.,;:!?]/g, '').split(/\s+/);
+/* 100 = the same words. Otherwise: words to change, add or take out, as a share of the longer sentence */
+const score = (a, b) => { if (a === b) return 100; const x = toks(a), y = toks(b); let row = y.map((_, j) => j + 1); row.unshift(0); x.forEach((w, i) => { const n = [i + 1]; y.forEach((v, j) => n.push(Math.min(row[j + 1] + 1, n[j] + 1, row[j] + (w === v ? 0 : 1)))); row = n; }); return Math.min(99, Math.round(100 * (1 - row[y.length] / Math.max(x.length, y.length)))); };
+/* one number is the only difference: put the new number in */
+const numbers = (en, m) => { const n = (s) => s.match(/\d+/g) || [], a = n(en), b = n(m.en); if (a.length !== 1 || b.length !== 1 || a[0] === b[0] || en.replace(/\d+/, '#') !== m.en.replace(/\d+/, '#') || !m.de.includes(b[0])) return null; return { de: m.de.replace(b[0], a[0]), was: b[0], now: a[0] }; };
+const matches = (en, least = 50) => TM.map((m) => { const n = numbers(en, m); return { ...m, p: n ? 99 : score(en, m.en), num: n, de: n ? n.de : m.de }; }).filter((m) => m.p >= least).sort((a, b) => b.p - a.p);
+/* the words that differ: [only before, only now] in turn */
+const diff = (a, b) => { const x = a.split(' '), y = b.split(' '), L = x.map(() => []).concat([[]]); for (let i = x.length; i >= 0; i--) for (let j = y.length; j >= 0; j--) L[i][j] = i === x.length || j === y.length ? 0 : x[i] === y[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]); const o = []; let i = 0, j = 0; const at = (k) => { if (o.at(-1)?.k !== k) o.push({ k, w: [] }); return o.at(-1).w; }; while (i < x.length || j < y.length) { if (i < x.length && j < y.length && x[i] === y[j]) { at('=').push(x[i]); i++; j++; } else if (i < x.length && (j === y.length || L[i + 1][j] >= L[i][j + 1])) at('-').push(x[i++]); else at('+').push(y[j++]); } return o; };
+/* this option */
+[['A reminder does not cost the customer anything.', 'Eine Zahlungserinnerung kostet den Kunden nichts.', 'Payments help page', 'Jana Vogt', '12 November 2026'], ['Stop all reminders for this customer.', 'Senden Sie diesem Kunden keine Zahlungserinnerungen mehr.', 'Payments help page', 'Jana Vogt', '12 November 2026'], ['Write your own text for each reminder.', 'Schreiben Sie für jede Zahlungserinnerung einen eigenen Text.', 'Settings', 'Jana Vogt', '9 September 2026'], ['The third reminder is a formal demand.', 'Das dritte Schreiben ist eine Mahnung.', 'Payments help page', 'Oliver Brandt', '14 March 2025'], ['We send two reminders before a debt collector is called.', 'Wir senden zwei Mahnungen, bevor ein Inkassobüro eingeschaltet wird.', 'Terms of business', 'Oliver Brandt', '14 March 2025'], ['Set a reminder in your calendar.', 'Stellen Sie eine Erinnerung in Ihrem Kalender ein.', 'Bookings help page', 'Jana Vogt', '2 June 2026'], ['You can cancel your plan at any time.', 'Sie können Ihren Tarif jederzeit kündigen.', 'Plans and prices', 'Jana Vogt', '30 April 2026'], ['Cancel the upload with Escape.', 'Mit Escape brechen Sie das Hochladen ab.', 'Files help page', 'Oliver Brandt', '5 February 2025'], ['How to cancel an invoice', 'So stornieren Sie eine Rechnung', 'Invoices, old page', 'Oliver Brandt', '5 February 2025'], ['The due date stands at the top of the invoice.', 'Das Fälligkeitsdatum steht oben auf der Rechnung.', 'First steps', 'Jana Vogt', '3 October 2026']].forEach(([en, de, from, who, when]) => TM.push({ en, de, from, who, when }));
+/* known partners of a word: [English forms], then each German word with its forms */
+const PAIR = [[['reminder', 'reminders'], ['Zahlungserinnerung', 'Zahlungserinnerungen'], ['Mahnung', 'Mahnungen'], ['Erinnerung']], [['cancel'], ['stornieren'], ['kündigen'], ['abbrechen', 'brechen']], [['invoice', 'invoices'], ['Rechnung', 'Rechnungen']], [['due date'], ['Fälligkeitsdatum']], [['customer', 'customers'], ['Kunde', 'Kunden', 'Kundin']], [['sends', 'send'], ['senden', 'sendet'], ['schicken']], [['days', 'day'], ['Tage', 'Tagen']]];
+const rx = (l) => new RegExp(`(?<![\\p{L}\\p{N}])(?:${[...l].sort((a, b) => b.length - a.length).map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'giu'), exact = (l) => new RegExp(`(?<![\\p{L}\\p{N}])(?:${[...l].sort((a, b) => b.length - a.length).join('|')})(?![\\p{L}\\p{N}])`, 'giu');
+const paintWords = (s, re) => re ? esc(s).replace(re, '<mark>$&</mark>') : esc(s);
+const SRC = [['Harrow Pay'], ['sends'], ['a', 1], ['reminder'], ['three', 1], ['days'], ['after', 1], ['the', 1], ['due date']], src = $('#src'), q = $('#q'); let way = '';
+src.innerHTML = SRC.map(([w, no]) => no ? w : `<button class="w" type="button" tabindex="-1" aria-pressed="false" data-w="${w}">${w}</button>`).join(' ') + '.';
+const ws = $$('.w', src); ws[2].tabIndex = 0;
+const run = () => { const v = q.value.trim(), lv = v.toLowerCase(); ws.forEach((b) => b.setAttribute('aria-pressed', b.dataset.w.toLowerCase() === lv)); if (!v) { $('#ways').innerHTML = $('#hits').innerHTML = ''; $('#cnt').textContent = ''; return; }
+  const pr = PAIR.find((p) => p[0].includes(lv) || p[0].includes(lv.replace(/s$/, ''))), eR = pr ? exact(pr[0]) : rx([v]), found = TM.filter((m) => m.en.search(eR) >= 0 || !pr && m.de.search(eR) >= 0);
+  const G = pr ? pr.slice(1).map((f) => ({ f, n: found.filter((m) => m.de.search(exact(f)) >= 0).length })).filter((g) => g.n).sort((a, b) => b.n - a.n) : []; if (!G.some((g) => g.f[0] === way)) way = '';
+  const had = document.activeElement?.dataset?.way; $('#ways').innerHTML = G.length ? G.map((g) => `<button type="button" data-way="${g.f[0]}" aria-pressed="${g.f[0] === way}"><b lang="de">${g.f[0]}</b><span>${g.n === 1 ? 'once' : g.n + ' times'}</span></button>`).join('') : ''; if (had) $(`[data-way="${had}"]`)?.focus();
+  const L = found.filter((m) => !way || m.de.search(exact(G.find((g) => g.f[0] === way).f)) >= 0).sort((a, b) => Date.parse(b.when) - Date.parse(a.when)), dR = pr ? exact(pr.slice(1).flat()) : eR;
+  $('#cnt').textContent = L.length ? `${L.length} ${L.length === 1 ? 'sentence' : 'sentences'}, newest first` : `“${v}” has not been translated before.`; $('#hits').innerHTML = L.map((m) => `<li><p class="en">${paintWords(m.en, eR)}</p><p class="de" lang="de">${paintWords(m.de, dR)}</p><button class="ui-btn ui-btn--sm" data-ui-copy="${esc(m.de)}" aria-label="Copy the German sentence">Copy</button><small>${m.from}, ${m.who}, ${m.when}</small></li>`).join(''); };
+q.addEventListener('input', run);
+const press = (b) => { ui.write(q, b.dataset.w); q.dispatchEvent(new Event('input', { bubbles: true })); ws.forEach((x) => { x.tabIndex = x === b ? 0 : -1; }); };
+src.addEventListener('click', (e) => { const b = e.target.closest('.w'); if (b) { press(b); b.focus(); } });
+src.addEventListener('keydown', (e) => { const i = ws.indexOf(e.target), d = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: ws.length - 1 }[e.key]; if (i < 0 || d === undefined) return; e.preventDefault(); const n = ws[(d + ws.length) % ws.length]; ws.forEach((x) => { x.tabIndex = x === n ? 0 : -1; }); n.focus(); });
+$('#ways').addEventListener('click', (e) => { const b = e.target.closest('[data-way]'); if (b) { way = way === b.dataset.way ? '' : b.dataset.way; run(); } });
+q.value = { 'nothing-found': 'refund', 'three-meanings': 'cancel', 'not-searched': '' }[ui.state] ?? 'reminder'; run();
+</script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bag search status with costs to claim</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every option of this type */
+body { background: var(--surface); }
+  .trip { max-width: 680px; margin: 0 auto; padding: 32px 20px 64px; }
+  .trip h1 { font-size: 24px; line-height: 1.25; font-weight: var(--fw-strong); text-wrap: balance; }
+  .trip h2 { font-size: var(--fs-16); font-weight: var(--fw-strong); }
+  .trip p { margin: 0; }
+  .trip .fine { margin-top: 40px; font-size: var(--fs-13); color: var(--text-muted); }
+  .sum { font-variant-numeric: tabular-nums; font-weight: var(--fw-strong); }
+  .ok { color: var(--good); } .no { color: var(--bad); }
+  @media (max-width: 560px) { .trip { padding: 20px 16px 48px; } .trip h1 { font-size: 22px; } }
+
+/* This option */
+.big { font-size: 32px !important; line-height: 1.2 !important; }
+  .costs { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--line-press); }
+  .buy { list-style: none; margin: 16px 0 0; padding: 0; } .buy li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); } .buy li > .sum { font-weight: var(--fw-regular); }
+  .add { display: grid; grid-template-columns: minmax(0, 1fr) 130px auto auto; gap: 8px; align-items: end; padding: 16px 0; border-top: 1px solid var(--line); }
+  .total { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 16px; border-top: 1px solid var(--line-press); flex-wrap: wrap; } .total .sum { font-size: var(--fs-20); }
+  .photo { position: relative; overflow: hidden; } .photo input { position: absolute; inset: 0; opacity: 0; cursor: pointer; font-size: 0; } .photo:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (max-width: 560px) { .big { font-size: 28px !important; } .add { grid-template-columns: 1fr 110px; } .add .ui-btn { width: 100%; } .total .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="trip"><div id="where" aria-live="polite"></div>
+  <section class="costs" id="costs"><div id="money"></div></section>
+  <p class="fine" id="fine" hidden>21 days is from the EU page on air passenger rights. The airline and trip are examples.</p></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="place" aria-labelledby="ph"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ph">Bring the bag to</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="addr">Address</label><textarea class="ui-textarea" id="addr" rows="3" autofocus></textarea><p class="ui-help">You can change it until the driver leaves.</p></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="keep">Save address</button></div></dialog>
+
+<script>
+/* ---- The same data in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc, date: D } = ui;
+/* One trip: two people, one late flight, one bag that did not come */
+const TRIP = { ref: 'NW4K7T', people: ['Grace Okonkwo-Brennan', 'Theo Brennan'], mail: 'grace@brennan.example', bank: 'Account ending 4471', hotel: 'Casa do Largo, Rua das Flores 18, Lisbon', until: '3 January' };
+const FLIGHTS = {
+  HB418: { no: 'HB 418', from: 'Dublin', to: 'Lisbon', day: '2026-12-26', due: '5:05 pm', came: '9:01 pm', late: 236, km: 1640, why: 'a fault on the plane', ours: true },
+  HB612: { no: 'HB 612', from: 'Dublin', to: 'Paris', day: '2026-12-26', due: '10:40 am', came: '12:50 pm', late: 130, km: 780, why: 'a late crew', ours: true },
+  HB930: { no: 'HB 930', from: 'Dublin', to: 'Madrid', day: '2026-12-26', due: '1:15 pm', came: '5:35 pm', late: 260, km: 1450, why: 'a storm over Madrid', ours: false },
+};
+const BAG = { tag: 'HB 734215', owner: TRIP.people[0], kind: 'Large blue hard case', kg: 21 };
+const eur = (n, d = 0) => `€${n.toLocaleString('en-AU', { minimumFractionDigits: d, maximumFractionDigits: d })}`;
+const hours = (m) => `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`;
+const dayOf = (iso) => D.text(typeof iso === 'string' ? D.fromIso(iso) : iso, false);
+const inDays = (n) => dayOf(D.addDays(D.today(), n));
+/* EU air passenger rights: at least 3 hours late on arrival, by distance, for flights inside the EU */
+const PAYS = (km) => km <= 1500 ? 250 : 400;
+
+/* ---- This option ---- */
+const steps = (at) => [['Reported in Lisbon', '26 Dec, 9:48 pm'], ['Found in Dublin', at >= 1 ? '27 Dec, 10:15 am' : ''], ['On a plane to you', at >= 2 ? 'Today, HB 420, lands 9:10 pm' : ''], ['At your door', at >= 3 ? 'Today, 11:20 am' : at === 2 ? 'Tomorrow, 9 am to 1 pm' : '']].map(([a, b], i) => `<li class="${i < at ? 'is-done' : i === at ? (at === 3 ? 'is-done' : 'is-now') : 'is-next'}">${i === at && at < 3 ? `<b>${a}</b>` : `<span>${a}</span>`}${b ? `<time>${b}</time>` : ''}</li>`).join('');
+const VIEWS = {
+  flying: ['Your bag comes tomorrow, 9 am to 1 pm', `To ${TRIP.hotel}. The driver sends you a message first.`, 2, '<button class="ui-btn" data-ui-dialog="place">Change the address</button>'],
+  searching: ['We are still looking for your bag', 'Nobody has scanned it since Dublin on 26 December. Next news today by 6 pm, even if nothing is found.', 0, '<a class="ui-link" href="#describe">Say what is inside, it helps us find it</a>'],
+  delivered: ['Your bag is back', `Signed for at your hotel, today at 11:20 am. Ask for your costs by ${inDays(21)}.`, 3, '<a class="ui-link" href="#broken">It came back damaged</a>'],
+  lost: ['We have not found your bag', 'It has been 21 days, so it counts as lost. You can now claim for the bag and what was in it.', 0, '<button class="ui-btn" id="whole">List what was inside</button>'],
+};
+let st, buys, photo = false, editing, sentSum = 0, place = TRIP.hotel;
+const total = () => buys.reduce((n, b) => n + b.cost, 0);
+function where() { const [h, p, at, act] = VIEWS[st]; $('#where').innerHTML = `<p class="ui-muted">${BAG.kind}, ${BAG.tag}</p><h1 class="big">${h}</h1><p style="margin-top:8px">${esc(p.replace(TRIP.hotel, place))}</p>${st === 'lost' ? '' : `<ol class="ui-timeline" style="margin-top:24px">${steps(at)}</ol>`}<div style="margin-top:16px">${act}</div>`; }
+function money() {
+  if (sentSum) { $('#money').innerHTML = `<h2 tabindex="-1">${eur(sentSum, 2)} claimed for what you bought</h2><p class="ui-muted" style="margin-top:4px">We answer by ${inDays(14)}. ${buys.length ? 'What has no receipt yet is kept for later.' : 'Bought something more? Add it as a new claim.'}</p><button class="ui-btn" id="more" style="margin-top:12px">Add another cost</button>`; return; }
+  $('#money').innerHTML = `<h2>Things you had to buy</h2><p class="ui-muted" style="margin-top:4px">Clothes, wash things, a charger. We pay back what you needed until the bag came.</p>
+    <ul class="buy" id="buy" aria-label="Your costs"></ul>
+    <form class="add" id="add" novalidate><div class="ui-field"><label class="ui-label" for="what">What</label><input class="ui-input" id="what" placeholder="Toothbrush and shampoo" autocomplete="off"></div><div class="ui-field"><label class="ui-label" for="cost">Cost</label><div class="ui-control"><span class="ui-control__affix">€</span><input class="ui-input ui-input--num" id="cost" inputmode="decimal" autocomplete="off"></div></div><label class="ui-btn ui-btn--lg photo" id="snap"><i data-ui-icon="image"></i><span id="snapt">Receipt</span><input type="file" accept="image/*" id="file" aria-label="Photo of the receipt"></label><button class="ui-btn ui-btn--lg">Add</button></form>
+    <div class="total"><span>Total <span class="sum" id="total"></span></span><button class="ui-btn ui-btn--primary ui-btn--lg" id="send"></button></div>`;
+  rows();
+}
+function rows() {
+  $('#buy').innerHTML = buys.map((b, i) => `<li><span class="ui-two ui-two--wrap"><span>${esc(b.what)}</span><small class="${b.photo ? '' : 'no'}">${b.photo ? 'With receipt' : 'No receipt yet'}</small>${b.photo ? '' : `<label class="ui-btn ui-btn--sm photo" style="justify-self:start;margin-top:6px"><i data-ui-icon="image"></i>Add receipt<input type="file" accept="image/*" data-late="${i}" aria-label="Receipt for ${esc(b.what)}"></label>`}</span><span class="sum">${eur(b.cost, 2)}</span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-del="${i}" aria-label="Remove ${esc(b.what)}"><i data-ui-icon="x sm"></i></button></li>`).join('');
+  $('#total').textContent = eur(total(), 2); const s = $('#send'); s.hidden = !buys.length; s.textContent = `Claim ${eur(total(), 2)}`;
+}
+document.addEventListener('change', (e) => { const late = e.target.dataset.late; if (late !== undefined) { buys[late].photo = true; editing = false; rows(); $('#what').focus(); return; } if (e.target.id !== 'file') return; photo = e.target.files.length > 0; $('#snapt').textContent = photo ? 'Receipt added' : 'Receipt'; });
+document.addEventListener('submit', (e) => { if (e.target.id !== 'add') return; e.preventDefault(); const w = $('#what'), c = $('#cost'), n = Number(c.value.replace(',', '.').replace(/[^\d.]/g, '')); for (const [i, bad] of [[w, !w.value.trim()], [c, !n]]) { if (bad) i.setAttribute('aria-invalid', 'true'); else i.removeAttribute('aria-invalid'); } const bad = $('#add [aria-invalid]'); if (bad) { bad.focus(); return; } editing = false; buys.push({ what: w.value.trim(), cost: n, photo }); rows(); ui.say(`${w.value} added, total ${eur(total(), 2)}`); w.value = c.value = ''; $('#file').value = ''; photo = false; $('#snapt').textContent = 'Receipt'; w.focus(); });
+document.addEventListener('click', (e) => {
+  const d = e.target.closest('[data-del]'); if (d) { const i = Number(d.dataset.del), was = buys[i]; buys.splice(i, 1); rows(); $('#what').focus(); ui.toast(`${was.what} removed`, { action: 'Undo', onAction() { buys.splice(i, 0, was); rows(); } }); }
+  if (e.target.closest('#send')) { const miss = buys.filter((b) => !b.photo); if (miss.length && !editing) { editing = true; ui.toast(`${miss.length} without a receipt. Press again to claim only those with one.`, { kind: 'warn', ms: 9000 }); $('#send').textContent = `Claim ${eur(total() - miss.reduce((n, b) => n + b.cost, 0), 2)}`; return; } sentSum = buys.filter((b) => b.photo).reduce((n, b) => n + b.cost, 0); editing = false; if (!sentSum) { ui.toast('Add a photo of at least one receipt', { kind: 'bad' }); rows(); return; } buys = buys.filter((b) => !b.photo); money(); ui.settle($('#money')); $('#money h2').focus(); }
+  if (e.target.closest('#more')) { sentSum = 0; money(); $('#what').focus(); }
+  if (e.target.closest('#whole')) { $('#what').focus(); $('#costs').scrollIntoView({ block: 'start' }); }
+});
+$('#place').addEventListener('ui:open', () => { $('#addr').value = place; });
+$('#keep').onclick = () => { if (!$('#addr').value.trim()) { $('#addr').setAttribute('aria-invalid', 'true'); $('#addr').focus(); return; } place = $('#addr').value.trim(); ui.close('place'); where(); ui.toast('Address changed', { kind: 'good' }); };
+document.addEventListener('ui:state', () => { st = { default: 'flying', 'no-costs': 'searching', searching: 'searching', delivered: 'delivered', lost: 'lost' }[ui.state] || 'flying'; sentSum = ui.state === 'costs-sent' ? 86.4 : 0; buys = ui.state === 'no-costs' ? [] : [{ what: 'Shirt and underwear', cost: 54.9, photo: true }, { what: 'Toothbrush, shampoo and shaving things', cost: 18.6, photo: true }, { what: 'Phone charger', cost: 12.9, photo: true }]; if (st === 'lost') buys = [{ what: 'Large blue hard case', cost: 140, photo: true }]; $('#fine').hidden = !/lost|delivered/.test(st); where(); money(); if (st === 'lost') { $('#money h2').textContent = 'What was in the bag'; $('#money p').textContent = 'The case itself, clothes, shoes. A receipt or a card statement is enough.'; } });
+</script>
+</body>
+</html>

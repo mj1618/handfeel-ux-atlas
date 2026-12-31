@@ -80,8 +80,10 @@ Heading and demand first, then the count and the form, then picture, reasons and
 - paper: A sheet with the demand on top and 20 lines, and a code to the page.
 - email: The link to confirm, later one message with the answer.
 - tablet: At a stall: the form alone, cleared after each person.
+- Equivalent to [Environmental group: petition first](https://mj1618.github.io/handfeel-ux-atlas/index/types/political-campaign-websites/petition-first.md) in Political and environmental campaign websites: One river, one petition with its count on the first screen. Other campaigns and groups come below.
 
 ## Also consider
 
 - [Fundraising appeal page](https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give/fundraising-appeal-page.md): The story on the left. Goal, total so far and the Give button stay beside it.
 - [Ways to give page](https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give/ways-to-give-page.md): Five ways on top: money, time, goods, a will, your work. Each one starts on this page.
+- Alternative to [Sign up first](https://mj1618.github.io/handfeel-ux-atlas/index/types/political-campaign-websites/sign-up-first.md) in Political and environmental campaign websites: Email and postcode on the first screen, then one more small step at a time.

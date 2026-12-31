@@ -81,6 +81,6 @@ A row for each year with the same four files; tick several, or search inside all
 
 ## Often used with it
 
-[Press pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/press-pages.md), [About pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/about-pages.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md), [Bar and share charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md)
+[Press pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/press-pages.md), [About pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/about-pages.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md), [Bar and share charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md), [Share prices and share search](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-tickers.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=investor-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/investor-pages.json

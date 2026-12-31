@@ -82,4 +82,5 @@ The camera fills the width on top, the three lines and the form follow, and Go l
 - [Broadcast studio with scenes and guests](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing/broadcast-studio.md): Guests wait off stage; press a scene or a person to change what viewers see.
 - [Schedule a live stream](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing/schedule-live-stream.md): Set a day and time, share the link now, and start it yourself when people are waiting.
 - [Joining a call](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-set-up.md): Get into the right call on time, with working sound and picture, and share the right thing.
+- Alternative to [Webcam recorder](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-recording/webcam-recorder.md) in Video recording: Press Record, talk, and step back a few seconds when you slip.
 - Alternative to [Stream key and stream health](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing/stream-key-and-health.md): Copy an address and a key into your streaming software, wait for the picture, go live.

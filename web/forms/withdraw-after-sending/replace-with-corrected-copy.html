@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send a corrected copy that replaces the old one</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, dl, dd, ul, fieldset { margin: 0; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.page { max-width: 1040px; margin-inline: auto; }
+.big { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+@media (max-width: 640px) { .big { font-size: 28px; line-height: 36px; } }
+.hd { display: flex; flex-wrap: wrap; gap: var(--sp-4); justify-content: space-between; align-items: center; } .hd > div:first-child { flex: 1 1 300px; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-6); align-items: start; }
+.two h2 { display: flex; justify-content: space-between; gap: var(--sp-3); align-items: center; min-height: 32px; margin-bottom: var(--sp-2); }
+.two h2 .ui-status { font-weight: var(--fw-regular); font-size: var(--fs-14); }
+.pp { padding: var(--sp-6); display: grid; gap: var(--sp-3); max-width: none; } .pp .row { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: var(--sp-3); align-items: center; min-height: 44px; }
+.pp del { background: color-mix(in oklab, var(--bad) 14%, var(--surface)); padding: 2px 4px; } .row.ch .ui-input { border-color: var(--good); background: color-mix(in oklab, var(--good) 10%, var(--surface)); }
+.sg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3); margin-top: var(--sp-3); } .sg div { border-top: 1px solid var(--line-field); padding-top: 6px; font-size: var(--fs-12); overflow-wrap: anywhere; } .sg em { display: block; min-height: 40px; font-size: var(--fs-16); }
+.ft { display: flex; flex-wrap: wrap; gap: var(--sp-4); align-items: center; justify-content: space-between; border-top: 1px solid var(--line-press); padding-top: var(--sp-4); } .ft p { flex: 1 1 320px; }
+.tabs { display: none; }
+@media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); } .tabs { display: inline-flex; justify-self: start; } .two section { display: none; } .two[data-show=new] #new, .two[data-show=old] #old { display: block; } .ft .ui-btn { width: 100%; } .pp { padding: var(--sp-4); } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="hd"><div><h1 class="ui-title" id="ttl" tabindex="-1">Service agreement 2027</h1><p class="ui-muted" id="sub"></p></div></header>
+  <span class="ui-segment tabs" role="group" aria-label="Version" id="seg"><button aria-pressed="true" data-value="new">New version</button><button aria-pressed="false" data-value="old">Old version</button></span>
+  <div class="two" id="two" data-show="new"><section id="old"><h2>Old version <span id="os"></span></h2><article class="ui-paper pp" id="od"></article></section><section id="new"><h2>New version <span id="ns"></span></h2><article class="ui-paper pp" id="nd"></article></section></div>
+  <div class="ft" id="ft"></div>
+</main>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date, today = D.today();
+const m = n => ui.money(n), m0 = n => ui.money(Math.round(n)).replace(/\.00$/, '');
+const day = d => `${d.getDate()} ${D.MONTHS[d.getMonth()]}` + (d.getFullYear() === today.getFullYear() || d - today < 9e9 && d > today ? '' : ' ' + d.getFullYear()), wday = d => `${D.DAYS[d.getDay()]} ${day(d)}`;
+const OLD = { start: '1 February 2027', fee: '$1,450.00', hours: '10 hours a month' }, L = { start: 'Starts on', fee: 'Monthly fee', hours: 'Includes' }, P = ['Ailsa McKinnon', 'Theo Lindqvist', 'Priya Raghunathan'];
+let cur, mode, all;
+const ch = () => Object.keys(OLD).filter(k => cur[k].trim() !== OLD[k]);
+const signs = f => `<div class="sg">${P.map((p, i) => `<div><em>${f(i) ? p : ''}</em>${p}</div>`).join('')}</div>`, top0 = '<p>Harrow Street Studio looks after the website of Bellbird Primary School.</p>';
+function old() { const c = ch(); $('#od').innerHTML = top0 + Object.keys(OLD).map(k => `<div class="row"><span>${L[k]}</span><span>${c.includes(k) ? `<del>${OLD[k]}</del>` : `<b>${OLD[k]}</b>`}</span></div>`).join('') + signs(i => all || i === 0); $('#os').innerHTML = mode === 'sent' ? '<span class="ui-badge">Void</span>' : all ? '<span class="ui-status ui-status--done">All 3 signed</span>' : '<span class="ui-status ui-status--part">1 of 3 signed</span>'; }
+function foot() {
+  const c = ch(), names = c.map(k => ({ start: 'the start date', fee: 'the fee', hours: 'the hours' })[k]).join(', ').replace(/, ([^,]*)$/, ' and $1'); let h;
+  if (mode === 'sent') h = '<p><b>The new version is out.</b> Ailsa signs first. The link to the old one now leads to this one.</p>';
+  else if (all) h = '<p><b>Everybody signed the old version at 2:36 pm.</b> It counts now, so it cannot be replaced. You can send your changes as an addition to it.</p><button class="ui-btn ui-btn--primary ui-btn--lg" id="add">Send as an addition</button>';
+  else h = `<p>${c.length ? `You changed ${names}. When you send this, the old version stops at the same moment and Ailsa has to sign again.` : 'Change something in the new version. The old one can still be signed until you send this.'}</p><div class="ui-row"><button class="ui-btn ui-btn--primary ui-btn--lg" id="send" ${c.length ? '' : 'disabled'}>Send and replace the old one</button></div>`;
+  if ($('#ft').dataset.h !== h) { $('#ft').innerHTML = h; $('#ft').dataset.h = h; }
+}
+function mark() { const c = ch(); $$('#nd .row').forEach(r => r.classList.toggle('ch', c.includes(r.dataset.k))); old(); foot(); }
+function draw() {
+  $('#sub').textContent = mode === 'sent' ? 'Version 2, sent today at 2:41 pm to 3 people' : 'Out for signature since 21 December. You are working on a corrected copy.';
+  $('#nd').innerHTML = top0 + Object.keys(OLD).map(k => `<div class="row" data-k="${k}"><span>${L[k]}</span>${mode === 'sent' ? `<b>${esc(cur[k])}</b>` : `<input class="ui-input" data-f="${k}" value="${esc(cur[k])}" aria-label="${L[k]}" autocomplete="off">`}</div>`).join('') + signs(() => false);
+  $('#ns').innerHTML = mode === 'sent' ? '<span class="ui-status ui-status--part">Out for signature</span>' : '<span class="ui-badge">Draft</span>'; mark();
+}
+$('#nd').oninput = e => { if (e.target.dataset.f) { cur[e.target.dataset.f] = e.target.value; mark(); } };
+$('#seg').addEventListener('ui:change', e => { $('#two').dataset.show = e.detail.value; });
+document.addEventListener('click', e => { const b = e.target.closest('button'); if (b?.id === 'send') { const gap = $$('[data-f]').find(i => !i.value.trim()); if (gap) { gap.setAttribute('aria-invalid', 'true'); gap.focus(); return ui.toast('One line is empty', { kind: 'bad' }); } if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { mode = 'sent'; draw(); $('#ttl').focus(); }, 700); } if (b?.id === 'add') { $('#ft').innerHTML = '<p tabindex="-1" id="ok"><b>Addition sent.</b> The three of you sign one page with only the changes.</p>'; $('#ok').focus(); } });
+document.addEventListener('ui:state', () => { const s = ui.state; cur = { ...OLD, fee: '$1,540.00' }; mode = 'draft'; all = s === 'old-one-was-signed'; if (s === 'nothing-changed') cur = { ...OLD }; if (s === 'two-changes') cur.hours = '12 hours a month'; if (s === 'sent') mode = 'sent'; draw(); });
+</script>
+</body>
+</html>

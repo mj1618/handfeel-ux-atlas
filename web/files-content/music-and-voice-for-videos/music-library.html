@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Music library with mood and length filters</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 20px 24px 28px; background: var(--surface); } main { max-width: 1120px; margin: 0 auto; }
+  .film { --day: oklch(0.98 0.003 265); --night: oklch(0.19 0.012 265); position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--r-lg); background: var(--night); color: var(--day); }
+  .film > svg { display: block; width: 100%; height: 100%; }
+  .film__play { position: absolute; left: 12px; bottom: 12px; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: var(--night); color: var(--day); cursor: pointer; } .film__play:focus-visible { outline: 3px solid var(--day); outline-offset: 2px; }
+  .film__at { position: absolute; right: 12px; bottom: 12px; padding: 3px 8px; border-radius: var(--r-sm); background: var(--night); font-size: var(--fs-13); font-variant-numeric: tabular-nums; }
+  .wave { display: block; width: 100%; height: 100%; } .wave path { fill: currentColor; }
+  @media (max-width: 859px) { body { padding: 12px 16px 24px; } }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 24px 40px; align-items: start; }
+  .find { display: grid; gap: 12px; } .find .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .find .ui-btn { border-radius: 99px; }
+  .tunes { margin: 12px 0 0; padding: 0; list-style: none; } .tunes li { display: grid; grid-template-columns: 44px minmax(0, 1.4fr) minmax(0, 1fr) 92px; gap: 12px; align-items: center; padding: 8px; border-bottom: 1px solid var(--line); border-radius: var(--r-sm); position: relative; }
+  .tunes li:hover { background: var(--wash-1); } .tunes li.is-on { background: var(--wash-accent); } .tunes b { display: block; font-weight: 600; overflow-wrap: anywhere; } .tunes .w { height: 32px; color: var(--line-field); } .is-on .w { color: var(--accent); }
+  .tunes .len { text-align: right; } .tunes .len small { display: block; color: var(--good); font-size: var(--fs-12); }
+  .hear::after { content: ""; position: absolute; inset: 0; } .hear { border-radius: 50% !important; }
+  .side { position: sticky; top: 16px; display: grid; gap: 14px; } .under { display: grid; gap: 14px; min-height: 96px; } .under p { margin: 0; }
+  @media (max-width: 859px) { main { grid-template-columns: minmax(0, 1fr); gap: 14px; } .side { order: -1; top: 0; z-index: 4; margin: 0 -16px; padding: 0 16px 10px; background: var(--surface); gap: 10px; border-bottom: 1px solid var(--line); } .film { max-height: 190px; width: 100%; } .under { min-height: 0; gap: 8px; } .tunes li { grid-template-columns: 44px minmax(0, 1fr) auto; } .tunes .w { display: none; } }
+</style>
+</head>
+<body>
+<main>
+  <section aria-label="Music"><h1 class="ui-title" style="margin:0 0 12px">Choose music</h1>
+    <div class="find"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" placeholder="Name or artist" aria-label="Search music"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+      <div class="row" id="moods" role="group" aria-label="Mood"></div>
+      <div class="row"><span class="ui-segment" role="group" aria-label="Length" id="len"><button data-value="all" aria-pressed="true">Any length</button><button data-value="fit" aria-pressed="false">Fits the film</button><button data-value="long" aria-pressed="false">Longer</button></span><label class="ui-choice"><input class="ui-check" type="checkbox" id="nosing"><span>No singing</span></label></div></div>
+    <ul class="tunes" id="tunes"></ul><div id="none" hidden></div></section>
+  <aside class="side" aria-label="Your film"><div class="film" id="film"></div><div class="under" id="under"></div></aside>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+/* ---- the film: 32 seconds, five scenes, drawn for every moment ---- */
+const LEN = 32, SCENES = [[0, 6, 'The shop'], [6, 13, 'Beans into the bag'], [13, 19, 'The cup'], [19, 26, 'Ordering'], [26, 32, 'End card']];
+const SAY = ['Every morning at six, we light the roaster on Fern Street.', 'Beans go from the roaster into the bag on the same day.', 'So your first cup tastes the way it should.', 'Order by two, and it is with you tomorrow.', 'Fern Street Coffee. Fresh, to your door.'];
+const clock = (s, d) => { s = d ? Math.round(s * 10) / 10 : Math.floor(s + .001); const m = Math.floor(s / 60), r = s - m * 60; return m + ':' + (d ? r.toFixed(1).padStart(4, '0') : String(r).padStart(2, '0')); };
+function frame(t) {
+  const cream = 'oklch(0.95 0.025 85)', leaf = 'oklch(0.36 0.06 160)', dark = 'oklch(0.27 0.03 60)', bark = 'oklch(0.4 0.06 55)', clay = 'oklch(0.66 0.12 45)', kraft = 'oklch(0.76 0.06 75)', milk = 'oklch(0.99 0.005 85)', soft = 'oklch(0.87 0.03 85)';
+  const tx = (x, y, s, w, f, a = 'middle', b = 700) => `<text x="${x}" y="${y}" font-size="${s}" font-weight="${b}" text-anchor="${a}" fill="${f}" font-family="var(--font-ui)">${w}</text>`;
+  const i = SCENES.findIndex(s => t < s[1]), n = i < 0 ? 4 : i, u = clamp(t - SCENES[n][0], 0, 9), zoom = 1 + u * .012, cam = m => `<g transform="translate(640 360) scale(${zoom.toFixed(4)}) translate(-640 -360)">${m}</g>`;
+  if (n === 0) return `<rect width="1280" height="720" fill="oklch(0.83 0.05 235)"/>` + cam(`<circle cx="1060" cy="${190 - u * 8}" r="60" fill="oklch(0.93 0.09 90)"/><rect x="180" y="90" width="920" height="640" fill="${cream}"/><rect x="180" y="90" width="920" height="90" fill="${leaf}"/>${tx(640, 152, 50, 'Fern Street Coffee', cream)}${Array.from({ length: 12 }, (_, k) => `<path d="M${220 + k * 70} 210h70v70a35 35 0 0 1-70 0z" fill="${k % 2 ? milk : clay}"/>`).join('')}<rect x="250" y="340" width="480" height="270" fill="oklch(0.88 0.07 85)"/><path d="M490 340v270M250 475h480" stroke="${dark}" stroke-width="10"/><rect x="250" y="340" width="480" height="270" fill="none" stroke="${dark}" stroke-width="14"/><rect x="810" y="320" width="200" height="400" fill="${leaf}"/><rect x="838" y="350" width="144" height="190" fill="oklch(0.88 0.07 85)"/><circle cx="978" cy="580" r="10" fill="${cream}"/><rect y="690" width="1280" height="60" fill="oklch(0.6 0.015 260)"/>`);
+  if (n === 1) return `<rect width="1280" height="720" fill="${clay}"/>` + cam(Array.from({ length: 34 }, (_, k) => { const y = ((k * 137) % 520 + u * 330) % 520 - 60, x = 640 + Math.sin(k * 2.4) * 110; return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(k * 47 + u * 90) % 360})"><ellipse rx="22" ry="15" fill="${bark}"/><path d="M-20 0q20-9 40 0" stroke="${dark}" stroke-width="4" fill="none"/></g>`; }).join('') + `<path d="M470 330h340l22 400H448z" fill="${kraft}"/><path d="M470 330h340l-14 44H484z" fill="oklch(0.66 0.06 70)"/><rect x="540" y="450" width="200" height="170" rx="8" fill="${cream}"/>${tx(640, 528, 34, 'Fern Street', leaf)}${tx(640, 574, 26, 'House blend', dark, 'middle', 400)}`);
+  if (n === 2) return `<rect width="1280" height="720" fill="oklch(0.9 0.035 90)"/>` + cam(`<rect x="130" y="40" width="380" height="430" fill="oklch(0.86 0.05 230)"/><path d="M320 40v430M130 255h380" stroke="${milk}" stroke-width="16"/><rect y="520" width="1280" height="240" fill="${bark}"/>${[0, 1, 2].map(k => `<path d="M${700 + k * 60} ${250 - (u * 26 + k * 20) % 60}q30-40 0-80t0-80" stroke="${milk}" stroke-width="13" stroke-linecap="round" fill="none" opacity=".75"/>`).join('')}<path d="M590 290h350q0 230-110 250H700q-110-20-110-250z" fill="${milk}"/><ellipse cx="765" cy="292" rx="175" ry="30" fill="${dark}"/><path d="M935 330q110-10 90 80t-130 70" fill="none" stroke="${milk}" stroke-width="26"/><ellipse cx="765" cy="560" rx="250" ry="24" fill="${soft}"/>`);
+  if (n === 3) { const done = u > 4; return `<rect width="1280" height="720" fill="${leaf}"/>` + cam(`<rect x="470" y="50" width="340" height="660" rx="44" fill="${dark}"/><rect x="488" y="70" width="304" height="620" rx="30" fill="${milk}"/>${tx(516, 140, 30, 'Your order', dark, 'start')}<rect x="516" y="170" width="248" height="150" rx="14" fill="${cream}"/><path d="M600 200h80l8 100h-96z" fill="${kraft}"/>${tx(516, 364, 24, 'House blend, 500 g', dark, 'start', 600)}${tx(516, 402, 24, '$24.00', dark, 'start', 400)}${done ? `<circle cx="640" cy="500" r="42" fill="${leaf}"/><path d="M620 500l14 15 28-30" stroke="${milk}" stroke-width="8" fill="none"/>${tx(640, 590, 26, 'Here tomorrow', leaf)}` : `<rect x="516" y="560" width="248" height="70" rx="14" fill="${u > 3.4 ? dark : leaf}"/>${tx(640, 604, 26, 'Order', milk)}`}`); }
+  return `<rect width="1280" height="720" fill="${cream}"/><g transform="translate(640 230)"><path d="M-70-40H70q0 100-46 108h-48q-46-8-46-108z" fill="${leaf}"/><path d="M68-22q48 0 36 36t-54 30" fill="none" stroke="${leaf}" stroke-width="12"/></g>${tx(640, 420, 76, 'Fresh, to your door', leaf)}${tx(640, 500, 38, 'fernstreet.example', dark, 'middle', 400)}`;
+}
+const picture = t => `<svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${frame(t)}</svg>`;
+/* a small player. loop: starts again by itself; tick(t) at every frame; ends() at the end */
+function player(el, o = {}) {
+  el.innerHTML = `${picture(0)}<button class="film__play"></button><span class="film__at"></span>`; const b = $('.film__play', el), at = $('.film__at', el); let base = 0, drawn = 0;
+  const f = { t: 0, on: false, draw() { $('svg', el).innerHTML = frame(f.t); at.textContent = `${clock(f.t)} / ${clock(LEN)}`; if (o.tick) o.tick(f.t); }, face() { b.innerHTML = ui.icon(f.on ? 'pause' : 'play'); b.setAttribute('aria-label', f.on ? 'Pause the film' : 'Play the film'); },
+    to(t) { f.t = clamp(t, 0, LEN); base = performance.now() - f.t * 1000; f.draw(); if (f.on && o.sound) o.sound(f.t); },
+    play() { if (f.t >= LEN - .05) f.t = 0; f.on = true; base = performance.now() - f.t * 1000; f.face(); if (o.sound) o.sound(f.t); requestAnimationFrame(run); },
+    stop() { if (!f.on) return; f.on = false; f.face(); if (o.quiet) o.quiet(); f.draw(); }, toggle() { f.on ? f.stop() : f.play(); } };
+  function run(now) { if (!f.on) return; let t = (now - base) / 1000; if (t >= (o.end ? o.end() : LEN)) { if (o.loop) { f.to(0); requestAnimationFrame(run); return; } f.t = Math.min(t, LEN); f.stop(); if (o.ends) o.ends(); return; } f.t = Math.max(0, t); if (now - drawn > 40) { drawn = now; f.draw(); } requestAnimationFrame(run); }
+  b.onclick = e => { e.stopPropagation(); o.press ? o.press() : f.toggle(); }; el.addEventListener('click', e => { if (!e.target.closest('button')) o.press ? o.press() : f.toggle(); }); f.face(); f.draw(); hf.on('pause', () => f.stop()); return f;
+}
+/* a wave drawn from a seed, always the same. size(i) from 0 to 1 */
+const rnd = s => { const x = Math.sin(s * 127.1) * 43758.5; return x - Math.floor(x); };
+const wave = (n, size) => `<svg class="wave" viewBox="0 0 ${n * 3} 40" preserveAspectRatio="none" aria-hidden="true"><path d="${Array.from({ length: n }, (_, i) => { const h = Math.max(1.2, size(i) * 38); return `M${i * 3} ${(20 - h / 2).toFixed(1)}h2v${h.toFixed(1)}h-2z`; }).join('')}"/></svg>`;
+/* ---- sound, made on the spot. Nothing sounds before a press ---- */
+let ac = null, out = null;
+const wake = () => { try { ac = ac || new AudioContext(); ac.resume(); } catch { ac = null; } return ac; };
+const line = () => { if (!wake()) return null; const g = ac.createGain(); g.connect(ac.destination); return g; };
+const hush = g => { if (g) { g.gain.setTargetAtTime(0, ac.currentTime, .02); setTimeout(() => g.disconnect(), 200); } };
+function tone(to, m, when, len, vol = .22, kind = 'triangle') { if (!to) return; const t = ac.currentTime + when, o = ac.createOscillator(), g = ac.createGain(); o.type = kind; o.frequency.value = 440 * 2 ** ((m - 69) / 12); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .012); g.gain.exponentialRampToValueAtTime(vol * .35, t + Math.max(.05, len * .8)); g.gain.linearRampToValueAtTime(0, t + len); o.connect(g); g.connect(to); o.start(t); o.stop(t + len + .02); }
+const tick = (to, when, loud) => tone(to, loud ? 96 : 89, when, .05, loud ? .4 : .22, 'square');
+/* ---- the tunes: written as chords and patterns, played on the spot ---- */
+const TUNES = [
+  { id: 'kitchen', name: 'Kitchen window', by: 'Ada Lindqvist', mood: 'Warm', len: 32, bpm: 92, key: 48, ch: [0, 5, 9, 7], pat: 'pluck' },
+  { id: 'corner', name: 'Corner table', by: 'The Milk Round', mood: 'Warm', len: 95, bpm: 84, key: 53, ch: [0, 9, 5, 7], pat: 'pad' },
+  { id: 'bicycle', name: 'Bicycle bell', by: 'Ruben Achterberg', mood: 'Happy', len: 32, bpm: 118, key: 55, ch: [0, 7, 9, 5], pat: 'bounce' },
+  { id: 'saturday', name: 'Saturday shift', by: 'Poppy and the Aprons', mood: 'Happy', len: 141, bpm: 124, key: 50, ch: [0, 5, 0, 7], pat: 'beat', sung: true },
+  { id: 'mist', name: 'Low mist', by: 'Ada Lindqvist', mood: 'Calm', len: 48, bpm: 66, key: 45, ch: [0, 5, 0, 9], pat: 'pad' },
+  { id: 'paper', name: 'Paper boats', by: 'Ioana Mureșan', mood: 'Calm', len: 184, bpm: 72, key: 52, ch: [0, 9, 5, 5], pat: 'pluck' },
+  { id: 'doors', name: 'Doors open at nine', by: 'Night Tram', mood: 'Lively', len: 32, bpm: 126, key: 45, ch: [9, 5, 0, 7], pat: 'beat' },
+  { id: 'courier', name: 'The courier always rings twice and never waits', by: 'Night Tram', mood: 'Lively', len: 118, bpm: 132, key: 50, ch: [9, 7, 5, 7], pat: 'bounce' },
+  { id: 'ledger', name: 'Clean ledger', by: 'Ruben Achterberg', mood: 'Focused', len: 60, bpm: 100, key: 48, ch: [9, 5, 9, 7], pat: 'pluck' },
+  { id: 'counting', name: 'Counting stock', by: 'Ioana Mureșan', mood: 'Focused', len: 207, bpm: 104, key: 53, ch: [0, 0, 5, 7], pat: 'beat' }];
+/* plays from a moment of the film on, a second ahead at a time, so that it can be changed while it runs */
+const Music = { g: null, timer: 0,
+  play(tune, from, vol = .5) { Music.stop(); const g = Music.g = line(); if (!g) return; g.gain.setValueAtTime(0, ac.currentTime); g.gain.linearRampToValueAtTime(vol, ac.currentTime + .12); const beat = 60 / tune.bpm, zero = ac.currentTime - from; let n = Math.ceil(from / beat * 2 - .01);
+    const more = () => { while (n * beat / 2 + zero < ac.currentTime + 1) { const at = n * beat / 2, when = Math.max(0, at + zero - ac.currentTime); if (at < tune.len) step(g, tune, n, when, beat); n++; } }; more(); Music.timer = setInterval(more, 300); },
+  level(v, soft = .08) { if (Music.g) Music.g.gain.setTargetAtTime(v, ac.currentTime, soft); }, stop() { clearInterval(Music.timer); hush(Music.g); Music.g = null; } };
+function step(g, t, n, when, beat) { const bar = Math.floor(n / 8), k = n % 8, r = t.key + t.ch[bar % 4], minor = t.ch[bar % 4] === 9, tri = [0, minor ? 3 : 4, 7, 12];
+  if (t.pat === 'pad') { if (k === 0) tri.forEach(m => tone(g, r + m + 12, when, beat * 3.900, .12, 'sine')); if (k % 4 === 0) tone(g, r - 12, when, beat * 1.800, .3); if (k === 3 || k === 6) tone(g, r + 24 + tri[(bar + k) % 3], when, beat, .1); }
+  if (t.pat === 'pluck') { tone(g, r + 12 + tri[[0, 2, 1, 3, 2, 1, 3, 2][k]], when, beat * .9, .2); if (k % 4 === 0) tone(g, r - 12, when, beat * 1.800, .3, 'sine'); }
+  if (t.pat === 'bounce') { if (k % 2 === 0) tone(g, r - 12, when, beat * .4, .32); else tri.slice(0, 3).forEach(m => tone(g, r + 12 + m, when, beat * .25, .12)); if (k % 3 === 0) tone(g, r + 24 + tri[(bar + k) % 4], when, beat * .4, .14); }
+  if (t.pat === 'beat') { if (k % 2 === 0) tone(g, 36, when, .12, .5, 'sine'); else tone(g, 100, when, .03, .06, 'square'); if (k === 0 || k === 3 || k === 6) tri.slice(0, 3).forEach(m => tone(g, r + 12 + m, when, beat * .5, .12, 'sawtooth')); tone(g, r - 12, when, beat * .4, .22); } }
+const tuneWave = (t, n = 80) => wave(n, i => { const s = t.name.length * 7 + t.bpm, e = Math.min(1, i / 5, (n - i) / 6); return e * (.35 + .25 * Math.sin(i / 9 + s) ** 2 + .4 * rnd(i + s) * (t.pat === 'pad' ? .4 : 1)); });
+let cur = null, used = null, vol = 50, mood = '', len = 'all';
+const film = player($('#film'), { sound: t => cur && Music.play(cur, t, vol / 100), quiet: () => { Music.stop(); marks(); }, tick: t => { if (cur && cur.len > LEN && t > LEN - 2.200) Music.level(vol / 100 * clamp((LEN - t) / 2, 0, 1), .05); } });
+const fits = t => t.len === LEN;
+const shown = () => TUNES.filter(t => (!mood || t.mood === mood) && (len === 'all' || (len === 'fit' ? fits(t) : t.len > LEN)) && (!$('#nosing').checked || !t.sung) && ui.matches(`${t.name} ${t.by} ${t.mood}`, $('#q').value));
+$('#moods').innerHTML = [...new Set(TUNES.map(t => t.mood))].map(m => `<button class="ui-btn ui-btn--sm ui-btn--toggle" aria-pressed="false" data-mood="${m}">${m}</button>`).join('');
+function list() {
+  const s = shown(); $('#tunes').innerHTML = s.map(t => `<li data-id="${t.id}"><button class="ui-btn ui-btn--icon hear"></button><span><b>${ui.mark(t.name, $('#q').value)}</b><span class="ui-small ui-muted">${ui.mark(t.by, $('#q').value)}, ${t.mood.toLowerCase()}${t.sung ? ', sung' : ''}</span></span><span class="w">${tuneWave(t, 60)}</span><span class="len ui-num">${clock(t.len)}${fits(t) ? '<small>Fits</small>' : ''}</span></li>`).join('');
+  $('#none').hidden = !!s.length; $('#none').innerHTML = s.length ? '' : `<div class="ui-empty"><h3>No music like that</h3><p>Try another mood, or any length.</p><div class="ui-empty__actions"><button class="ui-btn" id="clear">Clear the filters</button></div></div>`; marks();
+}
+function marks() { $$('#tunes li').forEach(li => { const on = cur && cur.id === li.dataset.id, t = TUNES.find(t => t.id === li.dataset.id), go = on && film.on; li.classList.toggle('is-on', !!on); const b = $('.hear', li); b.innerHTML = ui.icon(go ? 'pause' : 'play'); b.setAttribute('aria-label', `${go ? 'Pause' : 'Hear'} ${t.name} under the film`); });
+  const c = cur, key = [c && c.id, used && used.id].join(); if (marks.key === key) return; marks.key = key;
+  $('#under').innerHTML = !c ? '<p class="ui-muted">Press a tune to hear it under your film.</p>' : `<p><b>${ui.escape(c.name)}</b><br><span class="ui-small ui-muted">${fits(c) ? 'Ends together with the film' : c.len > LEN ? 'Fades out in the last 2 seconds' : 'Shorter than the film'}</span></p>${used === c ? `<div class="ui-field"><label class="ui-label" for="vol">Volume <output for="vol" data-text="{}%" class="ui-label__hint"></output></label><input class="ui-range" type="range" id="vol" value="${vol}"></div><button class="ui-btn" id="off">Take it out</button>` : '<button class="ui-btn ui-btn--primary" id="use">Use this tune</button>'}`; }
+function hear(id) { const t = TUNES.find(t => t.id === id); if (cur === t) { film.toggle(); return marks(); } cur = t; film.on ? Music.play(t, film.t, vol / 100) : film.play(); marks(); }
+$('#tunes').addEventListener('click', e => { const li = e.target.closest('li'); if (li) hear(li.dataset.id); });
+$('#moods').onclick = e => { const b = e.target.closest('button'); if (!b) return; mood = mood === b.dataset.mood ? '' : b.dataset.mood; $$('#moods button').forEach(x => x.setAttribute('aria-pressed', x.dataset.mood === mood)); list(); };
+$('#len').addEventListener('ui:change', e => { len = e.detail.value; list(); }); $('#q').addEventListener('input', list); $('#nosing').onchange = list;
+$('#none').addEventListener('click', e => { if (!e.target.closest('#clear')) return; mood = ''; len = 'all'; $('#q').value = ''; $('#nosing').checked = false; $$('#moods button').forEach(x => x.setAttribute('aria-pressed', false)); $$('#len button').forEach((b, i) => b.setAttribute('aria-pressed', !i)); list(); $('#q').focus(); });
+$('#under').addEventListener('click', e => { if (e.target.closest('#use')) { used = cur; marks(); $('#vol').focus(); ui.toast(`${cur.name} is under your film`); } if (e.target.closest('#off')) { used = null; cur = null; film.stop(); marks(); ui.toast('Music taken out'); } });
+$('#under').addEventListener('input', e => { if (e.target.id === 'vol') { vol = +e.target.value; Music.level(vol / 100); } });
+document.addEventListener('ui:state', () => { cur = used = null; film.stop(); film.to(8.500); $('#q').value = ''; if (ui.state === 'nothing-found') $('#q').value = 'opera'; if (ui.state === 'music-added') cur = used = TUNES[0]; if (!ui.state || ui.state === 'default') cur = TUNES[0]; marks.key = null; list(); });
+</script>
+</body>
+</html>

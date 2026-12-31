@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code folding with levels</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--bg); }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 24px; }
+.win { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: clip; }
+.win-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-height: 48px; padding: 6px 12px 6px 16px; border-bottom: 1px solid var(--line); }
+.win-head h1 { margin: 0 auto 0 0; min-width: 0; font: 600 14px/20px var(--font-mono); overflow-wrap: anywhere; }
+/* code */
+.code { --lh: 24px; position: relative; font: 13px/var(--lh) var(--font-mono); tab-size: 2; overflow: auto; overscroll-behavior-x: contain; outline-offset: -2px; }
+.lines { min-width: max-content; padding: 8px 0; }
+.ln { display: flex; min-height: var(--lh); }
+.no { position: sticky; left: 0; z-index: 1; flex: none; box-sizing: border-box; width: 52px; padding: 0 12px 0 4px; border: 0; background: var(--surface); color: var(--text-muted); font: inherit; text-align: right; user-select: none; }
+.code code, .mono code { background: none; border-radius: 0; } .ln > code { flex: 1; padding: 0 24px 0 4px; font: inherit; white-space: pre; }
+.ln.is-on > code { background: var(--wash-accent); } .ln.is-on > .no { color: var(--text); font-weight: 600; background: color-mix(in oklab, var(--accent) 12%, var(--surface)); }
+@keyframes flash { from { background: color-mix(in oklab, var(--accent) 28%, var(--surface)); } }
+.ln.is-flash > code { animation: flash 1.4s var(--ease-out); }
+.t-k { color: var(--info); } .t-s { color: var(--good); } .t-n { color: var(--accent-2); } .t-c { color: var(--text-muted); } .t-f { color: var(--accent); }
+.mono { font-family: var(--font-mono); font-size: 13px; }
+@media (max-width: 640px) { .wrap { padding: 12px; } .win-head { padding-left: 12px; } .no { width: 40px; padding: 0 8px 0 2px; } .code { --lh: 26px; } }
+.code { height: min(600px, calc(100vh - 110px)); min-height: 320px; }
+.win-head .ui-segment { flex: none; } .lvl { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+.find { position: relative; flex: 0 1 220px; min-width: 130px; }
+.no { width: 46px; }
+.fo { position: sticky; left: 46px; z-index: 1; flex: none; width: 26px; height: var(--lh); padding: 0; border: 0; background: var(--surface); color: var(--text-muted); display: grid; place-items: center; }
+button.fo { cursor: pointer; } button.fo:hover { color: var(--text); background: var(--wash-2); border-radius: 4px; } .fo .ui-icon { transition: transform var(--dur-1) var(--ease-out); } .is-shut > .fo .ui-icon { transform: rotate(-90deg); }
+.pill { height: 20px; margin: 0 4px; padding: 0 8px; border: 1px solid var(--line-press); border-radius: 6px; background: var(--surface-2); color: var(--text); font: 13px/18px var(--font-ui); cursor: pointer; vertical-align: 0; } .pill:hover { background: var(--wash-3); }
+.say { color: var(--text-muted); }
+.ln.is-now > code { background: var(--wash-1); } .code:focus-visible .is-now > code { background: var(--wash-accent); }
+.ln mark { color: var(--text); background: color-mix(in oklab, var(--warn) 30%, var(--surface)); }
+.win-foot { margin: 0; padding: 8px 16px; border-top: 1px solid var(--line); color: var(--text-muted); font-size: 13px; line-height: 20px; }
+@media (max-width: 640px) { .no { width: 34px; } .fo { left: 34px; width: 32px; position: sticky; } button.fo::after { content: ""; position: absolute; inset: -10px -6px; } .pill { height: 22px; } .code { height: calc(100vh - 190px); --lh: 26px; } .find { flex: 1 1 100%; } .win-head h1 { flex-basis: 100%; } }
+@media (min-width: 641px) { .wrap { max-width: 960px; } .code { --lh: 27px; font-size: 15px; line-height: 27px; } }
+</style>
+</head>
+<body>
+<main class="wrap"><div class="win">
+  <div class="win-head"><h1>refunds.js</h1>
+    <div class="lvl"><span id="lvl">Show</span><span class="ui-segment" role="group" aria-labelledby="lvl" id="seg"><button aria-pressed="false" data-value="1" data-ui-tip="Fold to level 1">Names</button><button aria-pressed="false" data-value="2" data-ui-tip="Fold to level 2">Level 2</button><button aria-pressed="false" data-value="3" data-ui-tip="Fold to level 3">Level 3</button><button aria-pressed="false" data-value="all">All</button></span></div>
+    <input class="ui-input find" type="search" id="find" placeholder="Find in this file" aria-label="Find in this file">
+  </div>
+  <div class="code" id="code" tabindex="0" role="region" aria-label="Code. Arrow keys move, left folds, right opens"></div>
+  <p class="win-foot" id="foot" aria-live="polite"></p>
+</div></main>
+<script>
+const FILES = {
+"shop-api/src/orders/refunds.js": "import { findOrder, addNote } from './orders.js';\nimport { orderTotal } from './totals.js';\nimport { refundPayment } from '../payments/gateway.js';\nimport { record } from '../payments/ledger.js';\nimport { sendMail } from '../mail/send.js';\nimport { formatMoney, roundCents } from '../lib/money.js';\nimport { ShopError } from '../lib/errors.js';\n\n/** How many days after delivery a customer can ask for money back. */\nexport const REFUND_DAYS = 30;\n\n/** Refunds above this amount need a second person to approve them. */\nexport const APPROVAL_LIMIT = 50000;\n\n/** Something about a refund is not allowed. */\nexport class RefundError extends ShopError {\n  constructor(message, order) {\n    super(message, 'refund_not_allowed');\n    this.order = order;\n  }\n}\n\n/**\n * Works out how much of an order can still be paid back.\n * @param {Order} order  The order, with its payments and earlier refunds.\n * @returns {number} The amount in cents. 0 when everything was paid back.\n */\nexport function refundableAmount(order) {\n  const paid = order.payments.reduce((sum, p) => sum + p.cents, 0);\n  const back = order.refunds.reduce((sum, r) => sum + r.cents, 0);\n  return Math.max(0, paid - back);\n}\n\n/**\n * Stops a refund that is too late, too high, or for an order nobody paid.\n * @param {Order} order  The order the money goes back for.\n * @param {number} cents  The amount to pay back, in cents.\n * @param {Date} today  The day of the refund.\n * @returns {void} Nothing. Throws a RefundError when it is not allowed.\n */\nexport function checkRefund(order, cents, today) {\n  const left = refundableAmount(order);\n  if (left === 0) {\n    throw new RefundError('Nothing left to pay back', order);\n  }\n  if (cents > left) {\n    throw new RefundError(`At most ${formatMoney(left)}`, order);\n  }\n  if (order.deliveredAt) {\n    const days = (today - order.deliveredAt) / 86400000;\n    if (days > REFUND_DAYS) {\n      throw new RefundError('Too long after delivery', order);\n    }\n  }\n}\n\n/**\n * Splits an amount over the payments of an order, the newest first.\n * @param {Order} order  The order with its payments.\n * @param {number} cents  The amount to split, in cents.\n * @returns {Part[]} One part for each payment that gives money back.\n */\nexport function splitAcrossPayments(order, cents) {\n  const parts = [];\n  let open = roundCents(cents);\n  for (const payment of [...order.payments].reverse()) {\n    if (open === 0) break;\n    const take = Math.min(open, payment.cents - payment.refunded);\n    if (take > 0) {\n      parts.push({ payment: payment.id, cents: take });\n      open -= take;\n    }\n  }\n  return parts;\n}\n\n/**\n * Pays money back for an order and tells the customer.\n * @param {string} orderId  The number of the order, such as 4182.\n * @param {number} cents  The amount to pay back, in cents.\n * @param {string} reason  Why. The customer sees these words.\n * @returns {Promise<Refund>} The refund, once the bank has taken it.\n */\nexport async function createRefund(orderId, cents, reason) {\n  const order = await findOrder(orderId);\n  checkRefund(order, cents, new Date());\n\n  const refund = { orderId, cents, reason, parts: [] };\n  for (const part of splitAcrossPayments(order, cents)) {\n    const result = await refundPayment(part.payment, part.cents);\n    record('refund', orderId, -part.cents);\n    refund.parts.push(result);\n  }\n\n  await addNote(order, `Paid back ${formatMoney(cents)}: ${reason}`);\n  await sendMail(order.email, 'refund-sent', { order, refund });\n  return refund;\n}\n\n/** Many refunds that go to the bank together. */\nexport class RefundBatch {\n  constructor(name) {\n    this.name = name;\n    this.items = [];\n    this.failed = [];\n  }\n\n  /**\n   * Puts one refund on the list. Nothing is paid yet.\n   * @param {string} orderId  The number of the order.\n   * @param {number} cents  The amount in cents.\n   */\n  add(orderId, cents) {\n    this.items.push({ orderId, cents });\n  }\n\n  /**\n   * Adds up everything on the list.\n   * @returns {number} The sum in cents.\n   */\n  total() {\n    return this.items.reduce((sum, item) => sum + item.cents, 0);\n  }\n\n  /**\n   * Pays every refund on the list. One that fails does not stop the rest.\n   * @param {string} reason  Why. Every customer sees these words.\n   * @returns {Promise<number>} How many were paid.\n   */\n  async send(reason) {\n    let paid = 0;\n    for (const item of this.items) {\n      try {\n        await createRefund(item.orderId, item.cents, reason);\n        paid += 1;\n      } catch (error) {\n        this.failed.push({ ...item, error });\n      }\n    }\n    return paid;\n  }\n}\n\n/**\n * Pays back a whole order.\n * @deprecated Use createRefund with the full amount.\n * @param {Order} order  The order to pay back.\n */\nexport function refundAll(order) {\n  return createRefund(order.id, orderTotal(order), 'Order cancelled');\n}\n"
+};
+/* ---- the code, and what can be read out of it ---- */
+const esc = ui.escape, base = (p) => p.split('/').pop();
+const KEY = /^(import|from|export|const|let|class|extends|constructor|super|this|new|return|if|else|for|of|in|while|break|throw|try|catch|async|await|function|true|false|null|def|and|not)$/;
+const RE = /(\/\*\*?.*?\*\/|\/\/.*|"""[^]*?""")|('(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*"|`(?:[^`\\]|\\.)*`)|\b(\d[\d.]*)\b|([A-Za-z_]\w*)|([^\sA-Za-z_])/g;
+/* one line in pieces: c comment, s text, n number, k word of the language, f name before a bracket, i name, p sign */
+function lex(line, inNote, plain) {
+  if (inNote || plain) return [{ t: 'c', v: line, a: 0 }];
+  return [...line.matchAll(RE)].map((m) => ({ t: m[1] ? 'c' : m[2] ? 's' : m[3] ? 'n' : m[4] ? (KEY.test(m[4]) ? 'k' : line[m.index + m[0].length] === '(' ? 'f' : 'i') : 'p', v: m[0], a: m.index }));
+}
+const DOCS = {};
+function read(path) {
+  if (DOCS[path]) return DOCS[path];
+  const text = FILES[path].replace(/\n$/, ''), lines = text.split('\n'), isText = /\.(md|txt)$/.test(path), out = { path, lines, isText, toks: [], syms: [] };
+  let note = false;
+  lines.forEach((l) => {
+    const start = !isText && /^\s*\/\*\*/.test(l), oneLine = start && /\*\/\s*$/.test(l);
+    out.toks.push(isText ? [{ t: /^#/.test(l) ? 'k' : 'i', v: l, a: 0, plain: 1 }] : lex(l, note || start));
+    if (start && !oneLine) note = true; else if (/\*\/\s*$/.test(l)) note = false;
+  });
+  const indent = (l) => l.match(/^ */)[0].length;
+  let owner = null;
+  lines.forEach((l, i) => {
+    let m, s;
+    if (isText) { if ((m = l.match(/^(#+) (.+)/))) s = { name: m[2], kind: 'heading', level: m[1].length - 1 }; }
+    else if (/^\s/.test(l) && (m = l.match(/^  (?:async )?(\w+)\(([^)]*)\) \{$/)) && owner && !KEY.test(m[1].replace('constructor', '')) ) s = { name: m[1], kind: 'method', level: 1, parent: owner, args: m[2] };
+    else if ((m = l.match(/^(?:export )?(?:async )?function (\w+)\(([^)]*)\)/)) || (m = l.match(/^def (\w+)\(([^)]*)\)/))) s = { name: m[1], kind: 'function', level: 0, args: m[2] };
+    else if ((m = l.match(/^(?:export )?class (\w+)/))) s = { name: m[1], kind: 'class', level: 0 };
+    else if ((m = l.match(/^(?:export )?const (\w+) = (.+?);?$/))) s = { name: m[1], kind: 'constant', level: 0, value: m[2] };
+    if (!s) return;
+    s.line = i + 1; s.path = path;
+    if (isText) { let e = i + 1; while (e < lines.length && !(lines[e].match(/^#+ /) && lines[e].match(/^#+/)[0].length <= s.level + 1)) e++; s.end = e; }
+    else { let e = i; if (/[{:]$/.test(l)) { e++; while (e < lines.length && (!lines[e].trim() || indent(lines[e]) > indent(l))) e++; if (!/^\s*\}/.test(lines[e] || '')) e--; } s.end = e + 1; }
+    if (s.kind === 'class') owner = s; else if (s.level === 0) owner = null;
+    /* the note above it */
+    let a = i - 1; s.from = i + 1;
+    if (!isText && /\*\/\s*$/.test(lines[a] || '')) {
+      while (a > 0 && !/^\s*\/\*\*/.test(lines[a])) a--;
+      s.from = a + 1;
+      const raw = lines.slice(a, i).map((x) => x.replace(/^\s*\/?\*+\/?\s?/, '').replace(/\s*\*\/\s*$/, '')).filter(Boolean);
+      s.doc = raw.filter((x) => x[0] !== '@').join(' ');
+      s.params = raw.map((x) => x.match(/^@param \{(.+?)\} (\w+)\s+(.+)/)).filter(Boolean).map((x) => ({ type: x[1], name: x[2], text: x[3] }));
+      const r = raw.map((x) => x.match(/^@returns \{(.+?)\} (.+)/)).find(Boolean); if (r) s.returns = { type: r[1], text: r[2] };
+      const d = raw.map((x) => x.match(/^@deprecated (.+)/)).find(Boolean); if (d) s.old = d[1];
+    }
+    out.syms.push(s);
+  });
+  return (DOCS[path] = out);
+}
+const codeHtml = (toks, line, wrap) => {
+  let at = 0, h = '';
+  toks.forEach((k, i) => { h += esc(line.slice(at, k.a)); const inner = esc(k.v), own = wrap && wrap(k, i); h += own || (k.t === 'p' || k.t === 'i' ? inner : `<span class="t-${k.t}">${inner}</span>`); at = k.a + k.v.length; });
+  return h + esc(line.slice(at));
+};
+/* the innermost part a line belongs to, with the parts around it */
+const pathAt = (doc, n) => doc.syms.filter((s) => s.from <= n && n <= s.end);
+const KIND = { function: ['ƒ', 'Function'], method: ['ƒ', 'Function in a class'], class: ['C', 'Class'], constant: ['=', 'Fixed value'], heading: ['#', 'Heading'] };
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const flash = (el) => { if (!el) return; el.classList.remove('is-flash'); void el.offsetWidth; el.classList.add('is-flash'); };
+const lineHtml = (doc, n, wrap) => `<div class="ln" data-l="${n}"><span class="no">${n}</span><code>${codeHtml(doc.toks[n - 1], doc.lines[n - 1], wrap && ((k, i) => wrap(k, i, n)))}</code></div>`;
+const allLines = (doc, wrap) => `<div class="lines">${doc.lines.map((_, i) => lineHtml(doc, i + 1, wrap)).join('')}</div>`;
+const lineEl = (root, n) => root.querySelector(`.ln[data-l="${n}"]`);
+/* brings a line near the top of its own pane, never the page */
+const toLine = (pane, n, gap = 24, smooth = true) => { const el = lineEl(pane, n); if (el) pane.scrollTo({ top: el.getBoundingClientRect().top - pane.getBoundingClientRect().top + pane.scrollTop - gap, left: 0, behavior: smooth && !calm ? 'smooth' : 'auto' }); return el; };
+
+const $ = (s) => document.querySelector(s), code = $('#code'), doc = read(Object.keys(FILES)[0]), L = doc.lines, ind = (l) => l.match(/^ */)[0].length;
+/* a block: from the line that opens it to the line that closes it. Notes fold too */
+const blocks = new Map(); let level = 0;
+for (let i = 0; i < L.length; i++) {
+  if (/^\s*\/\*\*/.test(L[i]) && !/\*\/\s*$/.test(L[i])) { let e = i; while (!/\*\/\s*$/.test(L[e])) e++; blocks.set(i + 1, { a: i + 1, b: e + 1, note: 1, first: L[i + 1].replace(/^\s*\*\s?/, '') }); }
+  else if (/[{[(]$/.test(L[i])) { let e = i + 1; while (e < L.length && (!L[e].trim() || ind(L[e]) > ind(L[i]))) e++; if (e - i > 1) blocks.set(i + 1, { a: i + 1, b: /^\s*[}\])]/.test(L[e]) && !/[{[(]$/.test(L[e]) ? e + 1 : e, open: /[{[(]$/.test(L[e]) }); }
+}
+const imports = L.filter((l) => /^import/.test(l)).length; blocks.set(1, { a: 1, b: imports, imports: 1 });
+for (const b of blocks.values()) { b.level = 1 + [...blocks.values()].filter((o) => !o.note && o.a < b.a && o.b >= b.b).length; }
+const shut = new Set(); let now = 1, find = '';
+
+code.innerHTML = allLines(doc);
+const rows = [...code.querySelectorAll('.ln')], plain = rows.map((r) => r.querySelector('code').innerHTML);
+rows.forEach((r, i) => { const b = blocks.get(i + 1); r.querySelector('.no').insertAdjacentHTML('afterend', b ? `<button class="fo" tabindex="-1" data-f="${i + 1}">${ui.icon('chevron-down', 'sm')}</button>` : '<span class="fo"></span>'); });
+
+function draw() {
+  let hide = 0, seen = 0;
+  rows.forEach((r, i) => {
+    const n = i + 1, b = blocks.get(n), closed = b && shut.has(n), c = r.querySelector('code');
+    r.hidden = n <= hide; r.style.display = r.hidden ? 'none' : ''; if (!r.hidden) seen++;
+    r.classList.toggle('is-shut', !!closed); r.classList.toggle('is-now', n === now);
+    if (closed && !r.hidden) hide = b.b;
+    let html = plain[i];
+    if (closed) {
+      const n2 = b.b - b.a, words = `${n2} ${n2 === 1 ? 'line' : 'lines'}`;
+      const s = doc.syms.find((x) => x.line === n && x.doc);
+      const pill = (t) => `<button class="pill" tabindex="-1" data-f="${n}" aria-label="Open ${t}">${t}</button>`;
+      html = b.imports ? `<span class="t-k">import</span> ${pill(`${b.b} files`)}` : b.note ? `<span class="t-c">/** ${esc(b.first)}</span>${pill(words)}<span class="t-c">*/</span>` : `${plain[i]}${pill(words)}${b.open ? '' : codeHtml(lex(L[b.b - 1].trim()), L[b.b - 1].trim())}`;
+    } else if (find) { const d = doc.toks[i], l = L[i]; if (l.toLowerCase().includes(find)) html = codeHtml(d, l, (k) => { const at = k.v.toLowerCase().indexOf(find); return at < 0 ? '' : `<span class="t-${k.t}">${esc(k.v.slice(0, at))}<mark>${esc(k.v.slice(at, at + find.length))}</mark>${esc(k.v.slice(at + find.length))}</span>`; }); }
+    if (c.dataset.was !== html) { c.innerHTML = html; c.dataset.was = html; }
+    const f = r.querySelector('button.fo'); if (f) { f.setAttribute('aria-expanded', !closed); f.setAttribute('aria-label', `${closed ? 'Open' : 'Fold'} line ${n} to ${b.b}`); f.title = closed ? 'Open' : 'Fold (Shift: with everything inside)'; }
+  });
+  $('#seg').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === String(level)));
+  const t = seen === L.length ? `All ${L.length} lines are open` : `${seen} of ${L.length} lines showing`; if (!$('#foot').dataset.find) $('#foot').textContent = t;
+}
+/* the pressed line stays where it is on the screen */
+function keep(n, change) { const r = rows[n - 1], y = r.getBoundingClientRect().top; change(); draw(); code.scrollTop += r.getBoundingClientRect().top - y; }
+function toggle(n, deep) { const b = blocks.get(n), to = !shut.has(n); level = 0; delete $('#foot').dataset.find; keep(n, () => { now = n; if (to) shut.add(n); else shut.delete(n); if (deep) for (const x of blocks.values()) if (x.a > b.a && x.b <= b.b) { if (to) shut.add(x.a); else shut.delete(x.a); } }); }
+function fold(to) { level = to === 'all' ? 'all' : +to; shut.clear(); delete $('#foot').dataset.find; if (to !== 'all') for (const b of blocks.values()) if (b.note || b.imports || b.level === +to) shut.add(b.a); let n = now, box; while ((box = [...blocks.values()].find((b) => shut.has(b.a) && b.a < n && b.b >= n))) n = box.a; now = n; draw(); see(); }
+function see() { const r = rows[now - 1].getBoundingClientRect(), c = code.getBoundingClientRect(); if (r.top < c.top + 8) code.scrollTop += r.top - c.top - 60; else if (r.bottom > c.bottom - 24) code.scrollTop += r.bottom - c.bottom + 60; }
+function show(n) { for (const b of blocks.values()) if (shut.has(b.a) && b.a < n && b.b >= n) shut.delete(b.a); if (blocks.get(n)?.note) shut.delete(n); level = 0; }
+
+code.addEventListener('click', (e) => { const b = e.target.closest('[data-f]'); if (b) { toggle(+b.dataset.f, e.shiftKey); code.focus({ preventScroll: true }); return; } const r = e.target.closest('.ln'); if (r && !String(getSelection())) { now = +r.dataset.l; draw(); } });
+$('#seg').addEventListener('ui:change', (e) => fold(e.detail.value));
+code.addEventListener('keydown', (e) => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const vis = rows.filter((r) => !r.hidden).map((r) => +r.dataset.l), i = vis.indexOf(now), b = blocks.get(now);
+  if (/^[1-3]$/.test(e.key)) { fold(e.key); }
+  else if (e.key === '0') fold('all');
+  else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { now = vis[Math.max(0, Math.min(vis.length - 1, i + (e.key === 'ArrowDown' ? 1 : -1)))]; draw(); see(); }
+  else if (e.key === 'ArrowRight') { if (shut.has(now)) toggle(now, e.shiftKey); }
+  else if (e.key === 'ArrowLeft') { if (b && !shut.has(now)) toggle(now, e.shiftKey); else { const o = [...blocks.values()].filter((x) => x.a < now && x.b >= now).pop(); if (o) { now = o.a; draw(); see(); } } }
+  else if (e.key === 'Enter' && b) toggle(now);
+  else return;
+  e.preventDefault();
+});
+/* a hit inside a folded block opens that block */
+let hit = 0;
+function next(dir) {
+  const hits = L.map((l, i) => (find && l.toLowerCase().includes(find) ? i + 1 : 0)).filter(Boolean), foot = $('#foot');
+  if (!find) { delete foot.dataset.find; draw(); return; }
+  foot.dataset.find = 1;
+  if (!hits.length) { foot.textContent = `“${$('#find').value}” is not in this file`; draw(); return; }
+  hit = (hit + dir + hits.length) % hits.length; now = hits[hit]; show(now); draw(); see(); foot.textContent = `${hit + 1} of ${hits.length} lines with “${$('#find').value}”. Enter for the next`;
+}
+$('#find').addEventListener('input', (e) => { find = e.target.value.trim().toLowerCase(); hit = 0; next(0); });
+$('#find').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); next(e.shiftKey ? -1 : 1); } if (e.key === 'Escape' && find) { e.preventDefault(); e.target.value = ''; find = ''; next(0); } });
+
+const st = ui.state;
+if (st === 'names-only') fold('1'); else if (st === 'level-2') fold('2'); else if (st === 'all-open') fold('all');
+else if (st === 'found-in-a-fold') { fold('1'); addEventListener('load', () => { $('#find').value = 'alreadyinside'; $('#find').value = 'catch'; find = 'catch'; hit = 0; next(0); }); }
+else { [1, 16, 28, 63, 84].forEach((n) => blocks.has(n) && shut.add(n)); for (const b of blocks.values()) if (b.note && b.a < 100) shut.add(b.a); now = 40; draw(); }
+</script>
+</body>
+</html>

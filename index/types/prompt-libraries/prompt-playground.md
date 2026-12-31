@@ -84,3 +84,4 @@ One column: prompt, blanks, Run, answer. Settings and runs open in a sheet.
 - [Prompt test table](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries/prompt-test-table.md): Rows are cases, columns are versions; every answer passes or fails, and the total is on top.
 - [Settings with a test chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup/settings-with-test-chat.md) in AI assistant setup: Settings on the left, a chat on the right that already uses them.
 - [Prompt box](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/standard-prompt-box.md) in Prompt boxes: A box that grows as you type, takes files, and swaps Send for Stop while it works.
+- Alternative to [Model demo page](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-results/model-demo-page.md) in What a model found and why: Put something in on the left, press Run, read the answer on the right. Samples to try below.

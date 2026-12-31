@@ -90,7 +90,7 @@ Each error is a card: title, place, trend, people hit, since and owner. On the p
 - [Sync errors grouped by cause](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/sync-errors-by-reason.md) in Integrations, API keys and webhooks: Records that did not arrive, grouped by cause. Fix the cause once and send them all.
 - Alternative to [Error page with stack trace](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-tracking/stack-trace.md) in Error pages and deployments: The failing line of code with its values, who was hit, and the change it came from.
 - Alternative to [Sandbox with test scenarios](https://mj1618.github.io/handfeel-ux-atlas/index/types/api-explorers/test-scenarios.md) in API explorers: Pick the result you want to see, such as a declined card, and run the request that causes it.
-- Alternative to [Tracking plan (event list)](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-tracking/tracking-plan.md) in Event tracking and conversion goals: Every event with its meaning. Those that arrive wrong or not at all stand on top.
+- Alternative to [Developer toolbar on the page](https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-dev-tools/developer-toolbar.md) in Browser developer tools: A small bar on the page that only your team sees: speed, queries, errors and comments.
 
 ## Tested by agents, not by people
 

@@ -151,7 +151,7 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Number format menu `cell-format-menu` | component | 32 | built | `editable-grids` | 1 of 3 | Choose how a value shows: money, date, percent, decimals |
 | Conflicting values `conflicting-values` | component | 32 | reviewed | `comparisons` | 1 of 1 | Two sources disagree; choose the right value per fact |
 | Transfer many records to a new owner `mass-owner-transfer` | screen | 32 | built | `bulk-actions` | 1 of 3 | Move all or filtered records of one person to another, with what hangs on them |
-| Row numbers `row-numbers` | element | 32 | mapped |  | 0 of 2 | A number before each row to talk about it or count |
+| Row numbers `row-numbers` | element | 32 | reviewed | `editable-grids` | 1 of 3 | A number before each row to talk about it or count |
 | Swipe card deck `swipe-deck` | component | 32 | reviewed | `two-stage-swipe-triage` | 0 of 4 | Decide on one card at a time by throwing it left or right |
 | Vote tally `vote-tally` | component | 32 | built | `polls` | 3 of 3 | Votes per choice as counts and shares |
 | Weighted scoring `weighted-scoring` | component | 32 | reviewed | `comparisons` | 1 of 5 | Say how much each point matters and see the ranking change |
@@ -163,7 +163,7 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Pause live updates `refresh-paused` | component | 30 | reviewed | `data-tables` `log-explorers` | 2 of 2 | Stop the rows from moving while someone reads |
 | Scenarios `scenario-manager` | screen | 30 | built | `budgets-forecasts` | 1 of 3 | Named sets of inputs to swap and compare |
 | Sheet tabs `sheet-tabs` | component | 30 | built | `spreadsheet-parts` | 1 of 4 | Several sheets of one file, as tabs along the bottom |
-| News and insights panels on a home page `news-and-insights-panels-on-a-home-page` | component | 29 | mapped |  | 0 of 0 | Company news and business hints on a home page |
+| News and insights panels on a home page `news-and-insights-panels-on-a-home-page` | component | 29 | reviewed | `app-home-pages` | 1 of 1 | Company news and business hints on a home page |
 | Ten-day forecast `daily-forecast` | component | 28 | built | `weather-forecasts` | 2 of 2 | Low and high of each day on one scale |
 | Dependency graph `dependency-graph` | component | 28 | reviewed | `linked-tasks` `task-lists` | 2 of 3 | What needs what, and what breaks if it stops |
 | Exchange rate table `exchange-rates` | component | 28 | built | `rates-and-fees-pages` | 1 of 4 | Today's prices of currencies or metals |
@@ -179,7 +179,7 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Cell range picker `cell-range-picker` | component | 26 | mapped |  | 0 of 0 | Fill a field in a dialog by marking cells in the sheet behind it |
 | Large value viewer `cell-value-viewer` | component | 26 | mapped |  | 1 of 3 | Reads a long text, code or picture that is in one cell |
 | Column statistics `column-stats` | component | 26 | mapped |  | 0 of 5 | Small chart, gaps and typical values over each column |
-| Row and column highlight `crosshair-highlight` | element | 26 | mapped |  | 0 of 3 | Lights up the row and column under the pointer |
+| Row and column highlight `crosshair-highlight` | element | 26 | built | `data-tables` | 1 of 4 | Lights up the row and column under the pointer |
 | Sliders that filter at once `dynamic-filters` | component | 26 | reviewed | `number-fields` | 1 of 2 | Results change while the slider moves |
 | Figure with its source `figure-with-source` | element | 26 | reviewed | `proof-sections` | 2 of 2 | Says where a number comes from and how it was worked out |
 | Hourly forecast `hourly-forecast` | component | 26 | built | `stat-tiles` | 1 of 4 | The next hours with sky, warmth and rain |
@@ -187,32 +187,32 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Personal document vault `personal-document-vault` | screen | 26 | built | `home-inventory` | 2 of 3 | Keeps own papers, notes and where things are in one locked place that trusted people can reach |
 | Process flow with states `process-flow` | component | 26 | built | `status-trackers` | 1 of 2 | Steps and branches of a process, with where it stands |
 | Locked cells `protected-range` | component | 26 | built | `data-validation` | 2 of 4 | Shows and sets which cells or columns may not be changed. Hides in editable tables |
-| Split one record into two `split-record` | flow | 26 | mapped |  | 0 of 3 | One record holds two people or matters: choose what goes to the new one and what stays |
+| Split one record into two `split-record` | flow | 26 | built | `duplicate-records` | 2 of 3 | One record holds two people or matters: choose what goes to the new one and what stays |
 | Apply a template to something that exists `apply-template-to-existing` | component | 25 | mapped |  | 0 of 3 | Put a template on a task, page or project already begun, without losing what is there |
 | Stack of cards `card-stack` | component | 25 | reviewed | `wallet-card-stack` | 0 of 7 | A pile of cards, one in front, to flick through or fan out |
 | Cases that share the same facts `cases-that-share-facts` | component | 25 | built | `case-files` | 1 of 2 | Lists other cases or alerts with matching facts, such as the same address or number, and shows which ones |
 | Change a field's type `change-field-type` | component | 24 | built | `data-validation` | 2 of 4 | Turn text into a number, date or choice and see which values will not survive |
 | How sure a value is `data-confidence` | element | 24 | built | `numbers-as-text` | 2 of 3 | Marks figures that are estimated, incomplete or uncertain |
 | Limits for a cell `data-validation-rules` | screen | 24 | built | `data-validation` | 2 of 4 | Limits what may be typed in a column |
-| Duplicate matching rules `duplicate-rules` | screen | 24 | mapped |  | 0 of 3 | Say when two records count as the same, and which value survives a join |
+| Duplicate matching rules `duplicate-rules` | screen | 24 | built | `duplicate-records` | 2 of 3 | Say when two records count as the same, and which value survives a join |
 | File and folder compare `file-compare` | screen | 24 | built | `file-comparison` | 5 of 5 | Two files or folders with what is only in one or changed |
 | Picture with title as one unit `lockup` | element | 24 | built | `cards` | 1 of 4 | Picture, title and subtitle that light up and act as one |
 | List of things owned `personal-inventory` | screen | 24 | built | `home-inventory` | 4 of 4 | Things with state, value, place and papers |
 | Strength of a search match `search-match-strength` | element | 24 | mapped |  | 0 of 4 | Shows how well each found item fits the search, from strong to weak |
 | Show hidden files `show-hidden-files` | element | 24 | mapped |  | 0 of 0 | Switch system and dot files in a file list on or off |
-| Price ticker `stock-ticker` | component | 24 | mapped |  | 0 of 5 | Live prices of shares, coins or currencies |
-| Undo a merge of records `unmerge-records` | flow | 24 | mapped |  | 0 of 2 | Take joined records apart again and give each its own history back |
+| Price ticker `stock-ticker` | component | 24 | built | `stock-tickers` | 3 of 6 | Live prices of shares, coins or currencies |
+| Undo a merge of records `unmerge-records` | flow | 24 | built | `duplicate-records` | 2 of 2 | Take joined records apart again and give each its own history back |
 | Visible correction `visible-correction` | element | 24 | reviewed | `change-history` | 1 of 1 | A wrong figure stays, struck through, beside the new one |
-| Number in words or pictures `number-in-words` | element | 23 | mapped |  | 0 of 0 | Other ways to understand an amount |
+| Number in words or pictures `number-in-words` | element | 23 | built | `numbers-as-text` | 1 of 1 | Other ways to understand an amount |
 | List that moves as it changes `animated-list` (for show) | component | 22 | mapped |  | 0 of 5 | Rows slide in, out and to their new place |
-| Facts that need care `care-facts` | component | 22 | mapped |  | 0 of 0 | Short list of facts that need care on a thing |
+| Facts that need care `care-facts` | component | 22 | built | `patient-lists` | 1 of 1 | Short list of facts that need care on a thing |
 | Values with from and to dates `dated-values-table` | component | 22 | mapped |  | 0 of 3 | One fact over time, such as job, price or address: which value held in which period |
 | Link to a file or folder `file-link-shortcut` | element | 22 | mapped |  | 0 of 0 | An entry that points elsewhere, with a way to its target and a sign when broken |
 | Formula error help `formula-check` | component | 22 | mapped |  | 0 of 3 | Says why a formula fails and shows where its values come from |
 | Import match and overlay rules `import-overlay-rules` | screen | 22 | mapped |  | 0 of 2 | How incoming records find their twin, and which fields may replace what is there |
 | Include and exclude tag filter `include-exclude-tag-filter` | component | 22 | mapped |  | 0 of 3 | Each tag can be wanted, unwanted or ignored in one list |
 | Join two tables by a column `join-tables-dialog` | component | 22 | mapped |  | 0 of 6 | Match rows of two tables on a shared column and choose which columns come along |
-| Is it safe for me? `safe-or-not-lookup` | component | 22 | mapped |  | 0 of 4 | Look up a food, plant or product and get safe, limited or avoid, with the reason |
+| Is it safe for me? `safe-or-not-lookup` | component | 22 | built | `checkers-calculators` | 1 of 5 | Look up a food, plant or product and get safe, limited or avoid, with the reason |
 | Show formulas `show-formulas` | element | 22 | mapped |  | 0 of 0 | Switch a sheet from results to the formulas behind them |
 | Spreadsheet add-in `spreadsheet-add-in` | component | 22 | mapped |  | 0 of 3 | Use a product's data and functions as formulas and commands inside a spreadsheet |
 | Bring a copy up to date with its original `sync-copy-with-original` | component | 22 | mapped |  | 0 of 3 | A copy or fork lags behind its source: see what is new there and take it in |

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-US" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payroll taxes due</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1:focus, h2:focus { outline: 0; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+h2 { font-size: var(--fs-16); line-height: var(--lh-16); }
+.pg { max-width: 1040px; margin: 0 auto; padding: 32px 24px 48px; display: grid; gap: 24px; }
+.pg > * { min-width: 0; }
+.sum { width: 100%; max-width: 420px; }
+.nm { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; align-items: center; width: 100%; min-height: 40px; }
+.nm .ui-icon { transition: transform var(--dur-1); } .nm[aria-expanded=true] .ui-icon { transform: rotate(90deg); }
+.nm:hover .ui-two > :first-child { text-decoration: underline; }
+td.parts { padding: 12px 12px 20px 36px; }
+.late { color: var(--bad); }
+td.end { text-align: right; white-space: nowrap; }
+@media (max-width: 640px) { .pg { padding: 20px 16px 40px; } .ui-table__expand td { padding-inline: 0; } td.end .ui-btn { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="pg">
+  <div class="ui-spread"><h1 tabindex="-1" id="h">Payroll taxes</h1><span class="ui-segment" role="group" aria-label="Office" id="office"><button aria-pressed="true" data-value="all">All</button><button aria-pressed="false" data-value="IRS">Federal</button><button aria-pressed="false" data-value="State">State</button></span></div>
+  <div><div class="ui-tabs" role="tablist" aria-label="Payroll taxes" id="tabs"><button class="ui-tab" role="tab" aria-controls="p" data-value="todo">To do <span class="ui-tab__n" id="n1"></span></button><button class="ui-tab" role="tab" aria-controls="p" data-value="done">Done <span class="ui-tab__n" id="n2"></span></button></div><div id="p"></div></div>
+  <p class="ui-small ui-muted">Example data, not tax advice. State offices, dates and rates are made up. Federal dates follow IRS rules for 2026 and 2027.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="pay"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="pt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><p id="pw"></p><div class="ui-field"><label class="ui-label" for="acc">From</label><span class="ui-select"><select id="acc"><option>Business account, ending 4471</option><option>Tax savings, ending 9026</option></select></span></div><p class="ui-help">Leaves the account today at 5:00 pm. You can stop it until then.</p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="pgo"></button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const FED = [['Income tax held back', 3870], ['Social Security, staff and you', 5208], ['Medicare, staff and you', 1218]];
+const DATA = () => [
+  { id: 'nov', n: 'State income tax', f: 'November', o: 'State', due: '2026-12-21', amt: 2964, act: 'File and pay', parts: [['Pay run of 13 November', 1478], ['Pay run of 30 November', 1486]] },
+  { id: 'fed', n: 'Federal payroll tax', f: 'Payday 31 December', o: 'IRS', due: '2027-01-06', amt: 10296, act: 'Pay', parts: FED },
+  { id: 'dec', n: 'State income tax', f: 'December', o: 'State', due: '2027-01-20', amt: 2998, wait: 'Opens 1 January', parts: [['Pay run of 15 December', 1486], ['Pay run of 31 December', 1512]] },
+  { id: '941', n: 'Form 941', f: 'Report, October to December', o: 'IRS', due: '2027-02-01', amt: 0, wait: 'Opens 1 January', note: 'Everything it reports is paid after each payday. Only the form is left.' },
+  { id: '940', n: 'Form 940', f: 'Unemployment tax for 2026', o: 'IRS', due: '2027-02-01', amt: 62.4, wait: 'Opens 1 January', parts: [['Two people who started in autumn', 62.4]] },
+  { id: 'w2', n: 'W-2 forms', f: '14 people', to: 'Staff and Social Security', o: 'IRS', due: '2027-02-01', amt: 0, wait: 'Opens 1 January', note: 'One copy for each person and one for the Social Security Administration.' },
+  { id: 'd1', n: 'Federal payroll tax', f: 'Payday 15 December', o: 'IRS', due: '2026-12-18', amt: 10012.4, done: 'Paid 17 Dec' },
+  { id: 'd2', n: 'Federal payroll tax', f: 'Payday 30 November', o: 'IRS', due: '2026-12-04', amt: 9968.1, done: 'Paid 3 Dec' },
+  { id: 'd3', n: 'State income tax', f: 'October', o: 'State', due: '2026-11-20', amt: 2931, done: 'Paid 19 Nov' },
+  { id: 'd4', n: 'Form 941', f: 'Report, July to September', o: 'IRS', due: '2026-11-02', amt: 0, done: 'Filed 28 Oct' }];
+let D, tab = 'todo', off = 'all', openId, cur, failed;
+const day = (s) => ui.date.fromIso(s), days = (s) => Math.round((day(s) - ui.date.today()) / 864e5);
+const short = (s) => { const d = day(s); return `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const group = (r) => { const n = days(r.due); return n < 0 ? 'Late' : n <= 14 ? 'Next two weeks' : 'Later'; };
+function row(r, first) {
+  const late = !r.done && days(r.due) < 0, bad = failed === r.id;
+  return `<tr><td data-m="title"><button class="nm" data-x="${r.id}" aria-expanded="${openId === r.id}">${ui.icon('chevron-right', 'sm')}<span class="ui-two ui-two--wrap"><span>${r.n}</span><small>${r.f}</small></span></button></td><td data-m="meta">${r.to || (r.o === 'IRS' ? 'IRS' : 'State tax office')}</td>
+    <td data-m="status">${r.done ? `<span class="ui-status ui-status--done">${r.done}</span>` : `<span class="ui-num">${short(r.due)}</span>${late ? `<br><span class="ui-small late">${-days(r.due)} days late</span>` : ''}`}</td><td class="is-num" data-m="end">${r.amt ? ui.money(r.amt) : 'Form only'}</td>
+    <td class="end" data-m="status-end">${r.done ? `<button class="ui-btn ui-btn--sm" data-r="${r.id}" aria-label="Receipt for ${r.n}, ${r.f}">Receipt</button>` : r.act ? `<button class="ui-btn${first ? ' ui-btn--primary' : ''}" data-p="${r.id}">${r.act}</button>` : `<span class="ui-small ui-muted">${r.wait}</span>`}</td></tr>
+    ${bad ? `<tr class="ui-table__expand"><td colspan="5" data-m="title"><div class="ui-alert ui-alert--bad">${ui.icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">The bank refused this payment</p><p>There was not enough money in the account ending 4471. Nothing was paid.</p></div></div></td></tr>` : ''}
+    <tr class="ui-table__expand"${openId === r.id ? '' : ' hidden'}><td colspan="5" data-m="title" class="parts">${r.parts ? `<dl class="ui-totals sum">${r.parts.map(([a, b]) => `<dt>${a}</dt><dd>${ui.money(b, '')}</dd>`).join('')}<div class="ui-totals__sum"><dt>To pay</dt><dd>${ui.money(r.amt, '')}</dd></div></dl>` : `<p>${r.note || `Was due ${short(r.due)}.`}</p>`}</td></tr>`;
+}
+function draw() {
+  const inOff = (r) => off === 'all' || r.o === off, L = D.filter((r) => inOff(r) && !!r.done === (tab === 'done'));
+  $('#n1').textContent = D.filter((r) => inOff(r) && !r.done).length; $('#n2').textContent = D.filter((r) => inOff(r) && r.done).length;
+  if (!L.length) { $('#p').innerHTML = `<div class="ui-empty">${ui.art('done')}<h3>Nothing to pay or send</h3><p>New taxes appear here after the next pay run on 15 January.</p></div>`; return; }
+  let g = '', first = true, h = '';
+  L.forEach((r) => { if (tab === 'todo' && group(r) !== g) { g = group(r); h += `<tr class="ui-table__group"><td colspan="5"><b${g === 'Late' ? ' class="late"' : ''}>${g}</b></td></tr>`; } h += row(r, first && !!r.act); if (r.act) first = false; });
+  $('#p').innerHTML = `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Tax or form</th><th>Goes to</th><th>${tab === 'done' ? 'Status' : 'Due'}</th><th class="is-num">Amount</th><th><span class="ui-sr">Action</span></th></tr></thead><tbody>${h}</tbody></table></div>`;
+}
+document.addEventListener('ui:change', (e) => { if (e.target.closest('#tabs')) { tab = e.detail.value; openId = ''; draw(); } if (e.target.closest('#office')) { off = e.detail.value; draw(); } });
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const { x, p, r } = b.dataset;
+  if (x) { openId = openId === x ? '' : x; draw(); $(`[data-x="${x}"]`).focus(); }
+  if (p) { cur = D.find((q) => q.id === p); $('#pt').textContent = `${cur.act} ${ui.money(cur.amt)}`; $('#pw').textContent = `${cur.n}, ${cur.f}, to the ${cur.o === 'IRS' ? 'IRS' : 'state tax office'}.`; $('#pgo').textContent = `${cur.act} ${ui.money(cur.amt)}`; ui.open('pay', b); }
+  if (r) { const q = D.find((z) => z.id === r); ui.toast(`Receipt for ${q.n}, ${q.f}, downloaded`, { kind: 'good' }); } });
+$('#pgo').addEventListener('click', () => { const r = cur; r.done = 'Pays today, 5 pm'; failed = ''; ui.close('pay'); draw(); $('#h').focus(); ui.toast(`${ui.money(r.amt)} leaves today at 5:00 pm`, { action: 'Stop payment', ms: 10000, onAction() { r.done = ''; draw(); } }); });
+document.addEventListener('ui:state', () => { const s = ui.state; D = DATA(); openId = s === 'made-of' ? 'fed' : ''; failed = s === 'refused' ? 'nov' : ''; if (s === 'nothing-due') D = D.filter((r) => r.done); draw(); });
+</script>
+</body>
+</html>

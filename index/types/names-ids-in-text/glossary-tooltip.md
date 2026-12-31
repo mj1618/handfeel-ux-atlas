@@ -73,6 +73,7 @@ A tap opens the card, a tap elsewhere closes it. The card is as wide as it needs
 - voice: Say "what is a credit note?" at any time.
 - print: Written out in brackets the first time, or a list of words at the end.
 - kiosk: A large ? beside the word opens the meaning over the lower half.
+- Equivalent to [Hover card with documentation](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-navigation/hover-documentation.md) in Find your way in code: Point at a name or tap it: a card says what it does, what it wants, and links to its source.
 
 ## Also consider
 

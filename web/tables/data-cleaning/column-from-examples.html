@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Column from examples</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+html, body { height: 100%; } body { margin: 0; }
+  .tool { background: var(--surface); height: 100%; min-height: 560px; display: grid; grid-template-rows: auto minmax(0, 1fr); }
+  .top { display: flex; align-items: center; gap: var(--sp-2) var(--sp-3); padding: var(--sp-3) var(--sp-6); border-bottom: 1px solid var(--line); flex-wrap: wrap; } .top h1 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); } .top .ui-two { flex: 1 1 200px; min-width: 0; }
+  .body { display: grid; grid-template-columns: minmax(0, 1fr) 348px; min-height: 0; } .body > * { min-width: 0; min-height: 0; } .side { border-left: 1px solid var(--line); overflow: auto; padding: var(--sp-5); position: relative; }
+  .work { display: grid; grid-template-rows: auto minmax(0, 1fr); } .say { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; padding: var(--sp-2) var(--sp-6); min-height: 48px; box-sizing: border-box; } .say p { margin: 0; flex: 1 1 200px; min-width: 0; }
+  .grid { overflow: auto; outline-offset: -2px; border-top: 1px solid var(--line); } .grid table { width: max-content; min-width: 100%; border-radius: 0; } .grid td { white-space: pre; } .grid :is(th, td):first-child { padding-left: var(--sp-6); }
+  .grid s { color: var(--text-muted); margin-right: 6px; text-decoration-color: var(--text-muted); } .grid td.is-new { background: var(--wash-accent); } .grid tr.is-gone td { color: var(--text-muted); text-decoration: line-through; background: var(--wash-1); } .grid td.is-bad { background: color-mix(in oklab, var(--warn) 12%, var(--surface)); }
+  .more { padding: var(--sp-3) var(--sp-6); }
+  @media (max-width: 859px) { .top, .say { padding-inline: var(--sp-4); } .body { grid-template-columns: minmax(0, 1fr); } .side { border: 0; padding: var(--sp-4); } .grid :is(th, td):first-child { padding-left: var(--sp-4); } }
+  .top__do { display: flex; gap: var(--sp-2); } .learnt { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; } .learnt .ui-badge { white-space: normal; } .learnt q { quotes: none; font-family: var(--font-mono); font-size: var(--fs-13); padding: 0 5px; border-radius: var(--r-sm); background: var(--wash-2); white-space: pre; }
+  .grid td.is-made, .grid th.is-made { position: sticky; right: 0; z-index: 2; width: 268px; min-width: 268px; padding: 0; border-left: 1px solid var(--line-field); background: var(--surface); } .grid th.is-made { z-index: 4; }
+  .is-made input { width: 100%; height: 36px; box-sizing: border-box; border: 0; border-radius: 0; padding: 0 var(--sp-3); background: none; color: var(--text-muted); font: inherit; } .is-made input:focus { outline: 2px solid var(--accent); outline-offset: -2px; color: var(--text); } th.is-made input { font-weight: var(--fw-strong); color: var(--text); }
+  .is-made.is-mine input { color: var(--text); font-weight: var(--fw-strong); padding-right: 40px; } td.is-made.is-mine.is-mine { background: color-mix(in oklab, var(--accent) 10%, var(--surface)); } td.is-made.is-check.is-check { background: color-mix(in oklab, var(--warn) 14%, var(--surface)); } .is-made.is-check input { color: var(--text); }
+  .is-made .ui-btn { position: absolute; right: 4px; top: 4px; } .ask { margin-top: var(--sp-2); } .tries { display: flex; gap: var(--sp-2); flex-wrap: wrap; align-items: center; } .work { grid-template-columns: minmax(0, 1fr); } .body { grid-template-columns: minmax(0, 1fr); }
+  @media (max-width: 859px) { .grid td.is-made, .grid th.is-made { width: 216px; min-width: 216px; } .is-made input { height: 44px; } .top__do { flex: 1 1 100%; } .top__do .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="tool">
+  <header class="top"><span class="ui-two ui-two--wrap"><h1>Add a column from examples</h1><small>Type what you want in one row. The other rows fill in.</small></span><span class="top__do"><button class="ui-btn" id="clear">Start again</button><button class="ui-btn ui-btn--primary" id="add">Add column</button></span></header>
+  <div class="body"><section class="work" aria-label="Table"><div class="say"><div id="say" aria-live="polite" style="flex:1 1 240px;min-width:0"></div><button class="ui-btn ui-btn--sm" id="check" aria-pressed="false" hidden></button></div><div class="grid" id="grid" tabindex="0" role="region" aria-label="Rows with the new column"></div></section></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, ic = ui.icon;
+const n1 = (n, one, many = one + 's') => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+/* ---------- The same 412 supplier bills in every option, as an old system exported them ---------- */
+const COLS = [['no', 'Bill'], ['supplier', 'Supplier'], ['date', 'Date'], ['amount', 'Amount'], ['status', 'Status'], ['contact', 'Contact']];
+const ROWS = (() => {
+  let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647, pick = (a) => a[Math.floor(rnd() * a.length)];
+  const people = [
+    [['Harbour Bakery', 'harbour bakery', 'Harbour  Bakery ', 'HARBOUR BAKERY', 'Harbor Bakery'], 'Priya Raghunathan', 'harbourbakery'],
+    [['Harbour Brewery'], 'Tom Aldous', 'harbourbrewery'],
+    [['Northside Paper Co', 'Northside Paper Co.', 'Northside Paper Company', 'northside paper co'], 'Imogen Kerr', 'northsidepaper'],
+    [['Okafor and Daughters', 'Okafor & Daughters', 'Okafor and Daugthers'], 'Chidi Okafor', 'okafor'],
+    [['Bellbird Coffee Roasters', ' Bellbird Coffee Roasters', 'Bellbird Coffe Roasters'], 'Ailsa McKinnon', 'bellbird'],
+    [['Lindqvist Refrigeration and Electrical Services', 'Lindqvist Refrigeration & Electrical Services'], 'Maja Lindqvist', 'lindqvist'],
+    [['Marchetti Produce', 'MARCHETTI PRODUCE', 'Marchetti produce'], 'Ondine Marchetti', 'marchetti'],
+    [['Fitzroy Linen'], 'Malik Osei', 'fitzroylinen'], [['Pellrowe Print', 'Pelrowe Print'], 'Margaux Oyelaran', 'pellrowe'], [['Tidewater Cleaning'], 'Rosa Vance', 'tidewater']];
+  const M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], two = (n) => String(n).padStart(2, '0'), rows = [];
+  for (let i = 0; rows.length < 412; i++) {
+    if (i > 8 && i % 67 === 9) { rows.push({ no: '', supplier: '', contact: '', date: '', amount: '', status: '' }); continue; }
+    if (i > 5 && i % 37 === 6) { rows.push({ ...rows.at(-2) }); continue; }
+    const p = pick(people), name = i < 2 || rnd() < .62 ? p[0][0] : pick(p[0]), d = 1 + Math.floor(rnd() * 28), m = Math.floor(rnd() * 12), v = 40 + Math.floor(rnd() * 480000) / 100, how = i === 0 ? 0 : i === 1 ? 1 : i === 2 ? 2 : Math.floor(rnd() * 3), as = Math.floor(rnd() * 3);
+    const money = v.toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    rows.push({ no: 'B-' + (2041 + i), supplier: name, contact: `${p[1]} <${p[1].split(' ')[0].toLowerCase()}@${p[2]}.example>`,
+      date: i % 140 === 30 ? '31/11/2026' : [`${d}/${m + 1}/2026`, `2026-${two(m + 1)}-${two(d)}`, `${d} ${M[m]} 2026`][how],
+      amount: i % 190 === 24 ? 'to follow' : [v.toFixed(2), '$' + money, money + ' AUD'][as], status: pick(['Paid', 'Paid', 'Paid', 'paid', 'PAID', 'Unpaid', 'Unpaid', 'unpaid ']) });
+  }
+  return rows.map((r, i) => ({ id: i, ...r }));
+})();
+/* ---------- What can be done to it. Every step is a small record, and the table is worked out again from the first row. ---------- */
+const tidy = (s) => s.trim().replace(/\s+/g, ' '), MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+function asDate(s, monthFirst) {
+  let m, y, mo, d; s = s.trim();
+  if ((m = s.match(/^(\d{4})-(\d\d)-(\d\d)$/))) [y, mo, d] = [+m[1], +m[2], +m[3]];
+  else if ((m = s.match(/^(\d+)\/(\d+)\/(\d{4})$/))) [d, mo, y] = monthFirst && +m[2] < 32 && +m[1] < 13 ? [+m[2], +m[1], +m[3]] : [+m[1], +m[2], +m[3]];
+  else if ((m = s.match(/^(\d+) (\w{3}) (\d{4})$/))) [d, mo, y] = [+m[1], MONTHS.indexOf(m[2]) + 1, +m[3]];
+  const t = new Date(y, mo - 1, d); return y && mo > 0 && t.getMonth() === mo - 1 ? `${d} ${MONTHS[mo - 1]} ${y}` : null;
+}
+const asMoney = (s) => { const t = s.replace(/[$,\s]|AUD/g, ''); return t && !isNaN(t) ? (+t).toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : null; };
+const small = new Set(['and', 'of', 'the']), asName = (s) => tidy(s).toLowerCase().replace(/[^\s]+/g, (w, i) => (i && small.has(w) ? w : w[0].toUpperCase() + w.slice(1)));
+const EACH = { tidy, name: asName, sentence: (s) => { const t = tidy(s).toLowerCase(); return t && t[0].toUpperCase() + t.slice(1); }, money: asMoney, date: (s, st) => asDate(s, st.monthFirst), replace: (s, st) => (st.whole ? (s === st.find ? st.to : s) : st.find ? s.split(st.find).join(st.to) : s) };
+function run(t, st) {   /* t: { cols, rows }. Gives the next table, and what this step did */
+  const out = { cols: t.cols, rows: t.rows, was: new Map(), gone: [], bad: [] }, col = t.cols.find((c) => c[0] === st.col);
+  if (st.col && !col) return { ...out, error: `There is no ${COLS.find((c) => c[0] === st.col)[1]} column here any more` };
+  if (EACH[st.op]) out.rows = t.rows.map((r) => {
+    const old = r[st.col]; if (!old) return r; const now = EACH[st.op](old, st);
+    if (now === null) { out.bad.push(r.id); return r; } if (now === old) return r; out.was.set(r.id + st.col, old); return { ...r, [st.col]: now }; });
+  const keep = (fn) => { out.rows = t.rows.filter((r, i) => fn(r, i) || (out.gone.push(r.id), false)); }, seen = new Set();
+  if (st.op === 'blank') keep((r) => t.cols.some((c) => r[c[0]].trim())); if (st.op === 'filled') keep((r) => r[st.col].trim());
+  if (st.op === 'twice') keep((r) => !r[st.col] || (!seen.has(r[st.col]) && seen.add(r[st.col])));
+  if (st.op === 'drop') keep((r) => r[st.col] !== st.find); if (st.op === 'keep') keep((r) => r[st.col] === st.find);
+  if (st.op === 'rename') out.cols = t.cols.map((c) => (c === col ? [c[0], st.to] : c)); if (st.op === 'remove') out.cols = t.cols.filter((c) => c !== col);
+  return out;
+}
+const START = { cols: COLS, rows: ROWS };
+/* ---------- What one row offers: whole values and parts of them. An example is put together from these and the signs in between. ---------- */
+const LONG = 'January February March April May June July August September October November December'.split(' '), DAY = 'Sunday Monday Tuesday Wednesday Thursday Friday Saturday'.split(' '), T0 = ROWS.filter((r) => r.no);
+const PARTS = (() => {
+  const l = [], add = (label, cost, f) => l.push({ label, cost, f }), cased = (label, cost, f) => { add(label, cost, f); add(label + ', small letters', cost + .3, (r) => f(r).toLowerCase()); add(label + ', capitals', cost + .3, (r) => f(r).toUpperCase()); add(label + ', as a name', cost + .4, (r) => (f(r) ? asName(f(r)) : '')); };
+  const word = (s, i) => s.split(' ').at(i) || '', who = (r) => r.contact.split(' <')[0], mail = (r) => r.contact.split('<')[1]?.slice(0, -1) || '';
+  add('Bill', .8, (r) => r.no); add('Digits of Bill', 1, (r) => r.no.slice(2)); cased('Supplier', .8, (r) => tidy(r.supplier)); cased('First word of Supplier', 1.1, (r) => word(tidy(r.supplier), 0)); cased('Last word of Supplier', 1.2, (r) => word(tidy(r.supplier), -1));
+  cased('Name in Contact', .9, who); cased('First name in Contact', 1, (r) => word(who(r), 0)); cased('Last name in Contact', 1, (r) => word(who(r), -1)); add('First letter of first name', 1.6, (r) => who(r)[0]); add('First letter of last name', 1.6, (r) => word(who(r), -1)[0]);
+  add('Email in Contact', .9, mail); add('Email up to the @', 1.2, (r) => mail(r).split('@')[0]); add('Email after the @', 1, (r) => mail(r).split('@')[1]); add('Contact', .8, (r) => r.contact);
+  const d = (label, cost, f) => add(label, cost, (r) => { const s = asDate(r.date); if (!s) return ''; const [day, m, y] = s.split(' '), mo = MONTHS.indexOf(m); return String(f(+day, mo, y, new Date(y, mo, +day))); }), two = (n) => String(n).padStart(2, '0');
+  d('Day of Date', 1.3, (a) => a); d('Day of Date, 2 digits', 1.35, (a) => two(a)); d('Month of Date', 1, (a, m) => LONG[m]); d('Month of Date, short', 1.05, (a, m) => MONTHS[m]); d('Month of Date as a number', 1.35, (a, m) => m + 1); d('Month of Date, 2 digits', 1.4, (a, m) => two(m + 1)); d('Year of Date', 1, (a, m, y) => y); d('Year of Date, 2 digits', 1.9, (a, m, y) => y.slice(2)); d('Quarter of Date', 1.3, (a, m) => 1 + Math.floor(m / 3)); d('Weekday of Date', 1, (a, m, y, t) => DAY[t.getDay()]); d('Weekday of Date, short', 1.05, (a, m, y, t) => DAY[t.getDay()].slice(0, 3));
+  const m = (label, cost, f) => add(label, cost, (r) => { const v = asMoney(r.amount); return v ? f(v) : ''; }); m('Amount', .9, (v) => v); m('Amount without commas', 1, (v) => v.replace(/,/g, '')); m('Whole dollars of Amount', 1.1, (v) => v.split('.')[0]);
+  cased('Status', .9, (r) => tidy(r.status)); return l;
+})();
+/* All ways to put the example together, the plainest first */
+function ways(r, want) {
+  const parts = PARTS.map((p) => ({ p, s: p.f(r) || '' })).filter((x) => x.s), memo = new Array(want.length + 1); memo[want.length] = [{ cost: 0, l: [] }];
+  for (let i = want.length - 1; i >= 0; i--) { const all = [], ch = want[i], lit = /[\p{L}\p{N}]/u.test(ch) ? 3 : .35;
+    for (const x of parts) if (want.startsWith(x.s, i)) for (const t of memo[i + x.s.length]) all.push({ cost: t.cost + x.p.cost, l: [x.p, ...t.l] });
+    for (const t of memo[i + 1]) all.push({ cost: t.cost + lit, l: typeof t.l[0] === 'string' ? [ch + t.l[0], ...t.l.slice(1)] : [ch, ...t.l] });
+    memo[i] = all.sort((a, b) => a.cost - b.cost).slice(0, 160); }
+  return memo[0].filter((w) => w.l.filter((x) => typeof x === 'string').join('').replace(/[^\p{L}\p{N}]/gu, '').length <= want.length / 2);
+}
+const make = (w, r) => { let s = ''; for (const x of w.l) { const v = typeof x === 'string' ? x : x.f(r); if (!v) return ''; s += v; } return s; };
+/* ---------- The table ---------- */
+let mine = new Map(), way = null, others = [], out = new Map(), check = new Set(), ask = null, only = false, shown = 60, list = T0, added = false, name = 'New column';
+function learn() {
+  const ex = [...mine].map(([id, v]) => [T0.find((r) => r.id === id), v]); way = null; others = []; out = new Map(); check = new Set(); ask = null; if (!ex.length) return;
+  const fit = ways(ex[0][0], ex[0][1]).filter((w) => ex.every(([r, v]) => make(w, r) === v)); if (!fit.length) return; way = fit[0]; others = fit.filter((w) => w.cost < way.cost + .35 && w !== way).slice(0, 12);
+  for (const r of T0) { if (mine.has(r.id)) continue; const v = make(way, r); out.set(r.id, v); const o = others.map((w) => make(w, r)).find((x) => x && x !== v); if (v && o && !ask) ask = { r, l: [v, o] }; if (!v || o) check.add(r.id); }
+}
+const val = (id) => mine.get(id) ?? out.get(id) ?? '';
+function say() {
+  const s = $('#say'), c = $('#check'); if (added) s.innerHTML = `<b class="ui-strong">${esc(name)} is in the table.</b>`;
+  else if (!mine.size) s.innerHTML = `<div class="tries"><span>For example:</span>${['Raghunathan, Priya', 'priya@harbourbakery.example', 'April 2026'].map((t) => `<button class="ui-btn ui-btn--sm" data-try="${t}">${t}</button>`).join('')}</div>`;
+  else if (!way) s.innerHTML = `<b class="ui-strong">No pattern found.</b> Use only words that are in the row, or correct your ${mine.size > 1 ? 'last example' : 'example'}.`;
+  else s.innerHTML = `<div class="learnt"><b class="ui-strong">Takes</b>${way.l.map((x) => (typeof x === 'string' ? `<q>${esc(x)}</q>` : `<span class="ui-badge">${esc(x.label)}</span>`)).join('')}</div>${ask ? `<div class="tries ask"><span>And for ${ask.r.no}?</span>${ask.l.map((v) => `<button class="ui-btn ui-btn--sm" data-ask="${ask.r.id}" data-v="${esc(v)}">${esc(v)}</button>`).join('')}</div>` : ''}`;
+  c.hidden = added || !check.size; c.textContent = only ? 'Show all rows' : `Check ${n1(check.size, 'row')}`; c.setAttribute('aria-pressed', only); $('#add').disabled = !way && !added; $('#add').textContent = added ? 'Take it out again' : 'Add column'; $('#add').className = added ? 'ui-btn' : 'ui-btn ui-btn--primary'; $('#clear').hidden = !mine.size;
+}
+function paint(skip) { $$('#grid tbody tr').forEach((tr) => { const id = +tr.dataset.id, td = tr.lastElementChild, i = $('input', td); td.className = `is-made${mine.has(id) ? ' is-mine' : check.has(id) && way ? ' is-check' : ''}`; $('.ui-btn', td).hidden = !mine.has(id) || added; i.placeholder = check.has(id) && way ? 'Nothing found' : ''; if (i !== skip && i.value !== val(id)) i.value = val(id); }); say(); }
+function draw() {
+  const rows = only ? list : T0; $('#grid').innerHTML = `<table class="ui-table ui-table--compact ui-table--sticky"><thead><tr>${COLS.map(([, n]) => `<th>${n}</th>`).join('')}<th class="is-made"><input id="name" aria-label="Name of the new column" value="${esc(name)}"></th></tr></thead><tbody>${rows.slice(0, shown).map((r) => `<tr data-id="${r.id}">${COLS.map(([c]) => `<td>${esc(r[c])}</td>`).join('')}<td class="is-made"><input aria-label="New value for ${r.no}" autocomplete="off" spellcheck="false" ${added ? 'readonly' : ''}><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-x hidden aria-label="Take back this example">${ic('x', 'sm')}</button></td></tr>`).join('')}</tbody></table>${rows.length > shown ? `<div class="more"><button class="ui-btn ui-btn--sm" id="more">Show more of ${n1(rows.length, 'row')}</button></div>` : ''}`; paint();
+}
+const set = (id, v) => { v = v.trim(); if (v) mine.set(id, v); else mine.delete(id); learn(); }, rowOf = (el) => +el.closest('tr').dataset.id; let wait;
+$('#grid').addEventListener('input', (e) => { if (e.target.id === 'name') { name = e.target.value.trim() || 'New column'; return; } const i = e.target, id = rowOf(i); clearTimeout(wait); wait = setTimeout(() => { set(id, i.value); paint(i); }, 180); });
+$('#grid').addEventListener('focusin', (e) => { if (e.target.matches('td input')) { e.target.dataset.was = mine.get(rowOf(e.target)) ?? ''; e.target.select(); } });
+$('#grid').addEventListener('keydown', (e) => { const i = e.target; if (!i.matches('td input')) return; const go = (d) => { const tr = d > 0 ? i.closest('tr').nextElementSibling : i.closest('tr').previousElementSibling; $('td input', tr || document.createElement('i'))?.focus(); };
+  if (e.key === 'Enter' || e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); clearTimeout(wait); const id = rowOf(i); if (i.value.trim() !== val(id)) { set(id, i.value); paint(); } go(e.key === 'ArrowUp' ? -1 : 1); } if (e.key === 'Escape') { clearTimeout(wait); set(rowOf(i), i.dataset.was); paint(); i.select(); } });
+$('#grid').addEventListener('click', (e) => { if (e.target.closest('#more')) { shown += 60; return draw(); } const x = e.target.closest('[data-x]'); if (x) { const i = x.previousElementSibling; set(rowOf(x), ''); paint(); i.focus(); } });
+$('#say').addEventListener('click', (e) => { const b = e.target.closest('[data-try]'); if (b) { set(T0[0].id, b.dataset.try); paint(); $('td input').focus(); } const a = e.target.closest('[data-ask]'); if (a) { set(+a.dataset.ask, a.dataset.v); paint(); ($('#say [data-ask]') || $('#add')).focus(); ui.settle($('.top')); } });
+$('#check').onclick = () => { only = !only; list = T0.filter((r) => check.has(r.id)); shown = 60; draw(); $('#grid').scrollTop = 0; };
+$('#clear').onclick = () => { mine.clear(); added = false; only = false; learn(); draw(); $('td input').focus(); };
+$('#add').onclick = () => { added = !added; only = false; draw(); if (added) ui.say(`${name} added`); };
+document.addEventListener('ui:state', () => { mine = new Map(); only = added = false; name = 'New column'; const [a, , b] = T0; if (ui.state === 'default' || ui.state === 'column-added') mine.set(a.id, 'Raghunathan, Priya'); if (ui.state === 'rows-to-check') { mine.set(a.id, '26 April'); } if (ui.state === 'no-pattern') mine.set(b.id, 'Printer in Collingwood'); if (ui.state === 'column-added') { added = true; name = 'Contact name'; } learn(); draw(); });
+</script>
+</body>
+</html>

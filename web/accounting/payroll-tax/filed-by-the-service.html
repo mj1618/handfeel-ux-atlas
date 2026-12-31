@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-US" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filed for you with receipts</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1:focus, h2:focus { outline: 0; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+h2 { font-size: var(--fs-16); line-height: var(--lh-16); }
+.pg { max-width: 760px; margin: 0 auto; padding: 40px 24px 48px; display: grid; gap: 36px; }
+.pg > * { min-width: 0; }
+.now { display: grid; gap: 16px; justify-items: start; } .now h1 { font-size: var(--fs-24); } .now p { max-width: 60ch; }
+.now form { display: grid; gap: 12px; width: 100%; max-width: 360px; }
+.hd { padding-bottom: 12px; border-bottom: 1px solid var(--line-press); }
+.f summary { display: grid; grid-template-columns: minmax(0, 1fr) auto 150px 16px; gap: 16px; align-items: center; min-height: 64px; padding: 10px 0; cursor: pointer; list-style: none; }
+.f summary::-webkit-details-marker { display: none; }
+.f { border-bottom: 1px solid var(--line); } .f summary > .ui-icon { transition: transform var(--dur-1); } .f[open] summary > .ui-icon { transform: rotate(90deg); }
+.f .in { padding: 4px 0 20px; display: grid; gap: 16px; justify-items: start; }
+@media (max-width: 640px) { .pg { padding: 24px 16px 40px; } .f summary { grid-template-columns: minmax(0, 1fr) auto 16px; gap: 4px 12px; padding: 14px 0; } .f summary > :nth-child(3) { grid-column: 1; grid-row: 2; } .f summary > .ui-icon { grid-column: 3; grid-row: 1; } }
+</style>
+</head>
+<body>
+<main class="pg"><section class="now" id="now"></section>
+  <section><div class="hd"><h2>Payroll taxes we send for you</h2></div><div id="list"></div></section>
+  <p class="ui-small ui-muted">Example data, not tax advice. The state, its dates and its amounts are made up.</p></main>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="rc"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Receipt</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="rb"></div><div class="ui-dialog__foot"><button class="ui-btn" id="dl"><i data-ui-icon="download"></i>Download</button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+let L, mode;
+const base = () => [
+  { n: 'Federal payroll tax', f: 'Payday 31 December', amt: 10296, st: 'Planned for 5 Jan', k: '', due: '6 January', steps: [['next', 'We take $10,296.00 from your account', 'Tue 5 Jan'], ['next', 'We pay the IRS', 'Wed 6 Jan, the last day'], ['next', 'The IRS confirms']] },
+  { n: 'State income tax', f: 'November', amt: 2964, st: 'Sent, no answer yet', k: 'part', due: '21 December', steps: [['done', 'Taken from your account', 'Thu 17 Dec'], ['done', 'Return and payment sent', 'Fri 18 Dec, 10:05 am'], ['now', 'The state has not answered yet', 'Usually takes up to 10 days']] },
+  { n: 'Federal payroll tax', f: 'Payday 15 December', amt: 10012.4, st: 'Accepted 17 Dec', k: 'done', due: '18 December', no: 'E-270418', steps: [['done', 'Taken from your account', 'Wed 16 Dec'], ['done', 'Paid to the IRS', 'Thu 17 Dec, 9:40 am'], ['done', 'The IRS confirmed', 'Thu 17 Dec, 4:12 pm']] },
+  { n: 'Form 941', f: 'July to September', amt: 0, st: 'Accepted 29 Oct', k: 'done', due: '2 November', no: 'E-265530', steps: [['done', 'Sent to the IRS', 'Wed 28 Oct, 11:20 am'], ['done', 'The IRS accepted it', 'Thu 29 Oct, 8:02 am']] }];
+function draw() {
+  $('#now').innerHTML = mode === 'refused' ? `<div><h1 tabindex="-1">The state needs your account number</h1><p>It refused the November return because the number did not match. The payment of $2,964.00 is safe with us. Answer by Wednesday 30 December.</p></div><form id="fx" novalidate><div class="ui-field"><label class="ui-label" for="no">State account number</label><input class="ui-input" id="no" inputmode="numeric" autocomplete="off" aria-describedby="nh ne"><p class="ui-help" id="nh">8 digits, on any letter from the state tax office</p><p class="ui-error" id="ne" hidden>The number has 8 digits</p></div><div><button class="ui-btn ui-btn--primary ui-btn--lg">Send again</button></div></form>`
+    : mode === 'short' ? '<div><h1 tabindex="-1">Add $3,180.00 by Tuesday 5 January</h1><p>We need $10,296.00 for the IRS. The account ending 4471 has $7,116.00. If the money is missing, we cannot pay on time.</p></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="other">Use another account</button>'
+    : `<div><h1 tabindex="-1">Nothing for you to do</h1><p>On Tuesday 5 January we take <b class="ui-num">$10,296.00</b> from the account ending ${mode === 'moved' ? '9026' : '4471'} and pay the IRS.</p></div>`;
+  $('#list').innerHTML = L.map((r, i) => `<details class="f"${r.open ? ' open' : ''}><summary><span class="ui-two ui-two--wrap"><span>${r.n}</span><small>${r.f}</small></span><span class="ui-num">${r.amt ? ui.money(r.amt) : ''}</span><span><span class="ui-status${r.k ? ` ui-status--${r.k}` : ''}">${r.st}</span></span>${ui.icon('chevron-right', 'sm')}</summary><div class="in"><ol class="ui-timeline">${r.steps.map(([k, t, d]) => `<li class="is-${k}"><span>${t}</span>${d ? `<time>${d}</time>` : ''}</li>`).join('')}</ol>${r.no ? `<button class="ui-btn" data-r="${i}">${ui.icon('receipt')}Receipt</button>` : `<p class="ui-small ui-muted">Due ${r.due}</p>`}</div></details>`).join('');
+}
+document.addEventListener('submit', (e) => { if (e.target.id !== 'fx') return; e.preventDefault(); const v = $('#no').value.replace(/\D/g, ''); if (v.length !== 8) { $('#ne').hidden = false; $('#no').setAttribute('aria-invalid', 'true'); $('#no').focus(); return; }
+  mode = ''; const r = L[1]; Object.assign(r, base()[1], { st: 'Sent again today', open: true }); r.steps[1] = ['done', 'Return sent again with your number', 'Today, 2:14 pm']; draw(); $('#now h1').tabIndex = -1; $('#now h1').focus(); ui.toast('Sent to the state again', { kind: 'good' }); });
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.r) { const r = L[b.dataset.r]; $('#rb').innerHTML = `<dl class="ui-dl ui-dl--rows"><div><dt>For</dt><dd>${r.n}, ${r.f.toLowerCase().replace(/(december|november|july|september)/g, (m) => m[0].toUpperCase() + m.slice(1))}</dd></div>${r.amt ? `<div><dt>Paid</dt><dd class="ui-num">${ui.money(r.amt)}</dd></div>` : ''}<div><dt>Confirmed by</dt><dd>IRS, ${r.steps.at(-1)[2]}</dd></div><div><dt>Number</dt><dd class="ui-num">${r.no}</dd></div></dl>`; ui.open('rc', b); }
+  if (b.id === 'dl') { ui.close('rc'); ui.toast('Receipt downloaded', { kind: 'good' }); }
+  if (b.id === 'other') { mode = 'moved'; draw(); $('#now h1').focus(); ui.toast('We take it from Tax savings, ending 9026', { action: 'Undo', onAction() { mode = 'short'; draw(); } }); } });
+document.addEventListener('ui:state', () => { const s = ui.state; mode = s === 'refused' ? 'refused' : s === 'money-missing' ? 'short' : ''; L = base(); if (s === 'refused') { Object.assign(L[1], { st: 'Refused 28 Dec', k: 'stopped ui-status--bad', open: true }); L[1].steps[2] = ['now', 'The state refused the return: wrong account number', 'Today, 9:12 am']; } if (s === 'receipt') L[2].open = true; draw(); if (s === 'receipt') queueMicrotask(() => $('[data-r="2"]').click()); });
+</script>
+</body>
+</html>

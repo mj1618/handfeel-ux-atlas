@@ -80,3 +80,4 @@ Field on top, the answer over the full width, inside now and the last people bel
 - [Membership card on the phone](https://mj1618.github.io/handfeel-ux-atlas/index/types/door-check-in/membership-card.md): Photo, a code that changes and the end date; press the code to fill the screen.
 - [Attendance register as a list](https://mj1618.github.io/handfeel-ux-atlas/index/types/door-check-in/attendance-register.md): Press "Everyone is here", then change the few who are late or away.
 - [Loyalty card with barcode](https://mj1618.github.io/handfeel-ux-atlas/index/types/loyalty-cards/card-with-barcode.md) in Loyalty and membership cards: Your card on the screen; press it and the code fills the phone for the till.
+- Alternative to [Scan a code to clock in](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-check-in/scan-code-at-the-address.md) in Checking in at a customer or patient visit: Scan the tag inside the door when you come and when you leave.

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Incident timeline with causes</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-page { max-width: 1100px; margin-inline: auto; gap: var(--sp-6); } .ui-page :is(h1, h2, h3, p) { margin: 0; } h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+  .chart { position: relative; } .chart svg { display: block; width: 100%; height: 150px; overflow: visible; } .fail { fill: color-mix(in oklab, var(--bad) 24%, var(--surface)); } .fl { fill: none; stroke: var(--bad); stroke-width: 2; vector-effect: non-scaling-stroke; } .base { stroke: var(--line-press); vector-effect: non-scaling-stroke; }
+  .peak { position: absolute; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-medium); translate: 0 -100%; white-space: nowrap; }
+  .ph { display: flex; margin: 0 calc(5 / 54 * 100%); gap: 3px; } .ph button { flex: var(--m) 1 0; min-width: 0; padding: 10px 12px; border: 0; background: var(--surface-2); color: inherit; font: inherit; text-align: start; cursor: pointer; display: grid; } .ph button:first-child { border-radius: var(--r-md) 0 0 var(--r-md); } .ph button:last-child { border-radius: 0 var(--r-md) var(--r-md) 0; } .ph button:hover { background: var(--wash-2); } .ph button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; z-index: 1; } .ph [aria-pressed="true"] { background: var(--primary); color: var(--on-primary); } .ph b { font-size: var(--fs-20); line-height: var(--lh-20); font-variant-numeric: tabular-nums; }
+  .part { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 4px var(--sp-10); padding: var(--sp-5) 0; border-top: 1px solid var(--line-press); } .part h2 { grid-column: 1 / -1; font-size: var(--fs-16); line-height: var(--lh-16); margin-bottom: 8px; } .ev { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; align-content: start; } .ev li { display: grid; grid-template-columns: 66px minmax(0, 1fr); } .ev time { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .cs { display: grid; gap: var(--sp-5); align-content: start; } .c { display: grid; gap: 4px; } .c h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .c .to { display: flex; gap: 8px; align-items: flex-start; } .c .to .ui-icon { flex: none; margin-top: 2px; } .c .ui-textarea { min-height: 72px; } .c .ui-btn { justify-self: start; }
+  @media (max-width: 760px) { .part { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); } .part h2 { margin: 0; } .ph { margin: 0; } .ph button { padding: 8px; min-height: 64px; align-content: start; } .ph span { font-size: var(--fs-12); line-height: 16px; } .chart svg { height: 110px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header><h1>Card payments failed for 44 minutes</h1><p class="ui-muted">Mon 28 Dec, 1:54 to 2:38 pm. 71 orders lost.</p></header>
+  <div><div class="chart" id="chart"></div><div class="ph" id="ph" role="group" aria-label="Where the time went"></div></div>
+  <div id="parts"></div>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  // failed card payments of 100, minute by minute from 1:49 to 2:43 pm
+  const FAIL = [[0, 1], [5, 1], [6, 18], [9, 34], [17, 38], [22, 41], [35, 37], [45, 38], [47, 20], [49, 1], [54, 0]];
+  const PHASES = [
+    { m: 12, name: 'Nobody knew', ev: [['1:54 pm', 'Version 412 of the shop goes live. The first payment fails.'], ['2:06 pm', 'Alarm: 38 of 100 card payments fail']], why: [['The alarm waits 10 minutes before it rings', 'Ring after 2 minutes', 'Priya, by Fri 8 Jan'], ['Our tests pay with the key of the test shop, so the wrong key looked right', 'Pay once with a real card before a version goes live', 'Tom, by Fri 15 Jan']] },
+    { m: 18, name: 'Looking for the cause', ev: [['2:09 pm', 'Malik takes it on'], ['2:12 pm', 'Notice in the shop: please pay by bank transfer'], ['2:24 pm', 'Cause found: version 412 uses the wrong payment key']], why: [['Malik first called the payment provider, because the alarm did not mention the new version', 'Name the latest version in the alarm', 'Priya, by Fri 8 Jan']] },
+    { m: 14, name: 'Repairing', ev: [['2:26 pm', 'First try to go back to version 411 fails'], ['2:31 pm', 'Tom finds the new way to go back'], ['2:38 pm', 'Version 411 is live. Payments work again.']], why: [['The written steps for going back were from March', 'Write them again, and try them every three months', 'Malik, by Mon 4 Jan']] },
+  ];
+  let on = -1, data = [];
+  function chart() {
+    const X = (m) => m / 54 * 1000, Y = (v) => 140 - v * 2.9, d = FAIL.map(([m, v], i) => `${i ? 'L' : 'M'}${X(m)},${Y(v)}`).join(''); $('chart').innerHTML = `<svg viewBox="0 0 1000 144" preserveAspectRatio="none" role="img" aria-label="Card payments that failed: almost none until 1:54 pm, then about 38 of 100 until 2:36 pm, none from 2:38 pm"><path class="fail" d="${d}L1000,140L0,140Z"/><path class="fl" d="${d}"/><line class="base" x2="1000" y1="140" y2="140"/></svg><span class="peak" style="left:41%;top:14%">41 of 100 card payments fail</span>`; }
+  function draw() {
+    $('ph').innerHTML = data.map((p, i) => `<button style="--m:${p.m}" data-i="${i}" aria-pressed="${on === i}"><b>${p.m} min</b><span>${p.name}</span></button>`).join('');
+    $('parts').innerHTML = data.map((p, i) => (on >= 0 && on !== i ? '' : `<section class="part" data-i="${i}"><h2>${p.name}, ${p.m} minutes</h2><ol class="ev">${p.ev.map(([t, x]) => `<li><time>${t}</time><span>${x}</span></li>`).join('')}</ol><div class="cs">${p.why.length ? p.why.map(([w, a, who]) => `<div class="c"><h3>${ui.escape(w)}</h3>${a ? `<p class="to">${ui.icon('arrow-right', 'sm')}<span>${a}. <span class="ui-muted">${who}</span></span></p>` : '<p class="ui-muted">No change planned yet</p>'}</div>`).join('') : ''}${p.why.length ? '' : `<form class="c" data-f="${i}"><label class="ui-label" for="w${i}">Why did this take ${p.m} minutes?</label><textarea class="ui-textarea" id="w${i}" placeholder="What was missing, old or hard to find?"></textarea><button class="ui-btn">Add cause</button></form>`}</div></section>`)).join('');
+  }
+  $('ph').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i; on = on === i ? -1 : i; draw(); $('ph').children[i].focus({ preventScroll: true }); ui.say(on < 0 ? 'All parts' : `Only ${data[i].name.toLowerCase()}`); });
+  $('parts').addEventListener('submit', (e) => { e.preventDefault(); const i = +e.target.dataset.f, t = e.target.querySelector('textarea'); if (!t.value.trim()) { t.focus(); return; } data[i].why.push([t.value.trim(), '', '']); draw(); ui.toast('Cause added', { action: 'Undo', onAction() { data[i].why.pop(); draw(); } }); });
+  document.addEventListener('ui:state', () => { const s = ui.state; data = PHASES.map((p) => ({ ...p, why: p.why.slice() })); on = s === 'one-part' ? 0 : -1; if (s === 'cause-missing') data[1].why = []; chart(); draw(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credit card bill</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, dl, dd, ul, fieldset { margin: 0; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.page { max-width: 1040px; margin-inline: auto; }
+.big { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+@media (max-width: 640px) { .big { font-size: 28px; line-height: 36px; } }
+.bill { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.bill > * { padding: var(--sp-6); display: grid; gap: var(--sp-5); align-content: start; }
+.bill > * + * { border-left: 1px solid var(--line); }
+.facts { display: grid; gap: var(--sp-4); }
+.facts dt { color: var(--text-muted); }
+.facts dd small { font-size: var(--fs-13); color: var(--text-muted); font-weight: var(--fw-regular); margin-left: 6px; }
+.facts .mid { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.late { color: var(--bad); }
+.warn { padding: var(--sp-4) var(--sp-6); border-top: 1px solid var(--line); }
+.low { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--sp-8) var(--sp-10); align-items: start; }
+.sum { display: grid; grid-template-columns: 1fr auto; row-gap: var(--sp-2); }
+.sum dd { text-align: right; font-variant-numeric: tabular-nums; }
+.sum .tot { border-top: 1px solid var(--line-press); padding-top: var(--sp-2); font-weight: var(--fw-strong); }
+.own { margin-left: 28px; max-width: 200px; }
+@media (max-width: 860px) { .low { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .bill { grid-template-columns: minmax(0, 1fr); } .bill > * { padding: var(--sp-4); } .bill > * + * { border-left: 0; border-top: 1px solid var(--line); } .warn { padding: var(--sp-4); } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header><h1 class="ui-title" id="ttl"></h1><p class="ui-muted" id="per"></p></header>
+  <section class="ui-card" aria-label="Your bill">
+    <div class="bill">
+      <dl class="facts" id="facts"></dl>
+      <div id="pay"></div>
+    </div>
+    <div class="warn" id="warn"><p><b>Minimum payment warning.</b> Paying only the minimum takes <b id="yrs"></b> and costs <span id="int"></span> in interest. <span id="three"></span> a month clears it in 3 years.</p></div>
+  </section>
+  <div class="low">
+    <section><div class="ui-heading"><h2>What you bought</h2></div><ul class="ui-list ui-list--flush" id="buys"></ul></section>
+    <section class="ui-stack"><h2>How it adds up</h2><dl class="sum" id="sum"></dl></section>
+  </div>
+</main>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date, today = D.today();
+const m = n => ui.money(n), m0 = n => ui.money(Math.round(n)).replace(/\.00$/, '');
+const day = d => `${d.getDate()} ${D.MONTHS[d.getMonth()]}` + (d.getFullYear() === today.getFullYear() || d - today < 9e9 && d > today ? '' : ' ' + d.getFullYear()), wday = d => `${D.DAYS[d.getDay()]} ${day(d)}`;
+const BAL = 3240.18, RATE = .1999, WAS = 2914.5, PAID = 600, INT = 46.73;
+const BUYS = [[28, 'Homewares Direct', 96], [26, 'Westgate Grocers', 142.3], [23, 'Fuel Stop Preston', 78.65], [19, 'Harbour Dental', 210], [15, 'Linden Books', 46.9], [11, 'Volt Energy, monthly bill', 186.4], [7, 'City Rail', 35], [4, 'Paper and Co Stationery', 64.75], [2, 'Corner Cafe', 18.95]];
+const least = b => Math.min(b, Math.max(35, Math.round((b * .01 + b * RATE / 12) * 100) / 100)), MIN = least(BAL);
+function run(pay) { let b = BAL, n = 0, i = 0; while (b > 0 && n < 900) { const x = Math.round(b * RATE / 12 * 100) / 100, p = Math.min(b + x, pay ? pay : Math.max(35, b * .01 + x)); b = Math.round((b + x - p) * 100) / 100; i += x; n++; } return { n, i }; }
+const span = n => { const y = Math.floor(n / 12), k = n % 12; return [y && `${y} year${y > 1 ? 's' : ''}`, k && `${k} month${k > 1 ? 's' : ''}`].filter(Boolean).join(' '); };
+let s = { due: D.fromIso('2027-01-21'), from: D.fromIso('2026-11-28'), paid: 0, late: false, auto: false }, pick = 'full';
+function facts() {
+  const left = Math.round((BAL - s.paid) * 100) / 100, n = Math.round((s.due - today) / 864e5);
+  $('#facts').innerHTML = `<div><dt>${s.paid ? 'Left to pay' : 'New balance'}</dt><dd class="big">${m(left)}</dd></div><div><dt>Last day to pay</dt><dd class="mid ${s.late && !s.paid ? 'late' : ''}">${wday(s.due)}<small>${s.paid ? '' : n < 0 ? `${-n} days late` : `in ${n} days`}</small></dd></div><div><dt>Minimum payment</dt><dd class="mid">${s.paid >= MIN ? 'Paid' : m(MIN)}</dd></div>`;
+  $('#warn').hidden = s.paid >= BAL;
+}
+function pay() {
+  const el = $('#pay');
+  if (s.paid) { el.innerHTML = `<div class="ui-stack" tabindex="-1" id="done"><h2>You paid ${m(s.paid)}</h2><p>${s.paid >= BAL ? 'No interest on this bill.' : `Interest goes on for the other ${m(BAL - s.paid)}.`} It counts as paid today, and leaves your account tonight.</p><div><button class="ui-btn" id="back">Cancel this payment</button></div></div>`; $('#back').onclick = () => { s.paid = 0; draw(); $('#go').focus(); ui.say('Payment cancelled'); }; return; }
+  if (s.auto) { el.innerHTML = `<div class="ui-stack"><h2>${m(BAL)} is paid by itself</h2><p>On ${wday(s.due)}, from Everyday account ending 2210. Nothing to do.</p><div><button class="ui-btn" id="now">Pay now instead</button></div></div>`; $('#now').onclick = () => { s.auto = false; draw(); $('[name=how]').focus(); }; return; }
+  const row = (v, t, h) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="${v}" ${pick === v ? 'checked' : ''}><span class="ui-choice__text"><span>${t}</span><span class="ui-small ui-muted">${h}</span></span></label>`;
+  el.innerHTML = `<form class="ui-stack" novalidate><fieldset class="ui-choices"><legend>How much do you want to pay?</legend>${row('full', `All of it, ${m(BAL)}`, s.late ? 'Stops the interest' : 'No interest')}${row('min', `The minimum, ${m(MIN)}`, 'Interest goes on for the rest')}${row('own', 'Another amount', `${m(MIN)} or more`)}</fieldset><div class="ui-field own" id="ownf" ${pick === 'own' ? '' : 'hidden'}><label class="ui-label" for="own">Amount</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="own" inputmode="decimal" autocomplete="off" aria-describedby="own-e"></div><p class="ui-error" id="own-e" hidden></p></div><div><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button></div><p class="ui-small ui-muted">From Everyday account ending 2210</p></form>`;
+  const amt = () => pick === 'full' ? BAL : pick === 'min' ? MIN : Math.round(parseFloat($('#own').value.replace(/[$,\s]/g, '')) * 100) / 100;
+  const label = () => { const a = amt(); $('#go').textContent = a > 0 ? `Pay ${m(a)}` : 'Pay'; };
+  const err = t => { $('#own-e').hidden = !t; $('#own-e').textContent = t; $('#own').toggleAttribute('aria-invalid', false); if (t) $('#own').setAttribute('aria-invalid', 'true'); };
+  $$('[name=how]').forEach(r => r.onchange = () => { pick = r.value; $('#ownf').hidden = pick !== 'own'; label(); if (pick === 'own') $('#own').focus(); });
+  $('#own').oninput = () => { err(''); label(); };
+  $('form').onsubmit = e => { e.preventDefault(); const a = amt(), b = $('#go'); if (b.getAttribute('aria-busy')) return; if (!(a >= MIN)) { err(`Pay ${m(MIN)} or more, or it counts as late`); return $('#own').focus(); } if (a > BAL) { err(`You only owe ${m(BAL)}`); return $('#own').focus(); } b.setAttribute('aria-busy', 'true'); setTimeout(() => { s.paid = a; pick = 'full'; draw(); $('#done').focus(); ui.settle($('#pay')); }, 700); };
+  label();
+}
+function draw() { facts(); pay(); }
+document.addEventListener('ui:state', () => {
+  s = { due: D.fromIso('2027-01-21'), from: D.fromIso('2026-11-28'), paid: 0, late: false, auto: false }; pick = 'full';
+  if (ui.state === 'late') { s.late = true; s.due = D.fromIso('2026-12-21'); s.from = D.fromIso('2026-10-28'); pick = 'min'; }
+  if (ui.state === 'paid') s.paid = BAL; if (ui.state === 'automatic') s.auto = true; if (ui.state === 'other-amount') pick = 'own';
+  const to = D.addDays(D.addMonths(s.from, 1), -1); $('#ttl').textContent = `${D.MONTHS[to.getMonth()]} credit card bill`; $('#per').textContent = `Card ending 4471, ${day(s.from)} to ${day(to)}`;
+  $('#buys').innerHTML = BUYS.map(([n, t, a]) => `<li class="ui-list__row"><span class="ui-two ui-two--wrap"><span>${t}</span><small>${day(D.addDays(s.from, n - 1))}</small></span><span class="ui-list__end ui-num">${m(a)}</span></li>`).join('');
+  $('#sum').innerHTML = [['Last bill', m(WAS)], ['You paid', m(-PAID)], ['You bought', m(BUYS.reduce((a, b) => a + b[2], 0))], ['Interest at 19.99% a year', m(INT)]].map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('') + `<dt class="tot">New balance</dt><dd class="tot">${m(BAL)}</dd>`;
+  const r = run(); $('#yrs').textContent = span(r.n); $('#int').textContent = m0(r.i); let p = 100; while (run(p).n > 36) p += .01; $('#three').textContent = m(p); draw();
+});
+</script>
+</body>
+</html>

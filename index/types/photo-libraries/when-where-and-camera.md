@@ -82,3 +82,4 @@ Photo on top, the strip under it, then the details as a page to scroll. Both dia
 - [Photo map](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-libraries/photo-map.md): Each photo stands where it was taken; press a stack to zoom in on it.
 - [Upload many files with details](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/details-for-each-file.md) in File uploads: One row per file with its name, type and date. Set a value once for all, and see what is missing.
 - [Photo grid with drag select](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-libraries/photo-grid-drag-select.md): Photos by day, newest first. Drag over them to tick many, or tick a whole day.
+- Alternative to [Metadata editor for one photo](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-sorting/metadata-editor.md) in Photo sorting and keywords: The photo beside its title, description and keywords, with the facts from the camera below.

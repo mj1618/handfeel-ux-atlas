@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silent flashing metronome</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  html, body { height: 100%; } body { margin: 0; background: var(--surface); } main { min-height: 100%; display: grid; grid-template-rows: 1fr auto; }
+  .stage { position: relative; display: grid; place-items: center; min-height: 380px; overflow: hidden; background: var(--surface-2); color: var(--text); border: 0; padding: 0; font: inherit; cursor: pointer; width: 100%; } .stage:focus-visible { outline: 4px solid var(--accent); outline-offset: -8px; }
+  .stage.is-one { background: var(--accent); color: var(--on-accent); } .stage.is-beat { background: color-mix(in oklab, var(--accent) 34%, var(--surface-2)); }
+  #n { font: 700 min(52vh, 62vw)/1 var(--font-ui); font-variant-numeric: tabular-nums; }
+  .dots { position: absolute; bottom: 24px; display: flex; gap: 14px; } .dots i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid currentColor; } .dots .is-now { background: currentColor; }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 24px; padding: 14px 24px; border-top: 1px solid var(--line); background: var(--surface); }
+  .foot .ui-stepper { flex: none; width: 168px; } .foot .ui-stepper .ui-input { font-size: var(--fs-20); font-weight: 600; }
+  #note { flex-basis: 100%; text-align: center; margin: 0; }
+  @media (max-width: 859px) { .foot { gap: 12px; padding: 12px 16px; justify-content: space-between; } #go { flex: 1; } }
+</style>
+</head>
+<body>
+<main id="all">
+  <button class="stage" id="stage" aria-label="Start or stop"><span id="n" aria-hidden="true">1</span><span class="dots" id="dots" aria-hidden="true"></span></button>
+  <div class="foot">
+    <span class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="Slower"><i data-ui-icon="minus"></i></button><input class="ui-input" id="bpm" type="number" min="30" max="240" value="96" aria-label="Beats a minute"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="Faster"><i data-ui-icon="plus"></i></button></span>
+    <button class="ui-btn ui-btn--lg" id="tap">Tap</button>
+    <span class="ui-segment" role="group" aria-label="Beats in a bar" id="sig"><button data-value="2" aria-pressed="false">2</button><button data-value="3" aria-pressed="false">3</button><button data-value="4" aria-pressed="true">4</button><button data-value="6" aria-pressed="false">6</button></span>
+    <label class="ui-choice" id="buzzl"><input class="ui-switch" type="checkbox" role="switch" id="buzz"><span>Vibrate</span></label>
+    <button class="ui-btn ui-btn--lg" id="full"><i data-ui-icon="maximize"></i>Full screen</button>
+    <button class="ui-btn ui-btn--primary ui-btn--lg" id="go" style="min-width:112px"></button>
+    <p id="note" class="ui-small ui-muted" hidden>Above 180, only the first beat flashes. Faster flashing can harm people with epilepsy.</p>
+  </div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+/* ---- sound, made on the spot. Nothing sounds before a press ---- */
+let ac = null, out = null;
+const wake = () => { try { ac = ac || new AudioContext(); ac.resume(); } catch { ac = null; } return ac; };
+const line = () => { if (!wake()) return null; const g = ac.createGain(); g.connect(ac.destination); return g; };
+const hush = g => { if (g) { g.gain.setTargetAtTime(0, ac.currentTime, .02); setTimeout(() => g.disconnect(), 200); } };
+function tone(to, m, when, len, vol = .22, kind = 'triangle') { if (!to) return; const t = ac.currentTime + when, o = ac.createOscillator(), g = ac.createGain(); o.type = kind; o.frequency.value = 440 * 2 ** ((m - 69) / 12); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .012); g.gain.exponentialRampToValueAtTime(vol * .35, t + Math.max(.05, len * .8)); g.gain.linearRampToValueAtTime(0, t + len); o.connect(g); g.connect(to); o.start(t); o.stop(t + len + .02); }
+const tick = (to, when, loud) => tone(to, loud ? 96 : 89, when, .05, loud ? .4 : .22, 'square');
+/* ---- the beat: planned a little ahead on one clock, so it never drifts and a new speed counts from the next beat ---- */
+const Beat = { bpm: 96, on: false, beats: 4, sound: true, level: [2, 1, 1, 1], split: 1, n: -1, at: 0, queue: [], g: null,
+  start() { Beat.on = true; Beat.n = -1; Beat.next = performance.now() + 120; Beat.queue = []; Beat.g = line(); Beat.plan(); Beat.timer = setInterval(Beat.plan, 25); requestAnimationFrame(Beat.frame); Beat.change(); },
+  stop() { Beat.on = false; clearInterval(Beat.timer); hush(Beat.g); Beat.n = -1; Beat.change(); },
+  plan() { const now = performance.now(); if (now - Beat.next > 1000) Beat.next = now; while (Beat.next < now + 120) { const i = Beat.i = (Beat.queue.length || Beat.n >= 0) ? (Beat.i + 1) % Beat.beats : 0, len = 60000 / Beat.bpm; Beat.queue.push({ i, at: Beat.next, len }); const when = Math.max(0, (Beat.next - now) / 1000), v = Beat.level[i];
+      if (Beat.sound && v) { tick(Beat.g, when, v === 2); for (let s = 1; s < Beat.split; s++) tone(Beat.g, 79, when + len / 1000 * s / Beat.split, .03, .08, 'square'); } Beat.next += len; } },
+  frame(now) { if (!Beat.on) return; while (Beat.queue.length && Beat.queue[0].at <= now) { const b = Beat.queue.shift(); Beat.n = b.i; Beat.at = b.at; Beat.len = b.len; Beat.count = (Beat.count || 0) + 1; Beat.hit(b.i); } Beat.move(now); requestAnimationFrame(Beat.frame); },
+  hit() {}, move() {}, change() {} };
+/* tap: the middle of the last gaps; a pause of two seconds starts afresh */
+let taps = []; function tapped() { const t = performance.now(); if (taps.length && t - taps.at(-1) > 2000) taps = []; taps.push(t); taps = taps.slice(-6); if (taps.length < 2) return null; const gaps = taps.slice(1).map((v, i) => v - taps[i]).sort((a, b) => a - b); return Math.round(60000 / gaps[gaps.length >> 1]); }
+Beat.sound = false; const stage = $('#stage'); let off = 0;
+const dots = i => $('#dots').innerHTML = Array.from({ length: Beat.beats }, (_, j) => `<i class="${i === j ? 'is-now' : ''}"></i>`).join('');
+/* three flashes a second at most: above 180 the others only change the number */
+const quick = () => Beat.bpm > 180;
+function light(i) { stage.classList.toggle('is-one', i === 0); stage.classList.toggle('is-beat', i > 0 && !quick()); $('#n').textContent = i + 1; dots(i); }
+Beat.hit = i => { light(i); off = 0; if ($('#buzz').checked && navigator.vibrate) navigator.vibrate(i ? 35 : 90); };
+Beat.move = now => { if (!off && now - Beat.at > Math.min(220, Beat.len * .45)) { off = 1; stage.classList.remove('is-one', 'is-beat'); } };
+const face = () => { $('#go').innerHTML = ui.icon(Beat.on ? 'stop' : 'play') + (Beat.on ? 'Stop' : 'Start'); $('#note').hidden = !quick(); };
+Beat.change = () => { face(); if (!Beat.on) light(0); };
+const toggle = () => { Beat.sound = false; Beat.on ? Beat.stop() : Beat.start(); }; $('#go').onclick = toggle; stage.onclick = toggle;
+const speed = v => { Beat.bpm = clamp(Math.round(v), 30, 240); if (+$('#bpm').value !== Beat.bpm) $('#bpm').value = Beat.bpm; face(); };
+$('#bpm').addEventListener('change', e => speed(+e.target.value || Beat.bpm)); $('#bpm').addEventListener('input', e => { const v = +e.target.value; if (v >= 30 && v <= 240) { Beat.bpm = v; face(); } });
+let byPointer = false; const tap = () => { const v = tapped(); if (v) speed(v); }; $('#tap').addEventListener('pointerdown', () => { byPointer = true; tap(); }); $('#tap').addEventListener('click', () => { if (byPointer) byPointer = false; else tap(); });
+$('#sig').addEventListener('ui:change', e => { Beat.beats = +e.detail.value; Beat.level = Array(Beat.beats).fill(1); if (Beat.on) dots(Beat.n); else light(0); });
+$('#buzzl').hidden = !navigator.vibrate || !matchMedia('(pointer: coarse)').matches;
+$('#full').hidden = !document.fullscreenEnabled; $('#full').onclick = () => document.fullscreenElement ? document.exitFullscreen() : $('#all').requestFullscreen().catch(() => $('#full').hidden = true); document.addEventListener('fullscreenchange', () => $('#full').lastChild.textContent = document.fullscreenElement ? 'Leave full screen' : 'Full screen');
+document.addEventListener('keydown', e => { if (e.target.matches('input') || e.metaKey || e.ctrlKey) return; if (e.key === ' ' && !e.target.closest('button')) { e.preventDefault(); toggle(); } if (e.key === 't' && !e.repeat) tap(); const by = { ArrowUp: 1, ArrowDown: -1 }[e.key]; if (by) { e.preventDefault(); speed(Beat.bpm + by * (e.shiftKey ? 10 : 1)); } });
+hf.on('pause', () => { if (Beat.on) Beat.stop(); });
+document.addEventListener('ui:state', () => { if (Beat.on) Beat.stop(); Beat.beats = 4; speed(ui.state === 'very-fast' ? 208 : 96); light(0); face(); if (ui.state === 'running') Beat.start(); });
+</script>
+</body>
+</html>

@@ -86,6 +86,7 @@ The card stands under its paragraph, full width, with Accept and Decline side by
 - [Before and after for each comment](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments/before-and-after-check.md): A new version comes back: each comment shows its spot before and after. Say right or not yet.
 - [Document editor with toolbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/document-editor.md) in Text and block editors: A sheet of paper under one bar with every tool, and a list of contents at the left.
 - [Track changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions/track-changes.md) in Versions and suggested changes: Added and removed words stand in the text; one bar on top accepts or rejects each in turn.
+- Alternative to [Comment on each paragraph](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-consultations/comment-on-each-paragraph.md) in Public consultations and planning notices: A draft you can read as one text, with comments and better wordings at every paragraph.
 
 ## Tested by agents, not by people
 

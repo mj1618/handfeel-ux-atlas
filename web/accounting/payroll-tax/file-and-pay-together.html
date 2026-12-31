@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-US" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>File and pay together</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1:focus, h2:focus { outline: 0; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+h2 { font-size: var(--fs-16); line-height: var(--lh-16); }
+.pg { max-width: 960px; margin: 0 auto; padding: 32px 24px 48px; display: grid; gap: 28px; }
+.pg > *, .two > * { min-width: 0; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 56px; align-items: start; }
+.hd { padding-bottom: 12px; border-bottom: 1px solid var(--line-press); }
+.fit { display: flex; gap: 8px; align-items: center; margin-top: 16px; } .fit .ui-icon { color: var(--good); flex: none; }
+.pay { display: grid; gap: 20px; padding: 24px; border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+.big { font-size: var(--fs-32); line-height: var(--lh-32); font-weight: 600; font-variant-numeric: tabular-nums; }
+.res { display: grid; max-width: 620px; border-top: 1px solid var(--line-press); }
+.res li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.res .g { color: var(--good); } .res .b { color: var(--bad); } .res .i { color: var(--text-muted); }
+@media (max-width: 860px) { .pg { padding: 20px 16px 40px; } .two { grid-template-columns: minmax(0, 1fr); gap: 28px; } .pay { padding: 20px 16px; } }
+@media (max-width: 480px) { .res li { grid-template-columns: 24px minmax(0, 1fr); } .res li > :nth-child(3) { grid-column: 2; justify-self: start; } }
+</style>
+</head>
+<body>
+<main class="pg"><header><h1 tabindex="-1" id="h"></h1><p class="ui-muted" id="sub"></p></header>
+  <div class="two" id="form"><section><div class="hd"><h2>What the return says</h2></div><dl class="ui-dl ui-dl--rows" id="dl"></dl><div id="chk"></div></section>
+    <section class="pay" aria-label="Payment"><div><span id="pl">To pay</span><div class="big" id="amt"></div></div>
+      <div class="ui-field"><label class="ui-label" for="acc">From</label><span class="ui-select"><select id="acc"><option>Business account, ending 4471</option><option>Tax savings, ending 9026</option></select></span></div>
+      <div><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="go"></button><p class="ui-help" style="margin-top:8px">The return goes in now. The money arrives Tuesday 29 December.</p></div></section></div>
+  <ul class="res" id="res" hidden></ul><div id="after" hidden></div>
+  <p class="ui-small ui-muted">Example data, not tax advice. The state, its rate and its dates are made up.</p></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+let odd, timer, amt;
+const vis = (el, on) => { el.hidden = !on; el.style.display = on ? '' : 'none'; };
+function draw() {
+  clearTimeout(timer); amt = odd ? 2942 : 2964; vis($('#form'), true); vis($('#res'), false); vis($('#after'), false);
+  $('#h').textContent = 'State income tax, November'; $('#sub').textContent = 'Was due 21 December, 7 days ago. The state writes to you if it adds a fee.';
+  $('#dl').innerHTML = `<div><dt>People paid</dt><dd>13</dd></div><div><dt>Wages</dt><dd class="ui-num">${odd ? '$81,722.22' : '$82,333.33'}</dd></div><div><dt>Tax held back</dt><dd class="ui-num">${ui.money(amt)}</dd></div>`;
+  $('#chk').innerHTML = odd ? `<div class="ui-alert ui-alert--warn" style="margin-top:16px">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">The pay runs say $2,964.00</p><p>Somebody changed the pay run of 30 November after this return was made.</p></div><button class="ui-btn ui-btn--sm" id="upd">Update the return</button></div>` : `<p class="fit">${ui.icon('check-circle')}<span>Same as your two pay runs in November</span></p>`;
+  $('#amt').textContent = ui.money(amt); const g = $('#go'); g.removeAttribute('aria-busy'); g.textContent = `File and pay ${ui.money(amt)}`;
+}
+function result(kind) {
+  vis($('#form'), false); vis($('#res'), true); vis($('#after'), true);
+  const bad = kind === 'bad', wait = kind === 'wait';
+  $('#h').textContent = bad ? 'Filed, but not paid' : wait ? 'Sending to the state' : 'Filed, and the payment is on its way'; $('#sub').textContent = 'State income tax, November';
+  $('#res').innerHTML = `<li>${wait ? '<span class="ui-spinner" role="img" aria-label="Sending"></span>' : `<span class="g">${ui.icon('check-circle')}</span>`}<span class="ui-two ui-two--wrap"><span>${wait ? 'Sending the return' : 'The state accepted the return'}</span><small>${wait ? 'Usually under a minute' : 'Today, 2:14 pm, number SR-88120'}</small></span>${wait ? '<span></span>' : '<button class="ui-btn ui-btn--sm" data-ui-copy="SR-88120">Copy number</button>'}</li>
+    <li>${bad ? `<span class="b">${ui.icon('x-circle')}</span>` : `<span class="i">${ui.icon('clock')}</span>`}<span class="ui-two ui-two--wrap"><span>${bad ? `The bank refused ${ui.money(amt)}` : wait ? `Then the payment, ${ui.money(amt)}` : `${ui.money(amt)} leaves today`}</span><small>${bad ? 'Not enough money in the account ending 4471' : wait ? 'Waits until the return is accepted' : 'Arrives Tuesday 29 December. We tell you when the state has it.'}</small></span><span></span></li>`;
+  $('#after').innerHTML = wait ? '' : bad ? `<div class="ui-stack"><div class="ui-field" style="max-width:340px"><label class="ui-label" for="acc2">Pay from</label><span class="ui-select"><select id="acc2"><option>Tax savings, ending 9026</option><option>Business account, ending 4471</option></select></span></div><div><button class="ui-btn ui-btn--primary ui-btn--lg" id="again">Pay ${ui.money(amt)}</button><p class="ui-help" style="margin-top:8px">The return stays as it is. Only the payment is sent.</p></div></div>` : `<div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary ui-btn--lg" id="next">Next: federal payroll tax</button><button class="ui-btn ui-btn--lg" id="pdf">${ui.icon('download')}Receipt</button></div>`;
+  ui.settle($('#after')); $('#h').focus({ preventScroll: true }); if (!wait) ui.say($('#h').textContent);
+}
+document.addEventListener('click', (e) => { const id = e.target.closest('button')?.id;
+  if (id === 'upd') { odd = false; draw(); $('#go').focus({ preventScroll: true }); ui.toast('The return now says $2,964.00', { kind: 'good' }); }
+  if (id === 'go') { if (odd) { const u = $('#upd'); u.focus(); ui.toast('Update the return first, or it is wrong by $22.00', { kind: 'warn' }); return; } result('wait'); timer = setTimeout(() => result('ok'), 1400); }
+  if (id === 'again') { result('ok'); } if (id === 'next') ui.toast('Opens federal payroll tax, $10,296.00, due 6 January'); if (id === 'pdf') ui.toast('Receipt downloaded', { kind: 'good' }); });
+document.addEventListener('ui:state', () => { const s = ui.state; odd = s === 'does-not-match'; draw(); if (s === 'sending') result('wait'); if (s === 'sent') result('ok'); if (s === 'payment-refused') result('bad'); });
+</script>
+</body>
+</html>

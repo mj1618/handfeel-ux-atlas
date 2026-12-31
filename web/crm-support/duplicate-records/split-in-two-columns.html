@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split one contact in two columns</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* the same in every option of this type */
+  body { margin: 0; background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; } p, li { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+  h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; overflow-wrap: anywhere; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .mute { color: var(--text-muted); } .wrap { max-width: 1160px; margin-inline: auto; padding: var(--sp-8); display: grid; gap: var(--sp-6); box-sizing: border-box; } .wrap > * { min-width: 0; }
+  .top { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-3) var(--sp-5); } .top > div:first-child { flex: 1 1 320px; min-width: 0; display: grid; gap: 4px; } .top p { color: var(--text-muted); } .top__do { display: flex; gap: var(--sp-2); }
+  .fin { display: grid; gap: var(--sp-5); max-width: 640px; } .fin .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: var(--sp-4); } .fin .pair > div { border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-4); display: grid; gap: 4px; align-content: start; overflow-wrap: anywhere; } .fin .ui-btn { justify-self: start; }
+  @media (max-width: 860px) { html:has(.is-low) { --bar-bottom: 72px; } h1 { font-size: 22px; line-height: 28px; } .wrap { padding: var(--sp-4) var(--sp-4) 96px; gap: var(--sp-5); } .top__do.is-low { position: fixed; inset: auto 0 0 0; z-index: 3; padding: var(--sp-3) var(--sp-4); background: var(--surface); border-top: 1px solid var(--line); } .top__do.is-low .ui-btn { flex: 1; } }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-5); align-items: stretch; } .col { border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-5); display: grid; align-content: start; gap: var(--sp-4); min-width: 0; } .col.over { border-color: var(--accent); background: var(--wash-accent); }
+  .col ul { display: grid; } .it { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-2); align-items: center; border-top: 1px solid var(--line); min-height: 52px; padding: 4px 0; overflow-wrap: anywhere; cursor: grab; background: var(--surface); } .it small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .it .do { display: flex; gap: 4px; align-items: center; } .it .ui-btn--icon { width: 40px; height: 40px; } .it.is-both { cursor: default; } .it.lift { position: relative; z-index: 5; box-shadow: var(--shadow); padding-inline: var(--sp-3); border-radius: var(--r-md); pointer-events: none; }
+  .none { color: var(--text-muted); border-top: 1px solid var(--line); padding: var(--sp-4) 0; } .foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); } .foot p { color: var(--text-muted); }
+  .sw { display: none; }
+  @media (max-width: 760px) { html { --bar-bottom: 72px; } .sw { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--line); margin-inline: calc(var(--sp-4) * -1); position: sticky; top: 0; background: var(--surface); z-index: 3; } .sw button { min-height: 56px; min-width: 0; padding: 8px var(--sp-4); border: 0; border-bottom: 3px solid transparent; background: none; color: var(--text-muted); font: inherit; text-align: left; overflow-wrap: anywhere; } .sw button[aria-pressed="true"] { border-color: var(--accent); color: var(--text); } .sw b { display: block; font-weight: var(--fw-strong); } .cols { grid-template-columns: minmax(0, 1fr); } .col { display: none; border: 0; padding: 0; } .col.on { display: grid; } .it { cursor: default; } .foot { position: fixed; inset: auto 0 0 0; background: var(--surface); border-top: 1px solid var(--line); padding: var(--sp-3) var(--sp-4); z-index: 3; } .foot .ui-btn--primary { flex: 1; } .foot p { flex: 1 1 100%; } .foot p:empty { display: none; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="wrap" id="v">
+  <header class="top"><div><h1>Split “D. Reyes” into two contacts</h1><p>Move what belongs to the other person.</p></div></header>
+  <div class="sw" role="group" aria-label="Which contact to show"><button data-side="a" aria-pressed="true"></button><button data-side="b" aria-pressed="false"></button></div>
+  <div class="cols"><section class="col on" id="a" data-col="a" aria-label="Stays"><div class="ui-field"><label class="ui-label" for="na">Stays</label><input class="ui-input" id="na" autocomplete="off"></div><ul id="al"></ul></section>
+    <section class="col" id="b" data-col="b" aria-label="New contact"><div class="ui-field"><label class="ui-label" for="nb">New contact</label><input class="ui-input" id="nb" autocomplete="off" placeholder="Name of the other person" aria-describedby="nbe"><p class="ui-error" id="nbe" hidden><i data-ui-icon="alert sm"></i><span>Give the new contact a name</span></p></div><ul id="bl"></ul></section></div>
+  <div class="foot"><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Split into two</button><button class="ui-btn ui-btn--lg" id="reset">Start again</button><p id="msg" role="status"></p></div>
+</main>
+<div id="fin" class="wrap" hidden></div>
+<!-- handfeel:component:end -->
+<script>
+{
+/* ---- the same two people in every option of this type: Daniel Reyes and his sister Daniela, two firms, one phone line ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast, money } = ui, h = ui.escape;
+  const REC = [
+    { id: 'shop1', from: 'Online shop', since: '14 Mar 2023', name: 'Daniel Reyes', firm: 'Reyes Joinery', email: 'daniel@reyesjoinery.example', phone: '0491 570 156', place: '14 Mill Lane, Brunswick', holds: '12 orders' },
+    { id: 'inv', from: 'Invoices', since: '2 Apr 2023', name: 'D. Reyes', firm: 'Reyes Joinery Pty Ltd', email: 'accounts@reyesjoinery.example', phone: '0491 570 156', place: '14 Mill Lane, Brunswick', holds: '9 invoices' },
+    { id: 'news', from: 'Newsletter', since: '20 Nov 2024', name: 'Dan Reyes', firm: '', email: 'daniel@reyesjoinery.example', phone: '', place: '', holds: '31 emails' },
+    { id: 'shop2', from: 'Online shop', since: '9 Jun 2025', name: 'Daniela Reyes', firm: 'Reyes Interiors', email: 'daniela@reyesinteriors.example', phone: '0491 570 157', place: '16 Mill Lane, Brunswick', holds: '5 orders' },
+    { id: 'desk', from: 'Help desk', since: '1 Sep 2025', name: 'D Reyes', firm: 'Reyes Interiors', email: '', phone: '0491 570 157', place: '', holds: '2 tickets' }];
+  const face = (n, c, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${c}" aria-hidden="true">${n.split(' ').map((w) => w[0]).slice(0, 2).join('')}</span>`;
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href="#"], [data-demo]')) { e.preventDefault(); toast('That page is not part of this demo', { kind: 'info' }); } });
+  /* draws a part again and keeps the focus on the same thing (data-k) */
+  const draw = (el, html) => { const k = el.contains(document.activeElement) && document.activeElement.closest('[data-k]')?.dataset.k; el.innerHTML = html; if (k) (el.querySelector(`[data-k="${k}"]`) || el.querySelector('[data-next]'))?.focus({ preventScroll: true }); };
+  /* ---- this option ---- */
+  const IT = [{ id: 'e1', t: 'daniel@reyesjoinery.example', s: 'Email', reach: 1, share: 1 }, { id: 'e2', t: 'daniela@reyesinteriors.example', s: 'Email', reach: 1, share: 1, b: 1 }, { id: 'p1', t: '0491 570 156', s: 'Mobile', reach: 1, share: 1 }, { id: 'p2', t: '(03) 5550 0142', s: 'Landline', reach: 1, share: 1, both: 1 }, { id: 'o1', t: '12 orders', s: 'Delivered to 14 Mill Lane' }, { id: 'o2', t: '5 orders, $3,120.00', s: 'Delivered to 16 Mill Lane', b: 1 }, { id: 'k1', t: 'Ticket 5190, sofa fabric', s: 'From daniela@reyesinteriors.example', b: 1 }, { id: 'n1', t: 'Note “Sister runs the shop next door”', s: 'Malik, 4 Oct', share: 1 }];
+  let at, side = 'a';
+  const nm = (k) => $(k === 'a' ? '#na' : '#nb').value.trim() || (k === 'a' ? 'Stays' : 'New contact');
+  const li = (x, k) => { const both = at[x.id] === 'both', o = k === 'a' ? 'b' : 'a'; return `<li class="it${both ? ' is-both' : ''}" data-it="${x.id}"><span>${h(x.t)}<small>${x.s}</small></span><span class="do">${both ? `<span class="ui-badge">In both</span><button class="ui-btn ui-btn--icon ui-btn--ghost" data-off="${x.id}" data-from="${k}" data-k="x${x.id}${k}" aria-label="Take ${h(x.t)} off this contact"><i data-ui-icon="x"></i></button>` : `${x.share ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-both="${x.id}" data-k="b${x.id}" aria-label="Put ${h(x.t)} in both">Both</button>` : ''}<button class="ui-btn ui-btn--icon" data-mv="${x.id}" data-k="m${x.id}" aria-label="Move ${h(x.t)} to the ${o === 'b' ? 'new contact' : 'contact that stays'}"><i data-ui-icon="arrow-${o === 'b' ? 'right' : 'left'}"></i></button>`}</span></li>`; };
+  function lists() { const f = document.activeElement?.closest?.('[data-k]')?.dataset.k; for (const k of ['a', 'b']) { const r = IT.filter((x) => at[x.id] === k || at[x.id] === 'both'); $(`#${k}l`).innerHTML = r.map((x) => li(x, k)).join('') || `<li class="none">Nothing here yet. Press an arrow, or drag it over.</li>`; $(`#${k}`).classList.toggle('on', side === k); } if (f) { const n = $(`[data-k="${f}"]`); (n?.offsetParent ? n : $(side === 'b' ? '#bl button' : '#al button') || $('.sw button'))?.focus({ preventScroll: true }); } tabs(); if (!warn()) $('#msg').textContent = ''; }
+  function tabs() { $$('.sw button').forEach((b) => { const k = b.dataset.side, n = IT.filter((x) => at[x.id] === k || at[x.id] === 'both').length, t = `<b>${h(nm(k))}</b>${n} ${n === 1 ? 'thing' : 'things'}`; if (b.innerHTML !== t) b.innerHTML = t; b.setAttribute('aria-pressed', k === side); }); }
+  const warn = () => ['a', 'b'].map((k) => !IT.some((x) => x.reach && (at[x.id] === k || at[x.id] === 'both')) && `${nm(k)} needs an email or a phone number. Put one in both if they share it.`).find(Boolean);
+  const put = (id, k) => { at[id] = k; lists(); const x = IT.find((i) => i.id === id); ui.say(k === 'both' ? `${x.t} is in both` : `${x.t} moved to ${nm(k)}`); };
+  function finish() { $('#v').hidden = true; const f = $('#fin'); f.hidden = false; const c = (k) => `<div><h2>${h(nm(k))}</h2><span>${IT.filter((x) => at[x.id] === k || at[x.id] === 'both').map((x) => h(x.t)).join('<br>')}</span><a class="ui-link" href="#">Open contact</a></div>`;
+    f.innerHTML = `<div class="fin"><h1 tabindex="-1">Two contacts now</h1><p class="mute">Each shows a link to the other, so nobody merges them again by mistake.</p><div class="pair">${c('a')}${c('b')}</div><button class="ui-btn" data-undo>Undo the split</button></div>`; ui.settle(f); }
+  document.addEventListener('click', (e) => { const t = e.target.closest('button'); if (!t) return; const d = t.dataset;
+    if (d.mv) put(d.mv, at[d.mv] === 'a' ? 'b' : 'a'); else if (d.both) put(d.both, 'both'); else if (d.off) put(d.off, d.from === 'a' ? 'b' : 'a'); else if (d.side) { side = d.side; lists(); }
+    else if (t.id === 'reset') { IT.forEach((x) => at[x.id] = 'a'); $('#nb').value = ''; $('#nbe').hidden = true; $('#nb').removeAttribute('aria-invalid'); side = 'a'; lists(); $('#al button').focus({ preventScroll: true }); }
+    else if (t.id === 'go') { const miss = !$('#nb').value.trim(), w = warn(); $('#nbe').hidden = !miss; $('#nb').setAttribute('aria-invalid', miss); if (miss) { side = 'b'; lists(); return $('#nb').focus(); } if (w) return $('#msg').innerHTML = `<span style="color:var(--bad)">${h(w)}</span>`; finish(); $('#fin h1').focus(); scrollTo(0, 0); }
+    else if ('undo' in d) { $('#fin').hidden = true; $('#v').hidden = false; lists(); $('#go').focus({ preventScroll: true }); toast('One contact again'); } });
+  document.addEventListener('input', (e) => { if (e.target.matches('#na, #nb')) { tabs(); if (e.target.id === 'nb') { $('#nbe').hidden = true; e.target.removeAttribute('aria-invalid'); } } });
+  /* drag with a mouse; fingers use the arrows, so the page still scrolls */
+  let g = null; const col = (e) => document.elementsFromPoint(e.clientX, e.clientY).map((n) => n.closest?.('.col')).find(Boolean);
+  document.addEventListener('pointerdown', (e) => { const el = e.target.closest('.it'); if (!el || e.button || e.pointerType !== 'mouse' || innerWidth <= 760 || e.target.closest('button') || at[el.dataset.it] === 'both') return; e.preventDefault(); g = { el, id: el.dataset.it, x: e.clientX, y: e.clientY }; });
+  addEventListener('pointermove', (e) => { if (!g) return; const x = e.clientX - g.x, y = e.clientY - g.y; if (!g.on && Math.hypot(x, y) < 5) return; g.on = 1; g.el.classList.add('lift'); g.el.style.transform = `translate(${x}px, ${y}px)`; $$('.col').forEach((c) => c.classList.toggle('over', c === col(e) && c.dataset.col !== at[g.id])); });
+  addEventListener('pointerup', (e) => { if (!g) return; const c = g.on && col(e), id = g.id; g = null; $$('.over').forEach((n) => n.classList.remove('over')); if (c) put(id, c.dataset.col); else lists(); });
+  document.addEventListener('ui:state', () => { const s = ui.state; at = Object.fromEntries(IT.map((x) => [x.id, x.both ? 'both' : x.b ? 'b' : 'a'])); $('#na').value = 'Daniel Reyes'; $('#nb').value = 'Daniela Reyes'; side = 'a'; $('#v').hidden = false; $('#fin').hidden = true; $('#nbe').hidden = true; if (s === 'start') { IT.forEach((x) => at[x.id] = 'a'); $('#na').value = 'D. Reyes'; $('#nb').value = ''; } if (s === 'no-way-to-reach') { at.e2 = 'a'; at.p2 = 'a'; } lists(); if (s === 'no-way-to-reach') $('#msg').innerHTML = `<span style="color:var(--bad)">${h(warn())}</span>`; if (s === 'done') finish(); });
+}
+</script>
+</body>
+</html>

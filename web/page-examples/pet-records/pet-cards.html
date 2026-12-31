@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pet cards</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.wrap { max-width: 1120px; margin-inline: auto; padding: 32px 32px 72px; display: grid; gap: 24px; } .wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; } .head > * { min-width: 0; }
+.head h1 { font-size: var(--fs-24); line-height: var(--lh-24); letter-spacing: -.015em; overflow-wrap: anywhere; } .head p { color: var(--text-muted); margin-top: 4px; }
+.note { font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text-muted); }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 56px; gap: 20px; } .head h1 { font-size: 22px; } }
+.wrap { max-width: 1040px; }
+.cs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 20px; }
+.pc { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 24px; display: grid; gap: 16px; align-content: space-between; min-width: 0; } .pc .up { display: grid; justify-items: center; text-align: center; gap: 4px; } .pc h2 { font-size: var(--fs-20); line-height: var(--lh-20); margin-top: 12px; overflow-wrap: anywhere; } .pc h2 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; } .pc h2 button:hover { text-decoration: underline; text-underline-offset: 4px; }
+.nx { display: grid; gap: 12px; padding-top: 16px; border-top: 1px solid var(--line); } .nx p { display: grid; } .nx small { font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text-muted); } .now .nx small { color: var(--text); font-weight: var(--fw-strong); } .late .nx small { color: var(--bad); font-weight: var(--fw-strong); }
+@media (max-width: 640px) { .cs { gap: 12px; } .pc { padding: 16px; gap: 12px; } .pc .up { grid-template-columns: auto minmax(0, 1fr); justify-items: start; text-align: left; gap: 0 14px; align-items: center; } .pc .up .face { width: 64px !important; height: 64px !important; grid-row: span 2; } .pc h2 { margin: 0; align-self: end; } .pc .up p { align-self: start; } .nx { grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding-top: 12px; } }
+</style>
+</head>
+<body>
+<main class="wrap"><header class="head"><div><h1 id="h"></h1><p id="sub"></p></div><button class="ui-btn" id="add"><i data-ui-icon="plus"></i>Add a pet</button></header><ul class="cs" id="cs"></ul></main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example data, not medical advice.</footer>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="dlg" aria-labelledby="dt"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="db"></div></dialog>
+<script>
+/* ==== One household and its vet, the same in every option. ==== */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = (iso) => ui.date.fromIso(iso), TODAY = ui.date.today();
+const day = (iso, year = true) => { const d = D(iso); return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}${year ? ` ${d.getFullYear()}` : ''}`; };
+const away = (iso) => Math.round((D(iso) - TODAY) / 864e5), inDays = (iso) => { const n = away(iso), a = Math.abs(n); return n === 0 ? 'today' : n === 1 ? 'tomorrow' : n > 0 ? (n < 60 ? `in ${n} days` : `in ${Math.round(n / 30.4)} months`) : `${a} ${a === 1 ? 'day' : 'days'} late`; };
+const age = (iso) => { const b = D(iso); let m = (TODAY.getFullYear() - b.getFullYear()) * 12 + TODAY.getMonth() - b.getMonth(); if (TODAY.getDate() < b.getDate()) m--; const y = Math.floor(m / 12); return y ? `${y} ${y === 1 ? 'year' : 'years'}` : `${m} ${m === 1 ? 'month' : 'months'}`; };
+// drawn portraits: a head in a circle
+const HEAD = {
+  dog: (a, b) => `<path d="M24 34 14 20q-4 22 6 36zM72 34l10-14q4 22-6 36z" fill="${a}"/><path d="M48 20c-20 0-30 14-29 32 1 20 14 34 29 34s28-14 29-34c1-18-9-32-29-32z" fill="${a}"/><path d="M48 20c-6 0-8 12-8 22 0 8-12 12-12 24 0 13 10 20 20 20s20-7 20-20c0-12-12-16-12-24 0-10-2-22-8-22z" fill="${b}"/><path d="M41 62q7-4 14 0-1 8-7 8t-7-8z" fill="oklch(.25 .01 60)"/><path d="M48 70v5m-7 2q4 3 7-2 3 5 7 2" fill="none" stroke="oklch(.25 .01 60)" stroke-width="2" stroke-linecap="round"/>`,
+  cat: (a, b) => `<path d="M20 48 18 16l20 14zM76 48l2-32-20 14z" fill="${a}"/><path d="M26 34l-2-10 9 7zM70 34l2-10-9 7z" fill="oklch(.82 .06 30)"/><ellipse cx="48" cy="54" rx="31" ry="29" fill="${a}"/><path d="M48 26v12M39 28l2 9M57 28l-2 9M18 54l9 2M78 54l-9 2" stroke="oklch(.55 .13 50)" stroke-width="3" stroke-linecap="round"/><ellipse cx="48" cy="67" rx="15" ry="12" fill="${b}"/><path d="M44 61h8l-4 5z" fill="oklch(.6 .12 25)"/><path d="M48 66v3m-6 3q4 2 6-3 2 5 6 3M30 66l-14-2M30 70l-13 4M66 66l14-2M66 70l13 4" fill="none" stroke="oklch(.4 .05 50)" stroke-width="1.6" stroke-linecap="round"/>`,
+  rabbit: (a, b) => `<path d="M34 28C14 20 6 44 12 74c2 9 14 8 16-2 2-14 2-26 6-44zM62 28c20-8 28 16 22 46-2 9-14 8-16-2-2-14-2-26-6-44z" fill="${a}"/><ellipse cx="48" cy="54" rx="25" ry="30" fill="${a}"/><ellipse cx="48" cy="69" rx="14" ry="12" fill="${b}"/><path d="M44 62h8l-4 4z" fill="oklch(.6 .1 20)"/><path d="M48 66v4m-5 2q3 2 5-2 2 4 5 2" fill="none" stroke="oklch(.35 .02 60)" stroke-width="1.8" stroke-linecap="round"/>`,
+  other: () => '<g fill="oklch(.6 .02 240)"><ellipse cx="48" cy="60" rx="15" ry="12"/><circle cx="28" cy="46" r="7"/><circle cx="40" cy="33" r="7"/><circle cx="56" cy="33" r="7"/><circle cx="68" cy="46" r="7"/></g>',
+};
+const COAT = { black: ['oklch(.32 .015 260)', 'oklch(.97 .005 80)', 'oklch(.88 .05 150)'], ginger: ['oklch(.74 .13 62)', 'oklch(.96 .02 80)', 'oklch(.88 .045 230)'], grey: ['oklch(.66 .015 260)', 'oklch(.93 .005 80)', 'oklch(.9 .05 90)'], brown: ['oklch(.52 .08 55)', 'oklch(.9 .04 75)', 'oklch(.9 .035 20)'], white: ['oklch(.94 .01 80)', 'oklch(.99 0 0)', 'oklch(.82 .05 250)'] };
+const portrait = (p, size = 96) => p.photo ? `<img class="face" src="${p.photo}" alt="" style="width:${size}px;height:${size}px">` : `<svg class="face" viewBox="0 0 96 96" width="${size}" height="${size}" aria-hidden="true"><circle cx="48" cy="48" r="48" fill="${COAT[p.coat][2]}"/><g transform="translate(6 9) scale(.875)">${HEAD[p.kind](...COAT[p.coat])}${p.kind === 'other' ? '' : '<circle cx="36" cy="50" r="3.6" fill="oklch(.2 .01 60)"/><circle cx="60" cy="50" r="3.6" fill="oklch(.2 .01 60)"/>'}</g></svg>`;
+document.head.append(Object.assign(document.createElement('style'), { textContent: '.face { display: block; border-radius: 50%; flex: none; object-fit: cover; }' }));
+const PETS = [
+  { id: 'mabel', name: 'Mabel', kind: 'dog', coat: 'black', breed: 'Border collie cross', sex: 'Female, spayed', born: '2021-03-14', chip: '956000004817220', allergy: 'Chicken', due: ['Kennel cough vaccine', '2027-01-09', 'Book'], weights: [['2025-07-01', 17.2], ['2026-01-09', 17.6], ['2026-07-03', 17.9], ['2026-09-22', 18.1], ['2026-12-09', 18.4]] },
+  { id: 'otis', name: 'Otis', kind: 'cat', coat: 'ginger', breed: 'Domestic shorthair', sex: 'Male, neutered', born: '2017-06-02', chip: '956000002290618', allergy: '', due: ['Worming tablet', '2026-12-28', 'Given'], weights: [['2026-02-11', 5.4], ['2026-08-19', 5.1]] },
+  { id: 'pip', name: 'Pip', kind: 'rabbit', coat: 'grey', breed: 'Mini lop', sex: 'Male, neutered', born: '2024-10-20', chip: '', allergy: '', due: ['Calicivirus vaccine', '2026-12-22', 'Book'], weights: [['2026-06-22', 1.9]] },
+];
+const OWNER = { name: 'Priya Raghunathan', phone: '0491 570 156', mail: 'priya@raghunathan.example' }, VET = { name: 'Elm Street Vets', phone: '(03) 5550 0142' };
+const chipText = (c) => c.replace(/(\d{3})(?=\d)/g, '$1 '), kg = (n) => `${n} kg`;
+// Mabel's history, newest first: date, kind, title, note, who
+const LOG = [
+  ['2026-12-09', 'visit', 'Limping on the left front leg', 'Sprained, nothing broken. Rest and short walks on a lead for two weeks. Come back if she still limps.', 'Dr Hana Whitlock'],
+  ['2026-12-09', 'medicine', 'Pain relief for 5 days', 'Finished on 14 December.', 'Dr Hana Whitlock'],
+  ['2026-12-09', 'weight', '18.4 kg', 'Up 0.3 kg since September.', 'Elm Street Vets'],
+  ['2026-09-22', 'weight', '18.1 kg', 'Weighed at the front desk.', 'Elm Street Vets'],
+  ['2026-07-03', 'visit', 'Yearly check', 'Heart, ears and joints are fine. Some tartar on the back teeth: brush twice a week, look again next year.', 'Dr Hana Whitlock'],
+  ['2026-07-03', 'vaccine', 'Distemper, hepatitis and parvo', 'Booster. Batch PV-7731.', 'Dr Hana Whitlock'],
+  ['2026-01-09', 'vaccine', 'Kennel cough', 'Into the nose. Batch KC-2098.', 'Nurse Teo Lind'],
+  ['2025-05-18', 'visit', 'Ate chocolate, stayed overnight', 'About 60 g of milk chocolate. Watched until morning and sent home well.', 'Northside Animal Emergency'],
+  ['2025-01-14', 'vaccine', 'Kennel cough', 'Into the nose. Batch KC-1840.', 'Nurse Teo Lind'],
+  ['2024-08-26', 'visit', 'Itchy skin and red ears', 'Went away after chicken was taken out of her food. Marked as allergic to chicken.', 'Dr Hana Whitlock'],
+  ['2023-07-10', 'vaccine', 'Distemper, hepatitis and parvo', 'Booster. Batch PV-5120.', 'Dr Hana Whitlock'],
+  ['2021-10-12', 'visit', 'Spayed', 'Operation without problems. Stitches out on 22 October.', 'Dr Marguerite Oyelaran-Hastings'],
+  ['2021-05-20', 'visit', 'First visit and microchip', 'Healthy puppy, 10 weeks old. Chip put in between the shoulders.', 'Dr Hana Whitlock'],
+].map(([date, kind, title, text, who], i) => ({ id: i, date, kind, title, text, who }));
+
+/* ==== This option ==== */
+const NEXT = { mabel: ['Tick and flea tablet', '2027-02-01', 'Given'], otis: ['Yearly check', '2027-02-11', 'Book'], pip: ['Yearly check', '2027-06-22', 'Book'] };
+let pets = PETS.map((p) => ({ ...p })), n = 0;
+if (ui.state === 'one') pets = pets.slice(0, 1); if (ui.state === 'nothing-due') pets.forEach((p) => { p.due = NEXT[p.id]; });
+if (ui.state === 'many') pets.push(...[['Bartholomew the Third', 'dog', 'brown', 'Miniature dachshund', '2020-02-02', ['Worming tablet', '2027-01-15', 'Given']], ['Snowy', 'rabbit', 'white', 'Netherland dwarf', '2025-05-05', ['Calicivirus vaccine', '2027-05-10', 'Book']], ['Fig', 'cat', 'grey', 'British shorthair', '2026-08-30', ['Second kitten vaccine', '2026-12-30', 'Book']], ['Noodle', 'other', 'white', 'Corn snake', '2022-09-01', null]].map(([name, kind, coat, breed, born, due]) => ({ id: name, name, kind, coat, breed, born, due, weights: [], sex: '', chip: '', allergy: '' })));
+const st = (p) => !p.due ? '' : away(p.due[1]) < 0 ? 'late' : away(p.due[1]) === 0 ? 'now' : '';
+function draw(focus) {
+  const need = pets.filter((p) => st(p)); $('h').textContent = need.length ? `${need.length === 1 ? `${need[0].name} needs` : `${need.length} pets need`} something today` : pets.length === 1 ? `Nothing to do for ${pets[0].name} today` : 'Nothing to do for your pets today'; const soon = pets.filter((p) => p.due && !st(p)).sort((a, b) => a.due[1].localeCompare(b.due[1]))[0]; $('sub').textContent = !need.length && soon ? `Next is ${soon.name}, on ${day(soon.due[1], false)}.` : '';
+  $('cs').innerHTML = [...pets].sort((a, b) => (a.due?.[1] || '9').localeCompare(b.due?.[1] || '9')).map((p) => `<li class="pc ${st(p)}"><div class="up">${portrait(p, 104)}<h2><button data-open="${esc(p.id)}">${esc(p.name)}</button></h2><p class="ui-muted">${esc(p.breed)}${p.born ? `, ${age(p.born)}` : ''}</p></div>${p.due ? `<div class="nx"><p><span>${p.due[0]}</span><small>${st(p) === 'now' ? 'Today' : st(p) === 'late' ? `Due ${day(p.due[1], false)}, ${inDays(p.due[1])}` : `${day(p.due[1], p.due[1] > '2027-03')}, ${inDays(p.due[1])}`}</small></p>${p.due[2] !== 'Booked' && away(p.due[1]) <= 30 ? `<button class="ui-btn" data-do="${esc(p.id)}" aria-label="${p.due[2]}: ${p.due[0]}, ${esc(p.name)}">${p.due[2] === 'Book' ? 'Book' : 'Mark as given'}</button>` : ''}</div>` : '<div class="nx"><p class="ui-muted">Nothing planned</p></div>'}</li>`).join('');
+  if (focus) $('cs').querySelector(focus)?.focus();
+}
+const get = (id) => pets.find((p) => p.id === id);
+$('cs').addEventListener('click', (e) => { const d = e.target.closest('[data-do]'), o = e.target.closest('[data-open]');
+  if (d) { const p = get(d.dataset.do), was = p.due; p.due = was[2] === 'Book' ? null : NEXT[p.id] || null; if (was[2] === 'Book') p.due = [`${was[0]} booked, 9:20 am`, '2027-01-05', 'Booked']; draw(`[data-open="${CSS.escape(p.id)}"]`); ui.settle($('cs')); ui.toast(was[2] === 'Book' ? `${p.name} is booked for 5 January` : `${was[0]} given to ${p.name}`, { action: 'Undo', ms: 9000, onAction() { p.due = was; draw(); } }); }
+  if (o) { const p = get(o.dataset.open), w = p.weights.at(-1); $('dt').textContent = p.name; $('db').innerHTML = `<div style="display:grid;justify-items:center;margin-bottom:16px">${portrait(p, 120)}</div><dl class="ui-dl ui-dl--rows">${[['Breed', p.breed], ['Born', p.born ? day(p.born) : 'Not filled in'], ['Sex', p.sex || 'Not filled in'], ['Weight', w ? `${kg(w[1])} on ${day(w[0])}` : 'Not weighed yet'], ['Microchip', p.chip ? chipText(p.chip) : 'Not filled in'], ['Allergic to', p.allergy || 'Nothing known']].map(([t, v]) => `<div><dt>${t}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`; ui.open('dlg', o); } });
+$('add').onclick = (e) => { $('dt').textContent = 'Add a pet'; $('db').innerHTML = `<form class="ui-stack ui-stack--lg" id="af" novalidate><div class="ui-field"><label class="ui-label" for="an">Name</label><input class="ui-input" id="an" autocomplete="off" autofocus><p class="ui-error" id="ae" hidden>${ui.icon('alert', 'sm')}<span>Enter a name</span></p></div><div class="ui-field"><label class="ui-label" for="ak">Kind</label><span class="ui-select"><select id="ak"><option value="dog">Dog</option><option value="cat">Cat</option><option value="rabbit">Rabbit</option><option value="other">Another animal</option></select></span></div><button class="ui-btn ui-btn--primary">Add pet</button></form>`; ui.open('dlg', e.currentTarget); $('an').focus();
+  $('af').onsubmit = (ev) => { ev.preventDefault(); const name = $('an').value.trim(); $('ae').hidden = !!name; if (!name) { $('an').setAttribute('aria-invalid', 'true'); return $('an').focus(); } const k = $('ak').value, p = { id: `new${++n}`, name, kind: k, coat: { dog: 'brown', cat: 'grey', rabbit: 'white', other: 'white' }[k], breed: $('ak').selectedOptions[0].text, born: '', due: null, weights: [], sex: '', chip: '', allergy: '' }; pets.push(p); ui.close('dlg'); draw(`[data-open="${p.id}"]`); ui.toast(`${name} added`, { kind: 'good' }); }; };
+draw();
+</script>
+</body>
+</html>

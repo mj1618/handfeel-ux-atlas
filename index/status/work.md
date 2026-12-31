@@ -328,10 +328,10 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | My finished work `personal-productivity` | component | 22 | mapped |  | 0 of 2 | What I got done by day or week |
 | Run of show `run-of-show` | screen | 22 | mapped |  | 0 of 5 | Cues by the minute with who does what and how far over time |
 | Shift the times of many records `shift-record-times` | component | 22 | mapped |  | 0 of 5 | Corrects a wrong clock by moving many records by the same amount |
-| Speaker page `speaker-page` | page | 22 | mapped |  | 0 of 1 | One speaker with their talks and times |
+| Speaker page `speaker-page` | page | 22 | built | `content-sections` | 1 of 2 | One speaker with their talks and times |
 | Staffing plan by position `staffing-plan-board` | screen | 22 | mapped |  | 0 of 2 | Positions with how many are needed; place applicants and returning staff, and see what is still open |
 | Cleaning between guests `turnover-cleaning` | screen | 22 | mapped |  | 1 of 2 | Homes to clean today with times, list and photos |
-| Volunteer opportunity finder `volunteer-finder` | screen | 22 | mapped |  | 0 of 2 | Find tasks by cause, place and time |
+| Volunteer opportunity finder `volunteer-finder` | screen | 22 | built | `ways-to-give` | 1 of 3 | Find tasks by cause, place and time |
 | Lone worker check-in `lone-worker-check` | component | 21 | mapped |  | 0 of 4 | Say you are safe, or an alarm goes |
 | Look-ahead and weekly work plan `lookahead-plan` | screen | 21 | mapped |  | 0 of 3 | The next weeks by crew, what is in the way, and how much was kept |
 | Public meeting page `public-meeting-page` | page | 21 | mapped |  | 0 of 3 | Agenda, papers, place and minutes of a council meeting |

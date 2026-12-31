@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Missing bag report by tag number</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every option of this type */
+body { background: var(--surface); }
+  .trip { max-width: 680px; margin: 0 auto; padding: 32px 20px 64px; }
+  .trip h1 { font-size: 24px; line-height: 1.25; font-weight: var(--fw-strong); text-wrap: balance; }
+  .trip h2 { font-size: var(--fs-16); font-weight: var(--fw-strong); }
+  .trip p { margin: 0; }
+  .trip .fine { margin-top: 40px; font-size: var(--fs-13); color: var(--text-muted); }
+  .sum { font-variant-numeric: tabular-nums; font-weight: var(--fw-strong); }
+  .ok { color: var(--good); } .no { color: var(--bad); }
+  @media (max-width: 560px) { .trip { padding: 20px 16px 48px; } .trip h1 { font-size: 22px; } }
+  .bag { display: block; width: 100%; height: 100%; } .bag .l, .bag .b { stroke: var(--text); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; fill: none; } .bag .b { fill: var(--bag, var(--surface-2)); } .bag .w { fill: var(--text); }
+  .bag.is-dark .b ~ .l { stroke: oklch(1 0 0 / .55); }
+
+/* This option */
+.find { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 32px; align-items: center; margin-top: 24px; }
+  .label { border: 1px solid var(--line-press); border-radius: 6px; padding: 12px 14px 10px; text-align: center; transform: rotate(-3deg); } .label svg { display: block; width: 100%; height: 48px; } .label b { display: inline-block; margin-top: 6px; padding: 2px 8px; border: 2px solid var(--accent); border-radius: var(--r-md); font-size: var(--fs-16); font-variant-numeric: tabular-nums; }
+  .label p { font-size: var(--fs-12); color: var(--text-muted); }
+  .go { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .card { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 20px; align-items: center; margin: 20px 0 28px; } .card .bag { height: 100px; }
+  .form { display: grid; gap: 20px; }
+  .view { position: relative; aspect-ratio: 4 / 3; border-radius: var(--r-md); background: var(--surface-2); display: grid; place-items: center; overflow: hidden; } .view .label { background: var(--surface); width: 190px; } .view::after { content: ""; position: absolute; left: 12%; right: 12%; height: 2px; background: var(--accent); top: 50%; }
+  @media (max-width: 560px) { .find { grid-template-columns: 1fr; gap: 20px; } .find .label { width: 200px; justify-self: center; grid-row: 1; } .go .ui-btn { flex: 1; } .send { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="trip"><div id="view"></div></main>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--full" id="scan" aria-labelledby="scanh"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="scanh">Point at the bars on the sticker</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="view" id="cam"></div></div></dialog>
+
+<script>
+/* ---- The same data in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc, date: D } = ui;
+/* One trip: two people, one late flight, one bag that did not come */
+const TRIP = { ref: 'NW4K7T', people: ['Grace Okonkwo-Brennan', 'Theo Brennan'], mail: 'grace@brennan.example', bank: 'Account ending 4471', hotel: 'Casa do Largo, Rua das Flores 18, Lisbon', until: '3 January' };
+const FLIGHTS = {
+  HB418: { no: 'HB 418', from: 'Dublin', to: 'Lisbon', day: '2026-12-26', due: '5:05 pm', came: '9:01 pm', late: 236, km: 1640, why: 'a fault on the plane', ours: true },
+  HB612: { no: 'HB 612', from: 'Dublin', to: 'Paris', day: '2026-12-26', due: '10:40 am', came: '12:50 pm', late: 130, km: 780, why: 'a late crew', ours: true },
+  HB930: { no: 'HB 930', from: 'Dublin', to: 'Madrid', day: '2026-12-26', due: '1:15 pm', came: '5:35 pm', late: 260, km: 1450, why: 'a storm over Madrid', ours: false },
+};
+const BAG = { tag: 'HB 734215', owner: TRIP.people[0], kind: 'Large blue hard case', kg: 21 };
+const eur = (n, d = 0) => `€${n.toLocaleString('en-AU', { minimumFractionDigits: d, maximumFractionDigits: d })}`;
+const hours = (m) => `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`;
+const dayOf = (iso) => D.text(typeof iso === 'string' ? D.fromIso(iso) : iso, false);
+const inDays = (n) => dayOf(D.addDays(D.today(), n));
+/* EU air passenger rights: at least 3 hours late on arrival, by distance, for flights inside the EU */
+const PAYS = (km) => km <= 1500 ? 250 : 400;
+/* Bags as drawings: the colour of the body comes from --bag */
+const SHAPES = {
+  hard: ['Hard case', '<path class="l" d="M46 24V10h28v14"/><rect class="b" x="28" y="24" width="64" height="80" rx="8"/><path class="l" d="M42 34v60M53 34v60M67 34v60M78 34v60"/>', 104],
+  soft: ['Soft case', '<path class="l" d="M46 24V10h28v14"/><rect class="b" x="28" y="24" width="64" height="80" rx="4"/><rect class="l" x="36" y="56" width="48" height="40" rx="4"/><path class="l" d="M36 44h48"/>', 104],
+  trunk: ['Case, no wheels', '<path class="l" d="M48 38v-8h24v8"/><rect class="b" x="14" y="38" width="92" height="62" rx="5"/><path class="l" d="M34 38v62M86 38v62M54 38v8h12v-8"/>', 0],
+  duffel: ['Sports bag', '<path class="b" d="M16 62q0-14 14-14h60q14 0 14 14v26q0 10-10 10H26q-10 0-10-10z"/><path class="l" d="M38 98V48q0-22 22-22t22 22v50M28 58h64"/>', 98],
+  backpack: ['Backpack', '<path class="l" d="M50 20q0-10 10-10t10 10"/><path class="b" d="M32 46q0-28 28-28t28 28v52q0 8-8 8H40q-8 0-8-8z"/><rect class="l" x="40" y="66" width="40" height="30" rx="5"/><path class="l" d="M40 48h40M32 60q-8 4-8 14v18h8M88 60q8 4 8 14v18h-8"/>', 0],
+  box: ['Box', '<rect class="b" x="20" y="32" width="80" height="70" rx="2"/><path class="l" d="M20 52h80M52 32v32h16V32"/>', 0],
+  suit: ['Suit bag', '<path class="l" d="M60 20v-4q0-6 6-6"/><path class="b" d="M60 20 34 32v72q0 4 4 4h44q4 0 4-4V32z"/><path class="l" d="M60 20v88"/>', 0],
+  pram: ['Pushchair', '<path class="b" d="M34 58a28 28 0 0 1 28-28v28h26q0 26-26 26T34 58z"/><path class="l" d="M88 58l10-22h8M50 82l-8 14M74 80l8 16"/><circle class="l" cx="40" cy="100" r="7"/><circle class="l" cx="84" cy="100" r="7"/>', 0],
+  long: ['Skis or golf', '<path class="l" d="M52 18v-8M60 18V8M68 18v-8"/><rect class="b" x="44" y="18" width="32" height="90" rx="10"/><path class="l" d="M76 40q14 14 0 32M44 34h32M44 84h32"/>', 0],
+};
+const COLOURS = { black: ['Black', '.28 0 0'], grey: ['Grey', '.68 .01 250'], blue: ['Blue', '.48 .13 255'], green: ['Green', '.5 .1 150'], red: ['Red', '.52 .18 25'], pink: ['Pink', '.75 .12 0'], purple: ['Purple', '.48 .14 305'], brown: ['Brown', '.46 .07 55'], yellow: ['Yellow or orange', '.79 .15 75'], white: ['White or cream', '.95 .02 90'] };
+const bag = (shape, colour, { wheels = 0, extra = '' } = {}) => { const [, art, floor] = SHAPES[shape], w = wheels && floor ? (wheels > 2 ? [36, 50, 70, 84] : [38, 82]).map((x) => `<circle class="w" cx="${x}" cy="${floor + 5}" r="5"/>`).join('') : ''; return `<svg class="bag${colour ? ' is-dyed' : ''}${/black|blue|green|red|purple|brown/.test(colour) ? ' is-dark' : ''}" viewBox="0 0 120 120" aria-hidden="true"${colour ? ` style="--bag:oklch(${COLOURS[colour][1]})"` : ''}>${w}${art}${extra}</svg>`; };
+
+/* ---- This option ---- */
+const view = $('#view');
+const bars = () => `<svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true" fill="currentColor">${[2, 5, 6, 10, 14, 16, 21, 23, 28, 30, 34, 39, 41, 44, 49, 52, 54, 59, 62, 66, 68, 73, 76, 78, 83, 86, 90, 92, 96].map((x, i) => `<rect x="${x}" width="${i % 3 ? 1 : 2}" height="30"/>`).join('')}</svg>`;
+const sticker = `<div class="label" aria-hidden="true">${bars()}<b>${BAG.tag}</b></div>`;
+$('#cam').innerHTML = sticker;
+const clean = (t) => t.toUpperCase().replace(/[^A-Z0-9]/g, '');
+const TAGS = { HB734215: 'missing', HB734216: 'here', HB734198: 'other' };
+let st = 'start', timer;
+function draw(tag = BAG.tag) {
+  view.innerHTML = {
+    start: () => `<h1>Your bag did not come? Start with its tag number</h1>
+      <div class="find"><form id="form" novalidate><div class="ui-field"><label class="ui-label" for="tag">Tag number</label><input class="ui-input ui-input--xl" id="tag" placeholder="HB 734215" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="tagh"><p class="ui-help" id="tagh">On the sticker you got at check-in, often on the back of your boarding pass</p><p class="ui-error" id="bad" hidden></p></div>
+      <div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg">Find my bag</button><button type="button" class="ui-btn ui-btn--lg" data-ui-dialog="scan"><i data-ui-icon="image"></i>Scan it</button></div><p style="margin-top:20px"><button type="button" class="ui-btn ui-btn--link" id="lost">I do not have the sticker</button></p></form>${sticker}</div>`,
+    booking: () => `<h1>Find it by your booking</h1><form id="byref" class="form" style="margin-top:20px" novalidate><div class="ui-field"><label class="ui-label" for="ref">Booking reference</label><input class="ui-input" id="ref" placeholder="NW4K7T" maxlength="6" autocomplete="off" autocapitalize="characters"></div><div class="ui-field"><label class="ui-label" for="last">Last name</label><input class="ui-input" id="last" autocomplete="off"></div><div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg">Show my bags</button><button type="button" class="ui-btn ui-btn--lg" id="again">Back</button></div></form>`,
+    pick: () => `<h1>Which bag is missing?</h1><div class="ui-card" style="margin-top:20px"><ul class="ui-list">${[['HB734215', `${BAG.kind}, ${BAG.kg} kg`, 'Last seen in Dublin, 1:31 pm'], ['HB734216', 'Black backpack, 9 kg', 'On belt 4 in Lisbon since 9:26 pm']].map(([t, a, b]) => `<li><button class="ui-list__row" data-tag="${t}" style="width:100%;text-align:left"><span class="ui-two ui-two--wrap"><span>${a}</span><small>${b}</small></span><span class="ui-list__end"><i data-ui-icon="chevron-right sm"></i></span></button></li>`).join('')}</ul></div>`,
+    missing: () => `<h1 tabindex="-1">${pack ? 'Not on the belt? Report it' : 'Your bag is still in Dublin'}</h1><div class="card">${pack ? bag('backpack', 'black') : bag('hard', 'blue', { wheels: 4 })}<div><p class="ui-strong">${pack ? 'Black backpack, 9 kg' : `${BAG.kind}, ${BAG.kg} kg`}</p><p class="ui-muted">${pack ? 'HB 734216' : BAG.tag}, ${BAG.owner}</p><p class="ui-muted">${pack ? 'Last scanned 26 Dec, 9:26 pm, on belt 4 in Lisbon.' : 'Last scanned 26 Dec, 1:31 pm. It missed the plane.'}</p></div></div>
+      <form class="form" id="report" novalidate><h2>Where shall we bring it?</h2><div class="ui-field"><label class="ui-label" for="addr">Address in Lisbon</label><textarea class="ui-textarea" id="addr" rows="2">${TRIP.hotel}</textarea><p class="ui-help">From your booking. Change it if you are somewhere else.</p></div>
+      <div class="ui-field"><label class="ui-label" for="until">You are there until</label><div class="ui-control" data-ui-date style="max-width:260px"><input class="ui-input" id="until" data-value="2027-01-03" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+      <div class="ui-field"><label class="ui-label" for="tel">Mobile for the driver</label><input class="ui-input" id="tel" type="tel" value="+353 20 910 4471" style="max-width:260px"></div>
+      <div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg send">Send report</button><button type="button" class="ui-btn ui-btn--lg" id="again">Not my bag</button></div></form>`,
+    here: () => `<h1 tabindex="-1">Your bag is on belt 4</h1><p style="margin-top:8px">Black backpack, 9 kg. It was scanned there at 9:26 pm. Look also beside the belt, where staff put bags that go round too long.</p><div class="go" style="margin-top:24px"><button class="ui-btn ui-btn--lg" id="gone">It is not there</button><button class="ui-btn ui-btn--lg" id="again">Another tag</button></div>`,
+    none: () => `<h1 tabindex="-1">We cannot find ${esc(tag)}</h1><p style="margin-top:8px">The number is right, but nobody has scanned this bag yet. You can still report it.</p><div class="go" style="margin-top:24px"><a class="ui-btn ui-btn--primary ui-btn--lg" href="#describe">Describe the bag</a><button class="ui-btn ui-btn--lg" id="again">Try another number</button></div>`,
+    sent: () => `<h1 tabindex="-1">${pack ? 'Reported. Staff look for it now.' : 'Reported. It flies to you tonight.'}</h1><p style="margin-top:8px">${pack ? 'You hear from us today by 6 pm, even if we have not found it.' : 'We bring it tomorrow between 9 am and 1 pm. A message comes to your phone when the driver leaves.'}</p><dl class="ui-dl ui-dl--rows" style="margin-top:20px"><div><dt>Report number</dt><dd class="ui-num">LISHB 20418</dd><button class="ui-btn ui-btn--sm" data-ui-copy="LISHB20418">Copy</button></div><div><dt>Bring it to</dt><dd>${esc(sentTo)}</dd></div></dl><p class="ui-muted" style="margin-top:20px">Had to buy something you needed? Keep the receipts and ask for the money within 21 days of getting the bag back.</p><p class="fine">21 days is from the EU page on air passenger rights. The airline and trip are examples.</p>`,
+  }[st]();
+  if (st !== 'start') $('h1', view).tabIndex = -1;
+}
+let sentTo = TRIP.hotel, pack = false; /* pack: the second bag of the booking, a backpack */
+const go = (s, tag) => { if (s === 'here') pack = true; else if (s === 'start' || s === 'pick') pack = false; st = s; draw(tag); ui.settle(view); $('h1', view).focus(); };
+const wrong = (t) => { const b = $('#bad'); b.innerHTML = `${icon('alert', 'sm')}<span>${t}</span>`; b.hidden = false; $('#tag').setAttribute('aria-invalid', 'true'); $('#tag').focus(); };
+function look(text) { const t = clean(text); if (!/^([A-Z]{2}|\d{4})\d{6}$/.test(t)) { const n = t.replace(/^[A-Z]{0,2}/, '').length; return wrong(n > 0 && n < 6 ? `${6 - n} ${n === 5 ? 'number is' : 'numbers are'} missing at the end` : 'It is two letters and six numbers, such as HB 734215'); } const short = t.length === 10 ? `HB${t.slice(4)}` : t; go(TAGS[short] === 'missing' ? 'missing' : TAGS[short] === 'here' ? 'here' : 'none', `${t.slice(0, -6)} ${t.slice(-6)}`); }
+view.addEventListener('submit', (e) => {
+  e.preventDefault(); if (e.target.id === 'form') look($('#tag').value);
+  if (e.target.id === 'byref') { const i = [$('#ref'), $('#last')].find((x) => x.value.trim().length < (x.id === 'ref' ? 6 : 2)); if (i) { i.setAttribute('aria-invalid', 'true'); i.focus(); return; } go('pick'); }
+  if (e.target.id === 'report') { const a = $('#addr'); if (a.value.trim().length < 8) { a.setAttribute('aria-invalid', 'true'); a.focus(); ui.toast('Tell us where to bring the bag', { kind: 'bad' }); return; } sentTo = a.value; go('sent'); }
+});
+view.addEventListener('input', (e) => { e.target.removeAttribute('aria-invalid'); if (e.target.id === 'tag') $('#bad').hidden = true; });
+view.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'lost') { go('booking'); $('#ref').focus(); } if (b.id === 'again') { go('start'); $('#tag').focus(); } if (b.id === 'gone') go('missing'); if (b.dataset.tag) go(TAGS[b.dataset.tag]); });
+$('#scan').addEventListener('ui:open', () => { clearTimeout(timer); timer = setTimeout(() => { ui.close('scan'); go('missing'); }, 1600); }); $('#scan').addEventListener('close', () => clearTimeout(timer));
+document.addEventListener('ui:state', () => { pack = ui.state === 'on-the-belt'; st = { default: 'start', found: 'missing', 'on-the-belt': 'here', 'not-scanned': 'none', 'no-sticker': 'pick', sent: 'sent' }[ui.state] || 'start'; draw('HB 555010'); });
+</script>
+</body>
+</html>

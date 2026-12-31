@@ -1,0 +1,896 @@
+{
+  "id": "incident-response",
+  "name": "Runbooks and incident reviews",
+  "section": "feedback",
+  "job": "Follow the right steps while something is broken, and write down afterwards why it happened and what will change.",
+  "summary": "Runbook checklist, runnable steps, troubleshooting questions, postmortem, timeline with causes, follow-up actions.",
+  "usefulness": 26,
+  "aka": [
+    "runbook",
+    "playbook",
+    "incident playbook",
+    "operations procedure",
+    "response guide",
+    "runbook automation",
+    "terminal notebook",
+    "postmortem",
+    "post-mortem",
+    "post-incident report",
+    "incident review",
+    "retrospective",
+    "root cause analysis",
+    "incident follow-ups"
+  ],
+  "tags": [
+    "incident",
+    "outage",
+    "on-call",
+    "operations",
+    "review"
+  ],
+  "decide": [
+    {
+      "if": "Something breaks from time to time and anybody on duty has to deal with it",
+      "use": "runbook-checklist",
+      "because": "One step at a time with what you should see. It works for every job, also without commands"
+    },
+    {
+      "if": "The steps are commands or can be done by a button",
+      "use": "executable-runbook",
+      "because": "Nobody copies commands under stress, and every answer is kept"
+    },
+    {
+      "if": "The same complaint has several possible causes",
+      "use": "troubleshooting-questions",
+      "because": "Three questions lead to the right repair, also for people who do not know the system"
+    },
+    {
+      "if": "You write up an incident and nothing should be forgotten",
+      "use": "postmortem-template",
+      "because": "The times are filled in already, and empty parts ask the right question"
+    },
+    {
+      "if": "A team meets to understand why it took so long",
+      "use": "incident-timeline-with-causes",
+      "because": "Every stretch of lost time stands beside its cause and the change"
+    },
+    {
+      "if": "Reviews get written, but the promised changes do not happen",
+      "use": "follow-up-actions",
+      "because": "All open changes from all incidents are in one list, late ones first"
+    }
+  ],
+  "compare": {
+    "criteria": [
+      "When it is used",
+      "What the eye gets first",
+      "Who can use it",
+      "Work to prepare",
+      "What is left afterwards"
+    ],
+    "rows": {
+      "runbook-checklist": [
+        "While it is broken",
+        "The step to do now",
+        "Anybody on duty",
+        "Write the steps",
+        "Who did what, and when"
+      ],
+      "executable-runbook": [
+        "While it is broken",
+        "The next Run button",
+        "People who may change systems",
+        "Commands and rights for each step",
+        "Commands with their answers"
+      ],
+      "troubleshooting-questions": [
+        "While the cause is unknown",
+        "One question, large answers",
+        "Anybody, also support",
+        "Think through all branches",
+        "The path of answers"
+      ],
+      "postmortem-template": [
+        "In the days after",
+        "The title and what happened",
+        "Whoever led the repair",
+        "Nothing, times come in alone",
+        "A document to share"
+      ],
+      "incident-timeline-with-causes": [
+        "In the review meeting",
+        "Where the minutes went",
+        "The whole team",
+        "Split the time into stretches",
+        "Causes tied to changes"
+      ],
+      "follow-up-actions": [
+        "Every week after",
+        "How many are late",
+        "Owners and team leads",
+        "Enter each change once",
+        "Changes that really happen"
+      ]
+    }
+  },
+  "smallVariations": [
+    "A clock that counts since the start, or only the time of the start",
+    "Notes and pictures added to a step",
+    "Runbook opened by the alarm itself, with the right one chosen",
+    "Asking “why” five times in a row in place of free text for the cause",
+    "How bad it was as a level, if the company uses levels",
+    "Copy of the steps on paper for the day the network is down",
+    "Text for the review drafted by an AI from the chat, marked as a draft"
+  ],
+  "pitfalls": [
+    "A runbook as a long page of text. Under stress people read one line and act",
+    "No sign of what a step should lead to, so people go on with a repair that failed",
+    "Steps that nobody has tried for a year. Show when they were last used, and try them on a quiet day",
+    "A command that changes the live system without a question before it",
+    "No way out: every step needs “it does not look like that” and somebody to call",
+    "Reviews that name a guilty person. Next time nobody will tell what happened",
+    "“Be more careful” as an action. It has no owner, no date and nothing to check",
+    "Actions that stay inside the document, where nobody sees that they are late"
+  ],
+  "usedIn": [
+    "servers-and-services",
+    "software-catalogues",
+    "admin-panels",
+    "team-wiki-pages"
+  ],
+  "goesWith": [
+    "alert-watch",
+    "on-call-schedules",
+    "status-pages",
+    "error-tracking",
+    "task-lists",
+    "timelines",
+    "log-explorers"
+  ],
+  "sources": [
+    {
+      "title": "Notebooks",
+      "url": "https://docs.warp.dev/knowledge-and-collaboration/warp-drive/notebooks",
+      "publisher": "Warp",
+      "howUsed": "Runnable documents that mix text with shell commands, named for debugging runbooks and onboarding playbooks. Basis of executable-runbook.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Runme",
+      "url": "https://runme.dev/",
+      "publisher": "Runme",
+      "howUsed": "Markdown procedures whose code blocks can be run and tested in place.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Run an automation step by step",
+      "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/automation-working-executing-manually.html",
+      "publisher": "Amazon Web Services",
+      "howUsed": "The runbook pauses before every step until “Execute this step” is chosen. Basis of the one-step-at-a-time rule.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "DevOps runbook template",
+      "url": "https://www.atlassian.com/software/confluence/templates/devops-runbook",
+      "publisher": "Atlassian",
+      "howUsed": "A written procedure that explains each step the operations team follows. Basis of runbook-checklist.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Knowledge management for customer service",
+      "url": "https://stonly.com/",
+      "publisher": "Stonly",
+      "howUsed": "Complex processes as step-by-step guides that are shown where support people work. Basis of troubleshooting-questions.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Postmortem culture: learning from failure",
+      "url": "https://sre.google/sre-book/postmortem-culture/",
+      "publisher": "Google",
+      "howUsed": "A review looks for contributing causes and blames no person or team.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Example postmortem",
+      "url": "https://sre.google/sre-book/example-postmortem/",
+      "publisher": "Google",
+      "howUsed": "Order of the parts: summary, impact, causes, detection, action items with type and owner, lessons, timeline.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Postmortem practices for incident management",
+      "url": "https://sre.google/workbook/postmortem-culture/",
+      "publisher": "Google",
+      "howUsed": "A weak and a good review side by side. Actions without an owner and a way to check them are named as the main fault.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Postmortem template",
+      "url": "https://response.pagerduty.com/after/post_mortem_template/",
+      "publisher": "PagerDuty",
+      "howUsed": "A template in which every part describes what belongs in it. Basis of the questions in empty parts.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Incident postmortem templates",
+      "url": "https://www.atlassian.com/incident-management/postmortem/templates",
+      "publisher": "Atlassian",
+      "howUsed": "A template with timeline, root cause, impact, lessons and corrective actions, the same for every incident so that they can be compared.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Postmortem process",
+      "url": "https://response.pagerduty.com/after/post_mortem_process/",
+      "publisher": "PagerDuty",
+      "howUsed": "One owner is named at the end of the incident and fills in the review.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Post-mortems",
+      "url": "https://incident.io/postmortems",
+      "publisher": "incident.io",
+      "howUsed": "Drafts are filled from the recorded timeline and the messages of the incident.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Follow-up policies",
+      "url": "https://docs.incident.io/post-incident/follow-up-policies",
+      "publisher": "incident.io",
+      "howUsed": "Follow-ups get a number of days depending on how urgent they are. Basis of follow-up-actions.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Action items",
+      "url": "https://docs.rootly.com/incidents/action-items",
+      "publisher": "Rootly",
+      "howUsed": "Work that comes out of an incident, with an owner, tracked beside the timeline and the review.",
+      "accessed": "2026-12-31",
+      "verified": true
+    }
+  ],
+  "variants": [
+    {
+      "id": "runbook-checklist",
+      "name": "Runbook checklist",
+      "usefulness": 29,
+      "idea": "Steps to tick off. The current one is open and says what to do and what you should see.",
+      "bestFor": "Every team that has to repair something it does not repair every day.",
+      "avoidWhen": "A step depends on what the last one showed, in more than one or two places.",
+      "tradeoffs": {
+        "gains": [
+          "Works on any device and for any kind of work",
+          "Everybody sees how far it is",
+          "Times and names come for free"
+        ],
+        "costs": [
+          "Somebody has to keep the steps up to date",
+          "Branches fit badly into a list"
+        ]
+      },
+      "seenIn": [
+        "Confluence"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Name of the problem as people say it (“Card payments fail”), when it was started and how long ago",
+          "A thin bar with “3 of 7”",
+          "The steps in order. Done ones are one quiet line with name and time. The current one is a frame with a large title. Later ones are one plain line",
+          "Current step: one or two sentences, “You should see: …”, then Done, next step (the only filled button), a link to the place where it is done, It does not look like that, Skip",
+          "At the side: whom to call when stuck, with number"
+        ],
+        "flow": [
+          "Before the start: when to use it and how long it usually takes, one button Start now",
+          "Open the place, do it, compare with “You should see”",
+          "Done, next step: the line gets name and time, the next step opens where the last one was",
+          "It does not look like that: a line says what to do now. It comes in addition, the step stays open",
+          "After the last step: how long it took, and Write the review"
+        ],
+        "behaviour": [
+          "Any step can be ticked out of order. The first open one is always the current one",
+          "Taking a tick off makes the step current again",
+          "Skipping keeps the step in the list, crossed out and marked, and can be undone",
+          "For half a second after a step the new buttons take no press, so a double press does not tick two",
+          "Everybody on the incident sees the same list and the same ticks",
+          "Times come from the clock, nobody types them"
+        ],
+        "states": [
+          "Under way: 3 of 7",
+          "Not started: when to use it",
+          "It looks different: advice in the step",
+          "One skipped",
+          "All done: duration and the way to the review"
+        ],
+        "keyboard": [
+          "Tab: boxes, then the buttons of the current step",
+          "Space: tick a box",
+          "Enter: Done, next step. The focus then stands on the same button of the next step"
+        ],
+        "phone": "One column. The buttons fill the width, whom to call follows below the steps.",
+        "a11y": [
+          "The current step has aria-current",
+          "The name of the next step is announced after each tick",
+          "Done steps are told by tick and time, not only by grey"
+        ],
+        "copy": [
+          "Steps begin with a verb: “Check how many payments fail”",
+          "“You should see” in every step",
+          "Say what stays safe: “the shop stays open”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The current step alone on the screen, large button at the bottom"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "The current step and Done, for people with full hands"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "Steps read out one by one; “done” and “what should I see?” answer"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "On a stand beside the machine, with pictures in each step"
+        }
+      ],
+      "alternatives": [
+        "executable-runbook",
+        "troubleshooting-questions",
+        "inspections",
+        "setup-checklists"
+      ],
+      "states": [
+        "default",
+        "not-started",
+        "looks-different",
+        "one-skipped",
+        "all-done"
+      ],
+      "height": 720,
+      "width": "container",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "executable-runbook",
+      "name": "Executable runbook",
+      "usefulness": 24,
+      "idea": "Each step holds its command and a Run button. The answer appears below, with what it means.",
+      "bestFor": "Technical teams whose steps are commands or calls to other systems.",
+      "avoidWhen": "Steps are done by hand, or people on duty may not change the systems.",
+      "tradeoffs": {
+        "gains": [
+          "No copying and no typing mistakes",
+          "Commands and answers are kept for the review",
+          "Risky steps ask first"
+        ],
+        "costs": [
+          "Needs rights, safe commands and upkeep",
+          "People may press without thinking"
+        ]
+      },
+      "seenIn": [
+        "Warp",
+        "Runme",
+        "AWS Systems Manager"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Name of the problem and one line",
+          "Numbered steps, each with a question or an act as title",
+          "In the step a box: the command and Run at its right end. Below it the raw answer",
+          "Under the box the meaning in words: “38 of 100 fail. Normal is under 1. Go on.”",
+          "Only the next step has a filled Run button, later ones are switched off"
+        ],
+        "flow": [
+          "Press Run: the button becomes Stop, the answer comes in line by line",
+          "When it is done the meaning stands below and the focus moves to Run of the next step",
+          "A step that changes something asks first, inside its own box: what will happen, how long it takes, what stays safe. Buttons “Go back to 411” and “Not yet”",
+          "Done steps fold up to title and meaning. Show opens the command again",
+          "After the last one: “Fixed”, and Write the review"
+        ],
+        "behaviour": [
+          "Steps run in order. Run again on an earlier step clears those after it",
+          "The last answer stays open, older ones are folded",
+          "A step that fails stops everything after it and says what customers see now and whom to call",
+          "Stop ends the wait and marks the step as stopped, not as done",
+          "Without the right to change: no Run, but Ask Priya to run it",
+          "Nothing runs because the page was opened"
+        ],
+        "states": [
+          "Two steps done, third is next",
+          "Not started",
+          "Asks first",
+          "A step fails",
+          "Not allowed: ask somebody",
+          "All done"
+        ],
+        "keyboard": [
+          "Enter on Run: start. The focus goes on to Stop, then to the next Run",
+          "In a question the focus stands on “Not yet”"
+        ],
+        "phone": "The command wraps, Run stands below it across the full width. Folded steps keep the current one near the top.",
+        "a11y": [
+          "Buttons are named with the step: “Run: Go back to the version before”",
+          "The meaning is announced, not the raw answer",
+          "The answer box can be scrolled with the keyboard"
+        ],
+        "copy": [
+          "Titles as questions when the step only looks: “Do payments work again?”",
+          "The yes button repeats the act: “Go back to 411”, never “OK”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Only the current step; commands that change something ask for the fingerprint"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "The same file opened in the terminal or the code editor"
+        },
+        {
+          "formFactor": "chat",
+          "ref": "",
+          "how": "The steps as buttons in the incident channel, answers as replies"
+        }
+      ],
+      "alternatives": [
+        "runbook-checklist",
+        "automation-runs",
+        "ai-run-traces/rewind-and-rerun"
+      ],
+      "states": [
+        "default",
+        "not-started",
+        "asks-first",
+        "a-step-fails",
+        "not-allowed",
+        "all-done"
+      ],
+      "height": 760,
+      "width": "container",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "troubleshooting-questions",
+      "name": "Troubleshooting decision tree",
+      "usefulness": 22,
+      "idea": "One question at a time. Your answers lead to the one repair that fits.",
+      "bestFor": "Support and duty staff who hear a complaint but do not know the cause.",
+      "avoidWhen": "There is only one way to repair it. Then the questions are in the way.",
+      "tradeoffs": {
+        "gains": [
+          "Nobody needs to know the system",
+          "One thing on the screen, large answers",
+          "Earlier answers can be changed"
+        ],
+        "costs": [
+          "A wrong answer leads to the wrong place",
+          "The whole is never seen at once"
+        ]
+      },
+      "seenIn": [
+        "Stonly"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "The complaint as title (“Customers cannot pay”) and Start again",
+          "At the left the path: each question with its answer, the last point is now",
+          "The question in very large type",
+          "Two or three answers as large rows, with a second line that says what is meant",
+          "Below, quieter: I do not know",
+          "At the end: what to do in at most four steps, how long it takes, and two buttons: “Payments work again” and “It did not help”"
+        ],
+        "flow": [
+          "Press an answer: it joins the path, the next question takes the place",
+          "I do not know: a box says where to look, the answers stay",
+          "Press an answer in the path: that question comes back, everything after it is dropped",
+          "At the end do the steps and say whether it helped",
+          "It did not help: whom to call. That person gets your answers"
+        ],
+        "behaviour": [
+          "Two or three answers per question, four questions at most to any end",
+          "Every end is an act or a person, never “unknown”",
+          "Several paths may lead to the same end",
+          "After an answer the new rows take no press for half a second",
+          "Start again can be undone",
+          "Answers and times are kept for the review"
+        ],
+        "states": [
+          "Second question, one answer in the path",
+          "First question: no path",
+          "Not known: how to find out",
+          "What to do",
+          "Did not help: call"
+        ],
+        "keyboard": [
+          "Tab: answers, then I do not know, then the path",
+          "Enter: choose",
+          "After each answer the focus goes to the question"
+        ],
+        "phone": "The question comes first, the path moves below the answers.",
+        "a11y": [
+          "The question is a heading and takes the focus, so it is read out",
+          "Answers in the path say what they do: “Change the answer: …”"
+        ],
+        "copy": [
+          "Questions about what one can see: “Does the checkout page open?”",
+          "Answers with a measure: “5 to 50 of 100”",
+          "The end is an act: “Go back to the version before”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same, answers near the thumb"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "The questions on a phone line, answered with a word"
+        },
+        {
+          "formFactor": "chat",
+          "ref": "",
+          "how": "A helper in the channel asks the questions and posts the result"
+        }
+      ],
+      "alternatives": [
+        "runbook-checklist",
+        "checkers-calculators/eligibility-checker",
+        "help-centres"
+      ],
+      "states": [
+        "default",
+        "first-question",
+        "not-known",
+        "what-to-do",
+        "did-not-help"
+      ],
+      "height": 700,
+      "width": "container",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "postmortem-template",
+      "name": "Postmortem template",
+      "usefulness": 27,
+      "idea": "A document with fixed parts. The timeline is filled in, and empty parts ask what belongs there.",
+      "bestFor": "Every incident that customers noticed, written within a few days.",
+      "avoidWhen": "Small faults without a lesson. One line in the list of incidents is enough.",
+      "tradeoffs": {
+        "gains": [
+          "Nothing important is forgotten",
+          "No blank page: times and figures are there",
+          "Reads as a normal document afterwards"
+        ],
+        "costs": [
+          "Can turn into filling in a form",
+          "Causes stand far from the moments they belong to"
+        ]
+      },
+      "seenIn": [
+        "PagerDuty",
+        "incident.io",
+        "Atlassian"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Bar at the top: state (“Draft, only you can see it”) and Share with the team",
+          "At the side the parts with a tick or an open circle",
+          "Title that says what customers felt and how long: “Card payments failed for 44 minutes”",
+          "Facts in one line: when, how many orders were lost, who writes",
+          "Parts: What happened, Timeline, Why it happened, What went well, What we will change",
+          "An empty part is a dashed box with a question in it"
+        ],
+        "flow": [
+          "The document is made when the incident ends. Title, facts and timeline are filled in",
+          "Write straight into the parts. There is no edit mode",
+          "Timeline: change a time or a text, take a line out, or Add a moment",
+          "Share with the team: when parts are empty it names them and offers to go to the first one, or to share as it is",
+          "After sharing the document is for reading, Edit brings the fields back"
+        ],
+        "behaviour": [
+          "Fields grow with their text and have no frame until the pointer is on them",
+          "A time may be typed as 2.31, 231 pm or 14:31 and is tidied. The lines sort themselves when you leave the field",
+          "Enter in a moment adds the next one",
+          "Saved by itself after a pause, the bar says so",
+          "Sharing is never blocked, only asked about",
+          "Taking a moment out and sharing can be undone"
+        ],
+        "states": [
+          "Draft with three empty parts",
+          "Just made: only facts and timeline",
+          "Complete",
+          "Shared: to read"
+        ],
+        "keyboard": [
+          "Tab: through times and texts",
+          "Enter in a moment: next moment",
+          "Enter in the question: write the missing part"
+        ],
+        "phone": "No side list. The bar with Share stays at the top, texts of the timeline wrap.",
+        "a11y": [
+          "Every field has the name of its part",
+          "Empty parts are named as empty in the side list",
+          "The question before sharing puts the focus on the safe choice"
+        ],
+        "copy": [
+          "Questions in the empty parts: “What made this possible? Write about the way we work, not about who pressed the button.”",
+          "“Be more careful” is given as the example of what is no change"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Read and comment; writing is better on a computer"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "Title, what happened and what will change as the message, link to the rest"
+        },
+        {
+          "formFactor": "chat",
+          "ref": "",
+          "how": "A message marked with a pin during the incident becomes a moment in the timeline"
+        }
+      ],
+      "alternatives": [
+        "incident-timeline-with-causes",
+        "meeting-notes",
+        "follow-up-actions",
+        "status-pages/write-an-update"
+      ],
+      "states": [
+        "default",
+        "just-made",
+        "complete",
+        "shared"
+      ],
+      "height": 760,
+      "width": "container",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "incident-timeline-with-causes",
+      "name": "Incident timeline with causes",
+      "usefulness": 23,
+      "idea": "The outage is cut into stretches of time. Beside each stand its causes and what will change.",
+      "bestFor": "Review meetings, and incidents where the repair took longer than it should.",
+      "avoidWhen": "It was over in a few minutes, or nobody knows the times.",
+      "tradeoffs": {
+        "gains": [
+          "Shows where the minutes were lost",
+          "A cause without a change is seen at once",
+          "Blames no person, only a stretch of time"
+        ],
+        "costs": [
+          "Needs exact times",
+          "Causes that last for months fit badly"
+        ]
+      },
+      "seenIn": [
+        "Google SRE",
+        "PagerDuty"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title and one line with day, times and damage",
+          "The curve of what customers felt (failed payments of 100), with its highest value written on it",
+          "Directly below, to the same scale, the stretches as blocks: “12 min Nobody knew”, “18 min Looking for the cause”, “14 min Repairing”",
+          "Then one part per stretch. Left: what happened, with times. Right: why it took so long, each cause in bold, below it with an arrow the change, the person and the date"
+        ],
+        "flow": [
+          "Look at the blocks: which one is widest?",
+          "Press a block: only this stretch is shown below. Press again: all",
+          "Read left what happened, right why, and the change below it",
+          "A stretch without a cause asks: “Why did this take 18 minutes?” Write it and press Add cause",
+          "A cause without a change says “No change planned yet”"
+        ],
+        "behaviour": [
+          "Stretches end at: first fault, somebody knows, cause found, works again",
+          "The width of a block is its share of the time and lines up with the curve",
+          "Several causes per stretch are normal, there is no single root cause",
+          "The curve starts 5 minutes before the first fault and ends 5 minutes after the last",
+          "Changes are the same entries as in the list of follow-up actions"
+        ],
+        "states": [
+          "All stretches",
+          "One stretch",
+          "A cause is missing: the question with a field"
+        ],
+        "keyboard": [
+          "Tab: from block to block",
+          "Enter: show only this one"
+        ],
+        "phone": "The blocks take the full width and the parts are stacked: what happened, then why.",
+        "a11y": [
+          "The curve is described in one sentence",
+          "Blocks are buttons that say if they are pressed",
+          "Events are a list with times"
+        ],
+        "copy": [
+          "Names of stretches in plain words: “Nobody knew”, not “Time to detect”",
+          "Causes describe a thing or a rule: “The alarm waits 10 minutes before it rings”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Blocks as a tall bar at the edge, what happened beside it"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "In the meeting room: one stretch at a time, causes large"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "Three lines: minutes, stretch, strongest cause"
+        }
+      ],
+      "alternatives": [
+        "postmortem-template",
+        "timelines/waiting-times",
+        "trend-charts/with-what-happened"
+      ],
+      "states": [
+        "default",
+        "one-part",
+        "cause-missing"
+      ],
+      "height": 880,
+      "width": "container",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "follow-up-actions",
+      "name": "Follow-up actions list",
+      "usefulness": 26,
+      "idea": "All promised changes from all incidents, late ones first, each with a person and a date.",
+      "bestFor": "Teams with more than one incident a month, and leads who want to see what really changes.",
+      "avoidWhen": "All work is already in one task tool. Then send the actions there and link back.",
+      "tradeoffs": {
+        "gains": [
+          "Late promises cannot hide in old documents",
+          "Shows when an open action made a new outage worse",
+          "Actions without a person stand out"
+        ],
+        "costs": [
+          "One more list beside the task tool",
+          "Easily becomes a list of wishes"
+        ]
+      },
+      "seenIn": [
+        "incident.io",
+        "Rootly"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "The state as title: “2 of 8 actions are late”",
+          "Switch Everyone, Mine, Nobody’s, and Add action",
+          "Groups: Late, Next two weeks, Later. Then Done, folded",
+          "A row: box, what will change, below it the incident it came from, the person, the date. In place of the date “26 days late” in red",
+          "A line with a warning sign if the open action made a later incident worse"
+        ],
+        "flow": [
+          "Read the title, look at Late",
+          "Tick an action: it moves to Done, the title counts again, Undo in the message",
+          "Press the person: choose another one from the menu",
+          "Add action: what will change, after which incident, who, by when",
+          "Mine and Nobody’s filter the same groups"
+        ],
+        "behaviour": [
+          "Sorted by date within a group, oldest first",
+          "Only late ones have colour",
+          "An action without a person may be saved, but shows “Choose a person”",
+          "The date starts at two weeks from now, urgent incidents at three days",
+          "Actions written in a review appear here at once, and a tick here shows there",
+          "The owner gets a message two days before and on the day"
+        ],
+        "states": [
+          "Two late",
+          "Mine",
+          "Without a person",
+          "All done",
+          "None yet",
+          "Add an action"
+        ],
+        "keyboard": [
+          "Tab: box, person, next row",
+          "Space: tick, the focus goes to the next row",
+          "Enter in the window: save"
+        ],
+        "phone": "Person and date move below the text of the row. The menu and the window come up from the bottom.",
+        "a11y": [
+          "The box is named with the action",
+          "“26 days late” is written, not only red",
+          "After a choice the focus returns to the person"
+        ],
+        "copy": [
+          "What will be different: “Ring the alarm after 2 minutes, not 10”",
+          "“Made the outage of 28 December 12 minutes longer”",
+          "“Choose a person”, not “Unassigned”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Mine only, with a swipe to tick"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "On Monday: your actions of this week and what is late"
+        },
+        {
+          "formFactor": "chat",
+          "ref": "",
+          "how": "“Two days left” with Done and Later as buttons"
+        }
+      ],
+      "alternatives": [
+        "task-lists/by-when",
+        "meeting-notes/action-items-and-decisions",
+        "postmortem-template"
+      ],
+      "states": [
+        "default",
+        "mine",
+        "without-a-person",
+        "all-done",
+        "none-yet",
+        "add-an-action"
+      ],
+      "height": 820,
+      "width": "container",
+      "apps": [
+        "any"
+      ]
+    }
+  ],
+  "created": "2026-12-31"
+}

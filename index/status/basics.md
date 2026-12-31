@@ -269,14 +269,14 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Ruler picker `ruler-picker` | component | 32 | built | `height-weight-age-fields` | 2 of 3 | Slide a ruler under a mark to set an amount |
 | Button that acts by itself `timed-button` | component | 32 | built | `buttons` | 1 of 2 | Runs when its time is up unless stopped |
 | Cron field `cron-field` | component | 31 | built | `repeat-rules` | 2 of 4 | Write a machine schedule and read it back in words |
-| Amount with frequency `amount-with-frequency` | component | 30 | mapped |  | 0 of 1 | An amount and how often it is paid |
+| Amount with frequency `amount-with-frequency` | component | 30 | built | `number-fields` | 1 of 2 | An amount and how often it is paid |
 | Avatar pair `avatar-pair` | component | 30 | mapped |  | 0 of 0 | Two things tied, such as app and owner |
 | Sweep over checkboxes `drag-select-checkboxes` | component | 30 | built | `checkboxes-switches` | 1 of 2 | Drag down a column to tick many at once |
 | Cases and units field `pack-quantity-field` | component | 30 | built | `number-fields` | 1 of 2 | Order in packs and single pieces and see the total |
 | Hold to repeat `repeat-press-button` | element | 30 | built | `buttons` | 1 of 1 | Keeps acting while it is held |
 | Reasons as separate points `structured-reasons` | component | 30 | built | `claims-and-incidents` | 1 of 1 | Split a long reason into points with evidence |
 | Split button that stays on `toggle-split-button` | component | 30 | built | `buttons` | 1 of 2 | Turn a feature on or off with its last setting; the arrow changes that setting |
-| Mixed direction text `bidi-text` | element | 28 | mapped |  | 0 of 2 | Keeps right-to-left and left-to-right names in order |
+| Mixed direction text `bidi-text` | element | 28 | built | `page-layouts` | 1 of 3 | Keeps right-to-left and left-to-right names in order |
 | Emergency button `emergency-button` | element | 28 | built | `buttons` | 1 of 5 | Reaches help or stops everything, hard to press by accident |
 | Slider with fine control `fine-slider` | component | 28 | built | `number-fields` | 1 of 2 | Drag further from the track to move more slowly |
 | Flip card `flip-card` | component | 28 | built | `loyalty-cards` | 1 of 5 | A card turns over to show its other side |
@@ -298,16 +298,16 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Corner ribbon `corner-ribbon` | element | 24 | built | `price-displays` | 1 of 3 | A band across the corner of a card |
 | Large digit display `digit-display` | element | 24 | built | `numbers-as-text` | 1 of 3 | Figures in fixed cells that do not jump |
 | Divide points question `points-question` | component | 24 | built | `number-fields` | 1 of 2 | Spread a number of points over choices |
-| Share or fund picker `security-picker` | component | 24 | mapped |  | 0 of 1 | Find a security by name or ticker |
+| Share or fund picker `security-picker` | component | 24 | built | `stock-tickers` | 1 of 1 | Find a security by name or ticker |
 | Tally counter `tally-counter` | component | 24 | built | `number-fields` | 1 of 1 | Tap to count, with undo |
 | XY pad `xy-pad` | component | 23 | mapped |  | 0 of 4 | Drag one point to set two values |
-| Age rating label `age-rating` | element | 22 | mapped |  | 0 of 2 | Says for what age content is meant |
+| Age rating label `age-rating` | element | 22 | built | `video-pages` | 1 of 3 | Says for what age content is meant |
 | Slider that draws its effect `curve-slider` | component | 22 | mapped |  | 0 of 2 | The track itself shows what the value does |
 | Candidate list while typing `ime-candidates` | component | 22 | reviewed | `flick-kana-keyboard` | 0 of 2 | Pick the right characters while typing by sound |
 | Keyboard and input language switcher `keyboard-input-source` | component | 22 | mapped |  | 0 of 4 | Shows which language you type in and changes it, with the keyboard drawn |
 | Laundry care symbols `laundry-care-symbols` | component | 22 | mapped |  | 0 of 6 | Wash, bleach, dry, iron and clean signs with plain meaning |
 | Press ripple `press-ripple` (for show) | element | 22 | mapped |  | 0 of 0 | A ring spreads from where you touched |
-| Stamp or seal `stamp` | element | 22 | mapped |  | 0 of 2 | A large mark on a document: paid, void, approved |
+| Stamp or seal `stamp` | element | 22 | built | `page-setup` | 1 of 3 | A large mark on a document: paid, void, approved |
 | Text that slides to show the rest `moving-long-text` | element | 20 | mapped |  | 0 of 2 | Text too long for its space moves past, with a pause |
 | Value with tolerance `tolerance-field` | component | 20 | mapped |  | 0 of 2 | A target with how far off is still fine |
 | Pattern lock `pattern-lock` | component | 18 | reviewed | `pattern-unlock-grid` | 0 of 2 | Draw a line through dots to unlock |

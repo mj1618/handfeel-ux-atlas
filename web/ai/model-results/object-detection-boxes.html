@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Object detection boxes</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-page { max-width: 1200px; margin-inline: auto; gap: var(--sp-4); } .ui-page :is(h1, h2, p) { margin: 0; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: var(--sp-6); align-items: start; }
+  .pic { position: relative; border-radius: var(--r-lg); overflow: hidden; } .pic svg.scene { display: block; width: 100%; height: auto; }
+  .sh { fill: var(--p-dark); opacity: .38; } .hd { fill: none; stroke-width: 10; stroke-linecap: round; } .rim { fill: var(--p-dark); opacity: .42; }
+  .box { position: absolute; padding: 0; background: none; border: 0; border-radius: 4px; box-shadow: 0 0 0 2px var(--p-light), 0 0 0 3px var(--p-dark), inset 0 0 0 1px var(--p-dark); cursor: pointer; }
+  .box span { position: absolute; left: -3px; top: -3px; translate: 0 -100%; padding: 0 6px; border-radius: 4px 4px 4px 0; background: var(--p-dark); color: var(--p-light); font-size: var(--fs-13); line-height: 20px; white-space: nowrap; font-weight: var(--fw-medium); } .box small { font-size: inherit; margin-inline-start: 6px; display: none; }
+  .box.is-weak { box-shadow: none; outline: 2px dashed var(--p-light); } .box.is-on small { display: inline; } .box.is-on { z-index: 2; box-shadow: 0 0 0 4px var(--p-light), 0 0 0 6px var(--p-dark); } .box.is-off { box-shadow: 0 0 0 1px var(--p-light); outline: 0; } .box.is-off span { display: none; }
+  .box:focus-visible { z-index: 3; outline: 3px solid var(--accent); outline-offset: 5px; } .box:hover small { display: inline; } .box:hover { z-index: 3; }
+  .veil { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; text-align: center; padding: 16px; background: color-mix(in srgb, var(--p-dark) 62%, transparent); color: var(--p-light); }
+  .side { display: grid; gap: var(--sp-5); } .sum b { display: block; font-size: var(--fs-32); line-height: var(--lh-32); }
+  .kinds { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .kinds li { border-bottom: 1px solid var(--line); } .kinds button { display: flex; width: 100%; min-height: 44px; align-items: center; justify-content: space-between; gap: 12px; padding: 0 10px; border: 0; background: none; font: inherit; color: inherit; text-align: start; cursor: pointer; } .kinds button:hover { background: var(--wash-1); } .kinds [aria-pressed="true"] { background: var(--wash-accent); font-weight: var(--fw-strong); }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); } } @media (max-width: 640px) { .box span { font-size: var(--fs-12); line-height: 16px; padding: 0 4px; } .pic { margin-inline: calc(var(--sp-4) * -1); border-radius: 0; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <div class="ui-spread"><h1 class="ui-title">Count what is on the shelf</h1><button class="ui-btn" data-ui-menu="pics" data-ui-align="end"><i data-ui-icon="image"></i>Another picture</button></div>
+  <div class="two">
+    <div class="pic" id="pic"><svg class="scene" viewBox="0 0 1200 760" role="img" aria-label="Photo of the shelf" id="scene"></svg><div id="boxes"></div><div class="veil" id="veil" hidden></div></div>
+    <aside class="side" aria-label="What was found">
+      <div class="sum" aria-live="polite"><b class="ui-num" id="n"></b><span class="ui-muted" id="n2"></span></div>
+      <ul class="kinds" id="kinds"></ul>
+      <div class="ui-field"><label class="ui-label" for="min"><span>Show from <span id="min-o" class="ui-num"></span> sure</span></label><input class="ui-range" type="range" id="min" min="20" max="95" step="5" value="50" aria-describedby="min-h"><p class="ui-help" id="min-h"></p></div>
+    </aside>
+  </div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="pics" popover><button class="ui-menu__item" data-pic="full"><span>Shelf 4, back wall</span></button><button class="ui-menu__item" data-pic="top"><span>Shelf 7, by the door</span></button><button class="ui-menu__item" data-pic="none"><span>Shelf 9, empty</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item" data-pic="own"><i data-ui-icon="upload"></i><span>Choose from this computer</span></button></div><input type="file" accept="image/*" id="own" hidden aria-label="Choose a picture">
+<script>
+/* The picture is drawn here so that the demo needs no file. Paints stay the same in every theme, as in a photo. */
+  const PAINT = { wall: 'dcd6cb', wall2: 'c9c1b3', wood: 'b98a5b', wood2: '8f653d', sand: 'd8c2a0', clay: 'b5603f', ink: '34495a', moss: '6f8263', cream: 'efe8da', rose: 'c98f86', leaf: '4c6e4d', leaf2: '2f4f3a', dark: '14181b', light: 'ffffff' };
+  for (const k in PAINT) document.documentElement.style.setProperty('--p-' + k, '#' + PAINT[k]);
+  const SHAPE = {
+    mug: { w: [-46, 76], h: 92, body: 'M-45,-84L45,-84L41,-10Q40,0 30,0L-30,0Q-40,0 -41,-10Z', rim: [45, 7, -84], handle: 'M43,-68q32,-2 29,26q-4,24 -32,22' },
+    bowl: { w: [-76, 76], h: 80, body: 'M-75,-70C-72,-20 -42,-6 -28,-5L-26,0L26,0L28,-5C42,-6 72,-20 75,-70Z', rim: [75, 9, -70] },
+    vase: { w: [-45, 45], h: 155, body: 'M-18,-150L18,-150C16,-118 44,-100 43,-60C42,-24 28,0 22,0L-22,0C-28,0 -42,-24 -43,-60C-44,-100 -16,-118 -18,-150Z', rim: [18, 4, -150] },
+    jug: { w: [-56, 78], h: 138, body: 'M-55,-134Q-36,-126 -35,-108C-46,-80 -50,-60 -48,-34Q-46,0 -34,0L34,0Q46,0 48,-34C50,-60 40,-90 35,-134Z', rim: [44, 6, -132], handle: 'M38,-112q40,2 36,44q-4,28 -28,30' },
+  };
+  const DEFS = `<defs><linearGradient id="shade"><stop offset="0" style="stop-color:var(--p-light);stop-opacity:.28"/><stop offset=".45" style="stop-color:var(--p-light);stop-opacity:.05"/><stop offset="1" style="stop-color:var(--p-dark);stop-opacity:.34"/></linearGradient>
+    <linearGradient id="wallg" x2=".7" y2="1"><stop offset="0" style="stop-color:var(--p-light);stop-opacity:.42"/><stop offset="1" style="stop-color:var(--p-dark);stop-opacity:.14"/></linearGradient><filter id="blur" x="-30%" y="-150%" width="160%" height="400%"><feGaussianBlur stdDeviation="6"/></filter></defs>`;
+  function draw([kind, x, y, s, c]) {
+    const o = SHAPE[kind], t = `translate(${x} ${y}) scale(${s})`;
+    if (kind === 'plant') return '';
+    return `<g transform="${t}"><ellipse class="sh" cx="8" cy="0" rx="${(o.w[1] - o.w[0]) / 2}" ry="7" filter="url(#blur)"/>${o.handle ? `<path class="hd" d="${o.handle}" style="stroke:var(--p-${c})"/>` : ''}<path d="${o.body}" style="fill:var(--p-${c})"/><path d="${o.body}" fill="url(#shade)"/><ellipse class="rim" cy="${o.rim[2]}" rx="${o.rim[0]}" ry="${o.rim[1]}"/></g>`;
+  }
+  const plant = (x, y) => `<g transform="translate(${x} ${y})"><ellipse class="sh" cx="8" rx="54" ry="7" filter="url(#blur)"/>${[[-58, -150, 0], [54, -160, 1], [-24, -200, 1], [22, -196, 0]].map(([a, b, k]) => `<path d="M0,-70Q${a * 1.4},${b * .55} ${a},${b}Q${a * .2},${b * .7} 0,-70Z" style="fill:var(--p-leaf${k ? '2' : ''})"/>`).join('')}<path d="M-42,-78L42,-78L32,0L-32,0Z" style="fill:var(--p-cream)"/><path d="M-42,-78L42,-78L32,0L-32,0Z" fill="url(#shade)"/></g>`;
+  // kind, x, foot, size, paint, how sure
+  const FULL = [['mug', 130, 236, 1, 'sand', 97], ['mug', 262, 236, 1, 'sand', 96], ['mug', 394, 236, 1, 'moss', 94], ['jug', 590, 236, 1.1, 'ink', 91], ['vase', 790, 236, 1.05, 'clay', 95], ['bowl', 180, 476, 1.15, 'cream', 98], ['bowl', 400, 476, 1.05, 'clay', 97], ['vase', 610, 476, 1.1, 'ink', 93], ['mug', 780, 476, 1, 'rose', 92], ['mug', 920, 476, 1, 'cream', 90], ['jug', 170, 716, 1.15, 'cream', 88], ['mug', 476, 716, .92, 'moss', 38], ['bowl', 400, 716, 1.25, 'ink', 96], ['vase', 690, 716, .95, 'rose', 86], ['bowl', 950, 716, 1.2, 'sand', 64]];
+  const NAME = { mug: ['Mug', 'mugs'], bowl: ['Bowl', 'bowls'], vase: ['Vase', 'vases'], jug: ['Jug', 'jugs'] }, $ = (id) => document.getElementById(id);
+  let pic = 'full', min = 50, kind = '', one = -1, timer = 0;
+  const things = () => (pic === 'full' ? FULL : pic === 'top' ? FULL.slice(0, 5).concat(FULL.slice(12, 13)) : []);
+  const boxesOf = () => things().map(([k, x, y, s, , p], i) => { const o = SHAPE[k]; return { i, k, p, x: x + o.w[0] * s, y: y - o.h * s, w: (o.w[1] - o.w[0]) * s, h: (o.h + 4) * s }; }).concat(pic === 'full' ? [{ i: 99, k: 'vase', p: 31, x: 966, y: 156, w: 88, h: 84 }] : []);
+  const words = (n, k) => (n === 1 ? NAME[k][0].toLowerCase() : NAME[k][1]);
+  function scene() {
+    const wood = (y) => `<rect x="30" y="${y + 24}" width="1140" height="16" class="sh" filter="url(#blur)"/><rect x="20" y="${y}" width="1160" height="26" style="fill:var(--p-wood)"/><rect x="20" y="${y + 19}" width="1160" height="7" style="fill:var(--p-wood2)"/>`;
+    $('scene').innerHTML = `${DEFS}<rect width="1200" height="760" style="fill:var(--p-wall)"/><rect width="1200" height="760" fill="url(#wallg)"/>${[236, 476, 716].map(wood).join('')}${things().map(draw).join('')}${pic === 'none' ? '' : plant(1010, 236)}`;
+  }
+  const seen = () => boxesOf().filter((b) => b.p >= min);
+  function paint() { // boxes keep their button, so focus stays while the slider moves
+    const all = boxesOf(), now = seen(), host = $('boxes');
+    if (host.dataset.pic !== pic) { host.dataset.pic = pic; host.innerHTML = all.map((b) => `<button class="box" data-i="${b.i}" style="left:${b.x / 12}%;top:${b.y / 7.6}%;width:${b.w / 12}%;height:${b.h / 7.6}%" aria-label="${NAME[b.k][0]}, ${b.p}% sure"><span>${NAME[b.k][0]}<small>${b.p}%</small></span></button>`).join(''); }
+    all.forEach((b) => { const el = host.querySelector(`[data-i="${b.i}"]`); el.hidden = b.p < min; el.setAttribute('aria-pressed', String(one === b.i)); el.className = `box${b.p < 50 ? ' is-weak' : ''}${one === b.i ? ' is-on' : (one >= 0 && one !== b.i) || (kind && kind !== b.k) ? ' is-off' : ''}`; });
+    const sel = now.find((b) => b.i === one), count = {}; now.forEach((b) => { count[b.k] = (count[b.k] || 0) + 1; });
+    $('n').textContent = sel ? NAME[sel.k][0] : kind ? `${count[kind] || 0} ${words(count[kind] || 0, kind)}` : now.length ? `${now.length} things` : 'Nothing found';
+    $('n2').textContent = sel ? `${sel.p}% sure` : now.length ? 'found in this picture' : 'No mug, bowl, vase or jug in this picture';
+    const list = $('kinds'), keys = Object.keys(NAME).filter((k) => all.some((b) => b.k === k)).sort((a, b) => all.filter((x) => x.k === b).length - all.filter((x) => x.k === a).length);
+    if (list.dataset.pic !== pic) { list.dataset.pic = pic; list.innerHTML = keys.map((k) => `<li><button data-k="${k}"><span>${NAME[k][1][0].toUpperCase() + NAME[k][1].slice(1)}</span><span class="ui-num"></span></button></li>`).join(''); }
+    list.querySelectorAll('button').forEach((b) => { b.setAttribute('aria-pressed', String(kind === b.dataset.k)); b.lastElementChild.textContent = count[b.dataset.k] || 0; });
+    list.hidden = !keys.length; $('min').closest('.ui-field').hidden = !all.length; $('min-o').textContent = `${min}%`;
+    const hid = all.length - now.length; $('min-h').textContent = hid ? `${hid} less certain ${hid === 1 ? 'one is' : 'ones are'} hidden` : 'Everything is shown, right or wrong';
+  }
+  function veil(html) { $('veil').hidden = !html; $('veil').innerHTML = html || ''; $('boxes').hidden = !!html; if (html) { $('n').textContent = ' '; $('n2').textContent = ''; $('kinds').hidden = true; $('min').closest('.ui-field').hidden = true; } }
+  function look(fail) { clearTimeout(timer); one = -1; kind = ''; scene(); veil('<span class="ui-spinner" role="img" aria-label="Loading"></span><span>Looking at the picture</span>'); timer = setTimeout(() => { if (fail) return bad(); veil(); paint(); }, 900); }
+  const bad = () => veil('<b>This picture could not be read</b><span>Choose a JPG or PNG of up to 20 MB.</span><button class="ui-btn" id="again">Choose another</button>');
+  $('boxes').addEventListener('click', (e) => { const b = e.target.closest('.box'); if (b) { one = one === +b.dataset.i ? -1 : +b.dataset.i; kind = ''; paint(); } });
+  $('scene').addEventListener('click', () => { one = -1; kind = ''; paint(); });
+  $('kinds').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { kind = kind === b.dataset.k ? '' : b.dataset.k; one = -1; paint(); } });
+  $('min').addEventListener('input', (e) => { min = +e.target.value; if (!seen().some((b) => b.i === one)) one = -1; paint(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && (one >= 0 || kind)) { one = -1; kind = ''; paint(); } });
+  $('pics').addEventListener('click', (e) => { const b = e.target.closest('[data-pic]'); if (!b) return; if (b.dataset.pic === 'own') { $('own').click(); return; } pic = b.dataset.pic; look(); });
+  $('own').addEventListener('change', (e) => { if (e.target.files.length) look(!/^image\//.test(e.target.files[0].type)); e.target.value = ''; });
+  $('veil').addEventListener('click', (e) => { if (e.target.closest('#again')) { pic = 'top'; look(); } });
+  document.addEventListener('ui:state', () => {
+    const s = ui.state; clearTimeout(timer); pic = s === 'nothing-found' ? 'none' : 'full'; min = s === 'less-certain-too' ? 20 : 50; kind = s === 'one-kind' ? 'bowl' : ''; one = s === 'one-box' ? 4 : -1; $('min').value = min; scene(); veil(); paint();
+    if (s === 'looking') veil('<span class="ui-spinner" role="img" aria-label="Loading"></span><span>Looking at the picture</span>'); if (s === 'cannot-be-read') bad();
+  });
+</script>
+</body>
+</html>

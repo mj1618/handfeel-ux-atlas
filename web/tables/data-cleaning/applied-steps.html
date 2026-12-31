@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table with a list of cleaning steps</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+html, body { height: 100%; } body { margin: 0; }
+  .tool { background: var(--surface); height: 100%; min-height: 560px; display: grid; grid-template-rows: auto minmax(0, 1fr); }
+  .top { display: flex; align-items: center; gap: var(--sp-2) var(--sp-3); padding: var(--sp-3) var(--sp-6); border-bottom: 1px solid var(--line); flex-wrap: wrap; } .top h1 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); } .top .ui-two { flex: 1 1 200px; min-width: 0; }
+  .body { display: grid; grid-template-columns: minmax(0, 1fr) 348px; min-height: 0; } .body > * { min-width: 0; min-height: 0; } .side { border-left: 1px solid var(--line); overflow: auto; padding: var(--sp-5); position: relative; }
+  .work { display: grid; grid-template-rows: auto minmax(0, 1fr); } .say { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; padding: var(--sp-2) var(--sp-6); min-height: 48px; box-sizing: border-box; } .say p { margin: 0; flex: 1 1 200px; min-width: 0; }
+  .grid { overflow: auto; outline-offset: -2px; border-top: 1px solid var(--line); } .grid table { width: max-content; min-width: 100%; border-radius: 0; } .grid td { white-space: pre; } .grid :is(th, td):first-child { padding-left: var(--sp-6); }
+  .grid s { color: var(--text-muted); margin-right: 6px; text-decoration-color: var(--text-muted); } .grid td.is-new { background: var(--wash-accent); } .grid tr.is-gone td { color: var(--text-muted); text-decoration: line-through; background: var(--wash-1); } .grid td.is-bad { background: color-mix(in oklab, var(--warn) 12%, var(--surface)); }
+  .more { padding: var(--sp-3) var(--sp-6); }
+  @media (max-width: 859px) { .top, .say { padding-inline: var(--sp-4); } .body { grid-template-columns: minmax(0, 1fr); } .side { border: 0; padding: var(--sp-4); } .grid :is(th, td):first-child { padding-left: var(--sp-4); } }
+  .side h2 { margin: 0 0 var(--sp-1); font-size: var(--fs-16); line-height: var(--lh-16); } .steps { list-style: none; margin: var(--sp-4) 0 0; padding: 0; }
+  .step { position: relative; display: flex; align-items: center; gap: 2px; border-radius: var(--r-md); padding-right: 2px; background: var(--surface); } .step + .step { margin-top: 2px; } .step:hover { background: var(--wash-1); } .step.is-on { background: var(--wash-accent); }
+  .step__go { flex: 1; min-width: 0; display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 0 var(--sp-2); align-items: baseline; padding: var(--sp-2); border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+  .step__go b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .step__go i { font-style: normal; color: var(--text-muted); text-align: right; } .step__go small { grid-column: 2; font-size: var(--fs-13); color: var(--text-muted); } .step.is-on b { font-weight: var(--fw-strong); }
+  .step.is-after .step__go b, .step.is-off .step__go b { color: var(--text-muted); } .step.is-off b { text-decoration: line-through; } .step small.is-bad { color: var(--bad); } .step.is-held { z-index: 3; box-shadow: var(--shadow); background: var(--surface-float); }
+  .grip { touch-action: none; cursor: grab; } .add { margin-top: var(--sp-3); } .grid th { padding-block: 4px; } .grid th .ui-btn { margin-left: -11px; font-weight: var(--fw-strong); } .grid th.is-num .ui-btn { margin: 0 -11px 0 0; }
+  .views { display: none; }
+  @media (max-width: 859px) { .views { display: flex; margin: var(--sp-3) var(--sp-4) 0; } .views .ui-segment { flex: 1; } .views button { flex: 1; } .tool { grid-template-rows: auto auto minmax(0, 1fr); } .tool[data-view="table"] .side, .tool[data-view="steps"] .work { display: none; } .step__go { padding-block: var(--sp-3); } }
+</style>
+</head>
+<body>
+<main class="tool" id="tool" data-view="table">
+  <header class="top"><span class="ui-two"><h1>Supplier bills</h1><small id="sum"></small></span>
+    <span class="ui-row"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" data-ui-tip="Undo" data-ui-tip-key="mod+z" data-ui-tip-side="bottom"><i data-ui-icon="undo"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="redo" data-ui-tip="Redo" data-ui-tip-key="mod+shift+z" data-ui-tip-side="bottom"><i data-ui-icon="redo"></i></button><button class="ui-btn ui-btn--primary" id="save">Save clean table</button></span></header>
+  <div class="views"><span class="ui-segment" role="group" aria-label="Show"><button id="v-table" aria-pressed="true">Table</button><button id="v-steps" aria-pressed="false"><span>Steps (<span id="count"></span>)</span></button></span></div>
+  <div class="body">
+    <section class="work" aria-label="Table"><div class="say"><p id="say" aria-live="polite"></p><label class="ui-choice"><input class="ui-check" type="checkbox" id="only"><span>Only what changed</span></label><button class="ui-btn ui-btn--sm" id="latest" hidden>Go to the last step</button></div>
+      <div class="grid" id="grid" tabindex="0" role="region" aria-label="Rows after this step"></div></section>
+    <aside class="side" aria-label="Steps"><h2>Steps</h2><p class="ui-small ui-muted" style="margin:0">Press one to see the table at that point.</p><ol class="steps" id="steps"></ol><div class="add"><button class="ui-btn ui-btn--block" data-ui-menu="m-add"><i data-ui-icon="plus"></i>Add a step</button></div></aside>
+  </div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="m-col" popover></div>
+<div class="ui-menu ui-menu--sheet" id="m-add" popover></div>
+<div class="ui-menu ui-menu--sheet" id="m-step" popover></div>
+<dialog class="ui-dialog ui-dialog--sm" id="set"><form method="dialog" id="set-form"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="set-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack" id="set-b"></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="submit" id="set-ok"></button></div></form></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, ic = ui.icon;
+const n1 = (n, one, many = one + 's') => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+/* ---------- The same 412 supplier bills in every option, as an old system exported them ---------- */
+const COLS = [['no', 'Bill'], ['supplier', 'Supplier'], ['date', 'Date'], ['amount', 'Amount'], ['status', 'Status'], ['contact', 'Contact']];
+const ROWS = (() => {
+  let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647, pick = (a) => a[Math.floor(rnd() * a.length)];
+  const people = [
+    [['Harbour Bakery', 'harbour bakery', 'Harbour  Bakery ', 'HARBOUR BAKERY', 'Harbor Bakery'], 'Priya Raghunathan', 'harbourbakery'],
+    [['Harbour Brewery'], 'Tom Aldous', 'harbourbrewery'],
+    [['Northside Paper Co', 'Northside Paper Co.', 'Northside Paper Company', 'northside paper co'], 'Imogen Kerr', 'northsidepaper'],
+    [['Okafor and Daughters', 'Okafor & Daughters', 'Okafor and Daugthers'], 'Chidi Okafor', 'okafor'],
+    [['Bellbird Coffee Roasters', ' Bellbird Coffee Roasters', 'Bellbird Coffe Roasters'], 'Ailsa McKinnon', 'bellbird'],
+    [['Lindqvist Refrigeration and Electrical Services', 'Lindqvist Refrigeration & Electrical Services'], 'Maja Lindqvist', 'lindqvist'],
+    [['Marchetti Produce', 'MARCHETTI PRODUCE', 'Marchetti produce'], 'Ondine Marchetti', 'marchetti'],
+    [['Fitzroy Linen'], 'Malik Osei', 'fitzroylinen'], [['Pellrowe Print', 'Pelrowe Print'], 'Margaux Oyelaran', 'pellrowe'], [['Tidewater Cleaning'], 'Rosa Vance', 'tidewater']];
+  const M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], two = (n) => String(n).padStart(2, '0'), rows = [];
+  for (let i = 0; rows.length < 412; i++) {
+    if (i > 8 && i % 67 === 9) { rows.push({ no: '', supplier: '', contact: '', date: '', amount: '', status: '' }); continue; }
+    if (i > 5 && i % 37 === 6) { rows.push({ ...rows.at(-2) }); continue; }
+    const p = pick(people), name = i < 2 || rnd() < .62 ? p[0][0] : pick(p[0]), d = 1 + Math.floor(rnd() * 28), m = Math.floor(rnd() * 12), v = 40 + Math.floor(rnd() * 480000) / 100, how = i === 0 ? 0 : i === 1 ? 1 : i === 2 ? 2 : Math.floor(rnd() * 3), as = Math.floor(rnd() * 3);
+    const money = v.toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    rows.push({ no: 'B-' + (2041 + i), supplier: name, contact: `${p[1]} <${p[1].split(' ')[0].toLowerCase()}@${p[2]}.example>`,
+      date: i % 140 === 30 ? '31/11/2026' : [`${d}/${m + 1}/2026`, `2026-${two(m + 1)}-${two(d)}`, `${d} ${M[m]} 2026`][how],
+      amount: i % 190 === 24 ? 'to follow' : [v.toFixed(2), '$' + money, money + ' AUD'][as], status: pick(['Paid', 'Paid', 'Paid', 'paid', 'PAID', 'Unpaid', 'Unpaid', 'unpaid ']) });
+  }
+  return rows.map((r, i) => ({ id: i, ...r }));
+})();
+/* ---------- What can be done to it. Every step is a small record, and the table is worked out again from the first row. ---------- */
+const tidy = (s) => s.trim().replace(/\s+/g, ' '), MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+function asDate(s, monthFirst) {
+  let m, y, mo, d; s = s.trim();
+  if ((m = s.match(/^(\d{4})-(\d\d)-(\d\d)$/))) [y, mo, d] = [+m[1], +m[2], +m[3]];
+  else if ((m = s.match(/^(\d+)\/(\d+)\/(\d{4})$/))) [d, mo, y] = monthFirst && +m[2] < 32 && +m[1] < 13 ? [+m[2], +m[1], +m[3]] : [+m[1], +m[2], +m[3]];
+  else if ((m = s.match(/^(\d+) (\w{3}) (\d{4})$/))) [d, mo, y] = [+m[1], MONTHS.indexOf(m[2]) + 1, +m[3]];
+  const t = new Date(y, mo - 1, d); return y && mo > 0 && t.getMonth() === mo - 1 ? `${d} ${MONTHS[mo - 1]} ${y}` : null;
+}
+const asMoney = (s) => { const t = s.replace(/[$,\s]|AUD/g, ''); return t && !isNaN(t) ? (+t).toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : null; };
+const small = new Set(['and', 'of', 'the']), asName = (s) => tidy(s).toLowerCase().replace(/[^\s]+/g, (w, i) => (i && small.has(w) ? w : w[0].toUpperCase() + w.slice(1)));
+const EACH = { tidy, name: asName, sentence: (s) => { const t = tidy(s).toLowerCase(); return t && t[0].toUpperCase() + t.slice(1); }, money: asMoney, date: (s, st) => asDate(s, st.monthFirst), replace: (s, st) => (st.whole ? (s === st.find ? st.to : s) : st.find ? s.split(st.find).join(st.to) : s) };
+function run(t, st) {   /* t: { cols, rows }. Gives the next table, and what this step did */
+  const out = { cols: t.cols, rows: t.rows, was: new Map(), gone: [], bad: [] }, col = t.cols.find((c) => c[0] === st.col);
+  if (st.col && !col) return { ...out, error: `There is no ${COLS.find((c) => c[0] === st.col)[1]} column here any more` };
+  if (EACH[st.op]) out.rows = t.rows.map((r) => {
+    const old = r[st.col]; if (!old) return r; const now = EACH[st.op](old, st);
+    if (now === null) { out.bad.push(r.id); return r; } if (now === old) return r; out.was.set(r.id + st.col, old); return { ...r, [st.col]: now }; });
+  const keep = (fn) => { out.rows = t.rows.filter((r, i) => fn(r, i) || (out.gone.push(r.id), false)); }, seen = new Set();
+  if (st.op === 'blank') keep((r) => t.cols.some((c) => r[c[0]].trim())); if (st.op === 'filled') keep((r) => r[st.col].trim());
+  if (st.op === 'twice') keep((r) => !r[st.col] || (!seen.has(r[st.col]) && seen.add(r[st.col])));
+  if (st.op === 'drop') keep((r) => r[st.col] !== st.find); if (st.op === 'keep') keep((r) => r[st.col] === st.find);
+  if (st.op === 'rename') out.cols = t.cols.map((c) => (c === col ? [c[0], st.to] : c)); if (st.op === 'remove') out.cols = t.cols.filter((c) => c !== col);
+  return out;
+}
+const START = { cols: COLS, rows: ROWS };
+/* ---------- Steps ---------- */
+const ORIG = Object.fromEntries(COLS), nm = (id) => ORIG[id], KIND = {
+  blank: ['Remove empty rows', () => 'Remove empty rows'], tidy: ['Tidy spaces', (s) => `Tidy spaces in ${nm(s.col)}`], name: ['Write as names, Like This', (s) => `Write ${nm(s.col)} as names`], sentence: ['Write with one capital', (s) => `One capital in ${nm(s.col)}`],
+  date: ['Turn into dates', (s) => `Turn ${nm(s.col)} into dates`], money: ['Turn into amounts', (s) => `Turn ${nm(s.col)} into amounts`], replace: ['Replace', (s) => `Replace “${s.find}” with “${s.to}” in ${nm(s.col)}`],
+  twice: ['Remove repeats', (s) => `Remove repeats of ${nm(s.col)}`], filled: ['Remove rows where this is empty', (s) => `Remove rows with no ${nm(s.col)}`], rename: ['Rename', (s) => `Rename ${nm(s.col)} to ${s.to}`], remove: ['Remove column', (s) => `Remove column ${nm(s.col)}`] };
+const IC = { tidy: 'minus', name: 'edit', sentence: 'edit', date: 'calendar', money: 'cash', replace: 'refresh', twice: 'copy', filled: 'filter', rename: 'tag', remove: 'trash' };
+const FIRST = [{ op: 'blank' }, { op: 'tidy', col: 'supplier' }, { op: 'date', col: 'date' }, { op: 'money', col: 'amount' }, { op: 'sentence', col: 'status' }, { op: 'twice', col: 'no' }];
+let uid = 1, steps = [], at = 0, only = false, shown = 60, past = [], future = [], tables = [];
+const give = (l) => l.map((s) => ({ k: uid++, ...s })), look = $('#grid');
+function work() { tables = [{ ...START, was: new Map(), gone: [], bad: [] }]; for (const s of steps) { const t = tables.at(-1); tables.push(s.off ? { cols: t.cols, rows: t.rows, was: new Map(), gone: [], bad: [], off: true } : run(t, s)); } }
+const did = (t) => (t.error ? t.error : t.off ? 'Turned off' : [t.was.size && n1(t.was.size, 'value') + ' changed', t.gone.length && n1(t.gone.length, 'row') + ' removed', t.bad.length && t.bad.length + ' could not be read'].filter(Boolean).join(', ') || 'Nothing to change');
+function drawGrid() {
+  const t = tables[at], before = tables[at - 1], num = (c) => c === 'amount' && steps.slice(0, at).some((s) => s.op === 'money' && !s.off); let rows = t.rows;
+  if (t.gone.length) { const g = new Set(t.gone); rows = before.rows.filter((r) => g.has(r.id) || !only).map((r) => (g.has(r.id) ? { ...r, _gone: 1 } : r)); }
+  else if (only) rows = rows.filter((r) => t.bad.includes(r.id) || t.cols.some((c) => t.was.has(r.id + c[0])));
+  const bad = new Set(t.bad), col = steps[at - 1]?.col;
+  look.innerHTML = `<table class="ui-table ui-table--compact ui-table--sticky"><thead><tr>${t.cols.map(([id, name]) => `<th${num(id) ? ' class="is-num"' : ''}><button class="ui-btn ui-btn--ghost ui-btn--sm" data-col="${id}" data-ui-menu="m-col">${esc(name)}${ic('chevron-down', 'sm')}</button></th>`).join('')}</tr></thead><tbody>${rows.slice(0, shown).map((r) => `<tr${r._gone ? ' class="is-gone"' : ''}>${t.cols.map(([c]) => {
+    const old = t.was.get(r.id + c); return `<td class="${old != null ? 'is-new ' : ''}${bad.has(r.id) && c === col ? 'is-bad ' : ''}${num(c) ? 'is-num' : ''}">${old != null ? `<s>${esc(old)}</s>` : ''}${esc(r[c])}</td>`; }).join('')}</tr>`).join('')}</tbody></table>`
+    + (rows.length ? (rows.length > shown ? `<div class="more"><button class="ui-btn ui-btn--sm" id="more">Show ${Math.min(60, rows.length - shown)} more of ${n1(rows.length, 'row')}</button></div>` : '') : `<div class="ui-empty"><h3>This step changed nothing</h3><p>Untick “Only what changed” to see all rows.</p></div>`);
+}
+function draw() {
+  work(); at = Math.min(at, steps.length); const t = tables[at], s = steps[at - 1], last = tables.at(-1);
+  $('#sum').textContent = `${n1(ROWS.length, 'row')} in the file, ${n1(last.rows.length, 'row')} after cleaning`; $('#count').textContent = steps.length;
+  $('#say').innerHTML = s ? `<b class="ui-strong">After step ${at}:</b> ${esc(did(t))}` : '<b class="ui-strong">The file as it came</b>'; $('#latest').hidden = at === steps.length; $('#only').closest('label').hidden = !s;
+  $('#undo').disabled = !past.length; $('#redo').disabled = !future.length;
+  $('#steps').innerHTML = `<li class="step${at === 0 ? ' is-on' : ''}"><button class="step__go" data-at="0" ${at === 0 ? 'aria-current="step"' : ''}><i></i><b>bills-export.csv</b><small>The file as it came</small></button></li>`
+    + steps.map((x, i) => `<li class="step${at === i + 1 ? ' is-on' : ''}${i + 1 > at ? ' is-after' : ''}${x.off ? ' is-off' : ''}" data-k="${x.k}"><button class="step__go" data-at="${i + 1}" ${at === i + 1 ? 'aria-current="step"' : ''}><i>${i + 1}</i><b>${esc(KIND[x.op][1](x))}</b><small class="${tables[i + 1].error ? 'is-bad' : ''}">${esc(did(tables[i + 1]))}</small></button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui-menu="m-step" data-ui-align="end" data-k="${x.k}" aria-label="More for step ${i + 1}">${ic('more')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-x="${x.k}" aria-label="Remove step ${i + 1}">${ic('x')}</button></li>`).join('');
+  drawGrid();
+}
+const change = (fn) => { past.push([steps, at]); future = []; steps = steps.slice(); fn(); draw(); };
+const back = (from, to) => { if (!from.length) return; to.push([steps, at]); [steps, at] = from.pop(); draw(); };
+const add = (s) => change(() => { steps.splice(at, 0, { k: uid++, ...s }); at++; shown = 60; look.scrollTop = 0; ui.say(`Step added: ${KIND[s.op][1](s)}`); });
+function remove(k) { const i = steps.findIndex((s) => s.k === k), name = KIND[steps[i].op][1](steps[i]); change(() => { steps.splice(i, 1); if (at > i) at--; }); ui.toast(`Removed: ${name}`, { action: 'Undo', onAction: () => back(past, future) }); ($$('.step__go')[Math.min(i + 1, steps.length)])?.focus(); }
+const move = (k, to) => change(() => { const on = steps[at - 1]?.k, i = steps.findIndex((s) => s.k === k), [s] = steps.splice(i, 1); steps.splice(to, 0, s); if (on) at = steps.findIndex((x) => x.k === on) + 1; });
+/* ---------- Menus and settings ---------- */
+let col, step;
+const askFor = (op, c, s) => {
+  const f = (id, label, v) => `<div class="ui-field"><label class="ui-label" for="${id}">${label}</label><input class="ui-input" id="${id}" value="${esc(v || '')}" ${id === 'f-find' || op === 'rename' ? 'autofocus' : ''} autocomplete="off"></div>`;
+  $('#set-t').textContent = op === 'rename' ? `Rename ${nm(c)}` : `Replace in ${nm(c)}`; $('#set-b').innerHTML = op === 'rename' ? f('f-to', 'New name', s?.to || nm(c)) : f('f-find', 'Find', s?.find) + f('f-to', 'Replace with', s?.to); $('#set-ok').textContent = s ? 'Save step' : 'Add step';
+  $('#set-form').onsubmit = () => { const v = { op, col: c, find: $('#f-find')?.value, to: $('#f-to').value.trim() }; if (op === 'rename' ? !v.to : !v.find) return; if (s) change(() => { const i = steps.findIndex((x) => x.k === s.k); steps[i] = { ...s, ...v }; at = i + 1; }); else add(v); }; ui.open('set');
+};
+const does = (op, c) => (op === 'replace' || op === 'rename' ? askFor(op, c) : add({ op, col: c }));
+const items = (c) => { const k = c === 'date' ? ['date', 'tidy'] : c === 'amount' ? ['money', 'tidy'] : ['tidy', 'name', 'sentence']; return [...k, 'replace', '-', 'twice', 'filled', '-', 'rename', 'remove'].map((op) => (op === '-' ? '<div class="ui-menu__sep"></div>' : `<button class="ui-menu__item" data-op="${op}">${ic(IC[op])}<span>${KIND[op][0]}${op === 'replace' || op === 'rename' ? '...' : ''}</span></button>`)).join(''); };
+document.addEventListener('click', (e) => {
+  const c = e.target.closest('[data-col]'), m = e.target.closest('[data-ui-menu="m-step"]'); if (c) { col = c.dataset.col; $('#m-col').innerHTML = `<div class="ui-menu__label">${nm(col)}</div>` + items(col); }
+  if (m) { step = steps.find((s) => s.k === +m.dataset.k); const i = steps.indexOf(step), it = (a, icn, t, off) => `<button class="ui-menu__item" data-a="${a}" ${off ? 'disabled' : ''}>${ic(icn)}<span>${t}</span></button>`; $('#m-step').innerHTML = (['replace', 'rename'].includes(step.op) ? it('edit', 'edit', 'Change settings') : '') + it('off', step.off ? 'eye' : 'eye-off', step.off ? 'Turn on' : 'Turn off') + it('up', 'arrow-up', 'Move up', !i) + it('down', 'arrow-down', 'Move down', i === steps.length - 1) + it('cut', 'trash', 'Remove this and all after it'); }
+}, true);
+$('#m-col').onclick = (e) => { const b = e.target.closest('[data-op]'); if (b) { ui.hide($('#m-col')); does(b.dataset.op, col); } };
+$('#m-add').addEventListener('beforetoggle', (e) => { if (e.newState === 'open') $('#m-add').innerHTML = `<div class="ui-menu__label">For all rows</div><button class="ui-menu__item" data-op="blank">${ic('minus')}<span>Remove empty rows</span></button><div class="ui-menu__label">For one column</div>` + tables[at].cols.map(([id, name]) => `<button class="ui-menu__item" data-c="${id}">${ic('columns')}<span>${esc(name)}</span></button>`).join(''); });
+$('#m-add').onclick = (e) => { const b = e.target.closest('[data-c], [data-op]'); if (!b) return; if (b.dataset.op) { ui.hide($('#m-add')); return add({ op: 'blank' }); } if (b.dataset.c && !b.dataset.op) { col = b.dataset.c; $('#m-add').innerHTML = `<div class="ui-menu__label">${nm(col)}</div>` + items(col).replaceAll('data-op="', 'data-do="'); $('#m-add button').focus(); } };
+$('#m-add').addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (b) { ui.hide($('#m-add')); does(b.dataset.do, col); } });
+$('#m-step').onclick = (e) => { const a = e.target.closest('[data-a]')?.dataset.a, i = steps.indexOf(step); if (!a) return; ui.hide($('#m-step')); if (a === 'edit') askFor(step.op, step.col, step); if (a === 'off') change(() => { steps[i] = { ...step, off: !step.off }; }); if (a === 'up') move(step.k, i - 1); if (a === 'down') move(step.k, i + 1); if (a === 'cut') { const n = steps.length - i; change(() => { steps.length = i; at = Math.min(at, i); }); ui.toast(`Removed ${n1(n, 'step')}`, { action: 'Undo', onAction: () => back(past, future) }); } };
+/* ---------- Presses, keys, dragging a step ---------- */
+let dragged = false;
+$('#steps').onclick = (e) => { if (dragged) { dragged = false; return; } const g = e.target.closest('[data-at]'), x = e.target.closest('[data-x]'); if (x) return remove(+x.dataset.x); if (g) { at = +g.dataset.at; shown = 60; look.scrollTop = 0; draw(); $(`[data-at="${at}"]`).focus(); if (matchMedia('(max-width: 859px)').matches) view('table'); } };
+$('#steps').addEventListener('keydown', (e) => { const g = e.target.closest('[data-at]'); if (!g) return; const i = +g.dataset.at, k = steps[i - 1]?.k, d = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;
+  if (d) { e.preventDefault(); if (e.altKey && k && steps[i - 1 + d]) { move(k, i - 1 + d); $(`[data-at="${i + d}"]`).focus(); ui.say(`Moved to place ${i + d}`); } else $(`[data-at="${i + d}"]`)?.focus(); } if ((e.key === 'Delete' || e.key === 'Backspace') && k) { e.preventDefault(); remove(k); } });
+$('#steps').addEventListener('pointerdown', (e) => { const g = e.target.closest('.step__go'), li = g?.closest('[data-k]'); if (!li || e.button || e.pointerType === 'touch') return; const y0 = e.clientY, all = $$('[data-k].step'), from = all.indexOf(li), mids = all.map((x) => { const b = x.getBoundingClientRect(); return b.top + b.height / 2; }); let to = from, on = false;
+  const mv = (ev) => { const dy = ev.clientY - y0; if (!on && Math.abs(dy) < 6) return; on = true; li.classList.add('is-held'); li.style.transform = `translateY(${dy}px)`; const y = mids[from] + dy; to = mids.filter((m, i) => i !== from && m < y).length; all.forEach((x, i) => { if (x !== li) x.style.transform = `translateY(${i > from && i <= to ? -li.offsetHeight - 2 : i < from && i >= to ? li.offsetHeight + 2 : 0}px)`; }); };
+  const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); if (!on) return; dragged = true; setTimeout(() => { dragged = false; }, 50); if (to !== from) move(+li.dataset.k, to); else draw(); };
+  addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', up); });
+look.addEventListener('click', (e) => { if (e.target.closest('#more')) { shown += 60; drawGrid(); } });
+$('#only').onchange = (e) => { only = e.target.checked; shown = 60; drawGrid(); }; $('#latest').onclick = () => { at = steps.length; draw(); };
+$('#undo').onclick = () => back(past, future); $('#redo').onclick = () => back(future, past);
+addEventListener('keydown', (e) => { if (e.target.closest('input, textarea, dialog')) return; if (ui.isKey(e, 'mod+z')) { e.preventDefault(); back(past, future); } else if (ui.isKey(e, 'mod+shift+z')) { e.preventDefault(); back(future, past); } });
+const view = (v) => { $('#tool').dataset.view = v; $('#v-table').setAttribute('aria-pressed', v === 'table'); $('#v-steps').setAttribute('aria-pressed', v === 'steps'); }; $('#v-table').onclick = () => view('table'); $('#v-steps').onclick = () => view('steps');
+$('#save').onclick = () => { const broken = tables.findIndex((t) => t.error); if (broken > 0) { at = broken; draw(); return ui.toast(`Step ${broken} does not work. Remove it or the step before it.`, { kind: 'bad' }); } ui.toast(`Saved ${n1(tables.at(-1).rows.length, 'row')}. The steps run again on the next file.`, { kind: 'good' }); };
+document.addEventListener('ui:state', () => { past = []; future = []; steps = give(FIRST); if (ui.state === 'no-steps') steps = []; if (ui.state === 'broken-step') steps.splice(2, 0, { k: uid++, op: 'remove', col: 'date' }); at = ui.state === 'default' ? 3 : ui.state === 'broken-step' ? 4 : steps.length; only = $('#only').checked = ui.state === 'only-changes'; if (only) at = 6; draw(); });
+</script>
+</body>
+</html>

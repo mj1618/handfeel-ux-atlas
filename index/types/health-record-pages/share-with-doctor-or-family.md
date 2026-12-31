@@ -86,3 +86,4 @@ One column: who, parts, end, the button, then the preview.
 - [Health summary by topic](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages/record-by-topic.md): Allergies on top, then a block each for medicines, conditions, results and more.
 - [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md): Let the right people see or change something, and be sure nobody else can.
 - [Privacy settings and data requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md): See what is kept about me, change what it is used for, and get a copy or have it deleted.
+- Alternative to [Share a pet record](https://mj1618.github.io/handfeel-ux-atlas/index/types/pet-records/share-pet-record.md) in Pet profiles and vet records: Say who it is for; the right parts are ticked and you see exactly what they get.

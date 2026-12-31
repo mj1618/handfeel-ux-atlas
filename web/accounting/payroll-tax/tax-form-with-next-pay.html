@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-US" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tax form with next pay beside it</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1:focus, h2:focus { outline: 0; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+h2 { font-size: var(--fs-16); line-height: var(--lh-16); }
+.pg { max-width: 1040px; margin: 0 auto; padding: 32px 24px 48px; display: grid; gap: 28px; }
+.pg > *, .two > * { min-width: 0; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 64px; align-items: start; }
+.cnt { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); min-height: 60px; } .cnt .ui-stepper, .cnt .ui-control { width: 132px; flex: none; }
+.pay { position: sticky; top: 24px; display: grid; gap: 20px; padding: 24px; border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+.big { font-size: var(--fs-32); line-height: var(--lh-32); font-weight: 600; font-variant-numeric: tabular-nums; }
+.pay table { width: 100%; border-collapse: collapse; } .pay td, .pay th { padding: 8px 0; text-align: right; font-weight: 400; font-variant-numeric: tabular-nums; border-top: 1px solid var(--line); } .pay :is(td, th):first-child { text-align: left; } .pay thead th { border: 0; color: var(--text-muted); font-size: var(--fs-13); } .pay tr.is-diff td { font-weight: 600; }
+.pay .is-one :is(td, th):nth-child(2) { display: none; } .pay .is-one thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .pay .is-one tr:first-child td { border-top: 0; }
+.sign { display: grid; gap: 12px; }
+.pg summary { min-height: 32px; padding: 6px 0; cursor: pointer; }
+.old { display: grid; gap: 4px; }
+.peek { display: none; }
+@media (max-width: 860px) { .peek:not([hidden]) { display: flex; justify-content: space-between; align-items: center; gap: 16px; position: fixed; inset: auto 0 0; z-index: 5; padding: 12px 16px 16px; background: var(--surface); border-top: 1px solid var(--line-press); } .pg { padding: 20px 16px 110px; } .two { grid-template-columns: minmax(0, 1fr); gap: 28px; } .pay { position: static; padding: 20px 16px; order: 0; } }
+</style>
+</head>
+<body>
+<main class="pg"><header><h1 tabindex="-1" id="h">Your tax form</h1><p class="ui-muted" id="sub"></p></header>
+  <div class="two"><section>
+    <div class="ui-field"><label class="ui-label" for="status">How you file</label><span class="ui-select"><select id="status"><option value="single">Single, or married filing separately</option><option value="joint">Married filing jointly</option><option value="head">Head of household</option></select></span><p class="ui-help" data-was="status" hidden></p></div>
+    <div style="margin-top:12px"><div class="cnt"><label class="ui-two ui-two--wrap" for="two"><span>Two jobs in all</span><small>You have a second job, or your spouse works</small></label><input class="ui-check ui-check--lg" type="checkbox" id="two"></div>
+      <div class="cnt"><span class="ui-two ui-two--wrap"><label for="kids">Children under 17</label><small data-was="kids" hidden></small></span><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One child fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="kids" type="number" min="0" max="15" value="0"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One child more"><i data-ui-icon="plus sm"></i></button></div></div>
+      <div class="cnt"><span class="ui-two ui-two--wrap"><label for="others">Other people who depend on you</label><small data-was="others" hidden></small></span><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One person fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="others" type="number" min="0" max="15" value="0"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One person more"><i data-ui-icon="plus sm"></i></button></div></div>
+      <div class="cnt"><span class="ui-two ui-two--wrap"><label for="extra">Extra tax from each pay</label><small data-was="extra" hidden></small></span><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="extra" inputmode="decimal" placeholder="0"></div></div></div>
+    <div id="hist" style="margin-top:24px"></div></section>
+    <section class="pay" aria-label="Your next pay"><div aria-live="polite"><span id="lab"></span><div class="big" id="net"></div><b id="diff"></b></div>
+      <table><thead><tr><th><span class="ui-sr">Part of the pay</span></th><th>Now</th><th>After</th></tr></thead><tbody id="tb"></tbody></table>
+      <div id="low"></div>
+      <form class="sign" id="sign" novalidate><div class="ui-field"><label class="ui-label" for="nm">Type your full name to sign</label><input class="ui-input" id="nm" autocomplete="name"><p class="ui-error" id="ne" hidden>Type Dana Whitlock</p></div><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block">Sign and save</button><button class="ui-btn ui-btn--ghost ui-btn--block" type="button" id="undo">Put back as it was</button></form></section></div>
+  <div class="peek" id="peek"><span class="ui-two"><b class="ui-num" id="pn"></b><small id="pd"></small></span><button class="ui-btn ui-btn--primary ui-btn--lg" id="see"></button></div>
+  <p class="ui-small ui-muted">Example data, not tax advice. An estimate with the IRS withholding tables for 2027. The state rate is made up.</p></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+// Federal income tax for one pay: IRS Publication 15-T for 2027, Worksheet 1A, annual percentage tables
+const TABLE = {
+  single: [[0, 0, 0], [8000, 0, .10], [20800, 1280, .12], [60025, 5987, .22], [117125, 18549, .24], [216325, 42357, .32], [272550, 60349, .35], [669375, 199237.75, .37]],
+  joint: [[0, 0, 0], [20300, 0, .10], [45900, 2560, .12], [124350, 11974, .22], [238550, 37098, .24], [436950, 84714, .32], [549400, 120698, .35], [813950, 213290.5, .37]],
+  head: [[0, 0, 0], [16325, 0, .10], [34575, 1825, .12], [85975, 7993, .22], [125425, 16672, .24], [224625, 40480, .32], [280875, 58480, .35], [677675, 197360, .37]],
+  single2: [[0, 0, 0], [8300, 0, .10], [14700, 640, .12], [34313, 2993.5, .22], [62863, 9274.5, .24], [112463, 21178.5, .32], [140575, 30174.5, .35], [338988, 99618.88, .37]],
+  joint2: [[0, 0, 0], [16600, 0, .10], [29400, 1280, .12], [68625, 5987, .22], [125725, 18549, .24], [224925, 42357, .32], [281150, 60349, .35], [413425, 106645.25, .37]],
+  head2: [[0, 0, 0], [12463, 0, .10], [21588, 912.5, .12], [47288, 3996.5, .22], [67013, 8336, .24], [116613, 20240, .32], [144738, 29240, .35], [343138, 98680, .37]] };
+function federal(gross, periods, a) {
+  const year = Math.max(0, gross * periods + (a.income || 0) - (a.deduct || 0) - (a.two ? 0 : a.status === 'joint' ? 12900 : 8600));
+  const row = TABLE[a.status + (a.two ? '2' : '')].filter((r) => year >= r[0]).pop();
+  const credit = (a.kids || 0) * 2300 + (a.others || 0) * 500;
+  return Math.round(Math.max(0, (row[1] + (year - row[0]) * row[2]) / periods - credit / periods) * 100) / 100 + (a.extra || 0);
+}
+const PAY = 3400, PERIODS = 24, FICA = 260.1, STATE = 122.4;
+let was, late, saved, hist;
+const get = () => ({ status: $('#status').value, two: $('#two').checked, kids: +$('#kids').value || 0, others: +$('#others').value || 0, extra: parseFloat($('#extra').value.replace(/[^0-9.]/g, '')) || 0 });
+const put = (a) => { $('#status').value = a.status; $('#two').checked = a.two; [['#kids', a.kids], ['#others', a.others]].forEach(([s, v]) => { $(s).value = v; $(s).dispatchEvent(new Event('input', { bubbles: true })); }); $('#extra').value = a.extra ? a.extra.toFixed(2) : ''; calc(); };
+const net = (f) => PAY - f - FICA - STATE, day = () => (late ? 'Friday 29 January' : 'Friday 15 January');
+function calc() {
+  const a = get(), f0 = federal(PAY, PERIODS, was), f1 = federal(PAY, PERIODS, a), d = Math.round((net(f1) - net(f0)) * 100) / 100, ch = JSON.stringify(a) !== JSON.stringify(was);
+  $('#lab').textContent = `Your pay on ${day()}`; $('#net').textContent = ui.money(net(f1));
+  $('#diff').textContent = !ch ? (saved ? 'With your new form' : 'No change') : d ? `${ui.money(Math.abs(d))} ${d > 0 ? 'more' : 'less'} each pay` : 'The same as now';
+  const row = (l, x, y) => `<tr${x !== y ? ' class="is-diff"' : ''}><td>${l}</td><td>${ui.money(x, '')}</td><td>${ui.money(y, '')}</td></tr>`;
+  $('.pay table').classList.toggle('is-one', !ch);
+  $('#tb').innerHTML = row('Pay before tax', PAY, PAY) + row('Federal income tax', -f0, -f1) + row('Social Security, Medicare', -FICA, -FICA) + row('State income tax', -STATE, -STATE);
+  $('#low').innerHTML = f1 === 0 ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">No federal income tax is held back</p><p>If an answer is wrong, you owe it all when you file.</p></div></div>` : '';
+  $('#pn').textContent = $('#net').textContent; $('#pd').textContent = $('#diff').textContent; $('#see').textContent = ch ? 'Sign' : 'See why';
+  document.querySelectorAll('[data-was]').forEach((s) => { const k = s.dataset.was; s.hidden = a[k] === was[k]; s.textContent = `Was ${k === 'status' ? NAMES[was[k]].toLowerCase() : k === 'extra' ? ui.money(was[k]) : was[k]}`; });
+  $('#sign').hidden = !ch; $('#sign').style.display = ch ? '' : 'none';
+  $('#sub').textContent = saved ? `Saved. It counts from your pay on ${day()}.` : late ? 'Change it at any time. The pay of 15 January is already made, so changes count from 29 January.' : `Change it at any time. Changes count from your pay on ${day()}.`;
+}
+const drawHist = () => { $('#hist').innerHTML = `<details><summary>Earlier forms (${hist.length})</summary><ul class="ui-stack ui-stack--sm" style="margin-top:12px">${hist.map((h) => `<li class="old"><span>${h[0]}</span><small class="ui-muted">${h[1]}</small></li>`).join('')}</ul></details>`; };
+var NAMES = { single: 'Single', joint: 'Married filing jointly', head: 'Head of household' }, words = (a) => [NAMES[a.status], a.two && 'two jobs', a.kids && `${a.kids} under 17`, a.others && `${a.others} other`, a.extra && `${ui.money(a.extra)} extra`].filter(Boolean).join(', ');
+$('.two').addEventListener('input', (e) => { if (e.target.id === 'nm') { $('#ne').hidden = true; return; } saved = false; calc(); });
+$('.two').addEventListener('change', (e) => { if (e.target.id === 'extra' && e.target.value.trim()) ui.write(e.target, get().extra ? get().extra.toFixed(2) : ''); });
+$('#see').addEventListener('click', () => { $('.pay').scrollIntoView({ block: 'start' }); if ($('#see').textContent === 'Sign') $('#nm').focus(); });
+new IntersectionObserver(([e]) => { $('#peek').hidden = e.isIntersecting; }, { threshold: .3 }).observe($('.pay'));
+$('#undo').addEventListener('click', () => { put(was); $('#h').focus({ preventScroll: true }); });
+$('#sign').addEventListener('submit', (e) => { e.preventDefault(); if ($('#nm').value.trim().toLowerCase().replace(/\s+/g, ' ') !== 'dana whitlock') { $('#ne').hidden = false; $('#nm').focus(); return; } was = get(); hist.unshift(['Signed today', words(was)]); saved = true; $('#nm').value = ''; drawHist(); calc(); $('#h').focus({ preventScroll: true }); scrollTo(0, 0); ui.say(`Saved. It counts from ${day()}`); });
+document.addEventListener('ui:state', () => { const s = ui.state; late = s === 'pay-already-made'; saved = s === 'saved'; was = { status: 'single', two: false, kids: 0, others: 0, extra: 0 }; hist = [['Signed 2 November 2026', words(was)]];
+  queueMicrotask(() => { if (saved) { was = { ...was, status: 'head', kids: 1 }; hist.unshift(['Signed today', words(was)]); } drawHist(); const keep = saved; put(s === 'unchanged' || saved ? was : s === 'no-tax-held-back' ? { ...was, status: 'joint', kids: 3 } : { ...was, status: 'head', kids: 1 }); saved = keep; calc(); }); });
+</script>
+</body>
+</html>

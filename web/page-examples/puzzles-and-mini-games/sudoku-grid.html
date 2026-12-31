@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sudoku grid</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } .gm :is(h1, h2, h3, p, ul, ol) { margin: 0; } [tabindex="-1"]:focus { outline: 0; }
+  .gm { max-width: 1120px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); } .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); } .top h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; } .top__do { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+  .clock { min-width: 5ch; font-variant-numeric: tabular-nums; color: var(--text-muted); } .won { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--sp-3); font-size: var(--fs-16); } .won b { font-size: var(--fs-20); font-weight: var(--fw-strong); }
+  @media (max-width: 640px) { .gm { padding: var(--sp-3) var(--sp-4) var(--sp-4); } .top h1 { font-size: var(--fs-20); line-height: 28px; } }
+  /* this option */
+  .gm { max-width: calc(min(600px, 100dvh - 130px) + 260px + var(--sp-8) * 3); }
+  .play { display: grid; grid-template-columns: minmax(0, min(600px, calc(100dvh - 130px))) 260px; justify-content: center; gap: var(--sp-8); margin-top: var(--sp-5); align-items: start; }
+  .su { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); border: 2px solid var(--text); background: var(--surface); user-select: none; -webkit-user-select: none; touch-action: manipulation; } .su__r { display: contents; }
+  .c { position: relative; display: grid; place-items: center; aspect-ratio: 1; border: solid var(--line-press); border-width: 0 1px 1px 0; font-size: clamp(20px, 3vw, 30px); line-height: 1; cursor: pointer; color: var(--accent); outline: 0; } .c.g { color: var(--text); font-weight: var(--fw-medium); } .c:nth-child(3n) { border-right: 2px solid var(--text); } .c:nth-child(9n) { border-right: 0; } .su__r:nth-child(3n) .c { border-bottom: 2px solid var(--text); } .su__r:last-child .c { border-bottom: 0; }
+  .c.near { background: color-mix(in oklab, var(--accent) 7%, var(--surface)); } .c.same { background: color-mix(in oklab, var(--accent) 24%, var(--surface)); } .c.at { box-shadow: inset 0 0 0 3px var(--accent); } .c.bad { color: var(--bad); background: color-mix(in oklab, var(--bad) 12%, var(--surface)); } .c.bad::after { content: ""; position: absolute; right: 4px; bottom: 4px; width: 6px; height: 6px; border-radius: 50%; background: var(--bad); }
+  .nt { position: absolute; inset: 3px; display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); place-items: center; font-size: clamp(10px, 1.3vw, 13px); font-weight: 400; color: var(--text); font-variant-numeric: tabular-nums; } .nt .hit { font-weight: 700; color: var(--accent); }
+  .pad { display: grid; gap: var(--sp-3); } .nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-2); } .nums button { display: grid; place-items: center; align-content: center; gap: 2px; height: 68px; padding: 0; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: 500 26px/1 var(--font-ui); cursor: pointer; } .nums button:hover { background: var(--wash-1); } .nums button small { font-size: var(--fs-12); font-weight: 400; color: var(--text-muted); } .nums button:disabled { border-color: transparent; color: var(--text-muted); cursor: default; background: none; } .is-notes .nums button { font-size: 18px; border-style: dashed; } .nums #erase { display: none; }
+  .tools { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); } .tools > :is(:first-child, :last-child) { grid-column: 1 / -1; } .won { grid-column: 1 / -1; }
+  @media (max-width: 860px) { .gm { max-width: 620px; } .play { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); margin-top: var(--sp-3); } .su { width: min(100%, 560px); margin: 0 auto; } .nums { grid-template-columns: repeat(5, 1fr); } .nums button { height: 54px; font-size: 24px; } .nums #erase { display: grid; } .tools { grid-template-columns: 1fr 1fr 1fr; order: -1; } .tools > :is(:first-child, :last-child) { grid-column: auto; } .tools .er { display: none; } }
+</style>
+</head>
+<body>
+<main class="gm">
+  <header class="top"><h1>Sudoku</h1><div class="top__do"><span class="clock" id="clock" role="timer" aria-label="Time"></span></div></header>
+  <div class="play" id="play">
+    <div class="won" id="won" hidden><b></b><button class="ui-btn" id="again">Play again</button></div>
+    <div class="su" id="su" role="grid" aria-label="Sudoku, 9 by 9"></div>
+    <div class="pad"><div class="nums" id="nums" role="group" aria-label="Numbers"></div><div class="tools"><button class="ui-btn ui-btn--lg ui-btn--toggle" id="notes" aria-pressed="false"><i data-ui-icon="edit"></i>Notes</button><button class="ui-btn ui-btn--lg" id="undo"><i data-ui-icon="undo"></i>Undo</button><button class="ui-btn ui-btn--lg er" id="erase2">Erase</button><button class="ui-btn ui-btn--lg" id="check">Check</button></div></div>
+  </div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, ic = ui.icon;
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
+const clockText = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+/* counts only while somebody plays: starts with the first move, stops when the page is hidden */
+function clock(el, from = 0) { let s = from, on = false; const show = () => { el.textContent = clockText(s); }; show(); setInterval(() => { if (on && !document.hidden && !window.hf?.paused) { s++; show(); } }, 1000); return { start() { on = true; }, stop() { on = false; }, reset(n = 0) { s = n; on = false; show(); }, get s() { return s; } }; }
+
+/* ---------- this option ---------- */
+const P = '305080029040306000020000603079600100010237060003004750806000090000905080190070506', SOL = '365781429941326875728549613279658134514237968683194752856412397437965281192873546';
+let v = [...P].map(Number), nt = v.map(() => new Set()), at = 40, notes = false, back = [], wrong = new Set(), done = false; const time = clock($('#clock'), ui.state === 'new' ? 0 : 372);
+const peers = v.map((_, i) => { const r = Math.floor(i / 9), c = i % 9; return v.map((_, j) => j).filter((j) => { const a = Math.floor(j / 9), b = j % 9; return j !== i && (a === r || b === c || (Math.floor(a / 3) === Math.floor(r / 3) && Math.floor(b / 3) === Math.floor(c / 3))); }); });
+$('#su').innerHTML = Array.from({ length: 9 }, (_, r) => `<div class="su__r" role="row">${Array.from({ length: 9 }, (_, c) => `<div class="c${P[r * 9 + c] !== '0' ? ' g' : ''}" role="gridcell" tabindex="-1" data-i="${r * 9 + c}"></div>`).join('')}</div>`).join(''); const S = $$('.c');
+$('#nums').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `<button type="button" data-n="${n}"></button>`).join('') + `<button type="button" id="erase" aria-label="Erase">${ic('x')}</button>`;
+function draw(how) { const clash = new Set(); v.forEach((n, i) => n && peers[i].some((j) => v[j] === n) && clash.add(i)); const n0 = v[at];
+  S.forEach((el, i) => { const bad = P[i] === '0' && v[i] && (clash.has(i) || wrong.has(i)); el.className = `c${P[i] !== '0' ? ' g' : ''}${done ? '' : (i === at ? ' at' : '') + (n0 && v[i] === n0 ? ' same' : peers[at].includes(i) ? ' near' : '')}${bad ? ' bad' : ''}`; const h = v[i] ? String(v[i]) : nt[i].size ? `<span class="nt">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `<span class="${n === n0 ? 'hit' : ''}">${nt[i].has(n) ? n : ''}</span>`).join('')}</span>` : ''; if (el.innerHTML !== h) el.innerHTML = h; el.tabIndex = i === at ? 0 : -1; el.setAttribute('aria-selected', i === at); el.setAttribute('aria-label', `Row ${Math.floor(i / 9) + 1}, column ${i % 9 + 1}, ${v[i] || (nt[i].size ? `notes ${[...nt[i]].sort().join(' ')}` : 'empty')}${P[i] !== '0' ? ', given' : ''}${bad ? ', does not fit' : ''}`); });
+  $$('[data-n]').forEach((b) => { const n = +b.dataset.n, left = 9 - v.filter((x) => x === n).length; b.innerHTML = `${n}<small>${left > 0 ? `${left} left` : 'done'}</small>`; b.disabled = left <= 0 && !notes; b.setAttribute('aria-label', `${n}, ${Math.max(0, left)} left`); }); $('#undo').disabled = !back.length; $('#play').classList.toggle('is-notes', notes); $('#notes').setAttribute('aria-pressed', notes);
+  if (how !== 'start' && (document.activeElement === document.body || $('#su').contains(document.activeElement))) S[at].focus({ preventScroll: true }); }
+const keep = () => back.push([[...v], nt.map((s) => new Set(s)), at]);
+function put(n) { if (done || P[at] !== '0') { if (!done) ui.toast('This number was given. Choose an empty square.', { replace: 'given' }); return; } keep(); time.start(); wrong.delete(at); if (notes && n) { if (v[at]) v[at] = 0; nt[at].has(n) ? nt[at].delete(n) : nt[at].add(n); } else { v[at] = v[at] === n ? 0 : n; nt[at].clear(); if (v[at]) peers[at].forEach((j) => nt[j].delete(n)); } draw(); finish(); }
+function finish() { if (v.join('') !== SOL || done) return; done = true; time.stop(); $('#won b').textContent = `Solved in ${clockText(time.s)}`; $('#won').hidden = false; $('.pad').hidden = true; $('.pad').style.display = 'none'; draw(); ui.say($('#won b').textContent); }
+const goTo = (i) => { at = i; draw(); };
+$('#su').addEventListener('click', (e) => { const c = e.target.closest('.c'); if (c) goTo(+c.dataset.i); }); $('#nums').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) put(+b.dataset.n || 0); }); $('#erase2').onclick = () => put(0);
+$('#notes').onclick = () => { notes = !notes; draw(); }; const undo = () => { if (back.length) { [v, nt, at] = back.pop(); wrong.clear(); draw(); } }; $('#undo').onclick = undo;
+$('#check').onclick = () => { const l = v.map((n, i) => i).filter((i) => P[i] === '0' && v[i]); wrong = new Set(l.filter((i) => v[i] !== +SOL[i])); draw(); ui.toast(!l.length ? 'Nothing to check yet' : wrong.size ? `${many(wrong.size, 'number is', 'numbers are')} wrong, marked in red` : 'No mistakes so far', { replace: 'check' }); };
+$('#again').onclick = () => { v = [...P].map(Number); nt = v.map(() => new Set()); back = []; wrong.clear(); done = false; time.reset(); $('#won').hidden = true; $('.pad').hidden = false; $('.pad').style.display = ''; draw(); };
+document.addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+z')) { e.preventDefault(); undo(); return; } if (e.metaKey || e.ctrlKey || e.altKey) return; const k = e.key, inBtn = e.target.closest?.('button'); if (/^[1-9]$/.test(k)) put(+k); else if (/^(Backspace|Delete|0)$/.test(k)) { e.preventDefault(); put(0); } else if (k === 'n' || k === 'N') { notes = !notes; draw(); ui.say(notes ? 'Notes on' : 'Notes off'); } else { const d = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -9, ArrowDown: 9 }[k]; if (!d || inBtn) return; e.preventDefault(); const c = at % 9; if ((d === -1 && c === 0) || (d === 1 && c === 8)) return; const n = at + d; if (n >= 0 && n < 81) goTo(n); } });
+{ const s = ui.state, fill = (l) => l.forEach((i) => { v[i] = +SOL[i]; }); if (s !== 'new') fill([1, 3, 5, 9, 11, 18, 20, 27, 31, 38, 40]); at = 49; if (s === 'default' || s === 'notes') { nt[30] && [34, 35, 33].forEach((i) => { for (let n = 1; n <= 9; n++) if (!v[i] && !peers[i].some((j) => v[j] === n)) nt[i].add(n); }); for (const i of [42, 44, 45, 46, 48, 49, 53]) for (let n = 1; n <= 9; n++) if (!v[i] && !peers[i].some((j) => v[j] === n)) nt[i].add(n); } if (s === 'default') at = 27; if (s === 'notes') { notes = true; at = 45; } if (s === 'clash') { at = 45; v[45] = 3; } if (s === 'solved') { v = [...SOL].map(Number); } if (s === 'new') at = 1; }
+draw('start'); if (ui.state === 'solved') finish();
+</script>
+</body>
+</html>

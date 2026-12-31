@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credit score simulator</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, dl, dd, ul, fieldset { margin: 0; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.page { max-width: 1040px; margin-inline: auto; }
+.big { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+@media (max-width: 640px) { .big { font-size: 28px; line-height: 36px; } }
+.res { display: grid; gap: var(--sp-2); }
+.bar { position: relative; margin: 34px 0 40px; }
+.bar .t { display: flex; gap: 3px; } .bar .t span { height: 12px; background: var(--wash-3); } .bar .t span:first-child { border-radius: 6px 0 0 6px; } .bar .t span:last-child { border-radius: 0 6px 6px 0; }
+.bar i, .bar b, .bar small { position: absolute; font-style: normal; white-space: nowrap; }
+.bar .now { top: -5px; width: 4px; height: 22px; margin-left: -2px; background: var(--text); border-radius: 2px; }
+.bar .to { top: 0; height: 12px; background: var(--primary); border-radius: 6px; min-width: 12px; transition: left var(--dur-2) var(--ease-out), width var(--dur-2) var(--ease-out); }
+.bar b { top: -30px; font-size: var(--fs-13); transform: translateX(-50%); }
+.bar small { top: 18px; font-size: var(--fs-13); color: var(--text-muted); }
+.opt { border-top: 1px solid var(--line); } .opt:last-child { border-bottom: 1px solid var(--line); }
+.opt .ui-choice { min-height: 52px; align-items: center; } .more { padding: 0 0 var(--sp-4) 28px; max-width: 460px; } .more .ui-range { width: 100%; }
+@media (max-width: 640px) { .bar small.x { display: none; } .stick { position: sticky; top: 0; background: var(--surface); z-index: 2; padding-block: var(--sp-2); border-bottom: 1px solid var(--line); margin-top: calc(-1 * var(--sp-2)); } .bar { margin: 32px 0 40px; } }
+</style>
+</head>
+<body>
+<main class="ui-page page" style="max-width:760px">
+  <h1 class="ui-title">What would change your score?</h1>
+  <section class="stick" aria-label="Result"><div class="res" aria-live="polite"><p class="ui-muted" id="lab"></p><p class="big" id="ans"></p></div><div class="bar" id="bar" role="img"></div><p id="why"></p></section>
+  <fieldset style="border:0;padding:0"><legend class="ui-strong" style="padding:0 0 8px">What if I</legend><div id="opts"></div></fieldset>
+  <p class="ui-small ui-muted">An estimate from your file of 5 December. Nothing here is sent to anyone. Example data, not financial advice.</p>
+</main>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date, today = D.today();
+const m = n => ui.money(n), m0 = n => ui.money(Math.round(n)).replace(/\.00$/, '');
+const day = d => `${d.getDate()} ${D.MONTHS[d.getMonth()]}` + (d.getFullYear() === today.getFullYear() || d - today < 9e9 && d > today ? '' : ' ' + d.getFullYear()), wday = d => `${D.DAYS[d.getDay()]} ${day(d)}`;
+const NOW = 702, BAND = [[300, 'Poor'], [580, 'Fair'], [670, 'Good'], [740, 'Very good'], [800, 'Exceptional'], [850, '']], nameOf = v => BAND.filter(b => v >= b[0] && b[1]).at(-1)[1];
+const O = [
+  { id: 'pay', t: 'pay off some of my cards', c: { l: 'Pay off', min: 0, max: 3240, step: 60, v: 1500, f: v => m0(v) }, e: v => [v * .0105, v * .0175], w: v => `You would use ${Math.round((3240 - v) / 79)}% of your limits instead of 41%.` },
+  { id: 'miss', t: 'miss a payment', c: { l: 'Days late', min: 30, max: 90, step: 30, v: 30, f: v => `${v} days` }, e: v => [-(48 + v * .6), -(28 + v * .4)], w: () => 'Lenders look at late payments first. The mark can stay for up to seven years.' },
+  { id: 'card', t: 'open a new card', c: { l: 'Its limit', min: 1000, max: 10000, step: 500, v: 3000, f: v => m0(v) }, e: v => [-14 + v * .0008, -3 + v * .0011], w: () => 'A new application lowers it for a few months. A higher limit helps later.' },
+  { id: 'loan', t: 'take out a loan', c: { l: 'Amount', min: 1000, max: 40000, step: 1000, v: 10000, f: v => m0(v) }, e: v => [-12 - v * .0004, -4 - v * .0002], w: () => 'You owe more, and a lender looks at your file.' },
+  { id: 'close', t: 'close my oldest card', e: () => [-26, -12], w: () => 'You lose ten years of history and $3,000 of limit.' }];
+let pick = 'pay', val = Object.fromEntries(O.map(o => [o.id, o.c?.v]));
+$('#opts').innerHTML = O.map(o => `<div class="opt"><label class="ui-choice"><input class="ui-radio" type="radio" name="o" value="${o.id}"><span>${o.t}</span></label>${o.c ? `<div class="more" id="m-${o.id}" hidden><div class="ui-field"><label class="ui-label" for="r-${o.id}">${o.c.l} <output class="ui-label__hint" id="o-${o.id}"></output></label><input class="ui-range" type="range" id="r-${o.id}" min="${o.c.min}" max="${o.c.max}" step="${o.c.step}" value="${o.c.v}"></div></div>` : ''}</div>`).join('');
+const x = v => (v - 300) / 5.5;
+function draw() {
+  const o = O.find(o => o.id === pick), [a, b] = o.e(val[pick]).map(d => Math.max(300, Math.min(850, Math.round(NOW + d)))), same = b === NOW && a === NOW, mid = (a + b) / 2, up = mid > NOW;
+  $('#lab').textContent = `Now ${NOW}, ${nameOf(NOW)}`; $('#ans').textContent = same ? 'No change' : `About ${a} to ${b}`;
+  const bn = nameOf(b), an = nameOf(a); $('#why').textContent = `${same ? '' : up ? (bn !== nameOf(NOW) ? `Could reach ${bn}. ` : 'Goes up. ') : mid < NOW ? (an !== nameOf(NOW) ? `Could fall to ${an}. ` : 'Goes down a little. ') : ''}${same ? 'Move the slider to see what happens.' : o.w(val[pick])}`;
+  $('#bar').innerHTML = `<div class="t">${BAND.slice(0, 5).map((k, i) => `<span style="flex:${BAND[i + 1][0] - k[0]}"></span>`).join('')}</div>${same ? '' : `<i class="to" style="left:${x(a)}%;width:${x(b) - x(a)}%"></i>`}<i class="now" style="left:${x(NOW)}%"></i><b style="left:${x(NOW)}%">Now</b>${BAND.slice(0, 5).map(k => `<small class="${/Exc|Fair/.test(k[1]) ? 'x' : ''}" style="${k[0] === 800 ? 'right:0' : `left:${x(k[0])}%`}">${k[1]}</small>`).join('')}`;
+  $('#bar').setAttribute('aria-label', `Now ${NOW}. Estimate ${a} to ${b}, on a scale from 300 to 850.`);
+  O.forEach(k => { if (k.c) { $('#m-' + k.id).hidden = k.id !== pick; $('#o-' + k.id).textContent = k.c.f(val[k.id]); $('#r-' + k.id).setAttribute('aria-valuetext', k.c.f(val[k.id])); } });
+}
+$('#opts').addEventListener('input', e => { if (e.target.type === 'range') { val[pick] = +e.target.value; draw(); } else { pick = e.target.value; draw(); } });
+document.addEventListener('ui:state', () => { const s = ui.state; pick = { 'missed-payment': 'miss', 'new-card': 'card' }[s] || 'pay'; if (s === 'no-change') { val.pay = 0; $('#r-pay').value = 0; } $(`[name=o][value=${pick}]`).checked = true; draw(); });
+</script>
+</body>
+</html>

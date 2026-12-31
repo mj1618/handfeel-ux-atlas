@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debugger with breakpoints</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+:is(h1, h2, h3, p, ul, ol, dl, dd, figure, pre) { margin: 0; } ul, ol { padding: 0; list-style: none; } body { background: var(--surface); }
+.mono { font-family: var(--font-mono); font-size: var(--fs-13); line-height: 20px; } .k { color: var(--info); } .s { color: var(--good); } .n { color: var(--accent-2); } .cm { color: var(--text-muted); }
+.val details { display: inline-block; vertical-align: top; max-width: 100%; } .val summary { cursor: pointer; list-style-position: outside; margin-left: 14px; padding: 2px 0; min-width: 24px; overflow-wrap: anywhere; } .val .in { padding-left: 14px; display: grid; } .val .key { color: var(--accent); }
+.code { overflow: auto; min-width: 0; padding: var(--sp-2) 0; font-family: var(--font-mono); font-size: var(--fs-13); line-height: 24px; } .ln { display: grid; grid-template-columns: 52px max-content max-content; min-width: 100%; width: max-content; } .ln > button, .ln > .g { display: flex; align-items: center; justify-content: end; gap: 6px; height: 24px; padding: 0 10px 0 6px; border: 0; background: none; color: var(--text-muted); font: inherit; font-variant-numeric: tabular-nums; } .ln > button { cursor: pointer; } .ln > button::before { content: ""; width: 10px; height: 10px; border-radius: 50%; flex: none; } .ln > button:hover::before { box-shadow: inset 0 0 0 1.5px var(--bad); } .ln > button[aria-pressed="true"]::before { background: var(--bad); } .ln > button:focus-visible { outline-offset: -2px; }
+@media (max-width: 859px) { .ln .nt { grid-column: 2; justify-self: start; margin-left: 32px; } .ln { grid-template-columns: 58px max-content !important; } }
+.ln pre { font: inherit; } .ln.is-now { background: color-mix(in oklab, var(--c4) 13%, var(--surface)); box-shadow: inset 4px 0 var(--c4); } .ln.is-now > button, .ln.is-now > .g { color: var(--text); font-weight: 600; } .ln.is-up { background: var(--wash-2); } .nt { margin-left: 24px; padding: 0 8px; color: var(--text-muted); white-space: pre; } .nt.is-odd { color: var(--bad); font-weight: 600; }
+.shop { container-type: inline-size; background: var(--surface); color: var(--text); font-size: 14px; line-height: 20px; }
+.shop header { display: flex; gap: 16px; align-items: center; padding: 14px 20px; border-bottom: 1px solid var(--line); } .shop header b { font-size: 16px; margin-right: auto; } .shop header span { color: var(--text-muted); } .shop .burger { display: none; }
+.shop .in { padding: 20px; display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 28px; align-items: start; max-width: 1000px; margin: 0 auto; } .shop h2 { font-size: 24px; line-height: 32px; grid-column: 1 / -1; }
+.shop .item { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); } .shop .item small { display: block; color: var(--text-muted); font-size: 13px; } .shop .pic { width: 64px; height: 64px; border-radius: 6px; background: var(--surface-2); display: grid; place-items: center; color: var(--c1); } .shop .pic svg { width: 44px; height: 44px; }
+.shop .sum { display: grid; gap: 10px; padding: 16px; border-radius: 8px; background: var(--bg); } .shop .sum div { display: flex; justify-content: space-between; } .shop .sum .tot { font-size: 18px; font-weight: 600; padding-top: 10px; border-top: 1px solid var(--line); } .shop .sum .pay { min-height: 40px; border: 0; border-radius: 6px; background: var(--primary); color: var(--on-primary); font-weight: 600; cursor: pointer; }
+@container (max-width: 700px) { .shop .in { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 16px; } .shop header .nav { display: none; } .shop .burger { display: block; } }
+.app { height: 100vh; height: 100dvh; min-height: 520px; display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.tools { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; padding: var(--sp-2) var(--sp-4); border-bottom: 1px solid var(--line); } .tools .grow { flex: 1; } .st { font-weight: 600; margin-left: var(--sp-2); }
+.mid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; min-height: 0; } .side { border-left: 1px solid var(--line); overflow: auto; padding: 0 var(--sp-4) var(--sp-4); } .side section { padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); } .side section:last-child { border: 0; } .side h2 { font-size: var(--fs-14); font-weight: 600; margin-bottom: var(--sp-2); }
+.vars { display: grid; gap: 2px; } .vars > div { padding: 2px 6px; margin: 0 -6px; border-radius: 4px; overflow-wrap: anywhere; } .vars .key { color: var(--accent); } .vars .is-new { background: color-mix(in oklab, var(--c4) 13%, var(--surface)); } .odd, .odd * { color: var(--bad) !important; font-weight: 600; }
+.fr { display: flex; justify-content: space-between; width: 100%; gap: var(--sp-3); border: 0; background: none; color: var(--text); padding: 4px 6px; margin: 0; min-height: 30px; align-items: center; border-radius: 4px; cursor: pointer; text-align: left; } .fr:hover { background: var(--wash-1); } .fr[aria-current] { background: var(--wash-accent); font-weight: 600; } .fr small { color: var(--text-muted); font-weight: 400; }
+.wt { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; } .add { display: flex; gap: var(--sp-2); margin-top: var(--sp-2); }
+.page { grid-row: 2; position: relative; min-height: 0; overflow: auto; background: var(--surface); } .page::after { content: ""; position: fixed; inset: 0; min-height: 100%; background: var(--scrim); opacity: .5; pointer-events: none; } .page.is-free::after { display: none; }
+.pill { position: absolute; z-index: 3; left: 50%; top: 14px; transform: translateX(-50%); width: max-content; max-width: calc(100% - 24px); display: flex; flex-wrap: wrap; gap: 4px var(--sp-3); align-items: center; padding: var(--sp-2) var(--sp-2) var(--sp-2) var(--sp-4); border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); } .pill p { min-width: 0; } .pill p b { display: block; font-weight: 600; } .pill p span { overflow-wrap: anywhere; } .bt { display: flex; gap: 2px; }
+@media (max-width: 859px) { .mid { grid-template-columns: minmax(0, 1fr); grid-template-rows: 46% minmax(0, 1fr); } .side { border: 0; border-top: 1px solid var(--line); } .tools { padding: var(--sp-2) var(--sp-3); } .tools .grow { display: none; } .st { order: -1; flex: 1 1 100%; margin: 0; } .ln { grid-template-columns: 58px max-content max-content; } .pill { left: 12px; right: 12px; transform: none; width: auto; justify-content: space-between; } .fr { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="app"><h1 class="ui-sr">Debugger</h1><div class="tools" id="tools"></div><div id="box" style="display:contents"></div></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], ic = (n) => ui.icon(n, 'sm'), esc = ui.escape;
+/* A value in one line; objects and lists open when pressed. */
+const flat = (v) => (typeof v === 'string' ? `<span class="s">"${esc(v)}"</span>` : typeof v === 'number' ? `<span class="n">${v}</span>` : typeof v === 'function' ? `<span class="k">function</span> ${esc(v.name)}` : v && typeof v === 'object' ? (Array.isArray(v) ? `(${v.length}) […]` : '{…}') : `<span class="k">${v}</span>`);
+const short = (v) => (Array.isArray(v) ? `(${v.length}) [${v.slice(0, 3).map(flat).join(', ')}${v.length > 3 ? ', …' : ''}]` : `{${Object.keys(v).slice(0, 3).map((k) => `${esc(k)}: ${flat(v[k])}`).join(', ')}${Object.keys(v).length > 3 ? ', …' : ''}}`);
+const val = (v, open) => (v && typeof v === 'object' ? (v instanceof Error ? `<span style="color:var(--bad)">${esc(String(v))}</span>` : `<details ${open ? 'open' : ''}><summary>${short(v)}</summary><div class="in">${Object.keys(v).map((k) => `<div><span class="key">${esc(k)}</span>: ${val(v[k])}</div>`).join('') || '<span class="cm">empty</span>'}</div></details>`) : flat(v));
+const hl = (t) => esc(t).replace(/(\/\/.*$)|(&#39;.*?&#39;|'.*?'|&quot;.*?&quot;)|\b(function|const|let|return|for|of|if|await|async)\b|\b(\d+)\b(?!;?&)/g, (m, a, b, d, e) => (a ? `<span class="cm">${m}</span>` : b ? `<span class="s">${m}</span>` : d ? `<span class="k">${m}</span>` : e ? `<span class="n">${m}</span>` : m));
+const CODE = `function lineTotal(item) {
+  return item.price * item.qty;
+}
+
+function subtotal(items) {
+  let sum = 0;
+  for (const item of items) {
+    sum += lineTotal(item);
+  }
+  return sum;
+}
+
+function percentOff(answer) {
+  const rule = answer.discounts[0];
+  return rule?.percent / 100;
+}
+
+function showTotal(basket, answer) {
+  const before = subtotal(basket.items);
+  const off = percentOff(answer);
+  const total = before - before * off;
+  basket.total = total;
+  return total;
+}
+
+showTotal(basket, answer);`.split('\n');
+/* Runs the program above once and keeps what was true before every line. Stepping only moves through this list. */
+function trace() { const T = [], F = [], basket = { items: [{ name: 'Cast iron pan', price: 89, qty: 1 }, { name: 'Bread knife', price: 64.5, qty: 2 }, { name: 'Kettle', price: 60, qty: 1 }], code: 'WINTER10', total: 278 }, answer = { code: 'WINTER10', discounts: [] };
+  const at = (line) => { F.at(-1).line = line; T.push({ depth: F.length, line, frames: structuredClone(F) }); }, into = (fn, vars) => F.push({ fn, vars, line: 0 }), v = () => F.at(-1).vars;
+  const lineTotal = (item) => { into('lineTotal', { item }); at(2); F.pop(); return item.price * item.qty; };
+  const subtotal = (items) => { into('subtotal', { items }); at(6); v().sum = 0; for (const item of items) { delete v().item; at(7); v().item = item; at(8); v().sum += lineTotal(item); } delete v().item; at(7); at(10); const s = v().sum; F.pop(); return s; };
+  const percentOff = (a) => { into('percentOff', { answer: a }); at(14); v().rule = a.discounts[0]; at(15); const p = v().rule?.percent / 100; F.pop(); return p; };
+  into('page', { basket, answer }); at(26); into('showTotal', { basket, answer }); at(19); v().before = subtotal(basket.items); at(20); v().off = percentOff(answer); at(21); v().total = v().before - v().before * v().off; at(22); basket.total = v().total; at(23); F.pop(); T.push({ depth: 1, line: 26, end: true, frames: structuredClone(F) }); return T; }
+const TR = trace(), same = (a, b) => JSON.stringify(a, (k, x) => (Number.isNaN(x) ? 'NaN' : x === undefined ? 'undef' : x)) === JSON.stringify(b, (k, x) => (Number.isNaN(x) ? 'NaN' : x === undefined ? 'undef' : x));
+/* Values written at the end of the lines of this function that have already run. */
+const NOTE = { sum: 6, item: 7, rule: 14, before: 19, off: 20, total: 21 };
+const notes = (f) => Object.fromEntries(Object.entries(NOTE).filter(([k]) => f && k in f.vars && (f.fn !== 'lineTotal')).map(([k, l]) => [l, `${k} = ${f.vars[k] && typeof f.vars[k] === 'object' ? f.vars[k].name || '{…}' : f.vars[k]}`]));
+const PIC = ['<path d="M4 20h24v4a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6zM28 22h14" />', '<path d="M4 26 30 8c4 6 2 12-4 14zM8 29l-4 9" />', '<path d="M12 18h18l4 20H8zM14 18a7 7 0 0 1 14 0M33 24l8-4M19 10h4" />'].map((d) => `<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${d}</svg>`);
+const ITEMS = [['Cast iron pan, 28 cm', 1, 89], ['Bread knife with olive wood handle', 2, 64.5], ['Stovetop kettle, 1.2 L', 1, 60]];
+const shop = ({ total = '$250.20', off = '', pics = 3 } = {}) => `<div class="shop"><header><b>Harrow Street Kitchen</b><span class="nav">Pans</span><span class="nav">Knives</span><span class="nav">Kettles</span><span>Basket 4</span></header><div class="in"><h2>Your basket</h2><div class="items">${ITEMS.map((x, i) => `<div class="item"><span class="pic">${i < pics ? PIC[i] : ''}</span><span>${x[0]}<small>Quantity ${x[1]}</small></span><span class="ui-num">${ui.money(x[1] * x[2])}</span></div>`).join('')}</div><div class="sum"><div><span>Goods</span><span class="ui-num">$278.00</span></div><div><span>Code WINTER10</span><span class="ui-num">${off || '−$27.80'}</span></div><div class="tot"><span>Total</span><span class="ui-num">${total}</span></div><button class="pay" type="button">Check out</button></div></div></div>`;
+let i, frame, bps, view = 'panel', watch, tries;
+const S = () => TR[i], F = () => S().frames, top_ = () => F().length - 1, bad = (v) => Number.isNaN(v) || v === undefined;
+const goTo = (n, w) => { i = n; frame = top_(); draw(); const s = S(); ui.say(s.end ? 'Finished' : `Line ${s.line}, ${F().at(-1).fn}`); if (w) ($(`${w}:not(:disabled)`) || $('[data-a]')).focus({ preventScroll: true }); };
+const find = (ok) => { for (let n = i + 1; n < TR.length; n++) if (ok(TR[n])) return n; return TR.length - 1; };
+const ACT = { go: () => goTo(find((s) => bps.has(s.line) && !s.end), '[data-a="go"]'), over: () => goTo(find((s) => s.depth <= S().depth), '[data-a="over"]'), into: () => goTo(Math.min(i + 1, TR.length - 1), '[data-a="into"]'), out: () => goTo(find((s) => s.depth < S().depth), '[data-a="out"]'), again: () => { i = 0; tries = []; if (bps.has(26)) goTo(0, '[data-a="go"]'); else ACT.go(); } };
+const SV = { over: '<path d="M3 11a7 7 0 0 1 13-2M16 4v5h-5"/><circle cx="10" cy="15" r="1.800" fill="currentColor"/>', into: '<path d="M10 3v8M6 8l4 4 4-4"/><circle cx="10" cy="16" r="1.800" fill="currentColor"/>', out: '<path d="M10 12V4M6 7l4-4 4 4"/><circle cx="10" cy="16" r="1.800" fill="currentColor"/>' }, sv = (n) => `<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round">${SV[n]}</svg>`;
+const btns = (small) => (S().end ? `<button class="ui-btn ${small ? '' : 'ui-btn--primary'}" data-a="again">${ic('refresh')}Run again</button>` : `<button class="ui-btn ${small ? 'ui-btn--icon ui-btn--ghost' : 'ui-btn--primary'}" data-a="go" data-ui-tip="Go on to the next breakpoint, F8" aria-label="Go on">${ui.icon('play')}${small ? '' : 'Go on'}</button>${[['over', 'Step over', 'F10'], ['into', 'Step into', 'F11'], ['out', 'Step out', 'Shift F11']].map(([a, t, k]) => `<button class="ui-btn ${small ? 'ui-btn--icon ui-btn--ghost' : ''}" data-a="${a}" data-ui-tip="${t}, ${k}" aria-label="${t}" ${a === 'out' && S().depth === 1 ? 'disabled' : ''}>${sv(a)}${small ? '' : { over: 'Over', into: 'Into', out: 'Out' }[a]}</button>`).join('')}`);
+const where = () => (S().end ? `Finished. Total is ${F()[0].vars.basket.total}` : `Stopped at line ${S().line}, in ${F().at(-1).fn}`);
+const ev = (t) => { const v = Object.assign({}, F()[0].vars, F()[frame].vars); try { return new Function(...Object.keys(v), `return (${t})`)(...Object.values(v)); } catch (e) { return e; } };
+const vars = () => { const f = F()[frame], p = TR[i - 1]?.frames[frame], old = p && p.fn === f.fn ? p.vars : null; return Object.keys(f.vars).map((k) => `<div class="${old && !(k in old && same(old[k], f.vars[k])) ? 'is-new' : ''}"><span class="key">${k}</span>: <span class="val ${bad(f.vars[k]) ? 'odd' : ''}">${val(f.vars[k])}</span></div>`).join('') || '<div class="ui-muted">None yet</div>'; };
+function code() { const f = F()[frame], N = notes(f); return CODE.map((t, n) => { const l = n + 1, now = !S().end && f.line === l, o = N[l]; return `<div class="ln${now ? (frame === top_() ? ' is-now' : ' is-up') : ''}" ${now ? 'aria-current="true"' : ''}><button type="button" data-l="${l}" aria-pressed="${bps.has(l)}" aria-label="Breakpoint on line ${l}" tabindex="${l === f.line || (S().end && l === 1) ? 0 : -1}">${l}</button><pre>${hl(t) || ' '}</pre>${o ? `<span class="nt${/NaN|undefined/.test(o) ? ' is-odd' : ''}">${esc(o)}</span>` : ''}</div>`; }).join(''); }
+function draw() {
+  if (view === 'bar') { $('#tools').hidden = true; const tot = S().end ? 'NaN' : '…', l = CODE[S().line - 1].trim(); $('#box').innerHTML = `<div class="page${S().end ? ' is-free' : ''}">${shop({ total: S().end ? `$${tot}` : '$278.00', off: S().end ? '−$NaN' : '…' })}<div class="pill" role="toolbar" aria-label="Debugger"><p><b>${where()}</b><span class="mono">${S().end ? '' : hl(l)}</span></p><div class="bt">${btns(true)}<button class="ui-btn" id="open">Open panel</button></div></div></div>`; $('#open').onclick = () => { view = 'panel'; draw(); $('#small').focus(); }; wire(); return; }
+  $('#tools').hidden = false; $('#tools').innerHTML = `${btns()}<span class="st" ${S().end ? 'style="color:var(--bad)"' : ''}>${where()}</span><span class="grow"></span><button class="ui-btn ui-btn--ghost" id="small">Small bar</button>`; $('#small').onclick = () => { view = 'bar'; draw(); $('#open').focus(); };
+  const keep = $('.code')?.scrollTop || 0; const keepS = $('.side')?.scrollTop || 0;
+  $('#box').innerHTML = `<div class="mid"><div class="code" role="group" aria-label="basket.js">${code()}</div><div class="side"><section><h2>Variables</h2><div class="vars mono">${vars()}</div></section><section><h2>Watch</h2><div class="vars mono">${watch.map((w, n) => { const v = ev(w); return `<div class="wt"><span><span class="key">${esc(w)}</span>: <span class="val ${bad(v) ? 'odd' : ''}">${v instanceof Error ? '<span class="cm">not known here</span>' : val(v)}</span></span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-rm="${n}" aria-label="Stop watching ${esc(w)}">${ic('x')}</button></div>`; }).join('')}</div><form class="add" id="addw"><input class="ui-input ui-input--sm mono" id="neww" aria-label="Expression to watch" placeholder="Add, such as before * off" autocomplete="off" spellcheck="false"></form></section><section><h2>Call stack</h2>${F().map((f, n) => `<button class="fr mono" data-f="${n}" ${n === frame ? 'aria-current="true"' : ''}>${f.fn}<small>line ${f.line}</small></button>`).reverse().join('')}</section><section><h2>Try here</h2><div class="vars mono" id="tries">${tries.map(([q, a]) => `<div>${esc(q)}<br>${val(a)}</div>`).join('')}</div><form class="add" id="tryf"><input class="ui-input ui-input--sm mono" id="tryi" aria-label="Try an expression with the values of this moment" placeholder="answer.discounts.length" autocomplete="off" spellcheck="false"></form></section></div></div>`;
+  $('.code').scrollTop = keep; $('.side').scrollTop = keepS; const n = $('.ln[aria-current]'), c = $('.code'); if (n && (n.offsetTop - c.offsetTop < c.scrollTop + 24 || n.offsetTop - c.offsetTop > c.scrollTop + c.clientHeight - 48)) c.scrollTop = n.offsetTop - c.offsetTop - c.clientHeight / 3; wire(); }
+function wire() { $$('[data-a]').forEach((b) => { b.onclick = () => ACT[b.dataset.a](); }); $$('[data-f]').forEach((b) => { b.onclick = () => { frame = +b.dataset.f; draw(); $(`[data-f="${frame}"]`).focus(); }; }); $$('[data-rm]').forEach((b) => { b.onclick = () => { watch.splice(+b.dataset.rm, 1); draw(); $('#neww').focus(); }; });
+  $$('[data-l]').forEach((b) => { b.onclick = () => { const l = +b.dataset.l, on = !bps.has(l); if (on && !CODE[l - 1].trim().replace('}', '')) { ui.toast('This line does nothing, so it cannot stop here'); return; } on ? bps.add(l) : bps.delete(l); b.setAttribute('aria-pressed', on); }; b.onkeydown = (e) => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key], n = $(`[data-l="${+b.dataset.l + d}"]`); if (d && n) { e.preventDefault(); b.tabIndex = -1; n.tabIndex = 0; n.focus(); } }; });
+  const sub = (f, i2, fn) => { if ($(f)) $(f).onsubmit = (e) => { e.preventDefault(); const v = $(i2).value.trim(); if (!v) return; fn(v); draw(); $(i2).focus(); }; }; sub('#addw', '#neww', (v) => watch.push(v)); sub('#tryf', '#tryi', (v) => { tries.push([v, ev(v)]); tries = tries.slice(-4); }); }
+addEventListener('keydown', (e) => { const a = e.key === 'F8' ? 'go' : e.key === 'F10' ? 'over' : e.key === 'F11' ? (e.shiftKey ? 'out' : 'into') : null; if (!a) return; e.preventDefault(); if (S().end) { if (a === 'go') ACT.again(); return; } if (a === 'out' && S().depth === 1) return; ACT[a](); });
+document.addEventListener('ui:state', () => { const s = ui.state; bps = new Set([20]); watch = ['basket.total']; tries = []; view = s === 'small-bar' ? 'bar' : 'panel'; i = TR.findIndex((x) => x.line === (s === 'inside-a-function' ? 15 : 20)); if (s === 'value-found') { i = TR.findIndex((x) => x.line === 21); watch.push('before * off'); tries = [['answer.discounts.length', 0]]; } if (s === 'finished') i = TR.length - 1; frame = top_(); draw(); });
+</script>
+</body>
+</html>

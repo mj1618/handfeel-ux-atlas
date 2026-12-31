@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time-travel debugger</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+:is(h1, h2, h3, p, ul, ol, dl, dd, figure, pre) { margin: 0; } ul, ol { padding: 0; list-style: none; } body { background: var(--surface); }
+.mono { font-family: var(--font-mono); font-size: var(--fs-13); line-height: 20px; } .k { color: var(--info); } .s { color: var(--good); } .n { color: var(--accent-2); } .cm { color: var(--text-muted); }
+.val details { display: inline-block; vertical-align: top; max-width: 100%; } .val summary { cursor: pointer; list-style-position: outside; margin-left: 14px; padding: 2px 0; min-width: 24px; overflow-wrap: anywhere; } .val .in { padding-left: 14px; display: grid; } .val .key { color: var(--accent); }
+.code { overflow: auto; min-width: 0; padding: var(--sp-2) 0; font-family: var(--font-mono); font-size: var(--fs-13); line-height: 24px; } .ln { display: grid; grid-template-columns: 52px max-content max-content; min-width: 100%; width: max-content; } .ln > button, .ln > .g { display: flex; align-items: center; justify-content: end; gap: 6px; height: 24px; padding: 0 10px 0 6px; border: 0; background: none; color: var(--text-muted); font: inherit; font-variant-numeric: tabular-nums; } .ln > button { cursor: pointer; } .ln > button::before { content: ""; width: 10px; height: 10px; border-radius: 50%; flex: none; } .ln > button:hover::before { box-shadow: inset 0 0 0 1.5px var(--bad); } .ln > button[aria-pressed="true"]::before { background: var(--bad); } .ln > button:focus-visible { outline-offset: -2px; }
+@media (max-width: 859px) { .ln .nt { grid-column: 2; justify-self: start; margin-left: 32px; } .ln { grid-template-columns: 58px max-content !important; } }
+.ln pre { font: inherit; } .ln.is-now { background: color-mix(in oklab, var(--c4) 13%, var(--surface)); box-shadow: inset 4px 0 var(--c4); } .ln.is-now > button, .ln.is-now > .g { color: var(--text); font-weight: 600; } .ln.is-up { background: var(--wash-2); } .nt { margin-left: 24px; padding: 0 8px; color: var(--text-muted); white-space: pre; } .nt.is-odd { color: var(--bad); font-weight: 600; }
+.app { height: 100vh; height: 100dvh; min-height: 540px; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+.tools { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); align-items: center; padding: var(--sp-3) var(--sp-4); border-bottom: 1px solid var(--line); } .tools .grow { flex: 1; } .tools h1 { font-size: var(--fs-16); font-weight: 600; }
+.mid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; min-height: 0; } .side { border-left: 1px solid var(--line); overflow: auto; padding: var(--sp-4); display: grid; gap: var(--sp-3); align-content: start; } .side h2 { font-size: var(--fs-16); font-weight: 600; }
+.ev { display: grid; } .ev button { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 0 var(--sp-3); align-items: baseline; border: 0; border-left: 2px solid var(--line); background: none; color: var(--text); text-align: left; padding: 7px var(--sp-3); cursor: pointer; } .ev button:hover { background: var(--wash-1); } .ev button[aria-current] { background: color-mix(in oklab, var(--c4) 12%, var(--surface)); border-color: var(--c4); } .ev small { font-size: var(--fs-13); color: var(--text-muted); } .ev [aria-current] small { color: var(--text); } .ev .is-later .mono { color: var(--text-muted); } .ev .odd { color: var(--bad) !important; font-weight: 600; } .ev .ln2 { grid-column: 2; }
+.tl { border-top: 1px solid var(--line); padding: var(--sp-3) var(--sp-4) var(--sp-4); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--sp-3) var(--sp-5); align-items: center; } .bt { display: flex; gap: var(--sp-2); } .track { position: relative; display: grid; gap: 3px; } .lane { position: relative; height: 18px; } .lane span { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: var(--surface-2); color: var(--text); font-size: var(--fs-12); line-height: 18px; padding: 0 5px; overflow: hidden; white-space: nowrap; border-right: 1px solid var(--surface); } .lane span.is-in { background: color-mix(in oklab, var(--c1) 26%, var(--surface)); }
+.track input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; } .head { position: absolute; top: -4px; bottom: -4px; width: 3px; margin-left: -1px; border-radius: 2px; background: var(--c2); pointer-events: none; } .track:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 6px; border-radius: 4px; } .mk { position: absolute; bottom: -9px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: var(--bad); pointer-events: none; }
+.now { min-width: 11em; font-variant-numeric: tabular-nums; }
+@media (max-width: 859px) { .mid { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); } .side { border: 0; border-top: 1px solid var(--line); } .tl { grid-template-columns: minmax(0, 1fr); padding: var(--sp-4); } .bt { justify-content: space-between; } .bt .ui-btn { flex: 1; } .now { min-width: 0; } .lane span { font-size: 0; } .lane { height: 14px; } .ev button { min-height: 44px; } }
+button.nt { border: 0; background: none; font: inherit; cursor: pointer; border-radius: 4px; text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; } button.nt:hover { background: var(--wash-2); }
+</style>
+</head>
+<body>
+<main class="app"><div class="tools"><h1>What the page did when the code was applied</h1><span class="grow"></span><span class="now ui-muted" id="now"></span></div>
+  <div class="mid"><div class="code" id="code" tabindex="0" role="region" aria-label="basket.js at this step"></div><div class="side"><div class="ui-field"><label class="ui-label" for="who">History of a value</label><span class="ui-select"><select id="who"></select></span></div><div class="ev" id="ev"></div></div></div>
+  <div class="tl"><div class="bt"><button class="ui-btn" id="back"></button><button class="ui-btn" id="fwd"></button></div><div class="track" id="track"></div></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], ic = (n) => ui.icon(n, 'sm'), esc = ui.escape;
+/* A value in one line; objects and lists open when pressed. */
+const flat = (v) => (typeof v === 'string' ? `<span class="s">"${esc(v)}"</span>` : typeof v === 'number' ? `<span class="n">${v}</span>` : typeof v === 'function' ? `<span class="k">function</span> ${esc(v.name)}` : v && typeof v === 'object' ? (Array.isArray(v) ? `(${v.length}) […]` : '{…}') : `<span class="k">${v}</span>`);
+const short = (v) => (Array.isArray(v) ? `(${v.length}) [${v.slice(0, 3).map(flat).join(', ')}${v.length > 3 ? ', …' : ''}]` : `{${Object.keys(v).slice(0, 3).map((k) => `${esc(k)}: ${flat(v[k])}`).join(', ')}${Object.keys(v).length > 3 ? ', …' : ''}}`);
+const val = (v, open) => (v && typeof v === 'object' ? (v instanceof Error ? `<span style="color:var(--bad)">${esc(String(v))}</span>` : `<details ${open ? 'open' : ''}><summary>${short(v)}</summary><div class="in">${Object.keys(v).map((k) => `<div><span class="key">${esc(k)}</span>: ${val(v[k])}</div>`).join('') || '<span class="cm">empty</span>'}</div></details>`) : flat(v));
+const hl = (t) => esc(t).replace(/(\/\/.*$)|(&#39;.*?&#39;|'.*?'|&quot;.*?&quot;)|\b(function|const|let|return|for|of|if|await|async)\b|\b(\d+)\b(?!;?&)/g, (m, a, b, d, e) => (a ? `<span class="cm">${m}</span>` : b ? `<span class="s">${m}</span>` : d ? `<span class="k">${m}</span>` : e ? `<span class="n">${m}</span>` : m));
+const CODE = `function lineTotal(item) {
+  return item.price * item.qty;
+}
+
+function subtotal(items) {
+  let sum = 0;
+  for (const item of items) {
+    sum += lineTotal(item);
+  }
+  return sum;
+}
+
+function percentOff(answer) {
+  const rule = answer.discounts[0];
+  return rule?.percent / 100;
+}
+
+function showTotal(basket, answer) {
+  const before = subtotal(basket.items);
+  const off = percentOff(answer);
+  const total = before - before * off;
+  basket.total = total;
+  return total;
+}
+
+showTotal(basket, answer);`.split('\n');
+/* Runs the program above once and keeps what was true before every line. Stepping only moves through this list. */
+function trace() { const T = [], F = [], basket = { items: [{ name: 'Cast iron pan', price: 89, qty: 1 }, { name: 'Bread knife', price: 64.5, qty: 2 }, { name: 'Kettle', price: 60, qty: 1 }], code: 'WINTER10', total: 278 }, answer = { code: 'WINTER10', discounts: [] };
+  const at = (line) => { F.at(-1).line = line; T.push({ depth: F.length, line, frames: structuredClone(F) }); }, into = (fn, vars) => F.push({ fn, vars, line: 0 }), v = () => F.at(-1).vars;
+  const lineTotal = (item) => { into('lineTotal', { item }); at(2); F.pop(); return item.price * item.qty; };
+  const subtotal = (items) => { into('subtotal', { items }); at(6); v().sum = 0; for (const item of items) { delete v().item; at(7); v().item = item; at(8); v().sum += lineTotal(item); } delete v().item; at(7); at(10); const s = v().sum; F.pop(); return s; };
+  const percentOff = (a) => { into('percentOff', { answer: a }); at(14); v().rule = a.discounts[0]; at(15); const p = v().rule?.percent / 100; F.pop(); return p; };
+  into('page', { basket, answer }); at(26); into('showTotal', { basket, answer }); at(19); v().before = subtotal(basket.items); at(20); v().off = percentOff(answer); at(21); v().total = v().before - v().before * v().off; at(22); basket.total = v().total; at(23); F.pop(); T.push({ depth: 1, line: 26, end: true, frames: structuredClone(F) }); return T; }
+const TR = trace(), same = (a, b) => JSON.stringify(a, (k, x) => (Number.isNaN(x) ? 'NaN' : x === undefined ? 'undef' : x)) === JSON.stringify(b, (k, x) => (Number.isNaN(x) ? 'NaN' : x === undefined ? 'undef' : x));
+/* Values written at the end of the lines of this function that have already run. */
+const NOTE = { sum: 6, item: 7, rule: 14, before: 19, off: 20, total: 21 };
+const notes = (f) => Object.fromEntries(Object.entries(NOTE).filter(([k]) => f && k in f.vars && (f.fn !== 'lineTotal')).map(([k, l]) => [l, `${k} = ${f.vars[k] && typeof f.vars[k] === 'object' ? f.vars[k].name || '{…}' : f.vars[k]}`]));
+const WHO = [['basket.total', 'the basket total', (s) => s.frames[0].vars.basket.total], ...[['total', 'showTotal'], ['off', 'showTotal'], ['before', 'showTotal'], ['rule', 'percentOff'], ['sum', 'subtotal']].map(([k, fn]) => [k, `in ${fn}`, (s) => { const f = s.frames.find((x) => x.fn === fn); return f && k in f.vars ? f.vars[k] : null; }])];
+let i = 0, who = 0; const N = TR.length, odd = (v) => Number.isNaN(v) || v === undefined, say = (v) => (v && typeof v === 'object' ? '{…}' : String(v));
+/* Every step after which the value is another one, with the line that did it in the function that owns the value. */
+const by = (w, n) => { if (!n) return { line: null }; const p = TR[n - 1].frames, own = p.findLast((f) => f.fn === (WHO[w][1].startsWith('in ') ? WHO[w][1].slice(3) : 'showTotal')) || p.at(-1); return { line: own.line, via: p.at(-1) === own ? '' : p.at(-1).fn }; };
+const changes = (w) => { const g = WHO[w][2], L = []; let old = null, seen = false; TR.forEach((s, n) => { const v = g(s); if (v === null) return; if (!seen || !Object.is(v, old)) { L.push({ n, v, from: seen ? old : null, ...by(w, n), first: !seen }); } old = v; seen = true; }); return L; };
+/* Which function runs from which step to which */
+const lanes = () => [0, 1, 2, 3].map((d) => { const L = []; TR.forEach((s, n) => { const f = s.frames[d]?.fn, a = L.at(-1); if (!f) return; if (a && a.to === n && a.fn === f) a.to = n + 1; else L.push({ fn: f, from: n, to: n + 1 }); }); return L; });
+const LN = lanes();
+$('#who').innerHTML = WHO.map((w, n) => `<option value="${n}">${w[0]}, ${w[1]}</option>`).join('');
+$('#track').innerHTML = `${LN.map((L) => `<div class="lane" aria-hidden="true">${L.map((a) => `<span data-a="${a.from}" data-b="${a.to}" style="left:${a.from / N * 100}%;width:${(a.to - a.from) / N * 100}%">${a.fn === 'page' ? 'Code WINTER10 applied' : a.fn}</span>`).join('')}</div>`).join('')}<span id="mks"></span><span class="head" id="head"></span><input type="range" id="t" min="0" max="${N - 1}" step="1" aria-label="Moment in the recording">`;
+$('#back').innerHTML = `${ic('arrow-left')}Step back`; $('#fwd').innerHTML = `Step on${ic('arrow-right')}`;
+function draw() { const s = TR[i], f = s.frames.at(-1), nt = notes(f), C = changes(who); $('#t').value = i; $('#t').setAttribute('aria-valuetext', `Step ${i + 1} of ${N}, line ${s.line} in ${f.fn}`); $('#now').textContent = s.end ? `Step ${N} of ${N}, the end` : `Step ${i + 1} of ${N}, line ${s.line}`; $('#head').style.left = `${(i + .5) / N * 100}%`; $$('.lane span').forEach((e) => e.classList.toggle('is-in', i >= +e.dataset.a && i < +e.dataset.b)); $('#back').disabled = i === 0; $('#fwd').disabled = i === N - 1;
+  $('#code').innerHTML = CODE.map((t, n) => { const l = n + 1, now = s.line === l && !s.end, o = nt[l]; return `<div class="ln${now ? ' is-now' : ''}" ${now ? 'aria-current="true"' : ''}><span class="g">${l}</span><pre>${hl(t) || ' '}</pre>${o ? `<button type="button" class="nt${/NaN|undefined/.test(o) ? ' is-odd' : ''}" data-w="${o.split(' ')[0]}" aria-label="${esc(o)}. Show its history">${esc(o)}</button>` : ''}</div>`; }).join(''); $$('[data-w]').forEach((b) => { const w = WHO.findIndex((x) => x[0] === b.dataset.w); if (w < 0) { b.replaceWith(Object.assign(document.createElement('span'), { className: b.className, textContent: b.textContent })); return; } b.onclick = () => { who = w; $('#who').value = w; draw(); $('#who').focus(); }; }); const e = $('#code .is-now'), c = $('#code'); if (e) { const y = e.offsetTop - c.offsetTop; if (y < c.scrollTop + 24 || y > c.scrollTop + c.clientHeight - 60) c.scrollTop = Math.max(0, y - c.clientHeight / 3); }
+  const cur = C.findLast((x) => x.n <= i); $('#mks').innerHTML = C.filter((x) => !x.first).map((x) => `<span class="mk" style="left:${(x.n + .5) / N * 100}%"></span>`).join('');
+  $('#ev').innerHTML = C.map((x) => `<button type="button" data-n="${x.n}" class="${x.n > i ? 'is-later' : ''}" ${x === cur ? 'aria-current="true"' : ''}><small>Step ${x.n + 1}</small><span class="mono">${x.first ? '' : `${say(x.from)} → `}<span class="${odd(x.v) ? 'odd' : ''}">${say(x.v)}</span></span><small class="ln2">${x.line ? `${x.first ? 'Set' : 'Changed'} by line ${x.line}${x.via ? `, from ${x.via}` : ''}` : 'At the start'}</small></button>`).join(''); $$('#ev button').forEach((b) => { b.onclick = () => { const n = +b.dataset.n; i = Math.max(0, n - 1); draw(); $$('#ev button').forEach((x) => (x.dataset.n === b.dataset.n ? x.setAttribute('aria-current', 'true') : x.removeAttribute('aria-current'))); $(`#ev [data-n="${n}"]`).focus(); }; }); }
+const go = (n) => { i = Math.max(0, Math.min(N - 1, n)); draw(); };
+$('#t').oninput = (e) => go(+e.target.value); $('#back').onclick = () => { go(i - 1); if (!i) $('#fwd').focus(); }; $('#fwd').onclick = () => { go(i + 1); if (i === N - 1) $('#back').focus(); }; $('#who').onchange = (e) => { who = +e.target.value; draw(); };
+addEventListener('keydown', (e) => { if (e.target.closest('select, input') || e.metaKey || e.ctrlKey) return; if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); go(i + (e.key === 'ArrowLeft' ? -1 : 1)); } if (e.key === 'Home') go(0); if (e.key === 'End') go(N - 1); });
+document.addEventListener('ui:state', () => { const s = ui.state; who = { 'where-it-went-wrong': 2, start: 0 }[s] || 0; $('#who').value = who; const at = (l) => TR.findIndex((x) => x.line === l); i = { start: 0, 'where-it-went-wrong': at(15), 'inside-a-loop': TR.findIndex((x) => x.frames.at(-1).vars.sum === 89 && x.line === 8) }[s] ?? N - 1; if (s === 'inside-a-loop') { who = 5; $('#who').value = 5; } draw(); });
+</script>
+</body>
+</html>

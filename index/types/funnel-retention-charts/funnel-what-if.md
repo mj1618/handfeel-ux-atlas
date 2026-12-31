@@ -89,3 +89,4 @@ One column. A bar stays at the bottom with customers and gain, so the result is 
 - [Funnel chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/funnel-retention-charts/funnel-chart.md): One bar per step, shorter each time, with the number lost written between them.
 - [Cash flow forecast](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/cash-flow-forecast.md) in Budgets and cash forecasts: The bank balance ahead as a line, with the lowest day marked and what-ifs you switch on.
 - [Forecast by close date](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines/what-will-come-in.md) in Sales pipelines: One column per month against its goal. Drag a deal to the month it will close.
+- Alternative to [What-if sliders](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-results/what-if-sliders.md) in What a model found and why: Move a slider for each fact and see the predicted chance change at once.

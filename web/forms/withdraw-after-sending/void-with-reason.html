@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Void a document with a reason</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, dl, dd, ul, fieldset { margin: 0; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.page { max-width: 1040px; margin-inline: auto; }
+.big { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+@media (max-width: 640px) { .big { font-size: 28px; line-height: 36px; } }
+.hd { display: flex; flex-wrap: wrap; gap: var(--sp-4); justify-content: space-between; align-items: center; } .hd > div:first-child { flex: 1 1 300px; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--sp-8); align-items: start; }
+.pp { padding: var(--sp-8); display: grid; gap: var(--sp-4); max-width: none; position: relative; overflow: hidden; }
+.pp .stamp { position: absolute; inset: 0; display: grid; place-items: center; font-size: 110px; font-weight: 700; letter-spacing: .08em; color: var(--bad); transform: rotate(-18deg); pointer-events: none; -webkit-text-stroke: 3px var(--bad); -webkit-text-fill-color: transparent; }
+.row { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: var(--sp-3); }
+.sg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3); margin-top: var(--sp-4); } .sg div { border-top: 1px solid var(--line-field); padding-top: 6px; font-size: var(--fs-13); overflow-wrap: anywhere; } .sg em { display: block; min-height: 34px; font-size: var(--fs-20); }
+.why { padding: var(--sp-4); background: var(--surface-2); border-radius: var(--r-md); }
+.hear { display: grid; gap: var(--sp-2); padding: 0; list-style: none; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .two aside { order: -1; } }
+@media (max-width: 640px) { .pp { padding: var(--sp-4); } .pp .stamp { font-size: 76px; } .sg em { font-size: var(--fs-16); line-height: 20px; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="hd"><div><h1 class="ui-title" id="ttl" tabindex="-1"></h1><p class="ui-muted" id="sub"></p></div><div class="ui-row" id="act"></div></header>
+  <div class="two">
+    <article class="ui-paper pp" aria-label="The document"><h2 class="ui-title">Service agreement 2027</h2><p>Harrow Street Studio looks after the website of Bellbird Primary School for twelve months.</p><div class="row"><span>Starts on</span><b>1 February 2027</b></div><div class="row"><span>Monthly fee</span><b>$1,450.00</b></div><div class="sg"><div><em>Ailsa McKinnon</em>Ailsa McKinnon</div><div><em id="s1"></em>Theo Lindqvist</div><div><em id="s2"></em>Priya Raghunathan</div></div><div class="stamp" id="stamp" hidden aria-hidden="true">VOID</div></article>
+    <aside class="ui-stack"><div class="why" id="why" hidden></div><h2>People who sign</h2><ul class="ui-list ui-list--flush" id="who"></ul></aside>
+  </div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="void" data-ui-strict aria-labelledby="vt"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="vt">Void this document?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><p>Nobody can sign it any more, and Ailsa's signature no longer counts. This cannot be undone.</p>
+    <fieldset class="ui-choices"><legend>Reason</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="r" value="The price is wrong. You will get a new version." autofocus><span>The price is wrong</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="r" value="We agreed to stop this. You need to do nothing."><span>No longer needed</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="r" value=""><span>Something else</span></label></fieldset>
+    <div class="ui-field"><label class="ui-label" for="msg">What they read</label><textarea class="ui-textarea" id="msg" rows="2" maxlength="200" aria-describedby="me"></textarea><p class="ui-error" id="me" hidden>Write a short reason. Ailsa and Theo get it by email.</p></div>
+    <div><p class="ui-strong">Who gets the email</p><ul class="hear" style="margin-top:6px"><li>Ailsa McKinnon, who signed</li><li>Theo Lindqvist, whose link stops working</li><li class="ui-muted">Not Priya Raghunathan: it never reached her</li></ul></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Keep it</button><button class="ui-btn ui-btn--danger" id="yes">Void and tell them</button></div></dialog>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date, today = D.today();
+const m = n => ui.money(n), m0 = n => ui.money(Math.round(n)).replace(/\.00$/, '');
+const day = d => `${d.getDate()} ${D.MONTHS[d.getMonth()]}` + (d.getFullYear() === today.getFullYear() || d - today < 9e9 && d > today ? '' : ' ' + d.getFullYear()), wday = d => `${D.DAYS[d.getDay()]} ${day(d)}`;
+let mode = 'out', why = '';
+function draw() {
+  const v = mode === 'void', d = mode === 'finished', c = mode === 'copied';
+  $('#ttl').textContent = c ? 'Service agreement 2027, second try' : 'Service agreement 2027';
+  $('#sub').textContent = v ? 'Void since today, 2:41 pm. Kept here for your records.' : d ? 'Everybody signed on 23 December. A finished document cannot be voided.' : c ? 'Draft. Nobody has it yet. Fix the price, then send it.' : 'Out for signature. Waiting for Theo Lindqvist since 22 December.';
+  $('#act').innerHTML = v ? '<button class="ui-btn ui-btn--primary" id="copy">Copy and send again</button>' : d ? '<button class="ui-btn" id="end">Write an agreement to end it</button>' : c ? '<button class="ui-btn" id="old">Back to the void one</button>' : '<button class="ui-btn ui-btn--danger-quiet" data-ui-dialog="void" id="open">Void document</button>';
+  $('#stamp').hidden = !v; $('#why').hidden = !v; $('#why').innerHTML = `<p class="ui-strong">Reason</p><p>${esc(why)}</p>`;
+  $$('.sg em').forEach((e, i) => { e.textContent = c ? '' : i === 0 ? 'Ailsa McKinnon' : d ? ['', 'Theo Lindqvist', 'Priya Raghunathan'][i] : ''; });
+  $('#who').innerHTML = [['Ailsa McKinnon', 'Signed 22 December', 'Told by email'], ['Theo Lindqvist', 'Has it now', 'Told by email'], ['Priya Raghunathan', 'Signs last', 'Never got it']].map(([n, a, b], i) => `<li class="ui-list__row"><span class="ui-two ui-two--wrap"><span>${n}</span><small>${v ? b : d ? `Signed ${i ? 23 : 22} December` : c ? 'Has to sign' : a}</small></span></li>`).join('');
+}
+let typed = false;
+$('#msg').oninput = () => { typed = true; $('#me').hidden = true; $('#msg').removeAttribute('aria-invalid'); };
+$$('[name=r]').forEach(r => r.onchange = () => { $('#me').hidden = true; $('#msg').removeAttribute('aria-invalid'); if (!typed || !r.value) { ui.write($('#msg'), r.value); typed = false; } if (!r.value) $('#msg').focus(); });
+$('#yes').onclick = () => { const t = $('#msg').value.trim(), b = $('#yes'); if (t.length < 4) { $('#me').hidden = false; $('#msg').setAttribute('aria-invalid', 'true'); return $('#msg').focus(); } if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); why = t; mode = 'void'; ui.close('void'); draw(); setTimeout(() => $('#ttl').focus(), 60); }, 600); };
+document.addEventListener('click', e => { const id = e.target.closest('button')?.id; if (id === 'copy') { mode = 'copied'; draw(); $('#ttl').focus(); } if (id === 'old') { mode = 'void'; draw(); $('#copy').focus(); } if (id === 'end') ui.toast('This starts a new, short document that ends this one'); });
+document.addEventListener('ui:state', () => { const s = ui.state; mode = 'out'; why = 'The price is wrong. You will get a new version.'; if (s === 'voided') mode = 'void'; if (s === 'finished') mode = 'finished'; if (s === 'copied') mode = 'copied'; draw(); if (s === 'default') addEventListener('load', () => { ui.open('void', $('#open')); $('[name=r]').click(); }); });
+</script>
+</body>
+</html>

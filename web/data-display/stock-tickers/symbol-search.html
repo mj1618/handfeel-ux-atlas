@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-22">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Symbol search</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every option of this type */
+body { background: var(--surface); }
+  .px { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .px small { font-size: var(--fs-12); font-weight: var(--fw-regular); color: var(--text-muted); margin-left: 4px; }
+  .chg { display: inline-flex; align-items: center; gap: 2px; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--text-muted); }
+  .chg.is-up { color: var(--good); } .chg.is-down { color: var(--bad); } .chg .ui-icon { width: 14px; height: 14px; }
+  .code { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .spark { display: block; width: 100%; height: 100%; overflow: visible; } .spark path { fill: none; stroke: var(--text-muted); stroke-width: 1.5; vector-effect: non-scaling-stroke; stroke-linejoin: round; } .spark line { stroke: var(--line-press); stroke-dasharray: 2 3; vector-effect: non-scaling-stroke; }
+  .spark.is-up path { stroke: var(--good); } .spark.is-down path { stroke: var(--bad); }
+  .tick { border-radius: 4px; box-shadow: 0 0 0 3px transparent; transition: background-color .9s var(--ease-out), box-shadow .9s var(--ease-out); }
+  .tick.is-new { background: var(--wash-3); box-shadow: 0 0 0 3px var(--wash-3); transition-duration: 0s; }
+
+/* This option */
+.find { width: min(680px, 100%); margin: 0 auto; padding: 32px 16px; }
+  .panel { margin-top: 12px; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
+  .panel .ui-tab { min-width: 40px; justify-content: center; }
+  .panel .ui-tabs { margin-inline: 8px; }
+  .panel .ui-listbox { max-height: none; padding: 8px; }
+  .row { display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 56px; }
+  .row .ui-two > span { white-space: normal; }
+  .row .end { display: grid; justify-items: end; font-size: var(--fs-14); color: var(--text); } .row .end .chg { font-size: var(--fs-13); }
+  .head { display: flex; justify-content: space-between; align-items: center; }
+  .msg { padding: 28px 20px; }
+  .quote { padding: 24px; }
+  .quote .big { font-size: var(--fs-32); line-height: 1.15; font-weight: var(--fw-strong); } .quote .big small { font-size: var(--fs-16); }
+  .quote .pic { height: 96px; margin: 20px 0 8px; }
+  @media (max-width: 480px) { .find { padding-top: 16px; } .row { grid-template-columns: 68px minmax(0, 1fr) auto; gap: 8px; } .quote { padding: 20px 16px; } }
+</style>
+</head>
+<body>
+<main class="find">
+  <h1 class="ui-sr">Find a share, fund or coin</h1>
+  <div class="ui-control ui-control--xl"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" role="combobox" aria-expanded="true" aria-controls="hits" aria-autocomplete="list" aria-label="Find a share, fund, coin or currency" placeholder="Name or code" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+  <div class="panel" id="panel">
+    <div class="ui-tabs" id="kinds" role="tablist" aria-label="Show only"><button class="ui-tab" role="tab" aria-controls="res" data-value="all">All</button><button class="ui-tab" role="tab" aria-controls="res" data-value="share">Shares</button><button class="ui-tab" role="tab" aria-controls="res" data-value="fund">Funds</button><button class="ui-tab" role="tab" aria-controls="res" data-value="coin">Coins</button><button class="ui-tab" role="tab" aria-controls="res" data-value="currency">Currencies</button></div>
+    <div id="res"><p class="ui-small ui-muted" id="off" style="padding:12px 20px 0" hidden>Prices are not coming through. You can still find and open things.</p><div class="ui-listbox" id="hits" role="listbox" aria-label="Results"></div><div class="msg" id="none" hidden></div></div>
+  </div>
+  <section class="panel quote" id="quote" hidden aria-live="polite"></section>
+</main>
+
+<script>
+/* ---- The same data in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+const KIND = { share: 'Share', fund: 'Fund', coin: 'Coin', currency: 'Currency' };
+/* It is 2:41 pm in Sydney: Sydney is open, London, Frankfurt and New York are not. Coins and currencies never close. */
+const ALL = [
+  ['CLM', 'Calder Mining', 'share', 'Sydney', 'AUD', 14.62, 0.23, 'AU0000CLM011', ''],
+  ['CLM', 'Calder Mining', 'share', 'London', 'GBP', 7.48, 0.09, 'AU0000CLM011', ''],
+  ['CLMY', 'Calder Mining', 'share', 'New York', 'USD', 9.71, -0.04, 'US0000CLMY27', 'adr'],
+  ['CLD', 'Calder Rail Holdings', 'share', 'London', 'GBP', 3.31, -0.06, 'GB0000CLD034', 'trains'],
+  ['CALD', 'Calderwood Foods', 'share', 'New York', 'USD', 58.12, 1.07, 'US0000CALD48', ''],
+  ['HFG', 'Harbour Foods Group', 'share', 'Sydney', 'AUD', 24.86, 0.31, 'AU0000HFG055', 'harbour bakery hbk'],
+  ['TDV', 'Tidevale Energy', 'share', 'Sydney', 'AUD', 8.14, -0.22, 'AU0000TDV062', 'power wind'],
+  ['NPX', 'Northpoint Freight and Logistics International', 'share', 'New York', 'USD', 212.40, -3.18, 'US0000NPX079', ''],
+  ['ORL', 'Orla Health', 'share', 'Frankfurt', 'EUR', 41.55, 0, 'DE0000ORL086', 'medical'],
+  ['MWS', 'Marlow World Shares', 'fund', 'Sydney', 'AUD', 134.20, 0.74, 'IE0000MWS093', 'etf index global'],
+  ['MWS', 'Marlow World Shares', 'fund', 'London', 'USD', 89.12, 0.41, 'IE0000MWS093', 'etf index global'],
+  ['MWSE', 'Marlow World Shares', 'fund', 'Frankfurt', 'EUR', 79.36, 0.38, 'IE0000MWS093', 'etf index global'],
+  ['MGB', 'Marlow Government Bonds', 'fund', 'Sydney', 'AUD', 48.92, -0.03, 'AU0000MGB104', 'etf'],
+  ['BTC', 'Bitcoin', 'coin', 'Never closes', 'USD', 91240, 1385, '', 'crypto'],
+  ['ETH', 'Ether', 'coin', 'Never closes', 'USD', 3126.5, -41.2, '', 'crypto ethereum'],
+  ['AUD/USD', 'Australian dollar in US dollars', 'currency', 'Never closes', 'USD', 0.6641, -0.0012, '', 'fx exchange rate audusd'],
+  ['EUR/AUD', 'Euro in Australian dollars', 'currency', 'Never closes', 'AUD', 1.691, 0.0043, '', 'fx exchange rate euraud'],
+].map(([code, name, kind, market, cur, price, change, isin, words], n) => ({ id: `s${n}`, code, name, kind, market, cur, price, prev: price - change, isin, words, open: market === 'Sydney' || market === 'Never closes', seed: n * 97 + 13 }));
+const by = (code, market) => ALL.find((s) => s.code === code && (!market || s.market === market));
+const digits = (s) => s.kind === 'currency' ? 4 : 2;
+const num = (v, d = 2) => v.toLocaleString('en-AU', { minimumFractionDigits: d, maximumFractionDigits: d });
+const signed = (v, d = 2) => `${v > 0 ? '+' : v < 0 ? '\u2212' : ''}${num(Math.abs(v), d)}`;
+const pct = (s) => (s.price - s.prev) / s.prev * 100;
+const way = (v) => v > 0 ? 'is-up' : v < 0 ? 'is-down' : '';
+const arrow = (v) => v > 0 ? icon('arrow-up') : v < 0 ? icon('arrow-down') : '';
+const spoken = (v) => v > 0 ? 'up' : v < 0 ? 'down' : 'unchanged';
+const priceOf = (s) => `${num(s.price, digits(s))}<small>${s.cur}</small>`;
+/* how: percent or money */
+const change = (s, how = 'percent') => { const c = Number((s.price - s.prev).toFixed(digits(s))); return `<span class="chg ${way(c)}">${arrow(c)}<span class="ui-sr">${spoken(c)} </span>${how === 'money' ? signed(c, digits(s)) : `${signed(pct(s))}%`}</span>`; };
+/* A small line that starts at yesterday's close and ends at the price now */
+const line = (s, n = 28, spread = .012) => { let r = s.seed; const rnd = () => ((r = (r * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff) - .5; const out = []; let off = 0; for (let i = 0; i < n; i++) { const t = i / (n - 1); off = off * .7 + rnd() * spread; out.push(s.prev * (1 + off * Math.sin(Math.PI * t) * 1.6) + (s.price - s.prev) * t); } return out; };
+const spark = (s, pts = line(s)) => { const lo = Math.min(...pts, s.prev), hi = Math.max(...pts, s.prev), y = (v) => (30 - (v - lo) / (hi - lo || 1) * 28).toFixed(1); return `<svg class="spark ${way(s.price - pts[0])}" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><line x1="0" x2="100" y1="${y(pts[0])}" y2="${y(pts[0])}"/><path d="M${pts.map((v, i) => `${(i / (pts.length - 1) * 100).toFixed(1)} ${y(v)}`).join('L')}"/></svg>`; };
+/* Prices that move: every 2 seconds one or two open ones change a little */
+const live = { on: true, list: [], done() {}, r: 7 };
+const rnd = () => (live.r = (live.r * 16807) % 2147483647) / 2147483647;
+setInterval(() => {
+  if (!live.on || hf.paused) return;
+  const open = live.list.filter((s) => s.open); if (!open.length) return;
+  const moved = new Set([open[Math.floor(rnd() * open.length)], open[Math.floor(rnd() * open.length)]]);
+  for (const s of moved) { const step = 10 ** -digits(s); let by = Math.round(s.price * (rnd() - .48) * .003 / step) * step; if (!by) by = step; s.price = Number((s.price + by).toFixed(digits(s))); }
+  live.done([...moved]);
+}, 2000);
+const flash = (el) => { if (!el) return; el.classList.add('is-new'); requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove('is-new'))); };
+/* Finding: the whole code first, then its start, then the start of a word in the name, then anywhere */
+const score = (s, q) => { q = q.trim().toLowerCase(); if (!q) return 0; const c = s.code.toLowerCase(), n = s.name.toLowerCase(), all = `${c} ${n} ${s.market} ${s.cur} ${KIND[s.kind]} ${s.words} ${s.isin}`.toLowerCase(); if (c === q || c.replace('/', '') === q) return 100; if (s.isin.toLowerCase() === q) return 95; if (c.startsWith(q)) return 80; if (n.startsWith(q)) return 70; if (n.split(' ').some((w) => w.startsWith(q))) return 60; if (q.split(/\s+/).every((w) => all.split(/[\s/]+/).some((x) => x.startsWith(w)))) return 50; return q.length > 2 && n.includes(q) ? 30 : 0; };
+const find = (q, list = ALL) => list.map((s, i) => [score(s, q), s.open ? 0 : 1, i, s]).filter((x) => x[0]).sort((a, b) => b[0] - a[0] || a[1] - b[1] || a[2] - b[2]).map((x) => x[3]);
+/* One or two wrong letters in a name */
+const far = (a, b) => { let p = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { const r = [i]; for (let j = 1; j <= b.length; j++) r[j] = Math.min(p[j] + 1, r[j - 1] + 1, p[j - 1] + (a[i - 1] !== b[j - 1])); p = r; } return p[b.length]; };
+const near = (q, list = ALL) => { q = q.trim().toLowerCase(); return q.length < 3 ? [] : list.filter((s) => s.name.toLowerCase().split(' ').some((w) => w.length > 3 && far(q, w.slice(0, Math.max(q.length, w.length > q.length + 1 ? q.length : w.length))) <= (q.length > 5 ? 2 : 1))); };
+const mark = (t, q) => ui.mark(t, q);
+
+/* ---- This option ---- */
+const q = $('#q'), hits = $('#hits'), none = $('#none');
+let recent = [by('HFG'), by('BTC'), by('MWS', 'London')], kind = 'all', broken = false, chosen = null;
+const often = [by('CLM', 'Sydney'), by('MWS', 'Sydney'), by('AUD/USD')];
+const row = (s) => `<div class="ui-option row" role="option" data-id="${s.id}"><span class="code">${mark(s.code, q.value)}</span><span class="ui-two"><span>${mark(s.name, q.value)}</span><small>${KIND[s.kind]}${s.open && s.market !== 'Sydney' ? '' : `, ${s.market}`}</small></span><span class="end">${broken ? '<span class="ui-muted">No price</span>' : `<span class="px">${priceOf(s)}</span>${change(s)}`}</span></div>`;
+const group = (name, list, extra = '') => list.length ? `<div role="group" aria-label="${name}"><div class="ui-listbox__label head">${name}${extra}</div>${list.map(row).join('')}</div>` : '';
+const nav = ui.listbox(q, hits, { first: true, pick(o) { open(ALL.find((s) => s.id === o.dataset.id)); } });
+function draw() {
+  const text = q.value.trim(), ok = (s) => kind === 'all' || s.kind === kind;
+  let html = '', msg = '';
+  if (!text) {
+    const old = recent.filter(ok), more = (kind === 'all' ? often : ALL.filter(ok)).filter((s) => !old.includes(s));
+    html = group('Recent', old) + group(kind === 'all' ? 'Often looked up' : 'All', more);
+  } else {
+    const all = find(text), list = all.filter(ok);
+    if (list.length) html = list.map(row).join('');
+    else if (all.length) msg = `<p>No ${$('#kinds [aria-selected=true]').textContent.toLowerCase()} for “${esc(text)}”.</p><button class="ui-btn" id="every" style="margin-top:12px">Show all ${all.length}</button>`;
+    else { const close = near(text).filter(ok); if (close.length) html = group('Did you mean', close); else msg = `<p><b>Nothing called “${esc(text)}”</b></p><p class="ui-small ui-muted" style="margin-top:4px">Try the company name, its code such as CLM, or the 12 characters of its ISIN.</p>`; }
+  }
+  hits.innerHTML = html; hits.hidden = !html; none.innerHTML = msg; none.hidden = !msg; $('#off').hidden = !broken;
+  nav.refresh();
+}
+function open(s) {
+  chosen = s; recent = [s, ...recent.filter((x) => x !== s)].slice(0, 5);
+  q.value = `${s.code}  ${s.name}`; q.dispatchEvent(new Event('input', { bubbles: true }));
+  $('#panel').hidden = true; $('#quote').hidden = false; q.setAttribute('aria-expanded', 'false');
+  $('#quote').innerHTML = `<h2 class="ui-title">${esc(s.name)}</h2><p class="ui-muted">${s.code}, ${KIND[s.kind].toLowerCase()}${s.market === 'Never closes' ? '' : `, ${s.market}`}</p>
+    ${broken ? '<p style="margin-top:16px">No price right now. We keep trying.</p>' : `<p class="big px" id="now" style="margin-top:16px">${priceOf(s)}</p><p id="chg">${change(s, 'money')} (${signed(pct(s))}%) <span class="ui-muted">${s.open ? 'today' : 'last trading day'}</span></p><div class="pic">${spark(s)}</div><p class="ui-small ui-muted">${s.open ? 'Open now. Price at 2:41 pm.' : `${s.market} is closed. This is the last price.`}</p>`}
+    <button class="ui-btn" id="again" style="margin-top:20px"><i data-ui-icon="search"></i>Find another</button>`;
+  ui.settle($('#quote')); if (document.activeElement === q) q.select();
+}
+function back() { chosen = null; q.value = ''; q.dispatchEvent(new Event('input', { bubbles: true })); q.focus(); }
+q.addEventListener('input', () => { if (chosen && q.value === `${chosen.code}  ${chosen.name}`) return; chosen = null; $('#panel').hidden = false; $('#quote').hidden = true; q.setAttribute('aria-expanded', 'true'); draw(); });
+q.addEventListener('focus', () => { if (chosen) q.select(); });
+q.addEventListener('keydown', (e) => { if (e.key === 'Escape' && q.value) { e.preventDefault(); back(); } });
+document.addEventListener('click', (e) => { if (e.target.closest('#again')) back(); if (e.target.closest('#every')) { $('#kinds [data-value=all]').click(); q.focus(); } });
+$('#kinds').addEventListener('ui:change', (e) => { kind = e.detail.value; draw(); });
+let telling; q.addEventListener('input', () => { clearTimeout(telling); telling = setTimeout(() => { if (!chosen && q.value) ui.say(`${nav.all().length} results`); }, 600); });
+document.addEventListener('ui:state', () => { broken = ui.state === 'no-prices'; chosen = null; $('#panel').hidden = false; $('#quote').hidden = true; q.value = { typing: 'calder', 'no-prices': 'marlow', 'wrong-letter': 'caldar', none: 'zzq' }[ui.state] || ''; draw(); if (ui.state === 'chosen') open(by('CLM', 'Sydney')); });
+</script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What-if sliders</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-page { max-width: 1080px; margin-inline: auto; gap: var(--sp-6); } .ui-page :is(h1, h2, p) { margin: 0; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--sp-12); align-items: start; }
+  .facts { list-style: none; margin: 0; padding: 0; } .facts li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 12px 0 14px; border-bottom: 1px solid var(--line); } .facts label { font-weight: var(--fw-medium); } .facts .v { text-align: end; font-weight: var(--fw-strong); } .facts .ui-range { grid-column: 1 / -1; } .facts .was, .facts .can { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .facts .was { text-align: end; } .facts li.is-on .v { color: var(--accent); } .facts .ui-switch { justify-self: end; }
+  .res { position: sticky; top: 24px; display: grid; gap: var(--sp-4); padding: var(--sp-6); border-radius: var(--r-lg); background: var(--surface-2); } .big { font-size: 64px; line-height: 64px; font-weight: var(--fw-strong); letter-spacing: -.03em; font-variant-numeric: tabular-nums; } .res .say { font-weight: var(--fw-medium); }
+  .bar { position: relative; height: 12px; border-radius: 6px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-press); } .bar i { position: absolute; inset: 0 auto 0 0; border-radius: 6px; background: var(--accent); transition: width var(--dur-2) var(--ease-out); } .bar u { position: absolute; top: -5px; bottom: -5px; width: 3px; margin-left: -1px; border-radius: 2px; background: var(--text); box-shadow: 0 0 0 1px var(--surface-2); }
+  .res .ui-btn { background: var(--surface); } .acts { display: grid; gap: 8px; }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); } .res { order: -1; top: 0; z-index: 2; margin-inline: calc(var(--sp-4) * -1); border-radius: 0; padding: var(--sp-4); gap: var(--sp-2) var(--sp-3); grid-template-columns: auto minmax(0, 1fr); align-items: center; } .big { font-size: 44px; line-height: 44px; } .bar, .acts, #rough { grid-column: 1 / -1; } .acts { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <div class="ui-spread"><h1 class="ui-title">Will this order be sent back?</h1><span class="ui-select"><select id="order" aria-label="Order"></select></span></div>
+  <div class="two">
+    <section aria-labelledby="h1x"><h2 class="ui-small ui-muted" id="h1x" style="font-weight:400">Move something and see the chance change. What changes it most is on top.</h2><ol class="facts" id="facts"></ol></section>
+    <section class="res" aria-label="Chance"><div class="big" id="big"></div><div><p class="say">chance of being sent back</p><p class="ui-small ui-muted" id="from"></p></div><div class="bar" id="bar"><i></i><u title="Now"></u></div><p class="ui-small" id="rough" hidden></p><div class="acts"><button class="ui-btn" id="best">Bring it under 20%</button><button class="ui-btn" id="reset">Start again</button></div></section>
+  </div>
+</main>
+<script>
+/* The model: a small formula over six facts about an order, and 4,000 past orders to look at. Same shop, same model in every option. */
+  const FACTS = {
+    photos: { name: 'Photos on the product page', min: 1, max: 10, w: -.24, mid: 5, say: (v) => `${v} ${v === 1 ? 'photo' : 'photos'}` },
+    days: { name: 'Delivery time', min: 1, max: 14, w: .2, mid: 4, say: (v) => `${v} ${v === 1 ? 'day' : 'days'}` },
+    rating: { name: 'Product rating', min: 1, max: 5, step: .1, w: -.75, mid: 4.2, say: (v) => `${v.toFixed(1)} of 5` },
+    discount: { name: 'Discount', min: 0, max: 50, step: 5, w: .022, mid: 12, say: (v) => (v ? `${v}%` : 'None') },
+    first: { name: 'First order', min: 0, max: 1, w: .55, mid: .35, say: (v) => (v ? 'Yes' : 'No') },
+    price: { name: 'Price', min: 10, max: 400, step: 5, w: .002, mid: 85, say: (v) => `$${v}` },
+  };
+  const KEYS = Object.keys(FACTS), chance = (o) => 1 / (1 + Math.exp(2.3 - KEYS.reduce((t, k) => t + FACTS[k].w * (o[k] - FACTS[k].mid), 0)));
+  const PAST = (() => {
+    let s = 7; const r = () => { s = (s * 1103515245 + 12345) % 2147483648; return s / 2147483648; }, n = () => Math.sqrt(-2 * Math.log(r() + 1e-9)) * Math.cos(6.2832 * r()), fit = (x, a, b) => Math.min(b, Math.max(a, x));
+    return Array.from({ length: 4000 }, (_, i) => ({ no: 180 + i, days: Math.round(fit(4 + n() * 2.6, 1, 14)), photos: Math.round(fit(5 + n() * 2.3, 1, 10)), rating: Math.round(fit(4.2 + n() * .55, 1, 5) * 10) / 10, discount: r() < .5 ? 0 : Math.round(fit(24 + n() * 12, 5, 50) / 5) * 5, first: r() < .35 ? 1 : 0, price: Math.round(fit(Math.exp(4.1 + n() * .7), 10, 400) / 5) * 5 }));
+  })();
+  const $ = (id) => document.getElementById(id), pc = (p) => `${Math.round(p * 100)}%`;
+  const ORDERS = { 4182: ['Linen quilt', { photos: 2, days: 9, rating: 3.6, discount: 30, first: 1, price: 130 }], 4177: ['6 stoneware mugs', { photos: 7, days: 3, rating: 4.6, discount: 0, first: 0, price: 145 }], 4190: ['Oak side table', { photos: 3, days: 7, rating: 4.1, discount: 15, first: 0, price: 290 }] };
+  let id = 4182, real = {}, now = {}, talk = 0, late = 0;
+  const ends = (k) => [FACTS[k].min, FACTS[k].max].map((v) => chance({ ...now, [k]: v })).sort((a, b) => a - b);
+  function rows() { // drawn once per order: moving a slider only rewrites words, so nothing jumps under the finger
+    const by = KEYS.slice().sort((a, b) => { const [p, q] = ends(a), [r, s] = ends(b); return (s - r) - (q - p); });
+    $('facts').innerHTML = by.map((k) => { const f = FACTS[k]; return `<li data-k="${k}"><label for="f-${k}">${f.name}</label>${k === 'first' ? `<input class="ui-switch" type="checkbox" role="switch" id="f-${k}">` : `<span class="v ui-num"></span><input class="ui-range" type="range" id="f-${k}" min="${f.min}" max="${f.max}" step="${f.step || 1}">`}<span class="can ui-num"></span><span class="was ui-num"></span></li>`; }).join('');
+  }
+  function paint(write) {
+    const p = chance(now), p0 = chance(real), changed = KEYS.filter((k) => now[k] !== real[k]);
+    document.querySelectorAll('.facts li').forEach((li) => { const k = li.dataset.k, f = FACTS[k], box = li.querySelector('input'), [a, b] = ends(k), v = li.querySelector('.v'); if (write) { if (k === 'first') box.checked = !!now[k]; else box.value = now[k]; } if (v) { v.textContent = f.say(now[k]); box.setAttribute('aria-valuetext', f.say(now[k])); } li.classList.toggle('is-on', now[k] !== real[k]); li.querySelector('.can').textContent = `Can make it ${pc(a)} to ${pc(b)}`; li.querySelector('.was').textContent = now[k] !== real[k] ? `was ${f.say(real[k]).toLowerCase()}` : ''; });
+    $('big').textContent = pc(p); $('bar').firstElementChild.style.width = pc(p); $('bar').lastElementChild.style.left = pc(p0); $('from').textContent = changed.length ? `This order really has ${pc(p0)}` : `Most orders have about ${pc(PAST.reduce((t, o) => t + chance(o), 0) / PAST.length)}`;
+    const odd = KEYS.find((k) => { const far = (v) => Math.abs(v - FACTS[k].mid); return k !== 'first' && PAST.filter((o) => far(o[k]) >= far(now[k]) && Math.sign(o[k] - FACTS[k].mid) === Math.sign(now[k] - FACTS[k].mid)).length < 40; }); $('rough').hidden = !odd; if (odd) $('rough').textContent = `Hardly any past order has ${FACTS[odd].name.toLowerCase()} at ${FACTS[odd].say(now[odd]).toLowerCase()}, so this is a rough guess.`;
+    $('reset').disabled = !changed.length; $('best').disabled = p < .2;
+    if (!write) { clearTimeout(talk); talk = setTimeout(() => ui.say(`${pc(p)} chance of being sent back`), 600); }
+  }
+  function pick(no) { id = +no; real = { ...ORDERS[id][1] }; now = { ...real }; $('order').value = id; rows(); paint(true); }
+  function best() { // only what the shop itself can change, strongest first, and no more than needed
+    const can = ['photos', 'days', 'discount'].sort((a, b) => ends(a)[0] - ends(b)[0]), did = [];
+    for (const k of can) { const f = FACTS[k], step = (f.step || 1) * (f.w > 0 ? -1 : 1), start = now[k]; while (chance(now) >= .2 && now[k] + step >= f.min && now[k] + step <= f.max) now[k] += step; if (now[k] !== start) did.push(`${f.name.toLowerCase()}: ${f.say(now[k]).toLowerCase()}`); if (chance(now) < .2) break; }
+    paint(true); const text = did.join(', '); ui.toast(chance(now) < .2 ? text[0].toUpperCase() + text.slice(1) : 'Not possible with photos, delivery and discount alone', { kind: chance(now) < .2 ? 'good' : 'warn' });
+  }
+  $('order').innerHTML = Object.entries(ORDERS).map(([n, o]) => `<option value="${n}">Order ${n}: ${o[0]}</option>`).join('');
+  $('order').addEventListener('change', (e) => pick(e.target.value));
+  $('facts').addEventListener('input', (e) => { const k = e.target.closest('li').dataset.k; now[k] = k === 'first' ? +e.target.checked : +e.target.value; paint(false); });
+  $('reset').addEventListener('click', () => { now = { ...real }; paint(true); $('facts').querySelector('input').focus({ preventScroll: true }); }); $('best').addEventListener('click', best);
+  document.addEventListener('ui:state', () => { const s = ui.state; pick(s === 'low-chance' ? 4177 : 4182); if (s === 'changed') now.days = 2; if (s === 'rough-guess') now.days = 14; paint(true); });
+</script>
+</body>
+</html>

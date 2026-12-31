@@ -83,3 +83,4 @@ The sale stands on top, the discount below it, and the main button stays at the 
 - [Quantity, price and discount keypad](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/one-pad-for-the-line.md): Choose a line, choose what to change, type the number: one pad for quantity, price and discount.
 - [Discounts and gift cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts.md): Set up a discount that does what you mean, and see what it costs.
 - [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
+- Alternative to [Void and comp with reason](https://mj1618.github.io/handfeel-ux-atlas/index/types/restaurant-bills/void-and-comp-with-reason.md) in Open restaurant bills: Tick an item, say void or comp and why. A manager types a code or approves on their phone.

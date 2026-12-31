@@ -21,7 +21,7 @@ For somebody starting a product. These types have options made for that kind of 
 ## Help desk: inbox, tickets, help centre
 
 - Screens: help-centres, customer-profiles, support-inboxes, team-wiki-pages, help-desk-screen, content-screen, forum-home-pages, community-groups
-- Parts: kanban, ai-answers, returns-refunds, content-moderation, call-centre, complaints-and-warranty, on-call-schedules, repair-bookings
+- Parts: kanban, returns-refunds, content-moderation, call-centre, complaints-and-warranty, on-call-schedules, repair-bookings, duplicate-records
 
 ## Projects: tasks, boards, plans
 
@@ -36,12 +36,12 @@ For somebody starting a product. These types have options made for that kind of 
 ## Banking: accounts, payments, cards
 
 - Screens: faq-pages, contact-pages, accounting-screen, transaction-history-pages, banking-screen, bank-overview-pages, rewards-referrals, selling-forms
-- Parts: company-cards, send-money, savings-goals, scheduled-payments, virtual-cards, account-top-ups, bank-card-help, start-investing
+- Parts: company-cards, send-money, savings-goals, scheduled-payments, account-top-ups, bank-card-help, start-investing, loans-and-credit-scores
 
 ## HR: staff, leave, rosters, pay
 
 - Screens: team-wiki-pages, pay-runs, hiring, hr-screen, job-board-pages, course-home-pages, candidate-pages, attendance
-- Parts: leave, performance-reviews, staff-news, quizzes, course-builders, staff-training, practice-exercises, salary-bands-and-raises
+- Parts: leave, performance-reviews, staff-news, quizzes, payroll-tax, staff-training, practice-exercises, salary-bands-and-raises
 
 ## Analytics: reports, charts, metrics
 

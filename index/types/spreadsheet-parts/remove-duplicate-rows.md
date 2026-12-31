@@ -74,6 +74,7 @@ Settings on top, columns in two rows of ticks, the rows below them scrolling sid
 
 - phone: Groups as cards, each with the row that stays on top.
 - desktop: The same as a menu entry on the selected block of cells.
+- Equivalent to [Duplicate matching rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/duplicate-records/duplicate-rules.md) in Duplicate and mixed-up records: Say which fields must be the same or alike, and see at once how many pairs that finds.
 
 ## Also consider
 

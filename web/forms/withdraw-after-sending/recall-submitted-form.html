@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Take back a sent form</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, dl, dd, ul, fieldset { margin: 0; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.page { max-width: 1040px; margin-inline: auto; }
+.big { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+@media (max-width: 640px) { .big { font-size: 28px; line-height: 36px; } }
+.st { display: flex; flex-wrap: wrap; gap: var(--sp-4); align-items: center; justify-content: space-between; padding: var(--sp-4) var(--sp-5); border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+.st > div { display: grid; gap: 2px; flex: 1 1 280px; } .st h2 { font-size: var(--fs-20); line-height: 28px; }
+.st .ui-row { flex: none; flex-wrap: wrap; gap: var(--sp-2); }
+.ro { display: grid; } .ro div { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: var(--sp-4); padding: 12px 0; border-bottom: 1px solid var(--line); } .ro dt { color: var(--text-muted); }
+@media (max-width: 640px) { .ro div { grid-template-columns: 110px minmax(0, 1fr); } .st .ui-row, .st .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page page" style="max-width:760px">
+  <header><h1 class="ui-title">Expense claim: Sydney trip</h1><p class="ui-muted">To Malik Osei, finance</p></header>
+  <section class="st" id="st" tabindex="-1" aria-live="polite"></section>
+  <div id="body"></div>
+</main>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date, today = D.today();
+const m = n => ui.money(n), m0 = n => ui.money(Math.round(n)).replace(/\.00$/, '');
+const day = d => `${d.getDate()} ${D.MONTHS[d.getMonth()]}` + (d.getFullYear() === today.getFullYear() || d - today < 9e9 && d > today ? '' : ' ' + d.getFullYear()), wday = d => `${D.DAYS[d.getDay()]} ${day(d)}`;
+const START = { what: 'Sydney trip, client visit', amt: 486.2, day: '2026-12-22', note: 'Hotel for one night, taxi from the airport' };
+let f = { ...START }, mode = 'sent', times = 0, sentF = { ...START };
+const T = {
+  sent: () => ['Sent, not opened yet', times ? 'Sent again just now. Malik gets the new one only.' : 'Sent today at 9:12 am. You can still take it back and change it.', '<button class="ui-btn ui-btn--lg" data-do="back">Take it back</button>'],
+  draft: () => ['It is back with you', 'Malik no longer sees it. Change what you need, then send it again.', ''],
+  opened: () => ['Malik is reading it', 'Opened today at 11:20 am, so he has to hand it back.', '<button class="ui-btn ui-btn--lg" data-do="ask">Ask for it back</button>'],
+  asked: () => ['You asked for it back', 'Malik got a message. Until he hands it back, the claim goes on as it is.', '<button class="ui-btn ui-btn--lg" data-do="unask">Leave it as it is</button>'],
+  approved: () => ['Approved, on its way to your bank', 'It can no longer be changed. Send a second claim for the difference.', '<button class="ui-btn ui-btn--lg" data-do="second">Claim the difference</button>'],
+  second: () => ['New claim for the difference', `Linked to the one for ${m(sentF.amt)} that was approved.`, ''] };
+function draw(focus) {
+  const [h, p, b] = T[mode](); $('#st').innerHTML = `<div><h2>${h}</h2><p class="ui-muted">${p}</p></div>${b ? `<div class="ui-row">${b}</div>` : ''}`;
+  if (mode === 'draft' || mode === 'second') {
+    $('#body').innerHTML = `<form class="ui-form" novalidate><div class="ui-fields"><div class="ui-field"><label class="ui-label" for="what">What for</label><input class="ui-input" id="what" value="${esc(f.what)}"></div><div class="ui-field is-half is-keep"><label class="ui-label" for="amt">Amount</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="amt" inputmode="decimal" value="${mode === 'second' ? '' : m(f.amt).slice(1)}" aria-describedby="e"></div><p class="ui-error" id="e" hidden></p></div><div class="ui-field is-half is-keep"><label class="ui-label" for="day">Date</label><div class="ui-control" data-ui-date><input class="ui-input" id="day" data-value="${f.day}" data-max="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><div class="ui-field"><label class="ui-label" for="note">Note</label><textarea class="ui-textarea" id="note" rows="3">${esc(f.note)}</textarea></div></div><div class="ui-form__actions"><button class="ui-btn ui-btn--primary ui-btn--lg">${mode === 'second' ? 'Send claim' : 'Send again'}</button><button class="ui-btn ui-btn--lg" type="button" data-do="${mode === 'second' ? 'nosecond' : 'same'}">${mode === 'second' ? 'Cancel' : 'Send as it was'}</button></div></form>`;
+    $('#amt').oninput = () => { $('#e').hidden = true; $('#amt').removeAttribute('aria-invalid'); };
+    $('#amt').onchange = () => { const n = num(); if (n > 0) ui.write($('#amt'), m(n).slice(1)); };
+    $('form').onsubmit = e => { e.preventDefault(); const n = num(); if (!(n > 0)) { $('#e').hidden = false; $('#e').textContent = 'Type an amount, such as 486.20'; $('#amt').setAttribute('aria-invalid', 'true'); return $('#amt').focus(); }
+      const d = $('[data-ui-date]').uiValue; if (!d) return $('#day').focus(); f = { what: $('#what').value.trim() || f.what, amt: n, day: d, note: $('#note').value.trim() }; sentF = { ...f }; times++; mode = 'sent'; draw(true); };
+  } else $('#body').innerHTML = `<dl class="ro">${[['What for', esc(f.what)], ['Amount', m(f.amt)], ['Date', wday(D.fromIso(f.day))], ['Note', esc(f.note) || 'None'], ['Receipts', 'hotel.pdf, taxi.jpg']].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`;
+  if (focus) $('#st').focus();
+}
+const num = () => Math.round(parseFloat($('#amt').value.replace(/[$,\s]/g, '')) * 100) / 100;
+let race = false;
+document.addEventListener('click', e => { const b = e.target.closest('[data-do]'); if (!b) return; const k = b.dataset.do;
+  if (k === 'back') { if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); return setTimeout(() => { if (race) { mode = 'opened'; draw(true); ui.toast('Malik opened it a moment ago', { kind: 'warn' }); } else { mode = 'draft'; draw(); $('#amt').focus(); ui.settle($('#body')); } }, 500); }
+  if (k === 'same') { f = { ...sentF }; mode = 'sent'; times++; } if (k === 'ask') mode = 'asked'; if (k === 'unask') mode = 'opened'; if (k === 'second') mode = 'second'; if (k === 'nosecond') mode = 'approved'; draw(true); });
+document.addEventListener('ui:state', () => { const s = ui.state; f = { ...START }; sentF = { ...START }; times = 0; race = s === 'opened-meanwhile'; mode = { 'taken-back': 'draft', opened: 'opened', asked: 'asked', approved: 'approved' }[s] || 'sent'; draw(); if (race) addEventListener('load', () => $('[data-do=back]').click()); });
+</script>
+</body>
+</html>

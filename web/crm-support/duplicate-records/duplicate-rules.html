@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duplicate matching rules</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* the same in every option of this type */
+  body { margin: 0; background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; } p, li { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+  h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; overflow-wrap: anywhere; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .mute { color: var(--text-muted); } .wrap { max-width: 1160px; margin-inline: auto; padding: var(--sp-8); display: grid; gap: var(--sp-6); box-sizing: border-box; } .wrap > * { min-width: 0; }
+  .top { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-3) var(--sp-5); } .top > div:first-child { flex: 1 1 320px; min-width: 0; display: grid; gap: 4px; } .top p { color: var(--text-muted); } .top__do { display: flex; gap: var(--sp-2); }
+  .fin { display: grid; gap: var(--sp-5); max-width: 640px; } .fin .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: var(--sp-4); } .fin .pair > div { border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-4); display: grid; gap: 4px; align-content: start; overflow-wrap: anywhere; } .fin .ui-btn { justify-self: start; }
+  @media (max-width: 860px) { html:has(.is-low) { --bar-bottom: 72px; } h1 { font-size: 22px; line-height: 28px; } .wrap { padding: var(--sp-4) var(--sp-4) 96px; gap: var(--sp-5); } .top__do.is-low { position: fixed; inset: auto 0 0 0; z-index: 3; padding: var(--sp-3) var(--sp-4); background: var(--surface); border-top: 1px solid var(--line); } .top__do.is-low .ui-btn { flex: 1; } }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-10); align-items: start; } .split > * { min-width: 0; }
+  .rules { display: grid; gap: var(--sp-4); } .rule { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: var(--sp-4); display: grid; gap: var(--sp-3); } .rule header { display: flex; align-items: center; gap: var(--sp-2); } .rule header h2 { flex: 1; }
+  .cond { display: grid; grid-template-columns: 32px minmax(0, 1fr) minmax(0, 1.25fr) auto; gap: var(--sp-2); align-items: center; } .then { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); border-top: 1px solid var(--line); padding-top: var(--sp-3); } .then .ui-segment { flex: none; }
+  .n { font-size: 40px; line-height: 48px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .found { display: grid; gap: var(--sp-4); position: sticky; top: var(--sp-5); }
+  .p { border-top: 1px solid var(--line); padding: var(--sp-3) 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--sp-3); align-items: center; } .p .two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); min-width: 0; overflow-wrap: anywhere; } .p b { font-weight: var(--fw-strong); } .p small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .p .same { color: var(--text); }
+  @media (max-width: 960px) { .split { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .found { position: static; order: -1; } .found ul, .found .more { display: none; } .found.open ul, .found.open .more { display: block; } }
+  @media (min-width: 961px) { #peek { display: none; } }
+  @media (max-width: 480px) { .cond { grid-template-columns: minmax(0, 1fr) auto; } .cond .and { grid-column: 1 / -1; } .cond .how { grid-column: 1 / -1; grid-row: 3; } .p { grid-template-columns: minmax(0, 1fr); } .p .ui-btn { justify-self: start; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="wrap">
+  <header class="top"><div><h1>When are two contacts the same?</h1></div><div class="top__do is-low"><button class="ui-btn ui-btn--primary ui-btn--lg" id="save" disabled>Save rules</button></div></header>
+  <div class="split">
+    <section aria-label="Rules" class="rules"><div class="rules" id="rules"></div><button class="ui-btn" id="add" style="justify-self:start"><i data-ui-icon="plus"></i>Add a rule</button></section>
+    <section class="found" id="found" aria-label="Trial run"><div><p class="n" id="n"></p><p id="nt" role="status"></p></div><div class="ui-alert ui-alert--warn" id="loose" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p id="loosetext"></p></div></div><button class="ui-btn" id="peek" aria-expanded="false" style="justify-self:start">Show the pairs</button><ul id="pairs"></ul><p class="mute more" id="more"></p></section>
+  </div>
+</main>
+<!-- handfeel:component:end -->
+<script>
+{
+/* ---- the same two people in every option of this type: Daniel Reyes and his sister Daniela, two firms, one phone line ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast, money } = ui, h = ui.escape;
+  const REC = [
+    { id: 'shop1', from: 'Online shop', since: '14 Mar 2023', name: 'Daniel Reyes', firm: 'Reyes Joinery', email: 'daniel@reyesjoinery.example', phone: '0491 570 156', place: '14 Mill Lane, Brunswick', holds: '12 orders' },
+    { id: 'inv', from: 'Invoices', since: '2 Apr 2023', name: 'D. Reyes', firm: 'Reyes Joinery Pty Ltd', email: 'accounts@reyesjoinery.example', phone: '0491 570 156', place: '14 Mill Lane, Brunswick', holds: '9 invoices' },
+    { id: 'news', from: 'Newsletter', since: '20 Nov 2024', name: 'Dan Reyes', firm: '', email: 'daniel@reyesjoinery.example', phone: '', place: '', holds: '31 emails' },
+    { id: 'shop2', from: 'Online shop', since: '9 Jun 2025', name: 'Daniela Reyes', firm: 'Reyes Interiors', email: 'daniela@reyesinteriors.example', phone: '0491 570 157', place: '16 Mill Lane, Brunswick', holds: '5 orders' },
+    { id: 'desk', from: 'Help desk', since: '1 Sep 2025', name: 'D Reyes', firm: 'Reyes Interiors', email: '', phone: '0491 570 157', place: '', holds: '2 tickets' }];
+  const face = (n, c, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${c}" aria-hidden="true">${n.split(' ').map((w) => w[0]).slice(0, 2).join('')}</span>`;
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href="#"], [data-demo]')) { e.preventDefault(); toast('That page is not part of this demo', { kind: 'info' }); } });
+  /* draws a part again and keeps the focus on the same thing (data-k) */
+  const draw = (el, html) => { const k = el.contains(document.activeElement) && document.activeElement.closest('[data-k]')?.dataset.k; el.innerHTML = html; if (k) (el.querySelector(`[data-k="${k}"]`) || el.querySelector('[data-next]'))?.focus({ preventScroll: true }); };
+  /* ---- this option: 412 contacts, really compared at every change ---- */
+  const F1 = 'Ada Amir Bela Bruno Carla Chidi Dora Elias Erin Farid Greta Hana Hugo Ines Ivo Jonah Kofi Leila Lucia Malik Marta Nadia Noor Omar Petra Rosa Samir Tessa Tobias Vera'.split(' '), F2 = 'Achterberg Bianchi Castellanos Dlamini Eriksen Fontaine Goldberg Haddad Ibarra Jansen Kowalski Lindqvist Moreau Nakamura Okonkwo Petrov Quigley Rossi Sandhu Tanaka Umarov Vasquez Whitcombe Yilmaz'.split(' ');
+  const LIST = [{ ...REC[0] }, { ...REC[1] }, { ...REC[2] }, { ...REC[3] }, { ...REC[4] }];
+  for (let i = 0; LIST.length < 389; i++) { const a = F1[(i * 7) % 30], b = F2[(i * 11 + Math.floor(i / 24)) % 24], firm = `${b} ${['Studio', 'Dental', 'Legal', 'Foods', 'Travel'][i % 5]}`; LIST.push({ id: `c${i}`, name: `${a} ${b}`, firm, email: `${a[0]}.${b}${i}@mailbox.example`.toLowerCase(), phone: `03 5550 ${String(1000 + i)}` }); }
+  /* 23 doubles, each spoilt in its own way */
+  for (let i = 0; LIST.length < 412; i++) { const o = LIST[9 + i * 13], [a, b] = o.name.split(' '); LIST.push({ ...o, id: `d${i}`, name: [`${a[0]}. ${b}`, `${a} ${b.slice(0, 2)}${b.slice(3)}`, o.name, `${a} ${b}s`][i % 4], email: i % 3 ? o.email : `${b}${i}@post.example`.toLowerCase(), phone: i % 5 ? o.phone : '', firm: i % 2 ? o.firm : '' }); }
+  const FIELD = { name: 'Name', email: 'Email', phone: 'Phone', firm: 'Company' }, HOW = { exact: 'is exactly the same', alike: 'is alike' };
+  const dist = (a, b) => { if (Math.abs(a.length - b.length) > 2) return 9; let p = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { const r = [i]; for (let j = 1; j <= b.length; j++) r[j] = Math.min(p[j] + 1, r[j - 1] + 1, p[j - 1] + (a[i - 1] !== b[j - 1])); p = r; } return p[b.length]; };
+  const plain = (s) => (s || '').toLowerCase().replace(/ pty ltd|[^a-z0-9@ ]/g, '').trim(), CLEAN = LIST.map((r) => Object.fromEntries(Object.keys(FIELD).map((f) => [f, plain(r[f])])));
+  const likeName = (a, b) => { const x = a.split(' '), y = b.split(' '); if (x[0][0] !== y[0][0]) return false; const s = dist(x.at(-1), y.at(-1)) <= 1, f = x[0].length === 1 || y[0].length === 1 || x[0].startsWith(y[0]) || y[0].startsWith(x[0]) || dist(x[0], y[0]) <= 1; return s && f; };
+  const same = (f, how, i, j) => { const a = CLEAN[i][f], b = CLEAN[j][f]; if (!a || !b) return false; return a === b || (how === 'alike' && (f === 'name' ? likeName(a, b) : f === 'email' ? a.split('@')[1] === b.split('@')[1] && a.split('@')[1] !== 'mailboxexample' : dist(a, b) <= 1)); };
+  const START = () => [{ id: 1, on: [['email', 'exact']], then: 'merge' }, { id: 2, on: [['name', 'alike'], ['phone', 'exact']], then: 'ask' }];
+  let rules, not = new Set(), saved, nid = 3, last = null;
+  function run() { const out = []; for (let i = 0; i < LIST.length; i++) for (let j = i + 1; j < LIST.length; j++) { const r = rules.find((r) => r.on.length && r.on.every(([f, how]) => same(f, how, i, j))); if (r && !not.has(`${i}-${j}`)) out.push({ i, j, r }); } return out; }
+  const sel = (o, v, a) => `<span class="ui-select"><select ${a}>${Object.entries(o).map(([k, t]) => `<option value="${k}" ${k === v ? 'selected' : ''}>${t}</option>`).join('')}</select></span>`;
+  function drawRules() { draw($('#rules'), rules.map((r, n) => `<article class="rule"><header><h2>Rule ${n + 1}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-drop="${r.id}" data-k="x${r.id}" aria-label="Remove rule ${n + 1}"><i data-ui-icon="trash"></i></button></header>
+      ${r.on.map(([f, how], c) => `<div class="cond"><span class="and mute">${c ? 'and' : 'If'}</span>${sel(FIELD, f, `data-f="${r.id}.${c}" data-k="f${r.id}.${c}" aria-label="Field"`)}<span class="how">${sel(HOW, how, `data-h="${r.id}.${c}" data-k="h${r.id}.${c}" aria-label="How close"`)}</span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-less="${r.id}.${c}" data-k="l${r.id}.${c}" aria-label="Remove ${FIELD[f]}" ${r.on.length < 2 ? 'style="visibility:hidden"' : ''}><i data-ui-icon="x sm"></i></button></div>`).join('')}
+      ${r.on.length < 4 ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-more="${r.id}" data-k="m${r.id}" style="justify-self:start"><i data-ui-icon="plus sm"></i>And another field</button>` : ''}
+      <div class="then"><span>Then</span><span class="ui-segment" role="group" aria-label="What happens"><button data-then="${r.id}" data-k="ta${r.id}" data-value="ask" aria-pressed="${r.then === 'ask'}">Ask me</button><button data-then="${r.id}" data-k="tm${r.id}" data-value="merge" aria-pressed="${r.then === 'merge'}">Merge by itself</button></span></div></article>`).join('') || '<p class="mute">No rules. Every contact counts as a different person.</p>'); }
+  function drawFound() { const p = run(), m = p.filter((x) => x.r.then === 'merge').length, was = saved.n;
+    $('#peek').hidden = !p.length; $('#n').textContent = `${p.length.toLocaleString('en-AU')} ${p.length === 1 ? 'pair' : 'pairs'}`;
+    $('#nt').innerHTML = p.length ? `among ${LIST.length} contacts. ${m.toLocaleString('en-AU')} would merge by themselves, ${(p.length - m).toLocaleString('en-AU')} would wait for you.${p.length !== was ? ` <span class="mute">Saved rules find ${was}.</span>` : ''}` : `No two of the ${LIST.length} contacts match. ${rules.length ? 'Try “is alike”, or fewer fields in one rule.' : ''}`;
+    const worst = rules.map((r) => [r, p.filter((x) => x.r === r).length]).sort((a, b) => b[1] - a[1])[0], loose = worst && worst[1] > 60;
+    $('#loose').hidden = !loose; if (loose) $('#loosetext').textContent = `Rule ${rules.indexOf(worst[0]) + 1} is too loose: it finds ${worst[1].toLocaleString('en-AU')} pairs. Add a second field, such as Email or Phone.`;
+    const risky = (x) => Object.keys(FIELD).filter((f) => CLEAN[x.i][f] && CLEAN[x.j][f] && !same(f, 'alike', x.i, x.j)).length;
+    p.sort((a, b) => risky(b) - risky(a));
+    const cell = (k, o) => { const r = LIST[k]; return `<span><b>${h(r.name)}</b>${['email', 'phone', 'firm'].map((f) => r[f] ? `<small class="${same(f, 'exact', k, o) ? 'same' : ''}">${h(r[f])}</small>` : '').join('')}</span>`; };
+    draw($('#pairs'), p.slice(0, 5).map((x) => `<li class="p"><div class="two">${cell(x.i, x.j)}${cell(x.j, x.i)}</div><button class="ui-btn ui-btn--sm" data-not="${x.i}-${x.j}" data-k="n${x.i}-${x.j}" data-next>Not the same</button></li>`).join(''));
+    $('#more').textContent = p.length > 5 ? `The 5 most doubtful are shown, ${(p.length - 5).toLocaleString('en-AU')} more match.` : ''; last = p.length; }
+  const key = () => JSON.stringify([rules.map((r) => [r.on, r.then]), [...not]]);
+  const both = () => { drawRules(); drawFound(); $('#save').disabled = key() === saved.key; };
+  const by = (s) => { const [r, c] = s.split('.').map(Number); return [rules.find((x) => x.id === r), c]; };
+  document.addEventListener('change', (e) => { const d = e.target.dataset; if (d.f) { const [r, c] = by(d.f); r.on[c][0] = e.target.value; both(); } if (d.h) { const [r, c] = by(d.h); r.on[c][1] = e.target.value; both(); } });
+  document.addEventListener('click', (e) => { const t = e.target.closest('button'); if (!t) return; const d = t.dataset;
+    if (d.then) { by(d.then)[0].then = d.value; setTimeout(both); } else if (d.more) { const [r] = by(d.more); r.on.push([Object.keys(FIELD).find((f) => !r.on.some((o) => o[0] === f)), 'exact']); both(); $(`[data-f="${r.id}.${r.on.length - 1}"]`).focus(); }
+    else if (d.less) { const [r, c] = by(d.less); r.on.splice(c, 1); both(); $(`[data-more="${r.id}"]`)?.focus(); }
+    else if (d.drop) { const i = rules.findIndex((r) => r.id === +d.drop), r = rules[i]; rules.splice(i, 1); both(); $('#add').focus({ preventScroll: true }); toast('Rule removed', { action: 'Undo', onAction() { rules.splice(i, 0, r); both(); } }); }
+    else if (d.not) { not.add(d.not); both(); const [i] = d.not.split('-'); toast(`Noted: two different people. They will not be offered again.`, { action: 'Undo', onAction() { not.delete(d.not); both(); } }); }
+    else if (t.id === 'add') { rules.push({ id: nid++, on: [['name', 'exact']], then: 'ask' }); both(); $(`[data-f="${rules.at(-1).id}.0"]`).focus(); }
+    else if (t.id === 'peek') { const o = $('#found').classList.toggle('open'); t.setAttribute('aria-expanded', o); t.textContent = o ? 'Hide the pairs' : 'Show the pairs'; }
+    else if (t.id === 'save') { const m = run().filter((x) => x.r.then === 'merge').length; saved = { key: key(), n: last }; both(); toast(`Rules saved. ${m} pairs are merging now, ${last - m} wait in Possible duplicates.`, { kind: 'good' }); $('#rules select')?.focus({ preventScroll: true }); } });
+  document.addEventListener('ui:state', () => { not = new Set(); rules = START(); saved = { key: key(), n: run().length }; const s = ui.state; if (s === 'too-loose') rules = [{ id: 1, on: [['firm', 'alike']], then: 'ask' }, { id: 2, on: [['name', 'alike']], then: 'merge' }]; if (s === 'nothing-found') rules = [{ id: 1, on: [['name', 'exact'], ['email', 'exact'], ['phone', 'exact'], ['firm', 'exact']], then: 'merge' }]; if (s === 'no-rules') rules = []; both(); });
+}
+</script>
+</body>
+</html>

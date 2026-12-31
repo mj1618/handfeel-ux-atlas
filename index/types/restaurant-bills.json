@@ -1,0 +1,789 @@
+{
+ "id": "restaurant-bills",
+ "name": "Open restaurant bills",
+ "section": "commerce-admin",
+ "job": "Find the bill of a table, move or join it, take something off, and get it paid at the table.",
+ "summary": "Open bills list, table transfer and merge, moving items, void and comp with a reason, and paying at the table.",
+ "usefulness": 27,
+ "aka": [
+  "open tabs",
+  "open checks",
+  "bar tabs",
+  "transfer table",
+  "merge tables",
+  "combine checks",
+  "move items to another check",
+  "void item",
+  "comp item",
+  "manager approval",
+  "manager swipe",
+  "void and discount approval",
+  "pay at table terminal",
+  "handheld pos",
+  "split check"
+ ],
+ "tags": [
+  "restaurant",
+  "bar",
+  "bills",
+  "waiter",
+  "payment"
+ ],
+ "decide": [
+  {
+   "if": "Staff need one place to see who has not paid yet",
+   "use": "open-bills-list",
+   "because": "Who waits to pay is on top, and bar tabs without a table are in it too. Build this first."
+  },
+  {
+   "if": "Items must come off a bill after the kitchen has seen them",
+   "use": "void-and-comp-with-reason",
+   "because": "The reason and the manager stay on the bill, so the evening can be checked later."
+  },
+  {
+   "if": "The waiter brings the card machine to the table",
+   "use": "tableside-pay-handheld",
+   "because": "Bill, split, tip and card are one path, and the next guest starts where the last one ended."
+  },
+  {
+   "if": "Guests change tables or two groups sit together",
+   "use": "transfer-or-merge-tables",
+   "because": "A press on the plan says which tables are free and what a merged bill would come to."
+  },
+  {
+   "if": "Only a drink or a dish belongs on another bill",
+   "use": "transfer-items",
+   "because": "Both bills stand side by side, so both new sums are seen before anything moves."
+  }
+ ],
+ "compare": {
+  "criteria": [
+   "Answers",
+   "Seen first",
+   "Main press",
+   "Before it happens",
+   "On a phone"
+  ],
+  "rows": {
+   "open-bills-list": [
+    "Who still has to pay?",
+    "Tables waiting to pay",
+    "Take payment",
+    "Card or cash",
+    "Good, list then bill"
+   ],
+   "void-and-comp-with-reason": [
+    "What comes off, and why?",
+    "The ticked item",
+    "Void $38.00",
+    "Reason, then manager code",
+    "Good, one step at a time"
+   ],
+   "tableside-pay-handheld": [
+    "What do you pay?",
+    "The sum",
+    "Pay $262.00",
+    "Split, tip, card",
+    "Made for it"
+   ],
+   "transfer-or-merge-tables": [
+    "Where do they sit now?",
+    "The table that moves",
+    "A free table",
+    "Merging asks, moving does not",
+    "Good, two columns"
+   ],
+   "transfer-items": [
+    "Whose drink is this?",
+    "Two sums side by side",
+    "Move $65.00",
+    "Nothing moves until you confirm",
+    "Works, one bill at a time"
+   ]
+  }
+ },
+ "smallVariations": [
+  "Table numbers, table names or guest names",
+  "Rows or tiles for open bills",
+  "The colours of the plan",
+  "Reasons as buttons or as a list, when there are more than eight",
+  "Tip choices in percent or in round sums",
+  "Code, swipe card or fingerprint for the manager",
+  "Tax lines on the bill, by country",
+  "A tip asked before or after the card"
+ ],
+ "pitfalls": [
+  "Sorting open bills by table number only. The guests who asked to pay a quarter of an hour ago are then somewhere in the middle.",
+  "Bar tabs that live in another list, and are found at closing time.",
+  "Merging at one press. It is easy to press the wrong table, and hard to say later who had what.",
+  "Asking for a reason and a code before the kitchen has seen the item. A typing mistake should just go away.",
+  "Calling everything a discount. A void was never eaten, a comp was: they count differently in the takings and the stock.",
+  "Removing a voided line from sight. It stays on the bill, crossed out, with who, why and when.",
+  "A tip screen where No tip is small, grey or missing.",
+  "Rounding a split so that the parts do not add up. The last guest pays what is left.",
+  "Asking the waiter to type the number of the other bill."
+ ],
+ "usedIn": [
+  "point-of-sale",
+  "daily-operations-dashboards"
+ ],
+ "goesWith": [
+  "point-of-sale",
+  "till-and-table",
+  "till-setup",
+  "dish-costs-and-allergens",
+  "payment-fields",
+  "seat-maps",
+  "number-fields"
+ ],
+ "sources": [
+  {
+   "title": "Transfer items, checks, and payments",
+   "url": "https://support.toasttab.com/en/article/Transferring-Items-Checks-and-Payments",
+   "publisher": "Toast",
+   "howUsed": "How a check moves to another table with a confirmation, how checks are combined, and that the number of the other check has to be known. Basis for both transfer options.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Manage checks",
+   "url": "https://squareup.com/help/us/en/article/8166",
+   "publisher": "Square",
+   "howUsed": "Comp and void with a reason, moving an item to a new or existing check, and dragging a table on the plan: free moves, occupied asks to merge.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Void items, payments, and checks",
+   "url": "https://support.toasttab.com/en/article/Voiding-Items-Payments-and-Checks?lang=en_US",
+   "publisher": "Toast",
+   "howUsed": "An item that was not sent is removed without a void; after sending, a void with a set reason is needed.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Manage payments with Toast POS",
+   "url": "https://support.toasttab.com/en/article/New-POS-Managing-Payments",
+   "publisher": "Toast",
+   "howUsed": "Payment, split evenly or by seat, tip and receipt screens on till and handheld, with No receipt first.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Restaurant features",
+   "url": "https://www.odoo.com/documentation/18.0/applications/sales/point_of_sale/restaurant.html",
+   "publisher": "Odoo",
+   "howUsed": "Transfer/Merge on the floor plan: an available table transfers, an occupied one merges.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Editing or reverting a split check",
+   "url": "https://k-series-support.lightspeedhq.com/hc/articles/1260804445849",
+   "publisher": "Lightspeed",
+   "howUsed": "Moving an item between checks, sharing one item between checks, and going back to the original.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Discounts overview",
+   "url": "https://support.toasttab.com/en/article/Basic-Discount-Configuration",
+   "publisher": "Toast",
+   "howUsed": "Discounts that need manager approval, and fixed or open sums off a check or an item.",
+   "accessed": "2026-12-31",
+   "verified": true
+  }
+ ],
+ "variants": [
+  {
+   "id": "open-bills-list",
+   "name": "Open bills list (open tabs)",
+   "usefulness": 28,
+   "idea": "Every unpaid bill in one list: who waits to pay on top, then name, time open and sum.",
+   "bestFor": "Any restaurant, cafe or bar where people pay at the end. The one to start with.",
+   "avoidWhen": "Everybody pays when they order. Then there are no open bills.",
+   "tradeoffs": {
+    "gains": [
+     "The longest wait is always the first row",
+     "Tables and bar tabs are in one place",
+     "Shows at closing time what still has to be paid"
+    ],
+    "costs": [
+     "Does not show where a table stands",
+     "A long list in a large house needs Mine or the search"
+    ]
+   },
+   "seenIn": [
+    "Toast",
+    "Square",
+    "Odoo"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title: number of open bills and their sum, with New tab beside it",
+     "Search for table, name or amount, and a switch All / Mine",
+     "Groups: Asked to pay, Tables, Bar tabs. A group without bills is left out",
+     "Row: name, second line with guests and waiter (for a tab: the card held), time open, sum",
+     "Panel at the right with the chosen bill: name, lines, total, Take payment, Print the bill"
+    ],
+    "flow": [
+     "Press a row: its lines and total appear in the panel, the list stays",
+     "Press Take payment: a small dialog names sum and table and offers Card or Cash",
+     "After the choice the bill leaves the list. The panel says Paid, with the sum, how, and Undo",
+     "Press Print the bill: the table moves to Asked to pay and its waiting time starts",
+     "Press New tab, type a name: an empty bill opens. An empty tab can be closed without payment"
+    ],
+    "behaviour": [
+     "Within Asked to pay: longest waiting first. In the other groups: longest open first",
+     "Time under an hour in minutes, above it as 1 h 44",
+     "The search looks at name, waiter and sum, so 184 finds the $184.00 bill",
+     "Groups keep their order while typing",
+     "A bill opened by somebody else can be paid by everybody; Mine only narrows the list",
+     "The day cannot be ended while a bill is open: the title then says how many are left"
+    ],
+    "states": [
+     "Default: eleven bills, the longest waiting one is open",
+     "End of day: only what is left, and the title says how many bills to close",
+     "Empty: everybody has paid, with End the day",
+     "Not found: repeats the words, with Show all bills",
+     "Offline: the last known list stays, with the time of the last connection and Try again"
+    ],
+    "keyboard": [
+     "Tab: search, switch, rows, panel",
+     "Enter or Space on a row: open the bill",
+     "Escape: closes the payment dialog, nothing paid"
+    ],
+    "phone": "The list fills the screen, time under the sum. A press opens the bill as its own page with a back arrow; Take payment is at the bottom. Back returns to the same row.",
+    "a11y": [
+     "Rows are buttons in lists under headings; the open one has aria-current",
+     "The payment is announced: Table 12 paid $262.00",
+     "After payment the focus goes to Undo, after Undo to the row"
+    ],
+    "copy": [
+     "Title: 11 open bills, $1,412.00",
+     "Waiting 14 min, not “Status: bill requested”",
+     "Take $262.00 from Table 12"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same list as the first screen of the waiter app, then the bill as a page"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "point-of-sale/table-plan-with-open-bills",
+     "how": "The room as a plan, with the sum on each table"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "A tap on the wrist when a table asks to pay: its number and the minutes waited"
+    },
+    {
+     "formFactor": "receipt printer",
+     "ref": "",
+     "how": "A strip with all open bills, printed before closing"
+    }
+   ],
+   "alternatives": [
+    "point-of-sale/table-plan-with-open-bills",
+    "point-of-sale/put-a-sale-aside",
+    "tableside-pay-handheld"
+   ],
+   "states": [
+    "default",
+    "end-of-day",
+    "empty",
+    "not-found",
+    "offline"
+   ],
+   "height": 800,
+   "width": "full",
+   "apps": [
+    "commerce",
+    "booking"
+   ],
+   "linkedFrom": [],
+   "path": "web/commerce-admin/restaurant-bills/open-bills-list.html",
+   "preview": "web/commerce-admin/restaurant-bills/previews/open-bills-list.jpg",
+   "previewSize": [
+    1200,
+    800
+   ],
+   "previewPhone": "web/commerce-admin/restaurant-bills/previews/open-bills-list-phone.jpg"
+  },
+  {
+   "id": "void-and-comp-with-reason",
+   "name": "Void and comp with reason",
+   "usefulness": 27,
+   "idea": "Tick an item, say void or comp and why. A manager types a code or approves on their phone.",
+   "bestFor": "Every place where the kitchen starts before the guest pays.",
+   "avoidWhen": "One person runs the till alone. Then a plain remove with a note will do.",
+   "tradeoffs": {
+    "gains": [
+     "The difference between never had it and on the house is asked in plain words",
+     "Reason and name stay on the bill",
+     "A manager at the other end of the room can answer from the phone"
+    ],
+    "costs": [
+     "Two more steps than simply deleting",
+     "Reasons need care, or everybody presses the first"
+    ]
+   },
+   "seenIn": [
+    "Toast",
+    "Square"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Left: the bill with a tick box per item, sum on top",
+     "Right: two choices, Void (They did not have it) and Comp (They had it, we pay)",
+     "Four reasons as buttons, different for void and comp",
+     "Button with the sum: Void $38.00. Below: the bill before and after, and whether a code is needed",
+     "Code step: what and why, four dots, number pad, Back, and Ask Imogen on her phone instead"
+    ],
+    "flow": [
+     "Tick one or more items: the choices appear beside them",
+     "Choose Void or Comp, press a reason: the button wakes up",
+     "Press the button. A comp up to $20 is done at once; a void and anything above goes to the manager code",
+     "The fourth digit checks the code. Right: the item is crossed out and the sum falls. Wrong: the dots empty and a line says so",
+     "Or ask by phone: the manager gets one message with name, item, sum and reason. The waiter sees Waiting for Imogen and can take the request back"
+    ],
+    "behaviour": [
+     "An item the kitchen has not seen is only removed: no reason, no code, with Undo",
+     "Changing between Void and Comp clears the reason",
+     "The limit is per action, over all ticked items together",
+     "Five wrong codes stop the pad for a minute; asking by phone still works",
+     "A crossed-out item says what, why, who and when, and has Put back",
+     "Void counts as not sold. Comp counts as sold and paid by the house"
+    ],
+    "states": [
+     "Default: one item ticked, Void, reason Sent back",
+     "Start: nothing ticked, one line says what to do",
+     "Comp: two items above the limit",
+     "Manager code and wrong code",
+     "Waiting for the answer from the phone",
+     "Not sent yet: Remove without a reason",
+     "Done: the item crossed out with reason and name"
+    ],
+    "keyboard": [
+     "Space: tick an item",
+     "Arrow keys: Void or Comp",
+     "In the code step the number keys type, Backspace deletes, Escape goes back"
+    ],
+    "phone": "One column: the bill, then the choices below. In the code step only the ticked items stay above the pad, so the pad fits on one screen.",
+    "a11y": [
+     "Void and Comp are a radio group, reasons are toggle buttons",
+     "A wrong code is an alert, the dots are hidden from screen readers and never say digits",
+     "After the void the focus goes to Put back"
+    ],
+    "copy": [
+     "Void: They did not have it",
+     "Comp: They had it, we pay",
+     "Bill goes from $267.50 to $229.50. Needs a manager code."
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "approvals",
+     "how": "The manager sees who asks, the item, the sum and the reason, with Approve and Decline"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "The same request with two buttons"
+    },
+    {
+     "formFactor": "card terminal",
+     "ref": "",
+     "how": "The manager holds a staff card to the reader instead of typing"
+    }
+   ],
+   "alternatives": [
+    "point-of-sale/discount-with-reason-and-yes",
+    "till-and-table/refund-with-receipt",
+    "approvals"
+   ],
+   "states": [
+    "default",
+    "start",
+    "comp",
+    "manager-code",
+    "wrong-code",
+    "waiting",
+    "not-sent",
+    "done"
+   ],
+   "height": 800,
+   "width": "full",
+   "apps": [
+    "commerce",
+    "booking"
+   ],
+   "linkedFrom": [],
+   "path": "web/commerce-admin/restaurant-bills/void-and-comp-with-reason.html",
+   "preview": "web/commerce-admin/restaurant-bills/previews/void-and-comp-with-reason.jpg",
+   "previewSize": [
+    1200,
+    800
+   ],
+   "previewPhone": "web/commerce-admin/restaurant-bills/previews/void-and-comp-with-reason-phone.jpg"
+  },
+  {
+   "id": "tableside-pay-handheld",
+   "name": "Tableside pay handheld",
+   "usefulness": 26,
+   "idea": "The waiter hands over a small terminal: bill, split, tip, card, receipt, then the next guest.",
+   "bestFor": "Restaurants with table service, above all where cards are not carried away.",
+   "avoidWhen": "Guests order and pay at a counter.",
+   "tradeoffs": {
+    "gains": [
+     "Nobody walks to the till and back",
+     "Each guest pays a part without anybody doing sums",
+     "The bill closes itself when nothing is left"
+    ],
+    "costs": [
+     "The waiter stands there while guests choose a tip",
+     "One device per waiter to buy and charge"
+    ]
+   },
+   "seenIn": [
+    "Toast"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "One screen, one question, one large sum",
+     "Bill: left to pay, items, Pay $262.00, Split the bill",
+     "Split: equal parts, by guest, another amount",
+     "Tip: No tip and three percentages, each with its sum and the new total",
+     "Card: the sum, a place to tap, Paid in cash",
+     "Receipt: No receipt, Print, Text or email"
+    ],
+    "flow": [
+     "The waiter opens the table and shows the bill",
+     "Press Pay for all of it, or Split the bill",
+     "Equal parts: set how many, take the first part. By guest: tick who pays; shared dishes are already divided. Another amount: type it",
+     "Hand the terminal over: the guest picks a tip and taps the card",
+     "After about a second: Paid, and a question about the receipt",
+     "The answer leads straight to the next part. When nothing is left: All paid, the bill is closed"
+    ],
+    "behaviour": [
+     "Sums are rounded to the cent; the last part is what is left, so the parts always add up",
+     "The number of parts goes down by one after each payment",
+     "Guests who paid stay in the list, marked Paid",
+     "A tip is worked out on the part, not on the whole bill",
+     "All tip choices are the same size, No tip is first",
+     "Nothing on the guest screens leads back into the till",
+     "A new screen takes no press for half a second, so a double tap does not choose a tip"
+    ],
+    "states": [
+     "Bill, split, by guest, tip",
+     "Declined: nothing was taken, try another card, the sum stays",
+     "Receipt",
+     "All paid: sum and tips, Back to my tables"
+    ],
+    "keyboard": [
+     "Tab and Enter work through each screen; Enter in the amount goes on",
+     "Hardware: the green key confirms, the red key goes back"
+    ],
+    "phone": "It is a phone-sized screen already and fills the display. On a wide window it is shown as the device in the middle.",
+    "a11y": [
+     "Focus moves to the new screen; the sum is the first thing read",
+     "Paid and Card declined are status messages",
+     "Targets are at least 60 px high on guest screens"
+    ],
+    "copy": [
+     "Tick who pays, then Pay $88.50",
+     "Card declined. Nothing was taken. Try another card.",
+     "Never “Are you sure?” after No tip"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "till-and-table/pay-at-the-table",
+     "how": "Guests scan a code and pay on their own phone, without the waiter"
+    },
+    {
+     "formFactor": "card terminal",
+     "ref": "",
+     "how": "Only sum, tip and card; the split is done on the till first"
+    },
+    {
+     "formFactor": "second screen",
+     "ref": "point-of-sale/screen-facing-the-customer",
+     "how": "At a counter the same steps on a screen facing the guest"
+    }
+   ],
+   "alternatives": [
+    "till-and-table/pay-at-the-table",
+    "point-of-sale/payment-with-change",
+    "open-bills-list"
+   ],
+   "states": [
+    "default",
+    "split",
+    "by-guest",
+    "tip",
+    "declined",
+    "receipt",
+    "all-paid"
+   ],
+   "height": 800,
+   "width": "full",
+   "apps": [
+    "commerce",
+    "booking"
+   ],
+   "linkedFrom": [
+    {
+     "ref": "restaurant-bills/transfer-items",
+     "as": "alternative"
+    }
+   ],
+   "path": "web/commerce-admin/restaurant-bills/tableside-pay-handheld.html",
+   "preview": "web/commerce-admin/restaurant-bills/previews/tableside-pay-handheld.jpg",
+   "previewSize": [
+    1200,
+    800
+   ],
+   "previewPhone": "web/commerce-admin/restaurant-bills/previews/tableside-pay-handheld-phone.jpg"
+  },
+  {
+   "id": "transfer-or-merge-tables",
+   "name": "Transfer or merge tables",
+   "usefulness": 24,
+   "idea": "Press the table that moves, then a free one to move or a taken one to merge both bills.",
+   "bestFor": "Houses with a floor plan, where guests change seats or push tables together.",
+   "avoidWhen": "There are no fixed tables. Then a list with Move to is enough.",
+   "tradeoffs": {
+    "gains": [
+     "Two presses, and no table number to type",
+     "Shows the merged sum before merging",
+     "A merged table can be separated again"
+    ],
+    "costs": [
+     "Needs a plan that is kept up to date",
+     "Moves the whole bill, not one dish"
+    ]
+   },
+   "seenIn": [
+    "Odoo",
+    "Square",
+    "Toast"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title that says the next step: Press the table that moves, then Where does Table 4 go?",
+     "Plan of the room: number, guests, waiter, sum. Free tables are dashed, with their seats",
+     "Row below: tabs at the bar",
+     "While moving: free tables say Move here, taken ones say Merge and the sum of both",
+     "Dialog for a merge: both sums, together, Keep apart, Merge bills"
+    ],
+    "flow": [
+     "Press the table that moves: it fills with colour and all others change their words",
+     "Press a free table: the bill moves at once, with Undo",
+     "Press a taken table: the dialog shows both sums and asks",
+     "Merged: the table names the other one it holds. Choose it again and press Separate again",
+     "Or drag the table onto another: at once with a mouse, after a short hold with a finger"
+    ],
+    "behaviour": [
+     "Pressing the same table again, Cancel or Escape stops the move",
+     "A table with too few seats says Only 2 seats and is quiet, but can still be chosen",
+     "Orders still in the kitchen go along; the kitchen ticket gets the new number",
+     "If the other table belongs to a colleague, they get a message",
+     "If a bill was printed, the dialog says to print the new one",
+     "A bar tab can move to a table; a table never moves to the bar",
+     "Separating gives each bill its own items back. If the old table is taken, it goes to a free one"
+    ],
+    "states": [
+     "Default: Table 4 chosen",
+     "Start: nothing chosen",
+     "Merge: the question with both sums",
+     "Merged: Table 5 holds Table 4, with Separate again",
+     "Too small: a party of six, most free tables say how few seats they have"
+    ],
+    "keyboard": [
+     "Tab through the tables in number order, Enter to choose",
+     "Escape: stop moving",
+     "In the dialog the focus starts on Keep apart"
+    ],
+    "phone": "The plan becomes two columns in number order, with the title and Cancel fixed on top. The merge question comes up as a sheet.",
+    "a11y": [
+     "Tables are buttons; the one that moves has aria-pressed",
+     "The title is a live region, so the next step is read out",
+     "Dragging is never the only way"
+    ],
+    "copy": [
+     "Where does Table 4 go?",
+     "Merge, $234.00",
+     "Table 4 moved to Table 6. Table 4 is free, the kitchen knows."
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Two columns of tables in number order, same two presses"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "The plan as the room is, moved by drag"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "“Move four to six”, answered with the sum before a merge"
+    }
+   ],
+   "alternatives": [
+    "transfer-items",
+    "point-of-sale/table-plan-with-open-bills",
+    "seat-maps"
+   ],
+   "states": [
+    "default",
+    "start",
+    "merge",
+    "merged",
+    "too-small"
+   ],
+   "height": 800,
+   "width": "full",
+   "apps": [
+    "commerce",
+    "booking"
+   ],
+   "linkedFrom": [],
+   "path": "web/commerce-admin/restaurant-bills/transfer-or-merge-tables.html",
+   "preview": "web/commerce-admin/restaurant-bills/previews/transfer-or-merge-tables.jpg",
+   "previewSize": [
+    1200,
+    800
+   ],
+   "previewPhone": "web/commerce-admin/restaurant-bills/previews/transfer-or-merge-tables-phone.jpg"
+  },
+  {
+   "id": "transfer-items",
+   "name": "Transfer items to another bill",
+   "usefulness": 22,
+   "idea": "Two bills side by side: an arrow moves one item across, and both sums follow.",
+   "bestFor": "A drink on the wrong bill, or one guest who joins another table.",
+   "avoidWhen": "The whole table moves, or guests want to split one bill while paying.",
+   "tradeoffs": {
+    "gains": [
+     "Both new sums are seen before it counts",
+     "One of several, all of them, or half of one",
+     "Works for a new, empty bill too"
+    ],
+    "costs": [
+     "One press per item is slow for long bills",
+     "On a phone only one bill is in sight"
+    ]
+   },
+   "seenIn": [
+    "Toast",
+    "Square",
+    "Lightspeed"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Left: the bill it comes from, with its sum",
+     "Right: a list to choose the other bill or New bill, with its sum",
+     "Item: number, name, sum, more, arrow",
+     "Moved items stand on top at the right, tinted, with From Table 5 and an arrow back",
+     "Foot: Start again, and Move $65.00"
+    ],
+    "flow": [
+     "Choose the other bill at the right, or New bill",
+     "Press the arrow on an item: one of it goes across, both sums change",
+     "More offers Move all 2, and Split one between both",
+     "The arrow back returns it",
+     "Press Move $65.00: now it counts, with Undo"
+    ],
+    "behaviour": [
+     "Nothing changes on the real bills before Move",
+     "An item with 2 moves one at a time",
+     "Half an item shows as ½ on both bills with half the price",
+     "Changing the other bill keeps what was chosen",
+     "Items already paid for stay and say Paid",
+     "When everything moves, the left side says the table will be free",
+     "The kitchen gets no second ticket"
+    ],
+    "states": [
+     "Default: two items chosen",
+     "Start: nothing chosen, Move is off",
+     "New bill: the right side starts empty",
+     "Part paid: one item cannot move",
+     "All moved: the table will be free"
+    ],
+    "keyboard": [
+     "Tab to an arrow, Enter to move; the focus stays on that item, then goes to the next",
+     "Arrow keys in the More menu"
+    ],
+    "phone": "One bill at a time. Two large tabs on top show both names and sums, so the change is seen while you press. Move is at the bottom.",
+    "a11y": [
+     "Arrow buttons are named: Move one Chicken schnitzel to Table 4",
+     "What moved is announced, not both sums"
+    ],
+    "copy": [
+     "Move $65.00, not “Confirm”",
+     "From Table 5"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Two tabs with both sums on top, arrows on the items"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "The same two columns, also by drag"
+    }
+   ],
+   "alternatives": [
+    "transfer-or-merge-tables",
+    "tableside-pay-handheld",
+    "line-items"
+   ],
+   "states": [
+    "default",
+    "start",
+    "new-bill",
+    "part-paid",
+    "all-moved"
+   ],
+   "height": 800,
+   "width": "full",
+   "apps": [
+    "commerce",
+    "booking"
+   ],
+   "linkedFrom": [],
+   "path": "web/commerce-admin/restaurant-bills/transfer-items.html",
+   "preview": "web/commerce-admin/restaurant-bills/previews/transfer-items.jpg",
+   "previewSize": [
+    1200,
+    800
+   ],
+   "previewPhone": "web/commerce-admin/restaurant-bills/previews/transfer-items-phone.jpg"
+  }
+ ],
+ "created": "2026-12-31",
+ "linkedFrom": [],
+ "path": "web/commerce-admin/restaurant-bills",
+ "doc": "index/types/restaurant-bills.md",
+ "devices": [],
+ "review": null
+}

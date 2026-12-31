@@ -80,3 +80,4 @@ Picture on top, question right below it with Yes and No beside each other, list 
 
 - [Bounding box labelling](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-labelling/bounding-boxes.md): Choose a kind with a number key, drag a box around each one, save, next picture.
 - [One at a time with hotkeys](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-labelling/classify-with-hotkeys.md): One picture or text, a few answers on number keys, and the next one comes by itself.
+- Alternative to [Object detection boxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-results/object-detection-boxes.md) in What a model found and why: Boxes with names lie over the photo. A list beside it counts each kind.

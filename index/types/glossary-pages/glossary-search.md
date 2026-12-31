@@ -79,4 +79,5 @@ The same column at full width. The keyboard stays open while the answer grows be
 - [A to Z glossary](https://mj1618.github.io/handfeel-ux-atlas/index/types/glossary-pages/a-to-z-glossary.md): All terms on one page under their letter, with letters at the top to jump.
 - [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md): Let someone type a few words and get to the right thing.
 - [Command palette that answers sums and conversions](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/answers-as-you-type.md) in Launchers and command menus: Type a sum, a unit, a currency, a time or a date. The answer is the first row, Enter copies it.
+- Alternative to [Search earlier translations](https://mj1618.github.io/handfeel-ux-atlas/index/types/translation-memory/search-earlier-translations.md) in Terms and earlier translations: Press a word in the sentence and see each way it was translated before, and how often.
 - Alternative to [Visual dictionary](https://mj1618.github.io/handfeel-ux-atlas/index/types/glossary-pages/visual-dictionary.md): Press a part of a picture to learn what it is called and what it means.

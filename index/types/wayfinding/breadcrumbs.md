@@ -89,6 +89,7 @@ Under 340 px of room the line becomes a link to the parent, with a chevron, 44 p
 - [Sidebars](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars.md): Let people move between the pages of a product and see where they are.
 - [Trees and reordering](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering.md): Let someone find things inside one another, and put things in order.
 - Alternative to [Back and forward buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/back-and-history/back-forward-buttons.md) in Back, forward and history: Two arrows at the top left: one step back to where you were, one step forward again.
+- Alternative to [Drill-down map](https://mj1618.github.io/handfeel-ux-atlas/index/types/territory-maps/drill-down-map.md) in Territory and region maps: Press a region to zoom in on its areas. A path at the top leads back out.
 
 ## Tested by agents, not by people
 

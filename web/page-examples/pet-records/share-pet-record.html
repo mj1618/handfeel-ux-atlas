@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Share a pet record</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.wrap { max-width: 1120px; margin-inline: auto; padding: 32px 32px 72px; display: grid; gap: 24px; } .wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; } .head > * { min-width: 0; }
+.head h1 { font-size: var(--fs-24); line-height: var(--lh-24); letter-spacing: -.015em; overflow-wrap: anywhere; } .head p { color: var(--text-muted); margin-top: 4px; }
+.note { font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text-muted); }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 56px; gap: 20px; } .head h1 { font-size: 22px; } }
+.wrap { max-width: 1040px; }
+.cols { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px 56px; align-items: start; } .set { display: grid; gap: 24px; } .set h2 { font-size: var(--fs-16); line-height: var(--lh-16); margin-bottom: 8px; }
+.pv { padding: 28px; display: grid; gap: 20px; } .pv .t { display: flex; gap: 16px; align-items: center; } .pv h3 { font-size: var(--fs-13); font-weight: var(--fw-strong); margin-bottom: 2px; } .pv .t b { font-size: var(--fs-20); line-height: var(--lh-20); } .pv li + li { margin-top: 6px; } 
+.lk { display: grid; gap: 12px; } .lk .ui-control input { text-overflow: ellipsis; } .row { display: flex; gap: 8px; flex-wrap: wrap; } .row .ui-control { flex: 1 1 200px; min-width: 0; }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .pv { padding: 20px 16px; } .set .ui-btn--primary { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap"><header class="head"><h1>Share Mabel’s record</h1></header>
+<div class="cols"><section class="set" id="set">
+<div><h2 id="wl">Who is it for?</h2><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="wl" id="who"></div></div>
+<fieldset class="ui-choices" id="parts"><legend>What they see</legend></fieldset>
+<div class="ui-field" style="max-width:240px"><label class="ui-label" for="until">Link works until</label><span class="ui-select"><select id="until"></select></span></div>
+<div><button class="ui-btn ui-btn--primary" id="go">Create link</button></div></section>
+<section class="set" id="done" hidden></section>
+<section aria-label="What they will see"><p class="ui-small ui-muted" style="margin-bottom:8px" id="pl"></p><article class="ui-paper pv" id="pv"></article></section></div>
+<p class="note">Example data, not medical advice.</p></main>
+<script>
+/* ==== One household and its vet, the same in every option. ==== */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = (iso) => ui.date.fromIso(iso), TODAY = ui.date.today();
+const day = (iso, year = true) => { const d = D(iso); return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}${year ? ` ${d.getFullYear()}` : ''}`; };
+const away = (iso) => Math.round((D(iso) - TODAY) / 864e5), inDays = (iso) => { const n = away(iso), a = Math.abs(n); return n === 0 ? 'today' : n === 1 ? 'tomorrow' : n > 0 ? (n < 60 ? `in ${n} days` : `in ${Math.round(n / 30.4)} months`) : `${a} ${a === 1 ? 'day' : 'days'} late`; };
+const age = (iso) => { const b = D(iso); let m = (TODAY.getFullYear() - b.getFullYear()) * 12 + TODAY.getMonth() - b.getMonth(); if (TODAY.getDate() < b.getDate()) m--; const y = Math.floor(m / 12); return y ? `${y} ${y === 1 ? 'year' : 'years'}` : `${m} ${m === 1 ? 'month' : 'months'}`; };
+// drawn portraits: a head in a circle
+const HEAD = {
+  dog: (a, b) => `<path d="M24 34 14 20q-4 22 6 36zM72 34l10-14q4 22-6 36z" fill="${a}"/><path d="M48 20c-20 0-30 14-29 32 1 20 14 34 29 34s28-14 29-34c1-18-9-32-29-32z" fill="${a}"/><path d="M48 20c-6 0-8 12-8 22 0 8-12 12-12 24 0 13 10 20 20 20s20-7 20-20c0-12-12-16-12-24 0-10-2-22-8-22z" fill="${b}"/><path d="M41 62q7-4 14 0-1 8-7 8t-7-8z" fill="oklch(.25 .01 60)"/><path d="M48 70v5m-7 2q4 3 7-2 3 5 7 2" fill="none" stroke="oklch(.25 .01 60)" stroke-width="2" stroke-linecap="round"/>`,
+  cat: (a, b) => `<path d="M20 48 18 16l20 14zM76 48l2-32-20 14z" fill="${a}"/><path d="M26 34l-2-10 9 7zM70 34l2-10-9 7z" fill="oklch(.82 .06 30)"/><ellipse cx="48" cy="54" rx="31" ry="29" fill="${a}"/><path d="M48 26v12M39 28l2 9M57 28l-2 9M18 54l9 2M78 54l-9 2" stroke="oklch(.55 .13 50)" stroke-width="3" stroke-linecap="round"/><ellipse cx="48" cy="67" rx="15" ry="12" fill="${b}"/><path d="M44 61h8l-4 5z" fill="oklch(.6 .12 25)"/><path d="M48 66v3m-6 3q4 2 6-3 2 5 6 3M30 66l-14-2M30 70l-13 4M66 66l14-2M66 70l13 4" fill="none" stroke="oklch(.4 .05 50)" stroke-width="1.6" stroke-linecap="round"/>`,
+  rabbit: (a, b) => `<path d="M34 28C14 20 6 44 12 74c2 9 14 8 16-2 2-14 2-26 6-44zM62 28c20-8 28 16 22 46-2 9-14 8-16-2-2-14-2-26-6-44z" fill="${a}"/><ellipse cx="48" cy="54" rx="25" ry="30" fill="${a}"/><ellipse cx="48" cy="69" rx="14" ry="12" fill="${b}"/><path d="M44 62h8l-4 4z" fill="oklch(.6 .1 20)"/><path d="M48 66v4m-5 2q3 2 5-2 2 4 5 2" fill="none" stroke="oklch(.35 .02 60)" stroke-width="1.8" stroke-linecap="round"/>`,
+  other: () => '<g fill="oklch(.6 .02 240)"><ellipse cx="48" cy="60" rx="15" ry="12"/><circle cx="28" cy="46" r="7"/><circle cx="40" cy="33" r="7"/><circle cx="56" cy="33" r="7"/><circle cx="68" cy="46" r="7"/></g>',
+};
+const COAT = { black: ['oklch(.32 .015 260)', 'oklch(.97 .005 80)', 'oklch(.88 .05 150)'], ginger: ['oklch(.74 .13 62)', 'oklch(.96 .02 80)', 'oklch(.88 .045 230)'], grey: ['oklch(.66 .015 260)', 'oklch(.93 .005 80)', 'oklch(.9 .05 90)'], brown: ['oklch(.52 .08 55)', 'oklch(.9 .04 75)', 'oklch(.9 .035 20)'], white: ['oklch(.94 .01 80)', 'oklch(.99 0 0)', 'oklch(.82 .05 250)'] };
+const portrait = (p, size = 96) => p.photo ? `<img class="face" src="${p.photo}" alt="" style="width:${size}px;height:${size}px">` : `<svg class="face" viewBox="0 0 96 96" width="${size}" height="${size}" aria-hidden="true"><circle cx="48" cy="48" r="48" fill="${COAT[p.coat][2]}"/><g transform="translate(6 9) scale(.875)">${HEAD[p.kind](...COAT[p.coat])}${p.kind === 'other' ? '' : '<circle cx="36" cy="50" r="3.6" fill="oklch(.2 .01 60)"/><circle cx="60" cy="50" r="3.6" fill="oklch(.2 .01 60)"/>'}</g></svg>`;
+document.head.append(Object.assign(document.createElement('style'), { textContent: '.face { display: block; border-radius: 50%; flex: none; object-fit: cover; }' }));
+const PETS = [
+  { id: 'mabel', name: 'Mabel', kind: 'dog', coat: 'black', breed: 'Border collie cross', sex: 'Female, spayed', born: '2021-03-14', chip: '956000004817220', allergy: 'Chicken', due: ['Kennel cough vaccine', '2027-01-09', 'Book'], weights: [['2025-07-01', 17.2], ['2026-01-09', 17.6], ['2026-07-03', 17.9], ['2026-09-22', 18.1], ['2026-12-09', 18.4]] },
+  { id: 'otis', name: 'Otis', kind: 'cat', coat: 'ginger', breed: 'Domestic shorthair', sex: 'Male, neutered', born: '2017-06-02', chip: '956000002290618', allergy: '', due: ['Worming tablet', '2026-12-28', 'Given'], weights: [['2026-02-11', 5.4], ['2026-08-19', 5.1]] },
+  { id: 'pip', name: 'Pip', kind: 'rabbit', coat: 'grey', breed: 'Mini lop', sex: 'Male, neutered', born: '2024-10-20', chip: '', allergy: '', due: ['Calicivirus vaccine', '2026-12-22', 'Book'], weights: [['2026-06-22', 1.9]] },
+];
+const OWNER = { name: 'Priya Raghunathan', phone: '0491 570 156', mail: 'priya@raghunathan.example' }, VET = { name: 'Elm Street Vets', phone: '(03) 5550 0142' };
+const chipText = (c) => c.replace(/(\d{3})(?=\d)/g, '$1 '), kg = (n) => `${n} kg`;
+// Mabel's history, newest first: date, kind, title, note, who
+const LOG = [
+  ['2026-12-09', 'visit', 'Limping on the left front leg', 'Sprained, nothing broken. Rest and short walks on a lead for two weeks. Come back if she still limps.', 'Dr Hana Whitlock'],
+  ['2026-12-09', 'medicine', 'Pain relief for 5 days', 'Finished on 14 December.', 'Dr Hana Whitlock'],
+  ['2026-12-09', 'weight', '18.4 kg', 'Up 0.3 kg since September.', 'Elm Street Vets'],
+  ['2026-09-22', 'weight', '18.1 kg', 'Weighed at the front desk.', 'Elm Street Vets'],
+  ['2026-07-03', 'visit', 'Yearly check', 'Heart, ears and joints are fine. Some tartar on the back teeth: brush twice a week, look again next year.', 'Dr Hana Whitlock'],
+  ['2026-07-03', 'vaccine', 'Distemper, hepatitis and parvo', 'Booster. Batch PV-7731.', 'Dr Hana Whitlock'],
+  ['2026-01-09', 'vaccine', 'Kennel cough', 'Into the nose. Batch KC-2098.', 'Nurse Teo Lind'],
+  ['2025-05-18', 'visit', 'Ate chocolate, stayed overnight', 'About 60 g of milk chocolate. Watched until morning and sent home well.', 'Northside Animal Emergency'],
+  ['2025-01-14', 'vaccine', 'Kennel cough', 'Into the nose. Batch KC-1840.', 'Nurse Teo Lind'],
+  ['2024-08-26', 'visit', 'Itchy skin and red ears', 'Went away after chicken was taken out of her food. Marked as allergic to chicken.', 'Dr Hana Whitlock'],
+  ['2023-07-10', 'vaccine', 'Distemper, hepatitis and parvo', 'Booster. Batch PV-5120.', 'Dr Hana Whitlock'],
+  ['2021-10-12', 'visit', 'Spayed', 'Operation without problems. Stitches out on 22 October.', 'Dr Marguerite Oyelaran-Hastings'],
+  ['2021-05-20', 'visit', 'First visit and microchip', 'Healthy puppy, 10 weeks old. Chip put in between the shoulders.', 'Dr Hana Whitlock'],
+].map(([date, kind, title, text, who], i) => ({ id: i, date, kind, title, text, who }));
+
+/* ==== This option ==== */
+const P = PETS[0], WHO = { sitter: ['Pet sitter', 'Food, medicine and who to call', ['care', 'meds', 'allergy', 'handle', 'call']], kennel: ['Kennel or groomer', 'Vaccines, and how to handle her', ['vacc', 'allergy', 'handle', 'call', 'chip']], vet: ['Another vet', 'The whole health history', ['allergy', 'meds', 'vacc', 'visits', 'handle', 'chip', 'call']] };
+const PART = { care: ['Food and walks', '<ul><li>One cup of dry food at 7 am and 6 pm. No treats with chicken.</li><li>Two walks a day, on a lead near roads.</li></ul>'], meds: ['Medicine', '<p>Tick and flea tablet with food, next on 1 February.</p>'], allergy: ['Allergies', `<p><b>${P.allergy}</b>. It gives her red, itchy ears.</p>`], handle: ['Take care', '<p>She bites when her nails are cut.</p>'], vacc: ['Vaccines', '<p>Kennel cough: given 9 Jan 2026, due 9 Jan 2027</p><p>Distemper, hepatitis and parvo: given 3 Jul 2026</p>'], visits: ['Vet visits', `<ul>${LOG.filter((x) => x.kind === 'visit').slice(0, 4).map((x) => `<li>${day(x.date)}: ${x.title}</li>`).join('')}</ul>`], chip: ['Microchip', `<p class="ui-num">${chipText(P.chip)}</p>`], call: ['Who to call', `<p>${OWNER.name}, ${OWNER.phone}</p><p>${VET.name}, ${VET.phone}</p>`] };
+const ENDS = [['2027-01-04', 'Mon 4 January, 1 week'], ['2027-01-28', 'Thu 28 January, 1 month'], ['2027-03-28', 'Sun 28 March, 3 months']];
+let who = 'sitter', on = new Set(WHO.sitter[2]), link = null;
+$('who').innerHTML = Object.entries(WHO).map(([k, [t, s]]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="who" value="${k}" ${k === who ? 'checked' : ''}><span class="ui-choice__text"><span>${t}</span><span class="ui-small ui-muted">${s}</span></span></label>`).join('');
+$('parts').insertAdjacentHTML('beforeend', Object.entries(PART).map(([k, [t]]) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${k}"><span>${t}</span></label>`).join('')); $('until').innerHTML = ENDS.map(([v, t]) => `<option value="${v}">${t}</option>`).join('');
+const NAME = () => ({ sitter: 'pet sitter', kennel: 'kennel or groomer', vet: 'other vet' })[who];
+function draw() {
+  $('parts').querySelectorAll('input').forEach((i) => { i.checked = on.has(i.value); }); $('go').disabled = !on.size; $('pl').textContent = `This is all the ${NAME()} sees`;
+  $('pv').innerHTML = `<div class="t">${portrait(P, 72)}<div><b>${P.name}</b><p>${P.breed}, ${P.sex.toLowerCase()}, ${age(P.born)}, ${kg(P.weights.at(-1)[1])}</p></div></div>${on.size ? Object.keys(PART).filter((k) => on.has(k)).map((k) => `<section><h3>${PART[k][0]}</h3>${PART[k][1]}</section>`).join('') : '<p>Tick at least one part.</p>'}`;
+  $('set').hidden = !!link; $('done').hidden = !link;
+  if (link) $('done').innerHTML = `<div class="lk"><h2 tabindex="-1" id="dh" style="font-size:var(--fs-20)">The link is ready</h2><p>Anyone who has it can see the record until ${day(link.until)}. Nobody can change anything.</p><div class="row"><div class="ui-control"><input class="ui-input" id="url" readonly aria-label="Link" value="https://pets.example/mabel/7qk2-vx9d"></div><button class="ui-btn ui-btn--primary ui-btn--lg" data-ui-copy="#url">Copy link</button></div></div><div class="row"><button class="ui-btn" data-print>Print it instead</button><button class="ui-btn ui-btn--danger-quiet" data-stop>Stop sharing</button></div>`;
+}
+$('who').addEventListener('change', (e) => { who = e.target.value; on = new Set(WHO[who][2]); draw(); }); $('parts').addEventListener('change', (e) => { on[e.target.checked ? 'add' : 'delete'](e.target.value); draw(); });
+$('go').onclick = () => { link = { until: $('until').value }; draw(); ui.settle($('done')); $('dh').focus(); };
+$('done').addEventListener('click', (e) => { if (e.target.closest('[data-print]')) window.print(); if (e.target.closest('[data-stop]')) { const was = link; link = null; draw(); ui.settle($('set')); $('go').focus(); ui.toast('The link no longer works', { action: 'Undo', onAction() { link = was; draw(); } }); } });
+if (ui.state === 'vet') { who = 'vet'; on = new Set(WHO.vet[2]); $('who').querySelector('[value=vet]').checked = true; } if (ui.state === 'shared') link = { until: '2027-01-04' };
+draw();
+</script>
+</body>
+</html>

@@ -81,3 +81,4 @@ Each job is a name, the profit, and the bar below. The margin is in the opened j
 - [Financial reports and ledgers](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md): Read how the business did, check any figure, and close the month.
 - [Bar and share charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md): Let someone compare a handful of things, or see what makes up a whole.
 - [Job cost report](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-costing/job-cost-report.md): Per trade: budget, spent, committed, still to buy and forecast, and how far over or under.
+- Alternative to [Dish margin table](https://mj1618.github.io/handfeel-ux-atlas/index/types/dish-costs-and-allergens/dish-margin-table.md) in Dish costs and allergens: All dishes in one table, dearest to make first, with what each one keeps.

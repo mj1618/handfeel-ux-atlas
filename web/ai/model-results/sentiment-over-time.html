@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sentiment over time</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-page { max-width: 1000px; margin-inline: auto; gap: var(--sp-5); } .ui-page :is(h1, h2, p) { margin: 0; } .head h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+  .chart { position: relative; height: 210px; margin-top: var(--sp-5); border-radius: var(--r-md); } .chart svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; } .chart:focus-within:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 6px; }
+  .chart input { position: absolute; inset: 0 0 24px 0; width: 100%; height: auto; margin: 0; opacity: 0; cursor: ew-resize; }
+  .line { fill: none; stroke: var(--text); stroke-width: 2.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; } .up { fill: color-mix(in oklab, var(--good) 20%, var(--surface)); } .down { fill: color-mix(in oklab, var(--bad) 20%, var(--surface)); } .zero { stroke: var(--line-press); vector-effect: non-scaling-stroke; }
+  .y { position: absolute; left: 0; font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); background: color-mix(in srgb, var(--surface) 82%, transparent); padding: 0 4px 0 0; pointer-events: none; } .x { position: absolute; bottom: 0; translate: -50% 0; font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); font-variant-numeric: tabular-nums; } .x:first-of-type { translate: 0 0; } .x:last-of-type { translate: -100% 0; }
+  .cur { position: absolute; top: 0; bottom: 24px; width: 0; border-left: 2px solid var(--accent); pointer-events: none; } .cur i { position: absolute; left: -8px; width: 14px; height: 14px; box-sizing: border-box; translate: 0 -50%; border-radius: 50%; background: var(--surface); border: 3px solid var(--accent); } .cur b { position: absolute; top: -8px; translate: -50% -100%; padding: 2px 8px; border-radius: 5px; background: var(--strong); color: var(--on-strong); font-size: var(--fs-13); white-space: nowrap; font-weight: var(--fw-medium); } .cur.is-left b { translate: -14px -100%; } .cur.is-right b { translate: calc(-100% + 14px) -100%; }
+  .marks { display: flex; flex-wrap: wrap; gap: 8px; } .marks .ui-num { color: var(--text-muted); }
+  .talk { list-style: none; margin: 0; padding: 0; max-height: 330px; overflow-y: auto; border-block: 1px solid var(--line); position: relative; } .talk button { display: grid; grid-template-columns: 44px 64px minmax(0, 1fr) auto; gap: 4px 12px; width: 100%; padding: 10px 12px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; } .talk button:hover { background: var(--wash-1); } .talk [aria-current] { background: var(--wash-accent); } .talk button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .talk .who { font-weight: var(--fw-strong); } .talk .is-us { color: var(--text-muted); } .mood { font-size: var(--fs-13); color: var(--text-muted); } .mood.is-bad { color: var(--bad); } .mood.is-good { color: var(--good); }
+  @media (max-width: 640px) { .chart { height: 180px; } .talk button { grid-template-columns: auto minmax(0, 1fr) auto; } .talk .say { grid-column: 1 / -1; grid-row: 2; } .talk { max-height: none; overflow: visible; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="head"><h1 id="title"></h1><p class="ui-muted" id="lead"></p></header>
+  <div class="chart" id="chart"><svg viewBox="0 0 1000 186" preserveAspectRatio="none" style="height:calc(100% - 24px)" id="svg" aria-hidden="true"></svg><span class="y" style="top:0">Pleased</span><span class="y" style="bottom:28px">Annoyed</span><div id="xs"></div><div class="cur" id="cur"><b></b><i></i></div><input type="range" id="at" min="0" step="1" aria-label="Moment in the call"></div>
+  <div class="marks" id="marks" role="group" aria-label="Turning points"></div>
+  <ol class="talk" id="talk" aria-label="What was said"></ol>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id), clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  // second, who (c = customer), words, mood of the customer from -1 to 1
+  const CALL = [[0, 'u', 'Fernhill Homewares, this is Malik. How can I help?'], [6, 'c', 'Hi. I have been waiting two weeks for a quilt, order 4182, and nobody answers my emails.', -.45], [22, 'u', 'I am sorry about that. Let me open your order.'], [48, 'c', 'It says “with the courier” since last Monday. I looked every day.', -.4], [70, 'u', 'I see it here. One moment, I am asking the courier.'], [112, 'u', 'They cannot find the parcel. It looks as if it is lost.'], [120, 'c', 'Lost? You are joking. It was a present for my mother, and I paid extra to have it before Christmas.', -.95], [150, 'c', 'So I waited two weeks for nothing, and I had to call you to find out.', -.9], [176, 'u', 'You are right, we should have told you. Let me see what I can do today.'], [205, 'c', 'I just want the quilt, or my money.', -.6], [232, 'u', 'I can send a new one today by express. It is with you tomorrow, and you get the delivery cost back.'], [244, 'c', 'Oh. Tomorrow? That would really help.', .4], [268, 'u', 'It is packed right now. You get a message when it leaves.'], [286, 'c', 'Good. And if it does not come?', .2], [300, 'u', 'Then you call me directly. I will send you my number.'], [322, 'c', 'That is kind of you. Thank you, Malik, I did not expect that.', .8], [348, 'u', 'You are welcome. Say hello to your mother.'], [356, 'c', 'I will. Bye!', .75]];
+  const CALM = [[0, 'u', 'Fernhill Homewares, this is Malik. How can I help?'], [7, 'c', 'Hello, do your mugs go in the dishwasher?', .1], [20, 'u', 'Yes, all the stoneware does.'], [34, 'c', 'Great, and do you still have six in sand?', .2], [52, 'u', 'We have 38 of them.'], [66, 'c', 'Then I will order them tonight. Thanks.', .25], [80, 'u', 'Thank you, bye.']];
+  const NAMES = [[-.7, 'Angry', 'bad'], [-.25, 'Annoyed', 'bad'], [.3, 'Neutral', ''], [.65, 'Relieved', 'good'], [2, 'Pleased', 'good']], name = (m) => NAMES.find((n) => m <= n[0]);
+  let call = CALL, end = 372, t = 0;
+  const pts = () => { const p = call.filter((c) => c[1] === 'c').map((c) => [c[0], c[3]]); return [[0, p[0][1]], ...p, [end, p[p.length - 1][1]]]; };
+  const mood = (s) => { const p = pts(); const i = Math.max(1, p.findIndex((q) => q[0] >= s)); const [a, b] = [p[i - 1], p[i]], f = b[0] === a[0] ? 1 : (s - a[0]) / (b[0] - a[0]); return a[1] + (b[1] - a[1]) * f * f * (3 - 2 * f); };
+  const X = (s) => s / end * 1000, Y = (m) => 93 - m * 84;
+  function draw() {
+    let d = ''; for (let i = 0; i <= 200; i++) { const s = i / 200 * end; d += `${i ? 'L' : 'M'}${X(s).toFixed(1)},${Y(mood(s)).toFixed(1)}`; } const fill = `${d}L1000,93L0,93Z`;
+    $('svg').innerHTML = `<defs><clipPath id="cu"><rect width="1000" height="93"/></clipPath><clipPath id="cd"><rect y="93" width="1000" height="93"/></clipPath></defs><path class="up" d="${fill}" clip-path="url(#cu)"/><path class="down" d="${fill}" clip-path="url(#cd)"/><line class="zero" x2="1000" y1="93" y2="93"/><path class="line" d="${d}"/>`;
+    const step = end > 200 ? 60 : 20, xs = []; for (let s = 0; s < end - step / 3; s += step) xs.push(s); xs.push(end); $('xs').innerHTML = xs.map((s) => `<span class="x" style="left:${s / end * 100}%">${clock(s)}</span>`).join('');
+    $('talk').innerHTML = call.map((c, i) => { const n = c[1] === 'c' && name(c[3]); return `<li><button data-i="${i}"${n ? '' : ' class="is-us"'}><span class="ui-num ui-muted">${clock(c[0])}</span><span class="who">${n ? 'Rosa' : 'Malik'}</span><span class="say">${c[2]}</span>${n ? `<span class="mood${n[2] ? ` is-${n[2]}` : ''}">${n[1]}</span>` : '<span></span>'}</button></li>`; }).join('');
+    $('at').max = end;
+  }
+  function go(s, scroll = true) {
+    t = s; $('at').value = s; const m = mood(s), f = s / end * 100, cur = $('cur'); let i = 0; call.forEach((c, j) => { if (c[0] <= s) i = j; });
+    cur.style.left = `${f}%`; cur.className = `cur${f < 8 ? ' is-left' : f > 92 ? ' is-right' : ''}`; cur.lastElementChild.style.top = `${Y(m) / 186 * 100}%`; cur.firstElementChild.textContent = `${clock(s)} ${name(m)[1]}`; $('at').setAttribute('aria-valuetext', `${clock(s)}, ${name(m)[1].toLowerCase()}. ${call[i][2]}`);
+    $('talk').querySelectorAll('button').forEach((b, j) => { if (j === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    const row = $('talk').children[i], box = $('talk'); if (scroll && row && box.scrollHeight > box.clientHeight + 2) box.scrollTo({ top: row.offsetTop - 60, behavior: hf.reducedMotion ? 'auto' : 'smooth' });
+  }
+  $('at').addEventListener('input', (e) => go(+e.target.value));
+  $('talk').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) go(call[b.dataset.i][0], false); });
+  $('marks').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) go(+b.dataset.t); });
+  document.addEventListener('ui:state', () => {
+    const s = ui.state, calm = s === 'calm-all-through', short = s === 'too-short'; call = calm ? CALM : short ? CALM.slice(0, 2) : CALL; end = calm ? 90 : short ? 16 : 372; draw();
+    $('title').textContent = calm ? 'Rosa was calm all through' : short ? 'Too short to show a mood' : 'Rosa started annoyed and ended pleased'; $('lead').textContent = calm ? 'Call with Malik, today at 9:12 am, 1:30 long' : short ? 'Rosa said one sentence. It takes at least three.' : 'Call with Malik, today at 10:24 am, 6:12 long';
+    $('chart').hidden = short; $('marks').hidden = calm || short; $('marks').innerHTML = '<button class="ui-btn" data-t="120"><span class="ui-num">2:00</span>Worst: the parcel is lost</button><button class="ui-btn" data-t="244"><span class="ui-num">4:04</span>Turns: a new one tomorrow</button>'; go(s === 'turning-point' ? 244 : calm ? 34 : short ? 7 : 120);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Translation memory matches</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+[hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+h1, h2, h3, p, ul, ol { margin: 0; } main ul, main ol { padding: 0; list-style: none; } p { text-wrap: pretty; }
+h1 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.wrap { width: min(var(--w, 1080px), 100% - 64px); margin-inline: auto; } main { padding-block: 32px 56px; }
+.bar { border-bottom: 1px solid var(--line); } .bar .wrap { display: flex; align-items: center; gap: 4px 12px; min-height: 56px; } .bar p { color: var(--text-muted); } .bar .pos { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+.lg { color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-medium); display: block; margin-bottom: 6px; }
+.src { font-size: 22px; line-height: 32px; letter-spacing: -.005em; margin-bottom: 24px; overflow-wrap: anywhere; } textarea.de { font-size: 18px; line-height: 28px; padding: 12px 14px; min-height: 112px; resize: vertical; }
+.act { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
+@media (max-width: 860px) { .wrap { width: calc(100% - 32px); } main { padding-block: 20px 40px; } .src { font-size: 20px; line-height: 28px; margin-bottom: 16px; } .bar .wrap { min-height: 52px; } .bar .lang { display: none; } }
+/* this option */
+.wrap { --w: 860px; } .m { margin-top: 36px; } .m h2 { margin-bottom: 8px; }
+.m li { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 4px 16px; padding: 16px 0; border-top: 1px solid var(--line); align-items: start; } .pct { font-size: 20px; line-height: 26px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .m li:not(.top) .pct { font-weight: var(--fw-regular); } .m .de1 { font-size: var(--fs-16); line-height: 26px; } .m .en1 { color: var(--text-muted); margin-top: 2px; } .m .meta { font-size: var(--fs-13); color: var(--text-muted); margin-top: 4px; }
+.en1 del { color: var(--text-muted); } .en1 ins { color: var(--text); font-weight: var(--fw-strong); text-decoration-thickness: 2px; text-underline-offset: 3px; } #note { flex: 1 1 240px; } #note:not(:empty) { padding-left: 8px; }
+@media (max-width: 640px) { .m li { grid-template-columns: minmax(0, 1fr) auto; } .pct { grid-row: 1; } .m li > div { grid-column: 1 / -1; } .m li .ui-btn { grid-row: 1; grid-column: 2; } .m { margin-top: 28px; } }
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap"><h1>Invoices help page</h1><p class="lang">English to German</p><div class="pos"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="prev" aria-label="Sentence before"><i data-ui-icon="chevron-left"></i></button><span class="ui-num" id="pos" aria-live="polite"></span><button class="ui-btn ui-btn--ghost ui-btn--icon" id="next" aria-label="Next sentence"><i data-ui-icon="chevron-right"></i></button></div></div></header>
+<main class="wrap"><span class="lg">English</span><p class="src" id="src"></p><label class="lg" for="de">German</label><textarea class="ui-textarea de" id="de" lang="de" spellcheck="false"></textarea><div class="act"><button class="ui-btn ui-btn--primary ui-btn--lg" id="save" data-ui-key="mod+enter">Save and next</button><p id="note" role="status"></p></div>
+<section class="m" aria-labelledby="mh"><h2 id="mh">Translated before</h2><ol id="list"></ol><p class="ui-muted" id="none" hidden>Nothing similar was translated before. What you save here is offered next time.</p></section></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+/* the page to translate */
+const DOC = [
+  ['Send the invoice to your customer by email.', 'Senden Sie die Rechnung per E-Mail an Ihren Kunden.'],
+  ['You can change the due date until the invoice is paid.', 'Sie können das Fälligkeitsdatum ändern, bis die Rechnung bezahlt ist.'],
+  ['Harrow Pay sends a reminder three days after the due date.', 'Harrow Pay sendet drei Tage nach dem Fälligkeitsdatum eine Zahlungserinnerung.'],
+  ['Create a credit note if the customer returns an item.', 'Erstellen Sie eine Gutschrift, wenn der Kunde einen Artikel zurückgibt.'],
+  ['Drafts are deleted after 90 days.', 'Entwürfe werden nach 90 Tagen gelöscht.'],
+  ['Only the owner can cancel an invoice.', 'Nur der Inhaber kann eine Rechnung stornieren.'],
+  ['The customer pays by card or bank transfer.', 'Der Kunde zahlt per Karte oder Überweisung.'],
+  ['Choose a date and press Save.', 'Wählen Sie ein Datum und drücken Sie auf Speichern.']];
+/* earlier translations: English, German, where from, who, when */
+const TM = [
+  ['Harrow Pay sends a reminder seven days after the due date.', 'Harrow Pay sendet sieben Tage nach dem Fälligkeitsdatum eine Zahlungserinnerung.', 'Payments help page', 'Jana Vogt', '12 November 2026'],
+  ['Harrow Pay sends a receipt after the payment.', 'Harrow Pay sendet nach der Zahlung eine Quittung.', 'Payments help page', 'Jana Vogt', '12 November 2026'],
+  ['Send the invoice to your customer by email.', 'Senden Sie die Rechnung per E-Mail an Ihren Kunden.', 'First steps', 'Jana Vogt', '3 October 2026'],
+  ['Send the invoice to your customer by email.', 'Schicken Sie Ihrem Kunden die Rechnung per Mail.', 'Newsletter May', 'Oliver Brandt', '6 May 2025'],
+  ['Send the invoice to your customer by post.', 'Senden Sie die Rechnung per Post an Ihren Kunden.', 'First steps', 'Jana Vogt', '3 October 2026'],
+  ['You can change the due date until the invoice is sent.', 'Sie können das Fälligkeitsdatum ändern, bis die Rechnung gesendet ist.', 'First steps', 'Jana Vogt', '3 October 2026'],
+  ['Create a credit note if the customer returns the goods.', 'Erstellen Sie eine Gutschrift, wenn der Kunde die Ware zurückgibt.', 'Returns help page', 'Oliver Brandt', '18 August 2026'],
+  ['Drafts are deleted after 30 days.', 'Entwürfe werden nach 30 Tagen gelöscht.', 'Settings', 'Jana Vogt', '9 September 2026'],
+  ['Only the owner can delete an invoice.', 'Nur der Inhaber kann eine Rechnung löschen.', 'Roles and rights', 'Jana Vogt', '21 July 2026'],
+  ['The customer pays by card.', 'Der Kunde zahlt per Karte.', 'Payments help page', 'Jana Vogt', '12 November 2026']].map(([en, de, from, who, when]) => ({ en, de, from, who, when }));
+const toks = (s) => s.toLowerCase().replace(/[.,;:!?]/g, '').split(/\s+/);
+/* 100 = the same words. Otherwise: words to change, add or take out, as a share of the longer sentence */
+const score = (a, b) => { if (a === b) return 100; const x = toks(a), y = toks(b); let row = y.map((_, j) => j + 1); row.unshift(0); x.forEach((w, i) => { const n = [i + 1]; y.forEach((v, j) => n.push(Math.min(row[j + 1] + 1, n[j] + 1, row[j] + (w === v ? 0 : 1)))); row = n; }); return Math.min(99, Math.round(100 * (1 - row[y.length] / Math.max(x.length, y.length)))); };
+/* one number is the only difference: put the new number in */
+const numbers = (en, m) => { const n = (s) => s.match(/\d+/g) || [], a = n(en), b = n(m.en); if (a.length !== 1 || b.length !== 1 || a[0] === b[0] || en.replace(/\d+/, '#') !== m.en.replace(/\d+/, '#') || !m.de.includes(b[0])) return null; return { de: m.de.replace(b[0], a[0]), was: b[0], now: a[0] }; };
+const matches = (en, least = 50) => TM.map((m) => { const n = numbers(en, m); return { ...m, p: n ? 99 : score(en, m.en), num: n, de: n ? n.de : m.de }; }).filter((m) => m.p >= least).sort((a, b) => b.p - a.p);
+/* the words that differ: [only before, only now] in turn */
+const diff = (a, b) => { const x = a.split(' '), y = b.split(' '), L = x.map(() => []).concat([[]]); for (let i = x.length; i >= 0; i--) for (let j = y.length; j >= 0; j--) L[i][j] = i === x.length || j === y.length ? 0 : x[i] === y[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]); const o = []; let i = 0, j = 0; const at = (k) => { if (o.at(-1)?.k !== k) o.push({ k, w: [] }); return o.at(-1).w; }; while (i < x.length || j < y.length) { if (i < x.length && j < y.length && x[i] === y[j]) { at('=').push(x[i]); i++; j++; } else if (i < x.length && (j === y.length || L[i + 1][j] >= L[i][j + 1])) at('-').push(x[i++]); else at('+').push(y[j++]); } return o; };
+/* this option */
+const text = DOC.map(() => ''); let at = { 'exact-match': 0, 'only-the-number-differs': 4, 'no-match': 7 }[ui.state] ?? 2, now = [];
+const f = $('#de'), said = $('#note');
+const mark = (m) => m.p === 100 ? 'Same sentence' : diff(m.en, DOC[at][0]).map((x) => x.k === '=' ? esc(x.w.join(' ')) : x.k === '-' ? `<del><span class="ui-sr">before: </span>${esc(x.w.join(' '))}</del>` : `<ins><span class="ui-sr">now: </span>${esc(x.w.join(' '))}</ins>`).join(' ');
+const list = () => { now = matches(DOC[at][0]); $('#none').hidden = now.length > 0; $('#list').innerHTML = now.map((m, i) => `<li class="${i ? '' : 'top'}"><span class="pct">${m.p}%</span><div><p class="de1" lang="de">${esc(m.de)}</p><p class="en1">${mark(m)}</p><p class="meta">${m.num ? `The number is already changed from ${m.num.was} to ${m.num.now}. ` : ''}${m.from}, ${m.who}, ${m.when}</p></div><button class="ui-btn" data-use="${i}" aria-label="Use the ${m.p}% match" data-ui-tip="Use this translation" data-ui-tip-key="alt+${i + 1}">Use</button></li>`).join(''); };
+const show = () => { $('#src').textContent = DOC[at][0]; f.value = text[at]; $('#pos').textContent = `${at + 1} of ${DOC.length}`; $('#prev').disabled = at === 0; $('#next').disabled = at === DOC.length - 1; said.textContent = ''; $('#save').textContent = at === DOC.length - 1 ? 'Save' : 'Save and next'; list(); };
+const to = (i) => { text[at] = f.value; at = i; show(); f.focus({ preventScroll: true }); };
+const use = (i) => { const m = now[i]; if (!m) return; const was = f.value; ui.write(f, m.de); f.focus(); f.setSelectionRange(f.value.length, f.value.length); if (was.trim() && was !== m.de) ui.toast('Your text was replaced', { action: 'Undo', onAction() { ui.write(f, was); said.textContent = ''; f.focus(); } }); const d = m.p === 100 || m.num ? [] : diff(m.en, DOC[at][0]), a = d.filter((x) => x.k === '-').map((x) => x.w.join(' ').replace(/[.,]$/, '')), b = d.filter((x) => x.k === '+').map((x) => x.w.join(' ').replace(/[.,]$/, '')); said.innerHTML = m.p === 100 ? 'Same sentence as before.' : m.num ? `Check the number: ${m.num.now}.` : `Still to change: ${b.length === 1 && a.length === 1 ? `“${esc(a[0])}” is now <b>“${esc(b[0])}”</b>.` : `<b>${[...b.map((x) => `“${esc(x)}” is new`), ...a.map((x) => `“${esc(x)}” is gone`)].join(', ')}</b>.`}`; };
+$('#list').addEventListener('click', (e) => { const b = e.target.closest('[data-use]'); if (b) use(+b.dataset.use); });
+f.addEventListener('keydown', (e) => { const n = e.altKey && /^Digit([1-9])$/.exec(e.code); if (n) { e.preventDefault(); use(n[1] - 1); } });
+$('#prev').onclick = () => to(at - 1); $('#next').onclick = () => to(at + 1);
+$('#save').onclick = () => { const de = f.value.trim(); if (!de) { said.textContent = 'Write the German first'; return f.focus(); } const en = DOC[at][0], old = TM.find((m) => m.en === en && m.from === 'Invoices help page'); if (old) old.de = de; else if (!TM.some((m) => m.en === en && m.de === de)) TM.unshift({ en, de, from: 'Invoices help page', who: 'You', when: 'today' }); if (at < DOC.length - 1) to(at + 1); else { list(); said.textContent = 'Saved'; } };
+show(); if (ui.state === 'match-used') use(0);
+</script>
+</body>
+</html>

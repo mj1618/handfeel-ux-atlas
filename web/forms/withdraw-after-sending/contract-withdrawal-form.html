@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Withdraw from a contract</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, dl, dd, ul, fieldset { margin: 0; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.page { max-width: 1040px; margin-inline: auto; }
+.big { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+@media (max-width: 640px) { .big { font-size: 28px; line-height: 36px; } }
+.f { display: grid; gap: var(--sp-6); max-width: 520px; }
+.it { border-top: 1px solid var(--line); } .its { border-bottom: 1px solid var(--line); }
+.it .ui-choice { padding: 12px 0; } .it.no { padding: 12px 0 12px 28px; }
+.say { border-left: 3px solid var(--line-field); padding-left: var(--sp-4); display: grid; gap: var(--sp-3); }
+.rc { display: grid; gap: var(--sp-5); }
+</style>
+</head>
+<body>
+<main class="ui-page page" style="max-width:640px"><div id="v"></div><p class="ui-small ui-muted">Example data, not legal advice.</p></main>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date, today = D.today();
+const m = n => ui.money(n), m0 = n => ui.money(Math.round(n)).replace(/\.00$/, '');
+const day = d => `${d.getDate()} ${D.MONTHS[d.getMonth()]}` + (d.getFullYear() === today.getFullYear() || d - today < 9e9 && d > today ? '' : ' ' + d.getFullYear()), wday = d => `${D.DAYS[d.getDay()]} ${day(d)}`;
+const ITEMS = [{ n: 'Office chair, grey', p: 349, d: '2026-12-22' }, { n: 'Desk lamp, black, 2 pcs', p: 178, d: '2026-12-22' }, { n: 'Door sign with your name', p: 62, no: 'Made for you, so it cannot be taken back' }];
+let s, step; const last = i => D.addDays(D.fromIso(i.d), 14);
+const back = t => `<button class="ui-btn ui-btn--ghost" type="button" data-back style="margin-left:-12px;justify-self:start">${ui.icon('arrow-left')}${t}</button>`;
+const V = {
+  find: () => `<form class="f" novalidate><header><h1 class="ui-title">Withdraw from a contract</h1><p class="ui-muted">You have 14 days after delivery, and need no reason.</p></header>
+    <div class="ui-field"><label class="ui-label" for="no">Order number</label><input class="ui-input" id="no" autocomplete="off" value="${esc(s.no)}" aria-describedby="no-h no-e"><p class="ui-help" id="no-h">In your confirmation email, such as HS-20391</p><p class="ui-error" id="no-e" hidden></p></div>
+    <div class="ui-field"><label class="ui-label" for="em">Email you ordered with</label><input class="ui-input" id="em" type="email" autocomplete="email" value="${esc(s.em)}" aria-describedby="em-e"><p class="ui-error" id="em-e" hidden></p></div>
+    <div><button class="ui-btn ui-btn--primary ui-btn--lg">Find my order</button></div></form>`,
+  pick: () => `<form class="f" novalidate>${back('Other order')}<header><h1 class="ui-title">What do you want to give back?</h1><p class="ui-muted">Order ${esc(s.no)}, delivered 22 December</p></header>
+    <fieldset style="border:0;padding:0"><legend class="ui-sr">Items</legend><div class="its">${ITEMS.map((i, k) => i.no ? `<div class="it no"><span class="ui-two ui-two--wrap"><span>${i.n}, ${m(i.p)}</span><small>${i.no}</small></span></div>` : `<div class="it"><label class="ui-choice"><input class="ui-check" type="checkbox" value="${k}" ${s.on.includes(k) ? 'checked' : ''}><span class="ui-choice__text"><span>${i.n}, ${m(i.p)}</span><span class="ui-small ui-muted">Until ${wday(last(i))}, ${Math.round((last(i) - today) / 864e5)} days left</span></span></label></div>`).join('')}</div><p class="ui-error" id="it-e" hidden style="margin-top:8px">Tick at least one item</p></fieldset>
+    <div><button class="ui-btn ui-btn--primary ui-btn--lg">Continue</button></div></form>`,
+  check: () => `<form class="f" novalidate>${back(s.free ? 'Back' : 'Items')}<h1 class="ui-title">Check and confirm</h1>
+    <div class="say"><p>I withdraw from the contract for:</p><p><b>${s.free ? `Order ${esc(s.no)}` : s.on.map(k => ITEMS[k].n).join('<br>')}</b></p>${s.free ? '' : `<p>Order ${esc(s.no)}, delivered 22 December 2026</p>`}</div>
+    <div class="ui-field"><label class="ui-label" for="nm">Your name</label><input class="ui-input" id="nm" autocomplete="name" value="${esc(s.nm)}" aria-describedby="nm-e"><p class="ui-error" id="nm-e" hidden></p></div>
+    <p>We send the receipt to <b>${esc(s.em)}</b>.${s.free ? '' : ` You get back <b>${m(sum())}</b>.`}</p>
+    <div><button class="ui-btn ui-btn--primary ui-btn--lg">Confirm withdrawal</button></div></form>`,
+  done: () => `<div class="rc f" tabindex="-1" id="done"><header><h1 class="ui-title">We received your withdrawal</h1><p class="ui-muted">Monday 28 December 2026, 2:41 pm. Number W-3307.</p></header>
+    <div class="say"><p>${esc(s.nm)} withdraws from the contract for:</p><p><b>${s.free ? `Order ${esc(s.no)}` : s.on.map(k => ITEMS[k].n).join('<br>')}</b></p></div>
+    <p>A copy is on its way to <b>${esc(s.em)}</b>. Keep it as proof.</p>
+    <div class="ui-stack ui-stack--sm"><h2>What happens now</h2>${s.free ? '<p>We look for your order by hand and write to you within one working day. The time of this message counts.</p>' : `<p>Send ${s.on.length > 1 ? 'the items' : 'it'} back with the label in the email. Then ${m(sum())} goes to the card you paid with.</p>`}</div>
+    <div class="ui-row ui-row--wrap"><button class="ui-btn" type="button" id="dl"><i data-ui-icon="download"></i>Save the receipt</button></div></div>`,
+  late: () => `<div class="f">${back('Other order')}<header><h1 class="ui-title">The 14 days are over</h1><p class="ui-muted">Order HS-19870 was delivered on 1 December. The last day was 15 December.</p></header><p>Is something broken or wrong? Then other rules help you, for longer.</p><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" type="button" id="broken">Something is broken</button><button class="ui-btn" type="button" id="anyway">Send the withdrawal anyway</button></div></div>` };
+const sum = () => s.on.reduce((a, k) => a + ITEMS[k].p, 0);
+const err = (id, t) => { const p = $(`#${id}-e`); p.hidden = !t; p.textContent = t || p.textContent; const i = $('#' + id); if (t) { i.setAttribute('aria-invalid', 'true'); i.focus(); } else i.removeAttribute('aria-invalid'); };
+function go(k, focus = true) { step = k; $('#v').innerHTML = V[k](); if (focus) { const h = $('h1'); h.tabIndex = -1; h.focus(); ui.settle($('#v')); scrollTo(0, 0); } }
+function missing() { let a = $('#mis'); if (!a) { $('form div:last-child').insertAdjacentHTML('beforebegin', `<div class="ui-alert ui-alert--warn" id="mis" role="alert"><div class="ui-alert__body"><p class="ui-alert__title">No order with this number and email</p><p>Check both, or send your withdrawal now and we look it up.</p></div><button class="ui-btn ui-btn--sm" type="button" id="free">Send without a match</button></div>`); } }
+document.addEventListener('input', e => { if (e.target.id) $(`#${e.target.id}-e`) && err(e.target.id, ''); $('#mis')?.remove(); if (e.target.type === 'checkbox') $('#it-e').hidden = true; });
+document.addEventListener('submit', e => { e.preventDefault(); const b = $('.ui-btn--primary');
+  if (step === 'find') { s.no = $('#no').value.trim().toUpperCase(); s.em = $('#em').value.trim(); if (!s.no) return err('no', 'Type the order number'); if (!/^\S+@\S+\.\S+$/.test(s.em)) return err('em', 'Type the whole address, such as name@company.example'); s.free = false; const n = s.no.replace(/\D/g, ''); if (n === '19870') return go('late'); if (n !== '20391') return missing(); s.no = 'HS-20391'; go('pick'); }
+  else if (step === 'pick') { s.on = $$('[type=checkbox]:checked').map(i => +i.value); if (!s.on.length) { $('#it-e').hidden = false; return $('[type=checkbox]').focus(); } go('check'); }
+  else if (step === 'check') { s.nm = $('#nm').value.trim(); if (!s.nm) return err('nm', 'Type your name'); if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); setTimeout(() => go('done'), 700); } });
+document.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if ('back' in b.dataset) go(step === 'check' && !s.free ? 'pick' : 'find'); if (b.id === 'free' || b.id === 'anyway') { s.free = true; go('check'); } if (b.id === 'dl') ui.toast('Saved: withdrawal-W-3307.pdf'); if (b.id === 'broken') ui.toast('This opens the repair and refund form'); });
+document.addEventListener('ui:state', () => { const t = ui.state; s = { no: '', em: '', nm: '', on: [], free: false }; const full = { no: 'HS-20391', em: 'priya@pellrowe.example', on: [0], nm: 'Priya Raghunathan' };
+  if (t === 'default') { Object.assign(s, { no: 'HS-20391', em: full.em }); return go('find', false); } Object.assign(s, full); if (t === 'choose-items') { s.on = []; go('pick', false); } if (t === 'confirm') go('check', false); if (t === 'receipt') go('done', false); if (t === 'no-match') { s.no = 'HS-20931'; go('find', false); missing(); } if (t === 'too-late') go('late', false); });
+</script>
+</body>
+</html>

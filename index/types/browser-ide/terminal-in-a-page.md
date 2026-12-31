@@ -75,6 +75,7 @@ Same blocks, with a row of the keys a phone lacks. Run again is left out; arrow 
 - phone: The same blocks with a key row for Tab, arrows and Ctrl.
 - tablet: Terminal in the lower half, with the key row on the screen keyboard.
 - terminal: The real one, with an agent that asks before it runs something. See [Coding agent in a terminal](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/coding-agent-in-terminal/component.json): Ask for a change in plain words, see what it looked at, and allow each edit from its diff. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/coding-agent-in-terminal/)
+- Equivalent to [Browser console](https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-dev-tools/browser-console.md) in Browser developer tools: Messages of the page with errors in red, and a line at the end to try code.
 
 ## Also consider
 

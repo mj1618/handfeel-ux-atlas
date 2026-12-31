@@ -69,6 +69,7 @@ It is 180 pixels wide, one at a time, with 44 pixel actions. A push to the right
 
 - phone: A thumbnail at the bottom left: press for markup, hold to share.
 - tablet: The same, and it can be dragged into the app beside it.
+- Equivalent to [Screenshot on a background](https://mj1618.github.io/handfeel-ux-atlas/index/types/picture-frame-makers/screenshot-background.md) in Picture frames and screenshot mockups: Paste a screenshot. It gets a background, space, round corners and a shadow, ready to copy.
 
 ## Also consider
 

@@ -78,3 +78,4 @@ One column: heading, switch, the week, then person and shelf. Sign-up buttons st
 - [Get help first](https://mj1618.github.io/handfeel-ux-atlas/index/types/charity-websites/get-help-first.md): The page opens with where to get help today. Giving is a quiet link.
 - [Event listing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-discovery-pages.md): Find an event to go to, on a day that suits you and near enough.
 - [Ways to give page](https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give/ways-to-give-page.md) in Donation pages and forms: Five ways on top: money, time, goods, a will, your work. Each one starts on this page.
+- Alternative to [Environmental group: projects on a map](https://mj1618.github.io/handfeel-ux-atlas/index/types/political-campaign-websites/projects-on-a-map.md) in Political and environmental campaign websites: A map of what the group does. Press a place for its progress and the next day to help.

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare with a trail you know</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .map { position: relative; overflow: hidden; background: color-mix(in oklab, var(--good) 9%, var(--surface)); border-radius: var(--r-lg); touch-action: pan-y; cursor: grab; }
+  .map.is-moving { cursor: grabbing; }
+  .map > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .map svg text { font: 500 12px/1 var(--font-ui); fill: var(--text); paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
+  .map .m-soft text { fill: color-mix(in oklab, var(--text) 88%, var(--surface)); font-weight: 400; }
+  .m-contour { fill: none; stroke: color-mix(in oklab, var(--text) 13%, transparent); vector-effect: non-scaling-stroke; } .m-contour.is-main { stroke: color-mix(in oklab, var(--text) 24%, transparent); }
+  .m-water { fill: color-mix(in srgb, var(--accent) 18%, var(--surface)); } .m-river { fill: none; stroke: color-mix(in srgb, var(--accent) 40%, var(--surface)); stroke-width: 3; vector-effect: non-scaling-stroke; }
+  .m-road { fill: none; stroke: color-mix(in oklab, var(--text) 22%, var(--surface)); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+  .m-trail { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .m-zoom { position: absolute; right: 12px; top: 12px; display: grid; gap: 4px; } .m-zoom .ui-btn { background: var(--surface); }
+  .p-line { fill: none; stroke: var(--text); stroke-width: 2; stroke-linejoin: round; } .p-area { fill: color-mix(in oklab, var(--text) 10%, var(--surface)); }
+  .prof { position: relative; } .prof svg { display: block; width: 100%; overflow: visible; } .prof text { font: 400 12px/1 var(--font-ui); fill: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .prof .grid { stroke: var(--line); }
+  .prof [role=slider] { position: absolute; inset: 0; border-radius: var(--r-md); touch-action: pan-y; cursor: crosshair; outline-offset: 4px; }
+  .fig3 { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0; } .fig3 div { display: flex; flex-direction: column-reverse; } .fig3 dt { font-size: var(--fs-13); color: var(--text-muted); } .fig3 dd { margin: 0; font-size: var(--fs-20); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .page { max-width: 1120px; margin: 0 auto; padding: 28px 32px; } h1 { margin: 0 0 16px; font-size: var(--fs-24); } .ask { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 24px; margin-bottom: 12px; } .ask .ui-field { flex: 0 1 340px; min-width: 0; } .ask .ui-segment { max-width: 100%; }
+  .row { border-top: 1px solid var(--line); } .row > button { display: grid; grid-template-columns: minmax(0, 270px) minmax(0, 1fr) 150px; gap: 4px 24px; align-items: center; width: 100%; padding: 10px 8px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .row > button:hover { background: var(--wash-1); }
+  .row b { display: block; font-size: var(--fs-16); } .row small { font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .row svg { display: block; width: 100%; } .diff { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; } .diff small { display: block; font-weight: 400; } .row.is-known > button { background: var(--surface-2); }
+  .ghost { fill: color-mix(in oklab, var(--text) 17%, var(--surface)); } .this { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; } .base { stroke: var(--line); } .big { padding: 4px 8px 24px; } .big p { margin: 0 0 8px; max-width: 70ch; } .big text { font: 400 12px/1 var(--font-ui); fill: var(--text-muted); } .big .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .key { display: flex; gap: 20px; font-size: var(--fs-13); color: var(--text-muted); margin: 0 0 8px; } .key span { display: flex; gap: 8px; align-items: center; } .key i { width: 18px; height: 10px; background: color-mix(in oklab, var(--text) 17%, var(--surface)); } .key i.is-line { height: 3px; background: var(--accent); }
+  @media (max-width: 640px) { .page { padding: 16px; } .ask .ui-field { flex-basis: 100%; } .row > button { grid-template-columns: minmax(0, 1fr) auto; padding-inline: 0; } .row > button svg { grid-column: 1 / -1; grid-row: 2; } .big { padding-inline: 0; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <h1>Trails near Hallbrook</h1>
+  <div class="ask"><div class="ui-field"><label class="ui-label" for="ref">A trail you have walked</label><span class="ui-select"><select id="ref"></select></span></div>
+    <span class="ui-segment" id="show" role="group" aria-label="Show"><button aria-pressed="true" data-value="all">All</button><button aria-pressed="false" data-value="less">Easier</button><button aria-pressed="false" data-value="same">About the same</button><button aria-pressed="false" data-value="more">Harder</button></span></div>
+  <div class="key" id="key"><span><i></i><span id="kn"></span></span><span><i class="is-line"></i>The other trail</span></div>
+  <div id="list"></div>
+</main>
+<script>
+/* ---- The land: an invented valley. One unit is 10 m. Heights come from hills, so map, trail and profile always agree. ---- */
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const NS = 'http://www.w3.org/2000/svg', clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const HILLS = [[862, 205, 520, 105, 95], [455, 185, 250, 80, 60], [600, 150, 330, 95, 62], [320, 565, 170, 62, 58], [1010, 560, 270, 105, 80], [225, 300, 190, 85, 75], [1120, 330, 210, 130, 120], [120, 700, 90, 110, 90], [760, 760, 120, 120, 70], [40, 80, 240, 150, 140], [1300, 700, 300, 160, 160], [800, -80, 260, 220, 110]];
+const LAKE = { x: 640, y: 465, rx: 92, ry: 52 };
+function height(x, y) {
+  let h = 0; for (const [a, b, t, p, q] of HILLS) h += t * Math.exp(-((x - a) ** 2) / (2 * p * p) - ((y - b) ** 2) / (2 * q * q));
+  h += 22 + 9 * Math.sin(x / 23 + y / 41) + 8 * Math.sin(y / 19 - x / 57);
+  const d = Math.hypot((x - LAKE.x) / 1.6, y - LAKE.y); return 84 + h * (1 - Math.exp(-(d * d) / (2 * 62 * 62)));
+}
+function smooth(pts, step = 2) { // a round line through the points, then a point every 20 m
+  const raw = []; for (let i = 0; i < pts.length - 1; i++) { const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+    for (let t = 0; t < 1; t += .05) raw.push([0, 1].map((k) => .5 * (2 * p1[k] + (p2[k] - p0[k]) * t + (2 * p0[k] - 5 * p1[k] + 4 * p2[k] - p3[k]) * t * t + (3 * p1[k] - p0[k] - 3 * p2[k] + p3[k]) * t ** 3))); }
+  raw.push(pts.at(-1)); const out = [raw[0]]; let left = step;
+  for (let i = 1; i < raw.length; i++) { let [ax, ay] = raw[i - 1]; const [bx, by] = raw[i]; let d = Math.hypot(bx - ax, by - ay);
+    while (d >= left) { ax += (bx - ax) * left / d; ay += (by - ay) * left / d; out.push([ax, ay]); d -= left; left = step; } left -= d; }
+  return out;
+}
+/* id, name, start, kind, good for, points */
+const TRAILS = [
+  ['shore', 'Lake Orrin shore path', 'Boathouse car park', 'Loop', 'pram dog bus', [[530, 470], [548, 420], [600, 398], [670, 400], [730, 422], [752, 470], [728, 515], [660, 534], [590, 528], [545, 505], [530, 470]]],
+  ['falls', 'Fernhill Falls', 'Fernhill car park', 'There and back', 'dog water', [[742, 398], [752, 372], [738, 348], [756, 322], [762, 296]]],
+  ['ridge', 'Kestrel Ridge loop', 'Hallbrook station', 'Loop', 'view bus', [[430, 405], [396, 350], [408, 285], [440, 225], [470, 182], [530, 172], [600, 152], [648, 190], [628, 250], [570, 300], [505, 350], [455, 385], [430, 405]]],
+  ['tarrel', 'Mount Tarrel summit', 'Fernhill car park', 'There and back', 'view', [[742, 398], [790, 372], [822, 330], [800, 296], [842, 280], [826, 252], [866, 244], [862, 205]]],
+  ['beacon', 'Beacon Hill lookout', 'Hallbrook station', 'Loop', 'dog view bus', [[430, 405], [400, 450], [372, 500], [345, 535], [320, 565], [292, 540], [306, 490], [350, 445], [395, 415], [430, 405]]],
+  ['dale', 'Upper Dale circuit', 'Dale Farm', 'Loop', 'dog view', [[838, 560], [880, 500], [960, 468], [1050, 480], [1085, 545], [1030, 580], [1005, 640], [930, 668], [870, 620], [838, 560]]],
+  ['creek', 'Miller’s Creek walk', 'Mill Lane', 'Loop', 'pram dog', [[500, 580], [540, 602], [575, 640], [560, 676], [515, 662], [488, 622], [500, 580]]],
+  ['quarry', 'Old Quarry loop', 'Quarry Road', 'Loop', 'dog', [[312, 395], [270, 362], [236, 330], [196, 344], [184, 392], [222, 424], [274, 420], [312, 395]]],
+  ['chapel', 'Long Meadow and Saint Aldhelm’s Chapel circuit', 'Mill Lane', 'Loop', 'dog', [[500, 580], [450, 610], [400, 655], [340, 690], [272, 700], [262, 660], [325, 648], [392, 612], [450, 575], [500, 580]]],
+  ['three', 'Three Lookouts trail', 'Hallbrook station', 'Loop', 'view bus', [[430, 405], [400, 450], [372, 500], [320, 565], [262, 520], [214, 440], [186, 360], [225, 300], [290, 236], [370, 200], [455, 185], [450, 260], [408, 330], [430, 405]]],
+].map(([id, name, start, kind, good, pts]) => {
+  let line = smooth(pts); if (kind !== 'Loop') line = [...line, ...line.slice(0, -1).reverse()];
+  const alt = line.map(([x, y]) => height(x, y)), km = (line.length - 1) * .02; let up = 0, down = 0;
+  for (let i = 1; i < alt.length; i++) { const d = alt[i] - alt[i - 1]; d > 0 ? up += d : down -= d; }
+  const slope = alt.map((_, i) => { const a = Math.max(0, i - 4), b = Math.min(alt.length - 1, i + 4); return (alt[b] - alt[a]) / ((b - a) * 20) * 100; });
+  return { id, name, start, kind, good: good.split(' '), pts, line, alt, slope, km, up: Math.round(up / 10) * 10, down: Math.round(down / 10) * 10, top: Math.max(...alt), min: Math.round((km * 15 + up / 10) / 5) * 5, steep: Math.max(...slope) };
+});
+const byId = (id) => TRAILS.find((t) => t.id === id);
+const GOOD = { pram: 'Pram or wheelchair', dog: 'Dogs', bus: 'Bus or train', water: 'Waterfall', view: 'Big view' };
+const km = (v) => `${v.toFixed(1)} km`, metres = (v) => `${Math.round(v).toLocaleString('en-AU')} m`;
+const hours = (m) => `${m >= 60 ? `${Math.floor(m / 60)} h` : ''}${m % 60 ? ` ${m % 60} min` : ''}`.trim();
+/* ---- Map ---- */
+const el = (n, a = {}, inner = '') => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (inner) e.innerHTML = inner; return e; };
+const pathOf = (line, a = 0, b = line.length - 1) => 'M' + line.slice(a, b + 1).map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join('L');
+let LAND; // drawn once for every map on the page
+function land() {
+  if (LAND) return LAND; const X = -300, Y = -260, W = 1800, H = 1360, C = 15, nx = W / C, ny = H / C | 0, g = [];
+  for (let j = 0; j <= ny; j++) { g[j] = []; for (let i = 0; i <= nx; i++) g[j][i] = height(X + i * C, Y + j * C); }
+  const thin = [], main = [];
+  for (let lv = 100; lv < 720; lv += 25) { const out = lv % 100 ? thin : main;
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const q = [g[j][i], g[j][i + 1], g[j + 1][i + 1], g[j + 1][i]], c = [[0, 0], [1, 0], [1, 1], [0, 1]], hit = [];
+      for (let e = 0; e < 4; e++) { const a = q[e], b = q[(e + 1) % 4]; if ((a < lv) !== (b < lv)) { const t = (lv - a) / (b - a), p = c[e], r = c[(e + 1) % 4]; hit.push(`${(X + (i + p[0] + (r[0] - p[0]) * t) * C).toFixed(1)} ${(Y + (j + p[1] + (r[1] - p[1]) * t) * C).toFixed(1)}`); } }
+      if (hit.length > 1) out.push(`M${hit[0]}L${hit[1]}`); } }
+  const cv = document.createElement('canvas'), w = cv.width = 360, h = cv.height = 272, cx = cv.getContext('2d'), im = cx.createImageData(w, h);
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const x = X + i * 5, y = Y + j * 5, s = (height(x + 5, y + 5) - height(x - 5, y - 5)) / 100, o = (j * w + i) * 4, v = s > 0 ? 0 : 255; im.data[o] = im.data[o + 1] = im.data[o + 2] = v; im.data[o + 3] = Math.min(70, Math.abs(s) * (s > 0 ? 120 : 150)); }
+  cx.putImageData(im, 0, 0);
+  const river = pathOf(smooth([[775, 270], [762, 296], [745, 340], [722, 380], [712, 418]])), out = pathOf(smooth([[560, 490], [530, 545], [548, 600], [545, 660], [600, 760], [640, 1100]]));
+  return LAND = `<image href="${cv.toDataURL()}" x="${X}" y="${Y}" width="${W}" height="${H}" preserveAspectRatio="none"/><path class="m-contour" d="${thin.join('')}"/><path class="m-contour is-main" d="${main.join('')}"/><path class="m-river" d="${river}"/><path class="m-river" d="${out}"/><ellipse class="m-water" cx="${LAKE.x}" cy="${LAKE.y}" rx="${LAKE.rx}" ry="${LAKE.ry}"/><path class="m-road" d="${pathOf(smooth([[-300, 470], [150, 452], [330, 400], [430, 412], [500, 565], [640, 585], [830, 570], [1000, 720], [1500, 760]]))}"/><path class="m-road" d="${pathOf(smooth([[430, 412], [520, 385], [640, 372], [742, 402], [1000, 400], [1500, 470]]))}"/>`;
+}
+const PLACES = [[430, 432, 'Hallbrook'], [640, 468, 'Lake Orrin'], [862, 188, 'Mount Tarrel 640 m'], [600, 134, 'Kestrel Ridge'], [784, 290, 'Fernhill Falls'], [320, 586, 'Beacon Hill'], [1010, 548, 'Upper Dale']];
+class TrailMap {
+  constructor(box, { zoom = true, places = true, name = 'Trail map' } = {}) {
+    this.box = box; this.svg = el('svg', { role: 'group', 'aria-label': name }); this.svg.innerHTML = land() + '<g class="t"></g><g class="m-soft"></g><g class="p"></g>';
+    box.prepend(this.svg); [this.gT, this.gS, this.gP] = $$('g', this.svg); this.pins = []; this.cx = 600; this.cy = 400; this.k = 1; this.at = null;
+    if (places) for (const [x, y, n] of PLACES) this.pin(x, y, `<text text-anchor="middle">${n}</text>`, this.gS);
+    if (zoom) { const z = document.createElement('div'); z.className = 'm-zoom'; z.innerHTML = `<button class="ui-btn ui-btn--icon" aria-label="Zoom in">${ui.icon('plus', 'sm')}</button><button class="ui-btn ui-btn--icon" aria-label="Zoom out">${ui.icon('minus', 'sm')}</button>`; box.append(z); const [a, b] = z.children; a.onclick = () => this.zoom(1 / 1.5); b.onclick = () => this.zoom(1.5); }
+    let from = null; this.moved = false;
+    box.addEventListener('pointerdown', (e) => { if (e.target.closest('button') || e.button) return; from = [e.clientX, e.clientY, this.cx, this.cy]; this.moved = false; });
+    addEventListener('pointermove', (e) => { if (!from) return; const dx = e.clientX - from[0], dy = e.clientY - from[1]; if (!this.moved && Math.hypot(dx, dy) < 5) return; this.moved = true; box.classList.add('is-moving'); this.cx = from[2] - dx * this.k; this.cy = from[3] - dy * this.k; this.user = true; this.draw(); });
+    for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { from = null; box.classList.remove('is-moving'); });
+    box.addEventListener('wheel', (e) => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); this.zoom(Math.exp(e.deltaY / 200)); }, { passive: false });
+    new ResizeObserver(() => { this.user || !this.bounds ? this.draw() : this.fit(...this.bounds); }).observe(box);
+  }
+  zoom(f) { this.k *= f; this.user = true; this.draw(); }
+  size() { return [this.box.clientWidth || 600, this.box.clientHeight || 400]; }
+  fit(lines, pad = 48, most = .28) { this.bounds = [lines, pad, most]; this.user = false; const p = lines.flat(), xs = p.map((q) => q[0]), ys = p.map((q) => q[1]), a = Math.min(...xs), b = Math.max(...xs), c = Math.min(...ys), d = Math.max(...ys), [w, h] = this.size(); this.cx = (a + b) / 2; this.cy = (c + d) / 2; this.k = Math.max((b - a) / Math.max(40, w - pad * 2), (d - c) / Math.max(40, h - pad * 2), most); this.draw(); }
+  draw() { const [w, h] = this.size(); this.k = clamp(this.k, .12, Math.min(1800 / w, 1360 / h, 3.2)); const W = w * this.k, H = h * this.k; this.cx = clamp(this.cx, -300 + W / 2, 1500 - W / 2); this.cy = clamp(this.cy, -260 + H / 2, 1100 - H / 2); this.svg.setAttribute('viewBox', `${this.cx - W / 2} ${this.cy - H / 2} ${W} ${H}`); for (const p of this.pins) this.put(p); this.after?.(); }
+  put(p) { p.g.setAttribute('transform', `translate(${p.x} ${p.y}) scale(${this.k})`); }
+  pin(x, y, inner, into = this.gP, attrs = {}) { const p = { x, y, g: el('g', attrs, inner) }; into.append(p.g); this.pins.push(p); this.put(p); p.move = (a, b) => { p.x = a; p.y = b; this.put(p); }; return p; }
+  clear() { this.gT.innerHTML = this.gP.innerHTML = ''; this.pins = this.pins.filter((p) => p.g.parentNode === this.gS); }
+  trail(line, { a, b, colour = 'var(--accent)', width = 4, edge = true } = {}) { const d = pathOf(line, a, b); if (edge) this.gT.append(el('path', { class: 'm-trail', d, style: `stroke:var(--surface);stroke-width:${width + 3}` })); const p = el('path', { class: 'm-trail', d, style: `stroke:${colour};stroke-width:${width}` }); this.gT.append(p); return p; }
+  toUnits(e) { const r = this.box.getBoundingClientRect(); return [this.cx + (e.clientX - r.left - r.width / 2) * this.k, this.cy + (e.clientY - r.top - r.height / 2) * this.k]; }
+}
+const near = (line, [x, y]) => { let best = 0, d = 1e9; line.forEach((p, i) => { const q = (p[0] - x) ** 2 + (p[1] - y) ** 2; if (q < d) { d = q; best = i; } }); return [best, Math.sqrt(d)]; };
+const START = `<circle r="7" style="fill:var(--surface);stroke:var(--text);stroke-width:3"/>`, DOT = '<circle r="8" style="fill:var(--accent);stroke:var(--surface);stroke-width:3"/>';
+const nice = (span, n) => { const r = span / n, p = 10 ** Math.floor(Math.log10(r)); return [1, 2, 2.5, 5, 10].map((m) => m * p).find((s) => s >= r - 1e-9); };
+let ref = null, show = 'all', openId = null; const MAXKM = Math.max(...TRAILS.map((t) => t.km)), rel = (t) => t.alt.map((m) => m - t.alt[0]), LO = Math.min(...TRAILS.map((t) => Math.min(...rel(t)))), HI = Math.max(...TRAILS.map((t) => Math.max(...rel(t))));
+$('#ref').innerHTML = '<option value="">Choose one</option>' + TRAILS.map((t) => `<option value="${t.id}">${t.name}</option>`).join('');
+const size = (t) => { const r = t.min / ref.min; return r < .8 ? 'less' : r > 1.25 ? 'more' : 'same'; };
+function words(t) { const d = t.km - ref.km, c = t.up - ref.up, a = Math.abs(d) < .3 ? 'Same length' : `${Math.abs(d).toFixed(1)} km ${d > 0 ? 'longer' : 'shorter'}`, b = Math.abs(c) < 20 ? 'same climb' : `${Math.abs(c)} m ${c > 0 ? 'more' : 'less'} climb`; return `${a}, ${b}`; }
+const diff = (t) => { const d = t.min - ref.min; return Math.abs(d) < 5 ? 'Same time' : `${hours(Math.abs(d))} ${d > 0 ? 'more' : 'less'}`; };
+function draw(svg, t, big) { // every row has the same scale: a kilometre is as wide, and 100 m as high, everywhere
+  const W = svg.parentNode.clientWidth && svg.clientWidth || 500, H = big ? 210 : 58, l = big ? 48 : 0, top = big ? 12 : 3, bot = big ? 26 : 3, far = big ? Math.max(t.km, ref?.km || 0) : MAXKM, all = big ? [...rel(t), ...(ref ? rel(ref) : [])] : [LO, HI], lo = Math.min(0, ...all), hi = Math.max(...all, lo + 150), x = (k) => l + k / far * (W - l - 4), y = (m) => top + (hi - m) / (hi - lo) * (H - top - bot), p = (q) => rel(q).map((m, i) => `${x(i * .02).toFixed(1)} ${y(m).toFixed(1)}`).join('L');
+  let s = ''; if (big) { const st = nice(hi - lo, 3); for (let m = Math.ceil(lo / st) * st; m <= hi; m += st) s += `<line class="base" x1="${l}" x2="${W}" y1="${y(m)}" y2="${y(m)}"/><text x="${l - 6}" y="${y(m) + 4}" text-anchor="end">${m > 0 ? '+' : m < 0 ? '−' : ''}${Math.abs(m)} m</text>`; const sk = nice(far, W < 420 ? 4 : 8); for (let k = 0; k <= far; k += sk) s += `<text x="${x(k)}" y="${H - 6}" text-anchor="${k ? k > far - .3 ? 'end' : 'middle' : 'start'}">${+k.toFixed(1)}${k ? '' : ' km'}</text>`; }
+  else s += `<line class="base" x1="0" x2="${W}" y1="${y(0)}" y2="${y(0)}"/>`;
+  if (ref) s += `<path class="ghost" d="M${x(0)} ${y(0)}L${p(ref)}L${x(ref.km)} ${y(0)}Z"/>`; if (t !== ref) s += `<path class="this" d="M${p(t)}"/>`; svg.setAttribute('height', H); svg.innerHTML = s; }
+function paint() {
+  $('#show').hidden = $('#key').hidden = !ref; if (ref) $('#kn').textContent = ref.name; $('#ref').value = ref?.id || '';
+  const l = TRAILS.filter((t) => !ref || t !== ref && (show === 'all' || size(t) === show)).sort((a, b) => a.min - b.min); if (ref) l.unshift(ref);
+  $('#list').innerHTML = l.map((t) => { const known = t === ref, on = openId === t.id && !known; return `<div class="row ${known ? 'is-known' : ''}"><button data-id="${t.id}" ${known ? 'disabled style="cursor:default"' : `aria-expanded="${on}"`}><span><b>${t.name}</b><small>${known || !ref ? `${km(t.km)}, ${t.up} m climb` : words(t)}</small></span><svg aria-hidden="true"></svg><span class="diff">${known || !ref ? hours(t.min) : diff(t)}<small>${known ? 'the one you know' : ref ? `${hours(t.min)} in all` : 'walking time'}</small></span></button>${on ? big(t) : ''}</div>`; }).join('') + (ref && l.length === 1 ? `<div class="ui-empty"><h3>Nothing ${show === 'less' ? 'easier' : show === 'more' ? 'harder' : 'about the same'} near Hallbrook</h3><div class="ui-empty__actions"><button class="ui-btn" id="all">Show all trails</button></div></div>` : ''); size2();
+}
+function big(t) { const st = ref ? t.steep - ref.steep : 0; return `<div class="big">${ref ? `<p>Its steepest part is ${Math.round(t.steep)}%, ${Math.abs(st) < 2 ? 'the same as' : st > 0 ? 'steeper than' : 'gentler than'} ${Math.round(ref.steep)}% on ${ref.name}. ${t.kind} from ${t.start}.</p>` : `<p>${t.kind} from ${t.start}. The steepest part is ${Math.round(t.steep)}%.</p>`}<svg role="img" aria-label="Heights of ${t.name}${ref ? ` and ${ref.name}` : ''}, both from the start"></svg><div class="acts"><button class="ui-btn ui-btn--sm" data-know="${t.id}">I know this one, compare with it</button></div></div>`; }
+function size2() { $$('.row').forEach((r) => { const t = byId($('button', r).dataset.id); $$('svg', r).forEach((s, i) => draw(s, t, i === 1)); }); }
+$('#ref').onchange = (e) => { ref = byId(e.target.value) || null; openId = null; paint(); }; $('#show').addEventListener('ui:change', (e) => { show = e.detail.value; paint(); });
+const seg = (v) => { show = v; $$('#show button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === v))); };
+$('#list').addEventListener('click', (e) => { const k = e.target.closest('[data-know]'), b = e.target.closest('.row > button'); if (e.target.id === 'all') { seg('all'); paint(); $('#show button').focus(); } else if (k) { ref = byId(k.dataset.know); openId = null; seg('all'); paint(); scrollTo(0, 0); $('#ref').focus(); } else if (b) { openId = openId === b.dataset.id ? null : b.dataset.id; paint(); const n = $(`.row > button[data-id=${b.dataset.id}]`); n.focus({ preventScroll: true }); if (openId) n.parentNode.scrollIntoView({ block: 'nearest' }); } });
+new ResizeObserver(size2).observe($('#list'));
+document.addEventListener('ui:state', () => { const s = ui.state; ref = s === 'nothing-chosen' ? null : byId(s === 'none-easier' ? 'creek' : 'beacon'); openId = s === 'one-open' ? 'ridge' : null; seg(s === 'about-the-same' ? 'same' : s === 'none-easier' ? 'less' : 'all'); paint(); });
+</script>
+</body>
+</html>

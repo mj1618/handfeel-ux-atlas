@@ -72,6 +72,7 @@ Tap an underlined word: the card opens under it with a 36 px button. Next proble
 - phone: Tap the word; the card can also come up from the bottom edge.
 - email: The same for spelling and wording in ordinary text. See [Underlined corrections](https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help/underlined-corrections.md) in Writing and filling-in help: Mistakes are underlined as you write; press one to see the fix and change or ignore it.
 - terminal: The line is printed again with a mark under the wrong place. See [Error message in a terminal](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/error-message-in-terminal/component.json): Says what failed and what became of your work, points at the place, and ends with the command to try. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/error-message-in-terminal/)
+- Equivalent to [Terms marked in the text](https://mj1618.github.io/handfeel-ux-atlas/index/types/translation-memory/terms-marked-in-the-text.md) in Terms and earlier translations: Terms are underlined in the original; wrong words are marked in your translation.
 
 ## Also consider
 

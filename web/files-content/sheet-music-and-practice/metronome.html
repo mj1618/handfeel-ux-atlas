@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metronome</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 24px; background: var(--surface); } main { max-width: 860px; min-height: 560px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 24px 56px; align-items: center; }
+  .arm { width: 100%; touch-action: none; } .arm svg { display: block; width: 100%; } #weight { cursor: ns-resize; }
+  .set { display: grid; gap: 28px; justify-items: center; }
+  .tempo { display: flex; align-items: center; gap: 16px; } .tempo .ui-btn { width: 56px; height: 56px; border-radius: 50%; } .tempo label { text-align: center; }
+  #bpm { display: block; width: 210px; padding: 0; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: 600 104px/1 var(--font-ui); font-variant-numeric: tabular-nums; text-align: center; -moz-appearance: textfield; } #bpm::-webkit-inner-spin-button { display: none; } #bpm:hover { background: var(--wash-1); } #bpm:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .beats { display: flex; gap: 12px; height: 56px; align-items: flex-end; } .beats button { position: relative; width: 44px; height: 56px; padding: 0; border: 0; background: none; cursor: pointer; border-radius: var(--r-sm); } .beats button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .beats button::before { content: ""; position: absolute; left: 4px; right: 4px; bottom: 4px; height: 24px; border-radius: 6px; border: 2px solid var(--line-field); background: var(--surface-2); } .beats [data-v="2"]::before { height: 48px; } .beats [data-v="0"]::before { height: 4px; border-style: dashed; background: none; }
+  .beats .is-now::before { background: var(--accent); border-color: var(--accent); }
+  .cap { display: grid; gap: 6px; justify-items: center; } #split button { display: grid; place-items: center; } .row { display: flex; gap: 12px 28px; align-items: center; justify-content: center; flex-wrap: wrap; } .go { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .go .ui-btn { height: 64px; font-size: var(--fs-16); }
+  @media (max-width: 859px) { body { padding: 12px 16px 20px; } main { grid-template-columns: minmax(0, 1fr); gap: 12px; min-height: 0; } .arm { max-width: 230px; margin: 0 auto; } .set { gap: 20px; } #bpm { width: 180px; font-size: 88px; } .beats { gap: 6px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="ui-sr">Metronome</h1>
+  <div class="arm"><svg viewBox="0 0 340 400" role="img" aria-label="Swinging arm. The weight sits higher when it is slower."><path d="M118 40h104l66 330a14 14 0 0 1-14 16H66a14 14 0 0 1-14-16z" fill="var(--surface-2)" stroke="var(--line-press)" stroke-width="2" stroke-linejoin="round"/><g id="marks"></g><g id="swing"><path d="M170 330V54" stroke="var(--text)" stroke-width="5" stroke-linecap="round"/><g id="weight"><rect x="130" y="-30" width="80" height="60" fill="transparent"/><path d="M146-16h48l-8 34h-32z" fill="var(--accent)" stroke="var(--surface)" stroke-width="2" stroke-linejoin="round"/></g></g><circle cx="170" cy="330" r="11" fill="var(--text)"/></svg></div>
+  <div class="set">
+    <div class="tempo"><button class="ui-btn ui-btn--icon" id="less" aria-label="Slower"><i data-ui-icon="minus"></i></button><label><input id="bpm" type="number" inputmode="numeric" min="30" max="240" aria-label="Beats a minute"><span class="ui-muted">beats a minute</span></label><button class="ui-btn ui-btn--icon" id="moreb" aria-label="Faster"><i data-ui-icon="plus"></i></button></div>
+    <div class="beats" id="beats" role="group" aria-label="Beats in a bar. Press one to make it loud, normal or silent."></div>
+    <div class="row"><span class="cap"><span class="ui-small ui-muted">Beats in a bar</span><span class="ui-segment" role="group" aria-label="Beats in a bar" id="sig"></span></span><span class="cap"><span class="ui-small ui-muted">Clicks to a beat</span><span class="ui-segment" role="group" aria-label="Clicks to a beat" id="split"></span></span></div>
+    <div class="go"><button class="ui-btn" id="tap">Tap the speed</button><button class="ui-btn ui-btn--primary" id="go"></button></div>
+  </div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+/* ---- sound, made on the spot. Nothing sounds before a press ---- */
+let ac = null, out = null;
+const wake = () => { try { ac = ac || new AudioContext(); ac.resume(); } catch { ac = null; } return ac; };
+const line = () => { if (!wake()) return null; const g = ac.createGain(); g.connect(ac.destination); return g; };
+const hush = g => { if (g) { g.gain.setTargetAtTime(0, ac.currentTime, .02); setTimeout(() => g.disconnect(), 200); } };
+function tone(to, m, when, len, vol = .22, kind = 'triangle') { if (!to) return; const t = ac.currentTime + when, o = ac.createOscillator(), g = ac.createGain(); o.type = kind; o.frequency.value = 440 * 2 ** ((m - 69) / 12); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .012); g.gain.exponentialRampToValueAtTime(vol * .35, t + Math.max(.05, len * .8)); g.gain.linearRampToValueAtTime(0, t + len); o.connect(g); g.connect(to); o.start(t); o.stop(t + len + .02); }
+const tick = (to, when, loud) => tone(to, loud ? 96 : 89, when, .05, loud ? .4 : .22, 'square');
+/* ---- the beat: planned a little ahead on one clock, so it never drifts and a new speed counts from the next beat ---- */
+const Beat = { bpm: 96, on: false, beats: 4, sound: true, level: [2, 1, 1, 1], split: 1, n: -1, at: 0, queue: [], g: null,
+  start() { Beat.on = true; Beat.n = -1; Beat.next = performance.now() + 120; Beat.queue = []; Beat.g = line(); Beat.plan(); Beat.timer = setInterval(Beat.plan, 25); requestAnimationFrame(Beat.frame); Beat.change(); },
+  stop() { Beat.on = false; clearInterval(Beat.timer); hush(Beat.g); Beat.n = -1; Beat.change(); },
+  plan() { const now = performance.now(); if (now - Beat.next > 1000) Beat.next = now; while (Beat.next < now + 120) { const i = Beat.i = (Beat.queue.length || Beat.n >= 0) ? (Beat.i + 1) % Beat.beats : 0, len = 60000 / Beat.bpm; Beat.queue.push({ i, at: Beat.next, len }); const when = Math.max(0, (Beat.next - now) / 1000), v = Beat.level[i];
+      if (Beat.sound && v) { tick(Beat.g, when, v === 2); for (let s = 1; s < Beat.split; s++) tone(Beat.g, 79, when + len / 1000 * s / Beat.split, .03, .08, 'square'); } Beat.next += len; } },
+  frame(now) { if (!Beat.on) return; while (Beat.queue.length && Beat.queue[0].at <= now) { const b = Beat.queue.shift(); Beat.n = b.i; Beat.at = b.at; Beat.len = b.len; Beat.count = (Beat.count || 0) + 1; Beat.hit(b.i); } Beat.move(now); requestAnimationFrame(Beat.frame); },
+  hit() {}, move() {}, change() {} };
+/* tap: the middle of the last gaps; a pause of two seconds starts afresh */
+let taps = []; function tapped() { const t = performance.now(); if (taps.length && t - taps.at(-1) > 2000) taps = []; taps.push(t); taps = taps.slice(-6); if (taps.length < 2) return null; const gaps = taps.slice(1).map((v, i) => v - taps[i]).sort((a, b) => a - b); return Math.round(60000 / gaps[gaps.length >> 1]); }
+const REST = 'rotate(-13deg)', LEVEL = ['silent', 'normal', 'loud'];
+const high = b => 86 + (b - 30) / 210 * 180;
+function face() {
+  if (document.activeElement !== $('#bpm') || +$('#bpm').value !== Beat.bpm) $('#bpm').value = Beat.bpm; $('#weight').setAttribute('transform', `translate(0 ${high(Beat.bpm)})`); $('#less').disabled = Beat.bpm <= 30; $('#moreb').disabled = Beat.bpm >= 240;
+  $('#go').innerHTML = ui.icon(Beat.on ? 'stop' : 'play') + (Beat.on ? 'Stop' : 'Start');
+}
+function beats() { $('#beats').innerHTML = Beat.level.map((v, i) => `<button data-i="${i}" data-v="${v}" aria-label="Beat ${i + 1}, ${LEVEL[v]}"></button>`).join('');
+  $('#sig').innerHTML = [2, 3, 4, 6].map(n => `<button data-value="${n}" aria-pressed="${n === Beat.beats}" aria-label="${n} beats">${n}</button>`).join(''); $('#split').innerHTML = [1, 2, 3].map(n => `<button data-value="${n}" aria-pressed="${n === Beat.split}" aria-label="${['One click', 'Two clicks', 'Three clicks'][n - 1]} to a beat">${`<svg width="${14 + n * 9}" height="20" viewBox="0 0 ${14 + n * 9} 20" aria-hidden="true" fill="currentColor">${Array.from({ length: n }, (_, i) => `<ellipse cx="${8 + i * 9}" cy="16" rx="3.4" ry="2.500"/><path d="M${10.2 + i * 9} 3h1.300v13h-1.300z"/>`).join('')}${n > 1 ? `<path d="M10.200 2.500h${(n - 1) * 9 + 1.3}v2.800h-${(n - 1) * 9 + 1.3}z"/>` : ''}</svg>`}</button>`).join(''); }
+const speed = v => { Beat.bpm = clamp(Math.round(v), 30, 240); face(); };
+Beat.change = () => { face(); if (!Beat.on) { $$('#beats button').forEach(b => b.classList.remove('is-now')); $('#swing').style.transform = REST; } };
+Beat.hit = i => $$('#beats button').forEach((b, j) => b.classList.toggle('is-now', i === j));
+/* the arm is at its end exactly when the click sounds */
+$('#swing').style.transformOrigin = '170px 330px'; Beat.move = now => { const p = clamp((now - Beat.at) / Beat.len, 0, 1), s = Beat.count % 2 ? 1 : -1; $('#swing').style.transform = hf.reducedMotion ? REST : `rotate(${(s * Math.cos(p * Math.PI) * 24).toFixed(2)}deg)`; };
+$('#marks').innerHTML = [40, 60, 80, 100, 120, 160, 200, 240].map(b => `<path d="M${b % 40 ? 186 : 180} ${high(b)}H198" stroke="var(--line-field)" stroke-width="2"/><text x="206" y="${high(b) + 4.500}" font-size="13" fill="var(--text-muted)" font-family="var(--font-ui)">${b}</text>`).join('');
+$('#go').onclick = () => Beat.on ? Beat.stop() : Beat.start();
+const hold = (el, by) => { let k, i; el.addEventListener('pointerdown', () => { k = setTimeout(() => i = setInterval(() => speed(Beat.bpm + by), 60), 400); }); ['pointerup', 'pointerleave', 'pointercancel'].forEach(t => el.addEventListener(t, () => { clearTimeout(k); clearInterval(i); })); el.onclick = () => speed(Beat.bpm + by); }; hold($('#less'), -1); hold($('#moreb'), 1);
+$('#bpm').addEventListener('change', e => { speed(+e.target.value || Beat.bpm); e.target.value = Beat.bpm; }); $('#bpm').addEventListener('focus', e => e.target.select());
+let byPointer = false; const tap = () => { const v = tapped(); if (v) speed(v); $('#tap').textContent = v ? 'Tap on' : 'And again'; clearTimeout(tap.k); tap.k = setTimeout(() => $('#tap').textContent = 'Tap the speed', 2000); }; $('#tap').addEventListener('pointerdown', () => { byPointer = true; tap(); }); $('#tap').addEventListener('click', () => { if (byPointer) byPointer = false; else tap(); });
+$('#beats').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i; Beat.level[i] = (Beat.level[i] + 2) % 3; b.dataset.v = Beat.level[i]; b.setAttribute('aria-label', `Beat ${i + 1}, ${LEVEL[Beat.level[i]]}`); ui.say(LEVEL[Beat.level[i]]); });
+$('#sig').addEventListener('ui:change', e => { Beat.beats = +e.detail.value; Beat.level = Array.from({ length: Beat.beats }, (_, i) => i === 0 ? 2 : 1); const at = document.activeElement; beats(); $(`#sig [data-value="${e.detail.value}"]`).focus(); });
+$('#split').addEventListener('ui:change', e => { Beat.split = +e.detail.value; });
+const w = $('#weight'); let held = null; w.addEventListener('pointerdown', e => { held = { y: e.clientY, b: Beat.bpm, k: 400 / $('.arm').clientHeight }; w.setPointerCapture(e.pointerId); }); w.addEventListener('pointermove', e => { if (held) speed(held.b + (e.clientY - held.y) * held.k / 180 * 210); }); ['pointerup', 'pointercancel'].forEach(t => w.addEventListener(t, () => held = null));
+document.addEventListener('keydown', e => { if (e.target.matches('input') || e.metaKey || e.ctrlKey) return; if (e.key === ' ' && !e.target.closest('button')) { e.preventDefault(); $('#go').click(); } if (e.key === 't' && !e.repeat) tap(); const by = { ArrowUp: 1, ArrowDown: -1 }[e.key]; if (by) { e.preventDefault(); speed(Beat.bpm + by * (e.shiftKey ? 10 : 1)); } });
+hf.on('pause', () => { if (Beat.on) Beat.stop(); });
+document.addEventListener('ui:state', () => { if (Beat.on) Beat.stop(); Beat.bpm = 96; Beat.beats = 4; Beat.split = 1; Beat.level = [2, 1, 1, 1]; if (ui.state === 'six-beats') { Beat.beats = 6; Beat.bpm = 132; Beat.level = [2, 0, 1, 2, 0, 1]; } beats(); face(); $('#swing').style.transform = REST; if (ui.state === 'running') { Beat.sound = false; Beat.start(); Beat.sound = true; Beat.bpm = 60; face(); } });
+</script>
+</body>
+</html>

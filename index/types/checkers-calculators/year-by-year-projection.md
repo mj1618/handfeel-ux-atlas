@@ -88,6 +88,8 @@ Fields two by two. The chart is 220 px high with fewer years on its axis, and th
 - [Cash flow forecast](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/cash-flow-forecast.md) in Budgets and cash forecasts: The bank balance ahead as a line, with the lowest day marked and what-ifs you switch on.
 - [Stacked area chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/stacked-area.md) in Line charts and trends: Coloured bands add up to the total; press a band to put it at the bottom.
 - [Trial timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/trial-as-a-line.md) in Pricing and plan pickers: See the dates of the free days, the reminder and the first charge on one line.
+- Alternative to [Loan page with extra payments](https://mj1618.github.io/handfeel-ux-atlas/index/types/loans-and-credit-scores/loan-servicing-page.md) in Loans, card debt and credit scores: What is left, the next payment and the rate, with Pay extra and what it would change.
+- Alternative to [Minimum payment: years to clear](https://mj1618.github.io/handfeel-ux-atlas/index/types/loans-and-credit-scores/minimum-payment-payoff.md) in Loans, card debt and credit scores: Two lengths of time side by side: only the minimum, and the amount you choose.
 
 ## Tested by agents, not by people
 

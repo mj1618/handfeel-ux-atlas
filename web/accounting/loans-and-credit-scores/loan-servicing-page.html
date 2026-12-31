@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loan page with extra payments</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, dl, dd, ul, fieldset { margin: 0; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.page { max-width: 1040px; margin-inline: auto; }
+.big { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+@media (max-width: 640px) { .big { font-size: 28px; line-height: 36px; } }
+.top { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--sp-8); align-items: end; }
+.top .ui-progress { width: 100%; margin: var(--sp-3) 0 6px; }
+.next { border-left: 1px solid var(--line); padding-left: var(--sp-8); display: grid; gap: 2px; }
+.next b { font-size: var(--fs-20); line-height: 28px; font-variant-numeric: tabular-nums; }
+.act { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.res { background: var(--surface-2); border-radius: var(--r-md); padding: var(--sp-4); display: grid; gap: 2px; }
+.res b { font-size: var(--fs-16); }
+@media (min-width: 641px) { .lab { display: none; } }
+.late { color: var(--bad); }
+@media (max-width: 640px) { .top { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .next { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: var(--sp-4); } .act .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header><h1 class="ui-title">Car loan</h1><p class="ui-muted" id="rate"></p></header>
+  <div class="top"><div id="left" aria-live="polite"></div><div class="next" id="next"></div></div>
+  <div class="act" id="act"><button class="ui-btn ui-btn--primary ui-btn--lg" data-ui-dialog="extra">Pay extra</button><button class="ui-btn ui-btn--lg" data-ui-dialog="off">Pay it all off</button></div>
+  <section id="plan"><div class="ui-tabs" role="tablist" aria-label="Payments"><button class="ui-tab" role="tab" aria-controls="tb" data-value="next">Coming payments</button><button class="ui-tab" role="tab" aria-controls="tb" data-value="past">Paid</button></div>
+    <div id="tb"><div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Date</th><th class="is-num">Payment</th><th class="is-num">Interest</th><th class="is-num">Off the loan</th><th class="is-num">Left after</th></tr></thead><tbody id="rows"></tbody></table></div><button class="ui-btn ui-btn--ghost" id="all" style="margin-top:8px"></button></div></section>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="extra" aria-labelledby="xt"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="xt">Pay extra</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="x">Amount</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="x" inputmode="decimal" value="1,000" autocomplete="off" autofocus aria-describedby="xe"></div><p class="ui-error" id="xe" hidden></p></div>
+    <fieldset class="ui-choices"><legend>What should it do?</legend>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="sooner" checked><span class="ui-choice__text"><span>Finish sooner</span><span class="ui-small ui-muted">Same payment each month. Saves the most.</span></span></label>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="lower"><span class="ui-choice__text"><span>Lower each payment</span><span class="ui-small ui-muted">Same last day</span></span></label>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="ahead"><span class="ui-choice__text"><span>Skip the next payments</span><span class="ui-small ui-muted">Paid in advance. Saves no interest.</span></span></label></fieldset>
+    <div class="res" id="res" aria-live="polite"></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="xgo"></button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="off" aria-labelledby="ot"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ot">Pay it all off</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="od">On which day?</label><div class="ui-control" data-ui-date id="odb"><input class="ui-input" id="od" data-value="2026-12-28" data-min="2026-12-28" data-max="2027-01-14"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><dl class="ui-totals" id="osum" aria-live="polite"></dl><p class="ui-small ui-muted">More than what is left, because interest is added each day. No fee for paying early.</p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Cancel</button><button class="ui-btn ui-btn--primary" id="ogo"></button></div></dialog>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date, today = D.today();
+const m = n => ui.money(n), m0 = n => ui.money(Math.round(n)).replace(/\.00$/, '');
+const day = d => `${d.getDate()} ${D.MONTHS[d.getMonth()]}` + (d.getFullYear() === today.getFullYear() || d - today < 9e9 && d > today ? '' : ' ' + d.getFullYear()), wday = d => `${D.DAYS[d.getDay()]} ${day(d)}`;
+const START = 18000, R = .069 / 12, N = 60, FIRST = D.fromIso('2025-02-15'), r2 = n => Math.round(n * 100) / 100, PMT = r2(START * R / (1 - (1 + R) ** -N));
+const plan = (b, pay, d) => { const out = []; while (b > .005 && out.length < 200) { const i = r2(b * R), p = r2(b + i) - pay < 1 ? r2(b + i) : pay; b = r2(b + i - p); out.push({ d, pay: p, i, off: r2(p - i), left: b }); d = D.addMonths(d, 1); } return out; };
+const FULL = plan(START, PMT, FIRST), PAST = FULL.slice(0, 23), sum = a => a.reduce((x, y) => x + y.i, 0), my = d => `${D.MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+let L, view = 'next', all = false;
+const fresh = () => ({ bal: PAST[22].left, pay: PMT, next: D.fromIso('2027-01-15'), extra: [], late: false });
+const coming = l => plan(l.bal, l.pay, l.next);
+function apply(l, amt, how) { const t = { ...l, extra: [...l.extra, amt] }; if (how === 'ahead') { const n = Math.max(1, Math.floor(amt / l.pay)); t.next = D.addMonths(l.next, n); t.skip = n; const c = coming(l); t.bal = c[n - 1]?.left ?? 0; return t; } t.bal = r2(l.bal - amt); if (how === 'lower') { const n = coming(l).length; t.pay = r2(t.bal * R / (1 - (1 + R) ** -n)); } return t; }
+function draw() {
+  const c = coming(L), end = c.at(-1), done = L.bal <= 0;
+  $('#rate').textContent = done ? 'Finished' : `${(R * 1200).toFixed(1)}% a year, fixed. Last payment in ${my(end.d)}.`;
+  $('#left').innerHTML = `<p>Left to pay</p><p class="big">${m(L.bal)}</p><progress class="ui-progress" max="${START}" value="${START - L.bal}" aria-label="Paid back"></progress><p class="ui-small ui-muted">${m0(START - L.bal)} of ${m0(START)} paid back</p>`;
+  $('#next').innerHTML = done ? `<p>Nothing more to pay</p><b>Paid off</b><p class="ui-muted">The letter that proves it is on its way.</p>` : L.late ? `<p class="late">Payment is 13 days late</p><b>${m(L.pay)}</b><p class="ui-muted">Was due 15 December. Pay it before anything extra.</p>` : L.off ? `<p>Paid off on ${L.off.d}</p><b>${m(L.off.a)}</b><p class="ui-muted">From account ending 2210. Then the loan is finished.</p>` : `<p>Next payment</p><b>${m(c[0].pay)}</b><p class="ui-muted">${wday(L.next)}, from account ending 2210</p>`;
+  $('#act').hidden = done || !!L.off; const b = $('#act button'); b.textContent = L.late ? `Pay ${m(L.pay)}` : 'Pay extra'; if (L.late) b.removeAttribute('data-ui-dialog'); else b.setAttribute('data-ui-dialog', 'extra');
+  const rows = view === 'next' ? c : [...PAST].reverse().slice(L.late ? 1 : 0), n = all ? rows.length : 6;
+  $('#rows').innerHTML = rows.length ? rows.slice(0, n).map(p => `<tr><td data-m="title">${p.d.getDate()} ${D.MONTHS[p.d.getMonth()].slice(0, 3)} ${p.d.getFullYear()}</td><td class="is-num" data-m="end">${m(p.pay)}</td><td class="is-num" data-m="meta"><span class="lab">Interest </span>${m(p.i)}</td><td class="is-num">${m(p.off)}</td><td class="is-num" data-m="meta-end"><span class="lab">Left </span>${m(p.left)}</td></tr>`).join('') : '<tr><td colspan="5" data-m="title">No payments left</td></tr>';
+  $('#all').hidden = rows.length <= 6; $('#all').textContent = all ? 'Show fewer' : `Show all ${rows.length}`;
+}
+$('#all').onclick = () => { all = !all; draw(); };
+$('#plan').addEventListener('ui:change', e => { view = e.detail.value; all = false; draw(); });
+$('#act').onclick = e => { const b = e.target.closest('button'); if (b && L.late && b === $('#act button')) { const was = L; L = fresh(); draw(); b.focus(); ui.toast(`${m(PMT)} paid`, { action: 'Undo', onAction() { L = was; draw(); } }); } };
+const amt = () => r2(parseFloat($('#x').value.replace(/[$,\s]/g, ''))), how = () => $('[name=w]:checked').value;
+const err = t => { $('#xe').hidden = !t; $('#xe').textContent = t; if (t) $('#x').setAttribute('aria-invalid', 'true'); else $('#x').removeAttribute('aria-invalid'); };
+const bad = () => { const a = amt(); return !(a >= 10) ? 'Type an amount of $10 or more' : a >= L.bal ? 'That is all of it. Use "Pay it all off" instead.' : how() === 'ahead' && a < L.pay ? `One payment is ${m(L.pay)}. Type that or more.` : ''; };
+function preview() {
+  $('#xgo').textContent = amt() > 0 ? `Pay ${m(amt())}` : 'Pay'; if (bad()) { $('#res').innerHTML = '<span class="ui-muted">The result shows here.</span>'; return; }
+  const a = coming(L), t = apply(L, amt(), how()), b = coming(t), save = sum(a) - sum(b);
+  $('#res').innerHTML = how() === 'ahead' ? `<b>Next payment ${day(t.next)}</b><span>${t.skip} payment${t.skip > 1 ? 's' : ''} already paid. The loan still ends in ${my(a.at(-1).d)}.</span>` : how() === 'lower' ? `<b>${m(t.pay)} a month instead of ${m(L.pay)}</b><span>Saves ${m0(save)} in interest. Ends in ${my(b.at(-1).d)}, as before.</span>` : `<b>Ends in ${my(b.at(-1).d)} instead of ${my(a.at(-1).d)}</b><span>Saves ${m0(save)} in interest.</span>`;
+}
+$('#x').oninput = () => { err(''); preview(); }; $$('[name=w]').forEach(i => i.onchange = () => { err(bad()); preview(); });
+$('#x').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); $('#xgo').click(); } };
+document.addEventListener('ui:open', e => { if (e.target.id === 'extra') { err(''); preview(); } if (e.target.id === 'off') quote(); });
+$('#xgo').onclick = () => { const w = bad(); if (w) { err(w); return $('#x').focus(); } const was = L, a = amt(); L = apply(L, a, how()); ui.close('extra'); draw(); ui.toast(`${m(a)} extra paid`, { action: 'Undo', ms: 10000, onAction() { L = was; draw(); } }); };
+const offAmt = () => { const v = $('#odb').uiValue; if (!v) return null; const days = Math.round((D.fromIso(v) - D.fromIso('2026-12-15')) / 864e5); return { days, i: r2(L.bal * .069 / 365 * days), d: D.fromIso(v) }; };
+function quote() { const q = offAmt(); $('#osum').hidden = !q; if (!q) { $('#ogo').textContent = 'Pay off'; return; } $('#osum').innerHTML = `<dt>Left on the loan</dt><dd>${m(L.bal)}</dd><dt>Interest for ${q.days} days</dt><dd>${m(q.i)}</dd><div class="ui-totals__sum"><dt>To pay on ${day(q.d)}</dt><dd>${m(L.bal + q.i)}</dd></div>`; $('#ogo').textContent = `Pay off ${m(L.bal + q.i)}`; }
+$('#odb').addEventListener('ui:change', quote);
+$('#ogo').onclick = () => { const q = offAmt(); if (!q) return $('#od').focus(); const was = L; if (q.d > today) { ui.close('off'); L = { ...L, off: { d: day(q.d), a: L.bal + q.i } }; draw(); return ui.toast(`Set for ${day(q.d)}`, { action: 'Undo', onAction() { L = was; draw(); } }); } L = { ...L, bal: 0 }; ui.close('off'); draw(); ui.toast('The loan is paid off', { action: 'Undo', ms: 10000, onAction() { L = was; draw(); } }); };
+document.addEventListener('ui:state', () => { const s = ui.state; L = fresh(); view = 'next'; if (s === 'late') L = { ...L, late: true, bal: PAST[21].left, next: D.fromIso('2026-12-15') }; if (s === 'after-extra') L = apply(L, 1000, 'sooner'); if (s === 'paid-off') L.bal = 0; draw(); if (s === 'pay-extra') addEventListener('load', () => ui.open('extra')); if (s === 'pay-off') addEventListener('load', () => ui.open('off')); });
+</script>
+</body>
+</html>

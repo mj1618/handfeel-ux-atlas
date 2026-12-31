@@ -74,3 +74,4 @@ One picture above the other, both in view at the same time, with the two other a
 
 - [One at a time with hotkeys](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-labelling/classify-with-hotkeys.md): One picture or text, a few answers on number keys, and the next one comes by itself.
 - [Before and after for each comment](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments/before-and-after-check.md) in Comments and mentions: A new version comes back: each comment shows its spot before and after. Say right or not yet.
+- Alternative to [Compare similar shots side by side](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-sorting/compare-similar-shots.md) in Photo sorting and keywords: Shots of the same thing next to each other; zoom one and all show the same spot.

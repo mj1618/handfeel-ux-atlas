@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credit score history</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, dl, dd, ul, fieldset { margin: 0; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.page { max-width: 1040px; margin-inline: auto; }
+.big { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+@media (max-width: 640px) { .big { font-size: 28px; line-height: 36px; } }
+.head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--sp-4); }
+.ch { position: relative; height: 280px; margin: 0 0 28px; touch-action: pan-y; cursor: pointer; border-radius: var(--r-md); }
+.ch:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
+.ch svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.ch path { fill: none; vector-effect: non-scaling-stroke; } .ch .g { stroke: var(--line); stroke-width: 1; } .ch .l { stroke: var(--text); stroke-width: 2.5; stroke-linejoin: round; } .ch .v { stroke: var(--line-field); stroke-width: 1; }
+.ch span, .ch i { position: absolute; font-size: var(--fs-13); white-space: nowrap; color: var(--text-muted); font-style: normal; pointer-events: none; }
+.ch .ev { width: 10px; height: 10px; margin: -5px; border-radius: 50%; background: var(--surface); border: 2px solid var(--text); }
+.ch .on { width: 16px; height: 16px; margin: -8px; background: var(--primary); border: 3px solid var(--surface); border-radius: 50%; }
+.ch .tip { background: var(--strong); color: var(--on-strong); padding: 4px 8px; border-radius: var(--r-sm); font-weight: var(--fw-medium); }
+.evs button { width: 100%; text-align: left; font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+</style>
+</head>
+<body>
+<main class="ui-page page" style="max-width:860px">
+  <div class="head"><header><p class="ui-muted">Your credit score</p><h1 class="big" id="ttl"></h1></header><span class="ui-segment" role="group" aria-label="Show" id="seg"><button aria-pressed="false" data-value="6">6 months</button><button aria-pressed="true" data-value="12">1 year</button><button aria-pressed="false" data-value="24">2 years</button></span></div>
+  <div class="ch" id="ch" role="slider" tabindex="0" aria-label="Month"></div>
+  <section class="evs"><h2>What moved it</h2><ul class="ui-list" id="evs" style="margin-top:8px"></ul></section>
+  <p class="ui-small ui-muted">Example data, not financial advice.</p>
+</main>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date, today = D.today();
+const m = n => ui.money(n), m0 = n => ui.money(Math.round(n)).replace(/\.00$/, '');
+const day = d => `${d.getDate()} ${D.MONTHS[d.getMonth()]}` + (d.getFullYear() === today.getFullYear() || d - today < 9e9 && d > today ? '' : ' ' + d.getFullYear()), wday = d => `${D.DAYS[d.getDay()]} ${day(d)}`;
+const ALL = [641, 644, 645, 639, 643, 648, 652, 655, 650, 655, 657, 658, 658, 664, 655, 660, 652, 658, 663, 669, 641, 672, 690, 702];
+const EV = { 3: ['Your card balance went up', 'From $400 to $1,300'], 8: ['Your card balance went up', 'From $1,300 to $2,100'], 13: ['Three years without a late payment', ''], 14: ['You opened a card', 'Limit $4,900, ending 4471'], 16: ['You asked for a home loan', 'Harbour Credit looked at your file'], 20: ['A phone bill was 30 days late', '$64, paid on 2 September'], 21: ['The late bill was paid', ''], 22: ['You paid $600 off your card', 'You used 52% of your limits, then 45%'], 23: ['Your card balance went down', 'You use 41% of your limits'] };
+const BAND = [[580, 'Fair'], [670, 'Good'], [740, 'Very good'], [800, 'Exceptional']], bandOf = v => [...BAND].reverse().find(b => v >= b[0])?.[1] || 'Poor';
+let S = ALL, n = 12, sel = 23;
+const date = i => D.addMonths(D.fromIso('2026-12-05'), i - 23), my = i => `${D.MONTHS[date(i).getMonth()]} ${date(i).getFullYear()}`;
+function draw() {
+  const from = Math.max(24 - n, 24 - S.length), v = ALL.slice(from), lo = Math.min(...v) - 15, hi = Math.max(...v, 742) + 8, x = i => v.length < 2 ? 50 : (i - from) / (v.length - 1) * 100, y = s => 100 - (s - lo) / (hi - lo) * 100, d = ALL[23] - ALL[from];
+  sel = Math.max(from, sel); $('#ttl').textContent = v.length < 2 ? `${ALL[23]}, ${bandOf(ALL[23])}` : `${ALL[23]}, ${d < 0 ? 'down' : 'up'} ${Math.abs(d)} since ${date(from).getFullYear() === 2026 ? D.MONTHS[date(from).getMonth()] : my(from)}`;
+  const lines = BAND.filter(b => b[0] > lo && b[0] < hi), sx = x(sel);
+  $('#ch').innerHTML = `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${lines.map(b => `<path class="g" d="M0 ${y(b[0])}H100"/>`).join('')}<path class="g" d="M0 100H100"/><path class="v" d="M${sx} ${y(ALL[sel])}V100"/><path class="l" d="${v.map((s, i) => (i ? 'L' : 'M') + x(i + from) + ' ' + y(s)).join('')}"/></svg>`
+    + lines.map(b => `<span style="left:0;top:${y(b[0])}%;margin-top:-20px">${b[1]}, from ${b[0]}</span>`).join('') + Object.keys(EV).filter(i => i >= from).map(i => `<i class="ev" style="left:${x(+i)}%;top:${y(ALL[i])}%"></i>`).join('')
+    + `<i class="on" style="left:${sx}%;top:${y(ALL[sel])}%"></i><span class="tip" style="left:${sx}%;top:${y(ALL[sel])}%;transform:translate(${sx > 80 ? '-100%' : sx < 20 ? '0' : '-50%'}${ALL[sel] < (ALL[sel - 1] ?? 0) && y(ALL[sel]) < 85 || y(ALL[sel]) < 12 ? ',14px' : ',-42px'})">${ALL[sel]} in ${D.MONTHS[date(sel).getMonth()]}</span><span style="left:0;top:calc(100% + 6px)">${my(from)}</span>${v.length > 1 ? `<span style="right:0;top:calc(100% + 6px)">${my(23)}</span>` : ''}`;
+  const c = $('#ch'); c.setAttribute('aria-valuemin', from); c.setAttribute('aria-valuemax', 23); c.setAttribute('aria-valuenow', sel); c.setAttribute('aria-valuetext', `${my(sel)}: ${ALL[sel]}, ${bandOf(ALL[sel])}${EV[sel] ? '. ' + EV[sel][0] : ''}`);
+  const list = Object.keys(EV).map(Number).filter(i => i > from).reverse(), had = document.activeElement?.dataset?.i;
+  $('#evs').innerHTML = list.length ? list.map(i => { const p = ALL[i] - ALL[i - 1]; return `<li><button class="ui-list__row" data-i="${i}" ${i === sel ? 'aria-current="true"' : ''}><span class="ui-two ui-two--wrap"><span>${EV[i][0]}</span><small>${my(i)}${EV[i][1] ? `. ${EV[i][1]}` : ''}</small></span><span class="ui-list__end ui-num"><b>${p > 0 ? '+' : '−'}${Math.abs(p)}</b></span></button></li>`; }).join('') : '<li class="ui-list__row ui-muted">This is your first score. The next one comes on 5 January.</li>';
+  if (had) $(`[data-i="${had}"]`)?.focus();
+}
+const at = e => { const r = $('#ch').getBoundingClientRect(), from = Math.max(24 - n, 24 - S.length); sel = Math.min(23, Math.max(from, from + Math.round((e.clientX - r.left) / r.width * (23 - from)))); draw(); };
+$('#ch').onpointermove = e => { if (e.pointerType === 'mouse' || e.buttons) at(e); }; $('#ch').onclick = at;
+$('#ch').onkeydown = e => { const from = Math.max(24 - n, 24 - S.length), k = { ArrowLeft: sel - 1, ArrowDown: sel - 1, ArrowRight: sel + 1, ArrowUp: sel + 1, Home: from, End: 23 }[e.key]; if (k === undefined) return; e.preventDefault(); sel = Math.min(23, Math.max(from, k)); draw(); };
+$('#evs').onclick = e => { const b = e.target.closest('button'); if (b) { sel = +b.dataset.i; draw(); } };
+$('#seg').addEventListener('ui:change', e => { n = +e.detail.value; draw(); });
+document.addEventListener('ui:state', () => { const s = ui.state; n = 12; sel = 23; S = ALL; if (s === 'a-drop') sel = 20; if (s === 'two-years') n = 24; if (s === 'first-score') { S = [702]; $('#seg').hidden = $('#ch').hidden = true; } $$('#seg button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.value === n))); draw(); });
+</script>
+</body>
+</html>

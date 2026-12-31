@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beeswarm plot</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-page { max-width: 1180px; margin-inline: auto; gap: var(--sp-4); } .ui-page :is(h1, h2, p) { margin: 0; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: var(--sp-6); align-items: start; } .plot { position: relative; min-width: 0; } .plot svg { display: block; width: 100%; touch-action: pan-y; cursor: pointer; border-radius: var(--r-md); } .plot svg:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .plot text { font-size: 14px; fill: var(--text); } .plot .q { font-size: 13px; fill: var(--text-muted); } .plot line { stroke: var(--line); } .plot .mid { stroke: var(--line-field); } .d { fill: color-mix(in oklab, var(--accent) calc(var(--v) * 1%), color-mix(in oklab, var(--warn) 70%, var(--surface))); } .is-one .d { opacity: .22; } .on { fill: var(--text); stroke: var(--surface); stroke-width: 2; } .link { fill: none; stroke: var(--text); stroke-width: 1.5; }
+  .scale { display: flex; align-items: center; gap: 8px; } .scale i { width: 90px; height: 10px; border-radius: 5px; background: linear-gradient(90deg, color-mix(in oklab, var(--warn) 70%, var(--surface)), var(--accent)); }
+  .one { display: grid; gap: var(--sp-3); } .one b.big { display: block; font-size: var(--fs-32); line-height: var(--lh-32); } .one .ui-dl { margin: 0; }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-spread"><div><h1 class="ui-title">What moves the chance of a return</h1><p class="ui-muted">Each dot is one order. Press one to follow it through all rows.</p></div><p class="ui-small scale">Low value<i></i>High value</p></header>
+  <div class="two"><div class="plot"><svg id="svg" tabindex="0" role="application" aria-label="Orders as dots. Arrow keys go from order to order, up and down from row to row."></svg></div>
+    <aside class="one" aria-label="One order"><div class="ui-field"><label class="ui-label" for="pick">Order</label><span class="ui-select"><select id="pick"></select></span></div><div id="card"></div></aside></div>
+</main>
+<script>
+/* The model: a small formula over six facts about an order, and 4,000 past orders to look at. Same shop, same model in every option. */
+  const FACTS = {
+    photos: { name: 'Photos on the product page', min: 1, max: 10, w: -.24, mid: 5, say: (v) => `${v} ${v === 1 ? 'photo' : 'photos'}` },
+    days: { name: 'Delivery time', min: 1, max: 14, w: .2, mid: 4, say: (v) => `${v} ${v === 1 ? 'day' : 'days'}` },
+    rating: { name: 'Product rating', min: 1, max: 5, step: .1, w: -.75, mid: 4.2, say: (v) => `${v.toFixed(1)} of 5` },
+    discount: { name: 'Discount', min: 0, max: 50, step: 5, w: .022, mid: 12, say: (v) => (v ? `${v}%` : 'None') },
+    first: { name: 'First order', min: 0, max: 1, w: .55, mid: .35, say: (v) => (v ? 'Yes' : 'No') },
+    price: { name: 'Price', min: 10, max: 400, step: 5, w: .002, mid: 85, say: (v) => `$${v}` },
+  };
+  const KEYS = Object.keys(FACTS), chance = (o) => 1 / (1 + Math.exp(2.3 - KEYS.reduce((t, k) => t + FACTS[k].w * (o[k] - FACTS[k].mid), 0)));
+  const PAST = (() => {
+    let s = 7; const r = () => { s = (s * 1103515245 + 12345) % 2147483648; return s / 2147483648; }, n = () => Math.sqrt(-2 * Math.log(r() + 1e-9)) * Math.cos(6.2832 * r()), fit = (x, a, b) => Math.min(b, Math.max(a, x));
+    return Array.from({ length: 4000 }, (_, i) => ({ no: 180 + i, days: Math.round(fit(4 + n() * 2.6, 1, 14)), photos: Math.round(fit(5 + n() * 2.3, 1, 10)), rating: Math.round(fit(4.2 + n() * .55, 1, 5) * 10) / 10, discount: r() < .5 ? 0 : Math.round(fit(24 + n() * 12, 5, 50) / 5) * 5, first: r() < .35 ? 1 : 0, price: Math.round(fit(Math.exp(4.1 + n() * .7), 10, 400) / 5) * 5 }));
+  })();
+  const $ = (id) => document.getElementById(id), svg = $('svg'), pc = (p) => `${Math.round(p * 100)}%`;
+  const SHORT = { photos: 'Photos', days: 'Delivery time', rating: 'Rating', discount: 'Discount', first: 'First order', price: 'Price' };
+  let set = [], dots = [], one = 0, row = 0;
+  const load = (n) => { set = PAST.filter((_, i) => i % Math.floor(4000 / n) === 3).slice(0, n - 1); set.push({ no: 4182, photos: 2, days: 9, rating: 3.6, discount: 30, first: 1, price: 130 }); set.forEach((o) => { o.p = chance(o); o.by = {}; KEYS.forEach((k) => { o.by[k] = (o.p - chance({ ...o, [k]: FACTS[k].mid })) * 100; }); }); const top = set.slice().sort((a, b) => b.p - a.p); $('pick').innerHTML = `<option value="">None</option><optgroup label="Most likely to come back">${top.slice(0, 8).map((o) => `<option value="${o.no}">Order ${o.no}, ${pc(o.p)}</option>`).join('')}</optgroup><optgroup label="Least likely">${top.slice(-4).map((o) => `<option value="${o.no}">Order ${o.no}, ${pc(o.p)}</option>`).join('')}</optgroup><option id="other" hidden></option>`; };
+  let X = () => 0, W = 0, order = KEYS;
+  function draw() {
+    W = svg.clientWidth; if (!W) return; const phone = W < 560, left = phone ? 8 : 128, H = phone ? 84 : 78, head = phone ? 26 : 0, foot = 44, lo = -20, hi = 45, r = phone ? 3 : 4; X = (v) => left + (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo) * (W - left - 14);
+    order = KEYS.slice().sort((a, b) => set.reduce((t, o) => t + Math.abs(o.by[b]) - Math.abs(o.by[a]), 0)); const all = order.length * H + foot; svg.setAttribute('viewBox', `0 0 ${W} ${all}`); svg.style.height = `${all}px`; dots = []; let html = '';
+    for (const v of [-20, 0, 20, 40]) html += `<line class="${v ? '' : 'mid'}" x1="${X(v)}" x2="${X(v)}" y1="0" y2="${all - foot + 6}"/><text class="q" x="${X(v)}" y="${all - foot + 22}" text-anchor="${v === -20 && phone ? 'start' : 'middle'}">${v > 0 ? `+${v}` : v < 0 ? `−${-v}` : '0'}</text>`;
+    html += `<text class="q" x="${X(0) - 6}" y="${all - 4}" text-anchor="end">less likely</text><text class="q" x="${X(0) + 6}" y="${all - 4}">more likely, in points</text>`;
+    order.forEach((k, i) => { const mid = i * H + (H + head) / 2, used = {}; html += `<text x="${phone ? 8 : 0}" y="${phone ? i * H + 16 : mid + 5}">${SHORT[k]}</text>`; const vals = set.map((o) => o[k]).sort((a, b) => a - b), a = vals[Math.floor(vals.length * .05)], b = vals[Math.floor(vals.length * .95)];
+      set.forEach((o, n) => { const x = X(o.by[k]), bin = Math.round(x / (r * 2)), c = used[bin] = (used[bin] || 0) + 1, room = (H - head) / 2 - r - 3, y = mid + Math.max(-room, Math.min(room, (c % 2 ? -1 : 1) * Math.floor(c / 2) * r * 1.5)); dots.push({ n, i, x, y }); html += `<circle class="d" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" style="--v:${Math.round(Math.max(0, Math.min(1, (o[k] - a) / (b - a || 1))) * 100)}"/>`; }); });
+    svg.innerHTML = `<g id="g">${html}</g><g id="top"></g>`; mark();
+  }
+  function mark() {
+    const o = set[one], mine = dots.filter((d) => d.n === one); svg.classList.toggle('is-one', !!o); if ($('top')) $('top').innerHTML = o ? `<path class="link" d="M${mine.map((d) => `${d.x},${d.y}`).join('L')}"/>${mine.map((d) => `<circle class="on" cx="${d.x}" cy="${d.y}" r="7"/>`).join('')}` : '';
+    if (o) { const has = [...$('pick').options].some((x) => x.id !== 'other' && x.value === String(o.no)); if (!has) { $('other').value = o.no; $('other').textContent = `Order ${o.no}, ${pc(o.p)}`; } $('pick').value = o.no; } else $('pick').value = '';
+    $('card').innerHTML = o ? `<b class="big">${pc(o.p)}</b><p class="ui-muted">chance of being sent back</p><dl class="ui-dl" style="margin-top:12px">${order.slice().sort((a, b) => Math.abs(o.by[b]) - Math.abs(o.by[a])).map((k) => `<dt>${SHORT[k]}</dt><dd class="ui-num">${FACTS[k].say(o[k])}</dd>`).join('')}</dl>` : `<p class="ui-muted">${set.length} orders. On average ${pc(set.reduce((t, x) => t + x.p, 0) / set.length)} are sent back.</p>`;
+  }
+  const near = (e) => { const b = svg.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top; let best = null, d0 = 20; dots.forEach((d) => { const q = Math.hypot(d.x - x, d.y - y); if (q < d0) { d0 = q; best = d; } }); return best; };
+  svg.addEventListener('click', (e) => { const d = near(e); one = d ? (d.n === one ? -1 : d.n) : -1; if (d) row = d.i; mark(); });
+  svg.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { one = -1; mark(); return; } if (!/^Arrow/.test(e.key)) return; e.preventDefault();
+    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') row = Math.max(0, Math.min(order.length - 1, row + (e.key === 'ArrowDown' ? 1 : -1))); else { const l = set.map((o, n) => [o.by[order[row]], n]).sort((a, b) => a[0] - b[0] || a[1] - b[1]), at = l.findIndex((x) => x[1] === one); one = l[Math.max(0, Math.min(l.length - 1, at < 0 ? l.length - 1 : at + (e.key === 'ArrowRight' ? 1 : -1)))][1]; }
+    mark(); const o = set[one], k = order[row]; if (o) ui.say(`Order ${o.no}, ${pc(o.p)}. ${SHORT[k]} ${FACTS[k].say(o[k])}, ${o.by[k] < 0 ? 'less' : 'more'} likely by ${Math.abs(Math.round(o.by[k]))} points`);
+  });
+  $('pick').addEventListener('change', (e) => { one = set.findIndex((o) => String(o.no) === e.target.value); mark(); });
+  new ResizeObserver(() => { if (svg.clientWidth !== W) draw(); }).observe(svg);
+  document.addEventListener('ui:state', () => { const s = ui.state; load(s === 'many-orders' ? 800 : s === 'few-orders' ? 40 : 240); one = s === 'one-order' ? set.length - 1 : -1; row = 0; draw(); mark(); });
+</script>
+</body>
+</html>

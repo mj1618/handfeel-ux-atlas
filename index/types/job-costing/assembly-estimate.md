@@ -80,4 +80,5 @@ The price comes first, then the rooms. Each piece of work has two rows: name, th
 
 - [Line-by-line estimate](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-costing/line-by-line-estimate.md): Type item, quantity, unit cost and markup per line, grouped by trade or by room.
 - [Estimate while you answer](https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms/estimate-while-you-answer.md) in Enquiry and quote request forms: A price range narrows with each answer. Your email comes last, only to keep it.
+- Alternative to [Recipe cost sheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/dish-costs-and-allergens/recipe-cost-sheet.md) in Dish costs and allergens: List the ingredients with amounts; the cost of one portion and its share of the price follow.
 - Alternative to [Cost catalogue with current prices](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-costing/cost-catalogue.md): One list of items with unit, price and date. A new price shows which open estimates it changes.

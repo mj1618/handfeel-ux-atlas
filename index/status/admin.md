@@ -321,17 +321,17 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Personal data marking `data-classification` | component | 22 | mapped |  | 0 of 3 | Mark which fields hold private data and who sees them |
 | Display settings `display-arrangement` | page | 22 | mapped |  | 0 of 2 | Resolution, brightness and how screens sit together |
 | Exception to a rule with an end date `exception-with-expiry` | flow | 22 | mapped |  | 0 of 3 | Accept a risk or allow a breach of policy for now: reason, who agreed, until when |
-| Hotspot settings `hotspot` | component | 22 | mapped |  | 0 of 2 | Share my connection with a name and password |
+| Hotspot settings `hotspot` | component | 22 | built | `wifi-and-vpn` | 1 of 2 | Share my connection with a name and password |
 | Lifetime offer `lifetime-offer` | component | 22 | mapped |  | 0 of 1 | Pay once instead of every month |
 | Things without an owner `ownerless-records` | screen | 22 | mapped |  | 0 of 3 | Groups, automations and files whose owner has left: find each a new one |
-| Theme and accent settings of the system `personalisation-page` | page | 22 | mapped |  | 0 of 4 | Colours, icons and cursor of a device |
+| Theme and accent settings of the system `personalisation-page` | page | 22 | reviewed | `profile-security` | 1 of 4 | Colours, icons and cursor of a device |
 | Policy text generator `policy-generator` | flow | 22 | mapped |  | 0 of 1 | Answer questions and get a privacy or terms text |
-| Publish an app in the marketplace `publish-app` | flow | 22 | mapped |  | 0 of 2 | Describe an add-on, send it for review and follow it |
+| Publish an app in the marketplace `publish-app` | flow | 22 | built | `developer-apps` | 1 of 2 | Describe an add-on, send it for review and follow it |
 | Records retention schedule `records-retention` | screen | 22 | mapped |  | 0 of 0 | Which papers are kept how long, then destroyed |
-| Report-only mode for a rule `rule-report-only-mode` | component | 22 | mapped |  | 0 of 3 | A rule runs on real cases and only notes what it would have done |
+| Report-only mode for a rule `rule-report-only-mode` | component | 22 | built | `device-access-rules` | 1 of 4 | A rule runs on real cases and only notes what it would have done |
 | Update rollout in waves `staged-rollout` | page | 22 | built | `experiments-rollouts` | 0 of 2 | Give an update to a few first and stop if it breaks |
 | Trial switch on a paywall `trial-switch-on-a-paywall` | component | 22 | mapped |  | 0 of 0 | Turns the trial on and shows the price after |
-| Update history `update-history` | page | 22 | mapped |  | 0 of 2 | Past updates, with a way back |
+| Update history `update-history` | page | 22 | built | `releases` | 1 of 2 | Past updates, with a way back |
 | Ask for more time `ask-for-more-time` | flow | 21 | mapped |  | 0 of 1 | Child asks, parent answers |
 | Add to voice assistant `assistant-shortcut-setup` | flow | 21 | mapped |  | 0 of 2 | Turn an action of the app into a phrase or phone shortcut |
 | Change the country of an account `change-account-country` | flow | 21 | mapped |  | 0 of 3 | Move to the shop of another country: clear what blocks it, save purchases, new address and card |

@@ -1,0 +1,739 @@
+{
+  "id": "visit-check-in",
+  "name": "Checking in at a customer or patient visit",
+  "section": "projects",
+  "job": "Show that you arrived, do the tasks of this visit, and leave a record when you go.",
+  "summary": "Home care visit, store visit with order, reminder on arrival, code by the door, visits to fix.",
+  "usefulness": 26,
+  "aka": [
+    "home care visit",
+    "caregiver visit",
+    "customer visit check-in",
+    "store visit",
+    "electronic visit verification",
+    "EVV",
+    "clock in by location",
+    "geofence clock in",
+    "field rep visit",
+    "retail execution",
+    "mobile care worker app",
+    "visit check-out"
+  ],
+  "tags": [
+    "field work",
+    "care",
+    "location",
+    "phone",
+    "signature",
+    "order",
+    "photo",
+    "offline"
+  ],
+  "decide": [
+    {
+      "if": "Carers do set tasks at a client's home, and a payer wants proof",
+      "use": "home-care-visit",
+      "because": "Time, place, tasks and signature sit on one page. Build it first."
+    },
+    {
+      "if": "Reps visit shops to check shelves and take orders",
+      "use": "store-visit",
+      "because": "The shelf count fills the order, and the photo cannot be forgotten."
+    },
+    {
+      "if": "People forget to clock in or out",
+      "use": "arrival-reminder",
+      "because": "The phone knows when they came. One press confirms it."
+    },
+    {
+      "if": "Location is poor, unwanted or not allowed",
+      "use": "scan-code-at-the-address",
+      "because": "A tag inside the home proves the place without any location data."
+    },
+    {
+      "if": "An office must send clean times to billing or pay",
+      "use": "visits-to-fix",
+      "because": "It shows only the visits with a problem, with a suggested fix."
+    }
+  ],
+  "compare": {
+    "criteria": [
+      "Who uses it",
+      "Proof of place",
+      "What it records",
+      "If something is forgotten",
+      "Work to build"
+    ],
+    "rows": {
+      "home-care-visit": [
+        "Carer, in the home",
+        "Phone location",
+        "Times, tasks, note, signature",
+        "Asked at clock-out",
+        "Medium: location, offline"
+      ],
+      "store-visit": [
+        "Sales rep, in the shop",
+        "Phone location",
+        "Count, photo, order, next visit",
+        "Check-out names what is missing",
+        "High: products, orders"
+      ],
+      "arrival-reminder": [
+        "Anybody with several visits",
+        "Phone location, in the background",
+        "Times only",
+        "Phone suggests the time",
+        "High: background location"
+      ],
+      "scan-code-at-the-address": [
+        "Carer, at the door",
+        "Tag or home phone",
+        "Times only",
+        "Nothing is suggested",
+        "Low, plus printed tags"
+      ],
+      "visits-to-fix": [
+        "Office",
+        "Shows what was recorded",
+        "Corrected times with a reason",
+        "This is where it is fixed",
+        "Medium: rules, history"
+      ]
+    }
+  },
+  "smallVariations": [
+    "Clock in with a swipe instead of a press",
+    "A photo of the door as extra proof",
+    "Travel time and kilometres between visits",
+    "Tasks grouped by morning, food, home",
+    "A running clock while the visit lasts",
+    "Barcode scan for the shelf count",
+    "Photo before and after",
+    "Signature by the client on paper, photographed"
+  ],
+  "pitfalls": [
+    "Refusing to clock in when the location is wrong by a street. Let people in, note the place, and check later",
+    "Asking for location all day instead of at the visit",
+    "Losing a visit when there is no connection",
+    "A task that can only be ticked: people tick what they did not do",
+    "A signature that is required when the client sleeps",
+    "Saying what is missing only after check-out was pressed, without leading there",
+    "A correction without a name and a reason",
+    "The key code or address below the fold while somebody stands at the door"
+  ],
+  "usedIn": [
+    "health-screen",
+    "logistics-screen",
+    "crm-screen"
+  ],
+  "goesWith": [
+    "signature-fields",
+    "job-sheets",
+    "time-tracking",
+    "order-entry",
+    "inspections",
+    "sync-presence",
+    "medical-billing"
+  ],
+  "sources": [
+    {
+      "title": "Mobile verification and tolerance range",
+      "url": "https://knowledge.hhaexchange.com/enterprise/Content/Documentation/Mobile/Mobi-N-Verification-Tolerance-S.htm",
+      "publisher": "HHAeXchange",
+      "howUsed": "Range around the address, choice of another place when outside, and an exception for the office. Basis for home-care-visit and visits-to-fix.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Electronic visit verification: questions and answers",
+      "url": "https://www.dhs.wisconsin.gov/evv/faq.htm",
+      "publisher": "Wisconsin Department of Health Services",
+      "howUsed": "The six facts a visit must hold, tasks and notes, landline and fixed device when there is no phone location, and how an office fixes exceptions.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Complete store visit tasks and sync data",
+      "url": "https://trailhead.salesforce.com/content/learn/modules/consumer-goods-cloud-offline-mobile-app-for-field-reps/complete-store-visit-tasks-sync-data",
+      "publisher": "Salesforce",
+      "howUsed": "Start visit, counts with plus and minus, shelf pictures, and an end that waits for the mandatory tasks. Basis for store-visit.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Sales rep visit actions",
+      "url": "https://academy.creatio.com/docs/8.x/creatio-apps/8.0/more-apps/field-management/sales-rep-visit-actions",
+      "publisher": "Creatio",
+      "howUsed": "Check-in, presentation, order and check-out as actions, some required, all offline.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Retail services",
+      "url": "https://www.repsly.com/solutions/retail-services",
+      "publisher": "Repsly",
+      "howUsed": "Guided visits with tasks, shelf photos and orders on the spot.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Use geofencing",
+      "url": "https://quickbooks.intuit.com/learn-support/en-us/help-article/feature-preferences/set-use-geofencing-quickbooks-time/L3pZUXKzW_US_en_US",
+      "publisher": "Intuit QuickBooks Time",
+      "howUsed": "A notice on arrival and leaving. The time is when the person entered the area, not when they opened the notice. Basis for arrival-reminder.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "My Time: geofence clock in and out reminders",
+      "url": "https://support.procore.com/product-releases/new-releases/my-time-geofence-mobile-reminders",
+      "publisher": "Procore",
+      "howUsed": "Prompts to clock in on arrival and out on leaving.",
+      "accessed": "2026-12-31",
+      "verified": true
+    }
+  ],
+  "variants": [
+    {
+      "id": "home-care-visit",
+      "name": "Home care visit",
+      "usefulness": 30,
+      "idea": "Clock in at the address, tick the tasks, let the client sign, clock out.",
+      "bestFor": "Home care, support work and cleaning with a fixed list of tasks for each client.",
+      "avoidWhen": "The visit is about selling or repairing, or nobody needs proof of the time.",
+      "tradeoffs": {
+        "gains": [
+          "Place, time, tasks and signature in one record",
+          "\"Not done\" with a reason keeps the record honest",
+          "Works when the client is somewhere else today"
+        ],
+        "costs": [
+          "Needs phone location at clock-in and clock-out",
+          "The signature can be awkward with ill clients"
+        ]
+      },
+      "seenIn": [
+        "HHAeXchange: clock in within a range, another place when outside",
+        "State-provided visit apps in the United States: tasks and notes with the times"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Client's name, planned time, address",
+          "Tasks as a list. Before clock-in only the names, afterwards a tick box and \"Not done\" on each",
+          "Beside it: small map with the allowed circle, the house and your dot",
+          "Under the map one line on where you are, and one large button: Clock in",
+          "\"Before you go in\": key safe, door code, what to know",
+          "After clock-in the map is replaced by the time and Clock out. A note field appears under the tasks"
+        ],
+        "flow": [
+          "Arrive: \"You are at Rose's address\". Clock in notes the time and place",
+          "Tick each task, or press Not done and choose one of four reasons",
+          "Write a note for the next carer if you like",
+          "Clock out opens a sheet: a choice for every open task, then the signature",
+          "\"Rose cannot sign\" swaps the signature for a reason",
+          "Done: time, minutes, tasks, and the next visit with the way"
+        ],
+        "behaviour": [
+          "Outside the circle the button says \"Clock in somewhere else\" and asks where: daughter's home, out together, or at home although the map is wrong. Nobody is locked out",
+          "Only the last answer goes to the office for checking",
+          "Location is read at clock-in and clock-out, not in between",
+          "Clock out works with open tasks. It asks for each what happened",
+          "The signature can be cleared. A picture is not a must when a reason is given",
+          "\"Correct this visit\" opens it again with everything still there",
+          "Without a connection all is saved on the phone and sent later"
+        ],
+        "states": [
+          "Default: at the address, not clocked in",
+          "Away: 450 m from the address",
+          "Visiting: clocked in, two tasks open",
+          "Leaving: the clock-out sheet",
+          "Finished: the record and the next visit"
+        ],
+        "keyboard": [
+          "Tab: tasks in order, tick box before Not done",
+          "Space: tick",
+          "Enter: opens the reasons, arrow keys choose",
+          "Escape: closes the sheet, nothing is lost"
+        ],
+        "phone": "Map first, then the tasks. The place and the large button stay at the bottom in reach of the thumb. Reasons and clock-out are sheets.",
+        "a11y": [
+          "The map has a text that says inside or outside the circle",
+          "Clocking in is read out",
+          "Each Not done button names its task",
+          "\"Cannot sign\" with a reason is the way without drawing"
+        ],
+        "copy": [
+          "Say where, not \"location verified\": \"You are at Rose's address\"",
+          "Reasons in the client's name: \"Rose said no\"",
+          "\"Note for the next carer\", not \"Comments\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "Clock in, the next task with Done, and clock out"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "\"What is left at Rose's?\" and \"shower done\""
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Tasks at the left, map and button at the right"
+        },
+        {
+          "formFactor": "car",
+          "ref": "",
+          "how": "The next address with Directions"
+        }
+      ],
+      "alternatives": [
+        "job-sheets/step-by-step-visit",
+        "time-tracking/clock-in-here",
+        "visit-check-in/arrival-reminder"
+      ],
+      "states": [
+        "default",
+        "away",
+        "visiting",
+        "leaving",
+        "finished"
+      ],
+      "height": 720,
+      "width": "container",
+      "apps": [
+        "health",
+        "projects",
+        "hr"
+      ]
+    },
+    {
+      "id": "store-visit",
+      "name": "Store visit with order",
+      "usefulness": 27,
+      "idea": "Count the shelf and the order fills itself, take the photo, then check out.",
+      "bestFor": "Sales reps and merchandisers who visit the same shops every few weeks.",
+      "avoidWhen": "No order is taken on site, or each visit is different.",
+      "tradeoffs": {
+        "gains": [
+          "The order follows from the shelf, so nothing is typed twice",
+          "The photo that head office needs cannot be forgotten",
+          "The next visit is set before leaving"
+        ],
+        "costs": [
+          "Usual amounts per shop must be kept up to date",
+          "Long ranges need search or a scanner"
+        ]
+      },
+      "seenIn": [
+        "Salesforce Consumer Goods: counts, shelf pictures, mandatory tasks before End Visit",
+        "Creatio: required and optional visit actions",
+        "Repsly: guided visits, photos and orders"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Shop, time of check-in, who buys here",
+          "Order table: product with its usual amount, On the shelf, Order in cases, Amount",
+          "Tasks: the shelf photo (needed), then the optional ones",
+          "Bar at the bottom: order total and cases at the left, Check out at the right"
+        ],
+        "flow": [
+          "Before check-in: last visit, what was left open, and what is due today",
+          "Check in",
+          "Count a product. The order beside it becomes the cases needed to fill the shelf",
+          "Change an order by hand if the buyer wants more or less",
+          "Take the shelf photo, or choose why it is not possible",
+          "Check out names the total, the delivery day and the next visit. One press sends the order and ends the visit"
+        ],
+        "behaviour": [
+          "Order = usual amount minus count, divided by the case size, rounded up, never below 0",
+          "An order changed by hand stays, also when the count changes later",
+          "Check out without the photo leads to it and says what to do",
+          "With no order, a reason is asked: enough stock, buyer not there, price, buys somewhere else",
+          "The next visit is suggested two weeks ahead",
+          "Works without a connection. The order is sent when there is one"
+        ],
+        "states": [
+          "Default: checked in, shelf counted, photo open",
+          "Arrive: last visit and Check in",
+          "Photo missing: led to the photo after Check out",
+          "No order: the reason is asked",
+          "Finished: order number, photo, tasks, next shop"
+        ],
+        "keyboard": [
+          "Tab: count, then order, product by product",
+          "Up and down: one more or fewer",
+          "Digits: type the count",
+          "Enter on Check out: opens the last check"
+        ],
+        "phone": "Each product becomes a block: name and amount on top, two large steppers under it. The bar with total and Check out stays.",
+        "a11y": [
+          "Each stepper is named with product and column",
+          "The missing photo is said in words and gets the focus",
+          "The photo has a text"
+        ],
+        "copy": [
+          "\"Needed before you leave\", not \"Mandatory\"",
+          "The last button says what it sends: \"Send order and check out\"",
+          "\"Leave without an order?\" instead of an error"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The same table, used side by side with the buyer"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "Check in and check out only"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "\"Seven oat crackers, eleven relish\" fills the counts"
+        }
+      ],
+      "alternatives": [
+        "order-entry/repeat-last-order",
+        "order-entry/order-sheet",
+        "inspections/photo-report"
+      ],
+      "states": [
+        "default",
+        "arrive",
+        "photo-missing",
+        "no-order",
+        "finished"
+      ],
+      "height": 760,
+      "width": "container",
+      "apps": [
+        "crm",
+        "commerce",
+        "logistics"
+      ]
+    },
+    {
+      "id": "arrival-reminder",
+      "name": "Clock-in reminder on arrival",
+      "usefulness": 24,
+      "idea": "The phone noticed when you came. Confirm the time with one press, also later.",
+      "bestFor": "People with many short visits a day who forget to clock in or out.",
+      "avoidWhen": "Location in the background is not wanted, or visits have no fixed address.",
+      "tradeoffs": {
+        "gains": [
+          "The time is right even when the press comes late",
+          "No more calls from the office about missing times",
+          "One press for a whole forgotten morning"
+        ],
+        "costs": [
+          "Needs location in the background, which many people refuse",
+          "Neighbouring addresses can be mixed up"
+        ]
+      },
+      "seenIn": [
+        "QuickBooks Time: notice on arrival, with the time of arrival",
+        "Procore: reminders on arriving and leaving"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Question on top: \"Are you at Rose's?\" with address and time of arrival",
+          "One large button with the time in it: \"Clock in at 9:02 am\"",
+          "Two plain buttons: Another time, Not there",
+          "Today's visits with planned time, name, address, and at the right the recorded times or a button",
+          "One line on what the phone looks for"
+        ],
+        "flow": [
+          "Arrive: a notice on the phone opens this page",
+          "Confirm. The visit in the list says \"Since 9:02 am\"",
+          "Leave: \"Did you leave Rose's?\" with the time you were gone",
+          "Another time opens a time field, filled with the suggestion",
+          "Forgot all morning: the visits wait with their times. Confirm one, or all together"
+        ],
+        "behaviour": [
+          "Nothing is recorded until the person confirms",
+          "The time is when they reached the address, not when they pressed",
+          "The phone looks only at the addresses of today's visits, from 30 minutes before to 30 minutes after",
+          "Not there: no question again for this visit. Clock in by hand stays in the list",
+          "A changed time is marked for the office",
+          "Undo for each answer",
+          "At most one question at a time, the oldest first"
+        ],
+        "states": [
+          "Default: arrived",
+          "Leaving: left the address",
+          "Forgotten: two visits to confirm",
+          "Location off: plain Clock in buttons and one line why"
+        ],
+        "keyboard": [
+          "Tab: the large button first, then the other two, then the list",
+          "Enter: confirm",
+          "Escape: closes the time field"
+        ],
+        "phone": "The question fills the upper half. The same three answers can stand on the notice itself.",
+        "a11y": [
+          "The question is a live region",
+          "The time is part of the button's name",
+          "Buttons in the list name the client"
+        ],
+        "copy": [
+          "Ask, do not claim: \"Are you at Rose's?\"",
+          "Put the time in the button",
+          "Say what is not watched: \"Nobody sees where you are in between\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "The question with Yes and Not there"
+        },
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "A notice with the three answers"
+        },
+        {
+          "formFactor": "car",
+          "ref": "",
+          "how": "Nothing while driving. The question waits"
+        }
+      ],
+      "alternatives": [
+        "time-tracking/timer-that-forgives",
+        "visit-check-in/home-care-visit"
+      ],
+      "states": [
+        "default",
+        "leaving",
+        "forgotten",
+        "location-off"
+      ],
+      "height": 720,
+      "width": "container",
+      "apps": [
+        "health",
+        "projects",
+        "hr"
+      ]
+    },
+    {
+      "id": "scan-code-at-the-address",
+      "name": "Scan a code to clock in",
+      "usefulness": 21,
+      "idea": "Scan the tag inside the door when you come and when you leave.",
+      "bestFor": "Thick walls, shared houses, and teams that do not want phones to report a location.",
+      "avoidWhen": "People visit new addresses every day: no tag is there yet.",
+      "tradeoffs": {
+        "gains": [
+          "Proof of place without location",
+          "Works without a connection",
+          "Quick to learn: the same press twice"
+        ],
+        "costs": [
+          "Tags must be printed, put up and replaced",
+          "A photo of the tag can be misused. Use a code that changes if that matters"
+        ]
+      },
+      "seenIn": [
+        "Sandata, as used by Wisconsin: landline or a small device in the home",
+        "HHAeXchange: a device in the home beside phone location"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Client's name and one line: where the tag is",
+          "Camera picture with a frame, the tag with a number under its code",
+          "One large button: Scan to clock in",
+          "Two quiet links: Type the number, Use Rose's phone"
+        ],
+        "flow": [
+          "Open the visit, hold the phone to the tag",
+          "A tick with the time: \"Clocked in 9:02 am\"",
+          "On leaving, the same scan: \"Clocked out 9:57 am, 55 minutes\"",
+          "The camera does not work: type the 6 digits under the code",
+          "No smartphone: call a free number from the client's phone, type the staff number, press 1 or 2"
+        ],
+        "behaviour": [
+          "A real camera reads the tag by itself. The button is there for people who wait",
+          "The tag of another client: say whose it is and when that visit is, and offer to clock in there",
+          "A number that no tag has: the field says so, the typed digits stay",
+          "Without a connection the scan is saved with its time and sent later",
+          "The tag holds only a number, no name"
+        ],
+        "states": [
+          "Default: ready to scan",
+          "Leaving: ready to scan again",
+          "Other tag: Walter Brandt's tag",
+          "Typed: the number field is open",
+          "Offline: clocked in, saved on the phone"
+        ],
+        "keyboard": [
+          "Enter: scan",
+          "Tab: to Type the number",
+          "Enter in the field: clock in"
+        ],
+        "phone": "Made for it: camera picture across the width, the large button under it.",
+        "a11y": [
+          "The result is a heading and gets the focus",
+          "The typed number is the way for people who cannot aim a camera",
+          "The wrong tag is an alert with words"
+        ],
+        "copy": [
+          "Say where the tag is: \"inside the front door\"",
+          "\"This is Walter Brandt's tag\", not \"Invalid code\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "Hold the watch to a contactless tag"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "Call from the client's phone and press 1 or 2"
+        },
+        {
+          "formFactor": "panel",
+          "ref": "",
+          "how": "A small screen by the door that shows a code which changes"
+        }
+      ],
+      "alternatives": [
+        "door-check-in/scan-at-the-door",
+        "time-tracking/clock-in-here"
+      ],
+      "states": [
+        "default",
+        "leaving",
+        "other-tag",
+        "typed",
+        "offline"
+      ],
+      "height": 760,
+      "width": "container",
+      "apps": [
+        "health",
+        "projects",
+        "property"
+      ]
+    },
+    {
+      "id": "visits-to-fix",
+      "name": "Visits to fix",
+      "usefulness": 23,
+      "idea": "The office sees only visits with a problem, why it happened, and a fix to approve.",
+      "bestFor": "Care and service agencies that bill by recorded visits and pay staff by them.",
+      "avoidWhen": "A handful of visits a week: fix them in the visit itself.",
+      "tradeoffs": {
+        "gains": [
+          "Hundreds of good visits stay out of sight",
+          "The likely fix is already chosen",
+          "Every change has a reason and a name"
+        ],
+        "costs": [
+          "Rules for what counts as a problem need care",
+          "A wrong suggestion is approved quickly"
+        ]
+      },
+      "seenIn": [
+        "HHAeXchange: visits outside the range go to the office for review",
+        "Sandata, as used by Wisconsin: exceptions are fixed before a claim"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title with the number: \"5 visits to fix\", and when billing runs",
+          "List: client and carer, the problem in bold, the day",
+          "Beside it the chosen visit: problem, two bars (planned and recorded) on the same hours",
+          "One sentence of evidence",
+          "Two ways to fix it, the likely one chosen, and a reason",
+          "Fix and approve, Ask Priya"
+        ],
+        "flow": [
+          "The first visit is open",
+          "Read the bars and the sentence",
+          "Keep the suggestion or choose the other",
+          "Fix and approve. The visit leaves the list and the next one opens",
+          "Not sure: Ask Priya. The visit stays and says it is waiting",
+          "All done: \"All visits are ready to bill\""
+        ],
+        "behaviour": [
+          "Problems: no clock-out, no times, too far away, much shorter than planned, overlaps another visit",
+          "Order: newest day first. Visits that wait for an answer are skipped when the next one opens",
+          "The recorded times are kept beside the corrected ones",
+          "Undo for 10 seconds",
+          "What is not fixed when billing runs is left out and billed next time"
+        ],
+        "states": [
+          "Default: no clock-out",
+          "Missing: no times at all",
+          "Asked: waiting for the carer",
+          "Empty: ready to bill"
+        ],
+        "keyboard": [
+          "Tab: through the list, then into the visit",
+          "Enter: open a visit",
+          "Arrow keys: choose the fix"
+        ],
+        "phone": "List first. A press opens the visit over the full width with \"All visits\" on top. After approving, back to the list.",
+        "a11y": [
+          "The bars have a text with both times",
+          "The chosen visit is marked as current",
+          "After approving, the focus goes to the next visit's title"
+        ],
+        "copy": [
+          "Name the problem as people say it: \"No clock-out\"",
+          "Evidence with times: \"Priya's phone left the address at 9:58 am\"",
+          "Fixes say the result: \"Clocked out at 9:58 am\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "List, then one visit at a time"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "List and visit side by side"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "The carer is asked: \"When did you leave Rose's?\""
+        }
+      ],
+      "alternatives": [
+        "time-tracking/only-the-odd-ones",
+        "visit-check-in/arrival-reminder"
+      ],
+      "states": [
+        "default",
+        "missing",
+        "asked",
+        "empty"
+      ],
+      "height": 700,
+      "width": "container",
+      "apps": [
+        "health",
+        "hr",
+        "projects"
+      ]
+    }
+  ],
+  "created": "2026-12-31"
+}

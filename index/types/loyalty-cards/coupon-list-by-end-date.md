@@ -72,6 +72,7 @@ Rows of two lines with Use at the right. The code opens as a sheet from below.
 
 - phone: The same list, with a notice the day before the end.
 - watch: The next coupon that ends, with its code.
+- Equivalent to [Perks page with codes to claim](https://mj1618.github.io/handfeel-ux-atlas/index/types/member-perks/perks-page-with-codes.md) in Perks for paying members: All perks of your plan on one page. Press one to get its code, before the date runs out.
 
 ## Also consider
 

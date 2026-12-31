@@ -66,6 +66,6 @@ Every step says how much, and pressing "20 minutes" in the sentence starts a tim
 
 ## Often used with it
 
-[Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs.md), [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md), [Ingredients and nutrition](https://mj1618.github.io/handfeel-ux-atlas/index/types/ingredients-and-nutrition.md), [Meal planners and recipe sites](https://mj1618.github.io/handfeel-ux-atlas/index/types/meal-planners.md)
+[Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs.md), [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md), [Ingredients and nutrition](https://mj1618.github.io/handfeel-ux-atlas/index/types/ingredients-and-nutrition.md), [Meal planners and recipe sites](https://mj1618.github.io/handfeel-ux-atlas/index/types/meal-planners.md), [Dish costs and allergens](https://mj1618.github.io/handfeel-ux-atlas/index/types/dish-costs-and-allergens.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=recipe-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/recipe-pages.json

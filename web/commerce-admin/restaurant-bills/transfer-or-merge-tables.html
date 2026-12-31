@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transfer or merge tables</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* the same in every option of this type */
+  body { margin: 0; background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  p { text-wrap: pretty; } .mute { color: var(--text-muted); } [tabindex="-1"]:focus { outline: 0; }
+  .bar { display: flex; align-items: center; gap: var(--sp-3); min-height: 52px; padding: 0 var(--sp-5); border-bottom: 1px solid var(--line); box-sizing: border-box; }
+  .bar > :last-child { margin-left: auto; } .bar b { font-weight: var(--fw-strong); }
+  @media (max-width: 640px) { .bar { padding: 0 var(--sp-4); } }
+  .shell { min-height: 100dvh; display: grid; grid-template-rows: auto 1fr auto; } .top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-4); padding: var(--sp-4) var(--sp-5); border-bottom: 1px solid var(--line); min-height: 48px; } .top h1 { flex: 1 1 180px; min-width: 0; }
+  .plan { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--sp-4); padding: var(--sp-5); background: var(--bg); align-content: stretch; }
+  .tile { position: relative; display: grid; align-content: start; gap: 2px; min-height: 118px; padding: var(--sp-3) var(--sp-4); border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: inherit; font: inherit; text-align: left; cursor: pointer; touch-action: manipulation; box-sizing: border-box; user-select: none; -webkit-user-select: none; }
+  .tile.wide { grid-column: span 2; } .tile b { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .tile small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .tile em { font-style: normal; font-weight: var(--fw-strong); align-self: end; margin-top: var(--sp-2); font-variant-numeric: tabular-nums; }
+  .tile.free { border-style: dashed; background: transparent; } .tile:hover, .tile.over { border-color: var(--accent); } .tile.over { background: var(--wash-accent); }
+  .tile[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); } .tile[aria-pressed="true"] small { color: inherit; }
+  .moving .tile.free { background: var(--surface); border-style: solid; border-color: var(--accent); } .moving .tile.free em { color: var(--accent); }
+  .moving .tile:not(.free):not([aria-pressed="true"]) em { font-weight: var(--fw-regular); } .tile.lift { z-index: 5; box-shadow: var(--shadow); cursor: grabbing; pointer-events: none; }
+  .moving .tile.free.tight { border: 1px dashed var(--line-press); background: transparent; } .moving .tile.free.tight em { color: var(--warn); font-weight: var(--fw-regular); }
+  .tabs { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); padding: var(--sp-3) var(--sp-5); border-top: 1px solid var(--line); } .tabs p { color: var(--text-muted); } .tabs .ui-btn { max-width: 100%; }
+  .sumup { display: grid; gap: var(--sp-3); } .sumup div { display: flex; justify-content: space-between; gap: var(--sp-3); } .sumup div:last-of-type { border-top: 1px solid var(--line); padding-top: var(--sp-3); font-weight: var(--fw-strong); font-size: var(--fs-20); line-height: 28px; }
+  @media (max-width: 860px) { .plan { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); padding: var(--sp-4); align-content: start; } .tile, .tile.wide { grid-column: auto; min-height: 104px; padding: var(--sp-3); } .top { position: sticky; top: 0; z-index: 4; background: var(--surface); padding: var(--sp-3) var(--sp-4); } .tabs { padding: var(--sp-3) var(--sp-4) 88px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="shell" id="shell">
+  <div class="top"><h1 id="title" aria-live="polite"></h1><button class="ui-btn" id="apart" data-apart hidden>Separate again</button><button class="ui-btn" id="cancel" hidden>Cancel</button></div>
+  <div class="plan" id="plan"></div>
+  <div class="tabs" id="tabs"></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="merge"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="mt"></h2></div><div class="ui-dialog__body"><div class="sumup" id="ms"></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Keep apart</button><button class="ui-btn ui-btn--primary" data-ui-close="yes">Merge bills</button></div></dialog>
+<!-- handfeel:component:end -->
+<script>
+{
+/* ---- the same evening in every option of this type: Linden Street, 8:46 pm ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast, money } = ui, h = ui.escape;
+  const MENU = { bread: ['Garlic bread', 12], oyster: ['Oysters, six', 30], barra: ['Barramundi, lemon butter', 38], rib: ['Rib eye 300 g', 52], riso: ['Mushroom risotto', 29], lamb: ['Lamb shoulder to share', 74], schnitz: ['Chicken schnitzel', 27], kids: ['Kids pasta', 14], fries: ['Fries', 11], salad: ['Green salad', 13], pav: ['Pavlova', 16], affo: ['Affogato', 14], red: ['Shiraz, glass', 13], ries: ['Riesling, bottle', 58], ale: ['Pale ale', 11], water: ['Sparkling water', 9], mart: ['Espresso martini', 22], coffee: ['Flat white', 5.5] };
+  const line = (q, k) => ({ q, k, name: MENU[k][0], price: MENU[k][1] });
+  const bill = (id, name, who, guests, min, lines, more) => ({ id, name, who, guests, min, lines: lines.map(([q, k]) => line(q, k)), ...more });
+  const BILLS = () => [
+    bill('t12', 'Table 12', 'Noor', 4, 104, [[2, 'bread'], [1, 'barra'], [1, 'rib'], [2, 'riso'], [1, 'ries'], [2, 'pav']], { asked: 14 }),
+    bill('t3', 'Table 3', 'Theo', 2, 81, [[1, 'oyster'], [2, 'barra'], [2, 'red']], { asked: 6 }),
+    bill('t9', 'Table 9', 'Noor', 6, 72, [[1, 'lamb'], [2, 'schnitz'], [2, 'kids'], [2, 'fries'], [1, 'salad'], [3, 'ale'], [2, 'water']]),
+    bill('t7', 'Table 7', 'Theo', 3, 66, [[1, 'bread'], [2, 'rib'], [1, 'riso'], [3, 'red']]),
+    bill('t5', 'Table 5', 'Noor', 4, 48, [[1, 'oyster'], [2, 'schnitz'], [1, 'barra'], [1, 'riso'], [1, 'water']]),
+    bill('t4', 'Table 4', 'Noor', 2, 35, [[1, 'bread'], [2, 'ale'], [1, 'schnitz'], [1, 'salad']]),
+    bill('t11', 'Table 11', 'Theo', 5, 27, [[2, 'bread'], [2, 'ries'], [1, 'water']]),
+    bill('t1', 'Table 1', 'Noor', 2, 9, [[2, 'mart']]),
+    bill('b1', 'Marguerite Oyelaran-Whitcombe', 'Bar', 0, 118, [[2, 'mart'], [3, 'red'], [1, 'fries']], { card: '4471' }),
+    bill('b2', 'Hugo', 'Bar', 0, 52, [[3, 'ale'], [1, 'bread']], { card: '0938' }),
+    bill('b3', 'Two at the window', 'Bar', 0, 12, [[2, 'red']])];
+  const sum = (b) => b.lines.reduce((s, l) => s + l.q * l.price, 0);
+  const span = (m) => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}`;
+  const guests = (n) => n === 1 ? '1 guest' : `${n} guests`;
+  /* draws a part again and keeps the focus on the same thing (data-k) */
+  const draw = (el, html) => { const k = el.contains(document.activeElement) && document.activeElement.closest('[data-k]')?.dataset.k; el.innerHTML = html; if (k) (el.querySelector(`[data-k="${k}"]`) || el.querySelector('[data-next]'))?.focus({ preventScroll: true }); };
+  /* ---- this option ---- */
+  const PLAN = [['1', 2], ['2', 2], ['3', 2], ['4', 2], ['5', 4], ['6', 4], ['7', 4], ['8', 4], ['9', 6, 1], ['10', 2], ['11', 6, 1], ['12', 4], ['13', 2]];
+  let all, from, ask;
+  const get = (id) => all.find((b) => b.id === id), seats = (id) => PLAN.find((p) => `t${p[0]}` === id)?.[1] || 0;
+  const nm = (b) => b.name;
+  function tile([no, s, wide]) { const id = `t${no}`, b = get(id), f = from && get(from), me = from === id;
+    const sub = b ? `${guests(b.guests)}, ${b.who}` : `Seats ${s}`;
+    const end = me ? money(sum(b)) : !f ? (b ? money(sum(b)) : 'Free') : b ? `Merge, ${money(sum(b) + sum(f))}` : f.guests > s ? `Only ${s} seats` : 'Move here';
+    return `<button class="tile${b ? '' : ' free'}${!b && f && f.guests > s ? ' tight' : ''}${wide ? ' wide' : ''}" data-id="${id}" data-k="${id}" ${b ? `aria-pressed="${me}"` : ''} ${!b && !f ? 'aria-disabled="true"' : ''}><b><span class="ui-sr">Table </span>${no}</b><small>${sub}</small>${b?.with ? `<small>Merged with ${b.with.map((x) => x.name.replace('Table ', '')).join(', ')}</small>` : ''}<em>${end}</em></button>`; }
+  function render() { const f = from && get(from), fr = document.activeElement?.closest?.('[data-k]')?.dataset.k;
+    $('#shell').classList.toggle('moving', !!f); $('#cancel').hidden = !f; $('#apart').hidden = !f?.with;
+    $('#title').textContent = f ? `Where does ${f.name} go?` : 'Press the table that moves';
+    $('#plan').innerHTML = PLAN.map(tile).join('');
+    const bar = all.filter((b) => b.id[0] === 'b');
+    $('#tabs').innerHTML = bar.length ? `<p>At the bar</p>${bar.map((b) => `<button class="ui-btn ui-btn--wrap" data-id="${b.id}" data-k="${b.id}" aria-pressed="${from === b.id}" ${from === b.id ? 'style="background:var(--primary);color:var(--on-primary)"' : ''}>${h(b.name)}, ${money(sum(b))}</button>`).join('')}` : '';
+    if (fr) $(`[data-k="${fr}"]`)?.focus({ preventScroll: true }); }
+  const snap = () => { const c = structuredClone(all); return () => { all = c; from = null; render(); }; };
+  function move(to) { const f = get(from), back = snap(), old = f.name, free = old.startsWith('Table'); f.id = to; f.name = `Table ${to.slice(1)}`; if (!f.guests) { f.guests = 1; f.who = 'Noor'; } from = null; render(); $(`[data-id="${to}"]`)?.focus({ preventScroll: true });
+    toast(`${old} moved to ${f.name}. ${free ? `${old} is free, the` : 'The'} kitchen knows.`, { action: 'Undo', onAction: back, ms: 10000 }); }
+  function merge(to) { const f = get(from), t = get(to), back = snap(); (t.with ||= []).push({ ...f, was: f.id }); t.lines.push(...f.lines); t.guests += f.guests || 1; all = all.filter((b) => b !== f); from = null; render(); ui.settle($('#plan')); $(`[data-id="${to}"]`)?.focus({ preventScroll: true });
+    toast(`${f.name} is now on the bill of ${t.name}`, { action: 'Undo', onAction: back, ms: 10000 }); }
+  function to(id) { const f = get(from), t = get(id);
+    if (!t) return move(id); if (id[0] === 'b') { from = id; return render(); }
+    ask = id; $('#mt').textContent = `One bill for ${t.name}?`; const other = t.who !== f.who && f.who !== 'Bar';
+    $('#ms').innerHTML = `<div><span>${h(t.name)}</span><span class="ui-num">${money(sum(t))}</span></div><div><span>${h(f.name)}</span><span class="ui-num">${money(sum(f))}</span></div><div><span>Together</span><span class="ui-num">${money(sum(t) + sum(f))}</span></div>${other ? `<p class="mute">${t.who} looks after ${t.name} and gets a message.</p>` : ''}${t.asked || f.asked ? `<p class="mute">A bill was already printed. Print the new one.</p>` : ''}`;
+    ui.open('merge', $(`[data-id="${id}"]`)); }
+  function press(id) { const b = get(id); if (!from) { if (!b) return toast('That table is free. Press the one that moves.', { kind: 'info' }); from = id; return render(); } if (id === from) { from = null; return render(); } to(id); }
+  $('#merge').addEventListener('close', () => { if ($('#merge').returnValue === 'yes' && ask) merge(ask); $('#merge').returnValue = ''; ask = null; });
+  $('#cancel').onclick = () => { from = null; render(); };
+  let dragged = 0;
+  document.addEventListener('click', (e) => { const t = e.target.closest('[data-id], [data-apart]'); if (!t || (e.detail && Date.now() - dragged < 250)) return;
+    if ('apart' in t.dataset) { const b = get(from), back = snap(); b.with.forEach((x) => { b.lines.splice(b.lines.length - x.lines.length, x.lines.length); b.guests -= x.guests || 1; }); const w = b.with; delete b.with; w.forEach((x) => { const c = { ...x, id: x.was }; if (get(c.id)) { const p = PLAN.find((y) => !get(`t${y[0]}`)); c.id = `t${p[0]}`; c.name = `Table ${p[0]}`; } all.push(c); }); from = null; render(); return toast('Separated again, each with its own bill', { action: 'Undo', onAction: back }); }
+    press(t.dataset.id); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && from && !$('#merge').open) { from = null; render(); } });
+  /* drag: at once with a mouse, after a short hold with a finger */
+  let d = null;
+  const target = (x, y) => document.elementsFromPoint(x, y).map((n) => n.closest?.('.tile')).find((n) => n && n !== d?.el);
+  const lift = () => { d.on = true; d.el.classList.add('lift'); from = d.id; $('#shell').classList.add('moving'); $('#title').textContent = `Where does ${get(d.id).name} go?`; };
+  $('#plan').addEventListener('pointerdown', (e) => { const el = e.target.closest('.tile'); if (!el || !get(el.dataset.id) || e.button) return; d = { el, id: el.dataset.id, x: e.clientX, y: e.clientY, touch: e.pointerType !== 'mouse' }; if (d.touch) d.t = setTimeout(() => d && lift(), 350); });
+  addEventListener('pointermove', (e) => { if (!d) return; const x = e.clientX - d.x, y = e.clientY - d.y; if (!d.on) { if (Math.hypot(x, y) < 6) return; if (d.touch) { clearTimeout(d.t); d = null; return; } lift(); } d.el.style.transform = `translate(${x}px, ${y}px)`; $$('.over').forEach((n) => n.classList.remove('over')); target(e.clientX, e.clientY)?.classList.add('over'); });
+  addEventListener('touchmove', (e) => { if (d?.on) e.preventDefault(); }, { passive: false });
+  addEventListener('contextmenu', (e) => { if (d?.touch) e.preventDefault(); });
+  const drop = (e) => { if (!d) return; clearTimeout(d.t); const was = d, t = d.on && e.type === 'pointerup' && target(e.clientX, e.clientY); d = null; if (!was.on) return; dragged = Date.now(); was.el.style.transform = ''; render(); if (t) to(t.dataset.id); else { from = null; render(); } };
+  addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
+  document.addEventListener('ui:state', () => { all = BILLS(); from = 't4'; const s = ui.state; if ($('#merge').open) ui.close('merge');
+    if (s === 'start') from = null; if (s === 'too-small') from = 't9'; if (s === 'merged') { from = 't4'; const f = get('t4'), t = get('t5'); t.with = [{ ...f, was: 't4' }]; t.lines.push(...f.lines); t.guests += 2; all = all.filter((b) => b !== f); from = 't5'; }
+    render(); if (s === 'merge') setTimeout(() => to('t5'), 60); });
+  all = BILLS(); from = 't4'; render();
+}
+</script>
+</body>
+</html>

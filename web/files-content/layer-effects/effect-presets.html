@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ready-made shadows and outlines</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 24px; background: var(--bg); }
+  .ed { max-width: 1120px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .ed__top { display: flex; align-items: center; gap: 4px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+  .ed__top h1 { flex: 1; min-width: 0; margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+  .ed__body { display: grid; grid-template-columns: minmax(0, 1fr) 340px; }
+  .stage { position: relative; background: var(--surface-2); min-width: 0; border-radius: 0 0 0 var(--r-lg); overflow: clip; }
+  .stage canvas { display: block; width: 100%; aspect-ratio: 5 / 4; }
+  .side { min-width: 0; border-left: 1px solid var(--line); padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+  .side h2 { margin: 0; font-size: var(--fs-14); line-height: var(--lh-14); font-weight: var(--fw-strong); }
+  .sl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; } .sl label { font-size: var(--fs-13); } .sl output { font-size: var(--fs-13); font-variant-numeric: tabular-nums; color: var(--text-muted); } .sl input { grid-column: 1 / -1; width: 100%; }
+  .sw { display: flex; flex-wrap: wrap; gap: 8px; border: 0; padding: 0; margin: 0; min-width: 0; } .sw label { position: relative; width: 28px; height: 28px; } .sw input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .sw i { display: block; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line-field); } .sw input:checked + i { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--primary); } .sw input:focus-visible + i { outline: 2px solid var(--accent); outline-offset: 5px; }
+  .sw legend { padding: 0; margin-bottom: 6px; font-size: var(--fs-13); } .side [data-eye] { background: none; }
+  .stack { list-style: none; margin: 0; padding: 0; } .ly { position: relative; display: flex; align-items: center; gap: 6px; min-height: 48px; padding: 2px 4px; border-radius: var(--r-md); }
+  .ly:hover { background: var(--wash-1); } .ly.is-on { background: var(--wash-accent); } .ly__pick { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 4px; border: 0; border-radius: var(--r-sm); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .ly__pick:focus-visible { outline: 2px solid var(--accent); } .ly__pick canvas, .ly__mark { flex: none; width: 44px; height: 36px; border-radius: 4px; border: 1px solid var(--line); background: var(--surface-2); } .ly__mark { display: grid; place-items: center; } .ly.is-off .ui-two span { color: var(--text-muted); text-decoration: line-through; }
+  @media (max-width: 859px) {
+    body { padding: 0; background: var(--surface); } .ed { border: 0; border-radius: 0; } .ed__top { padding: 6px 8px 6px 16px; } .ed__body { grid-template-columns: minmax(0, 1fr); }
+    .stage { position: sticky; top: 0; z-index: 3; border-radius: 0; } .stage canvas { width: auto; max-width: 100%; max-height: 46vh; margin: 0 auto; } .side { border-left: 0; border-top: 1px solid var(--line); }
+    .sw label, .sw i { width: 40px; height: 40px; } .sl input { min-height: 40px; }
+  }
+  #which button { flex: 1; } #view { cursor: pointer; } .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 10px; }
+  .tile { position: relative; min-width: 0; cursor: pointer; } .tile input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .tile canvas { display: block; width: 100%; aspect-ratio: 1; border-radius: var(--r-md); border: 1px solid var(--line); } .tile span { display: block; margin-top: 6px; font-size: var(--fs-13); line-height: var(--lh-13); text-align: center; }
+  .tile input:checked + canvas { outline: 3px solid var(--primary); outline-offset: 1px; } .tile input:checked ~ span { font-weight: var(--fw-strong); } .tile input:focus-visible + canvas { box-shadow: 0 0 0 6px var(--accent); } .tile:hover canvas { border-color: var(--line-field); } #more { display: grid; gap: 16px; }
+</style>
+</head>
+<body>
+<main class="ed">
+  <header class="ed__top"><h1>Cedar season banner</h1>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" type="button" data-ui-tip="Undo" data-ui-tip-key="mod+z" data-ui-key="mod+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="undo"></i></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="redo" type="button" data-ui-tip="Redo" data-ui-tip-key="mod+shift+z" data-ui-key="mod+shift+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="redo"></i></button>
+  </header>
+  <div class="ed__body">
+    <div class="stage"><canvas id="view" role="img" aria-label="Banner: a brown bottle of room spray on a table, with the headline Cedar season"></canvas></div>
+    <section class="side" aria-label="Effects">
+      <span class="ui-segment" id="which" role="group" aria-label="Layer"><button type="button" data-value="spray" aria-pressed="true">Bottle</button><button type="button" data-value="text" aria-pressed="false">Headline</button></span>
+      <div class="grid" id="grid" role="radiogroup" aria-label="Effect"></div>
+      <div id="more"></div>
+    </section>
+  </div>
+</main>
+<script>
+/* The pictures are painted here, so nothing has to be loaded. Their colours belong to the picture and stay the same in every theme. */
+const tone = (v, a = 1) => `rgb(${v.map(Math.round).join(' ')} / ${a})`, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+const WHITE = [255, 255, 255], DARK = [24, 20, 18], rng = (r) => () => (r = r * 16807 % 2147483647) / 2147483647;
+const sheet = (w, h) => Object.assign(document.createElement('canvas'), { width: Math.round(w), height: Math.round(h) });
+function lin(c, x, y, a, b, stops) { const g = c.createLinearGradient(x, y, a, b); for (const [t, v, o = 1] of stops) g.addColorStop(t, tone(v, o)); return g; }
+/* A soft dark or light patch: the shape itself is drawn far outside, only its blurred shadow lands in the picture. */
+function soft(c, k, blur, col, a, draw) { c.save(); c.shadowColor = tone(col, a); c.shadowBlur = blur * k; c.shadowOffsetX = 6000 * k; c.fillStyle = tone(DARK); c.translate(-6000, 0); c.beginPath(); draw(c); c.fill(); c.restore(); }
+const oval = (c, x, y, rx, ry) => { c.moveTo(x + rx, y); c.ellipse(x, y, rx, ry, 0, 0, 7); };
+/* A turned body, light from the left: profile is [[half width, y], ...] from top to bottom. */
+function turned(c, prof, col, { ry = .16, gloss = .5, clear = false } = {}) {
+  const w = Math.max(...prof.map((p) => p[0])), [tw, ty] = prof[0], [bw, by] = prof.at(-1);
+  c.beginPath(); c.moveTo(-tw, ty); let px = tw, py = ty; for (const [x, y] of prof.slice(1)) { const m = (py + y) / 2; c.bezierCurveTo(-px, m, -x, m, -x, y); px = x; py = y; }
+  c.ellipse(0, by, bw, bw * ry, 0, Math.PI, 0, true); for (let i = prof.length - 2; i >= 0; i--) { const [x, y] = prof[i], m = (py + y) / 2; c.bezierCurveTo(px, m, x, m, x, y); px = x; py = y; } c.ellipse(0, ty, tw, tw * ry, 0, 0, Math.PI); c.closePath();
+  c.fillStyle = tone(col); c.fill();
+  c.fillStyle = lin(c, -w, 0, w, 0, clear ? [[0, DARK, .55], [.1, DARK, .1], [.3, WHITE, .12], [.55, DARK, .06], [.86, DARK, .42], [.95, WHITE, .1], [1, DARK, .5]] : [[0, DARK, .2], [.22, WHITE, .2], [.42, WHITE, .02], [.72, DARK, .24], [.94, DARK, .46], [1, DARK, .36]]); c.fill();
+  c.fillStyle = lin(c, 0, ty, 0, by, [[0, WHITE, .1], [.6, DARK, 0], [1, DARK, .22]]); c.fill();
+  if (gloss) { c.save(); c.clip(); c.filter = 'none'; c.fillStyle = lin(c, -w * .74, 0, -w * .44, 0, [[0, WHITE, 0], [.35, WHITE, gloss], [.6, WHITE, gloss * .8], [1, WHITE, 0]]); c.fillRect(-w * .74, ty + (by - ty) * .06, w * .3, (by - ty) * .82); c.restore(); }
+}
+function rim(c, y, w, ry, col, inside) { c.beginPath(); oval(c, 0, y, w, w * ry); c.fillStyle = tone(mix(col, WHITE, .25)); c.fill(); c.beginPath(); oval(c, 0, y + w * .012, w * .92, w * ry * .88); c.fillStyle = tone(inside); c.fill(); c.fillStyle = lin(c, -w, 0, w, 0, [[0, DARK, .45], [.6, DARK, .08], [1, WHITE, .14]]); c.fill(); }
+function leaf(c, x, y, ang, len, wid, col, vein = true) {
+  c.save(); c.translate(x, y); c.rotate(ang); const half = (s) => { c.beginPath(); c.moveTo(0, 0); c.bezierCurveTo(len * .25, s * wid, len * .75, s * wid * .9, len, 0); c.closePath(); };
+  half(-1); c.fillStyle = tone(mix(col, WHITE, .13)); c.fill(); half(1); c.fillStyle = tone(mix(col, DARK, .16)); c.fill();
+  if (vein) { c.strokeStyle = tone(mix(col, WHITE, .4), .7); c.lineWidth = 1.2; c.beginPath(); c.moveTo(0, 0); c.lineTo(len * .95, 0); c.stroke(); } c.restore();
+}
+const words = (c, t, x, y, px, col, { font = 'Georgia, "Times New Roman", serif', w = 400, max } = {}) => { c.font = `${w} ${px}px ${font}`; c.textAlign = 'center'; c.fillStyle = tone(col); c.fillText(t, x, y, max); };
+const SANS = 'system-ui, "Helvetica Neue", Arial, sans-serif';
+/* Each thing stands on 0,0 and is about 300 high. */
+const THINGS = {
+  spray(c, o = {}) {
+    const g = o.col ?? [150, 74, 26]; c.fillStyle = tone([34, 32, 32]);
+    turned(c, [[12, -330], [12, -300]], [44, 42, 42], { gloss: .3 }); c.beginPath(); c.roundRect(-58, -346, 84, 22, 8); c.fillStyle = lin(c, 0, -346, 0, -324, [[0, [92, 88, 88]], [.4, [46, 44, 44]], [1, [26, 24, 24]]]); c.fill(); c.beginPath(); c.roundRect(-66, -342, 12, 11, 3); c.fill();
+    turned(c, [[30, -304], [30, -262]], [40, 38, 38], { gloss: .35 }); for (let i = -4; i < 5; i++) { c.fillStyle = tone(DARK, .3); c.fillRect(i * 6.6, -300, 1.4, 38); }
+    turned(c, [[26, -262], [30, -250], [78, -206], [80, -190], [80, -12], [74, 0]], g, { clear: true, gloss: .5 });
+    c.save(); c.beginPath(); c.rect(-80, -168, 160, 122); c.clip(); c.fillStyle = tone([246, 240, 226]); c.beginPath(); c.moveTo(-80, -168); c.quadraticCurveTo(0, -158, 80, -168); c.lineTo(80, -56); c.quadraticCurveTo(0, -38, -80, -56); c.closePath(); c.fill();
+    c.fillStyle = lin(c, -80, 0, 80, 0, [[0, DARK, .34], [.24, WHITE, .3], [.5, DARK, .02], [.8, DARK, .2], [1, DARK, .5]]); c.fill(); c.restore();
+    words(c, 'Cedar', -2, -114, 34, [48, 42, 36]); words(c, 'and citrus', -2, -92, 17, [48, 42, 36]); words(c, 'Room spray 250 ml', -2, -66, 10.5, [90, 80, 70], { font: SANS });
+  },
+};
+function room(c, k, w, h, { wall = [126, 164, 154], table = [214, 188, 156], line = .74, light = .5 } = {}) {
+  const y = h * line; c.fillStyle = lin(c, 0, 0, w, h, [[0, mix(wall, WHITE, .2)], [.5, wall], [1, mix(wall, DARK, .26)]]); c.fillRect(0, 0, w, h);
+  if (light) soft(c, k, 26, [255, 244, 214], light, (q) => { for (const i of [0, 1]) { const x = w * (.1 + i * .24); q.moveTo(x, h * .02); q.lineTo(x + w * .19, h * .06); q.lineTo(x + w * .33, y * .93); q.lineTo(x + w * .14, y * .88); q.closePath(); } });
+  c.fillStyle = lin(c, 0, y, 0, h, [[0, mix(table, DARK, .16)], [.08, table], [1, mix(table, WHITE, .12)]]); c.fillRect(0, y, w, h - y); soft(c, k, 14, DARK, .28, (q) => q.rect(-40, y - 5, w + 80, 8));
+}
+function grain(c, w, h, amount = 8, seed = 7) { const r = rng(seed), im = c.getImageData(0, 0, w, h), d = im.data; for (let i = 0; i < d.length; i += 4) if (d[i + 3]) { const g = (r() - .5) * amount; d[i] += g; d[i + 1] += g; d[i + 2] += g; } c.putImageData(im, 0, 0); }
+</script>
+<script>
+/* The banner: four pictures on top of each other, first one lowest. W and H are its size, K the pixels painted per unit. */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], W = 800, H = 640, K = 1.5;
+const SRC = (() => {
+  const make = (draw) => { const s = sheet(W * K, H * K), c = s.getContext('2d'); c.scale(K, K); draw(c); return s; };
+  return {
+    wall: make((c) => { room(c, K, W, H, { line: .78, light: .34 }); grain(c, W * K, H * K, 7); }),
+    leaves: make((c) => { c.fillStyle = tone([252, 252, 250]); c.fillRect(0, 0, W, H); const frond = (x, y, a, n, s, blur, o) => soft(c, K, blur, [38, 52, 58], o, (q) => { for (let i = 0; i < n; i++) for (const d of [-1, 1]) { const t = i / n, L = s * (1 - t * .55), px = x + Math.cos(a) * s * 2.1 * t, py = y + Math.sin(a) * s * 2.1 * t, b = a + d * (.95 - t * .5), nx = Math.cos(b + 1.57) * L * .085, ny = Math.sin(b + 1.57) * L * .085, ex = px + Math.cos(b) * L, ey = py + Math.sin(b) * L; q.moveTo(px, py); q.quadraticCurveTo((px + ex) / 2 + nx * 2, (py + ey) / 2 + ny * 2, ex, ey); q.quadraticCurveTo((px + ex) / 2 - nx * 2, (py + ey) / 2 - ny * 2, px, py); } }); frond(840, -30, 2.45, 11, 270, 9, .62); frond(890, 330, 3.02, 10, 230, 13, .5); frond(-60, 700, -.62, 10, 220, 15, .42); }),
+    spray: make((c) => { c.translate(566, 566); c.scale(1.42, 1.42); THINGS.spray(c); }),
+    text: make((c) => { const cream = [255, 250, 238]; words(c, 'Cedar', 226, 236, 104, cream, { max: 380 }); words(c, 'season', 226, 326, 104, cream, { max: 380 }); words(c, 'New room spray, $28', 226, 384, 27, cream, { font: SANS, w: 500, max: 340 }); }),
+  };
+})();
+const NAMES = { text: 'Headline', leaves: 'Leaf shadows', spray: 'Bottle', wall: 'Background' }, BOX = { text: [30, 130, 400, 280], spray: [430, 60, 270, 530], leaves: [0, 0, W, H], wall: [0, 0, W, H] };
+const COLOURS = [['Black', [20, 22, 26]], ['White', [255, 255, 255]], ['Yellow', [250, 204, 84]], ['Orange', [232, 120, 60]], ['Teal', [20, 92, 98]], ['Purple', [96, 66, 140]]], colour = (n) => COLOURS.find((x) => x[0] === n)[1];
+
+/* What an adjustment does to every pixel. */
+const ADJ = {
+  bw: { name: 'Black and white', make: ({ s = 100 }) => (p) => { const y = p[0] * .3 + p[1] * .59 + p[2] * .11; for (let i = 0; i < 3; i++) p[i] += (y - p[i]) * s / 100; } },
+  light: { name: 'Brightness', make: ({ b = 0, k = 0 }) => { const f = 1 + k / 100, o = b * .9; return (p) => { for (let i = 0; i < 3; i++) p[i] = (p[i] - 128) * f + 128 + o; }; } },
+  warm: { name: 'Warmth', make: ({ w = 0 }) => (p) => { p[0] += w * .42; p[1] += w * .08; p[2] -= w * .5; } },
+  tint: { name: 'Colour tint', make: ({ col = 'Orange', s = 60 }) => { const t = colour(col); return (p) => { const y = (p[0] * .3 + p[1] * .59 + p[2] * .11) / 255; for (let i = 0; i < 3; i++) { const v = y < .5 ? 2 * y * t[i] : t[i] + (255 - t[i]) * (2 * y - 1); p[i] += (v - p[i]) * s / 100; } }; } },
+};
+function adjust(c, w, h, a) { const f = ADJ[a.type].make(a), im = c.getImageData(0, 0, w, h), d = im.data, p = [0, 0, 0]; for (let i = 0; i < d.length; i += 4) if (d[i + 3]) { p[0] = d[i]; p[1] = d[i + 1]; p[2] = d[i + 2]; f(p); d[i] = p[0]; d[i + 1] = p[1]; d[i + 2] = p[2]; } c.putImageData(im, 0, 0); }
+
+/* One layer with its effects, always in the same order: shadow, glow, outline, the picture itself, then colour and inner shadow on it. */
+const pads = new Map(), pad = (name, w, h) => { let s = pads.get(name); if (!s) pads.set(name, s = sheet(1, 1)); if (s.width !== w || s.height !== h) { s.width = w; s.height = h; } const c = s.getContext('2d', { willReadFrequently: true }); c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; c.shadowColor = 'transparent'; c.clearRect(0, 0, w, h); return [s, c]; };
+function dressed(l, k, w, h, clips) {
+  const [me, c] = pad('me', w, h); c.drawImage(SRC[l.id], 0, 0, w, h); clips.forEach((a) => adjust(c, w, h, a));
+  const fx = Object.fromEntries((l.fxOff ? [] : l.fx ?? []).filter((f) => f.on !== false).map((f) => [f.t, f])); if (!Object.keys(fx).length) return me;
+  const [out, o] = pad('out', w, h), [shape, s] = pad('shape', w, h); s.drawImage(me, 0, 0);
+  if (fx.line) { const [flat, f] = pad('flat', w, h); f.drawImage(me, 0, 0); f.globalCompositeOperation = 'source-in'; f.fillStyle = tone(colour(fx.line.col)); f.fillRect(0, 0, w, h); const n = 28, r = fx.line.size * k; s.clearRect(0, 0, w, h); for (const q of r > 8 ? [r, r * .5] : [r]) for (let i = 0; i < n; i++) s.drawImage(flat, Math.cos(i / n * 6.2832) * q, Math.sin(i / n * 6.2832) * q); }
+  const cast = (col, a, x, y, blur, times = 1) => { o.save(); o.shadowColor = tone(colour(col), a / 100); o.shadowBlur = blur * k; o.shadowOffsetX = 9000 + x * k; o.shadowOffsetY = y * k; for (let i = 0; i < times; i++) o.drawImage(shape, -9000, 0); o.restore(); };
+  const at = (f) => [Math.cos(f.ang * Math.PI / 180) * f.dist, Math.sin(f.ang * Math.PI / 180) * f.dist];
+  if (fx.drop) cast(fx.drop.col, fx.drop.a, ...at(fx.drop), fx.drop.size); if (fx.glow) cast(fx.glow.col, fx.glow.a, 0, 0, fx.glow.size, 2);
+  if (fx.line) { o.globalAlpha = fx.line.a / 100; o.drawImage(shape, 0, 0); o.globalAlpha = 1; } o.drawImage(me, 0, 0);
+  const on = (paint) => { const [q, z] = pad('on', w, h); paint(z); z.globalCompositeOperation = 'destination-in'; z.drawImage(me, 0, 0); o.drawImage(q, 0, 0); };
+  if (fx.tint) on((z) => { z.fillStyle = tone(colour(fx.tint.col), fx.tint.a / 100); z.fillRect(0, 0, w, h); });
+  if (fx.inner) { const [hole, y] = pad('hole', w, h); y.fillRect(0, 0, w, h); y.globalCompositeOperation = 'destination-out'; y.drawImage(me, 0, 0); on((z) => { const [dx, dy] = at(fx.inner); z.save(); z.shadowColor = tone(colour(fx.inner.col), fx.inner.a / 100); z.shadowBlur = fx.inner.size * k; z.shadowOffsetX = 9000 + dx * k; z.shadowOffsetY = dy * k; z.drawImage(hole, -9000, 0); z.restore(); }); }
+  return out;
+}
+/* list runs from the top layer down, as people see it. An adjustment changes all below it, or with clip only the next picture. */
+function compose(list, k = K) {
+  const w = Math.round(W * k), h = Math.round(H * k), [s, c] = pad('all', w, h); let clips = []; const jobs = [];
+  for (const l of list) { if (l.type) { if (l.clip) { if (l.on) clips.unshift(l); } else { jobs.unshift(l); } } else { jobs.unshift({ ...l, clips }); clips = []; } }
+  for (const l of jobs) { if (!l.on) continue; if (l.type) { adjust(c, w, h, l); continue; } const p = dressed(l, k, w, h, l.clips); c.globalAlpha = (l.op ?? 100) / 100; c.globalCompositeOperation = l.mode ?? 'source-over'; c.drawImage(p, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; }
+  return s;
+}
+
+/* The picture on the screen, undo, and the small parts all panels share. */
+const view = $('#view'); view.width = W * K; view.height = H * K; const vc = view.getContext('2d');
+let doc, was, past = [], next = [], due = 0, shown = null; const now = () => shown ?? doc.layers, get = (id) => doc.layers.find((l) => l.id === id), copy = (o) => JSON.parse(JSON.stringify(o));
+const paint = () => { cancelAnimationFrame(due); due = requestAnimationFrame(paintNow); }, paintNow = () => { vc.clearRect(0, 0, view.width, view.height); vc.drawImage(compose(now()), 0, 0); };
+const keep = () => { const s = JSON.stringify(doc.layers); if (s === was) return; past.push(was); next = []; was = s; bar(); }, bar = () => { $('#undo').disabled = !past.length; $('#redo').disabled = !next.length; };
+const step = (from, to) => { if (!from.length) return; to.push(was); was = from.pop(); doc.layers = JSON.parse(was); if (!get(doc.sel)) doc.sel = doc.layers[0].id; bar(); panel(); paint(); };
+$('#undo').onclick = () => { step(past, next); ui.say('Undone'); }; $('#redo').onclick = () => { step(next, past); ui.say('Done again'); };
+const open = (layers, sel) => { doc = { layers, sel }; was = JSON.stringify(layers); past = []; next = []; bar(); panel(); paintNow(); };
+const hit = (e) => { const r = view.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W, y = (e.clientY - r.top) / r.height * H; return now().find((l) => { if (l.type || !l.on || l.id === 'leaves') return false; if (l.id === 'text') { const b = BOX.text; return x > b[0] && x < b[0] + b[2] && y > b[1] && y < b[1] + b[3]; } return SRC[l.id].getContext('2d').getImageData(x * K, y * K, 1, 1).data[3] > 40; })?.id; };
+const range = (id, label, lo, hi, v, unit = '%') => `<div class="sl"><label for="${id}">${label}</label><output for="${id}" data-text="{}${unit}">${v}${unit}</output><input class="ui-range" type="range" id="${id}" min="${lo}" max="${hi}" value="${v}"></div>`;
+const swatches = (id, v, label = 'Colour') => `<fieldset class="sw"><legend>${label}</legend>${COLOURS.map(([n, c]) => `<label><input type="radio" name="${id}" value="${n}" data-key="${id}-${n}" aria-label="${n}"${n === v ? ' checked' : ''}><i style="background:${tone(c)}"></i></label>`).join('')}</fieldset>`;
+const thumb = (cv, id) => { const l = { id, on: true }, b = BOX[id], c = cv.getContext('2d'), k = Math.min(cv.width / b[2], cv.height / b[3]) * (id === 'wall' || id === 'leaves' ? 1 : .94); if (id === 'text') { c.fillStyle = tone([94, 132, 124]); c.fillRect(0, 0, cv.width, cv.height); } c.drawImage(SRC[id], b[0] * K, b[1] * K, b[2] * K, b[3] * K, (cv.width - b[2] * k) / 2, (cv.height - b[3] * k) / 2, b[2] * k, b[3] * k); };
+const img = (id, o = {}) => ({ id, on: true, ...o }), FX = {
+  drop: { name: 'Drop shadow', start: { col: 'Black', a: 45, ang: 45, dist: 18, size: 28 } }, glow: { name: 'Glow', start: { col: 'Yellow', a: 80, size: 40 } }, line: { name: 'Outline', start: { col: 'White', a: 100, size: 8 } },
+  inner: { name: 'Inner shadow', start: { col: 'Black', a: 60, ang: 45, dist: 10, size: 18 } }, tint: { name: 'Colour overlay', start: { col: 'Teal', a: 50 } } };
+/* The settings of one effect, and a way to draw a part again without losing the focus. */
+const fields = (f) => swatches('f-col', f.col) + range('f-a', 'Strength', 0, 100, f.a) + (f.t === 'line' ? range('f-size', 'Width', 1, 24, f.size, ' px') : f.size !== undefined ? range('f-size', 'Softness', 0, 80, f.size, ' px') : '') + (f.dist !== undefined ? range('f-dist', 'Distance', 0, 80, f.dist, ' px') + range('f-ang', 'Direction', 0, 360, f.ang, '°') : '');
+const setField = (f, el) => { const k = (el.name || el.id).slice(2); f[k] = el.type === 'range' ? +el.value : el.value; };
+const brief = (f) => [f.t === 'line' ? f.size + ' px' : '', f.col, f.a + '%'].filter(Boolean).join(', ');
+function redraw(el, html) { const a = document.activeElement, id = el.contains(a) ? a.id || a.dataset.key : ''; el.innerHTML = html; if (id) ($('#' + CSS.escape(id)) ?? $(`[data-key="${CSS.escape(id)}"]`))?.focus(); $$('canvas[data-thumb]', el).forEach((c) => thumb(c, c.dataset.thumb)); }
+const eye = (on, what, key) => `<button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-key="${key}" data-eye aria-pressed="${on}" aria-label="Show ${what}">${ui.icon(on ? 'eye' : 'eye-off')}</button>`;
+/* Blend modes: what the canvas calls them, what people call them, and what they do in a few words. */
+const MODES = [['source-over', 'Normal', ''], ['multiply', 'Multiply', 'Darker'], ['darken', 'Darken', 'Darker'], ['color-burn', 'Colour burn', 'Darker'], ['screen', 'Screen', 'Lighter'], ['lighten', 'Lighten', 'Lighter'], ['color-dodge', 'Colour dodge', 'Lighter'], ['overlay', 'Overlay', 'More contrast'], ['soft-light', 'Soft light', 'More contrast'], ['hard-light', 'Hard light', 'More contrast'], ['difference', 'Difference', 'Inverted'], ['exclusion', 'Exclusion', 'Inverted'], ['hue', 'Hue', 'Colour only'], ['saturation', 'Saturation', 'Colour only'], ['color', 'Colour', 'Colour only'], ['luminosity', 'Luminosity', 'Colour only']];
+const modeName = (m) => MODES.find((x) => x[0] === (m ?? 'source-over'))[1];
+const banner = (mode) => [img('text'), img('leaves', { mode, op: 100 }), img('spray', { fx: [{ t: 'drop', on: true, ...FX.drop.start, dist: 20, size: 34, a: 50 }] }), img('wall')];
+</script>
+<script>
+/* A look is a small recipe. One strength moves all its numbers together, n runs from 0 to 1. Letters are thin, so they get less. */
+const d = (o) => ({ t: 'drop', on: true, col: 'Black', a: 45, ang: 60, dist: 10, size: 20, ...o }), LOOKS = {
+  none: { name: 'None', make: () => [] }, soft: { name: 'Soft shadow', make: (n) => [d({ a: 20 + n * 60, dist: 8 + n * 26, size: 24 + n * 36 })] }, hard: { name: 'Hard shadow', col: 'Teal', make: (n, col) => [d({ col, a: 100, ang: 40, dist: 8 + n * 40, size: 0 })] },
+  outline: { name: 'Outline', col: 'White', make: (n, col) => [{ t: 'line', on: true, col, a: 100, size: 2 + n * 18 }] }, sticker: { name: 'Sticker', col: 'White', make: (n, col) => [{ t: 'line', on: true, col, a: 100, size: 5 + n * 15 }, d({ a: 30 + n * 40, dist: 6 + n * 14, size: 10 + n * 16 })] }, glow: { name: 'Glow', col: 'Yellow', make: (n, col) => [{ t: 'glow', on: true, col, a: 50 + n * 50, size: 20 + n * 60 }] },
+}, cook = (l) => { const k = LOOKS[l.look]; l.fx = k.make(l.s / 100, l.col ?? k.col).map((f) => l.id === 'text' ? { ...f, size: f.size * .4, dist: f.dist * .3 } : f); };
+$('#grid').innerHTML = Object.entries(LOOKS).map(([k, v]) => `<label class="tile"><input type="radio" name="look" value="${k}"><canvas width="192" height="192"></canvas><span>${v.name}</span></label>`).join('');
+function tiles() { const id = doc.sel, b = BOX[id], q = Math.max(b[2], b[3]) * 1.12, k = 192 / q; $$('#grid canvas').forEach((cv, i) => { const v = Object.values(LOOKS)[i], c = cv.getContext('2d'), p = compose([{ id, on: true, fx: v.make(.55, v.col).map((f) => ({ ...f, size: f.size * (id === 'text' ? .5 : 1.3), dist: f.dist * (id === 'text' ? .4 : 1.3) })) }], k); c.fillStyle = tone([122, 160, 150]); c.fillRect(0, 0, 192, 192); c.drawImage(p, 96 - (b[0] + b[2] / 2) * k, 96 - (b[1] + b[3] / 2) * k); }); }
+let of = null; function panel() { const l = get(doc.sel), k = LOOKS[l.look]; $$('#which button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === l.id)); $(`#grid [value="${l.look}"]`).checked = true; redraw($('#more'), l.look === 'none' ? '' : range('f-s', 'Strength', 0, 100, l.s) + (k.col ? swatches('f-col', l.col ?? k.col) : '')); if (of !== l.id) { of = l.id; tiles(); } }
+$('#which').addEventListener('ui:change', (e) => { doc.sel = e.detail.value; panel(); });
+$('#grid').addEventListener('change', (e) => { const l = get(doc.sel); l.look = e.target.value; l.s = 50; delete l.col; cook(l); keep(); panel(); paint(); });
+$('#more').addEventListener('input', (e) => { const l = get(doc.sel); setField(l, e.target); cook(l); paint(); }); $('#more').addEventListener('change', keep);
+view.onclick = (e) => { const id = hit(e); if ((id === 'spray' || id === 'text') && id !== doc.sel) { doc.sel = id; panel(); } };
+const S = ui.state, list = [img('text', { look: S === 'headline' ? 'hard' : 'none', s: 20 }), img('leaves', { mode: 'multiply', op: 90 }), img('spray', { look: S === 'none' ? 'none' : 'sticker', s: 50 }), img('wall')]; cook(list[0]); cook(list[2]); open(list, S === 'headline' ? 'text' : 'spray');
+</script>
+</body>
+</html>

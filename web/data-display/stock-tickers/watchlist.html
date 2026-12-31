@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-22">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watchlist with live prices</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every option of this type */
+body { background: var(--surface); }
+  .px { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .px small { font-size: var(--fs-12); font-weight: var(--fw-regular); color: var(--text-muted); margin-left: 4px; }
+  .chg { display: inline-flex; align-items: center; gap: 2px; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--text-muted); }
+  .chg.is-up { color: var(--good); } .chg.is-down { color: var(--bad); } .chg .ui-icon { width: 14px; height: 14px; }
+  .code { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .spark { display: block; width: 100%; height: 100%; overflow: visible; } .spark path { fill: none; stroke: var(--text-muted); stroke-width: 1.5; vector-effect: non-scaling-stroke; stroke-linejoin: round; } .spark line { stroke: var(--line-press); stroke-dasharray: 2 3; vector-effect: non-scaling-stroke; }
+  .spark.is-up path { stroke: var(--good); } .spark.is-down path { stroke: var(--bad); }
+  .tick { border-radius: 4px; box-shadow: 0 0 0 3px transparent; transition: background-color .9s var(--ease-out), box-shadow .9s var(--ease-out); }
+  .tick.is-new { background: var(--wash-3); box-shadow: 0 0 0 3px var(--wash-3); transition-duration: 0s; }
+
+/* This option */
+.watch { width: min(720px, 100%); margin: 0 auto; padding: 28px 16px 48px; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 16px 0 8px; } .bar .ui-combo { flex: 1 1 240px; min-width: 0; }
+  #list { margin: 0; padding: 0; }
+  .line { display: grid; grid-template-columns: minmax(0, 1fr) 96px 120px 104px 36px; gap: 16px; align-items: center; min-height: 64px; padding: 8px 0; border-top: 1px solid var(--line); list-style: none; } .line:first-child { border-top: 0; }
+  .line .pic { height: 28px; } .line .px { text-align: right; font-weight: var(--fw-strong); } .line .ui-two > span { font-weight: var(--fw-strong); }
+  .line .what { justify-content: flex-end; min-width: 92px; padding-inline: 8px; } .line .what .chg { justify-content: flex-end; }
+  .sum { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-top: 4px; } .sum b { font-size: 32px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  @media (max-width: 640px) { .watch { padding-top: 16px; } .line { grid-template-columns: minmax(0, 1fr) auto 40px; gap: 0 8px; } .line .pic { display: none; } .line .name { grid-row: span 2; } .line .px { grid-column: 2; padding-right: 9px; } .line .what { grid-column: 2; grid-row: 2; min-height: 36px; } .line .dots { grid-column: 3; grid-row: 1 / span 2; align-self: center; } .bar .ui-segment { flex: 1 1 100%; } .bar .ui-segment button { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="watch">
+  <div class="ui-spread"><h1 class="ui-title">Watchlist</h1><button class="ui-btn ui-btn--ghost ui-btn--sm" id="stop"></button></div>
+  <div class="sum" id="sum" hidden></div>
+  <p class="ui-small ui-muted" id="old" hidden>These are old prices, from 1:58 pm. We keep trying.</p>
+  <div class="bar" id="bar">
+    <div class="ui-combo" data-ui-combo data-ui-remote id="add"><div class="ui-control"><i data-ui-icon="plus"></i><input class="ui-input" id="addin" aria-label="Add by name or code" placeholder="Add by name or code"></div><div class="ui-listbox" role="listbox" aria-label="Found"></div></div>
+    <span class="ui-segment" id="how" role="group" aria-label="Show"><button aria-pressed="true" data-value="percent">Today %</button><button aria-pressed="false" data-value="money">Today $</button><button aria-pressed="false" data-value="gain">My gain</button></span>
+    <button class="ui-btn" data-ui-menu="sort"><i data-ui-icon="sort sm"></i><span data-ui-label>My order</span></button>
+  </div>
+  <ul id="list" aria-label="Watched"></ul>
+  <div class="ui-empty" id="empty" hidden><h3>Nothing on your list yet</h3><p>Add a share, fund, coin or currency above. Its price then stays here.</p></div>
+</main>
+<div class="ui-menu" id="sort" popover><button class="ui-menu__item" role="menuitemradio" aria-checked="true" data-sort="mine"><i data-ui-icon="check"></i><span>My order</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-sort="up"><i data-ui-icon="check"></i><span>Biggest rise</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-sort="down"><i data-ui-icon="check"></i><span>Biggest fall</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-sort="name"><i data-ui-icon="check"></i><span>Name</span></button></div>
+<div class="ui-menu" id="more" popover><button class="ui-menu__item" data-act="up"><i data-ui-icon="arrow-up"></i><span>Move up</span></button><button class="ui-menu__item" data-act="down"><i data-ui-icon="arrow-down"></i><span>Move down</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item" data-act="off"><i data-ui-icon="x"></i><span>Remove from list</span></button></div>
+
+<script>
+/* ---- The same data in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+const KIND = { share: 'Share', fund: 'Fund', coin: 'Coin', currency: 'Currency' };
+/* It is 2:41 pm in Sydney: Sydney is open, London, Frankfurt and New York are not. Coins and currencies never close. */
+const ALL = [
+  ['CLM', 'Calder Mining', 'share', 'Sydney', 'AUD', 14.62, 0.23, 'AU0000CLM011', ''],
+  ['CLM', 'Calder Mining', 'share', 'London', 'GBP', 7.48, 0.09, 'AU0000CLM011', ''],
+  ['CLMY', 'Calder Mining', 'share', 'New York', 'USD', 9.71, -0.04, 'US0000CLMY27', 'adr'],
+  ['CLD', 'Calder Rail Holdings', 'share', 'London', 'GBP', 3.31, -0.06, 'GB0000CLD034', 'trains'],
+  ['CALD', 'Calderwood Foods', 'share', 'New York', 'USD', 58.12, 1.07, 'US0000CALD48', ''],
+  ['HFG', 'Harbour Foods Group', 'share', 'Sydney', 'AUD', 24.86, 0.31, 'AU0000HFG055', 'harbour bakery hbk'],
+  ['TDV', 'Tidevale Energy', 'share', 'Sydney', 'AUD', 8.14, -0.22, 'AU0000TDV062', 'power wind'],
+  ['NPX', 'Northpoint Freight and Logistics International', 'share', 'New York', 'USD', 212.40, -3.18, 'US0000NPX079', ''],
+  ['ORL', 'Orla Health', 'share', 'Frankfurt', 'EUR', 41.55, 0, 'DE0000ORL086', 'medical'],
+  ['MWS', 'Marlow World Shares', 'fund', 'Sydney', 'AUD', 134.20, 0.74, 'IE0000MWS093', 'etf index global'],
+  ['MWS', 'Marlow World Shares', 'fund', 'London', 'USD', 89.12, 0.41, 'IE0000MWS093', 'etf index global'],
+  ['MWSE', 'Marlow World Shares', 'fund', 'Frankfurt', 'EUR', 79.36, 0.38, 'IE0000MWS093', 'etf index global'],
+  ['MGB', 'Marlow Government Bonds', 'fund', 'Sydney', 'AUD', 48.92, -0.03, 'AU0000MGB104', 'etf'],
+  ['BTC', 'Bitcoin', 'coin', 'Never closes', 'USD', 91240, 1385, '', 'crypto'],
+  ['ETH', 'Ether', 'coin', 'Never closes', 'USD', 3126.5, -41.2, '', 'crypto ethereum'],
+  ['AUD/USD', 'Australian dollar in US dollars', 'currency', 'Never closes', 'USD', 0.6641, -0.0012, '', 'fx exchange rate audusd'],
+  ['EUR/AUD', 'Euro in Australian dollars', 'currency', 'Never closes', 'AUD', 1.691, 0.0043, '', 'fx exchange rate euraud'],
+].map(([code, name, kind, market, cur, price, change, isin, words], n) => ({ id: `s${n}`, code, name, kind, market, cur, price, prev: price - change, isin, words, open: market === 'Sydney' || market === 'Never closes', seed: n * 97 + 13 }));
+const by = (code, market) => ALL.find((s) => s.code === code && (!market || s.market === market));
+const digits = (s) => s.kind === 'currency' ? 4 : 2;
+const num = (v, d = 2) => v.toLocaleString('en-AU', { minimumFractionDigits: d, maximumFractionDigits: d });
+const signed = (v, d = 2) => `${v > 0 ? '+' : v < 0 ? '\u2212' : ''}${num(Math.abs(v), d)}`;
+const pct = (s) => (s.price - s.prev) / s.prev * 100;
+const way = (v) => v > 0 ? 'is-up' : v < 0 ? 'is-down' : '';
+const arrow = (v) => v > 0 ? icon('arrow-up') : v < 0 ? icon('arrow-down') : '';
+const spoken = (v) => v > 0 ? 'up' : v < 0 ? 'down' : 'unchanged';
+const priceOf = (s) => `${num(s.price, digits(s))}<small>${s.cur}</small>`;
+/* how: percent or money */
+const change = (s, how = 'percent') => { const c = Number((s.price - s.prev).toFixed(digits(s))); return `<span class="chg ${way(c)}">${arrow(c)}<span class="ui-sr">${spoken(c)} </span>${how === 'money' ? signed(c, digits(s)) : `${signed(pct(s))}%`}</span>`; };
+/* A small line that starts at yesterday's close and ends at the price now */
+const line = (s, n = 28, spread = .012) => { let r = s.seed; const rnd = () => ((r = (r * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff) - .5; const out = []; let off = 0; for (let i = 0; i < n; i++) { const t = i / (n - 1); off = off * .7 + rnd() * spread; out.push(s.prev * (1 + off * Math.sin(Math.PI * t) * 1.6) + (s.price - s.prev) * t); } return out; };
+const spark = (s, pts = line(s)) => { const lo = Math.min(...pts, s.prev), hi = Math.max(...pts, s.prev), y = (v) => (30 - (v - lo) / (hi - lo || 1) * 28).toFixed(1); return `<svg class="spark ${way(s.price - pts[0])}" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><line x1="0" x2="100" y1="${y(pts[0])}" y2="${y(pts[0])}"/><path d="M${pts.map((v, i) => `${(i / (pts.length - 1) * 100).toFixed(1)} ${y(v)}`).join('L')}"/></svg>`; };
+/* Prices that move: every 2 seconds one or two open ones change a little */
+const live = { on: true, list: [], done() {}, r: 7 };
+const rnd = () => (live.r = (live.r * 16807) % 2147483647) / 2147483647;
+setInterval(() => {
+  if (!live.on || hf.paused) return;
+  const open = live.list.filter((s) => s.open); if (!open.length) return;
+  const moved = new Set([open[Math.floor(rnd() * open.length)], open[Math.floor(rnd() * open.length)]]);
+  for (const s of moved) { const step = 10 ** -digits(s); let by = Math.round(s.price * (rnd() - .48) * .003 / step) * step; if (!by) by = step; s.price = Number((s.price + by).toFixed(digits(s))); }
+  live.done([...moved]);
+}, 2000);
+const flash = (el) => { if (!el) return; el.classList.add('is-new'); requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove('is-new'))); };
+/* Finding: the whole code first, then its start, then the start of a word in the name, then anywhere */
+const score = (s, q) => { q = q.trim().toLowerCase(); if (!q) return 0; const c = s.code.toLowerCase(), n = s.name.toLowerCase(), all = `${c} ${n} ${s.market} ${s.cur} ${KIND[s.kind]} ${s.words} ${s.isin}`.toLowerCase(); if (c === q || c.replace('/', '') === q) return 100; if (s.isin.toLowerCase() === q) return 95; if (c.startsWith(q)) return 80; if (n.startsWith(q)) return 70; if (n.split(' ').some((w) => w.startsWith(q))) return 60; if (q.split(/\s+/).every((w) => all.split(/[\s/]+/).some((x) => x.startsWith(w)))) return 50; return q.length > 2 && n.includes(q) ? 30 : 0; };
+const find = (q, list = ALL) => list.map((s, i) => [score(s, q), s.open ? 0 : 1, i, s]).filter((x) => x[0]).sort((a, b) => b[0] - a[0] || a[1] - b[1] || a[2] - b[2]).map((x) => x[3]);
+/* One or two wrong letters in a name */
+const far = (a, b) => { let p = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { const r = [i]; for (let j = 1; j <= b.length; j++) r[j] = Math.min(p[j] + 1, r[j - 1] + 1, p[j - 1] + (a[i - 1] !== b[j - 1])); p = r; } return p[b.length]; };
+const near = (q, list = ALL) => { q = q.trim().toLowerCase(); return q.length < 3 ? [] : list.filter((s) => s.name.toLowerCase().split(' ').some((w) => w.length > 3 && far(q, w.slice(0, Math.max(q.length, w.length > q.length + 1 ? q.length : w.length))) <= (q.length > 5 ? 2 : 1))); };
+const mark = (t, q) => ui.mark(t, q);
+
+/* ---- This option ---- */
+/* How many are owned and what was paid for each, in its own currency; the rate turns it into Australian dollars */
+const OWN = new Map([[by('CLM', 'Sydney'), [400, 11.9]], [by('MWS', 'Sydney'), [85, 118.4]], [by('TDV'), [600, 9.05]], [by('BTC'), [.05, 64200]]]);
+const RATE = { AUD: 1, USD: 1.5058, EUR: 1.691, GBP: 1.9545 };
+const START = [by('CLM', 'Sydney'), by('MWS', 'Sydney'), by('TDV'), by('BTC'), by('NPX'), by('AUD/USD')];
+let mine = [...START], shown = [...START], how = 'percent', sort = 'mine', failed = false, at = null;
+const gainOf = (s) => { const o = OWN.get(s); return o ? (s.price - o[1]) * o[0] * RATE[s.cur] : null; };
+const what = (s) => { if (how !== 'gain') return change(s, how); const g = gainOf(s); return g === null ? '<span class="ui-muted">Not owned</span>' : `<span class="chg ${way(g)}">${arrow(g)}<span class="ui-sr">${spoken(g)} </span>${signed(g, 0)}</span>`; };
+const order = () => { shown = [...mine]; if (sort === 'up') shown.sort((a, b) => pct(b) - pct(a)); if (sort === 'down') shown.sort((a, b) => pct(a) - pct(b)); if (sort === 'name') shown.sort((a, b) => a.name.localeCompare(b.name)); };
+const place = (s) => s.market === 'Never closes' ? KIND[s.kind] : s.open ? s.market : `${s.market}, closed`;
+function total() {
+  const el = $('#sum'); el.hidden = how !== 'gain'; if (el.hidden) return;
+  const own = shown.filter((s) => OWN.has(s)); const g = own.reduce((n, s) => n + gainOf(s), 0), paid = own.reduce((n, s) => n + OWN.get(s)[0] * OWN.get(s)[1] * RATE[s.cur], 0);
+  el.innerHTML = own.length ? `<b class="${g < 0 ? 'chg is-down' : ''}">${signed(g, 0)}</b><span class="ui-muted">AUD since you bought, ${signed(g / paid * 100, 1)}%</span>` : '<span class="ui-muted">You own nothing on this list</span>';
+}
+function draw() {
+  $('#list').innerHTML = shown.map((s) => `<li class="line" data-id="${s.id}"><span class="ui-two name"><span>${s.code}</span><small>${esc(s.name)}<br>${place(s)}</small></span><span class="pic">${spark(s)}</span><span class="px"><span class="tick" data-price>${priceOf(s)}</span></span><button class="ui-btn ui-btn--soft ui-btn--sm what" data-what aria-label="${s.code}: change what is shown">${what(s)}</button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm dots" data-ui-menu="more" data-ui-align="end" aria-label="More for ${esc(s.name)}"><i data-ui-icon="more"></i></button></li>`).join('');
+  $('#empty').hidden = shown.length > 0; $('#how').hidden = !shown.length; $('[data-ui-menu=sort]').hidden = shown.length < 2; $('#stop').hidden = !shown.length; $('#old').hidden = !failed; live.list = shown; total();
+}
+live.done = (moved) => { if (failed) return; for (const s of moved) { const el = $(`[data-id=${s.id}]`); if (!el) continue; $('[data-price]', el).innerHTML = priceOf(s); $('[data-what]', el).innerHTML = what(s); $('.pic', el).innerHTML = spark(s); flash($('[data-price]', el)); } total(); };
+const setHow = (v) => { how = v; $$('#how button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v)); shown.forEach((s) => { $(`[data-id=${s.id}] [data-what]`).innerHTML = what(s); }); total(); };
+$('#how').addEventListener('ui:change', (e) => setHow(e.detail.value));
+$('#list').addEventListener('click', (e) => { if (e.target.closest('[data-what]')) setHow({ percent: 'money', money: 'gain', gain: 'percent' }[how]); const d = e.target.closest('.dots'); if (d) { at = ALL.find((s) => s.id === d.closest('li').dataset.id); const i = mine.indexOf(at); $('[data-act=up]').hidden = i === 0; $('[data-act=down]').hidden = i === mine.length - 1; } });
+$('#sort').addEventListener('click', (e) => { const b = e.target.closest('[data-sort]'); if (b) { sort = b.dataset.sort; order(); draw(); } });
+const toMine = () => { sort = 'mine'; $$('#sort [data-sort]').forEach((b) => b.setAttribute('aria-checked', b.dataset.sort === 'mine')); $('[data-ui-menu=sort] [data-ui-label]').textContent = 'My order'; order(); draw(); };
+$('#more').addEventListener('click', (e) => {
+  const act = e.target.closest('[data-act]')?.dataset.act; if (!act) return; ui.hide($('#more')); const i = mine.indexOf(at), s = at;
+  if (act === 'off') { const before = [...mine]; mine.splice(i, 1); order(); draw(); ui.toast(`${s.code} removed`, { action: 'Undo', onAction() { mine = before; order(); draw(); } }); (($$('#list .dots')[Math.min(i, mine.length - 1)]) || $('#addin')).focus(); return; }
+  if (sort !== 'mine') mine = [...shown]; const j = mine.indexOf(s), to = j + (act === 'up' ? -1 : 1); if (to >= 0 && to < mine.length) { mine.splice(j, 1); mine.splice(to, 0, s); } toMine(); $(`[data-id=${s.id}] .dots`).focus(); ui.say(`${s.code} is number ${mine.indexOf(s) + 1}`);
+});
+const add = $('#add'), box = $('.ui-listbox', add);
+const fill = (text) => { const list = (text ? find(text) : ALL.filter((s) => !mine.includes(s))).slice(0, 7), use = list.length || !text ? list : near(text); box.innerHTML = use.length ? use.map((s) => `<div class="ui-option" role="option" data-value="${s.id}" data-label="${esc(s.name)}" ${mine.includes(s) ? 'aria-disabled="true"' : ''}><span class="ui-two"><span>${s.code}, ${esc(s.name)}</span><small>${KIND[s.kind]}${s.market === 'Never closes' ? '' : `, ${s.market}`}, ${s.cur}</small></span><span class="ui-option__end">${mine.includes(s) ? 'On your list' : num(s.price, digits(s))}</span></div>`).join('') : `<p class="ui-small ui-muted" style="padding:12px">Nothing called “${esc(text)}”</p>`; add.uiRefresh?.(); };
+add.addEventListener('ui:query', (e) => fill(e.detail.text)); fill('');
+add.addEventListener('ui:change', (e) => { const s = ALL.find((x) => x.id === e.detail.value); if (!s || mine.includes(s)) return; mine.unshift(s); toMine(); add.uiSet(''); fill(''); flash($(`[data-id=${s.id}] .tick`)); ui.toast(`${s.code} added at the top`, { action: 'Undo', onAction() { mine = mine.filter((x) => x !== s); order(); draw(); } }); $('#addin').focus(); });
+const pause = (on) => { live.on = !on; $('#stop').innerHTML = `${icon(on ? 'play' : 'pause', 'sm')}<span>${on ? 'Resume updates' : 'Pause updates'}</span>`; };
+$('#stop').onclick = () => pause(live.on);
+document.addEventListener('ui:state', () => { failed = ui.state === 'old-prices'; mine = ui.state === 'empty' ? [] : [...START]; sort = 'mine'; pause(false); order(); draw(); setHow(ui.state === 'gain' ? 'gain' : 'percent'); });
+</script>
+</body>
+</html>

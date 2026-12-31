@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metadata editor for one photo</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 24px; background: var(--bg); }
+  .ed { max-width: 1160px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .ed__top { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; padding: 10px 16px; border-bottom: 1px solid var(--line); min-height: 57px; } .ed__top h1 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); } .ed__top .is-end { margin-left: auto; display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .ph { display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: 4px; background: var(--surface-2); }
+  .stars { display: inline-flex; } .stars button { display: grid; place-items: center; width: 28px; height: 32px; padding: 0; border: 0; background: none; color: var(--line-field); cursor: pointer; border-radius: var(--r-sm); } .stars button.is-full { color: var(--text); } .stars button.is-full .ui-icon { fill: currentColor; } .stars button:focus-visible { outline: 2px solid var(--accent); } .stars button:hover { color: var(--text); }
+  .lab { display: inline-block; width: 12px; height: 12px; border-radius: 50%; flex: none; } .lab--red { background: var(--bad); } .lab--yellow { background: var(--warn); } .lab--green { background: var(--good); } .lab--blue { background: var(--info); }
+  @media (max-width: 859px) { body { padding: 0; background: var(--surface); } .ed { border: 0; border-radius: 0; } }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 420px; } .left { min-width: 0; padding: 16px; } .left .ph { border-radius: 6px; } .form { border-left: 1px solid var(--line); padding: 16px 20px; display: grid; gap: 16px; align-content: start; min-width: 0; } #rest { display: grid; gap: 16px; padding-top: 14px; } .form textarea { min-height: 76px; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px 20px; margin: 16px 0 0; } .facts dt { font-size: var(--fs-12); color: var(--text-muted); } .facts dd { margin: 0; font-size: var(--fs-13); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  #fold[aria-expanded="true"] .ui-icon { rotate: 90deg; } .next { display: flex; gap: 8px; align-items: center; } .next .ui-btn--primary { flex: 1; }
+  @media (max-width: 959px) { .two { grid-template-columns: minmax(0, 1fr); } .form { border-left: 0; border-top: 1px solid var(--line); } }
+  @media (max-width: 859px) { .left { padding: 0; } .left .ph { border-radius: 0; } .facts { padding: 0 16px 16px; grid-template-columns: 1fr 1fr; } .form { padding: 16px; } .next { position: sticky; bottom: 0; margin: 0 -16px -16px; padding: 10px 16px; background: var(--surface); border-top: 1px solid var(--line); z-index: 2; } }
+  @media (max-width: 959px) { .left { display: contents; } .left .ph { order: 0; } .form { order: 1; } .facts { order: 2; border-top: 1px solid var(--line); padding: 16px; margin: 0; } .two { display: flex; flex-direction: column; } }
+</style>
+</head>
+<body>
+<main class="ed">
+  <header class="ed__top"><h1 id="n"></h1><span class="ui-muted ui-small" id="file"></span><span class="is-end"><span class="ui-small ui-muted" id="saved" role="status"></span><button class="ui-btn ui-btn--ghost ui-btn--icon" id="back" type="button" aria-label="Previous photo" data-ui-tip-side="bottom"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="on" type="button" aria-label="Next photo"><i data-ui-icon="chevron-right"></i></button></span></header>
+  <div class="two">
+    <div class="left"><canvas class="ph" id="big" width="1000" height="750" role="img"></canvas><dl class="facts" id="facts" aria-label="From the camera"></dl></div>
+    <form class="form" id="form" autocomplete="off">
+      <div class="ui-field"><label class="ui-label" for="title">Title</label><input class="ui-input" id="title" maxlength="64"></div>
+      <div class="ui-field"><label class="ui-label" for="about">Description</label><textarea class="ui-textarea" id="about" placeholder="Who or what, where, and why it matters"></textarea></div>
+      <div class="ui-field"><label class="ui-label" for="words">Keywords</label><div class="ui-combo" id="kw" data-ui-combo data-ui-multi data-ui-create="Add “{}”"><div class="ui-control"><input class="ui-input" id="words" placeholder="Add a keyword"></div><div class="ui-listbox" role="listbox" aria-label="Keywords" id="kw-l"></div></div>
+        <button class="ui-btn ui-btn--link" id="same" type="button" style="justify-self:start;align-self:start"></button></div>
+      <button class="ui-btn ui-btn--ghost ui-btn--fold" type="button" id="fold" aria-expanded="false" aria-controls="rest" style="justify-self:start"><i data-ui-icon="chevron-right sm"></i>Creator and copyright</button>
+      <div id="rest" hidden><div class="ui-field"><label class="ui-label" for="creator">Creator</label><input class="ui-input" id="creator" maxlength="32"></div><div class="ui-field"><label class="ui-label" for="rights">Copyright notice</label><input class="ui-input" id="rights" maxlength="128"></div></div>
+      <div class="next" data-ui-foot><button class="ui-btn ui-btn--primary ui-btn--lg" type="submit" id="go">Next photo</button></div>
+    </form>
+  </div>
+</main>
+<script>
+/* The pictures are painted here, so nothing has to be loaded. Their colours belong to the picture and stay the same in every theme. */
+const tone = (v, a = 1) => `rgb(${v.map(Math.round).join(' ')} / ${a})`, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+const WHITE = [255, 255, 255], DARK = [24, 20, 18], rng = (r) => () => (r = r * 16807 % 2147483647) / 2147483647;
+const sheet = (w, h) => Object.assign(document.createElement('canvas'), { width: Math.round(w), height: Math.round(h) });
+function lin(c, x, y, a, b, stops) { const g = c.createLinearGradient(x, y, a, b); for (const [t, v, o = 1] of stops) g.addColorStop(t, tone(v, o)); return g; }
+/* A soft dark or light patch: the shape itself is drawn far outside, only its blurred shadow lands in the picture. */
+function soft(c, k, blur, col, a, draw) { c.save(); c.shadowColor = tone(col, a); c.shadowBlur = blur * k; c.shadowOffsetX = 6000 * k; c.fillStyle = tone(DARK); c.translate(-6000, 0); c.beginPath(); draw(c); c.fill(); c.restore(); }
+const oval = (c, x, y, rx, ry) => { c.moveTo(x + rx, y); c.ellipse(x, y, rx, ry, 0, 0, 7); };
+/* A turned body, light from the left: profile is [[half width, y], ...] from top to bottom. */
+function turned(c, prof, col, { ry = .16, gloss = .5, clear = false } = {}) {
+  const w = Math.max(...prof.map((p) => p[0])), [tw, ty] = prof[0], [bw, by] = prof.at(-1);
+  c.beginPath(); c.moveTo(-tw, ty); let px = tw, py = ty; for (const [x, y] of prof.slice(1)) { const m = (py + y) / 2; c.bezierCurveTo(-px, m, -x, m, -x, y); px = x; py = y; }
+  c.ellipse(0, by, bw, bw * ry, 0, Math.PI, 0, true); for (let i = prof.length - 2; i >= 0; i--) { const [x, y] = prof[i], m = (py + y) / 2; c.bezierCurveTo(px, m, x, m, x, y); px = x; py = y; } c.ellipse(0, ty, tw, tw * ry, 0, 0, Math.PI); c.closePath();
+  c.fillStyle = tone(col); c.fill();
+  c.fillStyle = lin(c, -w, 0, w, 0, clear ? [[0, DARK, .55], [.1, DARK, .1], [.3, WHITE, .12], [.55, DARK, .06], [.86, DARK, .42], [.95, WHITE, .1], [1, DARK, .5]] : [[0, DARK, .2], [.22, WHITE, .2], [.42, WHITE, .02], [.72, DARK, .24], [.94, DARK, .46], [1, DARK, .36]]); c.fill();
+  c.fillStyle = lin(c, 0, ty, 0, by, [[0, WHITE, .1], [.6, DARK, 0], [1, DARK, .22]]); c.fill();
+  if (gloss) { c.save(); c.clip(); c.filter = 'none'; c.fillStyle = lin(c, -w * .74, 0, -w * .44, 0, [[0, WHITE, 0], [.35, WHITE, gloss], [.6, WHITE, gloss * .8], [1, WHITE, 0]]); c.fillRect(-w * .74, ty + (by - ty) * .06, w * .3, (by - ty) * .82); c.restore(); }
+}
+function rim(c, y, w, ry, col, inside) { c.beginPath(); oval(c, 0, y, w, w * ry); c.fillStyle = tone(mix(col, WHITE, .25)); c.fill(); c.beginPath(); oval(c, 0, y + w * .012, w * .92, w * ry * .88); c.fillStyle = tone(inside); c.fill(); c.fillStyle = lin(c, -w, 0, w, 0, [[0, DARK, .45], [.6, DARK, .08], [1, WHITE, .14]]); c.fill(); }
+function leaf(c, x, y, ang, len, wid, col, vein = true) {
+  c.save(); c.translate(x, y); c.rotate(ang); const half = (s) => { c.beginPath(); c.moveTo(0, 0); c.bezierCurveTo(len * .25, s * wid, len * .75, s * wid * .9, len, 0); c.closePath(); };
+  half(-1); c.fillStyle = tone(mix(col, WHITE, .13)); c.fill(); half(1); c.fillStyle = tone(mix(col, DARK, .16)); c.fill();
+  if (vein) { c.strokeStyle = tone(mix(col, WHITE, .4), .7); c.lineWidth = 1.2; c.beginPath(); c.moveTo(0, 0); c.lineTo(len * .95, 0); c.stroke(); } c.restore();
+}
+const words = (c, t, x, y, px, col, { font = 'Georgia, "Times New Roman", serif', w = 400, max } = {}) => { c.font = `${w} ${px}px ${font}`; c.textAlign = 'center'; c.fillStyle = tone(col); c.fillText(t, x, y, max); };
+const SANS = 'system-ui, "Helvetica Neue", Arial, sans-serif';
+/* Each thing stands on 0,0 and is about 300 high. */
+const THINGS = {
+  spray(c, o = {}) {
+    const g = o.col ?? [150, 74, 26]; c.fillStyle = tone([34, 32, 32]);
+    turned(c, [[12, -330], [12, -300]], [44, 42, 42], { gloss: .3 }); c.beginPath(); c.roundRect(-58, -346, 84, 22, 8); c.fillStyle = lin(c, 0, -346, 0, -324, [[0, [92, 88, 88]], [.4, [46, 44, 44]], [1, [26, 24, 24]]]); c.fill(); c.beginPath(); c.roundRect(-66, -342, 12, 11, 3); c.fill();
+    turned(c, [[30, -304], [30, -262]], [40, 38, 38], { gloss: .35 }); for (let i = -4; i < 5; i++) { c.fillStyle = tone(DARK, .3); c.fillRect(i * 6.6, -300, 1.4, 38); }
+    turned(c, [[26, -262], [30, -250], [78, -206], [80, -190], [80, -12], [74, 0]], g, { clear: true, gloss: .5 });
+    c.save(); c.beginPath(); c.rect(-80, -168, 160, 122); c.clip(); c.fillStyle = tone([246, 240, 226]); c.beginPath(); c.moveTo(-80, -168); c.quadraticCurveTo(0, -158, 80, -168); c.lineTo(80, -56); c.quadraticCurveTo(0, -38, -80, -56); c.closePath(); c.fill();
+    c.fillStyle = lin(c, -80, 0, 80, 0, [[0, DARK, .34], [.24, WHITE, .3], [.5, DARK, .02], [.8, DARK, .2], [1, DARK, .5]]); c.fill(); c.restore();
+    words(c, 'Cedar', -2, -114, 34, [48, 42, 36]); words(c, 'and citrus', -2, -92, 17, [48, 42, 36]); words(c, 'Room spray 250 ml', -2, -66, 10.5, [90, 80, 70], { font: SANS });
+  },
+  mug(c, o = {}) {
+    const g = o.col ?? [206, 116, 84]; c.lineCap = 'round'; for (const [w, m] of [[26, .3], [20, 0], [8, -.25]]) { c.strokeStyle = tone(m > 0 ? mix(g, DARK, m) : mix(g, WHITE, -m)); c.lineWidth = w; c.beginPath(); c.moveTo(84, -140); c.bezierCurveTo(168, -150, 160, -30, 80, -42); c.stroke(); }
+    turned(c, [[92, -176], [94, -150], [90, -30], [70, 0]], g, { gloss: .4 }); rim(c, -176, 92, .2, g, [74, 42, 26]);
+    const r = rng(9); for (let i = 0; i < 70; i++) { c.fillStyle = tone(DARK, .3); c.beginPath(); oval(c, (r() - .5) * 168, -14 - r() * 138, .8 + r(), .8 + r()); c.fill(); }
+  },
+  vase(c, o = {}) {
+    const g = o.col ?? [232, 222, 206], r = rng(o.seed ?? 5), n = o.stems ?? 9;
+    for (let i = 0; i < n; i++) { const a = -Math.PI / 2 + (i - (n - 1) / 2) * .17 + (r() - .5) * .08, L = 150 + r() * 80, x = Math.cos(a) * L, y = -205 + Math.sin(a) * L; c.strokeStyle = tone([136, 112, 78]); c.lineWidth = 2.6; c.beginPath(); c.moveTo((i - n / 2) * 3, -200); c.quadraticCurveTo(x * .3, y * .6 - 90, x, y); c.stroke();
+      for (let j = 0; j < 11; j++) { const t = .42 + j * .055, px = x * t * (.6 + t * .4), py = -200 + (y + 200) * t; leaf(c, px, py, a + (j % 2 ? .75 : -.75), 36 - j, 9, o.leaf ?? [112, 138, 104], false); } }
+    turned(c, [[30, -214], [26, -186], [78, -96], [72, -30], [46, 0]], g, { gloss: .22 }); rim(c, -214, 30, .2, g, [70, 60, 50]);
+  },
+  candle(c, o = {}) {
+    const g = o.col ?? [238, 230, 214]; turned(c, [[78, -168], [78, -8], [70, 0]], g, { gloss: .5 }); rim(c, -168, 78, .2, [250, 246, 238], [250, 238, 208]);
+    c.strokeStyle = tone(DARK); c.lineWidth = 3; c.beginPath(); c.moveTo(0, -164); c.lineTo(1, -184); c.stroke();
+    if (o.lit !== false) { const fl = c.createRadialGradient(0, -200, 2, 0, -200, 120); fl.addColorStop(0, tone([255, 214, 120], .85)); fl.addColorStop(.25, tone([255, 190, 90], .28)); fl.addColorStop(1, tone([255, 180, 80], 0)); c.fillStyle = fl; c.fillRect(-120, -320, 240, 240); c.fillStyle = lin(c, 0, -228, 0, -178, [[0, [255, 226, 140]], [.6, [255, 246, 214]], [1, [240, 150, 60]]]); c.beginPath(); c.moveTo(0, -230); c.bezierCurveTo(14, -204, 12, -182, 0, -180); c.bezierCurveTo(-12, -182, -12, -204, 0, -230); c.fill(); }
+    c.fillStyle = tone([62, 74, 66]); c.beginPath(); c.roundRect(-44, -116, 84, 66, 3); c.fill(); words(c, 'Fig', -2, -82, 26, [240, 232, 214]); words(c, '40 hours', -2, -64, 10.5, [214, 208, 190], { font: SANS });
+  },
+  bowl(c, o = {}) {
+    const g = o.col ?? [74, 104, 128], f = o.fruit ?? [236, 142, 40]; for (const [x, y, r] of [[-62, -118, 42], [58, -120, 44], [-4, -140, 47], [-30, -112, 42], [30, -108, 42]]) { const a = c.createRadialGradient(x - r * .35, y - r * .4, r * .1, x, y, r); a.addColorStop(0, tone(mix(f, WHITE, .5))); a.addColorStop(.35, tone(f)); a.addColorStop(1, tone(mix(f, DARK, .42))); c.fillStyle = a; c.beginPath(); oval(c, x, y, r, r); c.fill(); }
+    leaf(c, 0, -184, -.5, 52, 13, [84, 128, 72]); turned(c, [[132, -104], [120, -56], [70, -10], [52, 0]], g, { ry: .12, gloss: .3 });
+  },
+  plant(c, o = {}) {
+    const g = o.col ?? [212, 128, 92], G = [66, 120, 82]; for (const [a, l, w, m] of [[-2.75, 150, 30, .1], [-.4, 156, 30, -.1], [-2.4, 180, 32, 0], [-.75, 178, 32, .1], [-2.05, 200, 34, -.08], [-1.1, 200, 34, 0], [-1.6, 212, 36, .06], [-1.85, 150, 30, -.12], [-1.3, 146, 30, .14]]) leaf(c, 0, -124, a, l, w, m > 0 ? mix(G, WHITE, m) : mix(G, DARK, -m));
+    turned(c, [[88, -132], [84, -104], [62, 0]], g, { gloss: .12 }); c.save(); c.translate(0, -6); turned(c, [[94, -140], [94, -108]], g, { ry: .13, gloss: .12 }); c.restore();
+  },
+};
+const FOOT = { spray: 82, mug: 88, vase: 62, candle: 80, bowl: 74, plant: 70 };
+function room(c, k, w, h, { wall = [126, 164, 154], table = [214, 188, 156], line = .74, light = .5 } = {}) {
+  const y = h * line; c.fillStyle = lin(c, 0, 0, w, h, [[0, mix(wall, WHITE, .2)], [.5, wall], [1, mix(wall, DARK, .26)]]); c.fillRect(0, 0, w, h);
+  if (light) soft(c, k, 26, [255, 244, 214], light, (q) => { for (const i of [0, 1]) { const x = w * (.1 + i * .24); q.moveTo(x, h * .02); q.lineTo(x + w * .19, h * .06); q.lineTo(x + w * .33, y * .93); q.lineTo(x + w * .14, y * .88); q.closePath(); } });
+  c.fillStyle = lin(c, 0, y, 0, h, [[0, mix(table, DARK, .16)], [.08, table], [1, mix(table, WHITE, .12)]]); c.fillRect(0, y, w, h - y); soft(c, k, 14, DARK, .28, (q) => q.rect(-40, y - 5, w + 80, 8));
+}
+function grain(c, w, h, amount = 8, seed = 7) { const r = rng(seed), im = c.getImageData(0, 0, w, h), d = im.data; for (let i = 0; i < d.length; i += 4) if (d[i + 3]) { const g = (r() - .5) * amount; d[i] += g; d[i + 1] += g; d[i + 2] += g; } c.putImageData(im, 0, 0); }
+</script>
+<script>
+/* A product shoot: 24 photos of eight set-ups, with the faults real shoots have. */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], small = matchMedia('(max-width: 859px)');
+const SETS = [
+  ['spray', 'Cedar room spray', [126, 164, 154], [{}, { blur: 7 }, { dark: .55 }, { tilt: 5 }], ['room spray', 'cedar', 'bottle']],
+  ['mug', 'Clay mug', [228, 208, 178], [{}, { x: 60, scale: .86 }, { blur: 5, x: -14 }], ['mug', 'kitchen', 'ceramic']],
+  ['vase', 'Eucalyptus in a vase', [208, 154, 126], [{}, { x: -40, seed: 11 }, { dark: .5, seed: 11 }, { cut: 1 }], ['vase', 'living room', 'ceramic']],
+  ['candle', 'Fig candle', [92, 108, 124], [{}, { lit: false }, { blur: 6 }, { tilt: -4, x: 20 }], ['candle', 'fig', 'living room']],
+  ['bowl', 'Fruit bowl with oranges', [234, 218, 194], [{}, { x: 40, scale: .84 }, { light: 1 }], ['bowl', 'kitchen', 'ceramic']],
+  ['plant', 'Plant in a clay pot', [192, 206, 212], [{}, { x: -50 }, { dark: .5 }], ['plant', 'living room', 'clay']],
+  ['mug', 'Blue mug', [214, 190, 176], [{ col: [92, 122, 150] }, { col: [92, 122, 150], x: 50, scale: .9 }], ['mug', 'kitchen', 'ceramic']],
+  ['candle', 'Rose candle', [176, 150, 156], [{ col: [214, 160, 156] }], ['candle', 'rose', 'bedroom']],
+];
+const PHOTOS = SETS.flatMap(([thing, name, wall, shots, words], g) => shots.map((o) => ({ thing, name, wall, o, g, words })));
+PHOTOS.forEach((p, i) => { Object.assign(p, { id: i, file: `HS-${1041 + i}.jpg`, stars: 0, flag: '', label: '', keywords: [], time: `${9 + (i / 9 | 0)}:${String(8 + (i * 7) % 50).padStart(2, '0')} am` }); });
+const FULL = 1000;
+function shoot(p, w) {
+  const h = Math.round(w * .75), k = w / 800, o = p.o, s = sheet(w, h), c = s.getContext('2d', { willReadFrequently: true }); c.save(); c.scale(k, k);
+  if (o.tilt) { c.translate(400, 300); c.rotate(o.tilt * Math.PI / 180); c.scale(1.12, 1.12); c.translate(-400, -300); }
+  room(c, k, 800, 600, { wall: p.wall, line: .72 }); const x = 400 + (o.x ?? 0) + (o.cut ? 330 : 0), z = ({ spray: 1.24, vase: 1.06, plant: 1.24 }[p.thing] ?? 1.42) * (o.scale ?? 1), y = 516; soft(c, k, 18, DARK, .5, (q) => oval(q, x + 58 * z, y - 2, FOOT[p.thing] * 1.45 * z, 17 * z)); c.translate(x, y); c.scale(z, z); THINGS[p.thing](c, o); c.restore();
+  if (o.dark) { c.fillStyle = tone([10, 10, 20], o.dark); c.fillRect(0, 0, w, h); } if (o.light) { c.globalCompositeOperation = 'screen'; c.fillStyle = tone([150, 146, 138]); c.fillRect(0, 0, w, h); c.globalCompositeOperation = 'source-over'; }
+  if (o.blur) { const t = sheet(w, h), q = t.getContext('2d'), n = 14; for (let i = 0; i < n; i++) { q.globalAlpha = 1 / (i + 1); q.drawImage(s, (i - n / 2) * o.blur * k * .42, (i - n / 2) * o.blur * k * .12); } c.drawImage(t, 0, 0); }
+  grain(c, w, h, 9, 7 + p.id); return s;
+}
+const roll = new Map(), print = (id, w) => { const key = id + '/' + w; if (!roll.has(key)) { if (w > 500) for (const k of [...roll.keys()].filter((x) => x.endsWith('/' + w)).slice(0, -7)) roll.delete(k); roll.set(key, shoot(PHOTOS[id], w)); } return roll.get(key); };
+/* <canvas data-ph="3"> becomes photo 3; the small ones are painted a few at a time, those in view first. */
+const FAULT = (o) => o.blur ? ', blurred' : o.dark ? ', too dark' : o.light ? ', too bright' : o.tilt ? ', crooked' : o.cut ? ', cut off' : '', say = (p) => `${p.name}${FAULT(p.o)}`;
+const pic = (id, w = 320, more = '') => `<canvas class="ph" data-ph="${id}" width="${w}" height="${w * .75}" role="img" aria-label="${say(PHOTOS[id])}" ${more}></canvas>`;
+const fillOne = (c) => { if (c.dataset.done === c.dataset.ph) return; c.getContext('2d').drawImage(print(+c.dataset.ph, c.width), 0, 0); c.dataset.done = c.dataset.ph; };
+let due = 0; function develop(root = document) { const todo = $$('canvas[data-ph]', root).filter((c) => c.dataset.done !== c.dataset.ph); todo.forEach((c) => { if (roll.has(c.dataset.ph + '/' + c.width)) fillOne(c); }); cancelAnimationFrame(due); (function next() { const t = performance.now(); while (todo.length && performance.now() - t < 14) { const c = todo.shift(); if (c.isConnected) fillOne(c); } if (todo.length) due = requestAnimationFrame(next); })(); }
+const FLAGS = { pick: 'Keep', reject: 'Reject' }, LABELS = [['red', 'Retouch', '6'], ['yellow', 'Crop', '7'], ['green', 'Ready', '8'], ['blue', 'Ask client', '9']], labelName = (k) => LABELS.find((l) => l[0] === k)?.[1];
+const starRow = (n, of) => `<span class="stars" role="group" aria-label="Stars${of ? ' for ' + of : ''}, ${n} of 5">${[1, 2, 3, 4, 5].map((i) => `<button type="button" data-star="${i}" aria-label="${i} star${i > 1 ? 's' : ''}" aria-pressed="${n === i}" class="${i <= n ? 'is-full' : ''}">${ui.icon('star', 'sm')}</button>`).join('')}</span>`;
+const plural = (n, w = 'photo') => `${n} ${w}${n === 1 ? '' : 's'}`, typing = () => document.activeElement?.matches('input:not([type=checkbox]):not([type=radio]):not([type=range]), textarea') || !!$('dialog[open], .ui-menu:popover-open, .ui-popover:popover-open');
+/* Undo for marks: each step holds what the photos were before. */
+const past = []; const remember = (ids, at) => past.push({ at, was: ids.map((i) => [i, (({ stars, flag, label, keywords, title, about, creator, rights }) => ({ stars, flag, label, keywords: [...keywords], title, about, creator, rights }))(PHOTOS[i])]) }), takeBack = () => { const s = past.pop(); if (!s) return null; s.was.forEach(([i, o]) => Object.assign(PHOTOS[i], o)); return s; };
+</script>
+<script>
+const WORDS = [...new Set(PHOTOS.flatMap((x) => x.words))].concat('autumn', 'front view', 'morning light').sort(), TEXT = { title: 'title', about: 'about', creator: 'creator', rights: 'rights' }; let at = 5;
+PHOTOS.forEach((x) => { Object.assign(x, { title: '', about: '', creator: 'Imogen Karras', rights: '© 2026 Harrow Street Homewares' }); });
+Object.assign(PHOTOS[4], { title: 'Clay mug with coffee', about: 'Hand-thrown mug in warm clay, filled with black coffee, on a pale wooden table in morning light.', keywords: ['mug', 'kitchen', 'ceramic', 'morning light'] });
+const opt = (w, on) => `<div class="ui-option" role="option" aria-selected="${on}" data-value="${ui.escape(w)}"><span>${ui.escape(w)}</span>${ui.icon('check', 'sm').replace('ui-icon', 'ui-icon ui-option__check')}</div>`;
+let quiet = false; function setWords(list) { quiet = true; WORDS.push(...list.filter((w) => !WORDS.includes(w))); $('#kw-l').innerHTML = WORDS.map((w) => opt(w, list.includes(w))).join(''); $('#kw').uiRefresh?.(); $('#kw').uiSet?.(list); quiet = false; }
+function draw() {
+  const x = PHOTOS[at], c = $('#big'); $('#n').textContent = `Photo ${at + 1} of ${PHOTOS.length}`; $('#file').textContent = x.file; c.getContext('2d').drawImage(print(at, FULL), 0, 0); c.setAttribute('aria-label', say(x)); for (const k in TEXT) $('#' + k).value = x[TEXT[k]]; setWords(x.keywords); $('#title').removeAttribute('aria-invalid');
+  const night = x.o.dark; $('#facts').innerHTML = [['Taken', `9 October 2026, ${x.time}`], ['Camera', 'Full-frame, 50 mm'], ['Exposure', `${night ? '1/500' : x.o.blur ? '1/15' : '1/125'} s, f/4, ISO 200`], ['Size', '6000 × 4500 px, 14 MB']].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+  $('#back').disabled = !at; $('#on').disabled = at === PHOTOS.length - 1; const b = PHOTOS[at - 1]; $('#same').hidden = !b?.keywords.length || b.keywords.every((w) => x.keywords.includes(w)); $('#same').textContent = b?.keywords.length ? 'Add the keywords of the last photo' : ''; $('#go').textContent = at === PHOTOS.length - 1 ? 'Finish' : 'Next photo'; $('#saved').textContent = '';
+}
+/* Every field is kept when you leave it. The button only moves on. */
+let t = 0; const kept = () => { $('#saved').textContent = 'Saved'; clearTimeout(t); t = setTimeout(() => { $('#saved').textContent = ''; }, 2500); };
+const store = (el) => { const k = TEXT[el?.id], v = el?.value?.trim(); if (!k || PHOTOS[at][k] === v) return; PHOTOS[at][k] = v; kept(); };
+$('#form').addEventListener('change', (e) => store(e.target)); $('#kw').addEventListener('ui:change', () => { if (quiet) return; PHOTOS[at].keywords = [...$('#kw').uiValue]; $('#same').hidden = !PHOTOS[at - 1]?.keywords.length || PHOTOS[at - 1].keywords.every((w) => PHOTOS[at].keywords.includes(w)); kept(); });
+$('#same').onclick = () => { const x = PHOTOS[at]; x.keywords = [...new Set([...x.keywords, ...PHOTOS[at - 1].keywords])]; setWords(x.keywords); $('#same').hidden = true; kept(); $('#go').focus(); };
+const go = (d, focus) => { store(document.activeElement); const n = at + d; if (n < 0 || n >= PHOTOS.length) { if (n > 0) ui.toast(`All photos are saved. ${PHOTOS.filter((x) => !x.title).length} have no title yet.`); return; } at = n; draw(); scrollTo(0, 0); if (focus) $('#title').focus({ preventScroll: true }); ui.say(`Photo ${at + 1}, ${PHOTOS[at].name}`); };
+$('#form').addEventListener('submit', (e) => { e.preventDefault(); go(1, true); }); $('#back').onclick = () => go(-1); $('#on').onclick = () => go(1);
+$('#fold').onclick = () => { const o = $('#rest').hidden; $('#rest').hidden = !o; $('#fold').setAttribute('aria-expanded', o); };
+document.addEventListener('keydown', (e) => { if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') { e.preventDefault(); go(1, true); } else if (e.altKey && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { e.preventDefault(); go(e.key === 'ArrowRight' ? 1 : -1, true); } });
+const S = ui.state; queueMicrotask(() => { if (S !== 'empty') Object.assign(PHOTOS[5], { title: 'Clay mug, from further away', keywords: ['mug'] }); if (S === 'filled') at = 4; if (S === 'empty') at = 7; if (S === 'last') { at = 23; $('#fold').click(); } draw(); });
+</script>
+</body>
+</html>

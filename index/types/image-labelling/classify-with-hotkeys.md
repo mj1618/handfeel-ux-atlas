@@ -78,3 +78,4 @@ Answers in two columns, 56 px high, without the numbers. The rules come up as a 
 - [Check suggested boxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-labelling/check-suggested-boxes.md): A model has drawn the boxes; answer yes or no, starting with the ones it doubts.
 - [Which of two is better](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-labelling/pick-the-better-one.md): Two pictures side by side; press the better one with the left or right arrow.
 - Alternative to [Bounding box labelling](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-labelling/bounding-boxes.md): Choose a kind with a number key, drag a box around each one, save, next picture.
+- Alternative to [Stars, flags and colour labels](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-sorting/stars-flags-and-labels.md) in Photo sorting and keywords: One large photo at a time: a key keeps, rejects or rates it, and the next one comes.

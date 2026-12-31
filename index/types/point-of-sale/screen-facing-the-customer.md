@@ -76,6 +76,7 @@ On a small display or a phone turned round: lines above, total below. Questions 
 - tablet: The till itself is turned round for tip and receipt.
 - phone: The buyer scans the code and sees the same sum on their phone. See [QR code on a screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/paying-in-person/qr-code-on-screen.md) in Paying in person with a phone: The till shows a code with the amount inside. Scan it, pay in your bank app, and the till says Paid.
 - Equivalent to [Appointment checkout](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/services-goods-and-tip.md): Starts from the finished appointment: services are filled in. Add goods, tip and next visit.
+- Equivalent to [Tableside pay handheld](https://mj1618.github.io/handfeel-ux-atlas/index/types/restaurant-bills/tableside-pay-handheld.md) in Open restaurant bills: The waiter hands over a small terminal: bill, split, tip, card, receipt, then the next guest.
 
 ## Also consider
 

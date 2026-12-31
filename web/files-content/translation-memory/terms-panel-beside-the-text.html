@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terms panel beside the text</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+[hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+h1, h2, h3, p, ul, ol { margin: 0; } main ul, main ol { padding: 0; list-style: none; } p { text-wrap: pretty; }
+h1 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.wrap { width: min(var(--w, 1080px), 100% - 64px); margin-inline: auto; } main { padding-block: 32px 56px; }
+.bar { border-bottom: 1px solid var(--line); } .bar .wrap { display: flex; align-items: center; gap: 4px 12px; min-height: 56px; } .bar p { color: var(--text-muted); } .bar .pos { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+.lg { color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-medium); display: block; margin-bottom: 6px; }
+.src { font-size: 22px; line-height: 32px; letter-spacing: -.005em; margin-bottom: 24px; overflow-wrap: anywhere; } textarea.de { font-size: 18px; line-height: 28px; padding: 12px 14px; min-height: 112px; resize: vertical; }
+.act { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
+@media (max-width: 860px) { .wrap { width: calc(100% - 32px); } main { padding-block: 20px 40px; } .src { font-size: 20px; line-height: 28px; margin-bottom: 16px; } .bar .wrap { min-height: 52px; } .bar .lang { display: none; } }
+/* this option */
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 32px 56px; align-items: start; } .terms { border-left: 1px solid var(--line); padding-left: 32px; } .terms h2 { margin-bottom: 8px; }
+.terms li { padding: 14px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; } .terms li:first-child { border-top: 0; } .terms .en { color: var(--text-muted); font-size: var(--fs-13); grid-column: 1 / -1; } .terms strong { font-size: 18px; line-height: 26px; overflow-wrap: anywhere; } .terms .why, .terms .fix, .terms .not { grid-column: 1 / -1; font-size: var(--fs-13); line-height: 18px; } .terms .why, .terms .not { color: var(--text-muted); } .terms .fix { color: var(--bad); display: flex; gap: 6px; align-items: start; margin-top: 4px; } .ok { display: inline-flex; gap: 6px; align-items: center; min-height: 28px; color: var(--text-muted); } .ok .ui-icon { color: var(--good); }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: 24px; } .terms { border-left: 0; padding-left: 0; } }
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap"><h1>Invoices help page</h1><p class="lang">English to German</p><div class="pos"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="prev" aria-label="Sentence before"><i data-ui-icon="chevron-left"></i></button><span class="ui-num" id="pos" aria-live="polite"></span><button class="ui-btn ui-btn--ghost ui-btn--icon" id="next" aria-label="Next sentence"><i data-ui-icon="chevron-right"></i></button></div></div></header>
+<main class="wrap"><div class="cols"><div><span class="lg">English</span><p class="src" id="src"></p><label class="lg" for="de">German</label><textarea class="ui-textarea de" id="de" lang="de" spellcheck="false"></textarea><div class="act"><button class="ui-btn ui-btn--primary ui-btn--lg" id="save" data-ui-key="mod+enter">Save and next</button><p class="ui-small" id="note" role="status"></p></div></div>
+<aside class="terms" aria-labelledby="th"><h2 id="th">Terms in this sentence</h2><ul id="list"></ul><div id="none" hidden></div></aside></div></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+/* the page to translate */
+const DOC = [
+  ['Send the invoice to your customer by email.', 'Senden Sie die Rechnung per E-Mail an Ihren Kunden.'],
+  ['You can change the due date until the invoice is paid.', 'Sie können das Fälligkeitsdatum ändern, bis die Rechnung bezahlt ist.'],
+  ['Harrow Pay sends a reminder three days after the due date.', 'Harrow Pay sendet drei Tage nach dem Fälligkeitsdatum eine Zahlungserinnerung.'],
+  ['Create a credit note if the customer returns an item.', 'Erstellen Sie eine Gutschrift, wenn der Kunde einen Artikel zurückgibt.'],
+  ['Drafts are deleted after 90 days.', 'Entwürfe werden nach 90 Tagen gelöscht.'],
+  ['Only the owner can cancel an invoice.', 'Nur der Inhaber kann eine Rechnung stornieren.'],
+  ['The customer pays by card or bank transfer.', 'Der Kunde zahlt per Karte oder Überweisung.'],
+  ['Choose a date and press Save.', 'Wählen Sie ein Datum und drücken Sie auf Speichern.']];
+/* the agreed words: en = as found in the text, de = every form that counts, no = words that are not allowed */
+const TERMS = [
+  { en: ['Harrow Pay'], de: ['Harrow Pay'], keep: true, no: ['Harrow-Zahlung', 'Harrow Zahlung'], why: 'Our product name. It stays the same in every language.' },
+  { en: ['invoice', 'invoices'], de: ['Rechnung', 'Rechnungen'], no: ['Faktura'] },
+  { en: ['due date', 'due dates'], de: ['Fälligkeitsdatum'], no: ['Verfallsdatum', 'Ablaufdatum'], why: 'Verfallsdatum is what stands on food.' },
+  { en: ['reminder', 'reminders'], de: ['Zahlungserinnerung', 'Zahlungserinnerungen'], no: ['Mahnung', 'Mahnungen'], why: 'A Mahnung is a formal demand. Ours is friendly.' },
+  { en: ['credit note', 'credit notes'], de: ['Gutschrift', 'Gutschriften'], no: ['Kreditnote'] },
+  { en: ['customer', 'customers'], de: ['Kunde', 'Kunden'], no: ['Klient', 'Klienten'] },
+  { en: ['draft', 'drafts'], de: ['Entwurf', 'Entwürfe', 'Entwürfen'], no: ['Draft', 'Drafts'] }];
+const word = (list, flags = 'i') => new RegExp(`(?<![\\p{L}\\p{N}-])(?:${[...list].sort((a, b) => b.length - a.length).join('|')})(?![\\p{L}\\p{N}])`, flags + 'u');
+/* what stands in this sentence, in its order, and how the translation deals with it */
+const termsIn = (en, de) => TERMS.map((t) => { const a = en.match(word(t.en)), bad = de.match(word(t.no, '')), ok = word(t.de, '').test(de); return a && { t, at: a.index, found: a[0], bad: bad?.[0], ok: ok && !bad }; }).filter(Boolean).sort((a, b) => a.at - b.at);
+/* put a word in at the text cursor, with a space on each side if one is missing; undo keeps working */
+const insert = (f, w) => { const a = f.selectionStart, b = f.selectionEnd, v = f.value, l = a && !/[\s(„]$/.test(v.slice(0, a)) ? ' ' : '', r = v[b] && !/[\s.,;:!?)]/.test(v[b]) ? ' ' : ''; ui.write(f, v.slice(0, a) + l + w + r + v.slice(b)); f.focus(); const p = a + (l + w).length; f.setSelectionRange(p, p); f.dispatchEvent(new Event('input', { bubbles: true })); };
+const replace = (f, a, b) => { const i = f.value.search(word([a], '')); if (i < 0) return; ui.write(f, f.value.slice(0, i) + b + f.value.slice(i + a.length)); f.focus(); f.setSelectionRange(i + b.length, i + b.length); f.dispatchEvent(new Event('input', { bubbles: true })); };
+/* this option */
+const text = DOC.map((d, i) => i < 2 ? d[1] : ''); let at = 2; text[2] = 'Harrow Pay sendet drei Tage nach dem Verfallsdatum '; if (ui.state === 'no-terms') at = 7; if (ui.state === 'all-used') text[2] = DOC[2][1]; if (ui.state === 'could-not-load') at = 2;
+const f = $('#de'), lost = { on: ui.state === 'could-not-load' };
+const list = () => { const T = termsIn(DOC[at][0], f.value); $('#none').hidden = !lost.on && T.length > 0; $('#list').hidden = !T.length || lost.on; $('#none').innerHTML = lost.on ? '<p>The terms could not be loaded. You can go on translating.</p><button class="ui-btn ui-btn--sm" id="retry" style="margin-top:12px">Try again</button>' : '<p class="ui-muted">No agreed terms here. Translate freely.</p>';
+  T.forEach((x, i) => { const id = x.t.en[0], w = x.t.de[0]; let li = $(`[data-t="${id}"]`); if (!li) { li = document.createElement('li'); li.dataset.t = id; $('#list').append(li); } const key = x.bad ? 'bad' + x.bad : x.ok ? 'ok' : 'open'; if (li.dataset.key === key) return; const had = li.contains(document.activeElement); li.dataset.key = key;
+    li.innerHTML = `<span class="en">${esc(x.found)}</span><strong lang="de">${w}</strong>${x.bad ? `<button class="ui-btn ui-btn--sm" data-fix="${x.bad}" data-w="${w}">Replace</button><span class="fix">${ui.icon('alert', 'sm')}<span>You wrote <b lang="de">${x.bad}</b>. That word is not allowed.</span></span>` : x.ok ? `<span class="ok">${ui.icon('check', 'sm')}Used</span>` : `<button class="ui-btn ui-btn--sm" data-in="${w}" aria-label="Insert ${w}" data-ui-tip="Put it in at the cursor" data-ui-tip-key="alt+${i + 1}">Insert</button>`}${x.t.keep ? '<span class="not">Do not translate</span>' : ''}${!x.t.keep && !x.bad ? `<span class="not">Not: <s lang="de">${x.t.no[0]}</s></span>` : ''}${x.t.why && !x.ok ? `<span class="why">${x.t.why}</span>` : ''}`; if (had) f.focus(); }); };
+const show = () => { $('#src').textContent = DOC[at][0]; f.value = text[at]; $('#pos').textContent = `${at + 1} of ${DOC.length}`; $('#prev').disabled = at === 0; $('#next').disabled = at === DOC.length - 1; $('#note').textContent = ''; $('#save').textContent = at === DOC.length - 1 ? 'Save' : 'Save and next'; $('#list').replaceChildren(); list(); };
+const to = (i) => { text[at] = f.value; at = i; show(); f.focus(); f.setSelectionRange(f.value.length, f.value.length); };
+f.addEventListener('input', () => { list(); $('#note').textContent = ''; });
+$('#prev').onclick = () => to(at - 1); $('#next').onclick = () => to(at + 1);
+$('#save').onclick = () => { if (!f.value.trim()) { $('#note').textContent = 'Write the German first'; return f.focus(); } const T = termsIn(DOC[at][0], f.value), b = T.find((x) => x.bad), o = T.find((x) => !x.ok); if ((b || o) && $('#note').dataset.at !== String(at) + f.value) { $('#note').dataset.at = String(at) + f.value; $('#note').innerHTML = b ? `<b>${b.bad}</b> is not allowed. Press again to save it anyway.` : `<b>${o.t.de[0]}</b> is missing. Press again to save it anyway.`; return; } if (at < DOC.length - 1) to(at + 1); else $('#note').textContent = 'Saved'; };
+$('#list').addEventListener('mousedown', (e) => { if (e.target.closest('button')) e.preventDefault(); });
+$('#list').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.fix) replace(f, b.dataset.fix, b.dataset.w); else insert(f, b.dataset.in); });
+document.addEventListener('click', (e) => { if (e.target.id === 'retry') { lost.on = false; list(); f.focus(); } });
+f.addEventListener('keydown', (e) => { const n = e.altKey && /^Digit([1-9])$/.exec(e.code); if (n) { const b = $(`#list li:nth-child(${n[1]}) button`); e.preventDefault(); b?.click(); } });
+show(); f.setSelectionRange(f.value.length, f.value.length);
+</script>
+</body>
+</html>

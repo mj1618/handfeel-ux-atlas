@@ -95,7 +95,7 @@ The map stays on top at 42% of the height while the settings scroll below, and S
 - [Map pin picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields/point-on-the-map.md) in Address and place fields: Drag the map under a pin to show the exact gate or door.
 - Alternative to [Radius drawn on a map](https://mj1618.github.io/handfeel-ux-atlas/index/types/store-finders/radius-on-a-map.md) in Store finders: Pull the edge of a circle on the map. The shops inside are listed beside it.
 - Alternative to [Image map editor (clickable areas)](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-labelling/image-map-areas.md) in Marking places on a picture: Draw a rectangle or an outline over a thing and choose the page it opens.
-- Alternative to [Measure distance and area](https://mj1618.github.io/handfeel-ux-atlas/index/types/measure-on-maps-and-plans/measure-distance-and-area.md) in Measure on maps and plans: Press along the way for its length, or around a field for its area. Drag any point to correct it.
+- Alternative to [Clickable region map](https://mj1618.github.io/handfeel-ux-atlas/index/types/territory-maps/clickable-region-map.md) in Territory and region maps: Press areas on the map to choose them. Press again to remove them.
 
 ## Tested by agents, not by people
 

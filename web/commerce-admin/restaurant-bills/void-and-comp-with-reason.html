@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Void and comp with reason</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* the same in every option of this type */
+  body { margin: 0; background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  p { text-wrap: pretty; } .mute { color: var(--text-muted); } [tabindex="-1"]:focus { outline: 0; }
+  .bar { display: flex; align-items: center; gap: var(--sp-3); min-height: 52px; padding: 0 var(--sp-5); border-bottom: 1px solid var(--line); box-sizing: border-box; }
+  .bar > :last-child { margin-left: auto; } .bar b { font-weight: var(--fw-strong); }
+  @media (max-width: 640px) { .bar { padding: 0 var(--sp-4); } }
+  .shell { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 100dvh; } .bill { padding: var(--sp-5); display: grid; align-content: start; gap: var(--sp-4); } .act { border-left: 1px solid var(--line); background: var(--bg); padding: var(--sp-5); display: grid; align-content: start; gap: var(--sp-5); }
+  .tot { display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp-3); flex-wrap: wrap; } .tot h1 { font-size: var(--fs-24); line-height: 32px; } .tot output { font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .ln { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; min-height: 52px; border-top: 1px solid var(--line); padding: 4px var(--sp-3); margin: 0 calc(var(--sp-3) * -1); cursor: pointer; } .ln:hover { background: var(--wash-1); } .ln:has(:checked) { background: var(--wash-accent); } .ln small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .ln.off { cursor: default; } .ln s { color: var(--text-muted); } .ln .ui-btn { margin-left: var(--sp-2); }
+  .kind { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); } .kind label { align-items: flex-start; background: var(--surface); } .kind b { font-size: var(--fs-16); }
+  .why { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); } .why .ui-btn { min-height: 48px; white-space: normal; background: var(--surface); } .why [aria-pressed="true"] { background: var(--wash-accent); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .block { display: grid; gap: var(--sp-3); } .pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-2); max-width: 320px; } .pad .ui-btn { min-height: 56px; font-size: var(--fs-20); background: var(--surface); } .dots { display: flex; gap: 12px; height: 20px; align-items: center; } .dots i { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--line-field); box-sizing: border-box; } .dots i.on { background: var(--text); border-color: var(--text); }
+  .quiet { align-self: center; justify-self: center; text-align: center; max-width: 34ch; padding: var(--sp-10) 0; color: var(--text-muted); }
+  @media (max-width: 760px) { .shell { grid-template-columns: minmax(0, 1fr); align-content: start; } .bill { padding: var(--sp-4); } .act { border-left: 0; border-top: 1px solid var(--line); padding: var(--sp-4) var(--sp-4) 88px; } .act.idle { display: none; } .pad { max-width: none; } .stepped .bill .ln:not(:has(:checked)) { display: none; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="shell" id="shell">
+  <section class="bill" aria-label="Bill"><div class="tot"><h1>Table 12</h1><output id="tot" aria-live="off"></output></div><ul id="lines"></ul></section>
+  <section class="act" id="act" aria-label="Void or comp"></section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+{
+/* ---- the same evening in every option of this type: Linden Street, 8:46 pm ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast, money } = ui, h = ui.escape;
+  const MENU = { bread: ['Garlic bread', 12], oyster: ['Oysters, six', 30], barra: ['Barramundi, lemon butter', 38], rib: ['Rib eye 300 g', 52], riso: ['Mushroom risotto', 29], lamb: ['Lamb shoulder to share', 74], schnitz: ['Chicken schnitzel', 27], kids: ['Kids pasta', 14], fries: ['Fries', 11], salad: ['Green salad', 13], pav: ['Pavlova', 16], affo: ['Affogato', 14], red: ['Shiraz, glass', 13], ries: ['Riesling, bottle', 58], ale: ['Pale ale', 11], water: ['Sparkling water', 9], mart: ['Espresso martini', 22], coffee: ['Flat white', 5.5] };
+  const line = (q, k) => ({ q, k, name: MENU[k][0], price: MENU[k][1] });
+  const bill = (id, name, who, guests, min, lines, more) => ({ id, name, who, guests, min, lines: lines.map(([q, k]) => line(q, k)), ...more });
+  const BILLS = () => [
+    bill('t12', 'Table 12', 'Noor', 4, 104, [[2, 'bread'], [1, 'barra'], [1, 'rib'], [2, 'riso'], [1, 'ries'], [2, 'pav']], { asked: 14 }),
+    bill('t3', 'Table 3', 'Theo', 2, 81, [[1, 'oyster'], [2, 'barra'], [2, 'red']], { asked: 6 }),
+    bill('t9', 'Table 9', 'Noor', 6, 72, [[1, 'lamb'], [2, 'schnitz'], [2, 'kids'], [2, 'fries'], [1, 'salad'], [3, 'ale'], [2, 'water']]),
+    bill('t7', 'Table 7', 'Theo', 3, 66, [[1, 'bread'], [2, 'rib'], [1, 'riso'], [3, 'red']]),
+    bill('t5', 'Table 5', 'Noor', 4, 48, [[1, 'oyster'], [2, 'schnitz'], [1, 'barra'], [1, 'riso'], [1, 'water']]),
+    bill('t4', 'Table 4', 'Noor', 2, 35, [[1, 'bread'], [2, 'ale'], [1, 'schnitz'], [1, 'salad']]),
+    bill('t11', 'Table 11', 'Theo', 5, 27, [[2, 'bread'], [2, 'ries'], [1, 'water']]),
+    bill('t1', 'Table 1', 'Noor', 2, 9, [[2, 'mart']]),
+    bill('b1', 'Marguerite Oyelaran-Whitcombe', 'Bar', 0, 118, [[2, 'mart'], [3, 'red'], [1, 'fries']], { card: '4471' }),
+    bill('b2', 'Hugo', 'Bar', 0, 52, [[3, 'ale'], [1, 'bread']], { card: '0938' }),
+    bill('b3', 'Two at the window', 'Bar', 0, 12, [[2, 'red']])];
+  const sum = (b) => b.lines.reduce((s, l) => s + l.q * l.price, 0);
+  const span = (m) => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}`;
+  const guests = (n) => n === 1 ? '1 guest' : `${n} guests`;
+  /* draws a part again and keeps the focus on the same thing (data-k) */
+  const draw = (el, html) => { const k = el.contains(document.activeElement) && document.activeElement.closest('[data-k]')?.dataset.k; el.innerHTML = html; if (k) (el.querySelector(`[data-k="${k}"]`) || el.querySelector('[data-next]'))?.focus({ preventScroll: true }); };
+  /* ---- this option ---- */
+  const WAIT = 'Five wrong codes. Wait a minute, or ask Imogen on her phone.', LIMIT = 20, CODE = '2580', KINDS = { void: ['Void', 'They did not have it', ['Wrong item entered', 'Sent back', 'Guest changed their mind', 'Sold out'], ['Wrong item entered', 'Guest changed their mind', 'Sold out']], comp: ['Comp', 'They had it, we pay', ['Waited too long', 'Not cooked right', 'Birthday or regular guest', 'Spilt or broken'], []] };
+  let b, tick, kind, why, step, pin, bad, timer, tries;
+  const picked = () => b.lines.filter((l, i) => tick.has(i)), amount = () => picked().reduce((s, l) => s + l.q * l.price, 0), left = () => b.lines.reduce((s, l) => s + (l.gone ? 0 : l.q * l.price), 0);
+  const needs = () => kind === 'void' || amount() > LIMIT;
+  const label = () => picked().length === 1 ? picked()[0].name : `${picked().length} items`;
+  function lines() { $('#tot').textContent = money(left());
+    draw($('#lines'), b.lines.map((l, i) => l.gone ? `<li class="ln off"><span></span><span><s>${l.q > 1 ? `${l.q} ` : ''}${l.name}</s><small>${l.gone.kind === 'void' ? 'Void' : 'Comp'}: ${l.gone.why}. ${l.gone.by}, 8:46 pm</small></span><span class="ui-num"><s>${money(l.q * l.price)}</s><button class="ui-btn ui-btn--sm" data-put="${i}" data-k="p${i}">Put back</button></span></li>`
+      : `<li><label class="ln"><input class="ui-check" type="checkbox" data-t="${i}" data-k="t${i}" ${tick.has(i) ? 'checked' : ''}><span>${l.q > 1 ? `${l.q} ` : ''}${l.name}${l.fresh ? '<small>Not sent to the kitchen yet</small>' : ''}</span><span class="ui-num">${money(l.q * l.price)}</span></label></li>`).join('')); }
+  function act() { const a = $('#act'), some = tick.size > 0; a.classList.toggle('idle', !some); $('#shell').classList.toggle('stepped', step !== 'why' && some);
+    if (!some) return draw(a, '<p class="quiet">Tick what should come off the bill.</p>');
+    if (picked().every((l) => l.fresh)) return draw(a, `<div class="block"><h2>Remove ${label()}?</h2><p class="mute">The kitchen has not seen it, so no reason is needed.</p><button class="ui-btn ui-btn--primary ui-btn--xl" data-fresh data-k="go">Remove ${money(amount())}</button></div>`);
+    if (step === 'pin') { return draw(a, `<div class="block"><h2>Manager code to ${kind} ${label()}</h2><p class="mute">${why}, ${money(amount())} off</p><div class="dots" aria-hidden="true">${[0, 1, 2, 3].map((i) => `<i class="${i < pin.length ? 'on' : ''}"></i>`).join('')}</div><p class="ui-error" id="err" role="alert" ${bad ? '' : 'hidden'}><i data-ui-icon="alert sm"></i><span>${bad}</span></p>
+      <div class="pad" role="group" aria-label="Code">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `<button class="ui-btn" data-n="${n}" data-k="n${n}">${n}</button>`).join('')}<button class="ui-btn ui-btn--ghost" data-cancel data-k="c" style="font-size:14px">Back</button><button class="ui-btn" data-n="0" data-k="n0">0</button><button class="ui-btn ui-btn--ghost" data-del data-k="d" aria-label="Delete last digit"><i data-ui-icon="arrow-left"></i></button></div>
+      <button class="ui-btn ui-btn--link" data-ask data-k="ask" style="justify-self:start">Ask Imogen on her phone instead</button><p class="ui-small mute">Demo code: 2580</p></div>`); }
+    if (step === 'ask') return draw(a, `<div class="block" role="status"><h2>Waiting for Imogen</h2><p>She sees: Noor wants to ${kind} ${label()}, ${money(amount())}, ${why.toLowerCase()}.</p><p class="mute"><span class="ui-spinner ui-spinner--sm" role="img" aria-label="Waiting"></span> Sent just now. You can go on serving, the bill waits.</p><button class="ui-btn" data-cancel data-next style="justify-self:start">Take the request back</button></div>`);
+    draw(a, `<div class="kind" role="radiogroup" aria-label="What kind">${Object.entries(KINDS).map(([k, v]) => `<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="k" value="${k}" data-k="r${k}" ${kind === k ? 'checked' : ''}><span class="ui-choice__text"><b>${v[0]}</b><span class="ui-small mute">${v[1]}</span></span></label>`).join('')}</div>
+      <div class="block"><h2>Why?</h2><div class="why" role="group" aria-label="Reason">${KINDS[kind][2].map((r) => `<button class="ui-btn" data-why="${r}" data-k="w${r}" aria-pressed="${why === r}">${r}</button>`).join('')}</div></div>
+      <div class="block"><button class="ui-btn ui-btn--primary ui-btn--xl" data-go data-k="go" ${why ? '' : 'disabled'}>${KINDS[kind][0]} ${money(amount())}</button><p class="mute">${why ? `Bill goes from ${money(left())} to ${money(left() - amount())}. ` : 'Choose a reason. '}${needs() ? 'Needs a manager code.' : `Up to ${money(LIMIT).replace('.00', '')} you can give yourself.`}</p></div>`); }
+  const both = () => { lines(); act(); };
+  function done(by) { tries = 0; const n = label(), v = amount(), k = kind; b.lines.forEach((l, i) => { if (tick.has(i)) l.gone = { kind, why, by }; }); tick.clear(); step = 'why'; why = ''; pin = ''; both(); toast(`${n}: ${k === 'void' ? 'voided' : 'comped'}, ${money(v)} off the bill`); $('[data-put]')?.focus({ preventScroll: true }); if (innerWidth <= 760) scrollTo(0, 0); }
+  function digit(n) { if (step !== 'pin' || pin.length > 3 || tries > 4) return; pin += n; bad = ''; act(); if (pin.length === 4) setTimeout(() => { if (step !== 'pin') return; if (pin === CODE) return done('Imogen'); tries++; pin = ''; if (tries === 5) setTimeout(() => { tries = 0; bad = ''; if (step === 'pin') act(); }, 60000); bad = tries > 4 ? WAIT : 'That is not a manager code. Try again.'; act(); }, 180); }
+  document.addEventListener('change', (e) => { const t = e.target; if (t.dataset.t) { const i = +t.dataset.t; t.checked ? tick.add(i) : tick.delete(i); step = 'why'; clearTimeout(timer); act(); } if (t.name === 'k') { kind = t.value; why = ''; act(); } });
+  document.addEventListener('click', (e) => { const t = e.target.closest('button'); if (!t) return; const s = t.dataset;
+    if (s.why) { why = s.why; act(); } else if ('go' in s) { if (!needs()) return done('Noor'); step = 'pin'; pin = ''; bad = tries > 4 ? WAIT : ''; act(); $('[data-n="1"]').focus({ preventScroll: true }); ui.settle($('.pad')); if (innerWidth <= 760) scrollTo(0, 0); }
+    else if (s.n) digit(s.n); else if ('del' in s) { pin = pin.slice(0, -1); act(); } else if ('cancel' in s) { clearTimeout(timer); step = 'why'; act(); $('[data-go]')?.focus(); }
+    else if ('ask' in s) { step = 'ask'; act(); timer = setTimeout(() => step === 'ask' && done('Imogen, from her phone'), 4000); }
+    else if ('fresh' in s) { const c = structuredClone(b), n = label(); b.lines = b.lines.filter((l, i) => !tick.has(i)); tick.clear(); both(); toast(`${n} removed`, { action: 'Undo', onAction() { b = c; both(); } }); }
+    else if (s.put) { const l = b.lines[s.put]; delete l.gone; both(); toast(`${l.name} is back on the bill`); $(`[data-t="${s.put}"]`).focus(); } });
+  document.addEventListener('keydown', (e) => { if (step !== 'pin') return; if (/^\d$/.test(e.key)) digit(e.key); else if (e.key === 'Backspace') { pin = pin.slice(0, -1); act(); } else if (e.key === 'Escape') { step = 'why'; act(); $('[data-go]')?.focus(); } });
+  document.addEventListener('ui:state', () => { b = BILLS()[0]; b.lines.push({ ...line(1, 'coffee'), fresh: true }); tick = new Set([1]); kind = 'void'; why = 'Sent back'; step = 'why'; pin = ''; bad = ''; tries = 0; clearTimeout(timer); const s = ui.state;
+    if (s === 'start') tick.clear(); if (s === 'comp') { kind = 'comp'; why = 'Waited too long'; tick = new Set([0, 5]); } if (s === 'manager-code') step = 'pin'; if (s === 'wrong-code') { step = 'pin'; tries = 1; bad = 'That is not a manager code. Try again.'; } if (s === 'waiting') step = 'ask'; if (s === 'not-sent') tick = new Set([b.lines.length - 1]); if (s === 'done') { tick.clear(); b.lines[1].gone = { kind: 'void', why: 'Sent back', by: 'Imogen' }; } both(); });
+}
+</script>
+</body>
+</html>

@@ -428,7 +428,7 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Commercial art gallery website `art-gallery-website` | page | 25 | built | `cinema-and-theatre-websites` | 1 of 3 | Whole site: shows, artists, works, enquiry |
 | Campsite website `campsite-website` | page | 25 | mapped |  | 0 of 2 | Whole site: pitches, map, prices, booking |
 | Carpenter and joiner website `carpenter-website` | page | 25 | built | `trades-websites` | 1 of 3 | Whole site: work, wood, made to order |
-| Have your say page `consultation-page` | page | 25 | mapped |  | 0 of 7 | A plan open for comments, with dates and what came of it |
+| Have your say page `consultation-page` | page | 25 | built | `public-consultations` | 6 of 7 | A plan open for comments, with dates and what came of it |
 | Engineering firm website `engineering-website` | page | 25 | built | `services-pages` | 2 of 3 | Whole site: fields, projects, standards |
 | Event planner website `event-planner-website` | page | 25 | reviewed | `local-business-pages` | 1 of 2 | Whole site: kinds of events, gallery, enquiry |
 | Farm and farm shop website `farm-website` | page | 25 | built | `farm-and-winery-websites` | 3 of 3 | Whole site: season, boxes, visits, farm story |
@@ -449,18 +449,18 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Vehicle tile `car-model-card` | section | 24 | mapped |  | 0 of 2 | One car model with badge, main facts and a way to build it |
 | Chat with somebody like you `chat-with-somebody-like-you` | section | 24 | mapped |  | 0 of 4 | Faces of current students, members or customers; choose one and ask them your question |
 | Donor wall `donor-wall` | component | 24 | mapped |  | 0 of 5 | Names of givers, by level or newest first |
-| Environmental group website `environment-group-website` | page | 24 | mapped |  | 0 of 2 | Whole site: campaigns, petition, local groups |
+| Environmental group website `environment-group-website` | page | 24 | built | `political-campaign-websites` | 2 of 2 | Whole site: campaigns, petition, local groups |
 | Dress code and travel notes `guest-notes-section` | section | 24 | built | `visit-pages` | 1 of 3 | What guests need to know: clothes, getting there, sleeping |
 | Personal note panel `guide-panel` | component | 24 | mapped |  | 0 of 0 | Personal note that sets expectations |
 | Locksmith website `locksmith-website` | page | 24 | built | `trades-websites` | 1 of 2 | Urgent call, honest prices, area |
 | Pest control website `pest-control-website` | page | 24 | mapped |  | 0 of 1 | Find the pest, safety, price, call |
-| Planning alerts for my area `planning-alerts-by-area` | flow | 24 | mapped |  | 0 of 3 | Mail me when a new plan or public notice appears near an address |
-| Political campaign website `political-campaign-website` | page | 24 | mapped |  | 0 of 2 | Whole site: person, issues, events, give, volunteer |
+| Planning alerts for my area `planning-alerts-by-area` | flow | 24 | built | `public-consultations` | 2 of 3 | Mail me when a new plan or public notice appears near an address |
+| Political campaign website `political-campaign-website` | page | 24 | built | `political-campaign-websites` | 4 of 4 | Whole site: person, issues, events, give, volunteer |
 | Radio and TV station website `radio-tv-website` | page | 24 | built | `streaming-homes` | 1 of 2 | Whole site: listen live, shows, hosts, schedule |
 | Research group and lab website `science-lab-website` | page | 24 | mapped |  | 0 of 2 | People, papers, projects and open places |
 | Security firm website `security-firm-website` | page | 24 | reviewed | `landing-pages` | 1 of 2 | Whole site: guards, alarms, quote |
 | Tag cloud `tag-cloud` | component | 24 | built | `pattern-charts` | 1 of 7 | Words sized by how often they are used |
-| Diversity and inclusion page `diversity-page` | page | 23 | mapped |  | 0 of 2 | How a firm includes people, with figures |
+| Diversity and inclusion page `diversity-page` | page | 23 | reviewed | `about-pages` | 1 of 2 | How a firm includes people, with figures |
 | Funeral home website `funeral-home-website` | page | 23 | mapped |  | 0 of 3 | Whole site: help now, services, costs, notices |
 | Hostel website `hostel-website` | page | 23 | mapped |  | 0 of 2 | Whole site: beds, kitchen, events, booking |
 | Page preloader `page-preloader` (for show) | screen | 23 | mapped |  | 0 of 8 | Covers a site once while it loads, as an opening |
@@ -468,24 +468,24 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Full-screen slideshow with titles `titles-slideshow` (for show) | section | 23 | mapped |  | 0 of 3 | Large pictures and titles that change together |
 | Tyre shop website `tyre-shop-website` | page | 23 | mapped |  | 0 of 1 | Find tyres by car, then a fitting time |
 | Trade union and professional body website `union-website` | page | 23 | mapped |  | 0 of 2 | Whole site: joining, benefits, member area |
-| Whitepaper section `whitepaper-section` | section | 23 | mapped |  | 0 of 2 | A paper behind a product or coin, with download and contents |
+| Whitepaper section `whitepaper-section` | section | 23 | built | `download-pages` | 1 of 2 | A paper behind a product or coin, with download and contents |
 | Agency identifier `agency-identifier` | component | 22 | mapped |  | 0 of 2 | Names the parent body and required links of a public site |
 | Branch closing page `branch-closure-notice` | page | 22 | mapped |  | 0 of 2 | Says a branch is closing, when and why, and where to go instead |
 | Commission page `commission-page` | page | 22 | mapped |  | 0 of 2 | What an artist makes to order, prices, free places, rules |
 | Request removal page `content-removal-page` | page | 22 | mapped |  | 0 of 1 | Ask to take down content or personal data |
 | Driver download finder `driver-download-finder` | page | 22 | mapped |  | 0 of 4 | Find the right driver or firmware for a product by model, serial number and system |
-| Fashion and lifestyle blog `fashion-blog` | page | 22 | mapped |  | 0 of 2 | Whole site: looks, shop links, posts |
+| Fashion and lifestyle blog `fashion-blog` | page | 22 | reviewed | `product-listings` | 1 of 2 | Whole site: looks, shop links, posts |
 | Fund fact sheet `fund-fact-sheet` | page | 22 | mapped |  | 0 of 2 | Holdings, cost, risk and results of one fund |
 | Hero picture that grows on scroll `hero-zoom-on-scroll` (for show) | section | 22 | mapped |  | 0 of 3 | The product view tilts flat or fills the screen as you scroll |
-| Investment firm website `investor-firm-website` | page | 22 | mapped |  | 1 of 2 | Team, view and companies held |
-| Local time and place line `local-time-line` | element | 22 | mapped |  | 0 of 2 | Where the people are and what time it is there |
-| Nutritionist website `nutritionist-website` | page | 22 | mapped |  | 0 of 2 | Plans, approach and first talk |
-| Parking website `parking-website` | page | 22 | mapped |  | 1 of 1 | Places, prices, times and booking |
+| Investment firm website `investor-firm-website` | page | 22 | reviewed | `portfolio-pages` | 1 of 2 | Team, view and companies held |
+| Local time and place line `local-time-line` | element | 22 | built | `date-time-text` | 1 of 2 | Where the people are and what time it is there |
+| Nutritionist website `nutritionist-website` | page | 22 | built | `coach-and-therapist-websites` | 1 of 2 | Plans, approach and first talk |
+| Parking website `parking-website` | page | 22 | built | `parking-and-charging` | 1 of 1 | Places, prices, times and booking |
 | Prize table `prize-table` | section | 22 | mapped |  | 0 of 2 | What each place wins in a contest or tournament |
 | Pick a home on the building `property-floor-plan-picker` | component | 22 | mapped |  | 0 of 2 | Free and sold homes shown on a picture of the building |
-| QR code that opens `qr-code-that-opens` | component | 22 | mapped |  | 0 of 0 | Shows a code to continue on the phone |
+| QR code that opens `qr-code-that-opens` | component | 22 | built | `small-marks` | 1 of 1 | Shows a code to continue on the phone |
 | Product recall page `recall-page` | page | 22 | mapped |  | 0 of 7 | Is mine affected, what to do now, money back |
-| Tailor and clothing repair website `tailor-website` | page | 22 | mapped |  | 2 of 2 | Changes, prices, made to measure, fitting |
+| Tailor and clothing repair website `tailor-website` | page | 22 | reviewed | `local-business-pages` | 2 of 2 | Changes, prices, made to measure, fitting |
 | Report a security problem page `vulnerability-report-page` | page | 22 | mapped |  | 0 of 2 | How to report a weakness, and what the finder can expect |
 | Why this ad `why-this-ad` | component | 22 | mapped |  | 0 of 2 | Explains an ad, and lets people hide or report it |
 | Boat hire and marina website `boat-hire-website` | page | 21 | mapped |  | 0 of 2 | Whole site: boats, dates, berths |

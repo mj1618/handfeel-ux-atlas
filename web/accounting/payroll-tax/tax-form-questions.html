@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-US" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tax form as short questions</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1:focus, h2:focus { outline: 0; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+h2 { font-size: var(--fs-16); line-height: var(--lh-16); }
+.pg { max-width: 1080px; margin: 0 auto; padding: 32px 24px 48px; display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 32px 72px; align-items: start; }
+.pg > * { min-width: 0; }
+.q { display: grid; gap: 24px; max-width: 540px; } .q > * { min-width: 0; }
+.q h1 { margin-top: 4px; }
+.big .ui-choice { align-items: center; min-height: 60px; }
+.cnt { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); } .cnt .ui-stepper { width: 132px; flex: none; }
+.go { display: flex; gap: 8px; flex-wrap: wrap; }
+.w4 { font-size: var(--fs-13); line-height: var(--lh-13); padding: 24px; display: grid; gap: 0; }
+.w4 h2 { padding-bottom: 12px; }
+.ln { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 8px; padding: 9px 6px; margin: 0 -6px; border-top: 1px solid var(--line); min-height: 38px; }
+.ln b { font-variant-numeric: tabular-nums; text-align: right; }
+.ln.is-now { background: color-mix(in oklab, var(--accent) 14%, transparent); }
+.hand { font-family: "Snell Roundhand", "Segoe Script", cursive; font-size: 20px; line-height: 1.2; }
+.note { grid-column: 1 / -1; }
+@media (max-width: 860px) { .pg { padding: 20px 16px 40px; grid-template-columns: minmax(0, 1fr); } .pg:not(.is-end) .w4 { display: none; } .go { position: sticky; bottom: 0; background: var(--surface); padding: 12px 0; } .go .ui-btn--primary { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="pg" id="pg"><section class="q" id="q"></section><article class="ui-paper w4" id="w4" aria-label="Your Form W-4 so far"></article>
+<p class="note ui-small ui-muted">Example data, not tax advice. Amounts follow the IRS Form W-4 and withholding tables for 2027.</p></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+// Federal income tax for one pay: IRS Publication 15-T for 2027, Worksheet 1A, annual percentage tables
+const TABLE = {
+  single: [[0, 0, 0], [8000, 0, .10], [20800, 1280, .12], [60025, 5987, .22], [117125, 18549, .24], [216325, 42357, .32], [272550, 60349, .35], [669375, 199237.75, .37]],
+  joint: [[0, 0, 0], [20300, 0, .10], [45900, 2560, .12], [124350, 11974, .22], [238550, 37098, .24], [436950, 84714, .32], [549400, 120698, .35], [813950, 213290.5, .37]],
+  head: [[0, 0, 0], [16325, 0, .10], [34575, 1825, .12], [85975, 7993, .22], [125425, 16672, .24], [224625, 40480, .32], [280875, 58480, .35], [677675, 197360, .37]],
+  single2: [[0, 0, 0], [8300, 0, .10], [14700, 640, .12], [34313, 2993.5, .22], [62863, 9274.5, .24], [112463, 21178.5, .32], [140575, 30174.5, .35], [338988, 99618.88, .37]],
+  joint2: [[0, 0, 0], [16600, 0, .10], [29400, 1280, .12], [68625, 5987, .22], [125725, 18549, .24], [224925, 42357, .32], [281150, 60349, .35], [413425, 106645.25, .37]],
+  head2: [[0, 0, 0], [12463, 0, .10], [21588, 912.5, .12], [47288, 3996.5, .22], [67013, 8336, .24], [116613, 20240, .32], [144738, 29240, .35], [343138, 98680, .37]] };
+function federal(gross, periods, a) {
+  const year = Math.max(0, gross * periods + (a.income || 0) - (a.deduct || 0) - (a.two ? 0 : a.status === 'joint' ? 12900 : 8600));
+  const row = TABLE[a.status + (a.two ? '2' : '')].filter((r) => year >= r[0]).pop();
+  const credit = (a.kids || 0) * 2300 + (a.others || 0) * 500;
+  return Math.round(Math.max(0, (row[1] + (year - row[0]) * row[2]) / periods - credit / periods) * 100) / 100 + (a.extra || 0);
+}
+const PAY = 3400, PERIODS = 24;
+const STAT = { single: 'Single, or married filing separately', joint: 'Married filing jointly', head: 'Head of household' };
+let at, A, fromCheck, now = '';
+const START = () => ({ status: '', jobs: '', kids: 0, others: 0, income: 0, deduct: 0, extra: 0, sign: '' });
+const tax = () => federal(PAY, PERIODS, { ...A, status: A.status || 'single', two: A.jobs === 'two' });
+function form() {
+  const cr = A.kids * 2300 + A.others * 500, on = (k) => (now === k ? ' is-now' : ''), m = (v) => (v ? ui.money(v) : '');
+  $('#w4').innerHTML = `<h2>Form W-4, 2027</h2>` + [['1(a)', 'Name', 'Dana Whitlock', ''], ['1(c)', 'Filing status', STAT[A.status] || '', 'status'], ['2(c)', 'Two jobs in all', A.jobs === 'two' ? '✓' : '', 'jobs'], ['3', 'Credits for children and others', m(cr), 'kids'], ['4(a)', 'Other income', m(A.income), 'more'], ['4(b)', 'Deductions', m(A.deduct), 'more'], ['4(c)', 'Extra each pay', m(A.extra), 'more'], ['5', 'Signature', A.sign ? `<span class="hand">${ui.escape(A.sign)}</span>` : '', '']]
+    .map(([a, b, c, k]) => `<div class="ln${k ? on(k) : ''}"><span>${a}</span><span>${b}</span><b>${c}</b></div>`).join('');
+}
+const radio = (name, list, v) => `<div class="ui-choices ui-choices--list big" role="radiogroup" aria-labelledby="h">${list.map(([k, t, s]) => `<label class="ui-choice"><input class="ui-radio ui-radio--lg" type="radio" name="${name}" value="${k}"${k === v ? ' checked' : ''}><span class="ui-choice__text"><span>${t}</span>${s ? `<span class="ui-small ui-muted">${s}</span>` : ''}</span></label>`).join('')}</div><p class="ui-error" id="err" hidden>Choose one</p>`;
+const money = (id, l, h, v) => `<div class="ui-field"><label class="ui-label" for="${id}">${l}</label><div class="ui-control" style="max-width:220px"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="${id}" inputmode="decimal" value="${v || ''}" placeholder="0"></div><p class="ui-help">${h}</p></div>`;
+const cnt = (id, l, h, v) => `<div class="cnt"><span class="ui-two ui-two--wrap"><label for="${id}">${l}</label><small>${h}</small></span><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer, ${l}">${ui.icon('minus', 'sm')}</button><input class="ui-input" id="${id}" type="number" min="0" max="15" value="${v}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more, ${l}">${ui.icon('plus', 'sm')}</button></div></div>`;
+const Q = [
+  ['status', 'How will you file your tax return?', () => radio('status', [['single', 'On my own', 'Single, or married and filing separately'], ['joint', 'Together with my husband or wife', 'Also if you are a qualifying surviving spouse'], ['head', 'As head of household', 'Not married, and you pay more than half of a home for yourself and a child or relative']], A.status)],
+  ['jobs', () => (A.status === 'joint' ? 'Do you or your spouse have another job?' : 'Do you have another job?'), () => radio('jobs', [['no', 'No, only this one'], ['two', 'Yes, two jobs in all', 'Give the same answer on the form for the other job'], ['more', 'Yes, three or more', 'You add an extra amount in the last question']], A.jobs)],
+  ['kids', 'Does anybody depend on you?', () => `<div>${cnt('kids', 'Children under 17', '$2,300 off your tax for each', A.kids)}${cnt('others', 'Other people', '$500 off for each: older children, parents', A.others)}</div><p class="ui-small ui-muted">For incomes up to $200,000, or $400,000 when you file together.${A.jobs !== 'no' && A.jobs ? ' Count them only on the form for the job that pays most.' : ''}</p>`],
+  ['more', 'Anything to add?', () => money('extra', 'Extra tax from each pay', A.jobs === 'more' ? 'With three or more jobs, the IRS estimator tells you how much' : 'If you had to pay extra last spring', A.extra) + money('income', 'Income without tax held back, a year', 'Interest, dividends, a pension', A.income) + money('deduct', 'Deductions you will claim, a year', 'From the worksheet on the form. Empty means the standard deduction', A.deduct)],
+  ['check', 'Check and sign', () => `<dl class="ui-dl ui-dl--rows">${[['Filing', STAT[A.status], 0], ['Other jobs', { no: 'None', two: 'Two jobs in all', more: 'Three or more' }[A.jobs], 1], ['Depend on you', A.kids + A.others ? [A.kids && `${A.kids} under 17`, A.others && `${A.others} other`].filter(Boolean).join(', ') : 'Nobody', 2], ['Added', [A.extra && `${ui.money(A.extra)} extra each pay`, A.income && `${ui.money(A.income)} income`, A.deduct && `${ui.money(A.deduct)} deductions`].filter(Boolean).join(', ') || 'Nothing', 3]].map(([a, b, i]) => `<div><dt>${a}</dt><dd>${b}</dd><button class="ui-btn ui-btn--link" data-to="${i}" aria-label="Change: ${a}">Change</button></div>`).join('')}</dl><p>About <b class="ui-num">${ui.money(tax())}</b> federal income tax is held back from each pay of ${ui.money(PAY)}.</p><div class="ui-field"><label class="ui-label" for="sign">Type your full name to sign</label><input class="ui-input" id="sign" autocomplete="name" value="${ui.escape(A.sign)}"><p class="ui-help">Under penalties of perjury, you declare that the form is true, correct and complete</p><p class="ui-error" id="err" hidden>Type Dana Whitlock</p></div>`]];
+function draw(move = true) {
+  $('#pg').classList.toggle('is-end', at >= 4); now = Q[at]?.[0] || '';
+  if (at === 5) { $('#q').innerHTML = `<div><h1 tabindex="-1" id="h">Signed. That was all</h1><p>It counts from your first pay on Friday 15 January. About ${ui.money(tax())} federal income tax is held back from each pay.</p></div><p>Changed something? You can fill in a new form at any time.</p><div class="go"><button class="ui-btn ui-btn--lg" data-a="pdf">${ui.icon('download')}Download the form</button><button class="ui-btn ui-btn--lg" data-to="4">Change an answer</button></div>`; }
+  else { const [, t, body] = Q[at]; $('#q').innerHTML = `<div><p class="ui-muted">${at < 4 ? `Question ${at + 1} of 4` : 'Last step'}</p><h1 tabindex="-1" id="h">${typeof t === 'function' ? t() : t}</h1></div><div class="ui-stack">${body()}</div><div class="go">${at ? `<button class="ui-btn ui-btn--lg" data-a="back">Back</button>` : ''}<button class="ui-btn ui-btn--primary ui-btn--lg" data-a="next">${at === 4 ? 'Sign form' : fromCheck ? 'Save' : 'Next'}</button></div>`; }
+  form(); if (move) { $('#h').focus({ preventScroll: true }); scrollTo(0, 0); ui.settle($('.go')); }
+}
+const num = (id) => Math.max(0, parseFloat($(id).value.replace(/[^0-9.]/g, '')) || 0);
+function read() { if (at === 2) { A.kids = num('#kids'); A.others = num('#others'); } if (at === 3) { A.extra = num('#extra'); A.income = num('#income'); A.deduct = num('#deduct'); } if (at < 4) form(); }
+$('#q').addEventListener('input', (e) => { if (e.target.type === 'radio') A[e.target.name] = e.target.value; read(); if ($('#err')) $('#err').hidden = true; });
+const next = () => { read(); if ((at === 0 && !A.status) || (at === 1 && !A.jobs)) { $('#err').hidden = false; $('#q input').focus(); return; }
+  if (at === 4) { const v = $('#sign').value.trim(); if (v.toLowerCase().replace(/\s+/g, ' ') !== 'dana whitlock') { $('#err').hidden = false; $('#sign').setAttribute('aria-invalid', 'true'); $('#sign').focus(); return; } A.sign = v; at = 5; fromCheck = false; return draw(); }
+  at = fromCheck ? 4 : at + 1; fromCheck = false; draw(); };
+$('#q').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.to) { A.sign = ''; at = +b.dataset.to; fromCheck = at < 4; draw(); } if (b.dataset.a === 'next') next(); if (b.dataset.a === 'back') { read(); at = fromCheck ? 4 : at - 1; fromCheck = false; draw(); } if (b.dataset.a === 'pdf') ui.toast('Form W-4 downloaded', { kind: 'good' }); });
+$('#q').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); next(); } });
+document.addEventListener('ui:state', () => { const s = ui.state; A = START(); at = 0; fromCheck = false; if (s === 'default') { A.status = 'single'; } else if (s !== 'empty') { Object.assign(A, { status: 'head', jobs: 'no', kids: 1 }); at = { 'who-depends-on-you': 2, 'check-and-sign': 4, signed: 5 }[s] ?? 0; if (s === 'signed') A.sign = 'Dana Whitlock'; } draw(false); });
+</script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crossword with a clue bar</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } .gm :is(h1, h2, h3, p, ul, ol) { margin: 0; } [tabindex="-1"]:focus { outline: 0; }
+  .gm { max-width: 1120px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); } .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); } .top h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; } .top__do { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+  .clock { min-width: 5ch; font-variant-numeric: tabular-nums; color: var(--text-muted); } .won { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--sp-3); font-size: var(--fs-16); } .won b { font-size: var(--fs-20); font-weight: var(--fw-strong); }
+  @media (max-width: 640px) { .gm { padding: var(--sp-3) var(--sp-4) var(--sp-4); } .top h1 { font-size: var(--fs-20); line-height: 28px; } }
+  .cw, .cl { --blk: light-dark(var(--text), color-mix(in oklab, var(--text) 42%, var(--surface))); } .cw { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); border: 1.5px solid var(--blk); background: var(--blk); gap: 1px; user-select: none; -webkit-user-select: none; touch-action: manipulation; } .cw__r { display: contents; }
+  .sq { position: relative; display: grid; place-items: center; aspect-ratio: 1; background: var(--surface); color: var(--text); font-weight: var(--fw-medium); font-size: clamp(18px, 2.4vw, 28px); line-height: 1; cursor: pointer; container-type: size; } .sq > b { font-weight: 500; font-size: max(17px, 56cqh); padding-top: 12cqh; } .sq > small { position: absolute; left: 3px; top: 2px; font-size: max(10px, 22cqh); font-weight: 400; line-height: 1; } .is-done .sq { outline: 0; } .sq.is-black { background: var(--blk); cursor: default; }
+  .sq.is-word { background: color-mix(in oklab, var(--accent) 17%, var(--surface)); } .sq.is-at { background: color-mix(in oklab, oklch(from var(--c4) .86 .15 h) 88%, var(--surface)); color: light-dark(var(--text), var(--surface)); box-shadow: inset 0 0 0 2.5px var(--accent); outline: 0; } .sq.is-pencil > b { color: var(--text-muted); font-style: italic; font-weight: 400; } .sq.is-at.is-pencil > b { color: inherit; }
+  .sq.is-wrong::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top right, transparent calc(50% - 1.3px), var(--bad) 0 calc(50% + 1.3px), transparent 0); } .sq.is-shown::before { content: ""; position: absolute; right: 0; top: 0; border: solid transparent; border-width: 0 0 8px 8px; border-top: 8px solid var(--text-muted); border-left-color: transparent; border-bottom: 0; }
+  .keys { display: grid; gap: 6px; touch-action: manipulation; } .keys > div { display: flex; justify-content: center; gap: 5px; } .keys button { flex: 1 1 0; min-width: 0; max-width: 44px; height: 46px; padding: 0; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: 500 18px/1 var(--font-ui); cursor: pointer; display: grid; place-items: center; } .keys button:active { background: var(--wash-3); } .keys .wide { max-width: 64px; flex-grow: 1.5; }
+  .note { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--sp-2) var(--sp-3); min-height: 36px; } .note[hidden], .won[hidden] { display: none; }
+  /* this option */
+  .gm { max-width: calc(max(360px, min(100dvh - 210px, 640px)) + var(--sp-8) * 2); }
+  .play { display: grid; justify-items: center; gap: var(--sp-3); margin-top: var(--sp-4); } .play > * { width: min(100%, calc(100dvh - 210px), 640px); min-width: min(100%, 360px); }
+  .clue { display: flex; align-items: stretch; border-radius: var(--r-md); background: color-mix(in oklab, var(--accent) 17%, var(--surface)); min-height: 56px; } .clue button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; border-radius: var(--r-md); } .clue__go { flex: none; width: 48px; display: grid; place-items: center; } .clue__t { flex: 1 1 auto; min-width: 0; padding: 6px 4px; text-align: left; font-size: var(--fs-16) !important; line-height: 22px; } .clue__t b { font-weight: var(--fw-strong); margin-right: 6px; white-space: nowrap; } .clue button:hover { background: var(--wash-2); }
+  .is-done .clue { display: none; } #kb { display: none; }
+  @media (max-width: 860px), (pointer: coarse) { #kb { display: grid; } .play > * { width: min(100%, calc(100dvh - 330px), 560px); } .play > #kb, .play > .clue { width: min(100%, 560px); } .clue { order: 1; } #kb { order: 2; } .is-done #kb { display: none; } }
+</style>
+</head>
+<body>
+<main class="gm">
+  <header class="top"><h1>Quick crossword</h1><div class="top__do" id="tools"></div></header>
+  <div class="play">
+    <div class="clue" role="group" aria-label="Clue"><button type="button" class="clue__go" id="prev" aria-label="Clue before"><i data-ui-icon="chevron-left"></i></button><button type="button" class="clue__t" id="clue" aria-live="polite" title="Switch between across and down"></button><button type="button" class="clue__go" id="nextc" aria-label="Next clue"><i data-ui-icon="chevron-right"></i></button></div>
+    <div class="won" id="won" hidden><b></b><span></span><button class="ui-btn" id="again">Play again</button></div>
+    <div id="grid"></div>
+    <p class="note" id="full" hidden><span>All squares are full, but <b></b>.</span><button class="ui-btn ui-btn--sm" id="showbad">Show which</button></p>
+    <div id="kb" aria-label="Keyboard" role="group"></div>
+  </div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, ic = ui.icon;
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
+const clockText = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+/* counts only while somebody plays: starts with the first move, stops when the page is hidden */
+function clock(el, from = 0) { let s = from, on = false; const show = () => { el.textContent = clockText(s); }; show(); setInterval(() => { if (on && !document.hidden && !window.hf?.paused) { s++; show(); } }, 1000); return { start() { on = true; }, stop() { on = false; }, reset(n = 0) { s = n; on = false; show(); }, get s() { return s; } }; }
+/* ---------- One 9 by 9 crossword for both options ---------- */
+const ROWS = ['shed#clay', 'a#i#m#i#a', 'fig#under', 'e#h#s###d', '#station#', 'i###a#r#t', 'tutor#day', 'e#o#d#e#r', 'mint#tree'];
+const CLUES = { shed: 'Small building for garden tools', clay: 'What a potter works with', fig: 'Soft fruit full of tiny seeds', under: 'Below', station: 'Where you catch a train', tutor: 'Private teacher', day: 'Monday or Friday, for example', mint: 'Usual flavour of toothpaste', tree: 'Oak or pine', safe: 'Locked box for money', item: 'One thing on a list', eight: 'Number of legs on a spider', ton: 'Very heavy weight', mustard: 'Yellow sauce for a hot dog', lid: 'Top of a jar', order: 'What a waiter writes down', yard: 'Three feet', tyre: 'Rubber ring around a wheel' };
+const N = 9, CELL = [], WORDS = []; ROWS.forEach((t, r) => [...t].forEach((ch, c) => CELL.push({ i: CELL.length, r, c, sol: ch === '#' ? '' : ch.toUpperCase(), val: '', pencil: false, wrong: false, shown: false, a: null, d: null, num: 0 })));
+{ let n = 0; const at = (r, c) => (r >= 0 && c >= 0 && r < N && c < N && CELL[r * N + c].sol ? CELL[r * N + c] : null); CELL.forEach((x) => { if (!x.sol) return; const runs = [['a', 0, 1], ['d', 1, 0]].map(([k, dr, dc]) => { if (at(x.r - dr, x.c - dc)) return null; const l = []; let y = x; while (y) { l.push(y); y = at(y.r + dr, y.c + dc); } return l.length > 2 ? [k, l] : null; }).filter(Boolean); if (runs.length) x.num = ++n; runs.forEach(([k, l]) => { const w = { k, num: x.num, cells: l, clue: CLUES[l.map((y) => y.sol).join('').toLowerCase()] }; WORDS.push(w); l.forEach((y) => { y[k] = w; }); }); }); WORDS.sort((a, b) => (a.k === b.k ? a.num - b.num : a.k < b.k ? -1 : 1)); }
+const wName = (w) => `${w.num} ${w.k === 'a' ? 'across' : 'down'}`, full = (w) => w.cells.every((x) => x.val);
+/* C holds the state; views register in C.views and are told what to show */
+const C = { at: null, k: 'a', pen: false, done: false, views: [], time: null, moved: null,
+  get word() { return C.at[C.k] || C.at[C.k === 'a' ? 'd' : 'a']; },
+  go(x, k, how) { if (!x?.sol) return; C.at = x; if (k) C.k = k; if (!x[C.k]) C.k = C.k === 'a' ? 'd' : 'a'; C.draw(how || 'move'); },
+  flip() { const o = C.k === 'a' ? 'd' : 'a'; if (C.at[o]) { C.k = o; C.draw('move'); } }, next(d = 1) { const i = WORDS.indexOf(C.word), w = WORDS[(i + d + WORDS.length) % WORDS.length]; C.go(w.cells.find((x) => !x.val) || w.cells[0], w.k); },
+  put(ch) { if (C.done) return; C.time?.start(); const x = C.at, w = C.word; if (!x.shown) Object.assign(x, { val: ch, pencil: C.pen, wrong: false }); const i = w.cells.indexOf(x), after = w.cells[i + 1]; if (after) C.at = after; else if (!full(w)) C.at = w.cells.find((y) => !y.val); else { const s = WORDS.indexOf(w), n = [...WORDS.slice(s + 1), ...WORDS.slice(0, s)].find((v) => !full(v)); if (n) { C.k = n.k; C.at = n.cells.find((y) => !y.val); } } C.draw('type'); C.end(); },
+  back() { if (C.done) return; const l = C.word.cells, i = l.indexOf(C.at); if (!C.at.val || C.at.shown) { if (i > 0) C.at = l[i - 1]; } if (!C.at.shown) Object.assign(C.at, { val: '', wrong: false, pencil: false }); C.draw('type'); C.end(); },
+  arrow(dr, dc) { const k = dr ? 'd' : 'a'; if (C.k !== k && C.at[k]) { C.k = k; return C.draw('move'); } let r = C.at.r + dr, c = C.at.c + dc; while (r >= 0 && c >= 0 && r < N && c < N) { const x = CELL[r * N + c]; if (x.sol) return C.go(x, x[k] ? k : null); r += dr; c += dc; } },
+  range(w) { return w === 'square' ? [C.at] : w === 'word' ? C.word.cells : CELL.filter((x) => x.sol); },
+  check(w) { const l = C.range(w).filter((x) => x.val), bad = l.filter((x) => x.val !== x.sol); l.forEach((x) => { x.wrong = x.val !== x.sol; if (!x.wrong) x.pencil = false; }); C.draw('type'); ui.toast(!l.length ? 'Nothing to check yet' : bad.length ? `${many(bad.length, 'wrong letter')}, crossed out` : w === 'puzzle' ? 'No mistakes so far' : 'Correct', { replace: 'check' }); },
+  reveal(w) { C.time?.start(); C.range(w).forEach((x) => { if (x.val !== x.sol) x.shown = true; Object.assign(x, { val: x.sol, wrong: false, pencil: false }); }); C.draw('type'); C.end(); },
+  end() { const l = CELL.filter((x) => x.sol), f = l.every((x) => x.val), bad = l.filter((x) => x.val !== x.sol).length; $('#full').hidden = !(f && bad); if (f && bad) $('#full b').textContent = many(bad, 'letter is', 'letters are') + ' wrong'; if (f && !bad && !C.done) { C.done = true; C.time?.stop(); const s = l.filter((x) => x.shown).length; $('#won b').textContent = `Solved in ${clockText(C.time.s)}`; $('#won span').textContent = s ? `${many(s, 'letter')} shown to you` : 'Without help'; $('#won').hidden = false; ui.say($('#won').textContent); C.draw('done'); } document.body.classList.toggle('is-done', C.done); },
+  clear() { CELL.forEach((x) => Object.assign(x, { val: '', wrong: false, shown: false, pencil: false })); C.done = false; $('#won').hidden = true; C.time.reset(); C.go(WORDS[0].cells[0], 'a'); C.end(); },
+  draw(how) { C.views.forEach((f) => f(how)); } };
+const sayCell = (x) => `${[x.a, x.d].filter(Boolean).map((w) => `${wName(w)}, letter ${w.cells.indexOf(x) + 1} of ${w.cells.length}`).join('; ')}. ${x.val || 'Empty'}${x.wrong ? ', wrong' : ''}`;
+const sqClass = (x) => `sq${x.sol ? '' : ' is-black'}${x.pencil ? ' is-pencil' : ''}${x.wrong ? ' is-wrong' : ''}${x.shown ? ' is-shown' : ''}`;
+function grid(box) { box.className = 'cw'; box.setAttribute('role', 'grid'); box.setAttribute('aria-label', 'Crossword, 9 by 9'); box.innerHTML = Array.from({ length: N }, (_, r) => `<div class="cw__r" role="row">${CELL.slice(r * N, r * N + N).map((x) => `<div class="sq" role="gridcell" data-i="${x.i}" ${x.sol ? 'tabindex="-1"' : 'aria-label="Black square"'}>${x.num ? `<small aria-hidden="true">${x.num}</small>` : ''}<b></b></div>`).join('')}</div>`).join('');
+  const S = $$('.sq', box); box.addEventListener('click', (e) => { const x = CELL[e.target.closest('.sq')?.dataset.i]; if (x?.sol) (x === C.at ? C.flip() : C.go(x)); });
+  C.views.push((how) => { const w = C.word; S.forEach((el, i) => { const x = CELL[i]; if (!x.sol) { el.className = 'sq is-black'; return; } el.className = sqClass(x) + (C.done ? '' : (w.cells.includes(x) ? ' is-word' : '') + (x === C.at ? ' is-at' : '')); $('b', el).textContent = x.val; el.setAttribute('aria-label', sayCell(x)); el.setAttribute('aria-selected', x === C.at); el.tabIndex = x === C.at ? 0 : -1; }); const f = document.activeElement; if ((f === document.body || box.contains(f)) && box.offsetParent && how !== 'start') S[C.at.i].focus({ preventScroll: true }); }); }
+function keys(box) { box.className = 'keys'; box.innerHTML = ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'].map((r, i) => `<div>${[...r].map((k) => `<button type="button" data-k="${k}">${k}</button>`).join('')}${i === 2 ? `<button type="button" class="wide" data-k="back" aria-label="Delete">${ic('arrow-left')}</button>` : ''}</div>`).join(''); box.addEventListener('pointerdown', (e) => e.preventDefault()); box.addEventListener('click', (e) => { const k = e.target.closest('button')?.dataset.k; if (k) k === 'back' ? C.back() : C.put(k); }); }
+document.addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest?.('.ui-menu, input, dialog')) return; const btn = e.target.closest?.('button'), k = e.key; if (/^[a-z]$/i.test(k)) { e.preventDefault(); C.put(k.toUpperCase()); return; } if (k === 'Backspace' || k === 'Delete') { e.preventDefault(); C.back(); return; } if (btn && !btn.closest('[data-cw]')) return; const a = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] }[k]; if (a) { e.preventDefault(); C.arrow(...a); } else if (k === ' ') { e.preventDefault(); C.flip(); } else if (k === 'Enter' && !btn) { e.preventDefault(); C.next(e.shiftKey ? -1 : 1); } });
+const HELP = `<button class="ui-btn" data-ui-menu="help">Check<i data-ui-icon="chevron-down sm"></i></button><div class="ui-menu ui-menu--sheet" id="help" popover><div class="ui-menu__label">Check for mistakes</div><button class="ui-menu__item" data-h="check word"><span>This word</span></button><button class="ui-menu__item" data-h="check puzzle"><span>Whole puzzle</span></button><div class="ui-menu__label">Show the answer</div><button class="ui-menu__item" data-h="reveal square"><span>This letter</span></button><button class="ui-menu__item" data-h="reveal word"><span>This word</span></button><button class="ui-menu__item" data-h="reveal puzzle"><span>Whole puzzle</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item" data-h="clear"><span>Start again</span></button></div>`;
+function begin(first) { $('#tools').innerHTML = `<span class="clock" id="clock" role="timer" aria-label="Time"></span><button class="ui-btn ui-btn--toggle" id="pencil" aria-pressed="false"><i data-ui-icon="edit"></i>Pencil</button>${HELP}`; C.time = clock($('#clock'), ui.state === 'empty' ? 0 : 154);
+  $('#pencil').onclick = (e) => { C.pen = !C.pen; e.currentTarget.setAttribute('aria-pressed', C.pen); }; $('#help').addEventListener('click', (e) => { const h = e.target.closest('[data-h]')?.dataset.h; if (!h) return; ui.hide($('#help')); const [a, b] = h.split(' '); a === 'check' ? C.check(b) : a === 'reveal' ? C.reveal(b) : C.clear(); });
+  $('#showbad').onclick = () => C.check('puzzle'); $('#again').onclick = () => C.clear();
+  const set = (t) => WORDS.filter((w) => t.includes(w.cells.map((x) => x.sol).join('').toLowerCase())).forEach((w) => w.cells.forEach((x) => { x.val = x.sol; })); const s = ui.state; if (s === 'default') { set(['shed', 'fig', 'safe', 'clay', 'mint', 'eight']); CELL[22].val = 'U'; CELL[22].pencil = true; } else if (s === 'wrong' || s === 'solved') CELL.forEach((x) => { x.val = x.sol; }); if (s === 'wrong') { CELL[1 * 9 + 8].val = 'O'; CELL[7 * 9 + 2].val = 'E'; }
+  const w = WORDS.find((v) => v.clue === CLUES[s === 'empty' ? 'shed' : 'under']); C.at = s === 'empty' ? w.cells[0] : w.cells[1]; C.k = 'a'; C.draw('start'); C.end(); }
+
+/* ---------- this option ---------- */
+grid($('#grid')); keys($('#kb'));
+C.views.push(() => { const w = C.word, h = `<b>${w.num} ${w.k === 'a' ? 'Across' : 'Down'}</b>${esc(w.clue)} (${w.cells.length})`; if ($('#clue').innerHTML !== h) $('#clue').innerHTML = h; });
+for (const b of $$('.clue button')) b.addEventListener('pointerdown', (e) => e.preventDefault());
+$('#prev').onclick = () => C.next(-1); $('#nextc').onclick = () => C.next(1); $('#clue').onclick = () => C.flip();
+begin();
+</script>
+</body>
+</html>

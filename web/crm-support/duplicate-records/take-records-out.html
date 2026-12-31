@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Take records out of a merge</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* the same in every option of this type */
+  body { margin: 0; background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; } p, li { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+  h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; overflow-wrap: anywhere; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .mute { color: var(--text-muted); } .wrap { max-width: 1160px; margin-inline: auto; padding: var(--sp-8); display: grid; gap: var(--sp-6); box-sizing: border-box; } .wrap > * { min-width: 0; }
+  .top { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-3) var(--sp-5); } .top > div:first-child { flex: 1 1 320px; min-width: 0; display: grid; gap: 4px; } .top p { color: var(--text-muted); } .top__do { display: flex; gap: var(--sp-2); }
+  .fin { display: grid; gap: var(--sp-5); max-width: 640px; } .fin .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: var(--sp-4); } .fin .pair > div { border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-4); display: grid; gap: 4px; align-content: start; overflow-wrap: anywhere; } .fin .ui-btn { justify-self: start; }
+  @media (max-width: 860px) { html:has(.is-low) { --bar-bottom: 72px; } h1 { font-size: 22px; line-height: 28px; } .wrap { padding: var(--sp-4) var(--sp-4) 96px; gap: var(--sp-5); } .top__do.is-low { position: fixed; inset: auto 0 0 0; z-index: 3; padding: var(--sp-3) var(--sp-4); background: var(--surface); border-top: 1px solid var(--line); } .top__do.is-low .ui-btn { flex: 1; } }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--sp-8); align-items: start; }
+  .rec { display: grid; grid-template-columns: 24px minmax(0, 1fr) minmax(0, 1.4fr) auto; gap: 2px var(--sp-4); align-items: start; border-top: 1px solid var(--line); padding: var(--sp-3); cursor: pointer; } .rec:hover { background: var(--wash-1); } .rec:has(:checked) { background: var(--wash-accent); } .rec b { display: block; font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); } .rec small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .rec > span { min-width: 0; overflow-wrap: anywhere; } .rec .facts { line-height: 20px; } .rec .num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .side { display: grid; gap: var(--sp-4); background: var(--bg); border-radius: var(--r-lg); padding: var(--sp-5); position: sticky; top: var(--sp-5); } .side section { display: grid; gap: 4px; overflow-wrap: anywhere; } .side section + section { border-top: 1px solid var(--line); padding-top: var(--sp-4); } .side h2 { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); font-weight: var(--fw-regular); } .side b { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+  .hint { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); } .hint p { flex: 1 1 260px; }
+  @media (max-width: 960px) { .split { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .side { position: static; } }
+  @media (max-width: 640px) { .rec { grid-template-columns: 24px minmax(0, 1fr) auto; margin-inline: calc(var(--sp-4) * -1); padding-inline: var(--sp-4); } .rec .facts { grid-column: 2 / -1; } .rec .num { grid-column: 3; grid-row: 1; } .side [data-go] { position: fixed; inset: auto var(--sp-4) var(--sp-3); z-index: 3; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="wrap" id="v"></main>
+<!-- handfeel:component:end -->
+<script>
+{
+/* ---- the same two people in every option of this type: Daniel Reyes and his sister Daniela, two firms, one phone line ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast, money } = ui, h = ui.escape;
+  const REC = [
+    { id: 'shop1', from: 'Online shop', since: '14 Mar 2023', name: 'Daniel Reyes', firm: 'Reyes Joinery', email: 'daniel@reyesjoinery.example', phone: '0491 570 156', place: '14 Mill Lane, Brunswick', holds: '12 orders' },
+    { id: 'inv', from: 'Invoices', since: '2 Apr 2023', name: 'D. Reyes', firm: 'Reyes Joinery Pty Ltd', email: 'accounts@reyesjoinery.example', phone: '0491 570 156', place: '14 Mill Lane, Brunswick', holds: '9 invoices' },
+    { id: 'news', from: 'Newsletter', since: '20 Nov 2024', name: 'Dan Reyes', firm: '', email: 'daniel@reyesjoinery.example', phone: '', place: '', holds: '31 emails' },
+    { id: 'shop2', from: 'Online shop', since: '9 Jun 2025', name: 'Daniela Reyes', firm: 'Reyes Interiors', email: 'daniela@reyesinteriors.example', phone: '0491 570 157', place: '16 Mill Lane, Brunswick', holds: '5 orders' },
+    { id: 'desk', from: 'Help desk', since: '1 Sep 2025', name: 'D Reyes', firm: 'Reyes Interiors', email: '', phone: '0491 570 157', place: '', holds: '2 tickets' }];
+  const face = (n, c, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${c}" aria-hidden="true">${n.split(' ').map((w) => w[0]).slice(0, 2).join('')}</span>`;
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href="#"], [data-demo]')) { e.preventDefault(); toast('That page is not part of this demo', { kind: 'info' }); } });
+  /* draws a part again and keeps the focus on the same thing (data-k) */
+  const draw = (el, html) => { const k = el.contains(document.activeElement) && document.activeElement.closest('[data-k]')?.dataset.k; el.innerHTML = html; if (k) (el.querySelector(`[data-k="${k}"]`) || el.querySelector('[data-next]'))?.focus({ preventScroll: true }); };
+  /* ---- this option ---- */
+  let on, view, hint, last;
+  const odd = ['shop2', 'desk'];
+  const facts = (r) => [r.email, r.phone, r.place].filter(Boolean).join('<br>') || '<span class="mute">No address kept</span>';
+  const best = (rs) => [...rs].sort((a, b) => b.name.length - a.name.length)[0];
+  const keep = (rs) => rs.find((r) => r.id === 'shop1') || best(rs);
+  const box = (t, rs, pick = best) => `<section><h2>${t}</h2><b>${rs.length ? pick(rs).name : 'Nobody yet'}</b><span>${rs.length ? [...new Set(rs.map((r) => r.holds))].join(', ') : 'Tick the records of the other person.'}</span></section>`;
+  function side() { const out = REC.filter((r) => on.has(r.id)), stay = REC.filter((r) => !on.has(r.id)), all = !stay.length;
+    draw($('#side'), `${box('Stays here', stay, keep)}${box('New contact', out)}<button class="ui-btn ui-btn--primary ui-btn--lg" data-go data-k="go" ${out.length && !all ? '' : 'disabled'}>${out.length ? `Take out ${out.length} ${out.length === 1 ? 'record' : 'records'}` : 'Take out'}</button>${all ? '<p class="ui-small mute">Leave at least one record here.</p>' : ''}`);
+    const h = $('#hint'); if (h) h.hidden = !hint || odd.every((o) => on.has(o)); }
+  const V = {
+    list: () => `<header class="top"><div><h1>Daniel Reyes is made of ${REC.length} records</h1><p>Tick the ones that belong to somebody else.</p></div></header>
+      <div class="split"><div style="display:grid;gap:var(--sp-4)"><div class="hint" id="hint"><p>Two records share no email or phone with the other three.</p><button class="ui-btn" data-odd>Tick those two</button></div>
+      <ul>${REC.map((r) => `<li><label class="rec"><input class="ui-check" type="checkbox" data-r="${r.id}" ${on.has(r.id) ? 'checked' : ''}><span><b>${r.name}</b><small>${r.from}, since ${r.since}</small></span><span class="facts">${facts(r)}</span><span class="num">${r.holds}</span></label></li>`).join('')}</ul></div>
+      <aside class="side" id="side" aria-label="Result"></aside></div>`,
+    single: () => `<header class="top"><div><h1>Nothing to take out</h1><p>Marta Achterberg is one record from the online shop. She was never merged with anybody.</p></div></header><p>Does she still hold details of two people? <a class="ui-link" href="#">Split the contact by hand</a></p>`,
+    done: () => `<div class="fin"><h1>${best(last.out).name} has her own contact</h1><p class="mute">New orders and emails go to whoever they match. The two will not be merged by themselves again.</p><div class="pair"><div><h2>${keep(last.stay).name}</h2><span>${last.stay.map((r) => r.holds).join(', ')}</span><a class="ui-link" href="#">Open contact</a></div><div><h2>${best(last.out).name}</h2><span>${last.out.map((r) => r.holds).join(', ')}</span><a class="ui-link" href="#">Open contact</a></div></div><button class="ui-btn" data-undo>Put them back together</button></div>` };
+  function show(v, focus) { view = v; if (v === 'done' && last && !/^Daniela/.test(best(last.out).name)) { $('#v').innerHTML = V.done().replace('has her own contact', 'is a contact of its own'); } else $('#v').innerHTML = V[v](); if (v === 'list') side(); if (focus) { ui.settle($('#v')); const x = $('#v h1'); x.tabIndex = -1; x.focus(); scrollTo(0, 0); } }
+  document.addEventListener('change', (e) => { const r = e.target.dataset.r; if (r) { e.target.checked ? on.add(r) : on.delete(r); side(); } });
+  const cut = () => last = { out: REC.filter((r) => on.has(r.id)), stay: REC.filter((r) => !on.has(r.id)) };
+  document.addEventListener('click', (e) => { const t = e.target.closest('button'); if (!t) return; const d = t.dataset;
+    if ('odd' in d) { on = new Set(odd); $$('[data-r]').forEach((c) => c.checked = on.has(c.dataset.r)); side(); $('[data-r="shop2"]').focus({ preventScroll: true }); ui.say('2 records ticked'); }
+    else if ('go' in d) { cut(); show('done', 1); } else if ('undo' in d) { show('list', 1); toast('One contact again'); } });
+  document.addEventListener('ui:state', () => { const s = ui.state; on = new Set(s === 'start' ? [] : s === 'everything-ticked' ? REC.map((r) => r.id) : odd); hint = true; if (s === 'done') cut(); show({ 'never-merged': 'single', done: 'done' }[s] || 'list'); });
+}
+</script>
+</body>
+</html>

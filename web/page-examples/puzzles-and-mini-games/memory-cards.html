@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memory card game</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } .gm :is(h1, h2, h3, p, ul, ol) { margin: 0; } [tabindex="-1"]:focus { outline: 0; }
+  .gm { max-width: 1120px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); } .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); } .top h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; } .top__do { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+  .clock { min-width: 5ch; font-variant-numeric: tabular-nums; color: var(--text-muted); } .won { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--sp-3); font-size: var(--fs-16); } .won b { font-size: var(--fs-20); font-weight: var(--fw-strong); }
+  @media (max-width: 640px) { .gm { padding: var(--sp-3) var(--sp-4) var(--sp-4); } .top h1 { font-size: var(--fs-20); line-height: 28px; } }
+  /* this option */
+  .gm { max-width: calc(max(420px, min((100dvh - 170px) * 1.33, 760px)) + var(--sp-8) * 2); }
+  .play { display: grid; justify-items: center; gap: var(--sp-4); margin-top: var(--sp-5); } .deck { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-3); width: min(100%, calc((100dvh - 170px) * 1.33), 760px); min-width: min(100%, 420px); perspective: 1200px; }
+  .mc { position: relative; aspect-ratio: 1; padding: 0; border: 0; border-radius: var(--r-lg); background: none; cursor: pointer; transform-style: preserve-3d; transition: transform .26s var(--ease-out); font: inherit; } .mc > span { position: absolute; inset: 0; display: grid; place-items: center; border-radius: inherit; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .mc__b { background: var(--primary); background-image: radial-gradient(color-mix(in oklab, var(--on-primary) 34%, transparent) 2px, transparent 2.5px); background-size: 18px 18px; background-position: center; } .mc__f { transform: rotateY(180deg); background: var(--surface); border: 1.5px solid var(--line-press); color: var(--c); } .mc__f svg { width: 48%; height: 48%; stroke-width: 1.2; } .mc.is-up { transform: rotateY(180deg); } .mc.is-got .mc__f { background: color-mix(in oklab, var(--good) 10%, var(--surface)); border-color: color-mix(in oklab, var(--good) 45%, var(--surface)); } .mc:not(.is-up):hover .mc__b { background-color: color-mix(in oklab, var(--text) 14%, var(--primary)); } .mc:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .mc__ok { position: absolute; right: 8px; top: 8px; color: var(--good); } .mc__ok svg { width: 20px !important; height: 20px !important; stroke-width: 2.4; } .mc:not(.is-got) .mc__ok { display: none; } .st { font-size: var(--fs-16); } .st b { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  @media (prefers-reduced-motion: reduce) { .mc { transition: none; } } @media (max-width: 640px) { .deck { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: min(100%, calc((100dvh - 190px) * .75)); min-width: min(100%, 300px); } }
+</style>
+</head>
+<body>
+<main class="gm">
+  <header class="top"><h1>Find the pairs</h1><p class="st" id="st"></p></header>
+  <div class="play"><div class="won" id="won" hidden><b></b><span></span><button class="ui-btn ui-btn--primary" id="again">Play again</button></div><div class="deck" id="deck" role="group" aria-label="12 cards"></div></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, ic = ui.icon;
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
+const clockText = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+/* counts only while somebody plays: starts with the first move, stops when the page is hidden */
+function clock(el, from = 0) { let s = from, on = false; const show = () => { el.textContent = clockText(s); }; show(); setInterval(() => { if (on && !document.hidden && !window.hf?.paused) { s++; show(); } }, 1000); return { start() { on = true; }, stop() { on = false; }, reset(n = 0) { s = n; on = false; show(); }, get s() { return s; } }; }
+
+/* ---------- this option ---------- */
+const PIC = [['home', 'House'], ['truck', 'Truck'], ['gift', 'Present'], ['heart', 'Heart'], ['phone', 'Phone'], ['sun', 'Sun']]; let order = [0, 3, 1, 5, 4, 0, 2, 1, 3, 5, 2, 4], up = [], got = new Set(), turns = 0, best = 9, timer = 0;
+const deck = $('#deck'); let B = [];
+function deal() { deck.innerHTML = order.map((k, i) => `<button type="button" class="mc" data-i="${i}"><span class="mc__b"></span><span class="mc__f" style="--c:color-mix(in oklab, var(--c${k + 1}) 86%, var(--text))">${ic(PIC[k][0])}<span class="mc__ok">${ic('check')}</span></span></button>`).join(''); B = $$('.mc'); draw(); }
+function draw() { B.forEach((b, i) => { const g = got.has(order[i]), u = g || up.includes(i); b.classList.toggle('is-up', u); b.classList.toggle('is-got', g); b.setAttribute('aria-label', `Card ${i + 1}, ${u ? PIC[order[i]][1] : 'face down'}${g ? ', found' : ''}`); b.tabIndex = i === (B.at ?? 0) ? 0 : -1; }); $('#st').innerHTML = `<b>${got.size}</b> of 6 pairs, <b>${turns}</b> ${turns === 1 ? 'turn' : 'turns'}`; }
+function flip(i) { if (got.has(order[i]) || (up.length === 1 && up[0] === i)) return; if (up.length === 2) { clearTimeout(timer); if (up.includes(i)) return; up = []; } up.push(i); if (up.length === 1) ui.say(PIC[order[i]][1]); if (up.length === 2) { turns++; const [a, b] = up; if (order[a] === order[b]) { got.add(order[a]); up = []; ui.say(`${PIC[order[a]][1]}, a pair. ${got.size} of 6`); } else { ui.say(`${PIC[order[b]][1]}, no pair`); timer = setTimeout(() => { up = []; draw(); }, 1100); } } draw(); if (got.size === 6) setTimeout(end, ui.state === 'done' && !turns ? 0 : 350); }
+function end() { const rec = turns < best; $('#won b').textContent = `All pairs in ${turns} turns`; $('#won span').textContent = rec ? `Your best so far. Before: ${best}` : `Your best is ${best}`; best = Math.min(best, turns); $('#won').hidden = false; ui.settle?.($('#won')); $('#again').focus({ preventScroll: true }); }
+deck.addEventListener('click', (e) => { const b = e.target.closest('.mc'); if (b) { B.at = +b.dataset.i; flip(B.at); } });
+deck.addEventListener('keydown', (e) => { const n = getComputedStyle(deck).gridTemplateColumns.split(' ').length, d = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -n, ArrowDown: n }[e.key]; if (!d) return; e.preventDefault(); const i = +document.activeElement.dataset.i + d; if (i >= 0 && i < B.length) { B.at = i; draw(); B[i].focus(); } });
+$('#again').onclick = () => { clearTimeout(timer); up = []; got.clear(); turns = 0; for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; } $('#won').hidden = true; deal(); B[0].focus({ preventScroll: true }); };
+if (ui.state === 'default') { got = new Set([0, 3]); turns = 4; up = [2]; } if (ui.state === 'no-pair') { got = new Set([0]); turns = 3; up = [2, 6]; } if (ui.state === 'done') { got = new Set([0, 1, 2, 3, 4, 5]); turns = 8; } deal(); if (ui.state === 'done') end();
+</script>
+</body>
+</html>

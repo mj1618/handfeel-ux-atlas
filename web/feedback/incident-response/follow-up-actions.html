@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Follow-up actions list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-page { max-width: 1100px; margin-inline: auto; gap: var(--sp-5); } .ui-page :is(h1, h2, h3, p) { margin: 0; } h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+  .grp { font-size: var(--fs-16); line-height: var(--lh-16); padding: 0 0 8px; border-bottom: 1px solid var(--line-press); display: flex; gap: 8px; } .grp.is-late { color: var(--bad); } .grp .ui-num { font-weight: var(--fw-regular); color: var(--text-muted); }
+  .rows { list-style: none; margin: 0 0 var(--sp-6); padding: 0; } .rows li { display: grid; grid-template-columns: 24px minmax(0, 1fr) 180px 110px; gap: 4px 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); min-height: 44px; } .rows .t { display: grid; } .rows .t label { font-weight: var(--fw-medium); cursor: pointer; } .rows li.is-done label { color: var(--text-muted); font-weight: var(--fw-regular); text-decoration: line-through; } .again { display: flex; gap: 6px; align-items: flex-start; font-size: var(--fs-13); line-height: 20px; margin-top: 2px; } .again .ui-icon { flex: none; color: var(--bad); margin-top: 2px; }
+  .own { justify-content: flex-start; min-width: 0; margin-inline-start: -8px; } .own span:last-child { overflow: hidden; text-overflow: ellipsis; } .due { text-align: end; } .due.is-late { color: var(--bad); font-weight: var(--fw-medium); }
+  @media (max-width: 640px) { .rows li { grid-template-columns: 24px minmax(0, 1fr) auto; } .rows .t { grid-column: 2 / -1; } .own { grid-column: 2; justify-self: start; } .rows .ui-check { align-self: start; margin-top: 2px; } .bar .ui-btn--primary { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header><h1 id="t"></h1><p class="ui-muted">What we promised to change after something broke.</p></header>
+  <div class="ui-spread bar" id="bar"><span class="ui-segment" role="group" aria-label="Whose" id="who"><button aria-pressed="true" data-value="all">Everyone</button><button aria-pressed="false" data-value="me">Mine</button><button aria-pressed="false" data-value="none">Nobody’s</button></span><button class="ui-btn ui-btn--primary" id="add"><i data-ui-icon="plus sm"></i>Add action</button></div>
+  <div id="list"></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="people" popover aria-label="Who does it"></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="new" aria-labelledby="new-t"><form id="form" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="new-t">Add action</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-fields"><div class="ui-field"><label class="ui-label" for="f-t">What will change?</label><input class="ui-input" id="f-t" autocomplete="off" autofocus aria-describedby="f-e"><p class="ui-error" id="f-e" hidden><i data-ui-icon="alert sm"></i><span>Write what will be different, such as “Ring after 2 minutes”</span></p></div>
+    <div class="ui-field"><label class="ui-label" for="f-i">After which incident</label><span class="ui-select"><select id="f-i"></select></span></div>
+    <div class="ui-field is-half"><label class="ui-label" for="f-o">Who does it</label><span class="ui-select"><select id="f-o"></select></span></div><div class="ui-field is-half"><label class="ui-label" for="f-d">By</label><div class="ui-control" data-ui-date><input class="ui-input" id="f-d" data-value="2027-01-11" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Add action</button></div></form></dialog>
+<script>
+  const $ = (id) => document.getElementById(id), D = ui.date, day = (n) => D.iso(D.addDays(D.today(), n));
+  const PEOPLE = { MO: ['Malik Osei', 1], PR: ['Priya Raghunathan', 5], TA: ['Tom Adeyemi', 3], IK: ['Imogen Kowalczyk', 2] }, ME = 'MO', PAY = 'Card payments failed, 28 Dec', STOCK = 'Sold out items could be ordered, 3 Nov', MAIL = 'Order emails arrived a day late, 12 Oct';
+  const START = [
+    ['Write the steps for going back again, after the new hosting', MAIL, 'TA', -26, 'Made the outage of 28 December 12 minutes longer'], ['Check stock again at the last step of the checkout', STOCK, 'PR', -9, ''], ['Ring the alarm after 2 minutes, not 10', PAY, 'PR', 11, ''], ['Try the way back to the last version every three months', PAY, 'MO', 7, ''], ['Pay once with a real card before a version goes live', PAY, 'TA', 18, ''], ['Name the latest version in the alarm', PAY, '', 11, ''], ['Tell customers in the order email when an item is late', STOCK, 'MO', 34, ''], ['Send order emails through a second provider if the first is slow', MAIL, 'IK', 45, ''],
+    ['Count waiting emails and ring above 200', MAIL, 'PR', -40, '', 1], ['Show the stock figure to the support team', STOCK, 'IK', -20, '', 1]].map((x, i) => ({ id: i, t: x[0], i: x[1], o: x[2], due: day(x[3]), again: x[4], done: !!x[5] }));
+  let items = [], who = 'all', open = false, now = null;
+  const T = day(0), week = day(13), late = (x) => !x.done && x.due < T, mine = (x) => who === 'all' || (who === 'me' ? x.o === ME : !x.o);
+  const avatar = (o) => (o ? `<span class="ui-avatar ui-avatar--sm ui-avatar--${PEOPLE[o][1]}">${o}</span>` : `<span class="ui-avatar ui-avatar--sm ui-avatar--none">${ui.icon('user', 'sm')}</span>`), days = (x) => Math.round((D.today() - D.fromIso(x.due)) / 864e5);
+  const row = (x) => `<li class="${x.done ? 'is-done' : ''}"><input class="ui-check" type="checkbox" id="c${x.id}" data-id="${x.id}"${x.done ? ' checked' : ''}><div class="t"><label for="c${x.id}">${ui.escape(x.t)}</label><span class="ui-small ui-muted">${x.i}</span>${x.again && !x.done ? `<span class="again">${ui.icon('alert', 'sm')}<span>${x.again}</span></span>` : ''}</div><button class="ui-btn ui-btn--ghost own" data-ui-menu="people" data-own="${x.id}" aria-label="${x.o ? `${PEOPLE[x.o][0]} does it, change` : 'Nobody does it, choose a person'}">${avatar(x.o)}<span>${x.o ? PEOPLE[x.o][0] : 'Choose a person'}</span></button><span class="due ui-num${late(x) ? ' is-late' : ''}">${x.done ? 'Done' : late(x) ? `${days(x)} days late` : D.text(D.fromIso(x.due)).replace(/ 20\d\d$/, '')}</span></li>`;
+  function draw() {
+    const l = items.filter(mine).sort((a, b) => (a.due < b.due ? -1 : 1)), todo = l.filter((x) => !x.done), G = [['Late', todo.filter(late), 1], ['Next two weeks', todo.filter((x) => !late(x) && x.due <= week)], ['Later', todo.filter((x) => x.due > week)]], n = items.filter((x) => !x.done).length, k = items.filter(late).length, d = l.filter((x) => x.done);
+    $('t').textContent = !items.length ? 'No actions yet' : !n ? 'Everything we promised is done' : k ? `${k} of ${n} actions ${k === 1 ? 'is' : 'are'} late` : `${n} actions to do, none late`;
+    $('list').innerHTML = G.filter((g) => g[1].length).map(([name, a, bad]) => `<section><h2 class="grp${bad ? ' is-late' : ''}">${name} <span class="ui-num">${a.length}</span></h2><ul class="rows">${a.map(row).join('')}</ul></section>`).join('') + (todo.length || !items.length ? '' : `<div class="ui-empty">${who === 'all' ? '<i data-ui-art="done"></i>' : ''}<h3>${who === 'none' ? 'Every action has a person' : who === 'me' ? 'Nothing for you' : 'Nothing left to change'}</h3></div>`) + (d.length ? `<details${open ? ' open' : ''} id="dn"><summary class="ui-btn ui-btn--ghost" style="margin-inline-start:-12px">Done, ${d.length}</summary><ul class="rows">${d.map(row).join('')}</ul></details>` : ''); ui.enhance($('list'));
+  }
+  $('list').addEventListener('toggle', (e) => { if (e.target.id === 'dn') open = e.target.open; }, true);
+  $('list').addEventListener('change', (e) => { const x = items.find((q) => q.id === +e.target.dataset.id); if (!x) return; const all = [...$('list').querySelectorAll('.ui-check')], next = (all[all.indexOf(e.target) + 1] || all[0]).id; x.done = e.target.checked; draw(); ($(next) || $('add')).focus({ preventScroll: true }); if (x.done) ui.toast(`Done: ${x.t}`, { action: 'Undo', onAction() { x.done = false; draw(); } }); });
+  $('people').innerHTML = [...Object.keys(PEOPLE), ''].map((o) => `<button class="ui-menu__item" role="menuitemradio" data-o="${o}">${ui.icon('check')}<span>${o ? PEOPLE[o][0] : 'Nobody yet'}</span></button>`).join('');
+  $('list').addEventListener('click', (e) => { const b = e.target.closest('[data-own]'); if (b) { now = items.find((x) => x.id === +b.dataset.own); $('people').querySelectorAll('button').forEach((m) => m.setAttribute('aria-checked', String(m.dataset.o === now.o))); } }, true);
+  $('people').addEventListener('click', (e) => { const b = e.target.closest('[data-o]'); if (!b || !now) return; const x = now, was = x.o; ui.hide($('people')); x.o = b.dataset.o; draw(); (document.querySelector(`[data-own="${x.id}"]`) || $('add')).focus({ preventScroll: true }); if (x.o !== was) ui.toast(x.o ? `${PEOPLE[x.o][0]} does it now` : 'Nobody does it now', { action: 'Undo', onAction() { x.o = was; draw(); } }); });
+  $('who').addEventListener('ui:change', (e) => { who = e.detail.value; draw(); });
+  $('f-i').innerHTML = [PAY, STOCK, MAIL].map((x) => `<option>${x}</option>`).join(''); $('f-o').innerHTML = Object.entries(PEOPLE).map(([k, p]) => `<option value="${k}">${p[0]}</option>`).join('') + '<option value="">Nobody yet</option>';
+  const bad = (on) => { $('f-e').hidden = !on; if (on) $('f-t').setAttribute('aria-invalid', 'true'); else $('f-t').removeAttribute('aria-invalid'); };
+  $('add').addEventListener('click', () => { $('f-t').value = ''; bad(false); ui.open('new', $('add')); }); $('f-t').addEventListener('input', () => bad(false));
+  $('form').addEventListener('submit', (e) => { e.preventDefault(); const t = $('f-t').value.trim(), box = document.querySelector('[data-ui-date]'); if (!t) { bad(true); $('f-t').focus(); return; } if (!box.uiValue) { $('f-d').focus(); return; } const x = { id: Math.max(-1, ...items.map((q) => q.id)) + 1, t, i: $('f-i').value, o: $('f-o').value, due: box.uiValue, again: '', done: false }; items.push(x); who = 'all'; press(); draw(); ui.close('new'); ui.toast('Action added', { action: 'Undo', onAction() { items = items.filter((q) => q !== x); draw(); } }); });
+  const press = () => document.querySelectorAll('#who button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === who)));
+  document.addEventListener('ui:state', () => { const s = ui.state; items = s === 'none-yet' ? [] : START.map((x) => ({ ...x, done: x.done || s === 'all-done' })); who = s === 'mine' ? 'me' : s === 'without-a-person' ? 'none' : 'all'; open = false; press(); draw(); if (s === 'add-an-action') setTimeout(() => $('add').click(), 60); });
+</script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mill Street: what we heard and what was decided</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+[hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } main ul, main ol { padding: 0; list-style: none; } p { text-wrap: pretty; } h1, h2, h3 { text-wrap: balance; }
+h1 { font-size: 32px; line-height: 38px; letter-spacing: -.02em; font-weight: var(--fw-strong); } h2 { font-size: var(--fs-20); line-height: 28px; letter-spacing: -.01em; font-weight: var(--fw-strong); } h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.wrap { width: min(var(--w, 1120px), 100% - 64px); margin-inline: auto; } .lead { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); margin-top: 8px; max-width: 640px; }
+.site { border-bottom: 1px solid var(--line); } .site .wrap { display: flex; align-items: center; min-height: 60px; } .brand { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: var(--fw-strong); color: var(--text); text-decoration: none; } .brand svg { width: 26px; height: 26px; color: var(--accent); flex: none; }
+main { padding-block: 36px 56px; } .end { padding-bottom: 32px; color: var(--text-muted); font-size: var(--fs-13); }
+.done { max-width: 560px; } .done > .ui-icon { width: 32px; height: 32px; color: var(--good); } .done h2, .done h1 { margin: 12px 0 8px; } .done .ui-row { margin-top: 20px; } .said { margin: 16px 0 0; padding: 14px 16px; border-radius: var(--r-lg); background: var(--surface-2); overflow-wrap: anywhere; white-space: pre-line; }
+@media (max-width: 640px) { .wrap { width: calc(100% - 32px); } h1 { font-size: 26px; line-height: 32px; } main { padding-block: 24px 40px; } }
+/* this option */
+.verdict { max-width: 760px; } .verdict .lead { color: var(--text); } .verdict p + p { margin-top: 12px; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 32px 72px; margin-top: 40px; align-items: start; } .cols > div > section + section { margin-top: 48px; }
+.did { margin-top: 12px; } .did > li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 32px; padding: 18px 0; border-top: 1px solid var(--line); } .did .hd { padding: 0 0 8px; border: 0; color: var(--text-muted); font-size: var(--fs-13); } .did .n { color: var(--text-muted); font-size: var(--fs-13); } .did .ui-badge { margin-bottom: 6px; }
+.th { margin-top: 12px; } .th details { border-top: 1px solid var(--line); } .th summary { display: grid; grid-template-columns: minmax(0, 1fr) 160px 40px 20px; gap: 16px; align-items: center; min-height: 52px; cursor: pointer; list-style: none; } .th summary::-webkit-details-marker { display: none; } .th summary:hover b { text-decoration: underline; } .th .ui-progress { width: 100%; } .th summary .ui-icon { transition: rotate var(--dur-2); } .th details[open] summary .ui-icon { rotate: 180deg; } .th blockquote { margin: 0; padding: 4px 0 14px; max-width: 560px; } .th blockquote footer { color: var(--text-muted); font-size: var(--fs-13); margin-top: 2px; }
+.asides { display: grid; gap: 32px; } .asides h2 { font-size: var(--fs-16); line-height: 24px; } .asides ol, .asides ul { margin-top: 12px; } .asides ul { display: grid; gap: 4px; } .asides .ui-link { display: inline-block; padding-block: 5px; } .legend { display: grid; gap: 6px; margin-top: 12px; } .legend li { display: flex; } .legend b { margin-left: auto; } .tell { display: grid; gap: 12px; margin-top: 12px; }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); margin-top: 32px; } .did > li { grid-template-columns: minmax(0, 1fr); } .did .hd { display: none; } .did li > div + div { margin-top: 8px; } .th summary { grid-template-columns: minmax(0, 1fr) 72px 32px 20px; gap: 12px; } .cols > div > section + section { margin-top: 36px; } }
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="brand" href="#x">Alder Bay Council</a></div></header>
+<main class="wrap" id="m"></main>
+<p class="end wrap">Example plan, not a real council.</p>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = (iso) => ui.date.fromIso(iso);
+/* one field with its label, help and error line */
+const F = (id, label, o = {}) => `<div class="ui-field ${o.cls || ''}"><label class="ui-label" for="${id}">${label}${o.opt ? ' <span class="ui-label__hint">Optional</span>' : ''}</label>${o.area ? `<textarea class="ui-textarea" id="${id}" rows="${o.rows || 4}" aria-describedby="${id}-h ${id}-e" ${o.a || ''}>${esc(o.v || '')}</textarea>` : `<input class="ui-input" id="${id}" value="${esc(o.v || '')}" aria-describedby="${id}-h ${id}-e" ${o.a || ''}>`}<p class="ui-help" id="${id}-h" ${o.help ? '' : 'hidden'}>${o.help || ''}</p><p class="ui-error" id="${id}-e" hidden></p></div>`;
+const fault = (id, text) => { const f = document.getElementById(id), e = document.getElementById(id + '-e'); if (!f || !e) return !text; if (text) f.setAttribute('aria-invalid', 'true'); else f.removeAttribute('aria-invalid'); e.hidden = !text; e.innerHTML = text ? `${ui.icon('alert', 'sm')}<span>${text}</span>` : ''; return !text; };
+const firstFault = (r = document) => $('[aria-invalid="true"]', r)?.focus();
+document.addEventListener('input', (e) => { if (e.target.id && e.target.getAttribute('aria-invalid') === 'true') fault(e.target.id, ''); });
+const goodMail = (v) => /^\S+@\S+\.\S{2,}$/.test(v);
+const go = (el) => { if (!el) return; el.tabIndex = -1; el.focus({ preventScroll: true }); el.scrollIntoView({ block: 'nearest' }); };
+/* links that lead to another page: this demo is one page */
+document.addEventListener('click', (e) => { const a = e.target.closest('a[href="#x"]'); if (!a) return; e.preventDefault(); if (a.dataset.leave) ui.toast(`${a.dataset.leave}: opens here on the real site`); });
+$('.brand').insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="currentColor"/><path d="M5 17q3-3 6 0t6 0 6 0M14 13V6m0 0 4 5h-4" fill="none" stroke="var(--on-accent)" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+/* this option */
+const TH = [['The footpaths should be wider', 121, [['I can finally walk beside my mother and not behind her.', 'Priya'], ['Two prams cannot pass today.', 'Tom']]], ['Losing parking spaces hurts shops and older people', 88, [['My customers carry heavy things. Where do they stop?', 'Leo, shop owner'], ['Please keep a space in front of the pharmacy.', 'Samira']]], ['30 km/h, also at night', 74, [['They race at night, not at noon.', 'Hugo']]], ['Tables outside until 10 pm are too loud', 52, [['We sleep above the café. Nine on weekdays, please.', 'Ngozi']]], ['Seven months of building work is too long', 39, [['Two summers ago the same street was dug up for five months.', 'Mei']]]];
+const DID = [['Two disabled spaces were missing from the plan', 41, 'Changed', 'Two disabled spaces in front of the pharmacy, open all day.'], ['Tables until 10 pm are too loud', 52, 'Changed', 'Tables are taken in by 9 pm from Monday to Thursday, and by 10 pm at the weekend.'], ['Seven months of work is too long', 39, 'Changed', 'Two teams work at once. The work takes five months, April to August.'], ['Keep all 42 parking spaces', 47, 'Not changed', 'With all spaces the footpath stays under 2 m. The car park in Quay Street has 60 free on most days. 30 spaces stay, 2 more than planned.'], ['Allow 50 km/h at night', 11, 'Not changed', '9 of the 23 crashes in five years were between 8 pm and 6 am.']];
+const themes = (open) => `<div class="th">${TH.map(([t, n, q], i) => `<details ${open && i === 0 ? 'open' : ''}><summary><b>${t}</b><progress class="ui-progress" max="214" value="${n}" aria-label="${n} of 214 people"></progress><span class="ui-num">${n}</span>${ui.icon('chevron-down', 'sm')}</summary>${q.map(([a, b]) => `<blockquote>“${a}”<footer>${b}</footer></blockquote>`).join('')}</details>`).join('')}</div>`;
+const line = (rows) => `<ol class="ui-timeline">${rows.map(([t, d, k]) => `<li class="is-${k}">${k === 'now' ? `<b>${t}</b>` : `<span>${t}</span>`}<time>${d}</time></li>`).join('')}</ol>`;
+const votes = `<section><h2>214 people wrote</h2><div class="ui-shares" style="margin-top:12px" role="img" aria-label="118 support it, 57 with changes, 39 against"><span class="ui-s1" style="--v:118"></span><span class="ui-s2" style="--v:57"></span><span class="ui-s3" style="--v:39"></span></div><ul class="ui-legend legend"><li class="ui-s1">Support it <b>118</b></li><li class="ui-s2">With changes <b>57</b></li><li class="ui-s3">Against <b>39</b></li></ul></section>`;
+const docs = (l) => `<section><h2>Papers</h2><ul>${l.map((t) => `<li><a class="ui-link" href="#x" data-leave="${t}">${t}</a></li>`).join('')}</ul></section>`;
+const tell = (what) => `<section id="tell"><h2>${what}</h2><form class="tell" novalidate>${F('mail', 'Email', { a: 'type="email" autocomplete="email"' })}<button class="ui-btn">Email me</button></form></section>`;
+const S = ui.state;
+if (S === 'what-we-heard') $('#m').innerHTML = `<div class="verdict"><h1>Mill Street: what we heard</h1><p class="lead">Most people want wider footpaths. Many worry about parking. The council reads this report and decides on Wednesday 10 February.</p></div><div class="cols"><div><section><h2>What people wrote about most</h2><p class="ui-muted">Many wrote about more than one thing.</p>${themes(true)}</section></div><aside class="asides">${votes}${tell('Hear the decision')}${docs(['All 214 comments', 'Report, 22 pages'])}</aside></div>`;
+else if (S === 'not-going-ahead') $('#m').innerHTML = `<div class="verdict"><h1>Mill Street will not be rebuilt for now</h1><p class="lead">The council voted 5 to 4 against the plan on 10 February. The money was the reason: the lowest offer was $1.9 million above the budget.</p><p>The speed limit still changes to 30 km/h on 1 March. A cheaper plan for the footpaths comes back for comments in September.</p></div><div class="cols"><div><section><h2>What people wrote about most</h2>${themes()}</section></div><aside class="asides">${votes}${tell('Hear about the new plan')}${docs(['Minutes of 10 February', 'All 214 comments'])}</aside></div>`;
+else $('#m').innerHTML = `<div class="verdict"><h1>Mill Street will be rebuilt, with three changes you asked for</h1><p class="lead">The council said yes on 10 February, by 7 votes to 2. Work starts on Monday 12 April.</p></div><div class="cols"><div><section><h2>What you said, and what we did</h2><ul class="did"><li class="hd" aria-hidden="true"><span>You said</span><span>We did</span></li>${DID.map(([a, n, k, b]) => `<li><div><b>${a}</b><br><span class="n">${n} people</span></div><div><span class="ui-badge ${k === 'Changed' ? 'ui-badge--good' : ''}">${k}</span><p>${b}</p></div></li>`).join('')}</ul></section><section><h2>Everything people wrote about</h2>${themes()}</section></div><aside class="asides"><section><h2>What happens next</h2>${line([['Comments closed', '22 January', 'done'], ['Council said yes', '10 February', 'done'], ['Letter to every address in the street', 'By 12 March', 'now'], ['Work starts', '12 April', 'next'], ['Street opens', 'End of August', 'next']])}</section>${votes}${tell('Hear when work starts')}${docs(['Final plan, 16 pages', 'Minutes of 10 February', 'All 214 comments'])}</aside></div>`;
+document.addEventListener('submit', (e) => { e.preventDefault(); const v = $('#mail').value.trim(); if (!fault('mail', goodMail(v) ? '' : 'Write it like name@company.example')) return firstFault(); $('#tell').innerHTML = `<h2>${$('#tell h2').textContent}</h2><p style="margin-top:8px;overflow-wrap:anywhere">We will write to ${esc(v)}.</p><button class="ui-btn ui-btn--sm" id="stop" style="margin-top:10px">Stop these emails</button>`; go($('#tell h2')); });
+document.addEventListener('click', (e) => { if (e.target.id !== 'stop') return; const h = $('#tell h2').textContent; $('#tell').outerHTML = tell(h); $('#mail').focus(); ui.toast('You will get no emails about this'); });
+</script>
+</body>
+</html>

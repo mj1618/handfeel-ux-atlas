@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Runbook checklist</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-page { max-width: 1040px; margin-inline: auto; gap: var(--sp-5); } .ui-page :is(h1, h2, h3, p) { margin: 0; }
+  .top { display: grid; gap: var(--sp-3); } .top h1 { font-size: var(--fs-24); line-height: var(--lh-24); } .pro { display: flex; align-items: center; gap: 12px; } .pro .ui-progress { flex: 1; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: var(--sp-10); align-items: start; }
+  .steps { list-style: none; margin: 0; padding: 0; } .steps > li { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 0 12px; padding: 12px 0; border-bottom: 1px solid var(--line); align-items: start; } .steps label { padding-top: 1px; cursor: pointer; } .steps .ui-check { margin-top: 2px; } .steps .at { font-size: var(--fs-13); line-height: 22px; color: var(--text-muted); } .is-done label { color: var(--text-muted); } .is-skip label { text-decoration: line-through; }
+  .steps > li.is-now { margin: 12px -20px; padding: 20px; border: 1px solid var(--line-field); border-radius: var(--r-lg); } .is-now label { font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); padding: 0; }
+  .how { grid-column: 2 / -1; display: grid; gap: var(--sp-3); padding-top: 8px; } .see { display: flex; gap: 8px; } .see .ui-icon { flex: none; margin-top: 2px; } .acts { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px; } .acts .is-end { margin-inline-start: auto; }
+  #end { margin-bottom: var(--sp-5); } .side { display: grid; gap: var(--sp-3); } .side h2 { font-size: var(--fs-14); } .who { display: grid; gap: 2px; } .who .ui-link { justify-self: start; padding: 6px 0; min-height: 24px; } .side ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .steps > li.is-now { margin: 12px -8px; padding: 16px 12px; } .steps > li.is-now .how { grid-column: 1 / -1; } .acts .ui-btn--primary { flex: 1 1 100%; } .acts .is-end { margin: 0; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="top"><div class="ui-spread"><h1>Card payments fail</h1><span class="ui-muted ui-num" id="run"></span></div><div class="pro"><progress class="ui-progress" id="bar" max="7" value="0" aria-label="Steps done"></progress><span class="ui-small ui-num" id="n"></span></div></header>
+  <div class="two"><div><div id="end" class="ui-stack" hidden></div><ol class="steps" id="steps"></ol></div>
+    <aside class="side"><h2>Stuck? Call</h2><ul><li class="who"><b>Priya Raghunathan</b><span class="ui-small ui-muted">Shop software</span><a class="ui-link" href="#x">0491 570 156</a></li><li class="who"><b>Payment provider</b><span class="ui-small ui-muted">Day and night, customer 20418</span><a class="ui-link" href="#x">1800 975 711</a></li></ul></aside></div>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id), STEPS = [
+    ['Say that you are on it', 'Write “I am looking at the card payments” in the shop problems channel, so that nobody starts a second time.', 'Your message, with a thumb from Priya or Tom.', 'Open the channel', 'Nobody answers? Go on. Call Priya at step 4.'],
+    ['Check how many payments fail', 'Look at the last 100 card payments.', 'The share that failed. More than 5 of 100 is a real problem.', 'Open payments', 'Under 5 of 100? Then it is single cards, not the shop. Stop here and close this runbook.'],
+    ['Put up the notice in the shop', 'Switch on “Card payments are down, please pay by bank transfer”.', 'The notice on top of the checkout, also on a phone.', 'Open notices', 'It does not show? Clear the shop’s cache under Settings, then look again.'],
+    ['Look for what changed', 'Open the list of versions. Did a new one go live in the hour before it started?', 'Version number, time, and who put it live.', 'Open versions', 'Nothing new? Then it is probably the payment provider. Call them now, number at the side.'],
+    ['Go back to the version before', 'Press “Go back” beside the version that was live before. It takes about 2 minutes and the shop stays open.', '“Version 411 is live” at the top of the list.', 'Open versions', 'It stops with an error? Do not try a second time. Call Priya.'],
+    ['Check that payments work again', 'Buy the test item for $1 with the shop’s own card. Then look at the last 100 payments again.', 'Your test order, and fewer than 1 of 100 failing for 5 minutes.', 'Open the test item', 'Still failing? Go back to step 4 and look one version further.'],
+    ['Take the notice down', 'Switch off the notice and write in the channel that payments work again.', 'The checkout without a notice.', 'Open notices', 'The notice stays? Clear the shop’s cache.'],
+  ];
+  let done = [], skip = [], help = false, begun = 0, base = 0; const t0 = performance.now();
+  const clock = (m) => `${Math.floor(m / 60) - (m >= 780 ? 12 : 0)}:${String(m % 60).padStart(2, '0')} pm`, now = () => 864 + base + Math.floor((performance.now() - t0) / 60000), cur = () => STEPS.findIndex((_, i) => done[i] == null && !skip[i]);
+  function draw(focus) {
+    const at = cur(), n = STEPS.filter((_, i) => done[i] != null || skip[i]).length;
+    $('steps').innerHTML = STEPS.map(([name, how, see, open, else_], i) => { const d = done[i] != null, on = i === at && begun; return `<li class="${d ? 'is-done' : skip[i] ? 'is-skip' : on ? 'is-now' : ''}"${on ? ' aria-current="step"' : ''}><input class="ui-check" type="checkbox" id="s${i}" data-i="${i}"${d ? ' checked' : ''}${begun ? '' : ' disabled'}><label for="s${i}">${name}</label><span class="at ui-num">${d ? `Malik, ${clock(done[i])}` : skip[i] ? 'Skipped' : ''}</span>${on ? `<div class="how"><p>${how}</p><p class="see ui-muted">${ui.icon('eye', 'sm')}<span>You should see: ${see}</span></p>${help ? `<div class="ui-alert ui-alert--warn"><div class="ui-alert__body"><p>${else_}</p></div></div>` : ''}<div class="acts"><button class="ui-btn ui-btn--primary" data-do="done">Done, next step</button><button class="ui-btn" data-do="open">${open}${ui.icon('external', 'sm')}</button>${help ? '' : '<button class="ui-btn ui-btn--ghost" data-do="help">It does not look like that</button>'}<button class="ui-btn ui-btn--ghost is-end" data-do="skip">Skip</button></div></div>` : ''}</li>`; }).join('');
+    $('bar').value = n; $('n').textContent = begun ? `${n} of 7` : '7 steps'; const e = $('end'); e.hidden = !!begun && at >= 0;
+    if (!begun) e.innerHTML = '<p>Use this when more than 5 of 100 card payments fail for 5 minutes. It usually takes 20 to 30 minutes.</p><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" data-do="begin">Start now</button></div>';
+    else if (at < 0) e.innerHTML = `<div class="ui-alert ui-alert--good">${ui.icon('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">All steps are done</p><p>It took ${now() - begun} minutes. The times are kept for the review.</p></div></div><div class="acts"><button class="ui-btn ui-btn--primary" data-do="review">Write the review</button></div>`;
+    tick(); if (focus) { const el = document.querySelector('.is-now [data-do="done"], #end .ui-btn'); if (el) { el.focus({ preventScroll: true }); (el.closest('li') || el).scrollIntoView({ block: 'nearest' }); } }
+  }
+  function tick() { $('run').textContent = begun ? `Started ${clock(begun)}, ${now() - begun} min ago` : ''; }
+  function mark(i, on) { if (on) { done[i] = now(); skip[i] = false; } else { done[i] = null; } help = false; const fromNow = document.activeElement?.dataset?.do; draw(!!fromNow); if (!fromNow) $(`s${i}`)?.focus({ preventScroll: true }); const c = cur(); ui.settle(document.querySelector('.is-now .acts')); ui.say(c < 0 ? 'All steps are done' : `Next: ${STEPS[c][0]}`); }
+  $('steps').addEventListener('change', (e) => { if (e.target.matches('.ui-check')) mark(+e.target.dataset.i, e.target.checked); });
+  document.querySelector('.two').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-do]'); if (!b) return; const d = b.dataset.do, i = cur();
+    if (d === 'done') mark(i, true); if (d === 'begin') { begun = now(); draw(true); } if (d === 'help') { help = true; draw(true); ui.say(STEPS[i][4]); } if (d === 'open') ui.toast(`${b.textContent.replace('Open ', '').replace(/^./, (c) => c.toUpperCase())} would open in a new tab`); if (d === 'review') ui.toast('The review starts with the times of these 7 steps');
+    if (d === 'skip') { skip[i] = true; help = false; draw(true); ui.toast(`Skipped: ${STEPS[i][0].toLowerCase()}`, { action: 'Undo', onAction() { skip[i] = false; draw(true); } }); }
+  });
+  setInterval(tick, 5000);
+  document.addEventListener('ui:state', () => { const s = ui.state; help = s === 'looks-different'; skip = []; begun = 849; base = 0; done = [850, 852, 854]; if (s === 'not-started') { begun = 0; done = []; } if (s === 'all-done') { base = 16; done = [850, 852, 854, 864, 871, 878, 880]; } if (s === 'one-skipped') { done = [850, 852, null, 860]; skip[2] = true; } draw(); });
+</script>
+</body>
+</html>

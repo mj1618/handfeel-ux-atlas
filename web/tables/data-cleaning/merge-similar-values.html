@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merge similar values</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+html, body { height: 100%; } body { margin: 0; }
+  .tool { background: var(--surface); height: 100%; min-height: 560px; display: grid; grid-template-rows: auto minmax(0, 1fr); }
+  .top { display: flex; align-items: center; gap: var(--sp-2) var(--sp-3); padding: var(--sp-3) var(--sp-6); border-bottom: 1px solid var(--line); flex-wrap: wrap; } .top h1 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); } .top .ui-two { flex: 1 1 200px; min-width: 0; }
+  .body { display: grid; grid-template-columns: minmax(0, 1fr) 348px; min-height: 0; } .body > * { min-width: 0; min-height: 0; } .side { border-left: 1px solid var(--line); overflow: auto; padding: var(--sp-5); position: relative; }
+  .work { display: grid; grid-template-rows: auto minmax(0, 1fr); } .say { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; padding: var(--sp-2) var(--sp-6); min-height: 48px; box-sizing: border-box; } .say p { margin: 0; flex: 1 1 200px; min-width: 0; }
+  .grid { overflow: auto; outline-offset: -2px; border-top: 1px solid var(--line); } .grid table { width: max-content; min-width: 100%; border-radius: 0; } .grid td { white-space: pre; } .grid :is(th, td):first-child { padding-left: var(--sp-6); }
+  .grid s { color: var(--text-muted); margin-right: 6px; text-decoration-color: var(--text-muted); } .grid td.is-new { background: var(--wash-accent); } .grid tr.is-gone td { color: var(--text-muted); text-decoration: line-through; background: var(--wash-1); } .grid td.is-bad { background: color-mix(in oklab, var(--warn) 12%, var(--surface)); }
+  .more { padding: var(--sp-3) var(--sp-6); }
+  @media (max-width: 859px) { .top, .say { padding-inline: var(--sp-4); } .body { grid-template-columns: minmax(0, 1fr); } .side { border: 0; padding: var(--sp-4); } .grid :is(th, td):first-child { padding-left: var(--sp-4); } }
+  .tool { grid-template-rows: auto minmax(0, 1fr) auto; } .how { display: flex; align-items: center; gap: var(--sp-2) var(--sp-4); flex-wrap: wrap; margin-bottom: var(--sp-4); } .how p { margin: 0; flex: 1 1 220px; }
+  .area { overflow: auto; } .in { max-width: 980px; margin: 0 auto; padding: var(--sp-5) var(--sp-6) var(--sp-10); } .in h2 { font-size: var(--fs-16); line-height: var(--lh-16); margin: var(--sp-8) 0 var(--sp-2); }
+  .heads, .group { display: grid; grid-template-columns: 28px minmax(0, 1fr) 20px minmax(0, 1fr); gap: var(--sp-4); } .heads { padding-bottom: var(--sp-2); font-size: var(--fs-13); font-weight: var(--fw-strong); color: var(--text-muted); } .group { padding: var(--sp-4) 0; border-top: 1px solid var(--line); align-items: start; } .group > .ui-check { margin-top: 9px; } .group > .ui-icon { margin-top: 9px; color: var(--text-muted); }
+  .vals { list-style: none; margin: 0; padding: 0; } .vals li { display: flex; align-items: center; gap: var(--sp-1); min-height: 32px; } .vals .v { flex: 0 1 auto; min-width: 0; border: 0; background: none; font: inherit; color: var(--text); text-align: left; padding: 3px var(--sp-2); margin-left: calc(var(--sp-2) * -1); border-radius: var(--r-md); cursor: pointer; overflow-wrap: anywhere; white-space: pre-wrap; } .vals .v:hover { background: var(--wash-1); } .vals .v[aria-pressed="true"] { font-weight: var(--fw-strong); } .vals .n { color: var(--text-muted); font-size: var(--fs-13); flex: none; } .vals .ui-btn { margin-left: auto; }
+  .group.is-off .v, .group.is-off .n { color: var(--text-muted); } .bar { display: flex; align-items: center; justify-content: flex-end; gap: var(--sp-3); flex-wrap: wrap; padding: var(--sp-3) var(--sp-6); border-top: 1px solid var(--line); } .bar p { margin: 0; flex: 1 1 200px; }
+  .alone { list-style: none; margin: 0; padding: 0; } .alone li { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-1) 0; border-top: 1px solid var(--line); } .alone span:first-child { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  @media (max-width: 699px) { .in { padding: var(--sp-4) var(--sp-4) var(--sp-8); } .heads { display: none; } .group { grid-template-columns: 28px minmax(0, 1fr); gap: var(--sp-2) var(--sp-3); } .group > .ui-icon { display: none; } .group .ui-field { grid-column: 2; } .vals li { min-height: 44px; } .vals .v { min-height: 44px; } .bar { padding: var(--sp-3) var(--sp-4); } .bar .ui-btn { flex: 1; } } @media (min-width: 700px) { .group .ui-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+</style>
+</head>
+<body>
+<main class="tool">
+  <header class="top"><span class="ui-two"><h1>Merge similar suppliers</h1><small id="sum"></small></span></header>
+  <div class="area" tabindex="-1"><div class="in"><div id="find"><div class="how"><p>Press a spelling to use it, or type the right one.</p><span class="ui-row"><span class="ui-small" id="how-l">Match</span><span class="ui-segment" id="how" role="group" aria-labelledby="how-l"><button aria-pressed="false" data-value="0">Same letters</button><button aria-pressed="true" data-value="1">Typing errors</button><button aria-pressed="false" data-value="2">Similar</button></span></span></div>
+    <div class="heads" aria-hidden="true"><span></span><span>Found in the table</span><span></span><span>Becomes</span></div><div id="groups"></div></div><div id="rest"></div></div></div>
+  <footer class="bar" data-ui-foot><p id="say" aria-live="polite"></p><button class="ui-btn ui-btn--primary" id="go"></button></footer>
+</main>
+<div class="ui-menu ui-menu--sheet" id="m-same" popover aria-label="Same as"></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, ic = ui.icon;
+const n1 = (n, one, many = one + 's') => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+/* ---------- The same 412 supplier bills in every option, as an old system exported them ---------- */
+const COLS = [['no', 'Bill'], ['supplier', 'Supplier'], ['date', 'Date'], ['amount', 'Amount'], ['status', 'Status'], ['contact', 'Contact']];
+const ROWS = (() => {
+  let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647, pick = (a) => a[Math.floor(rnd() * a.length)];
+  const people = [
+    [['Harbour Bakery', 'harbour bakery', 'Harbour  Bakery ', 'HARBOUR BAKERY', 'Harbor Bakery'], 'Priya Raghunathan', 'harbourbakery'],
+    [['Harbour Brewery'], 'Tom Aldous', 'harbourbrewery'],
+    [['Northside Paper Co', 'Northside Paper Co.', 'Northside Paper Company', 'northside paper co'], 'Imogen Kerr', 'northsidepaper'],
+    [['Okafor and Daughters', 'Okafor & Daughters', 'Okafor and Daugthers'], 'Chidi Okafor', 'okafor'],
+    [['Bellbird Coffee Roasters', ' Bellbird Coffee Roasters', 'Bellbird Coffe Roasters'], 'Ailsa McKinnon', 'bellbird'],
+    [['Lindqvist Refrigeration and Electrical Services', 'Lindqvist Refrigeration & Electrical Services'], 'Maja Lindqvist', 'lindqvist'],
+    [['Marchetti Produce', 'MARCHETTI PRODUCE', 'Marchetti produce'], 'Ondine Marchetti', 'marchetti'],
+    [['Fitzroy Linen'], 'Malik Osei', 'fitzroylinen'], [['Pellrowe Print', 'Pelrowe Print'], 'Margaux Oyelaran', 'pellrowe'], [['Tidewater Cleaning'], 'Rosa Vance', 'tidewater']];
+  const M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], two = (n) => String(n).padStart(2, '0'), rows = [];
+  for (let i = 0; rows.length < 412; i++) {
+    if (i > 8 && i % 67 === 9) { rows.push({ no: '', supplier: '', contact: '', date: '', amount: '', status: '' }); continue; }
+    if (i > 5 && i % 37 === 6) { rows.push({ ...rows.at(-2) }); continue; }
+    const p = pick(people), name = i < 2 || rnd() < .62 ? p[0][0] : pick(p[0]), d = 1 + Math.floor(rnd() * 28), m = Math.floor(rnd() * 12), v = 40 + Math.floor(rnd() * 480000) / 100, how = i === 0 ? 0 : i === 1 ? 1 : i === 2 ? 2 : Math.floor(rnd() * 3), as = Math.floor(rnd() * 3);
+    const money = v.toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    rows.push({ no: 'B-' + (2041 + i), supplier: name, contact: `${p[1]} <${p[1].split(' ')[0].toLowerCase()}@${p[2]}.example>`,
+      date: i % 140 === 30 ? '31/11/2026' : [`${d}/${m + 1}/2026`, `2026-${two(m + 1)}-${two(d)}`, `${d} ${M[m]} 2026`][how],
+      amount: i % 190 === 24 ? 'to follow' : [v.toFixed(2), '$' + money, money + ' AUD'][as], status: pick(['Paid', 'Paid', 'Paid', 'paid', 'PAID', 'Unpaid', 'Unpaid', 'unpaid ']) });
+  }
+  return rows.map((r, i) => ({ id: i, ...r }));
+})();
+/* ---------- What can be done to it. Every step is a small record, and the table is worked out again from the first row. ---------- */
+const tidy = (s) => s.trim().replace(/\s+/g, ' '), MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+function asDate(s, monthFirst) {
+  let m, y, mo, d; s = s.trim();
+  if ((m = s.match(/^(\d{4})-(\d\d)-(\d\d)$/))) [y, mo, d] = [+m[1], +m[2], +m[3]];
+  else if ((m = s.match(/^(\d+)\/(\d+)\/(\d{4})$/))) [d, mo, y] = monthFirst && +m[2] < 32 && +m[1] < 13 ? [+m[2], +m[1], +m[3]] : [+m[1], +m[2], +m[3]];
+  else if ((m = s.match(/^(\d+) (\w{3}) (\d{4})$/))) [d, mo, y] = [+m[1], MONTHS.indexOf(m[2]) + 1, +m[3]];
+  const t = new Date(y, mo - 1, d); return y && mo > 0 && t.getMonth() === mo - 1 ? `${d} ${MONTHS[mo - 1]} ${y}` : null;
+}
+const asMoney = (s) => { const t = s.replace(/[$,\s]|AUD/g, ''); return t && !isNaN(t) ? (+t).toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : null; };
+const small = new Set(['and', 'of', 'the']), asName = (s) => tidy(s).toLowerCase().replace(/[^\s]+/g, (w, i) => (i && small.has(w) ? w : w[0].toUpperCase() + w.slice(1)));
+const EACH = { tidy, name: asName, sentence: (s) => { const t = tidy(s).toLowerCase(); return t && t[0].toUpperCase() + t.slice(1); }, money: asMoney, date: (s, st) => asDate(s, st.monthFirst), replace: (s, st) => (st.whole ? (s === st.find ? st.to : s) : st.find ? s.split(st.find).join(st.to) : s) };
+function run(t, st) {   /* t: { cols, rows }. Gives the next table, and what this step did */
+  const out = { cols: t.cols, rows: t.rows, was: new Map(), gone: [], bad: [] }, col = t.cols.find((c) => c[0] === st.col);
+  if (st.col && !col) return { ...out, error: `There is no ${COLS.find((c) => c[0] === st.col)[1]} column here any more` };
+  if (EACH[st.op]) out.rows = t.rows.map((r) => {
+    const old = r[st.col]; if (!old) return r; const now = EACH[st.op](old, st);
+    if (now === null) { out.bad.push(r.id); return r; } if (now === old) return r; out.was.set(r.id + st.col, old); return { ...r, [st.col]: now }; });
+  const keep = (fn) => { out.rows = t.rows.filter((r, i) => fn(r, i) || (out.gone.push(r.id), false)); }, seen = new Set();
+  if (st.op === 'blank') keep((r) => t.cols.some((c) => r[c[0]].trim())); if (st.op === 'filled') keep((r) => r[st.col].trim());
+  if (st.op === 'twice') keep((r) => !r[st.col] || (!seen.has(r[st.col]) && seen.add(r[st.col])));
+  if (st.op === 'drop') keep((r) => r[st.col] !== st.find); if (st.op === 'keep') keep((r) => r[st.col] === st.find);
+  if (st.op === 'rename') out.cols = t.cols.map((c) => (c === col ? [c[0], st.to] : c)); if (st.op === 'remove') out.cols = t.cols.filter((c) => c !== col);
+  return out;
+}
+const START = { cols: COLS, rows: ROWS };
+/* ---------- Which spellings belong together ---------- */
+const BASE = ROWS.filter((r) => r.no); let rows = BASE, level = 1, groups = [], alone = [], uid = 1, menuFor, merged = null;
+const bare = (s) => tidy(s).toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9 ]/g, ''), marks = (s) => bare(s).split(' ').sort().join(' ');
+function far(a, b) { let p = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { const q = [i]; for (let j = 1; j <= b.length; j++) q[j] = Math.min(p[j] + 1, q[j - 1] + 1, p[j - 1] + (a[i - 1] !== b[j - 1])); p = q; } return p[b.length]; }
+const near = (a, b, l) => { const x = marks(a), y = marks(b); if (x === y) return 0; const d = far(bare(a), bare(b)); return d <= 2 ? 1 : d <= Math.max(3, Math.min(a.length, b.length) * .25) ? 2 : 9; };
+const counts = () => { const m = new Map(); for (const r of rows) m.set(r.supplier, (m.get(r.supplier) || 0) + 1); return [...m].map(([v, n]) => ({ v, n })).sort((a, b) => b.n - a.n); };
+function group() {
+  const vals = counts(), sets = []; for (const x of vals) { const hit = sets.find((s) => s.some((y) => near(x.v, y.v, level) <= level)); if (hit) hit.push(x); else sets.push([x]); }
+  groups = sets.filter((s) => s.length > 1).map((s) => ({ k: uid++, vals: s, to: s[0].v.trim(), on: s.every((x) => s.some((y) => y !== x && near(x.v, y.v) < 2)), }));
+  groups.sort((a, b) => (b.on - a.on) || rowsOf(b) - rowsOf(a)); alone = sets.filter((s) => s.length === 1).map((s) => s[0]);
+}
+const rowsOf = (g) => g.vals.reduce((n, x) => n + (x.v === g.to ? 0 : x.n), 0), see = (v) => (v !== v.trim() ? v.replace(/^ +| +$/g, (m) => '␣'.repeat(m.length)) : v).replace(/ {2,}/g, (m) => '␣'.repeat(m.length));
+const picture = (g) => `<ul class="vals">${g.vals.map((x, i) => `<li><button class="v" type="button" data-use="${i}" aria-pressed="${x.v === g.to}" aria-label="Use ${esc(x.v.trim())}, ${n1(x.n, 'row')}">${esc(see(x.v))}</button><span class="n">${x.n}</span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-out="${i}" aria-label="${esc(x.v.trim())} is something else, leave it out">${ic('x', 'sm')}</button></li>`).join('')}</ul>`;
+function drawGroup(g) { return `<div class="group${g.on ? '' : ' is-off'}" data-g="${g.k}" role="group" aria-label="${esc(g.vals[0].v.trim())}"><input class="ui-check" type="checkbox" ${g.on ? 'checked' : ''} aria-label="Merge ${esc(g.vals[0].v.trim())}">${picture(g)}${ic('arrow-right')}<div class="ui-field"><label class="ui-label" for="to${g.k}">Becomes</label><input class="ui-input" id="to${g.k}" value="${esc(g.to)}" autocomplete="off"></div></div>`; }
+function foot() { const on = groups.filter((g) => g.on && g.to.trim()), n = on.reduce((a, g) => a + rowsOf(g), 0), all = counts().length; $('#sum').textContent = merged ? `${n1(all, 'supplier')} in ${n1(rows.length, 'row')}` : `${all} spellings in ${n1(rows.length, 'row')}`;
+  $('#say').textContent = merged ? `${n1(merged.n, 'row')} changed` : on.length ? `${n1(n, 'row')} will change. ${all} spellings become ${all - on.reduce((a, g) => a + g.vals.length - 1, 0)}.` : 'Tick a group to merge it.'; const b = $('#go'); b.textContent = merged ? 'Look for more' : on.length ? `Merge ${n1(on.length, 'group')}` : 'Merge'; b.disabled = !merged && !on.length; b.className = merged ? 'ui-btn' : 'ui-btn ui-btn--primary'; }
+function draw() {
+  $('#find').hidden = !!merged; $('#groups').innerHTML = groups.length ? groups.map(drawGroup).join('') : `<div class="ui-empty"><h3>No similar spellings</h3><p>Every supplier is written one way. A looser match may still find some.</p></div>`; $('.heads').hidden = !groups.length;
+  $('#rest').innerHTML = merged ? `<div class="ui-alert ui-alert--good">${ic('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">Merged. ${n1(counts().length, 'supplier')} left</p></div><button class="ui-btn ui-btn--sm" id="undo">Undo</button></div><ul class="alone" style="margin-top:var(--sp-5)">${counts().map((x) => `<li><span>${esc(x.v)}</span><span class="ui-num ui-muted">${n1(x.n, 'row')}</span></li>`).join('')}</ul>`
+    : alone.length ? `<h2>Left as they are</h2><ul class="alone">${alone.map((x, i) => `<li><span>${esc(x.v)}</span><span class="ui-num ui-muted">${n1(x.n, 'row')}</span>${groups.length ? `<button class="ui-btn ui-btn--sm" data-same="${i}" data-ui-menu="m-same" data-ui-align="end">Same as...</button>` : ''}</li>`).join('')}</ul>` : ''; foot(); }
+const G = (el) => groups.find((g) => g.k === +el.closest('[data-g]')?.dataset.g);
+function again(g, focus) { const el = $(`[data-g="${g.k}"]`); $('.vals', el).outerHTML = picture(g); el.classList.toggle('is-off', !g.on); $('.ui-check', el).checked = g.on; foot(); if (focus) $(focus, el)?.focus(); }
+$('#groups').addEventListener('click', (e) => { const u = e.target.closest('[data-use]'), o = e.target.closest('[data-out]'); if (u) { const g = G(u); g.to = g.vals[u.dataset.use].v.trim(); g.on = true; ui.write($('.ui-input', u.closest('.group')), g.to); again(g, `[data-use="${u.dataset.use}"]`); }
+  if (o) { const g = G(o), [x] = g.vals.splice(+o.dataset.out, 1); alone.unshift(x); if (g.vals.length < 2) { alone.unshift(...g.vals); groups = groups.filter((y) => y !== g); } else if (g.to === x.v.trim()) g.to = g.vals[0].v.trim(); draw(); ui.say(`${x.v} is left as it is`); $(`[data-g="${g.k}"] .ui-input`)?.focus(); } });
+$('#groups').addEventListener('input', (e) => { const g = G(e.target); if (e.target.type === 'checkbox') { g.on = e.target.checked; e.target.closest('.group').classList.toggle('is-off', !g.on); foot(); } else { g.to = e.target.value; if (g.to.trim()) g.on = true; again(g); } });
+$('#how').addEventListener('ui:change', (e) => { level = +e.detail.value; group(); draw(); ui.say(n1(groups.length, 'group')); });
+document.addEventListener('click', (e) => { const s = e.target.closest('[data-same]'); if (s) { menuFor = alone[+s.dataset.same]; $('#m-same').innerHTML = groups.map((g) => `<button class="ui-menu__item" data-k="${g.k}"><span>${esc(g.to)}</span></button>`).join(''); } }, true);
+$('#m-same').onclick = (e) => { const b = e.target.closest('[data-k]'); if (!b) return; ui.hide($('#m-same')); const g = groups.find((x) => x.k === +b.dataset.k); g.vals.push(menuFor); g.on = true; alone = alone.filter((x) => x !== menuFor); draw(); $(`[data-g="${g.k}"] .ui-input`).focus(); };
+const merge = () => { const map = new Map(); groups.filter((g) => g.on && g.to.trim()).forEach((g) => g.vals.forEach((x) => map.set(x.v, g.to.trim()))); const before = rows; let n = 0; rows = rows.map((r) => (map.has(r.supplier) && map.get(r.supplier) !== r.supplier ? (n++, { ...r, supplier: map.get(r.supplier) }) : r)); merged = { n, before, groups, alone }; draw(); $('.area').scrollTop = 0; };
+$('#go').onclick = () => { if (merged) { merged = null; level = 2; $$('#how button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === '2')); group(); draw(); } else { merge(); $('#undo').focus(); ui.settle($('.bar')); } };
+$('#rest').addEventListener('click', (e) => { if (e.target.closest('#undo')) { rows = merged.before; groups = merged.groups; alone = merged.alone; merged = null; draw(); $('#go').focus(); } });
+document.addEventListener('ui:state', () => { rows = BASE; merged = null; level = ui.state === 'loose-match' ? 2 : 1; $$('#how button').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.value === level)); group(); if (ui.state === 'merged') merge(); if (ui.state === 'nothing-similar') { rows = BASE.filter((r) => /^(Fitzroy Linen|Tidewater Cleaning|Marchetti Produce|Harbour Bakery)$/.test(r.supplier)); group(); } draw(); });
+</script>
+</body>
+</html>

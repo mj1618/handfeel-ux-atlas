@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propose a term</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+[hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+h1, h2, h3, p, ul, ol { margin: 0; } main ul, main ol { padding: 0; list-style: none; } p { text-wrap: pretty; }
+h1 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.wrap { width: min(var(--w, 1080px), 100% - 64px); margin-inline: auto; } main { padding-block: 32px 56px; }
+.bar { border-bottom: 1px solid var(--line); } .bar .wrap { display: flex; align-items: center; gap: 4px 12px; min-height: 56px; } .bar p { color: var(--text-muted); } .bar .pos { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+.lg { color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-medium); display: block; margin-bottom: 6px; }
+.src { font-size: 22px; line-height: 32px; letter-spacing: -.005em; margin-bottom: 24px; overflow-wrap: anywhere; } textarea.de { font-size: 18px; line-height: 28px; padding: 12px 14px; min-height: 112px; resize: vertical; }
+.act { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
+@media (max-width: 860px) { .wrap { width: calc(100% - 32px); } main { padding-block: 20px 40px; } .src { font-size: 20px; line-height: 28px; margin-bottom: 16px; } .bar .wrap { min-height: 52px; } .bar .lang { display: none; } }
+/* this option */
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 32px 56px; align-items: start; } .cols h2 { margin-bottom: 8px; } .txt { font-size: 20px; line-height: 34px; max-width: 34em; } .txt u { text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 5px; } .txt u.new { text-decoration-style: dashed; text-decoration-color: var(--text); } .txt::selection, .txt *::selection { background: color-mix(in oklab, var(--accent) 28%, var(--surface)); }
+.lst { border-left: 1px solid var(--line); padding-left: 32px; } .lst li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); } .lst li:first-child { border-top: 0; } .lst small { color: var(--text-muted); font-size: var(--fs-13); } .lst li > span:first-child { display: grid; overflow-wrap: anywhere; }
+#bub { padding: 4px; min-width: 0; } #ff { display: contents; } .same { display: grid; gap: 4px; }
+.rev { max-width: 760px; } .rev > li { padding: 20px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 24px; } .rev strong { font-size: 18px; line-height: 26px; } .rev .ui-row { align-self: start; } .rev q { quotes: none; } .rev mark { background: var(--wash-accent); color: inherit; }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); } .lst { border-left: 0; padding-left: 0; } .txt { font-size: 18px; line-height: 32px; } .rev > li { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap"><h1>Invoices help page</h1><p class="lang">English to German</p></div></header>
+<main class="wrap" id="m"><div class="cols"><section><span class="lg">English</span><p class="txt" id="txt"></p><div class="act" style="margin-top:20px"><button class="ui-btn ui-btn--lg" id="open"><i data-ui-icon="plus"></i>Propose a term</button><span class="ui-muted">or mark a word in the text</span></div></section>
+<aside class="lst"><h2>Terms on this page</h2><ul id="list"></ul></aside></div></main>
+<div class="ui-popover" id="bub" popover="manual"><button class="ui-btn ui-btn--primary" id="bubb">Propose as a term</button></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="dlg"><button class="ui-sheet__grip" type="button"></button><form id="ff" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title">Propose a term</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack ui-stack--lg">
+<div class="ui-field"><label class="ui-label" for="en">English</label><input class="ui-input" id="en" autocomplete="off" aria-describedby="en-e"><p class="ui-error" id="en-e" hidden></p></div><div class="ui-alert" id="same" hidden></div>
+<label class="ui-choice"><input class="ui-check" type="checkbox" id="keep"><span>Do not translate it, such as a product name</span></label>
+<div class="ui-field" id="def"><label class="ui-label" for="de">German</label><input class="ui-input" id="de" lang="de" autocomplete="off" spellcheck="false" aria-describedby="de-e"><p class="ui-error" id="de-e" hidden></p></div>
+<div class="ui-field"><label class="ui-label" for="why">Why this word? <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="why" rows="2"></textarea></div></div>
+<div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="send">Send to Jana</button></div></form></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+/* the page to translate */
+const DOC = [
+  ['Send the invoice to your customer by email.', 'Senden Sie die Rechnung per E-Mail an Ihren Kunden.'],
+  ['You can change the due date until the invoice is paid.', 'Sie können das Fälligkeitsdatum ändern, bis die Rechnung bezahlt ist.'],
+  ['Harrow Pay sends a reminder three days after the due date.', 'Harrow Pay sendet drei Tage nach dem Fälligkeitsdatum eine Zahlungserinnerung.'],
+  ['Create a credit note if the customer returns an item.', 'Erstellen Sie eine Gutschrift, wenn der Kunde einen Artikel zurückgibt.'],
+  ['Drafts are deleted after 90 days.', 'Entwürfe werden nach 90 Tagen gelöscht.'],
+  ['Only the owner can cancel an invoice.', 'Nur der Inhaber kann eine Rechnung stornieren.'],
+  ['The customer pays by card or bank transfer.', 'Der Kunde zahlt per Karte oder Überweisung.'],
+  ['Choose a date and press Save.', 'Wählen Sie ein Datum und drücken Sie auf Speichern.']];
+/* the agreed words: en = as found in the text, de = every form that counts, no = words that are not allowed */
+const TERMS = [
+  { en: ['Harrow Pay'], de: ['Harrow Pay'], keep: true, no: ['Harrow-Zahlung', 'Harrow Zahlung'], why: 'Our product name. It stays the same in every language.' },
+  { en: ['invoice', 'invoices'], de: ['Rechnung', 'Rechnungen'], no: ['Faktura'] },
+  { en: ['due date', 'due dates'], de: ['Fälligkeitsdatum'], no: ['Verfallsdatum', 'Ablaufdatum'], why: 'Verfallsdatum is what stands on food.' },
+  { en: ['reminder', 'reminders'], de: ['Zahlungserinnerung', 'Zahlungserinnerungen'], no: ['Mahnung', 'Mahnungen'], why: 'A Mahnung is a formal demand. Ours is friendly.' },
+  { en: ['credit note', 'credit notes'], de: ['Gutschrift', 'Gutschriften'], no: ['Kreditnote'] },
+  { en: ['customer', 'customers'], de: ['Kunde', 'Kunden'], no: ['Klient', 'Klienten'] },
+  { en: ['draft', 'drafts'], de: ['Entwurf', 'Entwürfe', 'Entwürfen'], no: ['Draft', 'Drafts'] }];
+const word = (list, flags = 'i') => new RegExp(`(?<![\\p{L}\\p{N}-])(?:${[...list].sort((a, b) => b.length - a.length).join('|')})(?![\\p{L}\\p{N}])`, flags + 'u');
+/* what stands in this sentence, in its order, and how the translation deals with it */
+const termsIn = (en, de) => TERMS.map((t) => { const a = en.match(word(t.en)), bad = de.match(word(t.no, '')), ok = word(t.de, '').test(de); return a && { t, at: a.index, found: a[0], bad: bad?.[0], ok: ok && !bad }; }).filter(Boolean).sort((a, b) => a.at - b.at);
+/* put a word in at the text cursor, with a space on each side if one is missing; undo keeps working */
+const insert = (f, w) => { const a = f.selectionStart, b = f.selectionEnd, v = f.value, l = a && !/[\s(„]$/.test(v.slice(0, a)) ? ' ' : '', r = v[b] && !/[\s.,;:!?)]/.test(v[b]) ? ' ' : ''; ui.write(f, v.slice(0, a) + l + w + r + v.slice(b)); f.focus(); const p = a + (l + w).length; f.setSelectionRange(p, p); f.dispatchEvent(new Event('input', { bubbles: true })); };
+const replace = (f, a, b) => { const i = f.value.search(word([a], '')); if (i < 0) return; ui.write(f, f.value.slice(0, i) + b + f.value.slice(i + a.length)); f.focus(); f.setSelectionRange(i + b.length, i + b.length); f.dispatchEvent(new Event('input', { bubbles: true })); };
+/* this option */
+const TEXT = 'Turn on the bank feed and paid invoices are matched for you. A customer can also pay a deposit first. The deposit is taken off the final invoice. If something is left over, write a credit note.';
+let P = ui.state === 'proposed' ? [{ en: 'bank feed', de: 'Bankabgleich', why: 'Say what it does, not how.' }] : [];
+const plain = (s) => s.toLowerCase().trim(), known = (w) => TERMS.find((t) => t.en.includes(plain(w)) || t.en[0] === w.trim());
+const paint = () => { const W = [...TERMS.flatMap((t) => t.en.map((w) => [w, ''])), ...P.map((p) => [p.en, 'new'])]; $('#txt').innerHTML = esc(TEXT).replace(word(W.map((w) => w[0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), 'gi'), (m) => `<u class="${P.some((p) => plain(p.en) === plain(m)) ? 'new' : ''}">${m}</u>`); $('#list').innerHTML = P.map((p, i) => `<li><span><small>${esc(p.en)}</small><b lang="de">${esc(p.keep ? p.en : p.de)}</b><small>Waits for Jana</small></span><button class="ui-btn ui-btn--sm" data-back="${i}" aria-label="Take back ${esc(p.en)}">Take back</button></li>`).join('') + termsIn(TEXT, '').map((x) => `<li><span><small>${x.t.en[0]}</small><b lang="de">${x.t.de[0]}</b></span></li>`).join(''); };
+const bub = $('#bub'); let picked = '';
+const sel = () => { const s = getSelection(), t = $('#txt'); if (!t || s.isCollapsed || !s.rangeCount || !t.contains(s.anchorNode) || !t.contains(s.focusNode)) return ''; const w = String(s).trim().replace(/^[\s.,;:]+|[\s.,;:]+$/g, ''); return w && w.split(/\s+/).length <= 5 ? w : ''; };
+const watch = () => { const w = sel(); if (!w) { if (!bub.contains(document.activeElement)) { ui.hide(bub); picked = ''; } return; } picked = w; $('#bubb').textContent = known(w) ? `Already a term: ${known(w).de[0]}` : `Propose “${w}”`; const r = getSelection().getRangeAt(0).getClientRects(), l = r[r.length - 1]; ui.show(bub, $('#txt'), { at: { x: l.left, y: l.bottom + 6 }, manual: true }); };
+document.addEventListener('pointerup', () => setTimeout(watch, 10)); document.addEventListener('selectionchange', () => { clearTimeout(watch.t); watch.t = setTimeout(watch, 250); });
+bub.addEventListener('mousedown', (e) => e.preventDefault());
+const same = () => { const v = $('#en').value, t = known(v), p = P.find((x) => plain(x.en) === plain(v)); $('#same').hidden = !t && !p; if (t || p) $('#same').innerHTML = `${ui.icon('info')}<div class="ui-alert__body"><p class="ui-alert__title">${p ? 'You have proposed this already' : `Already a term: ${t.de[0]}`}</p><p>${p ? 'Jana has it.' : 'Send a new word only if this one is wrong, and say why.'}</p></div>`; return { t, p }; };
+const open = (w, by) => { ui.hide(bub); $('#ff').reset(); $('#en').value = w; $('#def').hidden = false; ['en', 'de'].forEach((i) => err(i, '')); same(); ui.open('dlg', by); (w ? $('#de') : $('#en')).focus(); };
+const err = (i, t) => { const e = document.getElementById(i + '-e'), f = document.getElementById(i); e.hidden = !t; e.innerHTML = t ? `${ui.icon('alert', 'sm')}<span>${t}</span>` : ''; if (t) f.setAttribute('aria-invalid', 'true'); else f.removeAttribute('aria-invalid'); return !t; };
+$('#open').onclick = (e) => open(sel() || picked, e.currentTarget); $('#bubb').onclick = () => open(picked, $('#open'));
+$('#en').addEventListener('input', () => { err('en', ''); same(); }); $('#de').addEventListener('input', () => err('de', '')); $('#keep').addEventListener('change', (e) => { $('#def').hidden = e.target.checked; err('de', ''); });
+$('#ff').addEventListener('submit', (e) => { e.preventDefault(); const en = $('#en').value.trim(), de = $('#de').value.trim(), keep = $('#keep').checked, { t, p } = same(); const a = err('en', !en ? 'Which word?' : p ? 'Take your first proposal back to change it' : ''), b = keep || err('de', !de ? 'How should it be in German?' : t && t.de.includes(de) ? 'This is the agreed word already' : ''); if (!a || !b) return $('#ff [aria-invalid=true]').focus(); const n = { en, de, keep, why: $('#why').value.trim() }; ui.close('dlg'); getSelection().removeAllRanges(); picked = ''; P.unshift(n); paint(); ui.toast(`Sent to Jana: ${en}`, { kind: 'good' }); });
+$('#m').addEventListener('click', (e) => { const b = e.target.closest('[data-back]'); if (!b) return; const i = +b.dataset.back, p = P.splice(i, 1)[0]; paint(); $('#open').focus(); ui.toast('Proposal taken back', { action: 'Undo', onAction() { P.splice(i, 0, p); paint(); } }); });
+paint();
+if (ui.state === 'default') addEventListener('load', () => { const t = $('#txt').firstChild, i = t.data.indexOf('bank feed'), r = document.createRange(); r.setStart(t, i); r.setEnd(t, i + 9); getSelection().removeAllRanges(); getSelection().addRange(r); watch(); });
+if (ui.state === 'form') { open('deposit', $('#open')); }
+if (ui.state === 'already-a-term') { open('invoice', $('#open')); }
+/* what the person who looks after the terms sees */
+if (ui.state === 'review') { let Q = [{ en: 'bank feed', de: 'Bankabgleich', why: 'Say what it does, not how.', who: 'Priya Raghunathan', at: 'Turn on the bank feed and paid invoices are matched for you.', n: 14 }, { en: 'deposit', de: 'Anzahlung', who: 'Oliver Brandt', at: 'A customer can also pay a deposit first.', n: 9 }, { en: 'Harrow Go', keep: 1, why: 'Name of the phone app.', who: 'Priya Raghunathan', at: 'Scan receipts with Harrow Go.', n: 3 }];
+  const show = () => { $('#m').innerHTML = Q.length ? `<h2 style="margin-bottom:12px">${Q.length} proposed ${Q.length === 1 ? 'term' : 'terms'}</h2><ul class="rev">${Q.map((q, i) => `<li><div><strong>${q.en} → ${q.keep ? 'not translated' : `<span lang="de">${q.de}</span>`}</strong><p><q>${esc(q.at).replace(q.en, '<mark>$&</mark>')}</q></p><p class="ui-small ui-muted">${q.who}, found ${q.n} times${q.why ? `. “${q.why}”` : ''}</p></div><div class="ui-row"><button class="ui-btn" data-no="${i}" aria-label="Decline ${q.en}">Decline</button><button class="ui-btn" data-yes="${i}" aria-label="Accept ${q.en}">Accept</button></div></li>`).join('')}</ul>` : '<div class="ui-empty"><h3>No proposals left</h3><p>New ones turn up here.</p></div>'; };
+  $('#m').addEventListener('click', (e) => { const b = e.target.closest('[data-yes], [data-no]'); if (!b) return; const yes = 'yes' in b.dataset, i = +(b.dataset.yes ?? b.dataset.no), q = Q.splice(i, 1)[0]; show(); ui.settle($('#m')); const h = $('#m h2, #m h3'); h.tabIndex = -1; h.focus(); ui.toast(yes ? `${q.en} is a term now` : `${q.en} declined. ${q.who.split(' ')[0]} is told.`, { action: 'Undo', onAction() { Q.splice(i, 0, q); show(); } }); }); $('h1').textContent = 'Terms, English to German'; $('.lang').textContent = 'For Jana Vogt, who looks after the terms'; show(); }
+</script>
+</body>
+</html>

@@ -85,3 +85,4 @@ Price on top, chart 300 px high, periods as a full-width row under it. Dragging 
 
 - [Stock page with key numbers first](https://mj1618.github.io/handfeel-ux-atlas/index/types/investor-pages/stock-page-key-numbers.md): Six questions, such as “Is it expensive?”, each with a number and a scale; a switch shows all numbers.
 - [Line chart with range buttons and dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/range-with-from-and-to.md) in Line charts and trends: Buttons for 1 month to all, and two boxes beside them for any other dates.
+- Alternative to [Stock price card](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-tickers/stock-price-card.md) in Share prices and share search: A small block with name, price now, change today and a tiny chart. Only the digits move.

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-ui-toasts="left" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frame with photo details</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .ed { display: grid; grid-template-columns: minmax(0, 1fr) 340px; height: 100dvh; } .stage { position: relative; display: grid; place-items: center; min-width: 0; min-height: 0; padding: 32px; background: var(--surface-2); } .stage canvas { display: block; max-width: 100%; max-height: calc(100dvh - 64px); box-shadow: var(--shadow); }
+  .side { display: flex; flex-direction: column; min-height: 0; background: var(--surface); border-left: 1px solid var(--line); } .ctl { flex: 1; min-height: 0; overflow: auto; padding: 24px; display: grid; gap: 22px; align-content: start; } .ctl h1 { margin: 0; font-size: var(--fs-20); } .foot { padding: 16px 24px; border-top: 1px solid var(--line); display: grid; gap: 8px; background: var(--surface); } .foot p { margin: 0; font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .foot .ui-row > :first-child { flex: 1; }
+  .set { border: 0; margin: 0; padding: 0; min-width: 0; } .set legend { padding: 0; margin-bottom: 8px; font-weight: 500; } .set .ui-segment { display: flex; } .set .ui-segment button { flex: 1 1 auto; white-space: nowrap; padding-inline: 6px; }
+  .sw { display: flex; flex-wrap: wrap; gap: 8px; } .sw label { position: relative; width: 36px; height: 36px; } .sw input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .sw i { display: block; width: 100%; height: 100%; border-radius: var(--r-md); border: 1px solid var(--line-press); background: var(--c); } .sw input:checked + i { outline: 2px solid var(--accent); outline-offset: 2px; } .sw input:focus-visible + i { outline: 3px solid var(--accent); outline-offset: 2px; } .sw .own i { display: grid; place-items: center; }
+  .stage.is-over::after { content: 'Drop the picture here'; position: absolute; inset: 12px; display: grid; place-items: center; border: 2px dashed var(--accent); border-radius: var(--r-lg); background: color-mix(in oklab, var(--accent) 12%, var(--surface)); font-weight: 600; }
+  @media (max-width: 860px) { html { --bar-bottom: 84px; } .ed { display: block; height: auto; } .stage { position: sticky; top: 0; z-index: 2; height: 46dvh; padding: 16px; } .stage canvas { max-height: calc(46dvh - 32px); } .side { display: block; border: 0; } .ctl { padding: 20px 16px; overflow: visible; } .foot { position: sticky; bottom: 0; z-index: 3; padding: 12px 16px; } .sw label { width: 44px; height: 44px; } }
+  .nobg { background: repeating-conic-gradient(var(--surface-2) 0 25%, var(--surface) 0 50%) 0 0 / 12px 12px !important; } .stage.is-clear canvas { box-shadow: none; background: repeating-conic-gradient(color-mix(in oklab, var(--text) 9%, var(--surface)) 0 25%, var(--surface) 0 50%) 0 0 / 20px 20px; }
+  .f { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 10px; align-items: center; } .f + .f { margin-top: 10px; } .f .ui-help { grid-column: 2; margin: 0; } .f input:not(:checked) ~ .ui-input { color: var(--text-muted); }
+</style>
+</head>
+<body>
+<main class="ed">
+  <div class="stage" id="stage"><canvas id="cv" role="img"></canvas></div>
+  <section class="side" aria-label="Frame">
+    <div class="ctl"><h1>Frame with details</h1>
+      <div class="ui-alert ui-alert--info" id="bare" hidden><i data-ui-icon="info"></i><div class="ui-alert__body"><p>This picture holds no details. Type what should stand under it.</p></div></div>
+      <fieldset class="set"><legend>Written under the photo</legend><div id="fields"></div></fieldset>
+      <fieldset class="set"><legend>Layout</legend><div class="ui-segment" id="lay"><button data-value="two" aria-pressed="true">Two sides</button><button data-value="mid" aria-pressed="false">Centred</button><button data-value="left" aria-pressed="false">Left</button></div></fieldset>
+      <fieldset class="set"><legend>Colour</legend><div id="col"></div></fieldset></div>
+    <div class="foot" data-ui-foot><div class="ui-row"><button class="ui-btn ui-btn--primary ui-btn--lg" id="save">Download</button><label class="ui-btn ui-btn--lg" style="position:relative;overflow:hidden">Other photo<input type="file" id="file" accept="image/*" aria-label="Choose another photo" style="position:absolute;inset:0;opacity:0;cursor:pointer"></label></div></div>
+  </section>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const hsl = (h, s, l, a = 1) => `hsl(${h} ${s}% ${l}% / ${a})`, rgb = (c, a = 1) => `rgb(${c.map(Math.round).join(' ')} / ${a})`, mk = (w, h) => { const c = document.createElement('canvas'); c.width = Math.round(w); c.height = Math.round(h); return c; };
+const seeded = (s) => () => ((s = Math.imul(s ^ (s >>> 15), 2246822519) + 1013904223 | 0) >>> 0) / 4294967296;
+/* The example photo is painted here: a lake between hills at the end of the day. */
+function paintPhoto(w = 1500, h = 1000, seed = 7, hue = 24) {
+  const c = mk(w, h), x = c.getContext('2d'), r = seeded(seed), hz = Math.round(h * .62), g = x.createLinearGradient(0, 0, 0, hz);
+  g.addColorStop(0, hsl(212, 42, 46)); g.addColorStop(.5, hsl(206, 38, 68)); g.addColorStop(.8, hsl(hue + 10, 68, 80)); g.addColorStop(1, hsl(hue, 78, 72)); x.fillStyle = g; x.fillRect(0, 0, w, hz);
+  const sx = w * .64, sy = hz * .7, s = x.createRadialGradient(sx, sy, 0, sx, sy, w * .36); s.addColorStop(0, hsl(44, 100, 94)); s.addColorStop(.07, hsl(42, 100, 84, .85)); s.addColorStop(1, hsl(30, 90, 70, 0)); x.fillStyle = s; x.fillRect(0, 0, w, hz);
+  x.filter = `blur(${w / 160}px)`; for (let i = 0; i < 16; i++) { x.fillStyle = hsl(hue + 8, 60, 90, .22); x.beginPath(); x.ellipse(r() * w, hz * (.1 + r() * .42), w * (.05 + r() * .13), h * (.004 + r() * .012), -.04, 0, 7); x.fill(); } x.filter = 'none';
+  const layers = 5; for (let k = 0; k < layers; k++) { const base = hz * (.66 + k * .075), amp = hz * (.24 - k * .035), p = [r() * 9, r() * 9, r() * 9, r() * 9], t = k / (layers - 1), top = (q) => { const u = q / w * 6.28; return base - amp * (.5 * Math.sin(u * .9 + p[0]) + .28 * Math.sin(u * 2.3 + p[1]) + .13 * Math.sin(u * 5.1 + p[2]) + .05 * Math.sin(u * 13 + p[3]) + .025 * Math.sin(u * 31 + p[1])); };
+    const f = x.createLinearGradient(0, base - amp, 0, hz); f.addColorStop(0, hsl(214 - t * 14, 26 + t * 6, 60 - t * 40)); f.addColorStop(1, hsl(hue + 180 - t * 22, 24, 70 - t * 52)); x.fillStyle = f; x.beginPath(); x.moveTo(0, hz); for (let q = 0; q <= w; q += 3) x.lineTo(q, top(q)); x.lineTo(w, hz); x.fill();
+    if (k > 2) for (let q = 0; q < w; q += 4 + r() * 7) { const th = h * (.012 + r() * .02) * (k - 1.6), y = top(q) + 4; x.beginPath(); x.moveTo(q, y - th); x.lineTo(q + th * .24, y + 3); x.lineTo(q - th * .24, y + 3); x.fill(); } }
+  for (let y = hz; y < h; y++) { const d = (y - hz) / (h - hz), sy2 = hz - (y - hz) * 1.45 - 1; x.drawImage(c, 0, Math.max(0, sy2), w, 1, Math.sin(y * .7) * d * 5 - 5, y, w + 10, 1); }
+  const q = x.createLinearGradient(0, hz, 0, h); q.addColorStop(0, hsl(205, 40, 40, .06)); q.addColorStop(1, hsl(212, 48, 14, .72)); x.fillStyle = q; x.fillRect(0, hz, w, h - hz); for (let i = 0; i < 90; i++) { const d = r(); x.fillStyle = hsl(40, 90, 88, .1 + r() * .16); x.fillRect(sx + (r() - .5) * w * (.05 + d * .26), hz + d * d * (h - hz) * .9, w * (.01 + r() * .04), 1 + d * 2); }
+  x.fillStyle = hsl(210, 30, 11); const jy = h * .9, jx = w * .1; x.beginPath(); x.moveTo(-5, h); x.lineTo(-5, jy); x.lineTo(jx + w * .3, jy - h * .055); x.lineTo(jx + w * .32, jy - h * .043); x.lineTo(w * .2, h); x.fill(); for (let i = 0; i < 5; i++) { const px = w * (.05 + i * .085), py = jy - h * .014 * i; x.fillRect(px, py - h * .035, w * .006, h * (.075 - i * .006)); }
+  return c;
+}
+/* Four colours out of a picture, far enough apart to be a choice. */
+function palette(img, n = 4, avoid = [[255, 255, 255], [24, 26, 28]]) { const c = mk(20, 20), x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0, 20, 20); const d = x.getImageData(0, 0, 20, 20).data, all = []; for (let i = 0; i < d.length; i += 4) all.push([d[i], d[i + 1], d[i + 2]]); const vivid = (p) => Math.max(...p) - Math.min(...p), out = [all.reduce((a, b) => vivid(b) > vivid(a) ? b : a)]; const far = (p) => Math.min(...[...out, ...avoid].map((o) => Math.hypot(...o.map((v, i) => v - p[i])))); while (out.length < n) out.push(all.reduce((a, b) => far(b) > far(a) ? b : a)); return out.sort((a, b) => a[0] + a[1] + a[2] - b[0] - b[1] - b[2]); }
+const hex = (c) => '#' + c.map((v) => Math.round(v).toString(16).padStart(2, '0')).join(''), unhex = (s) => [1, 3, 5].map((i) => parseInt(s.slice(i, i + 2), 16)), light = (c) => (c[0] * .299 + c[1] * .587 + c[2] * .114) / 255;
+const WHITE = [255, 255, 255], INK = [24, 26, 28], INKS = [[...WHITE], [...INK]];
+function swatches(box, name, list, now, on, own = true) { // list: [rgb, words]
+  const k = hex(now), hit = list.some(([c]) => hex(c) === k); box.classList.add('sw'); box.innerHTML = list.map(([c, n]) => `<label title="${n}"><input type="radio" name="${name}" value="${hex(c)}" aria-label="${n}" ${hex(c) === k ? 'checked' : ''}><i style="--c:${rgb(c)}"></i></label>`).join('') + (own ? `<label class="own" title="Another colour"><input type="color" value="${k}" aria-label="Another colour"><i style="--c:${hit ? 'var(--surface)' : k}">${hit ? ui.icon('plus', 'sm') : ''}</i></label>` : '');
+  box.onchange = box.oninput = (e) => { if (e.target.type === 'color') { $$('input[type=radio]', box).forEach((r) => r.checked = false); const i = $('.own i', box); i.style.setProperty('--c', e.target.value); i.innerHTML = ''; } on(unhex(e.target.value)); }; }
+/* Your own picture: choose, drop or paste. It stays in the page. */
+function takes(stage, input, got) {
+  const read = (f) => { if (!f) return; if (!f.type.startsWith('image/')) return ui.toast(`${f.name} is not a picture. Use a JPG, PNG or WebP.`, { kind: 'bad' }); const u = URL.createObjectURL(f), im = new Image(); im.onload = () => { const k = Math.min(1, 2400 / Math.max(im.width, im.height)), c = mk(im.width * k, im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); got(c, f); }; im.onerror = () => ui.toast('This picture cannot be opened. Try another one.', { kind: 'bad' }); im.src = u; };
+  input.onchange = () => { read(input.files[0]); input.value = ''; }; let n = 0; stage.addEventListener('dragenter', (e) => { e.preventDefault(); n++; stage.classList.add('is-over'); }); stage.addEventListener('dragover', (e) => e.preventDefault()); stage.addEventListener('dragleave', () => { if (!--n) stage.classList.remove('is-over'); }); stage.addEventListener('drop', (e) => { e.preventDefault(); n = 0; stage.classList.remove('is-over'); read(e.dataTransfer.files[0]); });
+  addEventListener('paste', (e) => { const f = [...e.clipboardData.files].find((f) => f.type.startsWith('image/')); if (f) { e.preventDefault(); read(f); } }); }
+const save = (c, name) => c.toBlob((b) => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); ui.toast(`Saved ${name}`, { kind: 'good' }); }, 'image/png');
+const copyPic = async (c, b) => { try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': new Promise((r) => c.toBlob(r, 'image/png')) })]); ui.toast('Copied. Paste it anywhere.', { kind: 'good' }); } catch { ui.toast('This browser does not allow copying a picture. Download it instead.', { kind: 'warn' }); } };
+const round = (x, a, b, w, h, r) => { x.beginPath(); x.roundRect(a, b, w, h, r); };
+const show = (cv, out) => { cv.width = out.width; cv.height = out.height; cv.getContext('2d').drawImage(out, 0, 0); };
+const FACE = 'Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', FIELDS = [['title', 'Title', 'Add a title'], ['date', 'Date', 'Date'], ['camera', 'Camera', 'Camera and lens'], ['set', 'Settings', '35 mm, f/8, 1/250 s'], ['place', 'Place', 'Where it was taken']];
+const READ = { title: 'Last light on Lake Orrin', date: '14 November 2026', camera: 'Mirrorless camera, 24–70 mm', set: '35 mm   f/8   1/250 s   ISO 100', place: 'Lake Orrin, jetty by the boathouse' };
+let img, V, on, S, out, tick = 0, name = 'lake.jpg';
+function render() { const W0 = img.width, H0 = img.height, u = Math.min(W0, H0) / 100, b = u * 4.5, t = (k) => on[k] && V[k].trim(), lines = { a: [[t('title'), 3.5, 650]].filter((l) => l[0]), b: [[t('date'), 2.4], [t('place'), 2.4]].filter((l) => l[0]), c: [[t('camera'), 2.4, 600], [t('set'), 2.4]].filter((l) => l[0]) };
+  const probe = mk(1, 1).getContext('2d'), wrap = (l, max) => l.flatMap(([s, z, f = 400]) => { probe.font = `${f} ${z * u}px ${FACE}`; const o = []; let r = ''; for (const w of s.split(' ')) { if (r && probe.measureText(r + ' ' + w).width > max) { o.push([r, z, f]); r = w; } else r = r ? r + ' ' + w : w; } return [...o, [r, z, f]]; });
+  const cols = S.lay === 'two' ? [[wrap([...lines.a, ...lines.b], W0 * .52), 'left', b], [wrap(lines.c, W0 * .42), 'right', b + W0]] : [[wrap([...lines.a, ...lines.b, ...lines.c], W0), S.lay === 'mid' ? 'center' : 'left', S.lay === 'mid' ? b + W0 / 2 : b]], tall = Math.max(0, ...cols.map(([l]) => l.reduce((s, q) => s + q[1] * 1.45 * u, 0)));
+  const c = mk(W0 + 2 * b, H0 + b * 2 + (tall ? tall + b * .75 : 0)), g = c.getContext('2d'), dark = light(S.c) < .5, ink = dark ? hsl(0, 0, 97) : hsl(210, 8, 12), soft = dark ? hsl(0, 0, 78) : hsl(210, 6, 36); g.fillStyle = rgb(S.c); g.fillRect(0, 0, c.width, c.height); g.drawImage(img, b, b);
+  for (const [l, al, x] of cols) { let y = b + H0 + b * .85; for (const [s, z, f] of l) { g.font = `${f} ${z * u}px ${FACE}`; g.textAlign = al; g.textBaseline = 'top'; g.fillStyle = f > 500 ? ink : soft; g.fillText(s, x, y); y += z * 1.45 * u; } } return c; }
+function draw() { cancelAnimationFrame(tick); tick = requestAnimationFrame(() => { out = render(); show($('#cv'), out); $('#cv').setAttribute('aria-label', `Photo with the words: ${FIELDS.filter(([k]) => on[k] && V[k].trim()).map(([k]) => V[k]).join(', ') || 'none'}`); }); }
+$('#fields').innerHTML = FIELDS.map(([k, n, p]) => `<div class="f"><input class="ui-check" type="checkbox" data-on="${k}" aria-label="Show ${n.toLowerCase()}"><input class="ui-input" data-k="${k}" aria-label="${n}" placeholder="${p}" maxlength="80">${k === 'place' ? '<p class="ui-help" id="pl"></p>' : ''}</div>`).join('');
+$('#fields').oninput = (e) => { const { k, on: o } = e.target.dataset; if (o) on[o] = e.target.checked; else { V[k] = e.target.value; if (V[k] && !on[k] && k !== 'place') { on[k] = true; $(`[data-on=${k}]`).checked = true; } } note(); draw(); };
+const note = () => { $('#pl').textContent = !V.place ? '' : on.place ? 'Everybody who sees the picture will know where it was.' : 'Off until you tick it.'; };
+function fill() { for (const [k] of FIELDS) { $(`[data-k=${k}]`).value = V[k]; $(`[data-on=${k}]`).checked = on[k]; } $$('#lay button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === S.lay))); swatches($('#col'), 'col', [[WHITE, 'White'], [INK, 'Black'], ...palette(img, 3).map((c, i) => [c, `Colour ${i + 1} from the photo`])], S.c, (c) => { S.c = c; draw(); }); note(); draw(); }
+const known = (yes) => { V = yes ? { ...READ } : { title: '', date: '', camera: '', set: '', place: '' }; on = { title: true, date: true, camera: true, set: true, place: false }; $('#bare').hidden = yes; };
+$('#lay').addEventListener('ui:change', (e) => { S.lay = e.detail.value; draw(); }); $('#save').onclick = () => save(out, name.replace(/\.\w+$/, '') + '-details.png');
+/* The details a camera writes into a JPG: a short reader for the ones people want to see. */
+async function details(file) { const o = {}, v = new DataView(await file.slice(0, 262144).arrayBuffer()); try { if (v.getUint16(0) !== 0xFFD8) return o; let p = 2; while (v.getUint16(p) !== 0xFFE1 || v.getUint32(p + 4) !== 0x45786966) { if ((v.getUint16(p) & 0xFF00) !== 0xFF00) return o; p += 2 + v.getUint16(p + 2); } const T = p + 10, le = v.getUint16(T) === 0x4949, u2 = (a) => v.getUint16(T + a, le), u4 = (a) => v.getUint32(T + a, le), SIZE = [0, 1, 1, 2, 4, 8, 1, 1, 2, 4, 8];
+  const dir = (at) => { const m = {}; for (let i = 0, n = u2(at); i < n; i++) { const e = at + 2 + i * 12, ty = u2(e + 2), n2 = u4(e + 4), q = SIZE[ty] * n2 > 4 ? u4(e + 8) : e + 8, r = (k) => u4(q + k * 8) / (u4(q + k * 8 + 4) || 1); m[u2(e)] = ty === 2 ? Array.from({ length: n2 }, (_, k) => String.fromCharCode(v.getUint8(T + q + k))).join('').replace(/\0.*$/s, '').trim() : ty === 3 ? u2(q) : ty === 5 ? Array.from({ length: n2 }, (_, k) => r(k)) : ty === 4 ? u4(q) : 0; } return m; };
+  const a = dir(u4(4)), x = a[0x8769] ? dir(a[0x8769]) : {}, g = a[0x8825] ? dir(a[0x8825]) : {}, d = /^(\d{4}):(\d\d):(\d\d)/.exec(x[0x9003] || a[0x132] || ''), t = x[0x829A]?.[0]; o.camera = [a[0x110], x[0xA434]].filter(Boolean).join(', '); if (d) o.date = ui.date.text(ui.date.fromIso(`${d[1]}-${d[2]}-${d[3]}`));
+  o.set = [x[0x920A] && `${Math.round(x[0x920A][0])} mm`, x[0x829D] && `f/${+x[0x829D][0].toFixed(1)}`, t && (t < 1 ? `1/${Math.round(1 / t)} s` : `${+t.toFixed(1)} s`), x[0x8827] && `ISO ${x[0x8827]}`].filter(Boolean).join('   '); if (g[2] && g[4]) { const deg = (l) => (l[0] + l[1] / 60 + l[2] / 3600).toFixed(4); o.place = `${deg(g[2])}° ${g[1]}, ${deg(g[4])}° ${g[3]}`; } } catch { /* cut short or damaged: what was read counts */ } return o; }
+takes($('#stage'), $('#file'), async (c, f) => { img = c; name = f.name || 'photo.png'; known(false); const d = await details(f); Object.assign(V, Object.fromEntries(Object.entries(d).filter((e) => e[1]))); $('#bare').hidden = Object.values(d).some(Boolean); fill(); });
+document.addEventListener('ui:state', () => { const s = ui.state; img = s === 'centred-black' ? paintPhoto(900, 1200, 23, 338) : paintPhoto(); S = { lay: 'two', c: WHITE }; known(s !== 'no-details'); if (s === 'centred-black') { S = { lay: 'mid', c: INK }; on.camera = false; } if (s === 'long-title') { V.title = 'Last light on Lake Orrin, seen from the old jetty on the first cold evening'; on.place = true; } fill(); });
+</script>
+</body>
+</html>

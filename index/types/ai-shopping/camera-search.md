@@ -69,6 +69,7 @@ This is its home: the camera takes the top half of the screen, matches scroll be
 - phone: The home of this option: full-screen camera with a sheet of matches.
 - spatial: Glasses put the name beside the thing you look at; a pinch opens it.
 - kiosk: Hold the thing under the camera of a shop terminal, shelf number on the screen.
+- Equivalent to [Live camera detection](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-results/live-camera-detection.md) in What a model found and why: Small marks follow things in the camera. Press one: the picture stops and says what it is.
 
 ## Also consider
 

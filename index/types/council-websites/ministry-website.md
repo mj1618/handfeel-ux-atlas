@@ -76,3 +76,4 @@ Picture, story, services, news, minister, plans. The header links are in a menu 
 - [Press release page](https://mj1618.github.io/handfeel-ux-atlas/index/types/press-pages/press-release.md) in Press pages: One piece of news: three key points, quotes to copy, a picture and whom to call.
 - [Government services by topic](https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites/government-services-by-topic.md): Nine topics, then what it is about, then the services. No office names on the way.
 - [About pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/about-pages.md): Find out who is behind a company, and whether to trust them.
+- Alternative to [What we heard and what was decided](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-consultations/consultation-outcome.md) in Public consultations and planning notices: The decision first, then what people said beside what was changed, or why it was not.

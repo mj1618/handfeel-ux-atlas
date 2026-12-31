@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snake game in a page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } .gm :is(h1, h2, h3, p, ul, ol) { margin: 0; } [tabindex="-1"]:focus { outline: 0; }
+  .gm { max-width: 1120px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); } .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); } .top h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; } .top__do { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+  .clock { min-width: 5ch; font-variant-numeric: tabular-nums; color: var(--text-muted); } .won { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--sp-3); font-size: var(--fs-16); } .won b { font-size: var(--fs-20); font-weight: var(--fw-strong); }
+  @media (max-width: 640px) { .gm { padding: var(--sp-3) var(--sp-4) var(--sp-4); } .top h1 { font-size: var(--fs-20); line-height: 28px; } }
+  /* this option */
+  .art { max-width: 680px; margin: 0 auto; padding: var(--sp-6) var(--sp-4) var(--sp-16); display: grid; gap: var(--sp-4); font-size: var(--fs-16); line-height: 26px; } .art :is(h1, h2, p) { margin: 0; } .art h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; }
+  .gb { display: grid; gap: var(--sp-2); margin: var(--sp-1) 0; } .gb__h { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3); min-height: 32px; } .gb__h h2 { font-size: var(--fs-16); font-weight: var(--fw-strong); } .gb__h p { font-variant-numeric: tabular-nums; } .gb__h b { font-weight: var(--fw-strong); }
+  .field { position: relative; border-radius: var(--r-lg); overflow: hidden; background: color-mix(in oklab, oklch(from var(--c6) l .11 150) 20%, var(--surface)); outline: 0; } .field:focus-visible { box-shadow: 0 0 0 3px var(--accent); } .field svg.bd { display: block; width: 100%; height: auto; } .field.is-on { touch-action: none; cursor: none; } .alt { fill: color-mix(in oklab, oklch(from var(--c6) l .11 150) 27%, var(--surface)); } .sn { fill: none; stroke: color-mix(in oklab, oklch(from var(--c6) .5 .12 150) 85%, var(--text)); stroke-width: 15; stroke-linecap: round; stroke-linejoin: round; } .sn--dead { stroke: var(--text-muted); } .eye { fill: var(--surface); } .ap { fill: oklch(from var(--bad) .6 .19 h); } .lf { stroke: color-mix(in oklab, oklch(from var(--c6) .5 .12 150) 85%, var(--text)); stroke-width: 2.5; stroke-linecap: round; }
+  .over { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: var(--sp-3); text-align: center; background: color-mix(in oklab, var(--surface) 62%, transparent); } .over[hidden] { display: none; } .over b { font-size: var(--fs-24); line-height: 30px; font-weight: var(--fw-strong); } .over p { background: var(--surface); padding: 2px 10px; border-radius: var(--r-md); font-size: var(--fs-14); line-height: 22px; } .over b { background: var(--surface); padding: 2px 12px; border-radius: var(--r-md); } .over.is-start { background: none; align-content: end; padding-bottom: 8%; }
+  .dp { display: none; grid-template: "a u b" 52px "l d r" 52px / 72px 72px 72px; gap: 6px; justify-content: center; } .dp button { display: grid; place-items: center; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); touch-action: none; } .dp button:active { background: var(--wash-3); } @media (max-width: 860px), (pointer: coarse) { .dp { display: grid; } }
+</style>
+</head>
+<body>
+<main class="art">
+  <h1>Five short walks near Harrow</h1>
+  <p>Fresh air does not need a whole day. All five start at a station and take under two hours.</p>
+  <section class="gb" aria-labelledby="gt"><div class="gb__h"><h2 id="gt">Take a break: Snake</h2><p><span id="sc"></span></p></div>
+    <div class="field" id="field" tabindex="-1" role="application" aria-label="Snake. Arrow keys steer, space pauses."><div id="scene"></div><div class="over" id="over"></div></div>
+    <div class="dp" id="dp" role="group" aria-label="Steer"><button type="button" data-d="up" style="grid-area:u" aria-label="Up"><i data-ui-icon="arrow-up"></i></button><button type="button" data-d="left" style="grid-area:l" aria-label="Left"><i data-ui-icon="arrow-left"></i></button><button type="button" data-d="down" style="grid-area:d" aria-label="Down"><i data-ui-icon="arrow-down"></i></button><button type="button" data-d="right" style="grid-area:r" aria-label="Right"><i data-ui-icon="arrow-right"></i></button></div></section>
+  <p>The first walk follows the river from Harrow West to Norwood. It is flat, with a cafe at the halfway point.</p>
+  <p>The second climbs to Kelso Ridge. Go early: the view is best before ten, and there is no shade on the way up.</p>
+  <p>For the third, stay on the train until Tern Bay and walk back along the beach at low tide.</p>
+  <p>The fourth and fifth share a car park at Bram Valley. One is a loop through the forest, the other goes around the lake.</p>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, ic = ui.icon;
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
+const clockText = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+/* counts only while somebody plays: starts with the first move, stops when the page is hidden */
+function clock(el, from = 0) { let s = from, on = false; const show = () => { el.textContent = clockText(s); }; show(); setInterval(() => { if (on && !document.hidden && !window.hf?.paused) { s++; show(); } }, 1000); return { start() { on = true; }, stop() { on = false; }, reset(n = 0) { s = n; on = false; show(); }, get s() { return s; } }; }
+
+/* ---------- this option ---------- */
+const W = 17, H = 11, U = 20, DIR = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }, field = $('#field'), over = $('#over');
+let sn, dir, q, ap, score, best = 12, mode = 'ready', timer = 0, seen = true;
+const reset = () => { sn = [[7, 5], [6, 5], [5, 5], [4, 5]]; dir = 'right'; q = []; score = 0; ap = [12, 5]; };
+const food = () => { const free = []; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (!sn.some((s) => s[0] === x && s[1] === y)) free.push([x, y]); return free[Math.floor(Math.random() * free.length)]; };
+const squares = Array.from({ length: W * H }, (_, i) => ((i % W + Math.floor(i / W)) % 2 ? `<rect class="alt" x="${i % W * U}" y="${Math.floor(i / W) * U}" width="${U}" height="${U}"/>` : '')).join('');
+$('#scene').innerHTML = `<svg class="bd" viewBox="0 0 ${W * U} ${H * U}" aria-hidden="true">${squares}<g id="ap"></g><path id="sn"/><g id="eye"></g></svg>`;
+const mid = (p) => [p[0] * U + U / 2, p[1] * U + U / 2];
+function draw() { $('#sn').setAttribute('class', 'sn' + (mode === 'over' ? ' sn--dead' : '')); $('#sn').setAttribute('d', 'M' + sn.map((p) => mid(p).join(' ')).join('L')); const [x, y] = mid(sn[0]), [a, b] = DIR[dir]; $('#eye').innerHTML = [-1, 1].map((s) => `<circle class="eye" r="2" cx="${x + a * 2 - b * 3.6 * s}" cy="${y + b * 2 + a * 3.6 * s}"/>`).join(''); const [p, r] = ap ? mid(ap) : [-99, -99]; $('#ap').innerHTML = `<circle class="ap" cx="${p}" cy="${r + 1}" r="6.5"/><path class="lf" d="M${p} ${r - 6}l3-3"/>`; $('#sc').innerHTML = `Score <b>${score}</b>, best <b>${Math.max(best, score)}</b>`; field.classList.toggle('is-on', mode === 'on'); }
+function show(h, cls = '') { over.hidden = !h; over.className = 'over ' + cls; over.innerHTML = h; if (h && cls !== 'is-start') { ui.settle?.(over); const b = $('button', over); if (document.activeElement === field || document.activeElement === document.body) b.focus({ preventScroll: true }); } }
+const speed = () => Math.max(85, 170 - score * 4);
+function tick() { if (mode !== 'on') return; if (q.length) dir = q.shift(); const [a, b] = DIR[dir], h = [sn[0][0] + a, sn[0][1] + b], eat = ap && h[0] === ap[0] && h[1] === ap[1], body = eat ? sn : sn.slice(0, -1); if (h[0] < 0 || h[1] < 0 || h[0] >= W || h[1] >= H || body.some((s) => s[0] === h[0] && s[1] === h[1])) return end(); sn = [h, ...body]; if (eat) { score++; ap = food(); } draw(); timer = setTimeout(tick, speed()); }
+function play() { if (mode !== 'paused') reset(); mode = 'on'; show(''); field.focus({ preventScroll: true }); draw(); clearTimeout(timer); timer = setTimeout(tick, 350); }
+function pause() { if (mode !== 'on') return; mode = 'paused'; clearTimeout(timer); draw(); show('<b>Paused</b><button type="button" class="ui-btn ui-btn--primary ui-btn--lg">Go on</button>'); ui.say(`Paused. Score ${score}`); }
+function end() { mode = 'over'; const rec = score > best; draw(); show(`<b>${many(score, 'point')}</b><p>${rec ? 'A new best' : `Your best is ${best}`}</p><button type="button" class="ui-btn ui-btn--primary ui-btn--lg">Play again</button>`); best = Math.max(best, score); ui.say(`Game over. ${many(score, 'point')}`); }
+/* two turns can wait, and a turn straight back is ignored */
+function turn(d) { if (mode !== 'on') return; const last = q.at(-1) || dir, [a, b] = DIR[last], [c, e] = DIR[d]; if (q.length < 2 && a * c + b * e === 0) q.push(d); }
+over.addEventListener('click', (e) => { if (e.target.closest('button')) play(); });
+field.addEventListener('keydown', (e) => { if (mode !== 'on') return; const k = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', w: 'up', s: 'down', a: 'left', d: 'right' }[e.key]; if (k) { e.preventDefault(); turn(k); } else if (e.key === ' ' || e.key === 'Escape' || e.key === 'p') { e.preventDefault(); pause(); } });
+field.addEventListener('blur', () => setTimeout(() => { if (mode === 'on' && !$('#dp').contains(document.activeElement)) pause(); }, 0)); $('#dp').addEventListener('pointerdown', (e) => { const b = e.target.closest('button'); if (b) { e.preventDefault(); if (mode === 'on') turn(b.dataset.d); } }); $('#dp').addEventListener('click', (e) => { if (e.detail === 0) turn(e.target.closest('button')?.dataset.d); });
+let from = null; field.addEventListener('pointerdown', (e) => { from = [e.clientX, e.clientY]; }); field.addEventListener('pointermove', (e) => { if (!from || mode !== 'on') return; const x = e.clientX - from[0], y = e.clientY - from[1]; if (Math.max(Math.abs(x), Math.abs(y)) > 18) { turn(Math.abs(x) > Math.abs(y) ? (x > 0 ? 'right' : 'left') : y > 0 ? 'down' : 'up'); from = [e.clientX, e.clientY]; } }); addEventListener('pointerup', () => { from = null; });
+document.addEventListener('visibilitychange', () => document.hidden && pause()); window.hf?.on?.('pause', pause); new IntersectionObserver((l) => { if (l[0].intersectionRatio < .6) pause(); }, { threshold: [.6] }).observe(field);
+reset(); if (ui.state !== 'default') { sn = [[10, 3], [9, 3], [8, 3], [8, 4], [8, 5], [8, 6], [7, 6], [6, 6], [5, 6], [4, 6], [4, 5]]; ap = [13, 7]; score = 7; } draw();
+if (ui.state === 'default') show('<button type="button" class="ui-btn ui-btn--primary ui-btn--lg">Play</button>', 'is-start'); if (ui.state === 'paused') { mode = 'on'; pause(); } if (ui.state === 'over') { sn = [[16, 3], [15, 3], [14, 3], [13, 3], [12, 3], [12, 4], [12, 5], [11, 5], [10, 5], [9, 5], [8, 5]]; end(); }
+</script>
+</body>
+</html>

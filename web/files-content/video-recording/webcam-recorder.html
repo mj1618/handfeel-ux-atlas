@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webcam recorder</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+:is(h1, h2, h3, p, ul, ol, dl, dd, figure) { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.sc { display: block; width: 100%; height: 100%; --ink: oklch(from var(--c1) .3 .03 260); }
+.is-mirror > .sc { transform: scaleX(-1); }
+.vid { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--r-lg); background: var(--dark); color: var(--lite); }
+:root { --dark: oklch(from var(--c1) .2 .01 260); --lite: oklch(from var(--c1) .99 0 0); --dim: oklch(from var(--c1) .74 .01 260); --shade: oklch(from var(--c1) .15 .01 260 / .82); --rec: oklch(from var(--c1) .55 .21 27); }
+.rec { display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px; border-radius: var(--r-sm); background: var(--shade); color: var(--lite); font-weight: 600; font-variant-numeric: tabular-nums; } .rec::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: oklch(from var(--c1) .66 .22 27); } .rec.is-still::before { border-radius: 1px; background: var(--lite); }
+.count { position: absolute; inset: 0; z-index: 3; display: grid; place-content: center; justify-items: center; gap: var(--sp-3); background: oklch(from var(--c1) .15 .01 260 / .66); color: var(--lite); } .count b { font-size: 96px; line-height: 100px; font-weight: 600; font-variant-numeric: tabular-nums; }
+body { background: var(--surface); }
+.pg { max-width: 912px; margin: 0 auto; padding: var(--sp-6) var(--sp-4); display: grid; gap: var(--sp-4); }
+.vid { max-height: calc(100vh - 230px); min-height: 200px; width: 100%; }
+.vid > .rec { position: absolute; left: 12px; top: 12px; z-index: 2; }
+.off { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: var(--sp-3); padding: var(--sp-4); text-align: center; }
+.bar { display: grid; grid-template-columns: 1fr auto 1fr; gap: var(--sp-4); align-items: center; min-height: 92px; }
+.bar > :last-child { justify-self: end; } .dv { display: grid; gap: 6px; width: min(230px, 100%); }
+.go { display: grid; justify-items: center; gap: 6px; border: 0; background: none; color: var(--text); font-weight: 500; cursor: pointer; padding: 0 var(--sp-2); border-radius: var(--r-md); }
+.go i { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; border: 2px solid var(--line-field); } .go i::before { content: ""; width: 48px; height: 48px; border-radius: 50%; background: var(--rec); transition: width var(--dur-2), height var(--dur-2), border-radius var(--dur-2); } .go.is-on i::before { width: 24px; height: 24px; border-radius: 4px; }
+.lvl { display: flex; gap: 2px; height: 6px; } .lvl i { flex: 1; border-radius: 1px; background: var(--surface-2); } .lvl i.is-on { background: var(--good); }
+.msg { min-height: 20px; text-align: center; } .msg.is-warn { color: var(--warn); font-weight: 500; }
+.cut { display: grid; gap: var(--sp-3); max-width: 560px; width: 100%; margin: 0 auto; } .cut input { width: 100%; height: 28px; accent-color: var(--accent); }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); justify-content: center; }
+.play { position: absolute; inset: auto 0 0; display: flex; gap: var(--sp-3); align-items: center; padding: 8px 12px; background: var(--shade); } .play input { flex: 1; min-width: 0; accent-color: var(--lite); height: 24px; } .play button { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; } .play :focus-visible { outline-color: var(--lite); }
+@media (max-width: 639px) { .pg { padding: 0 0 var(--sp-4); } .vid { border-radius: 0; aspect-ratio: 4 / 5; max-height: calc(100vh - 290px); } .bar { grid-template-columns: 1fr 1fr; margin-inline: var(--sp-4); } .bar .go { grid-column: 1 / -1; grid-row: 1; } .bar.is-rec { grid-template-columns: 1fr auto 1fr; } .bar.is-rec .go { grid-column: auto; grid-row: auto; } .cut, .msg { padding-inline: var(--sp-4); } .dv { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="pg"><h1 class="ui-sr">Record a video</h1><div class="vid" id="vid"></div><p class="msg ui-small ui-muted" id="msg"></p><div id="ctl"></div></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], ic = (n) => ui.icon(n, 'sm');
+const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s) % 60).padStart(2, '0')}`;
+/* One clock for the page. It stops when the page around it asks for quiet. */
+const clock = (fn) => { let last = performance.now(); const f = (n) => { const d = Math.min(.1, (n - last) / 1000); last = n; if (!window.hf?.paused) fn(d); requestAnimationFrame(f); }; requestAnimationFrame(f); };
+/* A drawn person in place of the real camera picture. The mouth moves while .is-talking is set on a parent. */
+const c = (v) => `oklch(from var(--c1) ${v})`;
+const ROOM = {
+  front: `<rect width="320" height="180" fill="${c('.86 .03 80')}"/><rect x="24" y="22" width="74" height="70" rx="2" fill="${c('.95 .015 230')}"/><path d="M61 22v70M24 57h74" stroke="${c('.75 .02 230')}" stroke-width="3"/><rect x="222" y="66" width="82" height="6" fill="${c('.6 .08 60')}"/><path d="M232 66V40h8v26zM242 66V36h9v30zM253 66V44h7v22z" fill="${c('.5 .09 240')}"/><path d="M276 66l3-14h14l3 14z" fill="${c('.62 .13 38')}"/><path d="M286 52c-2-10-12-10-14-20 10 2 12 8 13 14 0-12 6-18 14-20 0 12-8 18-13 26z" fill="${c('.52 .1 150')}"/>`,
+  side: `<rect width="320" height="180" fill="${c('.8 .035 90')}"/><path d="M0 0h110v180H0z" fill="${c('.88 .02 230')}"/><path d="M110 0v180" stroke="${c('.7 .03 80')}" stroke-width="4"/><rect x="210" y="24" width="70" height="52" rx="2" fill="${c('.95 .02 85')}"/><path d="M218 66l16-22 12 14 8-8 18 16z" fill="${c('.6 .07 200')}"/>`,
+};
+const SKIN = c('.78 .06 55'), HAIR = c('.36 .06 40'), TOP = c('.5 .09 240');
+const person = (x, s, turn = 0) => `<g transform="translate(${x} 180) scale(${s})"><path d="M-27-98c-2-32 56-32 54 0 0 20 6 34 2 46h-58c-4-12 2-26 2-46Z" fill="${HAIR}"/><path d="M-66 4c0-38 24-48 50-54h32c26 6 50 16 50 54Z" fill="${TOP}"/><path d="M-12-66h24v18c0 14-24 14-24 0Z" fill="${SKIN}"/><path d="M-21-92c0-34 42-34 42 0 0 20-10 33-21 33s-21-13-21-33Z" fill="${SKIN}"/><path d="M-22-90c-3-38 47-38 44 0-2-10-6-17-12-20-10 6-22 6-28 8-2 3-3 7-4 12Z" fill="${HAIR}"/><circle cx="${-8 + turn}" cy="-88" r="2" fill="var(--ink)"/><circle cx="${8 + turn}" cy="-88" r="2" fill="var(--ink)"/><ellipse class="mouth" cx="${turn}" cy="-73" rx="5" ry="1.4" fill="${c('.45 .1 20')}"/></g>`;
+const cam = (room = 'front', x = 160, s = 1, turn = 0) => `<svg class="sc" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ROOM[room]}${person(x, s, turn)}</svg>`;
+let mouthT = 0; clock((d) => { mouthT += d; $$('.mouth').forEach((m) => m.setAttribute('ry', m.closest('.is-talking') ? (1.4 + 2.6 * Math.abs(Math.sin(mouthT * 9) * Math.sin(mouthT * 3.1))).toFixed(1) : 1.4)); });
+/* 3, 2, 1 over a picture. Escape or Stop ends it. */
+let stopCount = null;
+function countIn(box, done, off, from = 3) { stopCount?.(); let left = from; const e = document.createElement('div'); e.className = 'count'; e.innerHTML = `<b aria-hidden="true">${from}</b><button class="ui-btn" type="button">Cancel</button>`; box.append(e); $('button', e).focus({ preventScroll: true }); ui.say(`Recording starts in ${from}`);
+  const t = setInterval(() => { if (window.hf?.paused) return; left--; if (left > 0) $('b', e).textContent = left; else { end(); done(); } }, 1000), end = () => { clearInterval(t); e.remove(); stopCount = null; }; stopCount = end; $('button', e).onclick = () => { end(); off?.(); }; e.onkeydown = (v) => { if (v.key === 'Escape') { v.stopPropagation(); end(); off?.(); } }; }
+const typing = (e) => e.target.closest?.('input, textarea, select, dialog[open]') || e.metaKey || e.ctrlKey || e.altKey;
+const LIMIT = 300; let mode = 'ready', t = 0, cut = 0, pos = 0, playing = false, camOk = true, mic = 'Built-in microphone', quiet = 0, old = null;
+const talking = () => mode === 'rec' && !(mic === 'Headset (no signal)');
+function draw(focus) {
+  const live = ['ready', 'rec', 'paused'].includes(mode), v = $('#vid'); v.className = `vid${live ? ' is-mirror' : ''}${talking() || playing ? ' is-talking' : ''}`;
+  v.innerHTML = !camOk ? `<div class="off">${ui.icon('video')}<b>Your browser blocks the camera</b><span>Press the camera sign beside the address, choose Allow, then try again.</span><button class="ui-btn" id="again">Try again</button></div>` : cam('front', 160, 1.02) + (mode === 'rec' || mode === 'paused' ? `<span class="rec${mode === 'paused' ? ' is-still' : ''}"><span id="tm">${mmss(t)}</span>${mode === 'paused' ? ' Paused' : ''}</span>` : '') + (mode === 'back' ? `<span class="rec is-still" id="tm">${mmss(cut)}</span>` : '') + (mode === 'review' ? `<div class="play"><button id="pp" aria-label="${playing ? 'Pause' : 'Play'}">${ui.icon(playing ? 'pause' : 'play')}</button><input type="range" id="pos" min="0" max="${t.toFixed(1)}" step="0.1" value="${pos}" aria-label="Place in the video"><span class="ui-num" id="pt">${mmss(pos)} / ${mmss(t)}</span></div>` : '');
+  const m = $('#ctl');
+  if (mode === 'ready') m.innerHTML = `<div class="bar"><div class="dv"><span class="ui-select ui-select--sm"><select id="mic" aria-label="Microphone"><option>Built-in microphone</option><option>Headset (no signal)</option></select></span><div class="lvl" id="lvl" role="img" aria-label="Sound level">${'<i></i>'.repeat(20)}</div></div><button class="go" id="go" ${camOk ? '' : 'disabled'}><i></i>Record</button><div class="dv"><span class="ui-select ui-select--sm"><select aria-label="Camera"><option>Built-in camera</option><option>Desk camera</option></select></span></div></div>`;
+  if (mode === 'rec' || mode === 'paused') m.innerHTML = `<div class="bar is-rec"><div class="acts" style="justify-content:start"><button class="ui-btn ui-btn--lg" id="pause">${ic(mode === 'rec' ? 'pause' : 'video')}${mode === 'rec' ? 'Pause' : 'Go on'}</button></div><button class="go is-on" id="stop"><i></i>Finish</button><button class="ui-btn ui-btn--lg" id="back" ${t < 1 ? 'disabled' : ''}>${ic('undo')}Go back</button></div>`;
+  if (mode === 'back') m.innerHTML = `<div class="cut"><label class="ui-label" for="cut" id="cutl"></label><input type="range" id="cut" min="0" max="${t.toFixed(1)}" step="0.5" value="${cut}"><div class="acts"><button class="ui-btn" id="nocut">Keep everything</button><button class="ui-btn ui-btn--primary" id="docut">Record on from here</button></div></div>`;
+  if (mode === 'review') m.innerHTML = `<div class="acts"><button class="ui-btn ui-btn--lg" id="redo">Record again</button><button class="ui-btn ui-btn--lg" id="more">${ic('undo')}Go back and go on</button><button class="ui-btn ui-btn--primary ui-btn--lg" id="use">Use this video</button></div>`;
+  if (mode === 'done') m.innerHTML = `<div class="acts"><button class="ui-btn ui-btn--lg" id="new">Record another</button></div>`;
+  if ($('#mic')) $('#mic').value = mic; say(); if (mode === 'back') cutText(); if (focus) $(focus)?.focus({ preventScroll: true }); wire();
+}
+function say() { const m = $('#msg'); let w = '', x = '';
+  if (mode === 'ready') { if (!camOk) x = ''; else if (mic === 'Headset (no signal)') { w = 1; x = 'We hear nothing from this microphone. Choose another one.'; } else x = 'Up to 5 minutes. Nothing is sent until you choose Use this video.'; }
+  if (mode === 'rec') { if (mic === 'Headset (no signal)' && quiet > 2) { w = 1; x = 'We hear nothing. Your microphone may be off.'; } else x = LIMIT - t < 30 ? `${Math.ceil(LIMIT - t)} seconds left` : 'Said something wrong? Press Go back and carry on from before it.'; }
+  if (mode === 'paused') x = 'Nothing is being recorded.'; if (mode === 'review') x = `Your video, as others will see it. ${mmss(t)} long.`; if (mode === 'done') x = 'Saved. It is ready to share.';
+  if (m.textContent !== x) m.textContent = x; m.className = `msg ui-small ${w ? 'is-warn' : 'ui-muted'}`; }
+function cutText() { $('#cutl').textContent = `Keep the first ${mmss(cut)}. The last ${Math.round(t - cut)} seconds go.`; $('#tm').textContent = mmss(cut); }
+const record = () => { mode = 'ready'; draw(); countIn($('#vid'), () => { mode = 'rec'; quiet = 0; draw('#stop'); ui.say('Recording'); }, () => { mode = t > 0 ? 'paused' : 'ready'; draw(t > 0 ? '#pause' : '#go'); }); $$('#ctl button, #ctl select').forEach((b) => { b.disabled = true; }); };
+const back = () => { if (t < 1) return; mode = 'back'; cut = Math.max(0, Math.round((t - 5) * 2) / 2); playing = false; draw('#cut'); };
+const finish = () => { mode = 'review'; pos = 0; playing = false; draw('#pp'); ui.say(`Finished, ${mmss(t)}`); };
+function wire() { const on = (id, f) => { const e = document.getElementById(id); if (e) e.onclick = f; };
+  on('go', () => { t = 0; record(); }); on('again', () => { camOk = true; draw('#go'); }); on('stop', finish); on('back', back); on('pause', () => { mode = mode === 'rec' ? 'paused' : 'rec'; draw('#pause'); });
+  on('nocut', () => { mode = 'paused'; draw('#pause'); }); on('docut', () => { t = cut; record(); }); on('more', back);
+  on('redo', () => { playing = false; old = t; t = 0; mode = 'ready'; draw('#go'); ui.toast('The last take is put aside', { action: 'Bring it back', onAction() { t = old; finish(); } }); }); on('use', () => { playing = false; mode = 'done'; draw('#new'); }); on('new', () => { t = 0; mode = 'ready'; draw('#go'); });
+  on('pp', () => { if (pos >= t) pos = 0; playing = !playing; draw('#pp'); });
+  if ($('#cut')) $('#cut').oninput = (e) => { cut = +e.target.value; cutText(); }; if ($('#pos')) $('#pos').oninput = (e) => { pos = +e.target.value; $('#pt').textContent = `${mmss(pos)} / ${mmss(t)}`; }; if ($('#mic')) $('#mic').onchange = (e) => { mic = e.target.value; say(); }; }
+let lv = 0; clock((d) => {
+  if (mode === 'rec' && !stopCount) { t += d; quiet += d; $('#tm').textContent = mmss(t); say(); if (t >= 1 && $('#back')?.disabled) $('#back').disabled = false; if (t >= LIMIT) finish(); }
+  if (playing) { pos = Math.min(t, pos + d); $('#pos').value = pos; $('#pt').textContent = `${mmss(pos)} / ${mmss(t)}`; if (pos >= t) { playing = false; $('#pp').innerHTML = ui.icon('play'); $('#pp').setAttribute('aria-label', 'Play'); $('#vid').classList.remove('is-talking'); } }
+  lv += d; if (lv > .12 && $('#lvl')) { lv = 0; const n = mic === 'Headset (no signal)' || !camOk ? 0 : 4 + Math.random() * 9; [...$('#lvl').children].forEach((e, i) => { e.className = i < n ? 'is-on' : ''; }); }
+});
+addEventListener('keydown', (e) => { if (typing(e) || stopCount) return; const k = e.key.toLowerCase(); if (k === 'r') { e.preventDefault(); if (mode === 'ready' && camOk) { t = 0; record(); } else if (mode === 'rec' || mode === 'paused') finish(); } if (k === ' ' && !e.target.closest('button') && (mode === 'rec' || mode === 'paused')) { e.preventDefault(); $('#pause').click(); } if (k === 'b' && ['rec', 'paused', 'review'].includes(mode)) { e.preventDefault(); back(); } if (k === 'escape' && mode === 'back') { mode = 'paused'; draw('#pause'); } });
+document.addEventListener('ui:state', () => { stopCount?.(); const s = ui.state; camOk = s !== 'no-camera'; mic = s === 'no-sound' ? 'Headset (no signal)' : 'Built-in microphone'; t = { recording: 23, 'go-back': 41, review: 74 }[s] || 0; mode = { recording: 'rec', 'go-back': 'back', review: 'review' }[s] || 'ready'; cut = 36; pos = 0; draw(); });
+</script>
+</body>
+</html>

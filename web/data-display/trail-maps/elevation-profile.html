@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elevation profile under the map</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .map { position: relative; overflow: hidden; background: color-mix(in oklab, var(--good) 9%, var(--surface)); border-radius: var(--r-lg); touch-action: pan-y; cursor: grab; }
+  .map.is-moving { cursor: grabbing; }
+  .map > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .map svg text { font: 500 12px/1 var(--font-ui); fill: var(--text); paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
+  .map .m-soft text { fill: color-mix(in oklab, var(--text) 88%, var(--surface)); font-weight: 400; }
+  .m-contour { fill: none; stroke: color-mix(in oklab, var(--text) 13%, transparent); vector-effect: non-scaling-stroke; } .m-contour.is-main { stroke: color-mix(in oklab, var(--text) 24%, transparent); }
+  .m-water { fill: color-mix(in srgb, var(--accent) 18%, var(--surface)); } .m-river { fill: none; stroke: color-mix(in srgb, var(--accent) 40%, var(--surface)); stroke-width: 3; vector-effect: non-scaling-stroke; }
+  .m-road { fill: none; stroke: color-mix(in oklab, var(--text) 22%, var(--surface)); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+  .m-trail { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .m-zoom { position: absolute; right: 12px; top: 12px; display: grid; gap: 4px; } .m-zoom .ui-btn { background: var(--surface); }
+  .p-line { fill: none; stroke: var(--text); stroke-width: 2; stroke-linejoin: round; } .p-area { fill: color-mix(in oklab, var(--text) 10%, var(--surface)); }
+  .prof { position: relative; } .prof svg { display: block; width: 100%; overflow: visible; } .prof text { font: 400 12px/1 var(--font-ui); fill: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .prof .grid { stroke: var(--line); }
+  .prof [role=slider] { position: absolute; inset: 0; border-radius: var(--r-md); touch-action: pan-y; cursor: crosshair; outline-offset: 4px; }
+  .fig3 { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0; } .fig3 div { display: flex; flex-direction: column-reverse; } .fig3 dt { font-size: var(--fs-13); color: var(--text-muted); } .fig3 dd { margin: 0; font-size: var(--fs-20); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .page { max-width: 1120px; margin: 0 auto; padding: 24px 32px; display: grid; gap: 16px; } .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 32px; } .head .ui-select { max-width: 340px; }
+  .head label { display: block; min-width: 0; } #map { height: 370px; } .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 36px; } .bar p { margin: 0; flex: 1 1 260px; font-variant-numeric: tabular-nums; } .bar b { font-size: var(--fs-16); }
+  .grip { position: absolute; width: 28px; margin-left: -14px; top: 18px; bottom: 24px; padding: 0; border: 0; background: none; cursor: ew-resize; touch-action: none; border-radius: var(--r-sm); } .grip::before { content: ''; position: absolute; left: 13px; top: 0; bottom: 0; width: 2px; background: var(--accent); } .grip::after { content: ''; position: absolute; left: 7px; top: 50%; width: 14px; height: 28px; margin-top: -14px; border-radius: 7px; background: var(--accent); border: 2px solid var(--surface); }
+  @media (max-width: 640px) { .page { padding: 16px; gap: 12px; } #map { height: 300px; } .head > label { flex: 1 1 100%; } .head .ui-select { max-width: none; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="head"><label><span class="ui-sr">Trail</span><span class="ui-select"><select id="which"></select></span></label><dl class="fig3" id="figs"></dl></div>
+  <div class="map" id="map"></div>
+  <div class="bar"><p id="say" class="ui-num"></p><button class="ui-btn" id="turn" aria-pressed="false"><i data-ui-icon="refresh sm"></i>Other way round</button><button class="ui-btn ui-btn--toggle" id="part" aria-pressed="false">Measure a stretch</button></div>
+  <div id="prof"></div>
+  <div class="ui-alert" id="none" hidden><i data-ui-icon="info"></i><div class="ui-alert__body"><p class="ui-alert__title">No heights for this trail yet</p><p>Length and map are right. Climb and time appear once the trail has been measured.</p></div></div>
+</main>
+<script>
+/* ---- The land: an invented valley. One unit is 10 m. Heights come from hills, so map, trail and profile always agree. ---- */
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const NS = 'http://www.w3.org/2000/svg', clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const HILLS = [[862, 205, 520, 105, 95], [455, 185, 250, 80, 60], [600, 150, 330, 95, 62], [320, 565, 170, 62, 58], [1010, 560, 270, 105, 80], [225, 300, 190, 85, 75], [1120, 330, 210, 130, 120], [120, 700, 90, 110, 90], [760, 760, 120, 120, 70], [40, 80, 240, 150, 140], [1300, 700, 300, 160, 160], [800, -80, 260, 220, 110]];
+const LAKE = { x: 640, y: 465, rx: 92, ry: 52 };
+function height(x, y) {
+  let h = 0; for (const [a, b, t, p, q] of HILLS) h += t * Math.exp(-((x - a) ** 2) / (2 * p * p) - ((y - b) ** 2) / (2 * q * q));
+  h += 22 + 9 * Math.sin(x / 23 + y / 41) + 8 * Math.sin(y / 19 - x / 57);
+  const d = Math.hypot((x - LAKE.x) / 1.6, y - LAKE.y); return 84 + h * (1 - Math.exp(-(d * d) / (2 * 62 * 62)));
+}
+function smooth(pts, step = 2) { // a round line through the points, then a point every 20 m
+  const raw = []; for (let i = 0; i < pts.length - 1; i++) { const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+    for (let t = 0; t < 1; t += .05) raw.push([0, 1].map((k) => .5 * (2 * p1[k] + (p2[k] - p0[k]) * t + (2 * p0[k] - 5 * p1[k] + 4 * p2[k] - p3[k]) * t * t + (3 * p1[k] - p0[k] - 3 * p2[k] + p3[k]) * t ** 3))); }
+  raw.push(pts.at(-1)); const out = [raw[0]]; let left = step;
+  for (let i = 1; i < raw.length; i++) { let [ax, ay] = raw[i - 1]; const [bx, by] = raw[i]; let d = Math.hypot(bx - ax, by - ay);
+    while (d >= left) { ax += (bx - ax) * left / d; ay += (by - ay) * left / d; out.push([ax, ay]); d -= left; left = step; } left -= d; }
+  return out;
+}
+/* id, name, start, kind, good for, points */
+const TRAILS = [
+  ['shore', 'Lake Orrin shore path', 'Boathouse car park', 'Loop', 'pram dog bus', [[530, 470], [548, 420], [600, 398], [670, 400], [730, 422], [752, 470], [728, 515], [660, 534], [590, 528], [545, 505], [530, 470]]],
+  ['falls', 'Fernhill Falls', 'Fernhill car park', 'There and back', 'dog water', [[742, 398], [752, 372], [738, 348], [756, 322], [762, 296]]],
+  ['ridge', 'Kestrel Ridge loop', 'Hallbrook station', 'Loop', 'view bus', [[430, 405], [396, 350], [408, 285], [440, 225], [470, 182], [530, 172], [600, 152], [648, 190], [628, 250], [570, 300], [505, 350], [455, 385], [430, 405]]],
+  ['tarrel', 'Mount Tarrel summit', 'Fernhill car park', 'There and back', 'view', [[742, 398], [790, 372], [822, 330], [800, 296], [842, 280], [826, 252], [866, 244], [862, 205]]],
+  ['beacon', 'Beacon Hill lookout', 'Hallbrook station', 'Loop', 'dog view bus', [[430, 405], [400, 450], [372, 500], [345, 535], [320, 565], [292, 540], [306, 490], [350, 445], [395, 415], [430, 405]]],
+  ['dale', 'Upper Dale circuit', 'Dale Farm', 'Loop', 'dog view', [[838, 560], [880, 500], [960, 468], [1050, 480], [1085, 545], [1030, 580], [1005, 640], [930, 668], [870, 620], [838, 560]]],
+  ['creek', 'Miller’s Creek walk', 'Mill Lane', 'Loop', 'pram dog', [[500, 580], [540, 602], [575, 640], [560, 676], [515, 662], [488, 622], [500, 580]]],
+  ['quarry', 'Old Quarry loop', 'Quarry Road', 'Loop', 'dog', [[312, 395], [270, 362], [236, 330], [196, 344], [184, 392], [222, 424], [274, 420], [312, 395]]],
+  ['chapel', 'Long Meadow and Saint Aldhelm’s Chapel circuit', 'Mill Lane', 'Loop', 'dog', [[500, 580], [450, 610], [400, 655], [340, 690], [272, 700], [262, 660], [325, 648], [392, 612], [450, 575], [500, 580]]],
+  ['three', 'Three Lookouts trail', 'Hallbrook station', 'Loop', 'view bus', [[430, 405], [400, 450], [372, 500], [320, 565], [262, 520], [214, 440], [186, 360], [225, 300], [290, 236], [370, 200], [455, 185], [450, 260], [408, 330], [430, 405]]],
+].map(([id, name, start, kind, good, pts]) => {
+  let line = smooth(pts); if (kind !== 'Loop') line = [...line, ...line.slice(0, -1).reverse()];
+  const alt = line.map(([x, y]) => height(x, y)), km = (line.length - 1) * .02; let up = 0, down = 0;
+  for (let i = 1; i < alt.length; i++) { const d = alt[i] - alt[i - 1]; d > 0 ? up += d : down -= d; }
+  const slope = alt.map((_, i) => { const a = Math.max(0, i - 4), b = Math.min(alt.length - 1, i + 4); return (alt[b] - alt[a]) / ((b - a) * 20) * 100; });
+  return { id, name, start, kind, good: good.split(' '), pts, line, alt, slope, km, up: Math.round(up / 10) * 10, down: Math.round(down / 10) * 10, top: Math.max(...alt), min: Math.round((km * 15 + up / 10) / 5) * 5, steep: Math.max(...slope) };
+});
+const byId = (id) => TRAILS.find((t) => t.id === id);
+const GOOD = { pram: 'Pram or wheelchair', dog: 'Dogs', bus: 'Bus or train', water: 'Waterfall', view: 'Big view' };
+const km = (v) => `${v.toFixed(1)} km`, metres = (v) => `${Math.round(v).toLocaleString('en-AU')} m`;
+const hours = (m) => `${m >= 60 ? `${Math.floor(m / 60)} h` : ''}${m % 60 ? ` ${m % 60} min` : ''}`.trim();
+/* ---- Map ---- */
+const el = (n, a = {}, inner = '') => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (inner) e.innerHTML = inner; return e; };
+const pathOf = (line, a = 0, b = line.length - 1) => 'M' + line.slice(a, b + 1).map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join('L');
+let LAND; // drawn once for every map on the page
+function land() {
+  if (LAND) return LAND; const X = -300, Y = -260, W = 1800, H = 1360, C = 15, nx = W / C, ny = H / C | 0, g = [];
+  for (let j = 0; j <= ny; j++) { g[j] = []; for (let i = 0; i <= nx; i++) g[j][i] = height(X + i * C, Y + j * C); }
+  const thin = [], main = [];
+  for (let lv = 100; lv < 720; lv += 25) { const out = lv % 100 ? thin : main;
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const q = [g[j][i], g[j][i + 1], g[j + 1][i + 1], g[j + 1][i]], c = [[0, 0], [1, 0], [1, 1], [0, 1]], hit = [];
+      for (let e = 0; e < 4; e++) { const a = q[e], b = q[(e + 1) % 4]; if ((a < lv) !== (b < lv)) { const t = (lv - a) / (b - a), p = c[e], r = c[(e + 1) % 4]; hit.push(`${(X + (i + p[0] + (r[0] - p[0]) * t) * C).toFixed(1)} ${(Y + (j + p[1] + (r[1] - p[1]) * t) * C).toFixed(1)}`); } }
+      if (hit.length > 1) out.push(`M${hit[0]}L${hit[1]}`); } }
+  const cv = document.createElement('canvas'), w = cv.width = 360, h = cv.height = 272, cx = cv.getContext('2d'), im = cx.createImageData(w, h);
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const x = X + i * 5, y = Y + j * 5, s = (height(x + 5, y + 5) - height(x - 5, y - 5)) / 100, o = (j * w + i) * 4, v = s > 0 ? 0 : 255; im.data[o] = im.data[o + 1] = im.data[o + 2] = v; im.data[o + 3] = Math.min(70, Math.abs(s) * (s > 0 ? 120 : 150)); }
+  cx.putImageData(im, 0, 0);
+  const river = pathOf(smooth([[775, 270], [762, 296], [745, 340], [722, 380], [712, 418]])), out = pathOf(smooth([[560, 490], [530, 545], [548, 600], [545, 660], [600, 760], [640, 1100]]));
+  return LAND = `<image href="${cv.toDataURL()}" x="${X}" y="${Y}" width="${W}" height="${H}" preserveAspectRatio="none"/><path class="m-contour" d="${thin.join('')}"/><path class="m-contour is-main" d="${main.join('')}"/><path class="m-river" d="${river}"/><path class="m-river" d="${out}"/><ellipse class="m-water" cx="${LAKE.x}" cy="${LAKE.y}" rx="${LAKE.rx}" ry="${LAKE.ry}"/><path class="m-road" d="${pathOf(smooth([[-300, 470], [150, 452], [330, 400], [430, 412], [500, 565], [640, 585], [830, 570], [1000, 720], [1500, 760]]))}"/><path class="m-road" d="${pathOf(smooth([[430, 412], [520, 385], [640, 372], [742, 402], [1000, 400], [1500, 470]]))}"/>`;
+}
+const PLACES = [[430, 432, 'Hallbrook'], [640, 468, 'Lake Orrin'], [862, 188, 'Mount Tarrel 640 m'], [600, 134, 'Kestrel Ridge'], [784, 290, 'Fernhill Falls'], [320, 586, 'Beacon Hill'], [1010, 548, 'Upper Dale']];
+class TrailMap {
+  constructor(box, { zoom = true, places = true, name = 'Trail map' } = {}) {
+    this.box = box; this.svg = el('svg', { role: 'group', 'aria-label': name }); this.svg.innerHTML = land() + '<g class="t"></g><g class="m-soft"></g><g class="p"></g>';
+    box.prepend(this.svg); [this.gT, this.gS, this.gP] = $$('g', this.svg); this.pins = []; this.cx = 600; this.cy = 400; this.k = 1; this.at = null;
+    if (places) for (const [x, y, n] of PLACES) this.pin(x, y, `<text text-anchor="middle">${n}</text>`, this.gS);
+    if (zoom) { const z = document.createElement('div'); z.className = 'm-zoom'; z.innerHTML = `<button class="ui-btn ui-btn--icon" aria-label="Zoom in">${ui.icon('plus', 'sm')}</button><button class="ui-btn ui-btn--icon" aria-label="Zoom out">${ui.icon('minus', 'sm')}</button>`; box.append(z); const [a, b] = z.children; a.onclick = () => this.zoom(1 / 1.5); b.onclick = () => this.zoom(1.5); }
+    let from = null; this.moved = false;
+    box.addEventListener('pointerdown', (e) => { if (e.target.closest('button') || e.button) return; from = [e.clientX, e.clientY, this.cx, this.cy]; this.moved = false; });
+    addEventListener('pointermove', (e) => { if (!from) return; const dx = e.clientX - from[0], dy = e.clientY - from[1]; if (!this.moved && Math.hypot(dx, dy) < 5) return; this.moved = true; box.classList.add('is-moving'); this.cx = from[2] - dx * this.k; this.cy = from[3] - dy * this.k; this.user = true; this.draw(); });
+    for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { from = null; box.classList.remove('is-moving'); });
+    box.addEventListener('wheel', (e) => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); this.zoom(Math.exp(e.deltaY / 200)); }, { passive: false });
+    new ResizeObserver(() => { this.user || !this.bounds ? this.draw() : this.fit(...this.bounds); }).observe(box);
+  }
+  zoom(f) { this.k *= f; this.user = true; this.draw(); }
+  size() { return [this.box.clientWidth || 600, this.box.clientHeight || 400]; }
+  fit(lines, pad = 48, most = .28) { this.bounds = [lines, pad, most]; this.user = false; const p = lines.flat(), xs = p.map((q) => q[0]), ys = p.map((q) => q[1]), a = Math.min(...xs), b = Math.max(...xs), c = Math.min(...ys), d = Math.max(...ys), [w, h] = this.size(); this.cx = (a + b) / 2; this.cy = (c + d) / 2; this.k = Math.max((b - a) / Math.max(40, w - pad * 2), (d - c) / Math.max(40, h - pad * 2), most); this.draw(); }
+  draw() { const [w, h] = this.size(); this.k = clamp(this.k, .12, Math.min(1800 / w, 1360 / h, 3.2)); const W = w * this.k, H = h * this.k; this.cx = clamp(this.cx, -300 + W / 2, 1500 - W / 2); this.cy = clamp(this.cy, -260 + H / 2, 1100 - H / 2); this.svg.setAttribute('viewBox', `${this.cx - W / 2} ${this.cy - H / 2} ${W} ${H}`); for (const p of this.pins) this.put(p); this.after?.(); }
+  put(p) { p.g.setAttribute('transform', `translate(${p.x} ${p.y}) scale(${this.k})`); }
+  pin(x, y, inner, into = this.gP, attrs = {}) { const p = { x, y, g: el('g', attrs, inner) }; into.append(p.g); this.pins.push(p); this.put(p); p.move = (a, b) => { p.x = a; p.y = b; this.put(p); }; return p; }
+  clear() { this.gT.innerHTML = this.gP.innerHTML = ''; this.pins = this.pins.filter((p) => p.g.parentNode === this.gS); }
+  trail(line, { a, b, colour = 'var(--accent)', width = 4, edge = true } = {}) { const d = pathOf(line, a, b); if (edge) this.gT.append(el('path', { class: 'm-trail', d, style: `stroke:var(--surface);stroke-width:${width + 3}` })); const p = el('path', { class: 'm-trail', d, style: `stroke:${colour};stroke-width:${width}` }); this.gT.append(p); return p; }
+  toUnits(e) { const r = this.box.getBoundingClientRect(); return [this.cx + (e.clientX - r.left - r.width / 2) * this.k, this.cy + (e.clientY - r.top - r.height / 2) * this.k]; }
+}
+const near = (line, [x, y]) => { let best = 0, d = 1e9; line.forEach((p, i) => { const q = (p[0] - x) ** 2 + (p[1] - y) ** 2; if (q < d) { d = q; best = i; } }); return [best, Math.sqrt(d)]; };
+const START = `<circle r="7" style="fill:var(--surface);stroke:var(--text);stroke-width:3"/>`, DOT = '<circle r="8" style="fill:var(--accent);stroke:var(--surface);stroke-width:3"/>';
+const nice = (span, n) => { const r = span / n, p = 10 ** Math.floor(Math.log10(r)); return [1, 2, 2.5, 5, 10].map((m) => m * p).find((s) => s >= r - 1e-9); };
+/* ---- Height profile ---- */
+class Profile {
+  constructor(box, { h = 200, onMove, bands, window: win, pad = [30, 4, 24, 52] } = {}) {
+    Object.assign(this, { box, h, onMove, bands, win, pad }); box.classList.add('prof'); this.svg = el('svg', { height: h, 'aria-hidden': 'true' }); this.hit = document.createElement('div');
+    for (const [k, v] of [['role', 'slider'], ['tabindex', 0], ['aria-label', 'Place on the trail'], ['aria-valuemin', 0]]) this.hit.setAttribute(k, v); box.append(this.svg, this.hit); this.i = 0;
+    this.hit.addEventListener('keydown', (e) => { const n = this.t.line.length - 1, s = e.shiftKey ? 25 : 5, to = { ArrowRight: this.i + s, ArrowUp: this.i + s, ArrowLeft: this.i - s, ArrowDown: this.i - s, Home: 0, End: n, PageUp: this.i + 50, PageDown: this.i - 50 }[e.key]; if (to === undefined) return; e.preventDefault(); this.at(clamp(to, 0, n), true); });
+    new ResizeObserver(() => this.t && this.draw()).observe(box);
+  }
+  set(t) { this.t = t; this.i = clamp(this.i, 0, t.line.length - 1); this.hit.setAttribute('aria-valuemax', t.km.toFixed(1)); this.draw(); }
+  x(i) { return this.pad[3] + i / (this.t.line.length - 1) * this.w; }
+  y(m) { return this.pad[0] + (this.hi - m) / (this.hi - this.lo) * (this.h - this.pad[0] - this.pad[2]); }
+  index(clientX) { const r = this.box.getBoundingClientRect(); return Math.round(clamp((clientX - r.left - this.pad[3]) / this.w, 0, 1) * (this.t.line.length - 1)); }
+  scale(lo, hi, least = 120) { const s = nice(Math.max(least, hi - lo), 3); this.step = s; this.lo = Math.floor(lo / s) * s; this.hi = Math.max(this.lo + least, hi); }
+  draw() {
+    const t = this.t, W = this.box.clientWidth, n = t.line.length - 1, [, , pb] = this.pad; this.w = Math.max(60, W - this.pad[3] - this.pad[1]); this.scale(Math.min(...t.alt), Math.max(...t.alt));
+    const base = this.h - pb, pts = t.alt.map((m, i) => `${this.x(i).toFixed(1)} ${this.y(m).toFixed(1)}`); let s = '';
+    for (let m = this.lo; m <= this.hi + .1; m += this.step) s += `<line class="grid" x1="${this.pad[3]}" x2="${W - this.pad[1]}" y1="${this.y(m)}" y2="${this.y(m)}"/><text x="${this.pad[3] - 8}" y="${this.y(m) + 4}" text-anchor="end">${m} m</text>`;
+    if (this.bands) for (const [a, b, c] of this.bands(t)) s += `<path d="M${this.x(a).toFixed(1)} ${base}L${pts.slice(a, b + 1).join('L')}L${this.x(b).toFixed(1)} ${base}Z" style="fill:${c}"/>`;
+    else s += `<path class="p-area" d="M${this.x(0)} ${base}L${pts.join('L')}L${this.x(n)} ${base}Z"/>`;
+    s += `<path class="p-line" d="M${pts.join('L')}"/>`; const st = nice(t.km, this.w < 420 ? 4 : 8);
+    for (let k = 0; k <= t.km - st * .35; k += st) s += `<text x="${this.x(k / t.km * n)}" y="${this.h - 6}" text-anchor="${k ? 'middle' : 'start'}">${+k.toFixed(1)}</text>`;
+    s += `<text x="${W - this.pad[1]}" y="${this.h - 6}" text-anchor="end">${km(t.km)}</text>`;
+    this.svg.innerHTML = s + '<g class="over"></g><g class="cur"></g>'; this.extra?.(this.svg.querySelector('.over')); this.at(this.i);
+  }
+  at(i, by = false) { this.i = i; const t = this.t, g = this.svg.querySelector('.cur'), X = this.x(i), Y = this.y(t.alt[i]);
+    g.innerHTML = this.hideDot ? '' : `<line x1="${X}" x2="${X}" y1="${this.pad[0] - 6}" y2="${this.h - this.pad[2]}" style="stroke:var(--accent);stroke-width:1.5"/><circle cx="${X}" cy="${Y}" r="6" style="fill:var(--accent);stroke:var(--surface);stroke-width:2.5"/>`;
+    this.hit.setAttribute('aria-valuenow', (i * .02).toFixed(1)); this.hit.setAttribute('aria-valuetext', tell(t, i)); this.onMove?.(i, by); }
+}
+const lean = (s) => Math.abs(s) < 1.5 ? 'level' : `${s > 0 ? 'up' : 'down'} ${Math.abs(Math.round(s))}%`;
+const tell = (t, i) => `${km(i * .02)}, ${metres(t.alt[i])}, ${lean(t.slope[i])}`;
+function gain(t, a, b) { let up = 0, down = 0; for (let i = a + 1; i <= b; i++) { const d = t.alt[i] - t.alt[i - 1]; d > 0 ? up += d : down -= d; } return [up, down]; }
+function climbs(t, least = 40, dip = 12) { // a climb goes on over a dip of 12 m, and counts from 40 m
+  const out = [], A = t.alt; let a = 0, top = 0; const end = () => { while (top > a && A[top] - A[a] > least && (A[a + 10] - A[a]) / 200 < .02) a += 5; if (A[top] - A[a] >= least) out.push({ a, b: top, up: A[top] - A[a], km: (top - a) * .02, slope: (A[top] - A[a]) / ((top - a) * 20) * 100 }); };
+  for (let i = 1; i < A.length; i++) { if (A[i] >= A[top]) top = i; else if (A[top] - A[i] > dip) { end(); a = top = i; } if (A[i] < A[a] ) { a = top = i; } } end(); return out;
+}
+const back = (t) => { const r = (k) => [...t[k]].reverse(); return { ...t, line: r('line'), alt: r('alt'), slope: r('slope').map((v) => -v), up: t.down, down: t.up, back: !t.back }; };
+const WAY = { shore: [[.38, 'Jetty'], [.7, 'Picnic lawn']], falls: [[.5, 'Falls']], ridge: [[.24, 'Spring'], [.5, 'Shelter']], tarrel: [[.2, 'Last water'], [.5, 'Summit']], beacon: [[.5, 'Lookout']], dale: [[.33, 'Gate'], [.62, 'Hut']], creek: [[.5, 'Ford']], quarry: [[.5, 'Quarry']], chapel: [[.5, 'Chapel']], three: [[.2, 'Lookout 1'], [.52, 'Lookout 2'], [.8, 'Lookout 3']] };
+const map = new TrailMap($('#map')), prof = new Profile($('#prof'), { h: 200, onMove: show }); let t, dot, part = null, noHeights = false;
+$('#which').innerHTML = TRAILS.map((x) => `<option value="${x.id}">${x.name}</option>`).join('');
+function open(next, refit = true) {
+  t = next; $('#which').value = t.id; dot = null; map.clear(); map.trail(t.line); map.pin(...t.line[0], START); hi = map.trail(t.line, { a: 0, b: 1, colour: 'var(--text)', width: 5, edge: false }); hi.style.display = 'none';
+  for (const [f, n] of WAY[t.id]) { const i = Math.round((t.back ? 1 - f : f) * (t.line.length - 1)); map.pin(...t.line[i], `<circle r="4" style="fill:var(--text);stroke:var(--surface);stroke-width:2"/><text x="9" y="4">${n}</text>`); }
+  dot = map.pin(...t.line[0], DOT); if (refit) map.fit([t.line], 56);
+  $('#figs').innerHTML = [[km(t.km), t.kind], [metres(t.up), 'Climb'], [metres(t.top), 'Highest point'], [hours(t.min), 'Walking time']].slice(0, noHeights ? 1 : 4).map(([a, b]) => `<div><dt>${b}</dt><dd>${a}</dd></div>`).join('');
+  $('#prof').hidden = noHeights; $('#none').hidden = !noHeights; for (const b of ['#part', '#turn']) $(b).hidden = noHeights;
+  prof.i = t.alt.indexOf(t.top); prof.set(t); if (part) stretch(part[0], part[1]);
+}
+let hi;
+function show(i) { if (!dot) return; dot.move(...t.line[i]); if (part || noHeights) return $('#say').textContent = noHeights ? '' : $('#say').textContent; $('#say').innerHTML = `<b>${metres(t.alt[i])}</b> at ${km(i * .02)}, ${i === t.alt.indexOf(t.top) ? 'the highest point' : lean(t.slope[i])}`; }
+prof.extra = (g) => { const w = WAY[t.id], n = t.line.length - 1; g.innerHTML = (part ? `<rect x="${prof.x(part[0])}" y="24" width="${prof.x(part[1]) - prof.x(part[0])}" height="${prof.h - 48}" style="fill:color-mix(in oklab, var(--accent) 20%, transparent)"/>` : '') + w.map(([f, name]) => { const i = Math.round((t.back ? 1 - f : f) * n), x = prof.x(i); return `<line x1="${x}" x2="${x}" y1="18" y2="${prof.y(t.alt[i])}" style="stroke:var(--text-muted);stroke-dasharray:2 3"/><text x="${clamp(x, 60, prof.w + 20)}" y="12" text-anchor="middle" style="fill:var(--text)">${name}</text>`; }).join('');
+  $$('.grip').forEach((b, k) => { b.hidden = !part; if (part) { b.style.left = `${prof.x(part[k])}px`; b.setAttribute('aria-valuenow', (part[k] * .02).toFixed(1)); b.setAttribute('aria-valuetext', tell(t, part[k])); } }); };
+function stretch(a, b) { const n = t.line.length - 1; [a, b] = [clamp(Math.min(a, b), 0, n - 2), clamp(Math.max(a, b), 2, n)]; if (b - a < 2) b = a + 2; part = [a, b]; const [up, down] = gain(t, a, b); hi.style.display = ''; hi.setAttribute('d', pathOf(t.line, a, b)); prof.hideDot = true; dot.g.style.display = 'none'; prof.draw(); $('#part').setAttribute('aria-pressed', 'true');
+  $('#say').innerHTML = `<b>${km((b - a) * .02)}</b> long, up ${metres(up)}, down ${metres(down)}, about ${hours(Math.max(5, Math.round(((b - a) * .3 + up / 10) / 5) * 5))}`; }
+function whole() { part = null; prof.hideDot = false; dot.g.style.display = ''; hi.style.display = 'none'; $('#part').setAttribute('aria-pressed', 'false'); prof.draw(); show(prof.i); }
+for (const n of ['Start of the stretch', 'End of the stretch']) { const b = document.createElement('button'); b.className = 'grip'; b.hidden = true; b.setAttribute('role', 'slider'); b.setAttribute('aria-label', n); $('#prof').append(b); }
+$$('.grip').forEach((b, k) => { const move = (i) => { const p = [...part]; p[k] = k ? Math.max(i, p[0] + 2) : Math.min(i, p[1] - 2); stretch(...p); };
+  b.addEventListener('pointerdown', (e) => { e.stopPropagation(); b.setPointerCapture(e.pointerId); }); b.addEventListener('pointermove', (e) => { if (b.hasPointerCapture(e.pointerId)) move(prof.index(e.clientX)); });
+  b.addEventListener('keydown', (e) => { const s = e.shiftKey ? 25 : 5, d = { ArrowRight: s, ArrowUp: s, ArrowLeft: -s, ArrowDown: -s }[e.key]; if (d) { e.preventDefault(); move(part[k] + d); } if (e.key === 'Escape') { whole(); $('#part').focus(); } }); });
+let from = null; const H = prof.hit;
+H.addEventListener('pointerdown', (e) => { H.setPointerCapture(e.pointerId); from = prof.index(e.clientX); if (e.pointerType !== 'mouse' && !part) prof.at(from); });
+H.addEventListener('pointermove', (e) => { const i = prof.index(e.clientX); if (from !== null && e.pointerType === 'mouse' && Math.abs(i - from) * prof.w / t.line.length > 6) stretch(from, i); else if (!part && (from !== null || e.pointerType === 'mouse')) prof.at(i); });
+for (const n of ['pointerup', 'pointercancel']) H.addEventListener(n, () => { from = null; });
+H.addEventListener('keydown', (e) => { if (e.key === 'Escape' && part) whole(); });
+$('#map').addEventListener('pointermove', (e) => { if (map.moved && e.buttons || part) return; const [i, d] = near(t.line, map.toUnits(e)); if (d / map.k < 22) prof.at(i); });
+$('#map').addEventListener('click', (e) => { if (map.moved || part || e.target.closest('button')) return; const [i, d] = near(t.line, map.toUnits(e)); if (d / map.k < 40) prof.at(i); });
+$('#part').onclick = () => { if (part) return whole(); const c = climbs(t).sort((a, b) => b.up - a.up)[0], n = t.line.length - 1; c ? stretch(c.a, c.b) : stretch(Math.round(n * .3), Math.round(n * .6)); };
+$('#turn').onclick = () => { const p = part && [t.line.length - 1 - part[1], t.line.length - 1 - part[0]]; part = p; open(back(t), false); $('#turn').setAttribute('aria-pressed', String(!!t.back)); if (!p) whole(); };
+$('#which').onchange = (e) => { part = null; prof.hideDot = false; $('#part').setAttribute('aria-pressed', 'false'); $('#turn').setAttribute('aria-pressed', 'false'); open(byId(e.target.value)); };
+document.addEventListener('ui:state', () => { const s = ui.state; part = null; prof.hideDot = false; noHeights = s === 'no-heights'; open(byId({ flat: 'shore', 'there-and-back': 'tarrel' }[s] || 'ridge')); if (s === 'stretch') $('#part').click(); });
+</script>
+</body>
+</html>

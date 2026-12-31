@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claim filled in from the booking</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every option of this type */
+body { background: var(--surface); }
+  .trip { max-width: 680px; margin: 0 auto; padding: 32px 20px 64px; }
+  .trip h1 { font-size: 24px; line-height: 1.25; font-weight: var(--fw-strong); text-wrap: balance; }
+  .trip h2 { font-size: var(--fs-16); font-weight: var(--fw-strong); }
+  .trip p { margin: 0; }
+  .trip .fine { margin-top: 40px; font-size: var(--fs-13); color: var(--text-muted); }
+  .sum { font-variant-numeric: tabular-nums; font-weight: var(--fw-strong); }
+  .ok { color: var(--good); } .no { color: var(--bad); }
+  @media (max-width: 560px) { .trip { padding: 20px 16px 48px; } .trip h1 { font-size: 22px; } }
+
+/* This option */
+.head { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; flex-wrap: wrap; }
+  .big { font-size: 32px !important; line-height: 1.2 !important; margin-top: 4px; }
+  .rows { margin: 24px 0; border-block: 1px solid var(--line); } .rows > div { display: grid; grid-template-columns: 120px minmax(0, 1fr) auto; gap: 12px 16px; padding: 14px 0; align-items: start; border-top: 1px solid var(--line); } .rows > div:first-child { border-top: 0; } .rows dt { color: var(--text-muted); } .rows dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+  .rows .ui-choice { min-height: 32px; } .rows .ui-btn { margin-block: -4px; }
+  .rest { margin-top: 48px; }
+  .act { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; }
+  @media (max-width: 560px) { .rows > div { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; } .rows dt { grid-column: 1; } .rows dd { grid-column: 1; } .rows .ui-btn { grid-column: 2; grid-row: 1 / span 2; align-self: center; } .act .ui-btn--primary { width: 100%; } .big { font-size: 28px !important; } }
+</style>
+</head>
+<body>
+<main class="trip">
+  <p class="ui-muted" id="trip">Your trip to Lisbon, booking NW4K7T</p>
+  <div id="view"></div>
+  <p class="fine">The amount is from the EU rules on air passenger rights: over 1,500 km inside the EU, 3 hours late or more. The airline and trip are examples.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="pay" aria-labelledby="payh"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="payh">Pay the money to</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="payh">
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="to" value="Account ending 4471" checked><span class="ui-choice__text"><span>Account ending 4471</span><span class="ui-small ui-muted">Grace’s account, used for this booking</span></span></label>
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="to" value="Card ending 0932"><span class="ui-choice__text"><span>Card ending 0932</span><span class="ui-small ui-muted">The card you paid with</span></span></label>
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="to" value="new"><span class="ui-choice__text"><span>Another account</span></span></label></div>
+    <div class="ui-field" id="other" style="margin-top:12px" hidden><label class="ui-label" for="iban">IBAN</label><input class="ui-input" id="iban" autocomplete="off"></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="use">Use this</button></div></dialog>
+
+<script>
+/* ---- The same data in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc, date: D } = ui;
+/* One trip: two people, one late flight, one bag that did not come */
+const TRIP = { ref: 'NW4K7T', people: ['Grace Okonkwo-Brennan', 'Theo Brennan'], mail: 'grace@brennan.example', bank: 'Account ending 4471', hotel: 'Casa do Largo, Rua das Flores 18, Lisbon', until: '3 January' };
+const FLIGHTS = {
+  HB418: { no: 'HB 418', from: 'Dublin', to: 'Lisbon', day: '2026-12-26', due: '5:05 pm', came: '9:01 pm', late: 236, km: 1640, why: 'a fault on the plane', ours: true },
+  HB612: { no: 'HB 612', from: 'Dublin', to: 'Paris', day: '2026-12-26', due: '10:40 am', came: '12:50 pm', late: 130, km: 780, why: 'a late crew', ours: true },
+  HB930: { no: 'HB 930', from: 'Dublin', to: 'Madrid', day: '2026-12-26', due: '1:15 pm', came: '5:35 pm', late: 260, km: 1450, why: 'a storm over Madrid', ours: false },
+};
+const BAG = { tag: 'HB 734215', owner: TRIP.people[0], kind: 'Large blue hard case', kg: 21 };
+const eur = (n, d = 0) => `€${n.toLocaleString('en-AU', { minimumFractionDigits: d, maximumFractionDigits: d })}`;
+const hours = (m) => `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`;
+const dayOf = (iso) => D.text(typeof iso === 'string' ? D.fromIso(iso) : iso, false);
+const inDays = (n) => dayOf(D.addDays(D.today(), n));
+/* EU air passenger rights: at least 3 hours late on arrival, by distance, for flights inside the EU */
+const PAYS = (km) => km <= 1500 ? 250 : 400;
+
+/* ---- This option ---- */
+const view = $('#view'), f = FLIGHTS.HB418, one = PAYS(f.km);
+let who = [true, true], to = TRIP.bank, st = 'open';
+const sum = () => who.filter(Boolean).length * one;
+const later = (rows) => `<ol class="ui-timeline" style="margin-top:24px">${rows.map(([c, a, b]) => `<li class="${c}">${c === 'is-now' ? `<b>${a}</b>` : `<span>${a}</span>`}<time>${b}</time></li>`).join('')}</ol>`;
+function draw() {
+  if (st === 'open') view.innerHTML = `<h1 class="big">Your flight was ${hours(f.late)} late. You get ${eur(one)} each.</h1>
+    <dl class="rows"><div><dt>Flight</dt><dd>${f.no}, ${f.from} to ${f.to}<br><span class="ui-small ui-muted">${dayOf(f.day)}, arrived ${f.came} instead of ${f.due}</span></dd></div>
+    <div><dt id="wl">For</dt><dd role="group" aria-labelledby="wl">${TRIP.people.map((p, i) => `<label class="ui-choice"><input class="ui-check" type="checkbox" data-who="${i}" ${who[i] ? 'checked' : ''}><span>${p}</span></label>`).join('')}</dd></div>
+    <div><dt>Pay to</dt><dd id="to">${to}</dd><button class="ui-btn ui-btn--sm" data-ui-dialog="pay" aria-label="Change where the money goes">Change</button></div></dl>
+    <div class="act"><button class="ui-btn ui-btn--primary ui-btn--lg" id="send"></button><span class="ui-small ui-muted" id="hint"></span></div>`;
+  if (st === 'sent') view.innerHTML = `<h1 class="big" tabindex="-1">${eur(sum())} claimed</h1><p style="margin-top:8px">We answer by ${inDays(14)}. The money goes to ${esc(to.toLowerCase())}.</p>${later([['is-done', 'Claim DC-20418 sent', 'Today, 2:41 pm'], ['is-now', 'We check it', `Until ${inDays(14)}`], ['is-next', 'Money on its way', 'Within 7 days after that']])}<button class="ui-btn" id="undo" style="margin-top:20px">Take the claim back</button>`;
+  if (st === 'paid') view.innerHTML = `<h1 class="big">${eur(sum())} is on its way</h1><p style="margin-top:8px">Sent today to ${esc(to.toLowerCase())}. Banks take one to two working days.</p>${later([['is-done', 'Claim DC-20418 sent', '26 Dec, 9:40 pm'], ['is-done', 'Accepted', '27 Dec'], ['is-now', 'Paid', 'Today']])}`;
+  if (st === 'refused') view.innerHTML = `<h1 class="big">We said no to this claim</h1><p style="margin-top:8px">Our reason: a strike by airport staff closed the runway in Lisbon from 4 pm to 8 pm. We could not have avoided it.</p><div class="act" style="margin-top:24px"><button class="ui-btn ui-btn--primary ui-btn--lg" id="object">Object to this</button><a class="ui-link" href="#authority">Take it to the national authority</a></div>`;
+  if (st === 'objected') view.innerHTML = `<h1 class="big" tabindex="-1">Another person looks at it again</h1><p style="margin-top:8px">You hear from us by ${inDays(14)}. You can go to the national authority at any time.</p>`;
+  if (st === 'on-time') view.innerHTML = `<h1 class="big">Nothing to claim on this trip</h1><p style="margin-top:8px">HB 418 arrived 1 h 20 min late. Money starts at 3 hours.</p><p style="margin-top:16px"><button class="ui-link" id="wrong">That time is wrong</button></p>`;
+  if (st === 'recheck') view.innerHTML = `<h1 class="big">When did the plane doors open?</h1><p style="margin-top:8px">That is the time that counts. We compare it with the airport’s records.</p><div class="ui-field" style="margin-top:20px;max-width:220px"><label class="ui-label" for="mine">Time in Lisbon</label><input class="ui-input" id="mine" placeholder="8:30 pm" autocomplete="off"></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="object" style="margin-top:20px">Ask to check again</button>`;
+  button();
+}
+function button() { const b = $('#send'); if (!b) return; const n = who.filter(Boolean).length; b.disabled = !n; const t = n ? `Claim ${eur(sum())}` : 'Claim'; if (b.textContent !== t) b.textContent = t; $('#hint').textContent = n ? '' : 'Tick who was on the flight'; }
+view.addEventListener('change', (e) => { const i = e.target.dataset.who; if (i !== undefined) { who[i] = e.target.checked; button(); } });
+const go = (s) => { st = s; draw(); ui.settle(view); $('h1', view).tabIndex = -1; $('h1', view).focus(); };
+view.addEventListener('click', (e) => { const id = e.target.closest('button')?.id; if (id === 'send') go('sent'); if (id === 'undo') { go('open'); ui.toast('Claim taken back', { action: 'Send it again', onAction() { go('sent'); } }); } if (id === 'object') { const t = $('#mine'); if (t && !/\d/.test(t.value)) { t.setAttribute('aria-invalid', 'true'); t.focus(); return; } go('objected'); } if (id === 'wrong') { go('recheck'); $('#mine').focus(); } });
+$('#pay').addEventListener('change', () => { const other = $('[name=to]:checked').value === 'new'; $('#other').hidden = !other; if (other) $('#iban').focus(); });
+$('#use').onclick = () => { const v = $('[name=to]:checked').value; if (v === 'new' && $('#iban').value.replace(/\s/g, '').length < 15) { $('#iban').setAttribute('aria-invalid', 'true'); $('#iban').focus(); ui.toast('An IBAN has at least 15 characters', { kind: 'bad' }); return; } to = v === 'new' ? `Account ending ${$('#iban').value.replace(/\s/g, '').slice(-4)}` : v; $('#to').textContent = to; ui.close('pay'); };
+document.addEventListener('ui:state', () => { who = [true, true]; to = TRIP.bank; st = ui.state === 'default' ? 'open' : ui.state; draw(); });
+</script>
+</body>
+</html>

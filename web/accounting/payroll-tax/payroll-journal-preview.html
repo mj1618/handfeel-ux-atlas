@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-US" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payroll journal preview</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1:focus, h2:focus { outline: 0; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+h2 { font-size: var(--fs-16); line-height: var(--lh-16); }
+.pg { max-width: 960px; margin: 0 auto; padding: 32px 24px 110px; display: grid; gap: 24px; }
+.pg > * { min-width: 0; }
+.j { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.j th { font-size: var(--fs-13); font-weight: 500; color: var(--text-muted); text-align: left; padding: 8px 0; } .j .n { width: 128px; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.j td { padding: 8px 0; border-top: 1px solid var(--line); vertical-align: middle; height: 52px; }
+.j .g td { height: auto; padding: 20px 0 8px; font-weight: 600; border-top: 0; } .j tbody:first-of-type .g td { padding-top: 12px; }
+.j .sum td { border-top: 1px solid var(--text); font-weight: 600; } .j .sub td { height: auto; padding: 4px 0; border: 0; color: var(--text-muted); font-size: var(--fs-13); } .j .sub td:first-child { padding-left: 76px; } .j .sub.is-last td { padding-bottom: 14px; }
+.nm { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; display: grid; grid-template-columns: 16px 44px minmax(0, 1fr); gap: 8px; align-items: center; min-height: 36px; width: 100%; }
+.nm .ui-icon { transition: transform var(--dur-1); } .nm[aria-expanded=true] .ui-icon { transform: rotate(90deg); } .nm:hover span:last-child { text-decoration: underline; }
+.miss { display: grid; gap: 8px; padding: 8px 12px 8px 0; } .miss .ui-select { max-width: 320px; } .miss .ui-choice { font-size: var(--fs-13); }
+.warn { display: flex; gap: 8px; align-items: center; } .warn .ui-icon { color: var(--warn); flex: none; }
+.bar { position: fixed; inset: auto 0 0; z-index: 5; background: var(--surface); border-top: 1px solid var(--line-press); } .bar > div { max-width: 960px; margin: 0 auto; padding: 12px 24px; display: flex; gap: 16px; align-items: center; justify-content: space-between; }
+@media (max-width: 640px) {
+  .pg { padding: 20px 16px 110px; } .bar > div { padding: 12px 16px 16px; }
+  .j, .j tbody { display: block; } .j thead { display: none; } .j tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; align-items: center; border-top: 1px solid var(--line); } .j .g, .j .sub { border-top: 0; } .j .sum { border-top: 1px solid var(--text); }
+  .j td { border: 0 !important; height: auto; } .j .n { width: auto; } .j td.n:empty { display: none; } .j td.n[data-l]::before { content: attr(data-l) " "; color: var(--text-muted); font-size: var(--fs-13); font-weight: 400; }
+  .nm { min-height: 44px; } .j .sub td:first-child { padding-left: 24px; } .j tr.is-miss { grid-template-columns: minmax(0, 1fr); } .is-miss .n { text-align: left; }
+  .sum { grid-template-columns: minmax(0, 1fr) !important; } .j .sum td.n { text-align: right; padding: 2px 0; }
+}
+</style>
+</head>
+<body>
+<main class="pg"><header><h1 tabindex="-1" id="h"></h1><p class="ui-muted" id="sub"></p></header><div id="al" hidden></div>
+  <table class="j" id="j"><thead><tr><th>Account</th><th class="n">Debit</th><th class="n">Credit</th></tr></thead><tbody id="b"></tbody></table>
+  <p class="ui-small ui-muted">Example data, not tax advice. State amounts are made up.</p></main>
+<div class="bar" id="bar" data-ui-foot><div><span id="say"></span><button class="ui-btn ui-btn--primary ui-btn--lg" id="post">Post journal</button></div></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const ROWS = [
+  ['g', 'What the pay run costs'],
+  ['6010', 'Wages, production', 25800, 0, [['Salaries, 5 people', 19350], ['Hours, 3 people', 5940], ['Overtime', 510]]],
+  ['miss', 'Team lead allowance', 600, 0, [['Malik Osei', 300], ['Lena Fischer', 300]]],
+  ['6020', 'Wages, office', 15600, 0, [['Salaries, 6 people', 15600]]],
+  ['6110', 'Payroll tax, our share', 3325.2, 0, [['Social Security', 2604], ['Medicare', 609], ['Federal unemployment', 20.4], ['State unemployment', 91.8]]],
+  ['g', 'What we owe until it is paid'],
+  ['2210', 'Net pay to staff', 0, 31305, [['14 people, paid 31 December', 31305]]],
+  ['2220', 'Federal payroll tax', 0, 10296, [['Income tax held back', 3870], ['Social Security, staff and us', 5208], ['Medicare, staff and us', 1218]]],
+  ['2230', 'State income tax', 0, 1512, [['Held back from 14 people', 1512]]],
+  ['2235', 'Unemployment tax', 0, 112.2, [['Federal', 20.4], ['State', 91.8]]],
+  ['2240', 'Retirement savings', 0, 2100, [['Held back from 9 people', 2100]]]];
+const ACC = [['6010', 'Wages, production'], ['6020', 'Wages, office'], ['6030', 'Allowances and bonuses'], ['6190', 'Other staff costs']];
+let to, always, open, st, when;
+const m = (v) => (v ? ui.money(v, '') : '');
+function draw() {
+  const posted = st === 'posted', closed = st === 'closed';
+  $('#h').textContent = posted ? 'Journal JE-0412 is posted' : 'Journal for the pay run'; $('#sub').textContent = `${posted ? 'Dated' : 'Payday 31 December. Posts with the date'} ${when}`;
+  $('#al').hidden = !closed; $('#al').innerHTML = closed ? `<div class="ui-alert ui-alert--warn">${ui.icon('lock')}<div class="ui-alert__body"><p class="ui-alert__title">December is closed</p><p>Malik Osei closed it today at 11:20 am. Post with the date 1 January, or ask him to open December.</p><div class="ui-row ui-row--wrap" style="margin-top:12px"><button class="ui-btn ui-btn--sm" id="jan">Use 1 January</button><button class="ui-btn ui-btn--sm" id="ask">Ask Malik</button></div></div></div>` : '';
+  $('#b').innerHTML = ROWS.map((r, i) => { if (r[0] === 'g') return `<tr class="g"><td colspan="3">${r[1]}</td></tr>`;
+    const miss = r[0] === 'miss', acc = ACC.find((a) => a[0] === to), on = open.has(i);
+    const amts = `<td class="n"${r[2] ? ' data-l="Debit"' : ''}>${m(r[2])}</td><td class="n"${r[3] ? ' data-l="Credit"' : ''}>${m(r[3])}</td>`;
+    if (miss && !to) return `<tr class="is-miss"><td><div class="miss"><span class="warn">${ui.icon('alert')}<b>${r[1]} has no account</b></span><span class="ui-select"><select id="acc" aria-label="Account for ${r[1]}"><option value="">Choose an account</option>${ACC.map((a) => `<option value="${a[0]}">${a[0]} ${a[1]}</option>`).join('')}</select></span><label class="ui-choice"><input class="ui-check" type="checkbox" id="al2"${always ? ' checked' : ''}><span>Use it for later pay runs too</span></label></div></td>${amts}</tr>`;
+    return `<tr><td><button class="nm" data-x="${i}" aria-expanded="${on}">${ui.icon('chevron-right', 'sm')}<span class="ui-num ui-muted">${miss ? acc[0] : r[0]}</span><span>${miss ? `${acc[1]} <small class="ui-muted">(${r[1].toLowerCase()})</small>` : r[1]}</span></button></td>${amts}</tr>` + (on ? r[4].map(([a, b], k) => `<tr class="sub${k === r[4].length - 1 ? ' is-last' : ''}"><td>${a}</td><td class="n">${r[2] ? m(b) : ''}</td><td class="n">${r[3] ? m(b) : ''}</td></tr>`).join('') + (miss && !posted ? `<tr class="sub is-last"><td colspan="3"><button class="ui-btn ui-btn--sm" id="chg">Change account</button></td></tr>` : '') : ''); }).join('')
+    + '<tr class="sum"><td>Total</td><td class="n" data-l="Debit">45,325.20</td><td class="n" data-l="Credit">45,325.20</td></tr>';
+  $('#say').textContent = posted ? 'Posted today, 2:14 pm' : closed ? 'December is closed' : to ? 'Debit and credit are equal' : 'One line needs an account';
+  $('#post').textContent = posted ? 'Take it back' : 'Post journal'; $('#post').className = `ui-btn ui-btn--lg${posted ? '' : ' ui-btn--primary'}`;
+}
+document.addEventListener('change', (e) => { if (e.target.id === 'al2') always = e.target.checked; if (e.target.id === 'acc' && e.target.value) { to = e.target.value; draw(); $('[data-x="2"]').focus(); ui.toast(`Team lead allowance goes to ${to}${always ? ', now and later' : ' this time'}`, { action: 'Undo', onAction() { to = ''; draw(); } }); } });
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.x) { const i = +b.dataset.x; open.has(i) ? open.delete(i) : open.add(i); draw(); $(`[data-x="${i}"]`).focus(); }
+  if (b.id === 'chg') { to = ''; open.delete(2); draw(); $('#acc').focus(); }
+  if (b.id === 'jan') { st = ''; when = '1 January 2027'; draw(); $('#h').focus(); } if (b.id === 'ask') { b.textContent = 'Asked Malik'; b.setAttribute('aria-disabled', 'true'); ui.toast('Malik Osei gets a message', { kind: 'good' }); }
+  if (b.id === 'post') { if (st === 'posted') { st = ''; draw(); $('#h').focus({ preventScroll: true }); ui.settle($('#bar')); ui.toast('JE-0412 is taken back. A second journal cancels it', { kind: 'info' }); return; }
+    if (st === 'closed') { $('#jan').focus(); $('#al').scrollIntoView({ block: 'center' }); return; } if (!to) { $('#acc').scrollIntoView({ block: 'center' }); $('#acc').focus({ preventScroll: true }); $('#acc').setAttribute('aria-invalid', 'true'); return; }
+    ui.toast.clear(); st = 'posted'; draw(); $('#h').focus({ preventScroll: true }); scrollTo(0, 0); ui.settle($('#bar')); ui.say('Journal JE-0412 is posted'); } });
+document.addEventListener('ui:state', () => { const s = ui.state; to = s === 'default' ? '' : '6010'; always = true; open = new Set(s === 'line-opened' ? [7] : []); st = s === 'posted' || s === 'closed' ? s : ''; when = '31 December 2026'; document.documentElement.style.setProperty('--bar-bottom', '80px'); draw(); });
+</script>
+</body>
+</html>

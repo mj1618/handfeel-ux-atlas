@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choose your January gift</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; } h1, h2, h3 { text-wrap: balance; }
+  h1, h2 { font-family: var(--font-display); font-weight: var(--fw-strong); } h1 { font-size: 36px; line-height: 42px; letter-spacing: -.024em; } h2 { font-size: 22px; line-height: 28px; letter-spacing: -.012em; } h3 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+  .muted { color: var(--text-muted); } .num { font-variant-numeric: tabular-nums; white-space: nowrap; } .pic { display: block; width: 100%; height: 100%; } .shot { border-radius: var(--r-lg); overflow: clip; background: var(--surface-2); }
+  .wrap { width: min(1200px, 100% - 64px); margin-inline: auto; }
+  .site { border-bottom: 1px solid var(--line); } .site .wrap { display: flex; align-items: center; gap: var(--sp-6); min-height: 64px; } .brand { font-size: 20px; font-weight: var(--fw-strong); letter-spacing: -.02em; color: var(--text); text-decoration: none; margin-right: auto; padding-block: 8px; } .site nav { display: flex; gap: var(--sp-6); } .site nav a { color: var(--text); text-decoration: none; padding-block: 10px; } .site nav a:hover, .site nav [aria-current] { text-decoration: underline; text-underline-offset: 6px; } .site nav [aria-current] { font-weight: var(--fw-medium); }
+  main.wrap { padding-block: 40px 72px; } .hd { margin-bottom: 28px; } .hd p { margin-top: 6px; font-size: var(--fs-16); line-height: 24px; }
+  .gifts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; border: 0; padding: 0; margin: 0; min-width: 0; } .gift { display: block; position: relative; cursor: pointer; border-radius: var(--r-lg); } .gift input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .gift .shot { aspect-ratio: 1; box-shadow: 0 0 0 1px var(--line); transition: box-shadow var(--dur-1); } .gift:hover .shot { box-shadow: 0 0 0 2px var(--line-field); } .gift:has(:checked) .shot { box-shadow: 0 0 0 3px var(--surface), 0 0 0 6px var(--accent); } .gift:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 10px; }
+  .gift b { display: flex; align-items: center; gap: 8px; margin-top: 16px; font-size: var(--fs-16); line-height: 24px; } .gift b .ui-icon { color: var(--accent); } .gift:not(:has(:checked)) b .ui-icon { display: none; } .gift.gone { cursor: default; } .gift.gone input { cursor: default; } .gift.gone .shot { filter: grayscale(1); } .gift.gone:hover .shot { box-shadow: 0 0 0 1px var(--line); }
+  .go { display: flex; flex-wrap: wrap; align-items: end; gap: 20px 40px; margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--line); } .go > .to { flex: 1 1 280px; } .go .ui-segment { justify-self: start; } .go .ui-btn--primary { flex: none; } .go .ui-link { margin-left: 6px; }
+  .adr { flex: 1 1 100%; max-width: 640px; } .end { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 56px; align-items: center; } .end .shot { aspect-ratio: 4 / 3; } .end p { margin-top: 10px; font-size: var(--fs-16); line-height: 24px; } .end .ui-btn { margin-top: 24px; }
+  @media (max-width: 860px) { .wrap { width: calc(100% - 32px); } main.wrap { padding-block: 24px 40px; } h1 { font-size: 30px; line-height: 36px; } .hd { margin-bottom: 20px; } .site nav a:not([aria-current]) { display: none; } .site .wrap { min-height: 56px; gap: 16px; } .gifts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; } .gift b { margin-top: 10px; } .end { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .go { gap: 14px; margin: 28px -16px 0; padding: 14px 16px 16px; } .go:not(.has-form) { position: sticky; bottom: 0; background: var(--surface); } .go > .to { flex-basis: 100%; } .go .ui-btn--primary { flex: 1 1 100%; } .go .size { display: flex; align-items: center; justify-content: space-between; width: 100%; } }
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="brand" href="#x">Weeknight</a><nav aria-label="Main"><a href="#x">Recipes</a><a href="#x">Shop</a><a href="#x" aria-current="page">Your perks</a></nav><span class="ui-avatar ui-avatar--2" role="img" aria-label="Noor Haddad" id="me">NH</span></div></header>
+<main class="wrap" id="view"></main>
+<script>
+/* pictures, drawn for this demo */
+let _g = 0;
+const svg = (w, h, body, name) => `<svg class="pic" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" ${name ? `role="img" aria-label="${name}"` : 'aria-hidden="true"'}>${body}</svg>`;
+const R = (x, y, w, h, f, r = 0, more = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" rx="${r}" ${more}/>`;
+const P = (d, f, more = '') => `<path d="${d}" fill="${f}" ${more}/>`;
+const C = (x, y, r, f, more = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${more}/>`;
+const E = (x, y, a, b, f, more = '') => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${more}/>`;
+const L = (d, s, w = 2, more = '') => `<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${more}/>`;
+const G = (x, y, s, body, r = 0) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${body}</g>`;
+/* a head and shoulders, standing on y = 0 */
+const person0 = (sk, hr, top) => P('M-78 0q-6-96 44-110h68q50 14 44 110Z', top) + P('M-15-132h30v26q-15 14-30 0Z', sk) + E(0, -164, 33, 39, sk) + P('M-36-160q-8-50 36-52 46 2 36 52-6-26-26-30-26 10-46 30Z', hr) + C(-12, -162, 3, '#2e2420') + C(12, -162, 3, '#2e2420') + L('M-9-146q9 8 18 0', '#2e2420', 2.6);
+/* the perks as things, 400 by 300 */
+const ART = {
+  towel: (n) => svg(400, 300, R(0, 0, 400, 300, '#f0d9c4') + R(0, 62, 400, 9, '#8c5e40', 4) + C(200, 66, 10, '#5d3d2a') + P('M112 66h176v196q-14 8-28 0t-30 0-30 0-30 0-30 0-28 0Z', '#fbf6ea') + P('M112 66h30v199q-14 3-30-3Z', '#eee4d0') + [92, 104, 228, 240].map((y) => R(112, y, 176, 5, '#b4452f')).join('') + G(200, 172, 1, L('M0 40V-34', '#3f6b4c', 4) + [-24, -6, 12].map((y) => P(`M0 ${y + 16}q-30-2-34-26 28 0 34 26Z`, '#5b8a5f') + P(`M0 ${y + 16}q30-2 34-26-28 0-34 26Z`, '#3f6b4c')).join('') + P('M0-34q-12-14 0-30 12 16 0 30Z', '#5b8a5f')), n),
+  tote: (n) => svg(400, 300, R(0, 0, 400, 300, '#cddbd5') + E(200, 268, 118, 12, '#8ba59b') + L('M152 120q0-84 48-84t48 84', '#d8c39a', 13) + P('M104 104h192l14 164H90Z', '#f3e7cc') + P('M296 104l14 164h-34l-6-164Z', '#e2d2ae') + L('M160 118q0-66 40-66t40 66', '#c7ae80', 9) + G(196, 196, 1, C(0, 0, 44, '#d9793c') + C(0, 0, 35, '#f2a75c') + [0, 45, 90, 135, 180, 225, 270, 315].map((a) => `<g transform="rotate(${a})">${P('M0-5q-10-14 0-26 10 12 0 26Z', '#d9793c')}</g>`).join('')), n),
+  apron: (n) => svg(400, 300, R(0, 0, 400, 300, '#d9d3e4') + L('M164 70q0-46 36-46t36 46', '#2f4256', 9) + P('M160 66h80l10 58q32 10 40 30l6 122H104l6-122q8-20 40-30Z', '#3e566e') + P('M150 176h100v52q0 14-14 14h-72q-14 0-14-14Z', '#33495f') + L('M200 176v66', '#2a3c4f', 3) + L('M112 150q-40 10-58 44M288 150q40 10 58 44', '#2f4256', 7) + R(182, 90, 36, 22, '#e8b44c', 3), n),
+  cards: (n) => svg(400, 300, R(0, 0, 400, 300, '#e9c46a') + [[-14, 140, 168, '#fbf6ea'], [6, 210, 160, '#fdf9ef'], [18, 262, 170, '#ffffff']].map(([r, x, y, c], i) => G(x, y, 1, R(-62, -88, 124, 176, '#b98a2c', 8, 'opacity=".35" transform="translate(5 6)"') + R(-62, -88, 124, 176, c, 8) + (i === 2 ? E(0, -34, 40, 30, '#c9543a') + E(0, -38, 30, 20, '#e58a4b') + C(-8, -42, 6, '#5b8a5f') + C(10, -36, 6, '#5b8a5f') + R(-40, 14, 80, 9, '#2d2b28', 4) + [34, 48, 62].map((k) => R(-40, k, k === 62 ? 48 : 80, 5, '#c9c3b6', 2)).join('') : R(-46, -72, 92, 60, ['#8fb0a2', '#e08d6d'][i], 5)), r)).join(''), n),
+  ticket: (n) => svg(400, 300, R(0, 0, 400, 300, '#b8483a') + R(66, 76, 268, 176, '#8f3429', 14) + R(66, 68, 268, 172, '#2e3a43', 12) + R(80, 82, 240, 144, '#f3d9b6', 4) + R(80, 184, 240, 42, '#a9744a') + G(200, 226, .62, person0('#c98f68', '#2e2420', '#fbf6ea')) + G(120, 186, 1, R(-22, -26, 44, 26, '#55646d', 4) + R(-28, -30, 56, 6, '#3d4a52', 3)) + G(282, 186, 1, C(0, -12, 12, '#c9543a') + C(20, -9, 9, '#5b8a5f')) + C(200, 154, 27, '#ffffff', 'opacity=".94"') + P('M192 140l24 14-24 14Z', '#b8483a'), n),
+  shop: (n) => svg(400, 300, R(0, 0, 400, 300, '#cfe0dc') + R(0, 236, 400, 64, '#a87450') + R(0, 236, 400, 8, '#c08d66') + G(116, 236, 1, P('M-46 0q-12-58 6-92h80q18 34 6 92Z', '#3f6f7d') + R(-42, -104, 84, 14, '#335c68', 6) + C(0, -110, 9, '#335c68') + P('M-40-60q-34-4-32 22t30 22', 'none', 'stroke="#3f6f7d" stroke-width="10"')) + G(214, 236, 1, R(-30, -86, 60, 86, '#fbf6ea', 6) + R(-30, -66, 60, 40, '#d9793c') + R(-26, -100, 52, 16, '#8c5e40', 4)) + G(308, 236, 1, P('M-48-46h96q-4 46-48 46t-48-46Z', '#f3e7cc') + R(-52, -52, 104, 9, '#e2d2ae', 4) + L('M14-52l34-66', '#8c5e40', 9) + E(50, -122, 11, 17, '#8c5e40')) + G(326, 62, 1, C(0, 0, 40, '#b8483a') + `<text x="0" y="8" font-size="25" font-weight="700" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif">20%</text>`), n),
+  planner: (n) => svg(400, 300, R(0, 0, 400, 300, '#c8d4ea') + R(136, 26, 128, 260, '#232b33', 20) + R(144, 38, 112, 262, '#ffffff', 10) + R(156, 54, 60, 9, '#232b33', 4) + ['#d9793c', '#5b8a5f', '#e9c46a', '#b8483a'].map((c, i) => R(156, 78 + i * 50, 88, 40, '#eef1f4', 7) + R(162, 84 + i * 50, 30, 28, c, 5) + R(200, 90 + i * 50, 38, 6, '#8b959c', 3) + R(200, 102 + i * 50, 26, 6, '#c4cbd0', 3)).join(''), n),
+  book: (n) => svg(400, 300, R(0, 0, 400, 300, '#dfe3cf') + G(200, 156, 1, R(-72, -108, 156, 216, '#5d6a45', 6) + R(-66, -104, 146, 208, '#fbf6ea', 4) + R(-80, -112, 152, 216, '#7d8f5b', 6) + R(-80, -112, 14, 216, '#66764a', 4) + E(2, 14, 48, 44, '#fbf6ea') + E(2, 14, 36, 32, '#d9793c') + E(-6, 8, 10, 8, '#e9c46a') + E(16, 20, 9, 7, '#5b8a5f') + R(-42, -86, 88, 11, '#fbf6ea', 4) + R(-28, -68, 60, 7, '#dfe3cf', 3) + L('M-20 88q10-14 18 0t18-2 24-4', '#fbf6ea', 3), -6), n),
+  tin: (n) => svg(400, 300, R(0, 0, 400, 300, '#f2cfc0') + [[118, '#5b8a5f'], [282, '#e9c46a'], [200, '#b8483a']].map(([x, c], i) => G(x, i === 2 ? 266 : 238, i === 2 ? 1.15 : 1, R(-44, -112, 88, 112, '#cfd4d6', 8) + R(-44, -92, 88, 70, c) + R(-48, -126, 96, 20, '#e6eaeb', 6) + R(-24, -72, 48, 30, '#fbf6ea', 3))).join(''), n),
+};
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape, D = ui.date, TODAY = D.today();
+const DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const at = (s) => D.fromIso(s), long = (s) => { const d = at(s); return `${DAY[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]}`; }, short = (s) => { const d = at(s); return `${DAY[d.getDay()].slice(0, 3)} ${d.getDate()} ${MON[d.getMonth()].slice(0, 3)}`; };
+const good = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
+/* a message under a field, or none */
+function say(input, text) { let p = document.getElementById(`${input.id}-e`); if (!text) { input.removeAttribute('aria-invalid'); input.removeAttribute('aria-describedby'); p?.remove(); return true; } if (!p) { p = document.createElement('p'); p.className = 'ui-error'; p.id = `${input.id}-e`; input.closest('.ui-field').append(p); } p.innerHTML = `${ui.icon('alert', 'sm')}<span>${esc(text)}</span>`; input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', p.id); return false; }
+const GIFTS = [{ id: 'towel', n: 'Tea towel', it: 'the tea towel', s: 'Linen, printed by hand' }, { id: 'tote', n: 'Tote bag', it: 'the tote bag', s: 'Heavy cotton' }, { id: 'apron', n: 'Apron', it: 'the apron', s: 'Cotton, three sizes', sizes: ['Small', 'Medium', 'Large'] }, { id: 'tin', n: 'Three spice tins', it: 'the spice tins', s: 'All gone', gone: true }];
+const LAST = '2027-01-05', POST = '2027-01-08', st = ui.state; let pick = null, size = null, form = false, to = st === 'address-missing' ? null : { name: 'Noor Haddad', street: '14 Harbour Street', town: 'Eastbank 3990' };
+const g = (id) => GIFTS.find((x) => x.id === id);
+function page() {
+  $('#view').innerHTML = `<div class="hd"><h1 id="h" tabindex="-1">Choose your January gift</h1><p class="muted">One is included with Supporter. Choose by ${long(LAST)}, or we send the tea towel.</p></div>
+  <fieldset class="gifts"><legend class="ui-sr">January gift</legend>${GIFTS.map((x) => `<label class="gift${x.gone ? ' gone' : ''}"><input type="radio" name="gift" value="${x.id}" ${x.gone ? 'disabled' : ''} ${pick === x.id ? 'checked' : ''}><div class="shot">${ART[x.id]()}</div><b>${x.n}${ui.icon('check-circle')}</b><span class="muted">${x.s}</span></label>`).join('')}</fieldset><form class="go" id="go" novalidate hidden></form>`;
+  bar();
+}
+const field = (id, label, v, half, auto) => `<div class="ui-field${half ? ' is-half' : ''}"><label class="ui-label" for="${id}">${label}</label><input class="ui-input" id="${id}" value="${esc(v || '')}" autocomplete="${auto}"></div>`;
+function bar() {
+  const x = g(pick), b = $('#go'); b.hidden = !x; if (!x) return; const ask = form || !to; b.classList.toggle('has-form', ask);
+  b.innerHTML = (ask ? `<div class="adr"><h2 style="margin-bottom:16px">Where should it go?</h2><div class="ui-fields">${field('nm', 'Name', to?.name || 'Noor Haddad', 0, 'name')}${field('st', 'Street and number', to?.street, 1, 'street-address')}${field('tw', 'Suburb and postcode', to?.town, 1, 'address-level2')}</div></div>` : `<div class="to"><span class="muted">Goes to</span><br><b>${esc(to.name)}</b>, ${esc(to.street)}, ${esc(to.town)}<button type="button" class="ui-link" id="chg">Change</button></div>`)
+    + (x.sizes ? `<div class="ui-field size"><span class="ui-label" id="sz">Size</span><span class="ui-segment" role="group" aria-labelledby="sz">${x.sizes.map((s) => `<button type="button" aria-pressed="${size === s}" data-value="${s}">${s}</button>`).join('')}</span></div>` : '') + `<button class="ui-btn ui-btn--primary ui-btn--xl">Send me ${x.it}</button>`;
+}
+function done(focus) {
+  const x = g(pick); $('#view').innerHTML = `<div class="end"><div class="shot">${ART[x.id](x.n)}</div><div><h1 id="h" tabindex="-1">${x.n} chosen</h1><p>We post it from ${long(POST)} to ${esc(to.street)}, ${esc(to.town)}.${size && x.sizes ? ` Size ${size.toLowerCase()}.` : ''}</p><p class="muted">You can still change it until ${long(LAST)}.</p><button class="ui-btn ui-btn--lg" id="again">Change my gift</button></div></div>`; if (focus) { scrollTo(0, 0); $('#h').focus(); }
+}
+function missed() { $('#view').innerHTML = `<div class="end"><div class="shot">${ART.towel('Tea towel')}</div><div><h1>The tea towel is on its way</h1><p>Choosing closed on ${long(LAST)}, so we sent the tea towel. It should be with you by ${long('2027-01-15')}.</p><p class="muted">Choose your February gift from ${long('2027-02-01')}.</p></div></div>`; }
+document.addEventListener('change', (e) => { if (e.target.name === 'gift') { pick = e.target.value; bar(); ui.say(`${g(pick).n} chosen. The button to send it is below.`); } });
+document.addEventListener('ui:change', (e) => { const b = e.target.closest?.('.size'); if (b) { size = e.detail.value; $('#sz-e')?.remove(); } });
+document.addEventListener('click', (e) => { const id = e.target.closest('button')?.id; if (id === 'chg') { form = true; bar(); $('#nm').focus(); } if (id === 'again') { page(); $('#h').focus(); } });
+document.addEventListener('submit', (e) => {
+  e.preventDefault(); const x = g(pick); let bad = null;
+  if ($('#nm')) { const r = [['nm', 'Write the name for the parcel'], ['st', 'Write the street and number'], ['tw', 'Write the suburb and postcode, such as Eastbank 3990']]; r.forEach(([i, t]) => { const f = document.getElementById(i), ok = i === 'tw' ? /\D+\s\d{4}$/.test(f.value.trim()) : f.value.trim().length > 2; say(f, ok ? '' : t); if (!ok) bad ||= f; }); }
+  if (x.sizes && !size) { if (!$('#sz-e')) $('.size').insertAdjacentHTML('beforeend', `<p class="ui-error" id="sz-e" role="alert">${ui.icon('alert', 'sm')}<span>Choose a size</span></p>`); bad ||= $('.size button'); }
+  if (bad) return bad.focus(); if ($('#nm')) to = { name: $('#nm').value.trim(), street: $('#st').value.trim(), town: $('#tw').value.trim() }; form = false;
+  const b = $('#go .ui-btn--primary'); b.setAttribute('aria-busy', 'true'); setTimeout(() => done(true), 600);
+});
+if (st === 'apron-with-size') pick = 'apron'; if (st === 'address-missing') pick = 'tote';
+if (st === 'gift-chosen') { pick = 'apron'; size = 'Medium'; done(); } else if (st === 'not-chosen-in-time') missed(); else page();
+</script>
+</body>
+</html>

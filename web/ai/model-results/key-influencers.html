@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Key influencers</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-page { max-width: 1080px; margin-inline: auto; gap: var(--sp-5); } .ui-page :is(h1, h2, p) { margin: 0; }
+  .ask { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; } .ask h1 { font-size: var(--fs-24); line-height: 36px; font-weight: var(--fw-strong); display: contents; }
+  .ask span.t { font-size: var(--fs-24); line-height: 36px; font-weight: var(--fw-strong); }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: var(--sp-8); align-items: start; }
+  .list { list-style: none; margin: 0; padding: 0; } .list button { display: grid; grid-template-columns: minmax(0, 1fr) 92px; align-items: center; gap: 12px; width: 100%; min-height: 84px; padding: 4px 8px 4px 14px; border: 0; border-radius: var(--r-lg); background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; } .list button:hover { background: var(--wash-1); } .list button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .bub { justify-self: center; display: grid; place-items: center; width: calc(var(--d) * 1px); height: calc(var(--d) * 1px); border-radius: 50%; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-press); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .list [aria-expanded="true"], .list [aria-pressed="true"] { background: var(--wash-accent); } .list [aria-pressed="true"] .bub { background: var(--primary); color: var(--on-primary); box-shadow: none; }
+  .more { display: grid; gap: var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-5); } .more h2 { font-size: var(--fs-16); line-height: var(--lh-16); } .cols { position: relative; display: flex; align-items: flex-end; gap: 6px; height: 200px; margin-top: 18px; border-bottom: 1px solid var(--line-press); } .cols div { position: relative; flex: 1; min-width: 0; height: calc(var(--h) * 1%); border-radius: 4px 4px 0 0; background: var(--line-field); } .cols .is-hit { background: var(--accent); } .cols b { position: absolute; bottom: 100%; left: 50%; translate: -50% 0; padding-bottom: 2px; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; }
+  .avg { position: absolute; left: 0; right: 0; bottom: calc(var(--h) * 1%); border-top: 2px dashed var(--text); height: 0; pointer-events: none; } .names { display: flex; gap: 6px; margin-top: -8px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .names span { flex: 1; min-width: 0; text-align: center; } .names .is-hit { color: var(--text); font-weight: var(--fw-strong); } .key { display: flex; align-items: center; gap: 8px; } .key i { width: 24px; border-top: 2px dashed var(--text); }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .list button { min-height: 72px; padding-inline: 10px 4px; } .more { padding: var(--sp-4); margin: 4px 0 12px; } .ask span.t { font-size: var(--fs-20); line-height: 28px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ask"><h1 aria-label="What makes an order more or less likely to be sent back?"></h1><span class="t">What makes an order</span><span class="ui-segment" role="group" aria-label="Direction" id="dir"><button aria-pressed="true" data-value="more">more likely</button><button aria-pressed="false" data-value="less">less likely</button></span><span class="t">to be sent back?</span></header>
+  <div class="two" id="two"><ol class="list" id="list"></ol><section class="more" id="more" aria-live="polite"></section></div>
+  <div class="ui-empty" id="few" hidden><h3>Too few orders to compare</h3><p>38 orders so far, 4 of them sent back. This needs at least 100 orders with 20 sent back.</p></div>
+  <p class="ui-small ui-muted" id="note">From 4,000 orders of the last 12 months. These things go together. That does not prove that one causes the other.</p>
+</main>
+<script>
+/* The model: a small formula over six facts about an order, and 4,000 past orders to look at. Same shop, same model in every option. */
+  const FACTS = {
+    photos: { name: 'Photos on the product page', min: 1, max: 10, w: -.24, mid: 5, say: (v) => `${v} ${v === 1 ? 'photo' : 'photos'}` },
+    days: { name: 'Delivery time', min: 1, max: 14, w: .2, mid: 4, say: (v) => `${v} ${v === 1 ? 'day' : 'days'}` },
+    rating: { name: 'Product rating', min: 1, max: 5, step: .1, w: -.75, mid: 4.2, say: (v) => `${v.toFixed(1)} of 5` },
+    discount: { name: 'Discount', min: 0, max: 50, step: 5, w: .022, mid: 12, say: (v) => (v ? `${v}%` : 'None') },
+    first: { name: 'First order', min: 0, max: 1, w: .55, mid: .35, say: (v) => (v ? 'Yes' : 'No') },
+    price: { name: 'Price', min: 10, max: 400, step: 5, w: .002, mid: 85, say: (v) => `$${v}` },
+  };
+  const KEYS = Object.keys(FACTS), chance = (o) => 1 / (1 + Math.exp(2.3 - KEYS.reduce((t, k) => t + FACTS[k].w * (o[k] - FACTS[k].mid), 0)));
+  const PAST = (() => {
+    let s = 7; const r = () => { s = (s * 1103515245 + 12345) % 2147483648; return s / 2147483648; }, n = () => Math.sqrt(-2 * Math.log(r() + 1e-9)) * Math.cos(6.2832 * r()), fit = (x, a, b) => Math.min(b, Math.max(a, x));
+    return Array.from({ length: 4000 }, (_, i) => ({ no: 180 + i, days: Math.round(fit(4 + n() * 2.6, 1, 14)), photos: Math.round(fit(5 + n() * 2.3, 1, 10)), rating: Math.round(fit(4.2 + n() * .55, 1, 5) * 10) / 10, discount: r() < .5 ? 0 : Math.round(fit(24 + n() * 12, 5, 50) / 5) * 5, first: r() < .35 ? 1 : 0, price: Math.round(fit(Math.exp(4.1 + n() * .7), 10, 400) / 5) * 5 }));
+  })();
+  const $ = (id) => document.getElementById(id), avg = (a) => a.reduce((t, o) => t + chance(o), 0) / (a.length || 1);
+  // name, key, test, groups for the chart [label, from, to]
+  const LOOK = [
+    ['Delivery takes more than 7 days', 'days', (v) => v > 7, [['1 to 2', 1, 2], ['3 to 5', 3, 5], ['6 to 7', 6, 7], ['8 or more', 8, 99]], 'Days to deliver'], ['Fewer than 3 photos on the page', 'photos', (v) => v < 3, [['1 to 2', 1, 2], ['3 to 5', 3, 5], ['6 to 7', 6, 7], ['8 or more', 8, 99]], 'Photos on the product page'],
+    ['Product is rated under 3.5', 'rating', (v) => v < 3.5, [['Under 3.5', 0, 3.49], ['3.5 to 4', 3.5, 4.04], ['4.1 to 4.6', 4.05, 4.64], ['4.7 or more', 4.65, 5]], 'Product rating'], ['Discount of 30% or more', 'discount', (v) => v >= 30, [['None', 0, 0], ['5 to 15%', 5, 15], ['20 to 25%', 20, 25], ['30% or more', 30, 99]], 'Discount'], ['It is the first order', 'first', (v) => v === 1, [['First', 1, 1], ['Later one', 0, 0]], 'Order of the customer'],
+    ['8 photos or more on the page', 'photos', (v) => v >= 8, 1], ['Delivery takes 1 or 2 days', 'days', (v) => v <= 2, 0], ['Product is rated 4.7 or more', 'rating', (v) => v >= 4.65, 2], ['The customer has ordered before', 'first', (v) => v === 0, 4], ['No discount', 'discount', (v) => v === 0, 3],
+  ].map(([name, k, test, groups, title]) => { const a = PAST.filter((o) => test(o[k])), b = PAST.filter((o) => !test(o[k])); return { name, k, test, groups, title, n: a.length, rate: avg(a), rest: avg(b) }; });
+  LOOK.forEach((l) => { if (typeof l.groups === 'number') { l.title = LOOK[l.groups].title; l.groups = LOOK[l.groups].groups; } l.x = l.rate / l.rest; });
+  let dir = 'more', at = 0; const small = matchMedia('(max-width: 860px)'), pc = (v) => `${Math.round(v * 100)}%`;
+  const rows = () => LOOK.filter((l) => (dir === 'more' ? l.x > 1 : l.x < 1)).sort((a, b) => (dir === 'more' ? b.x - a.x : a.x - b.x)), size = (l) => { const f = dir === 'more' ? l.x : 1 / l.x; return Math.round(40 + Math.min(1, (f - 1) / 1.5) * 38); }, times = (l) => `${(dir === 'more' ? l.x : 1 / l.x).toFixed(1)}×`;
+  function list() { const m = $('more'); $('two').append(m); $('list').innerHTML = rows().map((l, i) => `<li><button data-i="${i}" aria-pressed="false"><span>${l.name}</span><span class="bub" style="--d:${size(l)}" aria-label="${times(l)} ${dir === 'more' ? 'more' : 'less'} likely">${times(l)}</span></button></li>`).join(''); }
+  function show() {
+    const l = rows()[at], g = l.groups.map(([label, a, b]) => { const s = PAST.filter((o) => o[l.k] >= a && o[l.k] <= b); return { label, r: avg(s), hit: l.test(s[0][l.k]) }; }), top = Math.max(...g.map((x) => x.r)) * 1.05, m = $('more');
+    m.innerHTML = `<div><h2>${pc(l.rate)} of these orders come back</h2><p class="ui-muted">Of all other orders it is ${pc(l.rest)}. Counted on ${l.n.toLocaleString('en-AU')} orders.</p></div><p class="ui-small ui-strong">${l.title}</p><div class="cols" role="img" aria-label="${g.map((x) => `${x.label}: ${pc(x.r)}`).join(', ')}">${g.map((x) => `<div class="${x.hit ? 'is-hit' : ''}" style="--h:${x.r / top * 100}"><b>${pc(x.r)}</b></div>`).join('')}<span class="avg" style="--h:${l.rest / top * 100}"></span></div><div class="names" aria-hidden="true">${g.map((x) => `<span class="${x.hit ? 'is-hit' : ''}">${x.label}</span>`).join('')}</div><p class="ui-small ui-muted key"><i></i>All other orders, ${pc(l.rest)}</p>`;
+    $('list').querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', String(i === at))); if (small.matches) $('list').children[at].append(m); else $('two').append(m);
+  }
+  $('list').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { at = +b.dataset.i; show(); } });
+  $('list').addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key], b = e.target.closest('button'); if (!d || !b) return; e.preventDefault(); const i = Math.min(rows().length - 1, Math.max(0, +b.dataset.i + d)); at = i; show(); $('list').children[i].firstElementChild.focus(); });
+  $('dir').addEventListener('ui:change', (e) => { dir = e.detail.value; at = 0; list(); show(); }); small.addEventListener('change', show);
+  document.addEventListener('ui:state', () => { const s = ui.state, few = s === 'too-few'; dir = s === 'less-likely' ? 'less' : 'more'; at = s === 'another-one' ? 3 : 0; document.querySelectorAll('#dir button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === dir))); $('two').hidden = $('note').hidden = few; $('few').hidden = !few; list(); show(); });
+</script>
+</body>
+</html>

@@ -159,6 +159,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - screenshot-tools (Screenshots and drawing on the; snipping tool): toolbars, image-editors
 - code-package-pages (npm page; library page): code-blocks, security-vulnerabilities, tabs
 - journals (diary; journal): photo-libraries, text-editors, calendars
+- code-navigation (Find your way in code; source browser): code-history-and-branches, code-hints-and-errors, search-boxes, trees-reordering
 - design-system-sites (component docs; component library site): component-previews, design-tokens-and-styles, colour-pickers
 - page-layout-and-typesetting (desktop publishing; DTP): font-pickers, page-setup, rulers-and-guides, paragraph-formatting, printed-documents, export-presets, design-tokens-and-styles
 - encyclopedia-pages (reference entry; species page): pan-and-zoom, library-catalogues, sync-presence
@@ -200,6 +201,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - vehicle-listings (car listing; used cars): table-filters, comparisons, product-galleries, maps
 - trade-in-and-rental (part exchange; buyback): price-displays, date-ranges, pickup-dropoff
 - book-pages (look inside; read sample): product-galleries, calls-to-action, related-products
+- member-perks (Perks for paying members; swag bag): loyalty-cards, plan-pickers, ways-to-give
 
 ## CRM and support
 

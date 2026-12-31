@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teleprompter</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+:is(h1, h2, h3, p, ul, ol, dl, dd, figure) { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.sc { display: block; width: 100%; height: 100%; --ink: oklch(from var(--c1) .3 .03 260); }
+.is-mirror > .sc { transform: scaleX(-1); }
+.vid { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--r-lg); background: var(--dark); color: var(--lite); }
+:root { --dark: oklch(from var(--c1) .2 .01 260); --lite: oklch(from var(--c1) .99 0 0); --dim: oklch(from var(--c1) .74 .01 260); --shade: oklch(from var(--c1) .15 .01 260 / .82); --rec: oklch(from var(--c1) .55 .21 27); }
+.rec { display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px; border-radius: var(--r-sm); background: var(--shade); color: var(--lite); font-weight: 600; font-variant-numeric: tabular-nums; } .rec::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: oklch(from var(--c1) .66 .22 27); } .rec.is-still::before { border-radius: 1px; background: var(--lite); }
+.count { position: absolute; inset: 0; z-index: 3; display: grid; place-content: center; justify-items: center; gap: var(--sp-3); background: oklch(from var(--c1) .15 .01 260 / .66); color: var(--lite); } .count b { font-size: 96px; line-height: 100px; font-weight: 600; font-variant-numeric: tabular-nums; }
+html, body { height: 100%; } body { background: var(--dark); color: var(--lite); }
+.app { height: 100vh; height: 100dvh; min-height: 480px; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+.stage { position: relative; overflow: hidden; touch-action: none; cursor: grab; }
+.lens { position: absolute; z-index: 2; left: 50%; top: 10px; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 4px 10px; border-radius: 99px; background: var(--dark); color: var(--dim); font-size: var(--fs-13); white-space: nowrap; } .lens::before { content: ""; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--dim); } .lens.is-on { color: var(--lite); font-weight: 600; font-variant-numeric: tabular-nums; } .lens.is-on::before { border: 0; background: oklch(from var(--c1) .66 .22 27); }
+.text { position: absolute; left: 0; right: 0; top: 0; width: min(17em, 100% - 48px); margin: 0 auto; font-size: var(--size); line-height: 1.34; font-weight: 600; letter-spacing: -.01em; will-change: transform; user-select: none; }
+.text p { padding-bottom: .5em; } .flip { position: absolute; inset: 0; } .flip.is-on { transform: scaleX(-1); }
+.stage::before, .stage::after { content: ""; position: absolute; z-index: 1; left: 0; right: 0; pointer-events: none; } .stage::before { top: 0; height: 56px; background: linear-gradient(var(--dark) 60%, transparent); } .stage::after { bottom: 0; height: 34%; background: linear-gradient(transparent, var(--dark)); }
+.line { position: absolute; z-index: 1; top: calc(96px + var(--size) * .67); left: max(8px, 50% - 8.5 * var(--size) - 34px); width: 0; height: 0; margin-top: -9px; border: 9px solid transparent; border-left: 14px solid oklch(from var(--c1) .8 .14 85); }
+.me { position: absolute; z-index: 2; right: 16px; bottom: 16px; width: 200px; border-radius: var(--r-md); }
+.bar { background: var(--surface); color: var(--text); padding: var(--sp-3) var(--sp-5); display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-6); align-items: center; }
+.bar .grow { flex: 1; } .sl { display: grid; grid-template-columns: auto minmax(100px, 170px) auto; gap: var(--sp-2); align-items: center; font-weight: 500; } .sl input { width: 100%; height: 28px; accent-color: var(--accent); } .sl output { min-width: 3.2em; font-weight: 400; color: var(--text-muted); }
+.after { position: absolute; z-index: 3; inset: 0; display: grid; place-content: center; justify-items: center; gap: var(--sp-4); text-align: center; padding: var(--sp-4); background: var(--dark); cursor: default; } .after .vid { width: min(420px, 80vw); } .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); justify-content: center; }
+.only { display: none; }
+@media (max-width: 859px) { .me { width: 96px; right: 12px; bottom: 12px; } .bar { gap: var(--sp-2) var(--sp-4); padding: var(--sp-3) var(--sp-4); } .bar #go { flex: 1 1 100%; order: -1; } .sl { flex: 1 1 100%; grid-template-columns: 3em minmax(0, 1fr) auto; } .bar .grow { display: none; } .line { left: 4px; } }
+</style>
+</head>
+<body>
+<main class="app"><h1 class="ui-sr">Teleprompter</h1>
+  <div class="stage" id="stage"><span class="lens" id="lens">Look here</span><div class="flip" id="flip"><i class="line"></i><div class="text" id="text"></div></div><div class="vid me is-mirror" id="me"></div></div>
+  <div class="bar"><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button>
+    <label class="sl"><span>Speed</span><input type="range" id="speed" min="80" max="220" step="5"><output id="speedo" class="ui-num"></output></label>
+    <label class="sl"><span>Size</span><input type="range" id="size" min="24" max="80" step="2"><output id="sizeo" class="ui-num"></output></label><span class="grow"></span>
+    <button class="ui-btn ui-btn--toggle" id="mirror" aria-pressed="false">Mirror</button><button class="ui-btn" id="edit" data-ui-dialog="ed">Edit script</button></div>
+</main>
+<dialog class="ui-dialog ui-dialog--lg ui-dialog--sheet" id="ed"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Script</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="src">One idea per line</label><textarea class="ui-textarea" id="src" rows="12"></textarea><p class="ui-help" id="len"></p></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="save">Use this script</button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], ic = (n) => ui.icon(n, 'sm');
+const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s) % 60).padStart(2, '0')}`;
+/* One clock for the page. It stops when the page around it asks for quiet. */
+const clock = (fn) => { let last = performance.now(); const f = (n) => { const d = Math.min(.1, (n - last) / 1000); last = n; if (!window.hf?.paused) fn(d); requestAnimationFrame(f); }; requestAnimationFrame(f); };
+/* A drawn person in place of the real camera picture. The mouth moves while .is-talking is set on a parent. */
+const c = (v) => `oklch(from var(--c1) ${v})`;
+const ROOM = {
+  front: `<rect width="320" height="180" fill="${c('.86 .03 80')}"/><rect x="24" y="22" width="74" height="70" rx="2" fill="${c('.95 .015 230')}"/><path d="M61 22v70M24 57h74" stroke="${c('.75 .02 230')}" stroke-width="3"/><rect x="222" y="66" width="82" height="6" fill="${c('.6 .08 60')}"/><path d="M232 66V40h8v26zM242 66V36h9v30zM253 66V44h7v22z" fill="${c('.5 .09 240')}"/><path d="M276 66l3-14h14l3 14z" fill="${c('.62 .13 38')}"/><path d="M286 52c-2-10-12-10-14-20 10 2 12 8 13 14 0-12 6-18 14-20 0 12-8 18-13 26z" fill="${c('.52 .1 150')}"/>`,
+  side: `<rect width="320" height="180" fill="${c('.8 .035 90')}"/><path d="M0 0h110v180H0z" fill="${c('.88 .02 230')}"/><path d="M110 0v180" stroke="${c('.7 .03 80')}" stroke-width="4"/><rect x="210" y="24" width="70" height="52" rx="2" fill="${c('.95 .02 85')}"/><path d="M218 66l16-22 12 14 8-8 18 16z" fill="${c('.6 .07 200')}"/>`,
+};
+const SKIN = c('.78 .06 55'), HAIR = c('.36 .06 40'), TOP = c('.5 .09 240');
+const person = (x, s, turn = 0) => `<g transform="translate(${x} 180) scale(${s})"><path d="M-27-98c-2-32 56-32 54 0 0 20 6 34 2 46h-58c-4-12 2-26 2-46Z" fill="${HAIR}"/><path d="M-66 4c0-38 24-48 50-54h32c26 6 50 16 50 54Z" fill="${TOP}"/><path d="M-12-66h24v18c0 14-24 14-24 0Z" fill="${SKIN}"/><path d="M-21-92c0-34 42-34 42 0 0 20-10 33-21 33s-21-13-21-33Z" fill="${SKIN}"/><path d="M-22-90c-3-38 47-38 44 0-2-10-6-17-12-20-10 6-22 6-28 8-2 3-3 7-4 12Z" fill="${HAIR}"/><circle cx="${-8 + turn}" cy="-88" r="2" fill="var(--ink)"/><circle cx="${8 + turn}" cy="-88" r="2" fill="var(--ink)"/><ellipse class="mouth" cx="${turn}" cy="-73" rx="5" ry="1.4" fill="${c('.45 .1 20')}"/></g>`;
+const cam = (room = 'front', x = 160, s = 1, turn = 0) => `<svg class="sc" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ROOM[room]}${person(x, s, turn)}</svg>`;
+let mouthT = 0; clock((d) => { mouthT += d; $$('.mouth').forEach((m) => m.setAttribute('ry', m.closest('.is-talking') ? (1.4 + 2.6 * Math.abs(Math.sin(mouthT * 9) * Math.sin(mouthT * 3.1))).toFixed(1) : 1.4)); });
+/* 3, 2, 1 over a picture. Escape or Stop ends it. */
+let stopCount = null;
+function countIn(box, done, off, from = 3) { stopCount?.(); let left = from; const e = document.createElement('div'); e.className = 'count'; e.innerHTML = `<b aria-hidden="true">${from}</b><button class="ui-btn" type="button">Cancel</button>`; box.append(e); $('button', e).focus({ preventScroll: true }); ui.say(`Recording starts in ${from}`);
+  const t = setInterval(() => { if (window.hf?.paused) return; left--; if (left > 0) $('b', e).textContent = left; else { end(); done(); } }, 1000), end = () => { clearInterval(t); e.remove(); stopCount = null; }; stopCount = end; $('button', e).onclick = () => { end(); off?.(); }; e.onkeydown = (v) => { if (v.key === 'Escape') { v.stopPropagation(); end(); off?.(); } }; }
+const typing = (e) => e.target.closest?.('input, textarea, select, dialog[open]') || e.metaKey || e.ctrlKey || e.altKey;
+const SCRIPT = ["Hi, I'm Imogen from Harrow Street Books.", "Today I'll show you how to send your first invoice. It takes about two minutes.", "Open Invoices and press New invoice.", "Choose the customer, then add what you sold and the price.", "The tax is worked out for you.", "Check the total, then press Send.", "Your customer gets an email with a button to pay by card.", "You'll see here when they have opened it, and when the money has arrived.", "If something is unclear, write to us. A person answers within the hour."];
+let lines = [...SCRIPT], wpm = 130, size = 48, mode = 'ready', y = 0, t = 0, mirror = false; const TOPY = 96, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const stage = $('#stage'), text = $('#text'), words = (l = lines) => l.join(' ').split(/\s+/).filter(Boolean).length, end = () => Math.max(1, (text.lastElementChild?.offsetTop || 0) + (text.lastElementChild?.offsetHeight || 0));
+const pxs = () => end() / (words() / wpm * 60), place = () => { let v = y; if (calm) { const l = size * 1.34; v = Math.floor(y / l) * l; } text.style.transform = `translateY(${TOPY - v}px)`; };
+const left = () => mmss(Math.max(0, (end() - y) / pxs()));
+function draw() {
+  document.documentElement.style.setProperty('--size', `${size}px`); $('#speed').value = wpm; $('#speedo').textContent = `${wpm} words/min`; $('#size').value = size; $('#sizeo').textContent = `${size} px`; $('#mirror').setAttribute('aria-pressed', mirror); $('#flip').classList.toggle('is-on', mirror);
+  $('#go').innerHTML = mode === 'roll' ? `${ic('pause')}Pause` : mode === 'pause' ? `${ic('play')}Go on` : mode === 'done' ? `${ic('video')}Record again` : `${ic('video')}Record and roll`; $('#me').innerHTML = cam(); $('#me').classList.toggle('is-talking', mode === 'roll'); $('#me').hidden = mode === 'done';
+  $('.after')?.remove(); if (mode === 'done') { const e = document.createElement('div'); e.className = 'after'; e.innerHTML = `<div class="vid">${cam()}</div><h2 class="ui-title">Your take is ${mmss(t)} long</h2><div class="acts"><button class="ui-btn" id="again">Read it again</button><button class="ui-btn" id="use">Use this take</button></div>`; stage.append(e); $('#again').onclick = restart; $('#use').onclick = () => { ui.toast('Take saved to Welcome videos', { kind: 'good' }); restart(); }; } lens(); place(); }
+const lens = () => { const l = $('#lens'), on = mode === 'roll' || mode === 'pause', x = on ? `${mmss(t)}${mode === 'pause' ? ' Paused' : ''}, ${left()} left` : `Look here. ${left()} to read`; l.classList.toggle('is-on', on); l.hidden = mode === 'done'; if (l.textContent !== x) l.textContent = x; };
+const fill = () => { text.innerHTML = lines.map((l) => `<p>${ui.escape(l)}</p>`).join(''); };
+const restart = () => { mode = 'ready'; y = 0; t = 0; draw(); $('#go').focus(); }, go = () => { if (stopCount) return; if (mode === 'roll') mode = 'pause'; else { if (mode === 'done') { y = 0; t = 0; } mode = 'ready'; draw(); countIn(stage, () => { mode = 'roll'; draw(); $('#go').focus(); }, () => { mode = t ? 'pause' : 'ready'; draw(); $('#go').focus(); }); return; } draw(); };
+const jump = (d) => { const ps = [...text.children].map((p) => p.offsetTop), now = ps.findLastIndex((v) => v <= y + 2); y = ps[Math.max(0, Math.min(ps.length - 1, now + (d < 0 && y - ps[now] > size ? 0 : d)))]; draw(); }, speed = (d) => { wpm = Math.max(80, Math.min(220, wpm + d)); draw(); };
+$('#go').onclick = go; $('#speed').oninput = (e) => { wpm = +e.target.value; draw(); }; const setSize = (n) => { const r = y / end(); size = Math.max(24, Math.min(80, n)); draw(); y = r * end(); draw(); }; $('#size').oninput = (e) => setSize(+e.target.value); $('#mirror').onclick = () => { mirror = !mirror; draw(); };
+stage.addEventListener('wheel', (e) => { e.preventDefault(); y = Math.max(0, Math.min(end(), y + e.deltaY)); place(); lens(); }, { passive: false });
+let drag = null; stage.addEventListener('pointerdown', (e) => { if (e.target.closest('button, .after')) return; drag = { y: e.clientY, at: y }; stage.setPointerCapture(e.pointerId); }); stage.addEventListener('pointermove', (e) => { if (!drag) return; y = Math.max(0, Math.min(end(), drag.at + drag.y - e.clientY)); place(); lens(); }); for (const n of ['pointerup', 'pointercancel']) stage.addEventListener(n, () => { drag = null; });
+const count = () => { const n = words($('#src').value.split('\n')); $('#len').textContent = `${n} words, about ${mmss(n / wpm * 60)} at ${wpm} words a minute`; }; $('#src').oninput = count; $('#ed').addEventListener('ui:open', () => { if (mode === 'roll') { mode = 'pause'; draw(); } $('#src').value = lines.join('\n'); count(); }); $('#ed').addEventListener('close', () => { if ($('#ed').returnValue !== 'save') return; const l = $('#src').value.split('\n').map((s) => s.trim()).filter(Boolean); if (l.length) { lines = l; fill(); restart(); } });
+clock((d) => { if (mode !== 'roll') return; t += d; if (!drag) y += pxs() * d; place(); lens(); if (y >= end() + size * 1.3) { mode = 'done'; draw(); $('#again').focus(); ui.say('Finished'); } });
+addEventListener('keydown', (e) => { if (e.target.closest('textarea, dialog') || e.metaKey || e.ctrlKey || stopCount) return; const k = e.key, range = e.target.matches('input[type=range]'); if (k === ' ' && !e.target.closest('button')) { e.preventDefault(); go(); } else if (range) return; else if (k === 'ArrowUp' || k === 'ArrowDown') { e.preventDefault(); speed(k === 'ArrowUp' ? 5 : -5); } else if (k === 'ArrowLeft' || k === 'ArrowRight') { e.preventDefault(); jump(k === 'ArrowLeft' ? -1 : 1); } else if (k === '+' || k === '=') setSize(size + 4); else if (k === '-') setSize(size - 4); else if (k.toLowerCase() === 'm') $('#mirror').click(); });
+addEventListener('resize', draw);
+document.addEventListener('ui:state', () => { stopCount?.(); const s = ui.state; lines = [...SCRIPT]; size = innerWidth < 640 ? 32 : 48; mirror = s === 'mirrored'; mode = { rolling: 'roll', finished: 'done' }[s] || 'ready'; fill(); draw(); y = 0; t = 0; if (s === 'rolling') { y = text.children[3].offsetTop; t = y / pxs(); } if (s === 'finished') t = 47; draw(); });
+</script>
+</body>
+</html>

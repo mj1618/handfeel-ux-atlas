@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Survivorship rules</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* the same in every option of this type */
+  body { margin: 0; background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; } p, li { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+  h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; overflow-wrap: anywhere; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .mute { color: var(--text-muted); } .wrap { max-width: 1160px; margin-inline: auto; padding: var(--sp-8); display: grid; gap: var(--sp-6); box-sizing: border-box; } .wrap > * { min-width: 0; }
+  .top { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-3) var(--sp-5); } .top > div:first-child { flex: 1 1 320px; min-width: 0; display: grid; gap: 4px; } .top p { color: var(--text-muted); } .top__do { display: flex; gap: var(--sp-2); }
+  .fin { display: grid; gap: var(--sp-5); max-width: 640px; } .fin .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: var(--sp-4); } .fin .pair > div { border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-4); display: grid; gap: 4px; align-content: start; overflow-wrap: anywhere; } .fin .ui-btn { justify-self: start; }
+  @media (max-width: 860px) { html:has(.is-low) { --bar-bottom: 72px; } h1 { font-size: 22px; line-height: 28px; } .wrap { padding: var(--sp-4) var(--sp-4) 96px; gap: var(--sp-5); } .top__do.is-low { position: fixed; inset: auto 0 0 0; z-index: 3; padding: var(--sp-3) var(--sp-4); background: var(--surface); border-top: 1px solid var(--line); } .top__do.is-low .ui-btn { flex: 1; } }
+  .t { display: grid; } .r { display: grid; grid-template-columns: 96px 190px repeat(3, minmax(0, 1fr)); gap: var(--sp-4); align-items: center; border-top: 1px solid var(--line); padding: 5px 0; min-height: 52px; } .r > * { min-width: 0; } .r.hd { border: 0; align-items: end; padding-bottom: var(--sp-3); }
+  .v { overflow-wrap: anywhere; color: var(--text-muted); padding: 6px 10px; border-radius: var(--r-md); line-height: 20px; } .v small { display: block; font-size: var(--fs-12); line-height: 16px; } .v.win { background: var(--wash-accent); color: var(--text); font-weight: var(--fw-strong); } .v.win small { font-weight: var(--fw-regular); } .v .ui-icon { display: inline-block; vertical-align: -3px; margin-right: 4px; color: var(--accent); }
+  .src { padding: 0 10px; } .src b { display: block; } .src small { color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); }
+  .res { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-8); border-top: 2px solid var(--text); padding-top: var(--sp-5); } .res h2 { margin-bottom: var(--sp-2); } .rank li { display: flex; align-items: center; gap: var(--sp-2); min-height: 44px; border-top: 1px solid var(--line); } .rank li span:nth-child(2) { flex: 1; } .rank .ui-num { width: 20px; color: var(--text-muted); }
+  .gold { font-size: var(--fs-16); line-height: 26px; overflow-wrap: anywhere; } .gold b { font-size: var(--fs-20); line-height: 28px; } .ask { color: var(--warn); font-weight: var(--fw-medium); }
+  .nav { display: flex; align-items: center; gap: var(--sp-2); }
+  @media (max-width: 860px) { .r { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 4px var(--sp-3); } .r.hd { display: none; } .v { grid-column: 1 / -1; display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 0 var(--sp-2); padding: 6px 8px; } .v::before { content: attr(data-from); font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); } .v small { grid-column: 2; } .res { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="wrap">
+  <header class="top"><div><h1>Which value stays after a merge?</h1></div><div class="top__do is-low"><button class="ui-btn ui-btn--primary ui-btn--lg" id="save" disabled>Save rules</button></div></header>
+  <div class="ui-spread"><div class="nav"><span class="mute" id="ex"></span><button class="ui-btn ui-btn--icon" id="prev" aria-label="Example before"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn ui-btn--icon" id="next" aria-label="Next example"><i data-ui-icon="chevron-right"></i></button></div>
+    <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="hand" checked><span>What a colleague typed always stays</span></label></div>
+  <div class="t" id="t"></div>
+  <div class="res"><section aria-labelledby="gh"><h2 id="gh">The contact you get</h2><div class="gold" id="gold" role="status"></div></section><section aria-labelledby="rh"><h2 id="rh">Whom to trust first</h2><ol class="rank" id="rank"></ol></section></div>
+</main>
+<!-- handfeel:component:end -->
+<script>
+{
+/* ---- the same two people in every option of this type: Daniel Reyes and his sister Daniela, two firms, one phone line ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast, money } = ui, h = ui.escape;
+  const REC = [
+    { id: 'shop1', from: 'Online shop', since: '14 Mar 2023', name: 'Daniel Reyes', firm: 'Reyes Joinery', email: 'daniel@reyesjoinery.example', phone: '0491 570 156', place: '14 Mill Lane, Brunswick', holds: '12 orders' },
+    { id: 'inv', from: 'Invoices', since: '2 Apr 2023', name: 'D. Reyes', firm: 'Reyes Joinery Pty Ltd', email: 'accounts@reyesjoinery.example', phone: '0491 570 156', place: '14 Mill Lane, Brunswick', holds: '9 invoices' },
+    { id: 'news', from: 'Newsletter', since: '20 Nov 2024', name: 'Dan Reyes', firm: '', email: 'daniel@reyesjoinery.example', phone: '', place: '', holds: '31 emails' },
+    { id: 'shop2', from: 'Online shop', since: '9 Jun 2025', name: 'Daniela Reyes', firm: 'Reyes Interiors', email: 'daniela@reyesinteriors.example', phone: '0491 570 157', place: '16 Mill Lane, Brunswick', holds: '5 orders' },
+    { id: 'desk', from: 'Help desk', since: '1 Sep 2025', name: 'D Reyes', firm: 'Reyes Interiors', email: '', phone: '0491 570 157', place: '', holds: '2 tickets' }];
+  const face = (n, c, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${c}" aria-hidden="true">${n.split(' ').map((w) => w[0]).slice(0, 2).join('')}</span>`;
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href="#"], [data-demo]')) { e.preventDefault(); toast('That page is not part of this demo', { kind: 'info' }); } });
+  /* draws a part again and keeps the focus on the same thing (data-k) */
+  const draw = (el, html) => { const k = el.contains(document.activeElement) && document.activeElement.closest('[data-k]')?.dataset.k; el.innerHTML = html; if (k) (el.querySelector(`[data-k="${k}"]`) || el.querySelector('[data-next]'))?.focus({ preventScroll: true }); };
+  /* ---- this option ---- */
+  const FIELD = { name: 'Name', firm: 'Company', email: 'Email', phone: 'Phone', place: 'Address', news: 'Newsletter' };
+  const RULE = { newest: 'Newest', trust: 'Most trusted source', long: 'Most complete', all: 'Keep all', ask: 'Ask me' };
+  /* value, day it was last changed, typed by a colleague */
+  const EX = [
+    [{ from: 'Online shop', name: ['Daniel Reyes', '2023-03-14'], firm: ['Reyes Joinery', '2023-03-14'], email: ['daniel@reyesjoinery.example', '2026-11-02'], phone: ['0491 570 156', '2023-03-14'], place: ['14 Mill Lane, Brunswick', '2026-11-02'], news: ['Yes', '2023-03-14'] }, { from: 'Invoices', name: ['D. Reyes', '2023-04-02'], firm: ['Reyes Joinery Pty Ltd', '2023-04-02'], email: ['accounts@reyesjoinery.example', '2023-04-02'], phone: ['(03) 5550 0142', '2026-08-19', 'Malik'], place: ['14 Mill Lane, Brunswick VIC 3056', '2023-04-02'] }, { from: 'Newsletter', name: ['Dan Reyes', '2024-11-20'], email: ['daniel@reyesjoinery.example', '2024-11-20'], news: ['No, left', '2026-12-10'] }],
+    [{ from: 'Online shop', name: ['Daniela Reyes', '2025-06-09'], firm: ['Reyes Interiors', '2025-06-09'], email: ['daniela@reyesinteriors.example', '2025-06-09'], phone: ['0491 570 157', '2025-06-09'], place: ['16 Mill Lane, Brunswick', '2025-06-09'], news: ['No', '2025-06-09'] }, { from: 'Invoices', name: ['Daniela Reyes-Castellanos', '2026-09-30', 'Priya'], firm: ['Reyes Interiors Pty Ltd', '2025-07-01'], phone: ['0491 570 158', '2026-09-30'] }, { from: 'Newsletter', email: ['daniela@mailbox.example', '2026-10-04'], news: ['Yes', '2026-10-04'] }],
+    [{ from: 'Online shop', name: ['Marta Achterberg', '2024-02-11'], email: ['marta@lindqvistdental.example', '2024-02-11'], place: ['214 Harrow Street, Fitzroy', '2024-02-11'] }, { from: 'Invoices', name: ['M. Achterberg', '2024-02-20'], firm: ['Lindqvist Dental', '2024-02-20'] }, { from: 'Newsletter' }]];
+  const START = { name: 'long', firm: 'trust', email: 'newest', phone: 'newest', place: 'long', news: 'newest' };
+  let rule, order, at, saved;
+  const key = () => JSON.stringify([rule, order, $('#hand').checked]);
+  function win(f) { const c = EX[at].filter((r) => r[f]).map((r) => ({ from: r.from, v: r[f][0], d: r[f][1], by: r[f][2] })); if (!c.length) return { w: [], c };
+    const diff = new Set(c.map((x) => x.v)).size > 1, hand = $('#hand').checked && c.find((x) => x.by); if (hand && diff) return { w: [hand], c, why: `Typed by ${hand.by}` };
+    if (rule[f] === 'all') return { w: c, c, why: 'Kept' }; if (rule[f] === 'ask' && diff) return { w: [], c, ask: true };
+    const s = [...c].sort((a, b) => (rule[f] === 'long' ? b.v.length - a.v.length : rule[f] === 'trust' ? order.indexOf(a.from) - order.indexOf(b.from) : 0) || b.d.localeCompare(a.d)); return { w: [s[0]], c }; }
+  const day = (d) => { const x = ui.date.fromIso(d); return `${x.getDate()} ${ui.date.MONTHS[x.getMonth()].slice(0, 3)} ${x.getFullYear()}`; };
+  function render() { const res = Object.fromEntries(Object.keys(FIELD).map((f) => [f, win(f)]));
+    $('#ex').textContent = `Example ${at + 1} of ${EX.length}`;
+    draw($('#t'), `<div class="r hd"><span></span><span class="mute">Keep the</span>${EX[at].map((r) => `<span class="src"><b>${r.from}</b></span>`).join('')}</div>` + Object.entries(FIELD).map(([f, t]) => `<div class="r"><label for="r-${f}"><b>${t}</b></label><span class="ui-select"><select id="r-${f}" data-f="${f}" data-k="${f}">${Object.entries(RULE).filter(([k]) => f !== 'news' || k !== 'all').map(([k, n]) => `<option value="${k}" ${rule[f] === k ? 'selected' : ''}>${n}</option>`).join('')}</select></span>${EX[at].map((r) => { const x = r[f], w = x && res[f].w.some((c) => c.from === r.from); return `<span class="v ${w ? 'win' : ''}" data-from="${r.from}">${x ? `<span>${w ? icon('check', 'sm') + '<span class="ui-sr">Stays: </span>' : ''}${h(x[0])}</span><small>${x[2] ? `typed by ${x[2]}, ` : ''}${day(x[1])}</small>` : '<span class="mute">Nothing</span>'}</span>`; }).join('')}</div>`).join(''));
+    const g = (f) => { const x = res[f]; return x.ask ? `<span class="ask">${FIELD[f]}: you will be asked</span>` : [...new Set(x.w.map((c) => c.v))].map(h).join('<br>'); };
+    const html = `<b>${g('name')}</b><br>` + ['firm', 'email', 'phone', 'place'].map(g).filter(Boolean).join('<br>') + (res.news.w.length || res.news.ask ? `<br>${res.news.ask ? g('news') : `Newsletter: ${h(res.news.w[0].v.toLowerCase())}`}` : ''); if ($('#gold').innerHTML !== html) $('#gold').innerHTML = html;
+    draw($('#rank'), order.map((s, i) => `<li><span class="ui-num">${i + 1}</span><span>${s}</span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-up="${i}" data-k="u${s}" aria-label="${s} up" ${i ? '' : 'disabled'}><i data-ui-icon="arrow-up"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-down="${i}" data-k="d${s}" aria-label="${s} down" ${i < 2 ? '' : 'disabled'}><i data-ui-icon="arrow-down"></i></button></li>`).join(''));
+    $('#save').disabled = key() === saved; }
+  document.addEventListener('change', (e) => { if (e.target.dataset.f) { rule[e.target.dataset.f] = e.target.value; render(); } if (e.target.id === 'hand') render(); });
+  document.addEventListener('click', (e) => { const t = e.target.closest('button'); if (!t) return; const d = t.dataset;
+    if (d.up || d.down) { const i = +(d.up || d.down), j = d.up ? i - 1 : i + 1, s = order[i]; [order[i], order[j]] = [order[j], order[i]]; render(); const b = $(`[data-k="${d.up ? 'u' : 'd'}${s}"]`); (b.disabled ? $(`[data-k="${d.up ? 'd' : 'u'}${s}"]`) : b).focus({ preventScroll: true }); ui.say(`${s} is now number ${j + 1}`); }
+    else if (t.id === 'next' || t.id === 'prev') { at = (at + (t.id === 'next' ? 1 : 2)) % 3; render(); }
+    else if (t.id === 'save') { const was = saved; saved = key(); render(); $('#r-name').focus({ preventScroll: true }); toast('Rules saved. They apply to merges from now on, older ones stay as they are.', { kind: 'good' }); } });
+  document.addEventListener('ui:state', () => { rule = { ...START }; order = ['Invoices', 'Online shop', 'Newsletter']; at = 0; $('#hand').checked = true; saved = key(); const s = ui.state; if (s === 'typed-by-hand') at = 1; if (s === 'little-known') at = 2; if (s === 'ask-me') { rule.email = 'ask'; rule.phone = 'all'; $('#hand').checked = false; } render(); });
+}
+</script>
+</body>
+</html>

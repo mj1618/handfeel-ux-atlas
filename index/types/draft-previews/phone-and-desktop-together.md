@@ -74,3 +74,4 @@ The desktop page as a small picture on top, the phone page below it at 91%. They
 
 - [Responsive preview switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/draft-previews/responsive-preview.md): Press Phone, Tablet or Desktop, or drag the edge, to see the page at that width.
 - [Live preview beside the editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/draft-previews/side-by-side-preview.md): Fields at the left, the page at the right. It changes with every key.
+- Alternative to [Device toolbar with screen sizes and slow line](https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-dev-tools/device-toolbar.md) in Browser developer tools: See the page at any screen size and on a slow line; drag the edge or pick a device.

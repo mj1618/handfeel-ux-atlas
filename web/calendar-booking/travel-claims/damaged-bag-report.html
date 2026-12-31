@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Damaged bag report on a picture</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every option of this type */
+body { background: var(--surface); }
+  .trip { max-width: 680px; margin: 0 auto; padding: 32px 20px 64px; }
+  .trip h1 { font-size: 24px; line-height: 1.25; font-weight: var(--fw-strong); text-wrap: balance; }
+  .trip h2 { font-size: var(--fs-16); font-weight: var(--fw-strong); }
+  .trip p { margin: 0; }
+  .trip .fine { margin-top: 40px; font-size: var(--fs-13); color: var(--text-muted); }
+  .sum { font-variant-numeric: tabular-nums; font-weight: var(--fw-strong); }
+  .ok { color: var(--good); } .no { color: var(--bad); }
+  @media (max-width: 560px) { .trip { padding: 20px 16px 48px; } .trip h1 { font-size: 22px; } }
+  .bag { display: block; width: 100%; height: 100%; } .bag .l, .bag .b { stroke: var(--text); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; fill: none; } .bag .b { fill: var(--bag, var(--surface-2)); } .bag .w { fill: var(--text); }
+  .bag.is-dark .b ~ .l { stroke: oklch(1 0 0 / .55); }
+
+/* This option */
+.two { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 40px; align-items: start; margin-top: 24px; } .trip { max-width: 860px; }
+  .stage { position: relative; width: 300px; max-width: 100%; aspect-ratio: 1; margin: 0 auto; border-radius: var(--r-lg); background: var(--surface-2); }
+  .spot { all: unset; position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; display: grid; place-items: center; cursor: pointer; } .spot::before { content: ""; width: 20px; height: 20px; border-radius: 50%; background: var(--surface); border: 2px solid var(--text); box-sizing: border-box; } .spot:hover::before { background: var(--wash-3); } .spot[aria-pressed=true]::before { width: 28px; height: 28px; background: var(--bad); border-color: var(--surface); box-shadow: 0 0 0 1px var(--bad); } .spot[aria-pressed=true]::after { content: attr(data-n); position: absolute; color: var(--surface); font-size: var(--fs-13); font-weight: var(--fw-strong); } .spot:focus-visible::before { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .hurt { list-style: none; margin: 0; padding: 0; } .hurt li { display: grid; grid-template-columns: 28px minmax(0, 1fr) 140px 32px; gap: 8px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); } .hurt li:first-child { border-top: 0; } .hurt b { width: 24px; height: 24px; border-radius: 50%; background: var(--bad); color: var(--surface); display: grid; place-items: center; font-size: var(--fs-13); }
+  .part { margin-top: 28px; } .part h2 { margin-bottom: 10px; }
+  .side .ui-segment { display: flex; margin: 0 auto 12px; width: 300px; max-width: 100%; } .side .ui-segment button { flex: 1; }
+  .send { margin-top: 28px; }
+  @media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); gap: 24px; } .send { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="trip"><div id="view"></div><p class="fine">7 days is from the EU page on air passenger rights. The airline and trip are examples.</p></main>
+
+<script>
+/* ---- The same data in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc, date: D } = ui;
+/* One trip: two people, one late flight, one bag that did not come */
+const TRIP = { ref: 'NW4K7T', people: ['Grace Okonkwo-Brennan', 'Theo Brennan'], mail: 'grace@brennan.example', bank: 'Account ending 4471', hotel: 'Casa do Largo, Rua das Flores 18, Lisbon', until: '3 January' };
+const FLIGHTS = {
+  HB418: { no: 'HB 418', from: 'Dublin', to: 'Lisbon', day: '2026-12-26', due: '5:05 pm', came: '9:01 pm', late: 236, km: 1640, why: 'a fault on the plane', ours: true },
+  HB612: { no: 'HB 612', from: 'Dublin', to: 'Paris', day: '2026-12-26', due: '10:40 am', came: '12:50 pm', late: 130, km: 780, why: 'a late crew', ours: true },
+  HB930: { no: 'HB 930', from: 'Dublin', to: 'Madrid', day: '2026-12-26', due: '1:15 pm', came: '5:35 pm', late: 260, km: 1450, why: 'a storm over Madrid', ours: false },
+};
+const BAG = { tag: 'HB 734215', owner: TRIP.people[0], kind: 'Large blue hard case', kg: 21 };
+const eur = (n, d = 0) => `€${n.toLocaleString('en-AU', { minimumFractionDigits: d, maximumFractionDigits: d })}`;
+const hours = (m) => `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`;
+const dayOf = (iso) => D.text(typeof iso === 'string' ? D.fromIso(iso) : iso, false);
+const inDays = (n) => dayOf(D.addDays(D.today(), n));
+/* EU air passenger rights: at least 3 hours late on arrival, by distance, for flights inside the EU */
+const PAYS = (km) => km <= 1500 ? 250 : 400;
+/* Bags as drawings: the colour of the body comes from --bag */
+const SHAPES = {
+  hard: ['Hard case', '<path class="l" d="M46 24V10h28v14"/><rect class="b" x="28" y="24" width="64" height="80" rx="8"/><path class="l" d="M42 34v60M53 34v60M67 34v60M78 34v60"/>', 104],
+  soft: ['Soft case', '<path class="l" d="M46 24V10h28v14"/><rect class="b" x="28" y="24" width="64" height="80" rx="4"/><rect class="l" x="36" y="56" width="48" height="40" rx="4"/><path class="l" d="M36 44h48"/>', 104],
+  trunk: ['Case, no wheels', '<path class="l" d="M48 38v-8h24v8"/><rect class="b" x="14" y="38" width="92" height="62" rx="5"/><path class="l" d="M34 38v62M86 38v62M54 38v8h12v-8"/>', 0],
+  duffel: ['Sports bag', '<path class="b" d="M16 62q0-14 14-14h60q14 0 14 14v26q0 10-10 10H26q-10 0-10-10z"/><path class="l" d="M38 98V48q0-22 22-22t22 22v50M28 58h64"/>', 98],
+  backpack: ['Backpack', '<path class="l" d="M50 20q0-10 10-10t10 10"/><path class="b" d="M32 46q0-28 28-28t28 28v52q0 8-8 8H40q-8 0-8-8z"/><rect class="l" x="40" y="66" width="40" height="30" rx="5"/><path class="l" d="M40 48h40M32 60q-8 4-8 14v18h8M88 60q8 4 8 14v18h-8"/>', 0],
+  box: ['Box', '<rect class="b" x="20" y="32" width="80" height="70" rx="2"/><path class="l" d="M20 52h80M52 32v32h16V32"/>', 0],
+  suit: ['Suit bag', '<path class="l" d="M60 20v-4q0-6 6-6"/><path class="b" d="M60 20 34 32v72q0 4 4 4h44q4 0 4-4V32z"/><path class="l" d="M60 20v88"/>', 0],
+  pram: ['Pushchair', '<path class="b" d="M34 58a28 28 0 0 1 28-28v28h26q0 26-26 26T34 58z"/><path class="l" d="M88 58l10-22h8M50 82l-8 14M74 80l8 16"/><circle class="l" cx="40" cy="100" r="7"/><circle class="l" cx="84" cy="100" r="7"/>', 0],
+  long: ['Skis or golf', '<path class="l" d="M52 18v-8M60 18V8M68 18v-8"/><rect class="b" x="44" y="18" width="32" height="90" rx="10"/><path class="l" d="M76 40q14 14 0 32M44 34h32M44 84h32"/>', 0],
+};
+const COLOURS = { black: ['Black', '.28 0 0'], grey: ['Grey', '.68 .01 250'], blue: ['Blue', '.48 .13 255'], green: ['Green', '.5 .1 150'], red: ['Red', '.52 .18 25'], pink: ['Pink', '.75 .12 0'], purple: ['Purple', '.48 .14 305'], brown: ['Brown', '.46 .07 55'], yellow: ['Yellow or orange', '.79 .15 75'], white: ['White or cream', '.95 .02 90'] };
+const bag = (shape, colour, { wheels = 0, extra = '' } = {}) => { const [, art, floor] = SHAPES[shape], w = wheels && floor ? (wheels > 2 ? [36, 50, 70, 84] : [38, 82]).map((x) => `<circle class="w" cx="${x}" cy="${floor + 5}" r="5"/>`).join('') : ''; return `<svg class="bag${colour ? ' is-dyed' : ''}${/black|blue|green|red|purple|brown/.test(colour) ? ' is-dark' : ''}" viewBox="0 0 120 120" aria-hidden="true"${colour ? ` style="--bag:oklch(${COLOURS[colour][1]})"` : ''}>${w}${art}${extra}</svg>`; };
+
+/* ---- This option ---- */
+const view = $('#view');
+const FRONT = '<path class="l" d="M46 24V10h28v14"/><rect class="b" x="28" y="24" width="64" height="80" rx="8"/><path class="l" d="M42 34v60M53 34v60M67 34v60M78 34v60"/>', BACK = '<path class="l" d="M46 24V10h28v14"/><rect class="b" x="28" y="24" width="64" height="80" rx="8"/><path class="l" d="M50 24v72M70 24v72M50 96h20"/>', SIDE = '<path class="l" d="M52 24V10h16v14"/><rect class="b" x="44" y="24" width="32" height="80" rx="8"/><path class="l" d="M60 24v80M76 54h6v20h-6"/>';
+/* name, side, place in the picture in percent */
+const SPOTS = { pull: ['Pull handle', 'front', 50, 9], tl: ['Top corner', 'front', 27, 23], shell: ['Front', 'front', 50, 50], bl: ['Bottom corner', 'front', 27, 82], wl: ['Left wheel', 'front', 34, 91], wr: ['Right wheel', 'front', 66, 91], zip: ['Zip', 'side', 50, 40], grip: ['Side handle', 'side', 68, 53], lock: ['Lock', 'side', 50, 62], rear: ['Back', 'back', 50, 50], tube: ['Handle tubes', 'back', 42, 30] };
+let side, hurt, photos, want, step;
+const kinds = (k) => /wl|wr|pull|grip|lock/.test(k) ? ['Broken', 'Missing', 'Stuck'] : k === 'zip' ? ['Broken', 'Torn'] : ['Cracked', 'Hole', 'Deep dent'];
+function draw() {
+  if (step === 'sent') { view.innerHTML = `<h1 tabindex="-1">Report sent. ${{ repair: 'We pick the bag up for repair', same: 'A new case is on its way', money: 'We work out what the bag was worth' }[want]}</h1><p style="margin-top:8px">${{ repair: 'A driver comes to you tomorrow between 9 am and 1 pm. Empty the bag first. It is back in about 10 days.', same: 'It comes tomorrow between 9 am and 1 pm, in the same size. Keep the broken one until then.', money: `We answer by ${inDays(14)}. Keep the bag until the money has come.` }[want]}</p><dl class="ui-dl ui-dl--rows" style="margin-top:20px"><div><dt>Report number</dt><dd class="ui-num">LISHB 20431</dd><button class="ui-btn ui-btn--sm" data-ui-copy="LISHB20431">Copy</button></div><div><dt>Damage</dt><dd>${hurt.map((h) => `${SPOTS[h.k][0]}: ${h.kind.toLowerCase()}`).join('<br>')}</dd></div></dl>`; return; }
+  if (step === 'late') { view.innerHTML = `<h1>The 7 days are over</h1><p style="margin-top:8px">You got the bag on 18 December, so the last day to report damage was 25 December. Your travel insurance may still pay.</p><button class="ui-btn ui-btn--lg" id="paper" style="margin-top:20px"><i data-ui-icon="download"></i>Flight details for your insurer</button>`; return; }
+  view.innerHTML = `<h1>Press where your bag is broken</h1><p class="ui-muted" style="margin-top:4px">Report it by ${dayOf('2027-01-02')}, 7 days after you got it.</p><div class="two"><div class="side"><span class="ui-segment" role="group" aria-label="Side of the bag">${[['front', 'Front'], ['side', 'Side'], ['back', 'Back']].map(([k, n]) => `<button aria-pressed="${side === k}" data-value="${k}">${n}</button>`).join('')}</span><div class="stage" id="stage"></div></div>
+    <form id="form" novalidate><h2>Damage</h2><div id="list"></div>
+    <div class="part"><h2>Photos</h2><label class="ui-drop ui-drop--sm" id="drop"><i data-ui-icon="image"></i><b id="shots"></b><span>One of the whole bag, one close up</span><input type="file" multiple accept="image/*" aria-label="Add photos"></label></div>
+    <div class="part"><h2 id="wh">What would you like?</h2><div class="ui-choices" role="radiogroup" aria-labelledby="wh">${[['repair', 'Repair it', 'Picked up at your door, about 10 days'], ['same', 'A new case like it', 'Brought to you tomorrow'], ['money', 'Money', 'What the bag was worth, with its age']].map(([k, a, b]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="want" value="${k}" ${want === k ? 'checked' : ''}><span class="ui-choice__text"><span>${a}</span><span class="ui-small ui-muted">${b}</span></span></label>`).join('')}</div></div>
+    <button class="ui-btn ui-btn--primary ui-btn--lg send">Send report</button></form></div>`;
+  stage(); list(); shots();
+}
+function stage() { $('#stage').innerHTML = `<svg class="bag is-dyed is-dark" viewBox="0 0 120 120" aria-hidden="true" style="--bag:oklch(${COLOURS.blue[1]})">${(side === 'side' ? [50, 70] : [36, 50, 70, 84]).map((x) => `<circle class="w" cx="${x}" cy="109" r="5"/>`).join('')}${{ front: FRONT, side: SIDE, back: BACK }[side]}</svg>${Object.entries(SPOTS).filter(([, s]) => s[1] === side).map(([k, [n, , x, y]]) => { const i = hurt.findIndex((h) => h.k === k); return `<button type="button" class="spot" data-spot="${k}" data-n="${i + 1}" style="left:${x}%;top:${y}%" aria-pressed="${i >= 0}" aria-label="${n}" title="${n}"></button>`; }).join('')}`; }
+function list() { $('#list').innerHTML = hurt.length ? `<ul class="hurt">${hurt.map((h, i) => `<li><b>${i + 1}</b><span>${SPOTS[h.k][0]}</span><span class="ui-select ui-select--sm"><select data-kind="${h.k}" aria-label="What is wrong with: ${SPOTS[h.k][0]}">${kinds(h.k).map((k) => `<option ${k === h.kind ? 'selected' : ''}>${k}</option>`).join('')}</select></span><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-off="${h.k}" aria-label="Remove ${SPOTS[h.k][0]}"><i data-ui-icon="x sm"></i></button></li>`).join('')}</ul>` : '<p class="ui-muted">Nothing marked yet. Press a dot on the picture.</p>'; }
+const shots = () => { $('#shots').textContent = photos ? `${photos} photo${photos > 1 ? 's' : ''} added` : 'Add photos'; };
+view.addEventListener('ui:change', (e) => { if (!e.target.closest('.side')) return; side = e.detail.value; stage(); });
+view.addEventListener('ui:files', (e) => { photos += e.detail.files.length; shots(); });
+view.addEventListener('change', (e) => { if (e.target.dataset.kind) hurt.find((h) => h.k === e.target.dataset.kind).kind = e.target.value; if (e.target.name === 'want') want = e.target.value; });
+view.addEventListener('click', (e) => {
+  const s = e.target.closest('[data-spot]'), o = e.target.closest('[data-off]'), k = s?.dataset.spot || o?.dataset.off; if (e.target.closest('#paper')) ui.toast('Flight details saved as PDF', { kind: 'good' }); if (!k) return;
+  const i = hurt.findIndex((h) => h.k === k); if (i >= 0) hurt.splice(i, 1); else hurt.push({ k, kind: kinds(k)[0] }); stage(); list(); if (s) $(`[data-spot=${k}]`).focus(); else ($('[data-off]') || $('.spot')).focus(); ui.say(`${SPOTS[k][0]} ${i >= 0 ? 'removed' : 'marked'}`);
+});
+view.addEventListener('submit', (e) => { e.preventDefault(); if (!hurt.length) { ui.toast('Mark at least one broken place', { kind: 'bad' }); $('.spot').focus(); return; } if (!photos) { ui.toast('Add a photo of the damage', { kind: 'bad' }); $('#drop input').focus(); return; } step = 'sent'; draw(); ui.settle(view); $('h1').focus(); });
+document.addEventListener('ui:state', () => { const st = ui.state; side = st === 'side' ? 'side' : 'front'; hurt = st === 'empty' ? [] : st === 'side' ? [{ k: 'zip', kind: 'Torn' }] : [{ k: 'wr', kind: 'Missing' }, { k: 'tl', kind: 'Cracked' }]; photos = st === 'empty' ? 0 : 2; want = 'repair'; step = st === 'sent' ? 'sent' : st === 'too-late' ? 'late' : 'form'; draw(); });
+</script>
+</body>
+</html>

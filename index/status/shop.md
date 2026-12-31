@@ -387,7 +387,7 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Weighed item amount `weighed-amount` | component | 26 | mapped |  | 0 of 3 | Order by weight or by piece, with a price that settles later |
 | Deals and coupon codes page `coupon-site` | page | 25 | mapped |  | 1 of 4 | Codes and deals of many shops, sorted by how well they work |
 | Offer for a driver to accept `driver-offer` | component | 25 | mapped |  | 0 of 6 | A job with pay, distance and a few seconds to decide |
-| Delayed or damaged bag report `lost-baggage-report` | flow | 25 | mapped |  | 0 of 3 | Report a bag that did not come or is broken, describe it and follow the search |
+| Delayed or damaged bag report `lost-baggage-report` | flow | 25 | built | `travel-claims` | 4 of 4 | Report a bag that did not come or is broken, describe it and follow the search |
 | Video call with a shop adviser `video-call-with-shop-adviser` | flow | 25 | built | `chat-widgets` | 1 of 2 | One shopper sees goods shown live by an adviser, who puts them in the cart during the call |
 | Airport or station map `airport-map` | screen | 24 | built | `airline-train-and-bus-websites` | 2 of 2 | Find the gate, food and the time to walk |
 | Carbon contribution add-on `carbon-contribution-add-on` | element | 24 | built | `basket-extras` | 1 of 5 | Offers to pay towards the climate cost of a trip or parcel |
@@ -395,14 +395,14 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Buying inside a chat `checkout-in-chat` | component | 24 | built | `ai-shopping` | 1 of 4 | An assistant shows products and takes the order in the talk |
 | Combine orders into one parcel `combine-orders` | component | 24 | built | `order-handling` | 1 of 4 | Same buyer, same address, several orders: send and charge as one |
 | Time between two flights `connection-details` | component | 24 | built | `availability-results-pages` | 1 of 3 | Shows how long a change takes, whether the terminal changes and what to do with bags |
-| Delay claim `delay-claim` | flow | 24 | mapped |  | 0 of 2 | Find out if a late trip pays back and ask for it |
+| Delay claim `delay-claim` | flow | 24 | built | `travel-claims` | 2 of 2 | Find out if a late trip pays back and ask for it |
 | Demand note `demand-note` | element | 24 | mapped |  | 0 of 2 | People looking now, sold today or in carts |
 | I am here for my order `drive-through-arrival` | flow | 24 | built | `queues-check-in` | 1 of 4 | Tell the shop you arrived and where you stand |
 | Fare rules `fare-rules` | component | 24 | built | `fare-choices` | 2 of 6 | Can I change or cancel, what it costs and by when, in plain words with the full rules behind |
 | Accept a gift sent as a link `gift-link-claim` | flow | 24 | mapped |  | 0 of 3 | The receiver opens it, picks size or something else, and gives address and day |
 | Have it made for you `made-for-you-order` | flow | 24 | built | `print-orders` | 1 of 3 | Hand over your files, a person makes the draft, you change or approve it before it is final |
-| Member perks to claim `member-perks-claim` | page | 24 | mapped |  | 0 of 1 | Extras that come with a paid plan, each to be claimed with a code or button in time |
-| Member perks delivery tracker `member-perks-tracker` | screen | 24 | mapped |  | 0 of 3 | Shows which paying members are owed which perk, to tick off when sent |
+| Member perks to claim `member-perks-claim` | page | 24 | built | `member-perks` | 3 of 3 | Extras that come with a paid plan, each to be claimed with a code or button in time |
+| Member perks delivery tracker `member-perks-tracker` | screen | 24 | built | `member-perks` | 3 of 3 | Shows which paying members are owed which perk, to tick off when sent |
 | Mobile key `mobile-key` | screen | 24 | built | `phone-keys` | 4 of 5 | Open a room or car with the phone |
 | What is at home `pantry-list` | screen | 24 | mapped |  | 0 of 6 | Food in the house, with dates |
 | Presale code and fan sign-up `presale-access` | flow | 24 | built | `drops-and-presales` | 3 of 3 | Early tickets for those with a code or who signed up |
@@ -419,7 +419,7 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Group card and gift collection `group-card` | flow | 23 | mapped |  | 0 of 4 | One starts a card, all sign and chip in by link, then the receiver chooses the gift |
 | Customs details of a product `product-customs-details` | component | 23 | mapped |  | 0 of 3 | Keeps country of origin and goods code with a product, ready for customs forms |
 | Seating plan editor `seating-plan-editor` | screen | 23 | mapped |  | 0 of 5 | Draw a hall and give rows numbers and prices |
-| Queue and crowd time `airport-wait-time` | component | 22 | mapped |  | 0 of 3 | How long security or a ride takes, now and later |
+| Queue and crowd time `airport-wait-time` | component | 22 | built | `place-facts-and-photos` | 1 of 3 | How long security or a ride takes, now and later |
 | Relist by itself `auto-relist` | component | 22 | mapped |  | 0 of 2 | An ad that ends is put up again as new, charged again, until switched off |
 | Vehicle handover photos `car-pickup-photos` | flow | 22 | mapped |  | 0 of 3 | Take pictures of all sides before and after renting |
 | Change a ride under way `change-a-ride-under-way` | flow | 22 | mapped |  | 0 of 3 | New destination or way to pay while already in the car, with the new price before you confirm |
@@ -432,16 +432,16 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Import duty and tax estimator `import-duty-estimator` | component | 22 | mapped |  | 0 of 2 | Goods, value and country give the likely customs charges before anything is sent |
 | Ingredient checker `ingredient-checker` | component | 22 | mapped |  | 0 of 3 | Scan or paste a list and see what is in it and what to avoid |
 | Made to measure order `made-to-measure` | flow | 22 | mapped |  | 0 of 3 | Give body or window measures and have it made |
-| Clearance price planner `markdown-planner` | screen | 22 | mapped |  | 0 of 2 | When and how far to lower what does not sell |
+| Clearance price planner `markdown-planner` | screen | 22 | built | `expiring-and-blocked-stock` | 1 of 3 | When and how far to lower what does not sell |
 | Meet and hand over `meetup-handover` | flow | 22 | mapped |  | 0 of 3 | Agree a safe place, pay and confirm the thing changed hands |
 | Pharmacy search `online-pharmacy` | page | 22 | mapped |  | 0 of 3 | Find a medicine, its price and where it is in stock |
 | Photo book order `photo-book-order` | flow | 22 | mapped |  | 0 of 3 | Turn photos into a printed book, prints or a card |
 | Pizza builder `pizza-builder` | component | 22 | reviewed | `half-and-half-pizza-builder` | 0 of 2 | Choose toppings for each half and see it |
 | Lowest earlier price note `prior-price-note` | element | 22 | mapped |  | 0 of 3 | Beside a reduced price, the lowest price of the last 30 days, as the law asks in the EU |
 | Repricing rules and price watch `repricing-rules` | screen | 22 | mapped |  | 0 of 3 | Follow other sellers' prices within limits |
-| Room service and guest requests `room-service` | flow | 22 | mapped |  | 0 of 3 | Order food, towels or help from a hotel room |
+| Room service and guest requests `room-service` | flow | 22 | built | `hotel-housekeeping-and-guests` | 1 of 3 | Order food, towels or help from a hotel room |
 | Save and share a design `save-design` | component | 22 | mapped |  | 0 of 3 | Keep a built product and come back or send it |
-| Travel credit and vouchers `travel-credit` | component | 22 | mapped |  | 0 of 2 | Money kept after a cancelled trip and until when |
+| Travel credit and vouchers `travel-credit` | component | 22 | built | `gift-vouchers` | 1 of 3 | Money kept after a cancelled trip and until when |
 | Travel with a pet request `travel-with-pet-request` | flow | 22 | mapped |  | 0 of 3 | Ask for a place for an animal: kind, weight, carrier and papers |
 | View from seat preview `view-from-seat` | component | 22 | mapped |  | 0 of 3 | What you see of the stage or field from there |
 | Ask for a later delivery date `ask-for-later-delivery` | component | 21 | mapped |  | 0 of 2 | The seller proposes more days with a reason; the buyer agrees or refuses before a deadline |

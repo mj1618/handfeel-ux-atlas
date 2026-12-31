@@ -223,7 +223,7 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Donations dashboard `donations-dashboard` | page | 25 | built | `dashboards` | 1 of 4 | Gifts, givers and campaigns, and who has lapsed |
 | Error bars `error-bars` | element | 25 | built | `chart-parts` | 1 of 3 | Margin of error on a point or bar |
 | Health measure page `health-measure-page` | screen | 25 | mapped |  | 0 of 3 | One body measure over day, week, month and year |
-| Key influencers `key-influencers` | component | 25 | mapped |  | 0 of 3 | What makes a result more or less likely |
+| Key influencers `key-influencers` | component | 25 | built | `model-results` | 3 of 3 | What makes a result more or less likely |
 | Lollipop chart `lollipop-chart` | component | 25 | built | `bar-share-charts` | 1 of 3 | A lighter bar chart: thin stem with a dot at the value |
 | Net worth chart `net-worth-chart` | component | 25 | reviewed | `bank-overview-pages` | 1 of 4 | What is owned and owed over time |
 | Portfolio allocation `portfolio-allocation` | component | 25 | built | `bank-overview-pages` | 1 of 4 | How money is spread by kind, sector or country |
@@ -241,7 +241,7 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Goals and conversions list `goals-and-conversions-list` | screen | 24 | built | `event-tracking` | 2 of 2 | What counts as a success on the site, and how often it happens |
 | Half donut `half-donut` | component | 24 | built | `bar-share-charts` | 1 of 2 | Shares in a half ring |
 | Pictogram chart `pictogram-chart` | component | 24 | mapped |  | 0 of 3 | Amounts as repeated small pictures |
-| Postmortem `postmortem` | page | 24 | mapped |  | 0 of 3 | What happened, why, and what will change |
+| Postmortem `postmortem` | page | 24 | built | `incident-response` | 3 of 3 | What happened, why, and what will change |
 | Restaurant dashboard `restaurant-dashboard` | page | 24 | built | `daily-operations-dashboards` | 3 of 3 | Covers, sales and labour, now and by day |
 | Ribbon chart `ribbon-chart` | component | 24 | built | `trend-charts` | 1 of 2 | Stacked bands that swap order as ranks change |
 | Sunburst chart `sunburst-chart` | component | 24 | mapped |  | 0 of 3 | Rings of parts and their parts |
@@ -252,11 +252,11 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Energy use chart `energy-use-chart` | component | 23 | mapped |  | 0 of 3 | Use and price by hour, day and month |
 | Correlation matrix `correlation-matrix` | component | 22 | built | `pattern-charts` | 0 of 3 | How strongly each pair of measures goes together |
 | Colour map picker `data-colour-map-picker` | component | 22 | mapped |  | 0 of 5 | Choose and adjust the range of colours that stands for low to high values |
-| Data spotlight `data-spotlight` | component | 22 | mapped |  | 0 of 2 | Dims all but one part to make a point |
+| Data spotlight `data-spotlight` | component | 22 | built | `trend-charts` | 1 of 3 | Dims all but one part to make a point |
 | From-to table `from-to-table` | component | 22 | mapped |  | 0 of 2 | How much goes from each row to each column |
 | OEE dashboard `oee-dashboard` | screen | 22 | mapped |  | 0 of 5 | Ready time, speed and quality, multiplied into one figure |
 | Report for parents `report-for-parents` | page | 22 | mapped |  | 0 of 2 | What a child did and learned |
-| Site search terms report `site-search-terms-report` | page | 22 | mapped |  | 0 of 2 | What people looked for, and what gave nothing |
+| Site search terms report `site-search-terms-report` | page | 22 | built | `collection-editors` | 1 of 3 | What people looked for, and what gave nothing |
 | SWOT grid `swot-grid` | component | 22 | mapped |  | 0 of 2 | Strengths, weaknesses, chances and threats in four boxes |
 | Tornado chart `tornado-chart` | component | 22 | mapped |  | 0 of 1 | Which assumption moves the result most, largest on top |
 | Audience overlap diagram `audience-overlap-diagram` | screen | 21 | mapped |  | 0 of 0 | Shared people between groups |

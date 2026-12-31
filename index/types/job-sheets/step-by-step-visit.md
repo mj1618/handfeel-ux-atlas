@@ -84,3 +84,4 @@ Made for it: heading on top, large button at the thumb, 60 px high.
 - [One check at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/one-check-at-a-time.md) in Inspections and safety checklists: One question fills the screen with three large buttons; Pass moves on by itself.
 - [Job sheet on one page](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets/job-sheet-page.md): Customer, tasks, parts, photos and time on one page, filled in while you work.
 - Alternative to [On my way message](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets/on-my-way-message.md): One press texts the customer who comes and when. A second press says you are late.
+- Alternative to [Home care visit](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-check-in/home-care-visit.md) in Checking in at a customer or patient visit: Clock in at the address, tick the tasks, let the client sign, clock out.

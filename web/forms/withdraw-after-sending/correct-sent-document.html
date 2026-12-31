@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Correct a document out for signature</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, dl, dd, ul, fieldset { margin: 0; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.page { max-width: 1040px; margin-inline: auto; }
+.big { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+@media (max-width: 640px) { .big { font-size: 28px; line-height: 36px; } }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: var(--sp-8); align-items: start; }
+.hd { display: flex; flex-wrap: wrap; gap: var(--sp-4); justify-content: space-between; align-items: center; } .hd > div:first-child { flex: 1 1 300px; }
+.pp { padding: var(--sp-8); display: grid; gap: var(--sp-4); max-width: none; }
+.row { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: var(--sp-3); align-items: center; min-height: 40px; }
+.sg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3); margin-top: var(--sp-4); }
+.sg div { border-top: 1px solid var(--line-field); padding-top: 6px; font-size: var(--fs-13); overflow-wrap: anywhere; } .sg em { display: block; min-height: 34px; font-size: var(--fs-20); font-style: italic; } .sg em:empty::after { content: "Not signed"; font-size: var(--fs-13); font-style: normal; color: var(--text-muted); }
+.pe { border-top: 1px solid var(--line); padding: var(--sp-4) 0; display: grid; gap: var(--sp-3); } .pe .top { display: flex; justify-content: space-between; gap: var(--sp-3); align-items: center; }
+.wl { display: grid; gap: var(--sp-2); padding: 0; list-style: none; }
+.go { border-top: 1px solid var(--line-press); padding-top: var(--sp-4); display: grid; gap: var(--sp-3); }
+@media (max-width: 960px) { .two { grid-template-columns: minmax(0, 1fr); } .two aside { display: contents; } .two aside > h2, #who { order: -1; } #who { margin-top: calc(-1 * var(--sp-8)); } #go { order: 2; } }
+@media (max-width: 640px) { .pp { padding: var(--sp-4); } .row { grid-template-columns: 104px minmax(0, 1fr); } .sg em { font-size: var(--fs-16); line-height: 20px; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="hd"><div><h1 class="ui-title" id="ttl" tabindex="-1"></h1><p class="ui-muted" id="sub"></p></div><div class="ui-row" id="act"></div></header>
+  <div class="two">
+    <article class="ui-paper pp" id="doc" aria-label="The document"></article>
+    <aside><h2 style="margin-bottom:12px">People who sign</h2><div id="who"></div><div class="go" id="go" hidden><h2>When you send it</h2><ul class="wl" id="what" aria-live="polite"></ul><div class="ui-row"><button class="ui-btn ui-btn--primary" id="send">Send correction</button><button class="ui-btn" id="stop">Drop changes</button></div></div></aside>
+  </div>
+</main>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date, today = D.today();
+const m = n => ui.money(n), m0 = n => ui.money(Math.round(n)).replace(/\.00$/, '');
+const day = d => `${d.getDate()} ${D.MONTHS[d.getMonth()]}` + (d.getFullYear() === today.getFullYear() || d - today < 9e9 && d > today ? '' : ' ' + d.getFullYear()), wday = d => `${D.DAYS[d.getDay()]} ${day(d)}`;
+const BASE = { people: [{ n: 'Ailsa McKinnon', e: 'ailsa@harrowstreet.example', s: '22 December' }, { n: 'Theo Lindqvist', e: 'theo@belbird.example', bad: true }, { n: 'Priya Raghunathan', e: 'priya@pellrowe.example' }], start: '1 February 2027', fee: '1,450.00', po: 'must' };
+const copy = o => JSON.parse(JSON.stringify(o)); let doc, cur, mode, note = '';
+const first = n => n.trim().split(' ')[0] || 'This person', PO = { must: 'has to fill it in', may: 'may leave it empty', out: 'Take this box out' };
+function diff() {
+  const out = [], term = cur.start !== doc.start || cur.fee !== doc.fee, A = cur.people[0], T = cur.people[1], moved = T.n !== doc.people[1].n || T.e !== doc.people[1].e;
+  if (moved) out.push(`<b>${esc(first(T.n))}</b> gets a new link at ${esc(T.e)}. The old link stops working.`);
+  if (term) { if (A.s) out.push(`<b>${esc(first(A.n))}</b> has to sign again, because you changed the ${cur.fee !== doc.fee ? 'fee' : 'start date'}.`); if (!moved) out.push(`<b>${esc(first(T.n))}</b> sees the new text.`); }
+  if (cur.po !== doc.po) out.push(cur.po === 'out' ? 'The box for the order number is gone.' : `<b>${esc(first(T.n))}</b> ${PO[cur.po]}: the order number.`);
+  const P = cur.people[2]; if (P.n !== doc.people[2].n || P.e !== doc.people[2].e) out.push(`<b>${esc(first(P.n))}</b> signs last, and hears nothing until then.`);
+  return { out, term };
+}
+function what() { const d = diff(); $('#what').innerHTML = d.out.length ? d.out.map(t => `<li>${t}</li>`).join('') : '<li class="ui-muted">Nothing changed yet. Fix a name, an email or a field in the document.</li>'; $('#send').toggleAttribute('disabled', !d.out.length); }
+function draw() {
+  const ed = mode === 'edit', done = mode === 'finished', T = cur.people[1];
+  $('#ttl').textContent = ed ? 'Correcting: Service agreement 2027' : 'Service agreement 2027';
+  $('#sub').textContent = ed ? 'On hold. Nobody can sign until you send it or drop your changes.' : done ? 'Everybody signed. Finished on 23 December.' : note || `Waiting for ${T.n} since 22 December`;
+  $('#act').innerHTML = ed ? '' : done ? '<button class="ui-btn" id="amend">Write a change to it</button>' : '<button class="ui-btn ui-btn--primary" id="edit">Correct</button>';
+  $('#who').innerHTML = cur.people.map((p, k) => { const s = p.s || done, tag = s ? `<span class="ui-status ui-status--done">Signed ${p.s || '23 December'}</span>` : p.bad && !ed ? '<span class="ui-badge ui-badge--bad">Email bounced</span>' : `<span class="ui-status">${k === cur.people.findIndex(x => !x.s) ? 'Has it now' : k === 2 ? 'Signs last' : 'Signs next'}</span>`;
+    return `<div class="pe"><div class="top"><span class="ui-two ui-two--wrap"><span><b>${esc(p.n)}</b></span>${ed && !s ? '' : `<small style="overflow-wrap:anywhere">${esc(p.e)}</small>`}</span>${tag}</div>${ed && !s ? `<div class="ui-field"><label class="ui-label" for="n${k}">Name</label><input class="ui-input" id="n${k}" data-k="${k},n" value="${esc(p.n)}" autocomplete="off"></div><div class="ui-field"><label class="ui-label" for="e${k}">Email</label><input class="ui-input" type="email" id="e${k}" data-k="${k},e" value="${esc(p.e)}" autocomplete="off" ${p.bad ? 'aria-invalid="true"' : ''} aria-describedby="x${k}"><p class="ui-error" id="x${k}" ${p.bad ? '' : 'hidden'}>The mail came back. Check the part after the @.</p></div>` : ed ? '<p class="ui-small ui-muted">Signed, so name and email are fixed.</p>' : ''}</div>`; }).join('');
+  const box = (id, v, l) => ed ? `<input class="ui-input" id="${id}" value="${esc(v)}" aria-label="${l}" autocomplete="off">` : `<b>${esc(v)}</b>`;
+  $('#doc').innerHTML = `<h2 class="ui-title">Service agreement 2027</h2><p>Harrow Street Studio looks after the website of Bellbird Primary School for twelve months.</p><div class="row"><span>Starts on</span>${box('start', cur.start, 'Starts on')}</div><div class="row"><span>Monthly fee, $</span>${box('fee', cur.fee, 'Monthly fee in dollars')}</div>${cur.po === 'out' && !ed ? '' : `<div class="row"><span>Order number</span>${ed ? `<span class="ui-select"><select id="po" aria-label="Order number box">${Object.keys(PO).map(k => `<option value="${k}" ${k === cur.po ? 'selected' : ''}>${k === 'out' ? '' : first(T.n) + ' '}${PO[k]}</option>`).join('')}</select></span>` : `<span class="ui-muted">${done ? 'PO-7731' : `${esc(first(T.n))} fills this in${cur.po === 'may' ? ', or leaves it empty' : ''}`}</span>`}</div>`}<div class="sg">${cur.people.map(p => `<div><em>${p.s || done ? esc(p.n) : ''}</em>${esc(p.n)}</div>`).join('')}</div>`;
+  $('#go').hidden = !ed; if (ed) what();
+}
+function send() {
+  const t = $$('[data-k]').find(i => !i.value.trim() || i.type === 'email' && !/^\S+@\S+\.\S+$/.test(i.value.trim()));
+  if (t) { t.setAttribute('aria-invalid', 'true'); const x = $('#x' + t.id.slice(1)); if (t.type === 'email') { x.hidden = false; x.textContent = 'Type the whole address, such as name@company.example'; } return t.focus(); }
+  const d = diff(); if (d.term) delete cur.people[0].s; const T = cur.people[1]; if (T.e !== doc.people[1].e) delete T.bad;
+  doc = copy(cur); mode = 'view'; note = `Corrected just now. Waiting for ${cur.people[0].s ? T.n : cur.people[0].n}.`; draw(); $('#ttl').focus(); ui.toast('Correction sent');
+}
+document.addEventListener('input', e => { const t = e.target; if (t.dataset.k) { const [k, f] = t.dataset.k.split(','); cur.people[k][f] = t.value; t.removeAttribute('aria-invalid'); if (f === 'e') $('#x' + k).hidden = true; } else if (t.id in { start: 1, fee: 1, po: 1 }) cur[t.id] = t.value; else return; what(); });
+document.addEventListener('click', e => { const id = e.target.closest('button')?.id; if (id === 'edit') { mode = 'edit'; draw(); (cur.people[1].bad ? $('#e1') : $('#n1')).focus({ preventScroll: true }); ui.settle($('#go')); } if (id === 'send') send(); if (id === 'stop') { const was = copy(cur), any = diff().out.length; cur = copy(doc); mode = 'view'; draw(); $('#edit').focus(); if (any) ui.toast('Changes dropped. The document can be signed again.', { action: 'Undo', onAction() { cur = was; mode = 'edit'; draw(); } }); } if (id === 'amend') ui.toast('This starts a new, short document that refers to this one'); });
+document.addEventListener('ui:state', () => { const s = ui.state; doc = copy(BASE); cur = copy(BASE); mode = 'view'; note = ''; if (s === 'default') mode = 'edit'; if (s === 'email-fixed') { mode = 'edit'; cur.people[1].e = 'theo@bellbird.example'; delete cur.people[1].bad; } if (s === 'fee-changed') { mode = 'edit'; cur.fee = '1,540.00'; } if (s === 'corrected') { cur.people[1].e = 'theo@bellbird.example'; delete cur.people[1].bad; doc = copy(cur); note = 'Corrected just now. Waiting for Theo Lindqvist.'; } if (s === 'finished') { delete doc.people[1].bad; cur = copy(doc); mode = 'finished'; } draw(); });
+</script>
+</body>
+</html>

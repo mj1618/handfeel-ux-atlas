@@ -218,7 +218,7 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | New tab page `new-tab-page` | page | 26 | built | `app-home-pages` | 1 of 4 | Start page with search and the sites used most |
 | Power menu `power-menu` | component | 26 | mapped |  | 0 of 3 | Lock, sleep, restart and shut down |
 | Start menu `start-menu` | screen | 26 | mapped |  | 0 of 3 | Opens apps, search and power on a computer |
-| Symbol search `symbol-search` | component | 26 | mapped |  | 0 of 2 | Finds a share or coin by name or code, with its market |
+| Symbol search `symbol-search` | component | 26 | built | `stock-tickers` | 1 of 2 | Finds a share or coin by name or code, with its market |
 | System navigation bar `system-nav-bar` | element | 26 | mapped |  | 0 of 2 | Back, home and recent apps on a phone |
 | Website in its own window `web-app-window` | screen | 26 | built | `standalone-web-apps` | 4 of 6 | A site opened as an app, without the browser's bars |
 | App without its frame `frameless-page` | layout | 25 | built | `standalone-web-apps` | 3 of 3 | The same page shown without menu for embedding, sharing or a wall screen |
@@ -240,7 +240,7 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | Window title bar with own content `app-title-bar` | section | 22 | mapped |  | 0 of 4 | Puts tabs, search or tools in the top strip of a desktop window |
 | Jump menu `jump-menu` | component | 22 | mapped |  | 0 of 3 | A small list that goes straight to a page when you choose |
 | Mini apps inside an app `mini-apps` | screen | 22 | mapped |  | 0 of 3 | Small apps from others that open inside a larger one |
-| Open another program? `outside-app-prompt` | component | 22 | mapped |  | 0 of 2 | The browser asks before a link starts a program |
+| Open another program? `outside-app-prompt` | component | 22 | built | `in-between-pages` | 1 of 3 | The browser asks before a link starts a program |
 | Phone on the computer `phone-on-computer` | screen | 22 | mapped |  | 0 of 2 | Your phone's screen, notices and pages on a computer |
 | Shared home screen for a household `shared-hub` | screen | 22 | reviewed | `dashboards-on-home` | 0 of 0 | Widgets for everybody on a tablet or wall screen |
 | Page that moves one screen at a time `snap-page` | layout | 22 | mapped |  | 0 of 3 | Each scroll goes to the next full screen |
@@ -255,7 +255,7 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | Tab search `tab-search` | component | 20 | mapped |  | 0 of 2 | Finds one open page by name |
 | Address bar `address-bar` | component | 18 | mapped |  | 0 of 3 | Types an address or a search in one field, with ideas below |
 | App card in system search `app-card-in-search` | component | 18 | mapped |  | 0 of 2 | Shows a small live part of an app in the phone's own search |
-| Go by code `code-navigation` | component | 18 | mapped, brief ready |  | 0 of 3 | Experts type a short code to open a screen |
+| Go by code `code-navigation` | component | 18 | mapped |  | 0 of 3 | Experts type a short code to open a screen |
 | Home of large pictures for children `kids-home` | screen | 18 | mapped |  | 0 of 3 | Pictures and voice in place of words |
 | Linked panels `linked-panels` | component | 18 | mapped |  | 0 of 2 | Panels in one group follow the same item |
 | One-handed reach `one-handed-mode` | layout | 18 | mapped |  | 0 of 3 | Brings the top of a large phone within reach of the thumb |

@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hover card with documentation</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--bg); }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 24px; }
+.win { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: clip; }
+.win-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-height: 48px; padding: 6px 12px 6px 16px; border-bottom: 1px solid var(--line); }
+.win-head h1 { margin: 0 auto 0 0; min-width: 0; font: 600 14px/20px var(--font-mono); overflow-wrap: anywhere; }
+/* code */
+.code { --lh: 24px; position: relative; font: 13px/var(--lh) var(--font-mono); tab-size: 2; overflow: auto; overscroll-behavior-x: contain; outline-offset: -2px; }
+.lines { min-width: max-content; padding: 8px 0; }
+.ln { display: flex; min-height: var(--lh); }
+.no { position: sticky; left: 0; z-index: 1; flex: none; box-sizing: border-box; width: 52px; padding: 0 12px 0 4px; border: 0; background: var(--surface); color: var(--text-muted); font: inherit; text-align: right; user-select: none; }
+.code code, .mono code { background: none; border-radius: 0; } .ln > code { flex: 1; padding: 0 24px 0 4px; font: inherit; white-space: pre; }
+.ln.is-on > code { background: var(--wash-accent); } .ln.is-on > .no { color: var(--text); font-weight: 600; background: color-mix(in oklab, var(--accent) 12%, var(--surface)); }
+@keyframes flash { from { background: color-mix(in oklab, var(--accent) 28%, var(--surface)); } }
+.ln.is-flash > code { animation: flash 1.4s var(--ease-out); }
+.t-k { color: var(--info); } .t-s { color: var(--good); } .t-n { color: var(--accent-2); } .t-c { color: var(--text-muted); } .t-f { color: var(--accent); }
+.mono { font-family: var(--font-mono); font-size: 13px; }
+@media (max-width: 640px) { .wrap { padding: 12px; } .win-head { padding-left: 12px; } .no { width: 40px; padding: 0 8px 0 2px; } .code { --lh: 26px; } }
+.code { height: min(560px, calc(100vh - 100px)); min-height: 320px; }
+.w { padding: 0; border: 0; border-radius: 3px; background: none; color: inherit; font: inherit; cursor: pointer; outline-offset: 1px; }
+.w:hover, .w.is-open { background: var(--wash-accent); text-decoration: underline; text-underline-offset: 3px; } .w.is-old { text-decoration: line-through; }
+.card { position: absolute; z-index: 6; width: min(460px, calc(100% - 24px)); border-radius: var(--r-md); background: var(--surface-float); box-shadow: var(--shadow); font: 14px/20px var(--font-ui); color: var(--text); }
+.card[hidden] { display: none; }
+.card > * { margin: 0; padding: 0 16px; }
+.card .say { padding-top: 14px; font-size: 14px; font-weight: 600; } .card .sig { padding-top: 6px; color: var(--text-muted); font: 13px/20px var(--font-mono); overflow-wrap: anywhere; } .sig b { color: var(--text); font-weight: 600; }
+.card dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; padding-top: 12px; } .card dt { font: 13px/20px var(--font-mono); } .card dd { margin: 0; overflow-wrap: anywhere; }
+.card .old { margin: 12px 16px 0; padding: 8px 12px; border-radius: var(--r-sm); background: color-mix(in oklab, var(--warn) 12%, var(--surface)); }
+.card .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 14px; padding: 8px 16px; border-top: 1px solid var(--line); } .foot span { color: var(--text-muted); font-size: 13px; margin-left: auto; min-width: 0; overflow-wrap: anywhere; }
+.card code { font: 13px/20px var(--font-mono); background: none; padding: 0; } .grab { display: none; }
+@media (max-width: 640px) { .card { position: fixed; left: 0 !important; right: 0; bottom: 0; top: auto !important; width: auto; border-radius: var(--r-lg) var(--r-lg) 0 0; max-height: 70vh; overflow: auto; padding-bottom: 8px; } .code { height: calc(100vh - 80px); } .w { position: relative; } .w::after { content: ""; position: absolute; inset: -6px -3px; } }
+@media (min-width: 641px) { .wrap { max-width: 960px; } .code { --lh: 27px; font-size: 15px; line-height: 27px; } }
+</style>
+</head>
+<body>
+<main class="wrap"><div class="win" id="win">
+  <div class="win-head"><h1 id="fname"></h1><button class="ui-btn ui-btn--sm" id="back" hidden><i data-ui-icon="arrow-left sm"></i><span></span></button></div>
+  <div class="code" id="code" tabindex="0" role="region" aria-label="Code. Tab goes to the first word with an explanation"></div>
+  <div class="card" id="card" role="dialog" aria-label="What this word means" hidden></div>
+</div></main>
+<script>
+const FILES = {
+"shop-api/src/orders/refunds.js": "import { findOrder, addNote } from './orders.js';\nimport { orderTotal } from './totals.js';\nimport { refundPayment } from '../payments/gateway.js';\nimport { record } from '../payments/ledger.js';\nimport { sendMail } from '../mail/send.js';\nimport { formatMoney, roundCents } from '../lib/money.js';\nimport { ShopError } from '../lib/errors.js';\n\n/** How many days after delivery a customer can ask for money back. */\nexport const REFUND_DAYS = 30;\n\n/** Refunds above this amount need a second person to approve them. */\nexport const APPROVAL_LIMIT = 50000;\n\n/** Something about a refund is not allowed. */\nexport class RefundError extends ShopError {\n  constructor(message, order) {\n    super(message, 'refund_not_allowed');\n    this.order = order;\n  }\n}\n\n/**\n * Works out how much of an order can still be paid back.\n * @param {Order} order  The order, with its payments and earlier refunds.\n * @returns {number} The amount in cents. 0 when everything was paid back.\n */\nexport function refundableAmount(order) {\n  const paid = order.payments.reduce((sum, p) => sum + p.cents, 0);\n  const back = order.refunds.reduce((sum, r) => sum + r.cents, 0);\n  return Math.max(0, paid - back);\n}\n\n/**\n * Stops a refund that is too late, too high, or for an order nobody paid.\n * @param {Order} order  The order the money goes back for.\n * @param {number} cents  The amount to pay back, in cents.\n * @param {Date} today  The day of the refund.\n * @returns {void} Nothing. Throws a RefundError when it is not allowed.\n */\nexport function checkRefund(order, cents, today) {\n  const left = refundableAmount(order);\n  if (left === 0) {\n    throw new RefundError('Nothing left to pay back', order);\n  }\n  if (cents > left) {\n    throw new RefundError(`At most ${formatMoney(left)}`, order);\n  }\n  if (order.deliveredAt) {\n    const days = (today - order.deliveredAt) / 86400000;\n    if (days > REFUND_DAYS) {\n      throw new RefundError('Too long after delivery', order);\n    }\n  }\n}\n\n/**\n * Splits an amount over the payments of an order, the newest first.\n * @param {Order} order  The order with its payments.\n * @param {number} cents  The amount to split, in cents.\n * @returns {Part[]} One part for each payment that gives money back.\n */\nexport function splitAcrossPayments(order, cents) {\n  const parts = [];\n  let open = roundCents(cents);\n  for (const payment of [...order.payments].reverse()) {\n    if (open === 0) break;\n    const take = Math.min(open, payment.cents - payment.refunded);\n    if (take > 0) {\n      parts.push({ payment: payment.id, cents: take });\n      open -= take;\n    }\n  }\n  return parts;\n}\n\n/**\n * Pays money back for an order and tells the customer.\n * @param {string} orderId  The number of the order, such as 4182.\n * @param {number} cents  The amount to pay back, in cents.\n * @param {string} reason  Why. The customer sees these words.\n * @returns {Promise<Refund>} The refund, once the bank has taken it.\n */\nexport async function createRefund(orderId, cents, reason) {\n  const order = await findOrder(orderId);\n  checkRefund(order, cents, new Date());\n\n  const refund = { orderId, cents, reason, parts: [] };\n  for (const part of splitAcrossPayments(order, cents)) {\n    const result = await refundPayment(part.payment, part.cents);\n    record('refund', orderId, -part.cents);\n    refund.parts.push(result);\n  }\n\n  await addNote(order, `Paid back ${formatMoney(cents)}: ${reason}`);\n  await sendMail(order.email, 'refund-sent', { order, refund });\n  return refund;\n}\n\n/** Many refunds that go to the bank together. */\nexport class RefundBatch {\n  constructor(name) {\n    this.name = name;\n    this.items = [];\n    this.failed = [];\n  }\n\n  /**\n   * Puts one refund on the list. Nothing is paid yet.\n   * @param {string} orderId  The number of the order.\n   * @param {number} cents  The amount in cents.\n   */\n  add(orderId, cents) {\n    this.items.push({ orderId, cents });\n  }\n\n  /**\n   * Adds up everything on the list.\n   * @returns {number} The sum in cents.\n   */\n  total() {\n    return this.items.reduce((sum, item) => sum + item.cents, 0);\n  }\n\n  /**\n   * Pays every refund on the list. One that fails does not stop the rest.\n   * @param {string} reason  Why. Every customer sees these words.\n   * @returns {Promise<number>} How many were paid.\n   */\n  async send(reason) {\n    let paid = 0;\n    for (const item of this.items) {\n      try {\n        await createRefund(item.orderId, item.cents, reason);\n        paid += 1;\n      } catch (error) {\n        this.failed.push({ ...item, error });\n      }\n    }\n    return paid;\n  }\n}\n\n/**\n * Pays back a whole order.\n * @deprecated Use createRefund with the full amount.\n * @param {Order} order  The order to pay back.\n */\nexport function refundAll(order) {\n  return createRefund(order.id, orderTotal(order), 'Order cancelled');\n}\n",
+"shop-api/src/orders/orders.js": "import { db } from '../lib/db.js';\nimport { ShopError } from '../lib/errors.js';\nimport { orderTotal } from './totals.js';\n\n/**\n * Gets one order with its lines, payments and refunds.\n * @param {string} orderId  The number of the order, such as 4182.\n * @returns {Promise<Order>} The order. Throws when there is none.\n */\nexport async function findOrder(orderId) {\n  const order = await db.orders.get(orderId);\n  if (!order) {\n    throw new ShopError(`No order ${orderId}`, 'order_not_found');\n  }\n  return { ...order, total: orderTotal(order) };\n}\n\n/**\n * Writes a line in the history of an order. Only the team sees it.\n * @param {Order} order  The order that gets the note.\n * @param {string} text  What the note says.\n * @returns {Promise<void>} Done when it is saved.\n */\nexport async function addNote(order, text) {\n  await db.notes.add({ order: order.id, text, at: new Date() });\n}\n\n/**\n * Cancels an order that has not been sent yet.\n * @param {string} orderId  The number of the order.\n * @returns {Promise<Order>} The cancelled order.\n */\nexport async function cancelOrder(orderId) {\n  const order = await findOrder(orderId);\n  if (order.sentAt) {\n    throw new ShopError('It is already on its way', 'order_sent');\n  }\n  await addNote(order, 'Cancelled');\n  return db.orders.update(orderId, { status: 'cancelled' });\n}\n",
+"shop-api/src/orders/totals.js": "import { roundCents } from '../lib/money.js';\n\n/** Tax on everything except gift cards. */\nexport const TAX_RATE = 0.1;\n\n/**\n * Adds up an order with delivery and tax, minus the discount.\n * @param {Order} order  The order with its lines.\n * @returns {number} The total in cents.\n */\nexport function orderTotal(order) {\n  const goods = order.lines.reduce((sum, l) => sum + l.cents * l.count, 0);\n  const net = goods + order.delivery - order.discount;\n  return roundCents(net + taxOn(order));\n}\n\n/**\n * Works out the tax of an order.\n * @param {Order} order  The order with its lines.\n * @returns {number} The tax in cents.\n */\nexport function taxOn(order) {\n  const taxed = order.lines.filter((l) => l.kind !== 'gift-card');\n  return taxed.reduce((sum, l) => sum + l.cents * l.count * TAX_RATE, 0);\n}\n",
+"shop-api/src/payments/gateway.js": "import { ShopError } from '../lib/errors.js';\nimport { request } from '../lib/http.js';\nimport { log } from '../lib/log.js';\n\nconst BANK = 'https://pay.bank.example/v2';\n\n/** How often a call to the bank is tried again when the line is down. */\nconst TRIES = 3;\n\nasync function callBank(path, body) {\n  for (let i = 1; i <= TRIES; i++) {\n    const reply = await request(BANK + path, { method: 'POST', body });\n    if (reply.ok) return reply.json();\n    log(`Bank said ${reply.status}, try ${i} of ${TRIES}`);\n  }\n  throw new ShopError('The bank does not answer', 'bank_down');\n}\n\n/**\n * Takes money from a card.\n * @param {string} card  The saved card, never its number.\n * @param {number} cents  The amount in cents.\n * @returns {Promise<Payment>} The payment, with its id at the bank.\n */\nexport async function takePayment(card, cents) {\n  return callBank('/payments', JSON.stringify({ card, cents }));\n}\n\n/**\n * Sends money back to the card it came from.\n * @param {string} paymentId  The payment that gives money back.\n * @param {number} cents  The amount in cents, at most what was paid.\n * @returns {Promise<Payment>} The refund, with its id at the bank.\n */\nexport async function refundPayment(paymentId, cents) {\n  return callBank(`/payments/${paymentId}/refunds`, JSON.stringify({ cents }));\n}\n",
+"shop-api/src/payments/ledger.js": "import { db } from '../lib/db.js';\n\n/**\n * Writes one line in the books. Lines are never changed or deleted.\n * @param {string} kind  payment, refund or fee.\n * @param {string} orderId  The order it belongs to.\n * @param {number} cents  The amount in cents. Below zero for money out.\n */\nexport function record(kind, orderId, cents) {\n  db.ledger.add({ kind, orderId, cents, at: new Date() });\n}\n\n/**\n * Adds up the books for one day.\n * @param {Date} day  The day.\n * @returns {Promise<number>} The sum in cents.\n */\nexport async function dayTotal(day) {\n  const lines = await db.ledger.on(day);\n  return lines.reduce((sum, line) => sum + line.cents, 0);\n}\n",
+"shop-api/src/mail/send.js": "import { templates } from './templates.js';\nimport { request } from '../lib/http.js';\nimport { log } from '../lib/log.js';\n\n/**\n * Sends one email from a saved template.\n * @param {string} to  The address that gets it.\n * @param {string} template  The name of the template, such as refund-sent.\n * @param {object} data  What fills the gaps in the template.\n * @returns {Promise<void>} Done when the mail server has taken it.\n */\nexport async function sendMail(to, template, data) {\n  const { subject, body } = templates[template](data);\n  await request('https://mail.shop.example/send', {\n    method: 'POST',\n    body: JSON.stringify({ to, subject, body }),\n  });\n  log(`Mail ${template} sent`);\n}\n",
+"shop-api/src/lib/money.js": "/**\n * Writes cents as dollars, the way customers read them.\n * @param {number} cents  The amount in cents.\n * @returns {string} Such as $1,204.00.\n */\nexport function formatMoney(cents) {\n  return new Intl.NumberFormat('en-AU', {\n    style: 'currency',\n    currency: 'AUD',\n  }).format(cents / 100);\n}\n\n/**\n * Rounds to whole cents, half a cent up.\n * @param {number} cents  The amount, maybe with a fraction.\n * @returns {number} Whole cents.\n */\nexport function roundCents(cents) {\n  return Math.round(cents);\n}\n",
+"shop-api/src/lib/errors.js": "/** An error whose message can be shown to people as it is. */\nexport class ShopError extends Error {\n  constructor(message, code) {\n    super(message);\n    this.code = code;\n  }\n}\n",
+"shop-api/src/lib/log.js": "/**\n * Writes one line to the record of this run.\n * @param {string} text  What happened, in a few words.\n */\nexport function log(text) {\n  console.log(new Date().toISOString(), text);\n}\n",
+"shop-api/src/jobs/nightly.js": "import { RefundBatch } from '../orders/refunds.js';\nimport { dayTotal } from '../payments/ledger.js';\nimport { formatMoney } from '../lib/money.js';\nimport { db } from '../lib/db.js';\nimport { log } from '../lib/log.js';\n\n/** Runs every night at 2 am. */\nexport async function nightly() {\n  const batch = new RefundBatch('Approved returns');\n  for (const item of await db.returns.approved()) {\n    batch.add(item.orderId, item.cents);\n  }\n  const paid = await batch.send('Your return has arrived');\n  log(`${paid} refunds, ${formatMoney(batch.total())}`);\n  log(`Day total ${formatMoney(await dayTotal(new Date()))}`);\n}\n"
+};
+/* ---- the code, and what can be read out of it ---- */
+const esc = ui.escape, base = (p) => p.split('/').pop();
+const KEY = /^(import|from|export|const|let|class|extends|constructor|super|this|new|return|if|else|for|of|in|while|break|throw|try|catch|async|await|function|true|false|null|def|and|not)$/;
+const RE = /(\/\*\*?.*?\*\/|\/\/.*|"""[^]*?""")|('(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*"|`(?:[^`\\]|\\.)*`)|\b(\d[\d.]*)\b|([A-Za-z_]\w*)|([^\sA-Za-z_])/g;
+/* one line in pieces: c comment, s text, n number, k word of the language, f name before a bracket, i name, p sign */
+function lex(line, inNote, plain) {
+  if (inNote || plain) return [{ t: 'c', v: line, a: 0 }];
+  return [...line.matchAll(RE)].map((m) => ({ t: m[1] ? 'c' : m[2] ? 's' : m[3] ? 'n' : m[4] ? (KEY.test(m[4]) ? 'k' : line[m.index + m[0].length] === '(' ? 'f' : 'i') : 'p', v: m[0], a: m.index }));
+}
+const DOCS = {};
+function read(path) {
+  if (DOCS[path]) return DOCS[path];
+  const text = FILES[path].replace(/\n$/, ''), lines = text.split('\n'), isText = /\.(md|txt)$/.test(path), out = { path, lines, isText, toks: [], syms: [] };
+  let note = false;
+  lines.forEach((l) => {
+    const start = !isText && /^\s*\/\*\*/.test(l), oneLine = start && /\*\/\s*$/.test(l);
+    out.toks.push(isText ? [{ t: /^#/.test(l) ? 'k' : 'i', v: l, a: 0, plain: 1 }] : lex(l, note || start));
+    if (start && !oneLine) note = true; else if (/\*\/\s*$/.test(l)) note = false;
+  });
+  const indent = (l) => l.match(/^ */)[0].length;
+  let owner = null;
+  lines.forEach((l, i) => {
+    let m, s;
+    if (isText) { if ((m = l.match(/^(#+) (.+)/))) s = { name: m[2], kind: 'heading', level: m[1].length - 1 }; }
+    else if (/^\s/.test(l) && (m = l.match(/^  (?:async )?(\w+)\(([^)]*)\) \{$/)) && owner && !KEY.test(m[1].replace('constructor', '')) ) s = { name: m[1], kind: 'method', level: 1, parent: owner, args: m[2] };
+    else if ((m = l.match(/^(?:export )?(?:async )?function (\w+)\(([^)]*)\)/)) || (m = l.match(/^def (\w+)\(([^)]*)\)/))) s = { name: m[1], kind: 'function', level: 0, args: m[2] };
+    else if ((m = l.match(/^(?:export )?class (\w+)/))) s = { name: m[1], kind: 'class', level: 0 };
+    else if ((m = l.match(/^(?:export )?const (\w+) = (.+?);?$/))) s = { name: m[1], kind: 'constant', level: 0, value: m[2] };
+    if (!s) return;
+    s.line = i + 1; s.path = path;
+    if (isText) { let e = i + 1; while (e < lines.length && !(lines[e].match(/^#+ /) && lines[e].match(/^#+/)[0].length <= s.level + 1)) e++; s.end = e; }
+    else { let e = i; if (/[{:]$/.test(l)) { e++; while (e < lines.length && (!lines[e].trim() || indent(lines[e]) > indent(l))) e++; if (!/^\s*\}/.test(lines[e] || '')) e--; } s.end = e + 1; }
+    if (s.kind === 'class') owner = s; else if (s.level === 0) owner = null;
+    /* the note above it */
+    let a = i - 1; s.from = i + 1;
+    if (!isText && /\*\/\s*$/.test(lines[a] || '')) {
+      while (a > 0 && !/^\s*\/\*\*/.test(lines[a])) a--;
+      s.from = a + 1;
+      const raw = lines.slice(a, i).map((x) => x.replace(/^\s*\/?\*+\/?\s?/, '').replace(/\s*\*\/\s*$/, '')).filter(Boolean);
+      s.doc = raw.filter((x) => x[0] !== '@').join(' ');
+      s.params = raw.map((x) => x.match(/^@param \{(.+?)\} (\w+)\s+(.+)/)).filter(Boolean).map((x) => ({ type: x[1], name: x[2], text: x[3] }));
+      const r = raw.map((x) => x.match(/^@returns \{(.+?)\} (.+)/)).find(Boolean); if (r) s.returns = { type: r[1], text: r[2] };
+      const d = raw.map((x) => x.match(/^@deprecated (.+)/)).find(Boolean); if (d) s.old = d[1];
+    }
+    out.syms.push(s);
+  });
+  return (DOCS[path] = out);
+}
+const codeHtml = (toks, line, wrap) => {
+  let at = 0, h = '';
+  toks.forEach((k, i) => { h += esc(line.slice(at, k.a)); const inner = esc(k.v), own = wrap && wrap(k, i); h += own || (k.t === 'p' || k.t === 'i' ? inner : `<span class="t-${k.t}">${inner}</span>`); at = k.a + k.v.length; });
+  return h + esc(line.slice(at));
+};
+/* the innermost part a line belongs to, with the parts around it */
+const pathAt = (doc, n) => doc.syms.filter((s) => s.from <= n && n <= s.end);
+const KIND = { function: ['ƒ', 'Function'], method: ['ƒ', 'Function in a class'], class: ['C', 'Class'], constant: ['=', 'Fixed value'], heading: ['#', 'Heading'] };
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const flash = (el) => { if (!el) return; el.classList.remove('is-flash'); void el.offsetWidth; el.classList.add('is-flash'); };
+const lineHtml = (doc, n, wrap) => `<div class="ln" data-l="${n}"><span class="no">${n}</span><code>${codeHtml(doc.toks[n - 1], doc.lines[n - 1], wrap && ((k, i) => wrap(k, i, n)))}</code></div>`;
+const allLines = (doc, wrap) => `<div class="lines">${doc.lines.map((_, i) => lineHtml(doc, i + 1, wrap)).join('')}</div>`;
+const lineEl = (root, n) => root.querySelector(`.ln[data-l="${n}"]`);
+/* brings a line near the top of its own pane, never the page */
+const toLine = (pane, n, gap = 24, smooth = true) => { const el = lineEl(pane, n); if (el) pane.scrollTo({ top: el.getBoundingClientRect().top - pane.getBoundingClientRect().top + pane.scrollTop - gap, left: 0, behavior: smooth && !calm ? 'smooth' : 'auto' }); return el; };
+/* ---- names that are known: where they are made and where they are used ---- */
+const repoOf = (p) => p.split('/')[0];
+const ALL = Object.keys(FILES).flatMap((p) => read(p).syms.filter((s) => s.kind !== 'heading'));
+function known(doc, n, k, i) {
+  if (doc.isText || (k.t !== 'f' && k.t !== 'i')) return null;
+  const line = doc.lines[n - 1], before = line.slice(0, k.a), here = ALL.filter((s) => repoOf(s.path) === repoOf(doc.path));
+  if (/\.$/.test(before)) return /db\.\w+\.$/.test(before) || k.t !== 'f' ? null : here.find((s) => s.kind === 'method' && s.name === k.v) || null;
+  const own = here.find((s) => s.kind === 'method' && s.path === doc.path && s.line === n && s.name === k.v);
+  if (own) return own;
+  const s = here.find((x) => x.kind !== 'method' && x.name === k.v);
+  if (s) return s;
+  const inside = pathAt(doc, n).filter((x) => x.params && x.line <= n).pop(), p = inside && inside.params.find((x) => x.name === k.v);
+  return p && !/^\s*:/.test(line.slice(k.a + k.v.length)) ? { ...p, kind: 'value', path: doc.path, line: inside.line, of: inside } : null;
+}
+const USES = new Map();
+for (const p of Object.keys(FILES)) { const d = read(p); d.toks.forEach((row, i) => row.forEach((k) => { const s = known(d, i + 1, k); if (!s || s.kind === 'value' || (s.path === p && s.line === i + 1)) return; if (!USES.has(s)) USES.set(s, []); USES.get(s).push({ path: p, line: i + 1, a: k.a, b: k.a + k.v.length, isImport: /^import/.test(d.lines[i]) }); })); }
+const usesOf = (s) => USES.get(s) || [];
+const short = (p) => p.replace(/^[^/]+\//, '');
+
+const $ = (s) => document.querySelector(s), code = $('#code'), card = $('#card'), win = $('#win');
+let doc, words = [], at = null, pinned = false, tOpen, tShut; const trail = [];
+function open(path, line, still) {
+  doc = read(path); words = []; close(); $('#fname').textContent = short(path);
+  code.innerHTML = allLines(doc, (k, i, n) => { const s = known(doc, n, k, i); if (!s) return ''; words.push(s); return `<button class="w ${k.t === 'f' ? 't-f' : ''} ${s.old ? 'is-old' : ''}" tabindex="${words.length === 1 ? 0 : -1}" data-w="${words.length - 1}" aria-haspopup="dialog">${esc(k.v)}</button>`; });
+  if (line) { const s = doc.syms.find((x) => x.line === line); toLine(code, s ? s.from : line, 16, still); flash(lineEl(code, line)); } else code.scrollTop = 0;
+  $('#back').hidden = !trail.length; if (trail.length) $('#back span').textContent = 'Back to ' + base(trail[trail.length - 1].path);
+}
+const sign = (s) => s.kind === 'value' ? `<b>${esc(s.name)}</b>: ${esc(s.type)}` : s.kind === 'class' ? `class <b>${esc(s.name)}</b>` : s.kind === 'constant' ? `<b>${esc(s.name)}</b> = ${esc(s.value)}` : `<b>${esc(s.name)}</b>(${esc((s.params || []).map((p) => p.name).join(', ') || s.args)})${s.returns ? ' → ' + esc(s.returns.type.replace(/^Promise<(.*)>$/, '$1')) : ''}`;
+function draw(s) {
+  const uses = usesOf(s).filter((u) => !u.isImport).length, where = s.path === doc.path ? `line ${s.line}` : `${short(s.path)}, line ${s.line}`;
+  const later = s.returns && /^Promise/.test(s.returns.type);
+  card.innerHTML = `<p class="say">${esc(s.kind === 'value' ? s.text : s.doc || 'Nobody has written down what this does.')}</p><p class="sig">${sign(s)}</p>` +
+    (s.old ? `<p class="old"><b>Old.</b> ${esc(s.old)}</p>` : '') +
+    ((s.params && s.params.length) || s.returns ? `<dl>${(s.params || []).map((p) => `<dt>${esc(p.name)}</dt><dd>${esc(p.text)} <span class="ui-muted">${esc(p.type)}</span></dd>`).join('')}${s.returns ? `<dt>returns</dt><dd>${esc(s.returns.text)}${later ? ' <span class="ui-muted">async</span>' : ''}</dd>` : ''}</dl>` : '') +
+    `<div class="foot"><button class="ui-link" data-go>${s.kind === 'value' ? 'Go to ' + esc(s.of.name) : 'Go to definition'}</button><span>${esc(where)}${s.kind === 'value' ? '' : uses ? `, used in ${uses} ${uses === 1 ? 'place' : 'places'}` : ', not used'}</span></div>`;
+}
+function show(b, pin) {
+  clearTimeout(tShut); pinned = pin; if (at === b && !card.hidden) return;
+  if (at) at.classList.remove('is-open'); at = b; b.classList.add('is-open'); draw(words[+b.dataset.w]); card.hidden = false;
+  if (innerWidth > 640) {
+    const w = win.getBoundingClientRect(), r = b.getBoundingClientRect(), c = code.getBoundingClientRect(), h = card.offsetHeight, under = r.bottom + 6 + h < Math.max(c.bottom, innerHeight - 8);
+    card.style.left = Math.max(12, Math.min(r.left - w.left - 12, w.width - card.offsetWidth - 12)) + 'px';
+    card.style.top = (under || r.top - h - 6 < 4 ? r.bottom + 6 : r.top - h - 6) - w.top - win.clientTop + 'px';
+  }
+}
+function close(back) { clearTimeout(tOpen); if (card.hidden) return; card.hidden = true; pinned = false; if (at) { at.classList.remove('is-open'); if (back) at.focus(); } at = null; }
+win.addEventListener('pointerover', (e) => {
+  if (e.pointerType !== 'mouse') return; const b = e.target.closest('.w'); clearTimeout(tOpen);
+  if (b) { if (b !== at && !pinned) tOpen = setTimeout(() => show(b), card.hidden ? 300 : 120); if (b === at) clearTimeout(tShut); }
+  else if (e.target.closest('.card')) clearTimeout(tShut); else if (!card.hidden && !pinned) { clearTimeout(tShut); tShut = setTimeout(() => close(), 250); }
+});
+win.addEventListener('pointerleave', () => { clearTimeout(tOpen); if (!pinned) tShut = setTimeout(() => close(), 250); });
+function go() { const s = words[+at.dataset.w]; trail.push({ path: doc.path, top: code.scrollTop, w: at.dataset.w }); open(s.path, s.line, s.path === doc.path); const b = lineEl(code, s.line).querySelector('.w'); (b || code).focus({ preventScroll: true }); ui.say(`${s.name}, ${base(s.path)} line ${s.line}`); }
+function back() { const t = trail.pop(); if (!t) return; open(t.path); code.scrollTop = t.top; const b = code.querySelector(`[data-w="${t.w}"]`); focusWord(b); }
+function focusWord(b) { if (!b) return; code.querySelectorAll('.w[tabindex="0"]').forEach((x) => { x.tabIndex = -1; }); b.tabIndex = 0; b.focus({ preventScroll: true }); const r = b.getBoundingClientRect(), c = code.getBoundingClientRect(); if (r.top < c.top + 20) code.scrollTop += r.top - c.top - 80; if (r.bottom > c.bottom - 20) code.scrollTop += r.bottom - c.bottom + 80; }
+code.addEventListener('click', (e) => { const b = e.target.closest('.w'); if (!b) return; clearTimeout(tOpen); if ((e.metaKey || e.ctrlKey) && b) { show(b, true); return go(); } if (at === b && pinned) return close(true); focusWord(b); show(b, true); if (e.detail === 0) card.querySelector('[data-go]').focus(); });
+code.addEventListener('keydown', (e) => {
+  const b = document.activeElement.closest('.w'); if (!b) return; const all = [...code.querySelectorAll('.w')], i = all.indexOf(b); let to;
+  if (e.key === 'ArrowRight') to = all[i + 1]; else if (e.key === 'ArrowLeft') to = all[i - 1];
+  else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { const d = e.key === 'ArrowDown' ? 1 : -1, y = +b.closest('.ln').dataset.l; for (let j = i + d; all[j]; j += d) if (+all[j].closest('.ln').dataset.l !== y) { to = all[j]; break; } }
+  else return; e.preventDefault(); if (to) { const was = !card.hidden; close(); focusWord(to); if (was) show(to, true); }
+});
+card.addEventListener('click', (e) => { if (e.target.closest('[data-go]')) go(); });
+$('#back').addEventListener('click', back);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !card.hidden) { e.preventDefault(); close(true); } if (e.altKey && e.key === 'ArrowLeft' && trail.length) { e.preventDefault(); back(); } });
+document.addEventListener('pointerdown', (e) => { if (!e.target.closest('.card, .w')) close(); });
+code.addEventListener('scroll', () => { if (at && innerWidth > 640 && !card.contains(document.activeElement)) { const r = at.getBoundingClientRect(); if (Math.abs(r.top - (at.top0 ?? r.top)) > 4) close(); else at.top0 = r.top; } }, { passive: true });
+
+const R = 'shop-api/src/orders/refunds.js', word = (line, name) => [...lineEl(code, line).querySelectorAll('.w')].find((b) => b.textContent === name);
+open(R);
+addEventListener('load', () => {
+  const put = (top, line, name) => { toLine(code, top, 8, false); setTimeout(() => { const b = word(line, name); if (b) { b.top0 = undefined; focusWord(b); show(b, true); } }, 80); };
+  ({ default: () => put(84, 90, 'refundPayment'), 'a-value': () => put(84, 86, 'cents'), 'no-explanation': () => { open('shop-api/src/payments/gateway.js'); put(10, 26, 'callBank'); }, 'old-function': () => put(120, 149, 'refundAll'), 'after-a-jump': () => { put(84, 90, 'refundPayment'); setTimeout(go, 200); }, closed: () => toLine(code, 77, 8, false) }[ui.state] || (() => {}))();
+});
+</script>
+</body>
+</html>

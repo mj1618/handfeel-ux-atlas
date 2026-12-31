@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en-GB" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recipe cost sheet</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.wrap { max-width: 1120px; margin-inline: auto; padding: 32px 32px 72px; display: grid; gap: 24px; } .wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; } .head > * { min-width: 0; }
+.head h1 { font-size: var(--fs-24); line-height: var(--lh-24); letter-spacing: -.015em; overflow-wrap: anywhere; } .head p { color: var(--text-muted); margin-top: 4px; }
+.note { font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text-muted); }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 56px; gap: 20px; } .head h1 { font-size: 22px; } }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px 48px; align-items: start; }
+.lines { border-top: 1px solid var(--line-press); }
+.ln { display: grid; grid-template-columns: minmax(0, 1fr) 132px 96px 36px; gap: 4px 16px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.ln.hd { padding: 0 0 8px; font-size: var(--fs-13); color: var(--text-muted); border-bottom: 0; } .ln.hd span:nth-child(3) { text-align: right; }
+.ln .nm { display: grid; justify-items: start; min-width: 0; } .ln .nm b { font-weight: var(--fw-medium); }
+.per { font: inherit; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text-muted); background: none; border: 0; padding: 2px 0; text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; }
+.pers { display: flex; flex-wrap: wrap; gap: 0 16px; } .per:hover { color: var(--text); } .per.none { color: var(--bad); }
+.cost { text-align: right; display: grid; gap: 4px; justify-items: end; }
+.sub { grid-column: 1 / -1; margin: 4px 0 6px; padding: 10px 14px; background: var(--surface-2); border-radius: var(--r-md); font-size: var(--fs-13); display: grid; gap: 4px; } .sub li { display: flex; justify-content: space-between; gap: 12px; }
+.sum { position: sticky; top: 24px; display: grid; gap: 20px; }
+.big { font-size: 44px; line-height: 48px; letter-spacing: -.025em; font-weight: var(--fw-strong); }
+.meter { position: relative; height: 8px; border-radius: 4px; background: var(--surface-2); margin: 10px 0 22px; } .meter span { display: block; height: 100%; border-radius: 4px; background: var(--text); max-width: 100%; }
+.meter.over span { background: var(--bad); } .meter::after { content: ''; position: absolute; left: 60%; top: -4px; height: 16px; width: 2px; background: var(--text); } .meter small { position: absolute; left: 60%; top: 14px; transform: translateX(-50%); font-size: var(--fs-12); color: var(--text-muted); white-space: nowrap; }
+.sum .says { display: grid; gap: 12px; justify-items: start; } .makes { display: flex; align-items: center; gap: 10px; } .makes .ui-stepper { flex: none; width: 128px; }
+.bar { position: fixed; inset: auto 0 0; background: var(--surface); border-top: 1px solid var(--line-press); padding: 12px 16px; display: flex; justify-content: space-between; gap: 12px; z-index: 5; }
+.add { max-width: 420px; }
+@media (min-width: 861px) { .bar { display: none; } }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .sum { position: static; order: -1; } }
+@media (max-width: 640px) { .ln { grid-template-columns: minmax(0, 1fr) auto 44px; } .ln.hd { display: none; } .ln .nm { grid-column: 1 / -1; } .ln .amt { max-width: 150px; } .per { min-height: 32px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="head"><div><h1 id="nm">Prawn linguine</h1><div class="makes" style="margin-top:12px"><label for="por">Makes</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One portion fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="por" type="number" min="1" max="200" value="4"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One portion more"><i data-ui-icon="plus sm"></i></button></div><span>portions</span></div></div><div><button class="ui-btn ui-btn--primary" id="save">Save recipe</button></div></header>
+<div class="two">
+<section aria-label="Ingredients" class="ui-stack">
+<div><div class="ln hd" aria-hidden="true"><span>Ingredient</span><span>Amount, ready to use</span><span>Cost</span><span></span></div><ul class="lines" id="lines"></ul></div>
+<div class="ui-field add"><label class="ui-label" for="add">Add an ingredient</label><div class="ui-combo" data-ui-combo id="combo"><div class="ui-control"><input class="ui-input" id="add" placeholder="Type a name"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show ingredients"><i data-ui-icon="up-down sm"></i></button></div><div class="ui-listbox" role="listbox" aria-label="Ingredients" id="opts"></div></div></div>
+</section>
+<aside class="sum" aria-label="What it costs">
+<div><p>One portion costs</p><p class="big ui-num" id="c1">£0.00</p><p class="ui-muted" id="keep"></p></div>
+<div class="ui-field"><label class="ui-label" for="price">Menu price <span class="ui-label__hint">before tax</span></label><div class="ui-control"><span class="ui-control__affix">£</span><input class="ui-input ui-input--num" id="price" inputmode="decimal"></div></div>
+<div class="says" aria-live="polite"><div style="width:100%"><p id="sh"></p><div class="meter" id="mt"><span></span><small>Goal 30%</small></div></div><button class="ui-btn" id="use" hidden></button></div>
+</aside>
+</div>
+</main>
+<div class="bar" id="bar" data-ui-foot hidden><span id="b1"></span><b id="b2"></b></div>
+<div class="ui-popover ui-popover--sheet" id="pw" popover aria-label="Price and waste"><form class="ui-stack" id="pwf"><b id="pwn"></b><div class="ui-field"><label class="ui-label" for="pp" id="ppl">Price</label><div class="ui-control"><span class="ui-control__affix">£</span><input class="ui-input ui-input--num" id="pp" inputmode="decimal"></div></div><div class="ui-field"><label class="ui-label" for="uu">Usable after peeling and trimming</label><div class="ui-control"><input class="ui-input ui-input--num" id="uu" inputmode="decimal"><span class="ui-control__affix">%</span></div></div><p class="ui-error" id="pwe" hidden><i data-ui-icon="alert sm"></i><span>Enter a price, and a share from 1 to 100</span></p><button class="ui-btn">Use this</button><p class="note">Counts in every recipe that uses it.</p></form></div>
+<script>
+/* ==== One kitchen, the same in every option. Prices are before tax. ==== */
+const $ = (id) => document.getElementById(id), esc = ui.escape, gbp = (n) => ui.money(n, '£'), pct = (n) => `${(n * 100).toFixed(1)}%`;
+const TARGET = 0.3; // the kitchen's own goal: at most 30% of the price goes on ingredients
+const ALLERGENS = [['gluten', 'Gluten'], ['milk', 'Milk'], ['eggs', 'Eggs'], ['fish', 'Fish'], ['crus', 'Crustaceans'], ['moll', 'Molluscs'], ['nuts', 'Tree nuts'], ['pea', 'Peanuts'], ['ses', 'Sesame'], ['soy', 'Soya'], ['mus', 'Mustard'], ['cel', 'Celery'], ['sul', 'Sulphites'], ['lup', 'Lupin']];
+const AL = Object.fromEntries(ALLERGENS);
+// id: name, price per unit, unit, usable share, contains, may contain
+const ING = Object.fromEntries([
+  ['salmon', 'Salmon fillet', 19.8, 'kg', 0.92, 'fish'], ['prawn', 'Raw prawns, shell on', 17.5, 'kg', 0.75, 'crus'], ['chicken', 'Chicken thigh, boneless', 7.2, 'kg', 0.9, ''], ['beef', 'Beef mince', 9.4, 'kg', 1, ''],
+  ['mussel', 'Mussels', 6.9, 'kg', 0.9, 'moll'], ['bun', 'Brioche bun', 0.42, 'each', 1, 'gluten milk eggs', 'nuts'], ['flat', 'Flatbread', 0.38, 'each', 1, 'gluten', 'milk'], ['linguine', 'Linguine', 2.3, 'kg', 1, 'gluten', 'mus'],
+  ['cream', 'Double cream', 4.6, 'litre', 1, 'milk'], ['butter', 'Butter', 8.2, 'kg', 1, 'milk'], ['parm', 'Parmesan', 18.9, 'kg', 0.95, 'milk'], ['pesto', 'Basil pesto', 14.5, 'kg', 1, 'milk nuts'], ['hummus', 'Hummus', 4.2, 'kg', 1, 'ses'],
+  ['mayo', 'Mayonnaise', 4.4, 'kg', 1, 'eggs mus'], ['potato', 'Potatoes', 1.1, 'kg', 0.8, ''], ['leaves', 'Salad leaves', 8.5, 'kg', 0.85, ''], ['tomato', 'Tomatoes', 3.2, 'kg', 0.95, ''], ['lemon', 'Lemon', 0.28, 'each', 1, ''],
+  ['rice', 'Jasmine rice', 2.4, 'kg', 1, ''], ['coco', 'Coconut milk', 3.1, 'litre', 1, ''], ['curry', 'Green curry paste', 11.8, 'kg', 1, 'crus fish'], ['satay', 'Peanut sauce', 7.9, 'kg', 1, 'pea soy gluten'], ['stock', 'Vegetable stock', 1.2, 'litre', 1, 'cel'],
+  ['wine', 'White wine', 6.2, 'litre', 1, 'sul'], ['choc', 'Dark chocolate', 11.5, 'kg', 1, 'soy', 'milk nuts'], ['egg', 'Egg', 0.26, 'each', 1, 'eggs'], ['almond', 'Ground almonds', 10.4, 'kg', 1, 'nuts'], ['sugar', 'Sugar', 1.3, 'kg', 1, ''], ['oil', 'Olive oil', 9.5, 'litre', 1, ''], ['garlic', 'Garlic', 6.4, 'kg', 0.85, ''],
+  ['sauce', 'Tomato sauce', 3.94, 'kg', 1, 'cel'],
+].map(([id, name, price, unit, use, has, may = '']) => [id, { id, name, price, unit, use, has: has.split(' ').filter(Boolean), may: may.split(' ').filter(Boolean) }]));
+// one portion of each dish: amounts in kg, litres or pieces, ready to use. "kitchen" is what the place adds: a shared fryer or board
+const DISHES = [
+  ['salmon', 'Salmon, crushed potatoes and lemon butter', 'Mains', 19.5, 46, { salmon: .18, potato: .22, butter: .03, lemon: .5, leaves: .02 }],
+  ['prawns', 'Prawn linguine', 'Mains', 15.5, 71, { prawn: .16, linguine: .12, sauce: .14, butter: .015, garlic: .006, oil: .012, lemon: .25 }],
+  ['burger', 'House burger and chips', 'Mains', 13.5, 118, { beef: .18, bun: 1, potato: .28, mayo: .03, leaves: .015, tomato: .04 }, { gluten: 'Shared fryer', fish: 'Shared fryer' }],
+  ['chburger', 'Grilled chicken burger and chips', 'Mains', 11.5, 64, { chicken: .19, bun: 1, potato: .28, mayo: .03, leaves: .015, tomato: .04 }, { gluten: 'Shared fryer', fish: 'Shared fryer' }],
+  ['curry', 'Green chicken curry with rice', 'Mains', 12, 83, { chicken: .21, curry: .05, coco: .2, rice: .1, leaves: .02, lemon: .25 }],
+  ['mussels', 'Mussels in white wine and cream', 'Mains', 14.5, 39, { mussel: .5, wine: .08, cream: .06, garlic: .006, butter: .01, flat: 1 }],
+  ['satay', 'Chicken satay salad', 'Mains', 11.5, 57, { chicken: .18, satay: .08, leaves: .08, tomato: .06, rice: .06, lemon: .25 }],
+  ['pesto', 'Basil pesto linguine', 'Mains', 12, 52, { linguine: .13, pesto: .09, parm: .02, tomato: .06, oil: .01 }],
+  ['soup', 'Slow-roasted tomato and celery soup with grilled flatbread and butter', 'Starters', 6.5, 44, { tomato: .3, stock: .2, cream: .03, flat: 1, butter: .015, garlic: .004 }],
+  ['hummus', 'Hummus, olive oil and flatbread', 'Starters', 6.5, 66, { hummus: .14, flat: 1, oil: .015, lemon: .25 }],
+  ['chips', 'Chips', 'Sides', 4, 142, { potato: .35, mayo: .04 }, { gluten: 'Shared fryer', fish: 'Shared fryer' }],
+  ['cake', 'Flourless chocolate and almond cake', 'Desserts', 7, 61, { choc: .06, almond: .05, egg: 1, butter: .04, sugar: .05, cream: .03 }],
+].map(([id, name, part, price, sold, uses, kitchen = {}]) => ({ id, name, part, price, sold, uses, kitchen }));
+const lineCost = (id, qty, price = ING[id].price) => qty / ING[id].use * price;
+const costOf = (dish, prices = {}) => Object.entries(dish.uses).reduce((s, [id, q]) => s + lineCost(id, q, prices[id]), 0);
+const share = (dish, prices, price = dish.price) => costOf(dish, prices) / price;
+const priceFor = (cost, t = TARGET) => Math.ceil(cost / t * 10 - 1e-9) / 10; // up to the next 10p
+const amount = (id, q) => ({ kg: `${Math.round(q * 1000)} g`, litre: `${Math.round(q * 1000)} ml` }[ING[id].unit] || `${q === .5 ? '½' : q === .25 ? '¼' : q}`);
+// why a dish is marked for an allergen: { sure: [names], may: [names] }
+const why = (dish, a, ings = ING) => { const ids = Object.keys(dish.uses); return { sure: ids.filter((i) => ings[i].has.includes(a)).map((i) => ings[i].name), may: [...ids.filter((i) => ings[i].may.includes(a)).map((i) => ings[i].name), ...(dish.kitchen[a] ? [dish.kitchen[a]] : [])], ids: ids.filter((i) => ings[i].has.includes(a)) }; };
+const mark = (dish, a, ings) => { const w = why(dish, a, ings); return w.sure.length ? 'yes' : w.may.length ? 'may' : 'no'; };
+const listed = (a) => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`, low = (s) => s.toLowerCase();
+
+/* ==== This option ==== */
+const SAUCE = [['Tomatoes', '900 g', 3.03], ['Olive oil', '55 ml', .52], ['Celery', '80 g', .23], ['Onions', '120 g', .16]]; // makes 1 kg
+const start = { default: () => ({ name: 'Prawn linguine', por: 4, price: 15.5, lines: Object.entries(DISHES[1].uses).map(([id, q]) => ({ id, q: q * 4 })) }), new: () => ({ name: 'New recipe', por: 4, price: 0, lines: [] }) };
+start['no-price'] = () => { ING.oil.price = null; return start.default(); };
+let R = (start[ui.state] || start.default)(), editing = null;
+const small = (id) => ING[id].unit === 'each' ? '' : ING[id].unit === 'kg' ? 'g' : 'ml';
+const perText = (id) => { const g = ING[id]; return g.price == null ? 'No price yet. Add it' : `${gbp(g.price)} ${g.unit === 'each' ? 'each' : `a ${g.unit}`}${g.use < 1 ? `, ${Math.round(g.use * 100)}% usable` : ''}`; };
+const show = (id, q) => String(+(small(id) ? q * 1000 : q).toFixed(2));
+const read = (id, t) => { const m = t.trim().toLowerCase().replace(',', '.').match(/^(\d*\.?\d+)\s*(kg|g|l|litres?|ml)?$/); if (!m) return null; const n = +m[1]; return !small(id) || /^(kg|l)/.test(m[2] || '') ? n : n / 1000; };
+const cost = (l) => l.q == null || ING[l.id].price == null ? null : lineCost(l.id, l.q);
+function rowOf(l) {
+  const li = document.createElement('li'); li.className = 'ln'; l.el = li; const g = ING[l.id], u = small(l.id);
+  li.innerHTML = `<div class="nm"><b>${esc(g.name)}</b><span class="pers"><button type="button" class="per" data-per></button>${l.id === 'sauce' ? '<button type="button" class="per" data-sub aria-expanded="false">Made here: show what is in it</button>' : ''}</span></div>
+  <div class="amt"><div class="ui-control"><input class="ui-input ui-input--num" inputmode="decimal" aria-label="Amount of ${esc(low(g.name))}${u ? ` in ${u === 'g' ? 'grams' : 'millilitres'}` : ''}" value="${l.q == null ? '' : show(l.id, l.q)}"><span class="ui-control__affix">${u || 'pcs'}</span></div></div>
+  <div class="cost"><span class="ui-num" data-cost></span></div><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-del aria-label="Remove ${esc(low(g.name))}">${ui.icon('x', 'sm')}</button>${l.id === 'sauce' ? `<ul class="sub" hidden>${SAUCE.map((s) => `<li><span>${s[0]}, ${s[1]}</span><span class="ui-num">${gbp(s[2])}</span></li>`).join('')}<li><b>1 kg of sauce</b><b class="ui-num">£3.94</b></li></ul>` : ''}`;
+  $('lines').append(li);
+  const inp = li.querySelector('input'); inp.oninput = () => { l.q = inp.value.trim() ? read(l.id, inp.value) : null; inp.removeAttribute('aria-invalid'); sum(); };
+  inp.onchange = () => { if (inp.value.trim() && l.q == null) return inp.setAttribute('aria-invalid', 'true'); if (l.q != null && inp.value !== show(l.id, l.q)) ui.write(inp, show(l.id, l.q)); };
+  li.querySelector('[data-del]').onclick = () => { const at = R.lines.indexOf(l), next = li.nextElementSibling; R.lines.splice(at, 1); li.remove(); sum(); options(); ($('lines').children[at] || $('lines').lastElementChild)?.querySelector('[data-del]').focus(); if (!R.lines.length) $('add').focus();
+    ui.toast(`${g.name} removed`, { action: 'Undo', onAction() { R.lines.splice(at, 0, l); $('lines').insertBefore(li, next?.isConnected ? next : null); sum(); options(); } }); };
+  li.querySelector('[data-per]').onclick = (e) => { editing = l.id; $('pwn').textContent = g.name; $('ppl').textContent = g.unit === 'each' ? 'Price each' : `Price for 1 ${g.unit}`; $('pp').value = g.price == null ? '' : g.price.toFixed(2); $('uu').value = Math.round(g.use * 100); $('pwe').hidden = true; ui.show($('pw'), e.currentTarget); $('pp').focus(); $('pp').select(); };
+  const sub = li.querySelector('[data-sub]'); if (sub) sub.onclick = () => { const o = li.querySelector('.sub'); o.hidden = !o.hidden; sub.setAttribute('aria-expanded', !o.hidden); sub.textContent = o.hidden ? 'Made here: show what is in it' : 'Hide what is in it'; };
+}
+function sum() {
+  const all = R.lines.map(cost), t = all.reduce((s, c) => s + (c || 0), 0), gap = R.lines.filter((l, i) => all[i] == null).length, one = t / R.por, s = R.price ? one / R.price : 0;
+  R.lines.forEach((l, i) => { l.el.querySelector('[data-cost]').textContent = all[i] == null ? '–' : gbp(all[i]); const p = l.el.querySelector('[data-per]'); p.textContent = perText(l.id); p.classList.toggle('none', ING[l.id].price == null); });
+  $('c1').textContent = R.lines.length ? gbp(one) : '–';
+  $('keep').textContent = !R.lines.length ? 'Add the first ingredient to see it.' : gap ? `At least. ${gap === 1 ? 'One ingredient has' : `${gap} ingredients have`} no price or amount.` : `${gbp(t)} for ${R.por} ${R.por === 1 ? 'portion' : 'portions'}${R.price ? `. You keep ${gbp(R.price - one)} of each.` : ''}`;
+  const over = s > TARGET + 1e-6, to = priceFor(one); $('sh').innerHTML = !R.price || !t ? 'Enter a menu price to compare.' : `${over ? '<b style="color:var(--bad)">' : '<b>'}${gap ? 'At least ' : ''}${pct(s)} of the price</b> goes on ingredients${over ? '. Over your goal.' : '. Within your goal.'}`;
+  $('mt').className = `meter${over ? ' over' : ''}`; $('mt').firstElementChild.style.width = `${Math.min(100, s / .5 * 100)}%`; $('use').hidden = !t || gap || (R.price && !over); $('use').textContent = `Set the price to ${gbp(to)} for 30%`;
+  $('b1').textContent = `${gbp(one)} a portion`; $('b2').textContent = R.price ? pct(s) : ''; $('b2').style.color = over ? 'var(--bad)' : '';
+}
+const options = () => { $('opts').innerHTML = Object.values(ING).filter((g) => !R.lines.some((l) => l.id === g.id)).sort((a, b) => a.name.localeCompare(b.name)).map((g) => `<div class="ui-option" role="option" data-value="${g.id}" data-label="${esc(g.name)}"><span class="ui-option__text">${esc(g.name)}</span><span class="ui-option__end">${perText(g.id).split(',')[0]}</span></div>`).join(''); $('combo').uiRefresh?.(); };
+$('nm').textContent = R.name; $('por').value = R.por; $('price').value = R.price ? R.price.toFixed(2) : ''; R.lines.forEach(rowOf); options(); sum();
+$('por').addEventListener('input', () => { const n = Math.round(+$('por').value); if (n >= 1) { R.por = n; sum(); } });
+$('price').addEventListener('input', () => { R.price = parseFloat($('price').value.replace(/[£,]/g, '')) || 0; sum(); }); $('price').addEventListener('change', () => { if (R.price) ui.write($('price'), R.price.toFixed(2)); });
+$('use').onclick = () => { const was = R.price, to = priceFor(R.lines.reduce((s, l) => s + cost(l), 0) / R.por), set = (v) => { R.price = v; $('price').value = v ? v.toFixed(2) : ''; sum(); }; set(to); $('price').focus(); ui.toast(`Menu price is now ${gbp(to)}`, { action: 'Undo', onAction: () => set(was) }); };
+$('combo').addEventListener('ui:change', (e) => { const id = e.detail.value; if (!ING[id]) return; const l = { id, q: null }; R.lines.push(l); rowOf(l); queueMicrotask(() => { $('combo').uiSet(''); options(); sum(); l.el.querySelector('input').focus(); }); });
+$('pwf').onsubmit = (e) => { e.preventDefault(); const p = parseFloat($('pp').value.replace(/[£,]/g, '')), u = parseFloat($('uu').value); $('pwe').hidden = p >= 0 && u >= 1 && u <= 100; if (!$('pwe').hidden) return; ING[editing].price = p; ING[editing].use = u / 100; sum(); options(); ui.hide($('pw')); };
+$('save').onclick = () => { const bad = R.lines.find((l) => l.q == null); if (!R.lines.length) { $('add').focus(); return ui.toast('Add at least one ingredient first'); } if (bad) { const i = bad.el.querySelector('input'); i.setAttribute('aria-invalid', 'true'); i.focus(); return ui.toast(`Enter the amount of ${low(ING[bad.id].name)}`, { kind: 'bad' }); } ui.toast(`${R.name} saved`, { kind: 'good', replace: 'saved' }); };
+new IntersectionObserver(([x]) => { $('bar').hidden = x.isIntersecting || !R.lines.length; }).observe(document.querySelector('.sum'));
+</script>
+</body>
+</html>

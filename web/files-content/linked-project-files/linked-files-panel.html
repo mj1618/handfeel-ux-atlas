@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linked files panel</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--bg); }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 24px; }
+.win { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); }
+/* the catalogue: two pages, paper stays paper in the dark */
+.spread { --paper: #fdfcf9; --ink: #23211d; container-type: inline-size; display: grid; grid-template-columns: 1fr 1fr; box-shadow: 0 1px 2px color-mix(in srgb, black 18%, transparent), 0 10px 30px -12px color-mix(in srgb, black 30%, transparent); background: var(--paper); color: var(--ink); }
+.pg { box-sizing: border-box; min-width: 0; aspect-ratio: 210 / 262; padding: 3.4cqw; display: grid; grid-template-rows: auto 1fr; gap: 2.2cqw; } .pg + .pg { border-left: 1px solid color-mix(in srgb, var(--ink) 12%, transparent); }
+.pg h2 { margin: 0; font: 600 3cqw/1.15 Georgia, serif; color: var(--ink); } .pg-in { display: grid; gap: 2cqw; min-height: 0; grid-template: 1.35fr 1fr / 1fr 1fr; } .pg-r .pg-in { grid-template: 1fr 1fr auto / 1fr 1fr; }
+.pic { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; margin: 0; } .pic.is-wide { grid-column: 1 / -1; }
+.pic .art { position: relative; flex: 1; min-height: 0; display: block; width: 100%; padding: 0; border: 0; background: none; } button.art { cursor: pointer; } .art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pic figcaption { display: flex; justify-content: space-between; gap: 1cqw; padding-top: .7cqw; font: 1.5cqw/1.3 Georgia, serif; }
+.prices { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: .3cqw 2cqw; padding-top: 1cqw; border: 0; border-top: 1px solid var(--ink); background: none; color: var(--ink); font: 1.4cqw/1.5 Georgia, serif; text-align: left; } .prices span { display: flex; justify-content: space-between; }
+.thumb { position: relative; flex: none; width: 48px; height: 40px; border-radius: 6px; overflow: hidden; background: var(--surface-2); display: grid; place-items: center; color: var(--text-muted); } .thumb > svg:not(.ui-icon) { width: 100%; height: 100%; display: block; }
+.path { font: 13px/20px var(--font-mono); overflow-wrap: anywhere; }
+@media (max-width: 640px) { .wrap { padding: 12px; } }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) 360px; } .desk { padding: 28px; display: grid; align-content: center; background: var(--surface-2); border-radius: var(--r-lg) 0 0 var(--r-lg); }
+.pic.is-on .art, .prices.is-on { outline: 3px solid var(--accent); outline-offset: 3px; } .pic.is-gone .art svg { filter: grayscale(1) opacity(.5); } .pic .tag { position: absolute; left: 6px; top: 6px; padding: 1px 7px; border-radius: 5px; background: var(--bad); color: var(--surface); font: 600 12px/18px var(--font-ui); }
+.panel { display: flex; flex-direction: column; border-left: 1px solid var(--line); min-width: 0; height: 620px; }
+.panel-head { padding: 14px 16px 12px; border-bottom: 1px solid var(--line); } .panel-head h1 { margin: 0; font-size: 16px; line-height: 24px; } .panel-head p { margin: 0 0 10px; color: var(--text-muted); font-size: 14px; line-height: 20px; } .panel-head .ui-btn { width: 100%; }
+.links { flex: 1; min-height: 0; overflow: auto; list-style: none; margin: 0; padding: 8px; }
+.links li { display: flex; align-items: center; gap: 8px; padding-right: 8px; border-radius: 8px; } .links li:hover { background: var(--wash-1); } .links li.is-on { background: var(--wash-accent); }
+.links .row { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 6px 0 6px 8px; border: 0; border-radius: 8px; background: none; color: var(--text); font: 14px/20px var(--font-ui); text-align: left; cursor: pointer; }
+.st-missing small { color: var(--bad) !important; } .st-changed small { color: var(--warn) !important; }
+.more { border-top: 1px solid var(--line); padding: 14px 16px; font-size: 14px; } .more dl { margin: 0 0 12px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; } .more dt { color: var(--text-muted); } .more dd { margin: 0; overflow-wrap: anywhere; } .more .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.picks { display: grid; gap: 4px; } .picks button { display: flex; align-items: center; gap: 12px; padding: 8px; border: 0; border-radius: 8px; background: none; color: var(--text); font: 14px/20px var(--font-ui); text-align: left; cursor: pointer; } .picks button:hover { background: var(--wash-1); }
+@media (max-width: 900px) { .split { display: block; } .desk { padding: 14px; border-radius: var(--r-lg) var(--r-lg) 0 0; } .panel { border-left: 0; border-top: 1px solid var(--line); height: auto; } .links { overflow: visible; } .more { border-top: 0; margin: 0 8px 8px 8px; padding: 4px 8px 12px; } }
+</style>
+</head>
+<body>
+<main class="wrap"><div class="win split">
+  <div class="desk"><div class="spread" id="spread"></div></div>
+  <section class="panel" aria-label="Linked files"><div class="panel-head"><h1>Linked files</h1><p id="sum" aria-live="polite"></p><button class="ui-btn ui-btn--primary" id="all"></button></div><ul class="links" id="links"></ul><div class="more" id="more" hidden></div></section>
+</div></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="choose"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><p class="ui-muted path" style="margin:0 0 8px"></p><div class="picks"></div></div></dialog>
+<script>
+/* ---- the project: a catalogue, and the files outside it that it uses ---- */
+const esc = ui.escape, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], wait = (ms) => new Promise((r) => setTimeout(r, ms));
+/* drawn stand-ins for the photos. The second version of a file is what somebody saved later */
+const ART = {
+  lamp: (v) => `<rect width="200" height="200" fill="${v ? '#e9d9c8' : '#dfe3da'}"/><rect y="164" width="200" height="36" fill="${v ? '#c9a98b' : '#b9bfae'}"/><rect x="97" y="78" width="6" height="84" fill="#3b3731"/><ellipse cx="100" cy="165" rx="30" ry="6" fill="#3b3731"/><path d="M74 26h52l22 58H52z" fill="${v ? '#b8533a' : '#5f7a63'}"/><path d="M74 26h52l22 58h-30z" fill="#000" opacity=".12"/>`,
+  chair: () => '<rect width="200" height="200" fill="#efe6d8"/><rect y="160" width="200" height="40" fill="#d9c8af"/><path d="M62 40h76v58H62z" fill="none" stroke="#8a5a34" stroke-width="8"/><path d="M80 42v54M100 42v54M120 42v54" stroke="#8a5a34" stroke-width="5"/><rect x="54" y="100" width="92" height="13" rx="4" fill="#a87143"/><path d="M62 113l-8 60M138 113l8 60M78 113v46M122 113v46" stroke="#8a5a34" stroke-width="7" stroke-linecap="round"/>',
+  vase: () => '<rect width="200" height="200" fill="#d6dfe6"/><rect y="158" width="200" height="42" fill="#b3c1cc"/><path d="M86 70h28c0 24 26 34 26 64 0 22-16 36-40 36s-40-14-40-36c0-30 26-40 26-64z" fill="#2f5873"/><path d="M100 72C98 44 84 34 70 24M101 72c2-30 14-38 32-46M100 72V22" stroke="#66734d" stroke-width="3.5" fill="none"/><circle cx="69" cy="23" r="8" fill="#e3b04b"/><circle cx="134" cy="25" r="8" fill="#e3b04b"/><circle cx="100" cy="19" r="8" fill="#e3b04b"/>',
+  rug: () => '<rect width="200" height="200" fill="#e8e1d6"/><path d="M24 60h152l18 90H6z" fill="#a5452f"/><path d="M21 74h158l3 14H18zM15 104h170l3 14H12zM10 134h181l2 10H7z" fill="#f0dfc5"/>',
+  mug: () => '<rect width="200" height="200" fill="#e6dcd9"/><rect y="150" width="200" height="50" fill="#cdbdb8"/><path d="M40 84h54v62c0 9-6 14-14 14H54c-8 0-14-5-14-14z" fill="#364b57"/><path d="M94 98c22-4 22 36 0 32" fill="none" stroke="#364b57" stroke-width="8"/><path d="M116 98h46v50c0 8-5 12-12 12h-22c-7 0-12-4-12-12z" fill="#c98a3d"/><path d="M162 110c18-3 18 28 0 26" fill="none" stroke="#c98a3d" stroke-width="7"/>',
+  clock: () => '<rect width="200" height="200" fill="#dcd8cb"/><circle cx="100" cy="100" r="60" fill="#fbf9f3" stroke="#37332c" stroke-width="7"/><path d="M100 100V62M100 100l26 16" stroke="#37332c" stroke-width="6" stroke-linecap="round"/><circle cx="100" cy="100" r="5" fill="#b8533a"/>'
+};
+const pic = (id, v = 0, fit = 'slice') => `<svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid ${fit}" aria-hidden="true">${ART[id](v)}</svg>`;
+const FILES = [
+  { id: 'lamp', name: 'lamp-linen.jpg', page: 2, mb: 6.4, at: '14 Nov 2026', dir: 'Pictures/Living', label: 'Linen lamp' },
+  { id: 'chair', name: 'chair-oak.jpg', page: 2, mb: 5.1, at: '14 Nov 2026', dir: 'Pictures/Living', label: 'Oak chair' },
+  { id: 'vase', name: 'vase-tall.jpg', page: 2, mb: 3.8, at: '20 Nov 2026', dir: 'Pictures/Living', label: 'Tall vase' },
+  { id: 'rug', name: 'rug-stripe.jpg', page: 3, mb: 0.6, at: '2 Dec 2026', dir: 'Pictures/Living', label: 'Striped rug' },
+  { id: 'mug', name: 'mug-set.jpg', page: 3, mb: 4.4, at: '20 Nov 2026', dir: 'Pictures/Kitchen', label: 'Mugs, set of two' },
+  { id: 'clock', name: 'clock-wall.jpg', page: 3, mb: 2.9, at: '20 Nov 2026', dir: 'Pictures/Kitchen', label: 'Wall clock' },
+  { id: 'prices', name: 'price-list.xlsx', page: 3, mb: 0.1, at: '1 Dec 2026', dir: 'Office', label: 'Prices', sheet: 1 }
+];
+const file = (id) => FILES.find((f) => f.id === id), mb = (n) => (n < 1 ? `${Math.round(n * 1000)} KB` : `${n.toFixed(1)} MB`);
+const thumb = (id, v) => `<span class="thumb">${ART[id] ? pic(id, v) : ui.icon('table')}</span>`;
+/* v: which version of a file stands in the pages; tag: element of a picture */
+function spread(v = {}, tag = 'button') {
+  const PRICE = { lamp: 189, chair: v.prices ? 445 : 420, vase: 96, rug: 310, mug: 48, clock: 125 };
+  const one = (id, wide) => `<figure class="pic${wide ? ' is-wide' : ''}" data-pic="${id}"><${tag} class="art"${tag === 'button' ? ` type="button" data-f="${id}" aria-label="${file(id).label}, ${file(id).name}"` : ''}>${pic(id, v[id])}</${tag}><figcaption><span>${file(id).label}</span></figcaption></figure>`;
+  return `<div class="pg"><h2>Light and wood</h2><div class="pg-in">${one('lamp', 1)}${one('chair')}${one('vase')}</div></div><div class="pg pg-r"><h2>Around the table</h2><div class="pg-in">${one('rug', 1)}${one('mug')}${one('clock')}<${tag} class="prices"${tag === 'button' ? ' type="button" data-f="prices" aria-label="Prices, price-list.xlsx"' : ''} data-pic="prices">${Object.entries(PRICE).map(([k, p]) => `<span><span>${file(k).label.split(',')[0]}</span><span>$${p}</span></span>`).join('')}</${tag}></div></div>`;
+}
+
+const START = { lamp: ['changed', '27 Dec, Priya'], prices: ['changed', '23 Dec, Malik'], mug: ['missing'] };
+let S = {}, inPage = {}, cur = null, away = false;
+const reset = (k) => { S = {}; inPage = {}; FILES.forEach((f) => { S[f.id] = k === 'ok' ? { st: 'ok' } : { st: (START[f.id] || ['ok'])[0], who: (START[f.id] || [])[1] }; }); };
+const more = $('#more'), RANK = { missing: 0, changed: 1, ok: 2 }, extra = [];
+const WORD = { missing: () => 'Missing', changed: (s) => 'Changed ' + s.who, ok: (s, f) => `Page ${f.page}` };
+let order = [];
+const sort = () => { order = [...FILES, ...extra].sort((a, b) => RANK[S[a.id].st] - RANK[S[b.id].st]).map((f) => f.id); };
+const get = (id) => file(id) || extra.find((f) => f.id === id);
+function draw() {
+  $('#spread').innerHTML = spread(inPage);
+  FILES.forEach((f) => { const el = $(`[data-pic="${f.id}"]`); el.classList.toggle('is-on', cur === f.id); if (S[f.id].st === 'missing') { el.classList.add('is-gone'); el.insertAdjacentHTML('beforeend', '<span class="tag">Missing</span>'); } });
+  const n = (k) => order.filter((id) => S[id].st === k).length, miss = n('missing'), chg = n('changed');
+  $('#sum').textContent = away ? 'The studio disk is not connected, so nobody can tell what changed. The pages show the last pictures.' : [miss && `${miss} missing`, chg && `${chg} changed`].filter(Boolean).join(', ') || `All ${order.length} files are up to date`;
+  $('#all').hidden = !away && !chg; $('#all').textContent = away ? 'Try again' : chg === 1 ? 'Update 1 file' : `Update ${chg} files`;
+  const list = $('#links'), foc = document.activeElement.closest('#links [data-id], #links [data-do]')?.closest('li')?.dataset.li;
+  list.innerHTML = order.map((id) => { const f = get(id), s = S[id], st = away ? 'ok' : s.st; return `<li data-li="${id}" class="st-${st}${cur === id ? ' is-on' : ''}"><button class="row" title="${f.name}" data-id="${id}"${cur === id ? ' aria-current="true"' : ''}>${thumb(f.art || id, inPage[id])}<span class="ui-two"><span>${f.name}</span><small>${WORD[st](s, f)}</small></span></button>${st === 'ok' ? '' : `<button class="ui-btn ui-btn--sm" data-do="${id}">${st === 'missing' ? 'Find' : 'Update'}</button>`}</li>`; }).join('');
+  if (foc) $(`[data-id="${foc}"]`, list)?.focus({ preventScroll: true });
+  const m = more; m.hidden = !cur; if (cur) { const f = get(cur), s = S[cur]; m.innerHTML = `<dl><dt>Where</dt><dd class="path">${f.dir}/${f.name}</dd><dt>Used on</dt><dd>Page ${f.page}</dd><dt>In the design</dt><dd>${inPage[cur] ? 'newest version' : 'version of ' + f.at}${f.mb ? ', ' + mb(f.mb) : ''}</dd></dl><div class="acts"><button class="ui-btn ui-btn--sm" data-replace>Replace</button><button class="ui-btn ui-btn--sm" data-ui-copy="${f.dir}/${f.name}">Copy path</button></div>`; const li = $(`[data-li="${cur}"]`); if (innerWidth <= 900) li.after(m); else $('.panel').append(m); }
+}
+function pickRow(id, from) { cur = cur === id && from !== 'page' ? null : id; draw(); if (cur) { const li = $(`[data-li="${id}"]`), l = $('#links'), a = li.getBoundingClientRect(), b = l.getBoundingClientRect(); if (innerWidth > 900 && (a.top < b.top || a.bottom > b.bottom)) l.scrollTop += a.top - b.top - 60; } }
+function update(ids) { const was = JSON.stringify([S, inPage]); ids.forEach((id) => { S[id] = { st: 'ok' }; inPage[id] = 1; }); draw(); ui.toast(ids.length === 1 ? `${get(ids[0]).name} is up to date` : `${ids.length} files are up to date`, { action: 'Undo', onAction() { [S, inPage] = JSON.parse(was); draw(); } }); }
+function choose(id) {
+  const f = get(id), gone = S[id].st === 'missing', d = $('#choose'); $('h2', d).textContent = gone ? `Where is ${f.name}?` : `Replace ${f.name}`; $('.path', d).textContent = gone ? 'Pictures/New kitchen' : f.dir;
+  const list = gone ? [['mug', 'mug-set.jpg', 'Same name and size']] : []; ['clock', 'vase', 'chair'].filter((x) => x !== id).forEach((x) => list.push([x, file(x).name, mb(file(x).mb)]));
+  $('.picks', d).innerHTML = list.map(([a, n, t], i) => `<button data-n="${i}">${thumb(a)}<span class="ui-two"><span>${n}</span><small>${t}</small></span></button>`).join('');
+  $('.picks', d).onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const [a, n] = list[+b.dataset.n]; ui.close('choose'); const was = { ...f, S: S[id] }, art = ART[id]; S[id] = { st: 'ok' }; f.dir = $('.path', d).textContent; f.name = n; if (a !== id) ART[id] = ART[a]; draw(); ui.toast(`${n} is linked now`, { action: 'Undo', onAction() { S[id] = was.S; f.dir = was.dir; f.name = was.name; ART[id] = art; draw(); } }); };
+  ui.open('choose');
+}
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.f) pickRow(b.dataset.f, 'page'); else if (b.dataset.id) pickRow(b.dataset.id); else if (b.dataset.do) { const id = b.dataset.do; cur = id; S[id].st === 'missing' ? (draw(), choose(id)) : update([id]); } else if ('replace' in b.dataset) choose(cur); });
+$('#all').addEventListener('click', async () => { if (away) { const b = $('#all'); b.setAttribute('aria-busy', 'true'); await wait(900); b.removeAttribute('aria-busy'); away = false; draw(); ui.say('The disk is back'); return; } update(order.filter((id) => S[id].st === 'changed')); });
+$('#links').addEventListener('keydown', (e) => { if (!/^Arrow(Up|Down)$/.test(e.key)) return; const a = $$('.row'), i = a.indexOf(document.activeElement.closest('li')?.querySelector('.row')), to = a[i + (e.key === 'ArrowDown' ? 1 : -1)]; if (to) { e.preventDefault(); cur = to.dataset.id; to.focus(); draw(); $(`[data-id="${cur}"]`).scrollIntoView({ block: 'nearest' }); } });
+reset(ui.state === 'all-up-to-date' ? 'ok' : ''); away = ui.state === 'disk-not-connected';
+if (ui.state === 'many-files') { const k = Object.keys(ART); for (let i = 0; i < 60; i++) { const id = 'x' + i; extra.push({ id, art: k[i % 6], name: `${['tray-ash', 'cushion-wool-with-a-long-name-from-the-photographer', 'bowl-blue', 'stool-pine'][i % 4]}-${i + 1}.jpg`, page: 4 + Math.floor(i / 4), mb: 2 + (i % 5), at: '2 Dec 2026', dir: 'Pictures/Archive' }); S[id] = i % 17 === 5 ? { st: 'changed', who: '22 Dec, Priya' } : { st: 'ok' }; } }
+sort(); if (ui.state === 'one-chosen') cur = 'lamp'; draw();
+</script>
+</body>
+</html>

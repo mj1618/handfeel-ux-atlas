@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transfer items to another bill</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* the same in every option of this type */
+  body { margin: 0; background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  p { text-wrap: pretty; } .mute { color: var(--text-muted); } [tabindex="-1"]:focus { outline: 0; }
+  .bar { display: flex; align-items: center; gap: var(--sp-3); min-height: 52px; padding: 0 var(--sp-5); border-bottom: 1px solid var(--line); box-sizing: border-box; }
+  .bar > :last-child { margin-left: auto; } .bar b { font-weight: var(--fw-strong); }
+  @media (max-width: 640px) { .bar { padding: 0 var(--sp-4); } }
+  .shell { height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; } .top { padding: var(--sp-4) var(--sp-5); border-bottom: 1px solid var(--line); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; min-height: 0; } .col { display: grid; grid-template-rows: auto minmax(0, 1fr); min-width: 0; min-height: 0; } .col + .col { border-left: 1px solid var(--line); background: var(--bg); }
+  .hd { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-4) var(--sp-5); min-height: 44px; } .hd h2, .hd .ui-select { min-width: 0; font-size: var(--fs-20); } .hd h2 { line-height: 28px; } .hd output { font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .col ul { overflow: auto; padding: 0 var(--sp-5) var(--sp-5); }
+  .it { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto auto; gap: var(--sp-2); align-items: center; min-height: 56px; border-top: 1px solid var(--line); } .it > span:first-child { color: var(--text-muted); } .it small { display: block; font-size: var(--fs-13); color: var(--text-muted); } .it.new { background: var(--wash-accent); margin-inline: calc(var(--sp-5) * -1); padding-inline: var(--sp-5); } @media (max-width: 760px) { .it.new { margin-inline: calc(var(--sp-4) * -1); padding-inline: var(--sp-4); } } .it .do { display: flex; gap: 4px; } .it .ui-btn--icon { width: 44px; height: 44px; } .none { padding: var(--sp-6) 0; color: var(--text-muted); border-top: 1px solid var(--line); }
+  .foot { display: flex; align-items: center; justify-content: flex-end; gap: var(--sp-3); padding: var(--sp-3) var(--sp-5); border-top: 1px solid var(--line); background: var(--surface); } .foot p { margin-right: auto; color: var(--text-muted); }
+  .sw { display: none; }
+  @media (max-width: 760px) { .top { padding: var(--sp-3) var(--sp-4); } .cols { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); } .sw { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--line); } .sw button { min-width: 0; min-height: 60px; padding: 8px var(--sp-4); border: 0; border-bottom: 3px solid transparent; background: none; color: var(--text-muted); font: inherit; text-align: left; } .sw button[aria-pressed="true"] { border-color: var(--accent); color: var(--text); } .sw b { display: block; font-size: var(--fs-20); line-height: 26px; font-variant-numeric: tabular-nums; } .col { display: none; } .col.on { display: grid; border: 0; } .col .hd h2, .col .hd output { display: none; } .hd { padding: var(--sp-3) var(--sp-4) 0; min-height: 0; } #a .hd { display: none; } .hd .ui-select { width: 100%; } .col ul { padding: var(--sp-2) var(--sp-4); } .foot { padding: var(--sp-3) var(--sp-4); } .foot p { display: none; } .foot .ui-btn--primary { flex: 1; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="shell">
+  <div class="top"><h1>Move items to another bill</h1></div>
+  <div class="cols">
+    <div class="sw" role="group" aria-label="Which bill to show"><button aria-pressed="true" data-side="a"></button><button aria-pressed="false" data-side="b"></button></div>
+    <section class="col on" id="a" aria-labelledby="an"><div class="hd"><h2 id="an"></h2><output id="as" aria-live="off"></output></div><ul id="al"></ul></section>
+    <section class="col" id="b" aria-label="The other bill"><div class="hd"><span class="ui-select"><select id="to" aria-label="Move to"></select></span><output id="bs" aria-live="off"></output></div><ul id="bl"></ul></section>
+  </div>
+  <div class="foot"><p id="say" role="status"></p><button class="ui-btn ui-btn--lg" id="reset">Start again</button><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="how" popover><button class="ui-menu__item" id="allof"><i data-ui-icon="chevrons-right"></i><span></span></button><button class="ui-menu__item" id="half"><i data-ui-icon="scissors"></i><span></span></button></div>
+<!-- handfeel:component:end -->
+<script>
+{
+/* ---- the same evening in every option of this type: Linden Street, 8:46 pm ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast, money } = ui, h = ui.escape;
+  const MENU = { bread: ['Garlic bread', 12], oyster: ['Oysters, six', 30], barra: ['Barramundi, lemon butter', 38], rib: ['Rib eye 300 g', 52], riso: ['Mushroom risotto', 29], lamb: ['Lamb shoulder to share', 74], schnitz: ['Chicken schnitzel', 27], kids: ['Kids pasta', 14], fries: ['Fries', 11], salad: ['Green salad', 13], pav: ['Pavlova', 16], affo: ['Affogato', 14], red: ['Shiraz, glass', 13], ries: ['Riesling, bottle', 58], ale: ['Pale ale', 11], water: ['Sparkling water', 9], mart: ['Espresso martini', 22], coffee: ['Flat white', 5.5] };
+  const line = (q, k) => ({ q, k, name: MENU[k][0], price: MENU[k][1] });
+  const bill = (id, name, who, guests, min, lines, more) => ({ id, name, who, guests, min, lines: lines.map(([q, k]) => line(q, k)), ...more });
+  const BILLS = () => [
+    bill('t12', 'Table 12', 'Noor', 4, 104, [[2, 'bread'], [1, 'barra'], [1, 'rib'], [2, 'riso'], [1, 'ries'], [2, 'pav']], { asked: 14 }),
+    bill('t3', 'Table 3', 'Theo', 2, 81, [[1, 'oyster'], [2, 'barra'], [2, 'red']], { asked: 6 }),
+    bill('t9', 'Table 9', 'Noor', 6, 72, [[1, 'lamb'], [2, 'schnitz'], [2, 'kids'], [2, 'fries'], [1, 'salad'], [3, 'ale'], [2, 'water']]),
+    bill('t7', 'Table 7', 'Theo', 3, 66, [[1, 'bread'], [2, 'rib'], [1, 'riso'], [3, 'red']]),
+    bill('t5', 'Table 5', 'Noor', 4, 48, [[1, 'oyster'], [2, 'schnitz'], [1, 'barra'], [1, 'riso'], [1, 'water']]),
+    bill('t4', 'Table 4', 'Noor', 2, 35, [[1, 'bread'], [2, 'ale'], [1, 'schnitz'], [1, 'salad']]),
+    bill('t11', 'Table 11', 'Theo', 5, 27, [[2, 'bread'], [2, 'ries'], [1, 'water']]),
+    bill('t1', 'Table 1', 'Noor', 2, 9, [[2, 'mart']]),
+    bill('b1', 'Marguerite Oyelaran-Whitcombe', 'Bar', 0, 118, [[2, 'mart'], [3, 'red'], [1, 'fries']], { card: '4471' }),
+    bill('b2', 'Hugo', 'Bar', 0, 52, [[3, 'ale'], [1, 'bread']], { card: '0938' }),
+    bill('b3', 'Two at the window', 'Bar', 0, 12, [[2, 'red']])];
+  const sum = (b) => b.lines.reduce((s, l) => s + l.q * l.price, 0);
+  const span = (m) => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}`;
+  const guests = (n) => n === 1 ? '1 guest' : `${n} guests`;
+  /* draws a part again and keeps the focus on the same thing (data-k) */
+  const draw = (el, html) => { const k = el.contains(document.activeElement) && document.activeElement.closest('[data-k]')?.dataset.k; el.innerHTML = html; if (k) (el.querySelector(`[data-k="${k}"]`) || el.querySelector('[data-next]'))?.focus({ preventScroll: true }); };
+  /* ---- this option ---- */
+  let all, src = 't5', dst = 't4', mv, side = 'a', paid = false;
+  const get = (id) => all.find((b) => b.id === id);
+  const NEW = { id: 'new', name: 'New bill', lines: [] }, other = () => dst === 'new' ? NEW : get(dst);
+  const moved = (i) => mv[i] || 0, val = () => get(src).lines.reduce((s, l, i) => s + moved(i) * l.price, 0), count = () => Object.values(mv).filter(Boolean).length;
+  const qty = (n) => n % 1 ? (n > 1 ? `${Math.floor(n)}½` : '½') : n;
+  function item(l, i, n, there) { const lock = paid && i < 1 && !there, k = `${there ? 'b' : 'a'}${i}`;
+    const act = lock ? '<span class="mute">Paid</span>' : there ? `<button class="ui-btn ui-btn--icon ui-btn--ghost" data-back="${i}" data-k="${k}" aria-label="Back to ${get(src).name}: ${l.name}"><i data-ui-icon="arrow-left"></i></button>`
+      : `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="how" data-i="${i}" data-k="m${i}" aria-label="Other ways to move ${l.name}"><i data-ui-icon="more"></i></button><button class="ui-btn ui-btn--icon" data-over="${i}" data-k="${k}" aria-label="Move one ${l.name} to ${other().name}"><i data-ui-icon="arrow-right"></i></button>`;
+    return `<li class="it${there ? ' new' : ''}"><span class="ui-num">${qty(n)}</span><span>${l.name}${there ? `<small>From ${get(src).name}</small>` : ''}</span><span class="ui-num">${money(n * l.price)}</span><span class="do">${act}</span></li>`; }
+  function render() { const s = get(src), o = other(), v = val();
+    $('#an').textContent = s.name; $('#as').textContent = money(sum(s) - v); $('#bs').textContent = money(sum(o) + v);
+    const left = s.lines.map((l, i) => l.q - moved(i) > 0 ? item(l, i, l.q - moved(i)) : '').join('');
+    draw($('#al'), left || `<li class="none">Everything moves. ${s.name} will be free.</li>`);
+    draw($('#bl'), s.lines.map((l, i) => moved(i) ? item(l, i, moved(i), 1) : '').join('') + o.lines.map((l) => `<li class="it"><span class="ui-num">${qty(l.q)}</span><span>${l.name}</span><span class="ui-num">${money(l.q * l.price)}</span></li>`).join('') || '<li class="none">Nothing on this bill yet.</li>');
+    const sw = $$('.sw button'); sw[0].innerHTML = `${s.name}<b>${money(sum(s) - v)}</b>`; sw[1].innerHTML = `${o.name}<b>${money(sum(o) + v)}</b>`; sw.forEach((b) => b.setAttribute('aria-pressed', b.dataset.side === side)); $('#a').classList.toggle('on', side === 'a'); $('#b').classList.toggle('on', side === 'b');
+    $('#go').textContent = count() ? `Move ${money(v)}` : 'Move'; $('#go').disabled = !count(); $('#reset').disabled = !count(); }
+  const note = (t) => { $('#say').textContent = t; };
+  function over(i, n) { const l = get(src).lines[i], rest = l.q - moved(i); mv[i] = moved(i) + Math.min(n, rest); render(); note(`${l.name} goes to ${other().name}`); if (!$(`[data-k="a${i}"]`)) ($('[data-over]') || $('#go')).focus({ preventScroll: true }); }
+  let mi = 0;
+  document.addEventListener('click', (e) => { const t = e.target.closest('button'); if (!t) return;
+    if (t.dataset.i) { mi = +t.dataset.i; const l = get(src).lines[mi], r = l.q - moved(mi); $('#allof').hidden = r < 2; $('#allof span').textContent = `Move all ${qty(r)}`; $('#half span').textContent = `Split one between both, ${money(l.price / 2)} each`; $('#half').hidden = r < 1; }
+    if (t.dataset.over) over(+t.dataset.over, 1); else if (t.dataset.back) { const i = +t.dataset.back, l = get(src).lines[i]; mv[i] = 0; render(); note(`${l.name} stays on ${get(src).name}`); if (!$(`[data-back="${i}"]`)) ($('[data-back]') || $(innerWidth > 760 ? `[data-over="${i}"]` : '.sw button')).focus({ preventScroll: true }); }
+    else if (t.dataset.side) { side = t.dataset.side; render(); }
+    else if (t.id === 'allof') { ui.hide($('#how')); over(mi, 99); } else if (t.id === 'half') { ui.hide($('#how')); over(mi, .5); } });
+  $('#to').onchange = (e) => { dst = e.target.value; render(); };
+  $('#reset').onclick = () => { mv = {}; render(); note('Everything is back'); $('[data-over]')?.focus(); };
+  $('#go').onclick = () => { const before = structuredClone(all), was = mv, d0 = dst, s = get(src), v = val(); let o = other(); if (dst === 'new') { o = { ...NEW, id: 'n1', name: 'Table 5, second bill', lines: [] }; all.push(o); }
+    s.lines.forEach((l, i) => { if (moved(i)) o.lines.unshift({ ...l, q: moved(i) }); l.q -= moved(i); }); s.lines = s.lines.filter((l) => l.q > 0); mv = {}; if (dst === 'new') { dst = 'n1'; } fill(); render(); note('');
+    toast(`${money(v)} moved to ${o.name}`, { action: 'Undo', ms: 10000, onAction() { all = before; mv = was; dst = d0; fill(); render(); } }); };
+  const fill = () => { $('#to').innerHTML = `<option value="new">New bill</option>${all.filter((b) => b.id !== src).map((b) => `<option value="${b.id}">${h(b.name)}</option>`).join('')}`; $('#to').value = dst; };
+  document.addEventListener('ui:state', () => { all = BILLS(); mv = { 1: 1, 2: 1 }; dst = 't4'; side = 'a'; paid = ui.state === 'part-paid'; if (ui.state === 'start' || paid) mv = {}; if (ui.state === 'new-bill') { dst = 'new'; } if (ui.state === 'all-moved') get(src).lines.forEach((l, i) => mv[i] = l.q); fill(); render(); note(''); });
+  all = BILLS(); mv = { 1: 1, 2: 1 }; fill(); render();
+}
+</script>
+</body>
+</html>

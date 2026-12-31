@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split a ticket from one message</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* the same in every option of this type */
+  body { margin: 0; background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; } p, li { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+  h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; overflow-wrap: anywhere; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .mute { color: var(--text-muted); } .wrap { max-width: 1160px; margin-inline: auto; padding: var(--sp-8); display: grid; gap: var(--sp-6); box-sizing: border-box; } .wrap > * { min-width: 0; }
+  .top { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-3) var(--sp-5); } .top > div:first-child { flex: 1 1 320px; min-width: 0; display: grid; gap: 4px; } .top p { color: var(--text-muted); } .top__do { display: flex; gap: var(--sp-2); }
+  .fin { display: grid; gap: var(--sp-5); max-width: 640px; } .fin .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: var(--sp-4); } .fin .pair > div { border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-4); display: grid; gap: 4px; align-content: start; overflow-wrap: anywhere; } .fin .ui-btn { justify-self: start; }
+  @media (max-width: 860px) { html:has(.is-low) { --bar-bottom: 72px; } h1 { font-size: 22px; line-height: 28px; } .wrap { padding: var(--sp-4) var(--sp-4) 96px; gap: var(--sp-5); } .top__do.is-low { position: fixed; inset: auto 0 0 0; z-index: 3; padding: var(--sp-3) var(--sp-4); background: var(--surface); border-top: 1px solid var(--line); } .top__do.is-low .ui-btn { flex: 1; } }
+  .shell { display: grid; grid-template-columns: minmax(0, 1fr) 380px; min-height: 100dvh; } .shell.calm { grid-template-columns: minmax(0, 1fr); } .talk { padding: var(--sp-6) var(--sp-8); min-width: 0; } .talk > * { max-width: 720px; margin-inline: auto; } .talk h1 { margin-bottom: 4px; } .talk > p { margin-bottom: var(--sp-5); color: var(--text-muted); }
+  .msg { border-top: 1px solid var(--line); padding: var(--sp-4); display: grid; gap: var(--sp-2); position: relative; } .msg header { display: flex; align-items: center; gap: var(--sp-2); min-height: 32px; } .msg header b { font-weight: var(--fw-strong); } .msg header time { color: var(--text-muted); font-size: var(--fs-13); flex: 1; } .msg p { max-width: 64ch; } .msg.is-on { background: var(--wash-accent); } .msg.is-gone { padding-block: var(--sp-3); color: var(--text-muted); } .msg header .ui-check { margin-right: 4px; }
+  .new { border-left: 1px solid var(--line); background: var(--bg); padding: var(--sp-6) var(--sp-5); display: grid; gap: var(--sp-5); align-content: start; } .new__in { display: grid; gap: var(--sp-5); position: sticky; top: var(--sp-6); } .new h2 { font-size: var(--fs-20); line-height: 28px; } .acts { display: flex; gap: var(--sp-2); }
+  @media (max-width: 900px) { .shell { grid-template-columns: minmax(0, 1fr); } .talk { padding: var(--sp-4) var(--sp-4) var(--sp-4); } .talk .msg { margin-inline: calc(var(--sp-4) * -1); max-width: none; } .new { border-left: 0; border-top: 1px solid var(--line); padding: var(--sp-5) var(--sp-4) 88px; } .acts .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<div class="shell" id="shell"><main class="talk" id="talk"></main><aside class="new" id="new" aria-label="New ticket" hidden><form class="new__in" id="form">
+  <h2>New ticket</h2>
+  <div class="ui-field"><label class="ui-label" for="sub">Subject</label><input class="ui-input" id="sub" autocomplete="off"></div>
+  <div class="ui-field"><label class="ui-label" for="team">Goes to</label><span class="ui-select"><select id="team"><option>Accounts</option><option>Deliveries</option><option>Sales</option></select></span></div>
+  <p class="mute" id="what" role="status"></p>
+  <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Create ticket</button><button class="ui-btn ui-btn--lg" type="button" id="stop">Cancel</button></div></form></aside></div>
+<!-- handfeel:component:end -->
+<script>
+{
+/* ---- the same two people in every option of this type: Daniel Reyes and his sister Daniela, two firms, one phone line ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast, money } = ui, h = ui.escape;
+  const REC = [
+    { id: 'shop1', from: 'Online shop', since: '14 Mar 2023', name: 'Daniel Reyes', firm: 'Reyes Joinery', email: 'daniel@reyesjoinery.example', phone: '0491 570 156', place: '14 Mill Lane, Brunswick', holds: '12 orders' },
+    { id: 'inv', from: 'Invoices', since: '2 Apr 2023', name: 'D. Reyes', firm: 'Reyes Joinery Pty Ltd', email: 'accounts@reyesjoinery.example', phone: '0491 570 156', place: '14 Mill Lane, Brunswick', holds: '9 invoices' },
+    { id: 'news', from: 'Newsletter', since: '20 Nov 2024', name: 'Dan Reyes', firm: '', email: 'daniel@reyesjoinery.example', phone: '', place: '', holds: '31 emails' },
+    { id: 'shop2', from: 'Online shop', since: '9 Jun 2025', name: 'Daniela Reyes', firm: 'Reyes Interiors', email: 'daniela@reyesinteriors.example', phone: '0491 570 157', place: '16 Mill Lane, Brunswick', holds: '5 orders' },
+    { id: 'desk', from: 'Help desk', since: '1 Sep 2025', name: 'D Reyes', firm: 'Reyes Interiors', email: '', phone: '0491 570 157', place: '', holds: '2 tickets' }];
+  const face = (n, c, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${c}" aria-hidden="true">${n.split(' ').map((w) => w[0]).slice(0, 2).join('')}</span>`;
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href="#"], [data-demo]')) { e.preventDefault(); toast('That page is not part of this demo', { kind: 'info' }); } });
+  /* draws a part again and keeps the focus on the same thing (data-k) */
+  const draw = (el, html) => { const k = el.contains(document.activeElement) && document.activeElement.closest('[data-k]')?.dataset.k; el.innerHTML = html; if (k) (el.querySelector(`[data-k="${k}"]`) || el.querySelector('[data-next]'))?.focus({ preventScroll: true }); };
+  /* ---- this option: a ticket of Daniel Reyes that holds two matters ---- */
+  const MSG = [{ id: 1, who: 'Daniel Reyes', t: '22 Dec, 9:12 am', x: 'Our twelve chairs were due on Friday and nothing has come. Can you tell me where they are?', sub: 'Twelve chairs have not arrived' }, { id: 2, who: 'Malik', me: 1, t: '22 Dec, 10:40 am', x: 'Sorry about that, Daniel. The courier has them in Laverton. I have asked for a new delivery day.' }, { id: 3, who: 'Daniel Reyes', t: '23 Dec, 8:05 am', x: 'Thanks. Something else: invoice INV-2046 still has our old company name on it. It should be Reyes Joinery Pty Ltd. Can you send a new one?', sub: 'Invoice INV-2046 has the old company name', team: 'Accounts' }, { id: 4, who: 'Daniel Reyes', t: '23 Dec, 8:09 am', x: 'And please send invoices to accounts@reyesjoinery.example from now on.', sub: 'Send invoices to another address', team: 'Accounts' }, { id: 5, who: 'Malik', me: 1, t: '24 Dec, 2:15 pm', x: 'The chairs come on Tuesday 29 December, between 8 and 12.' }];
+  let mode, on, gone, own = false;
+  function talk() { const pick = mode === 'pick'; $('#shell').classList.toggle('calm', !pick); $('#new').hidden = !pick;
+    draw($('#talk'), `<h1>Twelve chairs have not arrived</h1><p>Ticket 5218, Daniel Reyes, Deliveries</p>${MSG.map((m) => gone?.ids.includes(m.id) ? (m.id === gone.ids[0] ? `<article class="msg is-gone"><span>${gone.ids.length === 1 ? 'One message' : `${gone.ids.length} messages`} moved to <a class="ui-link" href="#" data-next>5231, ${h(gone.sub)}</a></span></article>` : '')
+      : `<article class="msg ${on.has(m.id) ? 'is-on' : ''}"><header>${pick && !m.me ? `<input class="ui-check" type="checkbox" id="m${m.id}" data-m="${m.id}" data-k="m${m.id}" ${on.has(m.id) ? 'checked' : ''} aria-label="Move the message of ${m.t}">` : ''}<b>${m.who}</b><time>${m.t}</time>${!pick && !m.me ? `<button class="ui-btn ui-btn--sm" data-split="${m.id}" data-k="s${m.id}">Split into new ticket</button>` : ''}</header><p>${m.x}</p></article>`).join('')}`);
+    if (pick) form(); }
+  const mine = () => MSG.filter((m) => !m.me && !gone?.ids.includes(m.id));
+  function form() { const f = MSG.find((m) => on.has(m.id)), all = mine().every((m) => on.has(m.id)); if (!own) $('#sub').value = f ? f.sub : ''; if (f?.team) $('#team').value = f.team;
+    $('#go').disabled = !f || all; $('#what').textContent = !f ? 'Tick the messages that move.' : all ? 'Leave at least one message here. To move everything, change the subject instead.' : `${on.size === 1 ? 'One message moves' : `${on.size} messages move`}. Both tickets show a link to each other, and Daniel is not told.`; }
+  function begin(id) { mode = 'pick'; on = new Set([id]); own = false; talk(); if (innerWidth <= 900) $('#new').scrollIntoView({ block: 'end' }); $('#sub').focus({ preventScroll: true }); ui.settle($('#form')); }
+  document.addEventListener('click', (e) => { const t = e.target.closest('button'); if (!t) return;
+    if (t.dataset.split) begin(+t.dataset.split); if (t.id === 'stop') { const id = [...on][0]; mode = 'read'; on = new Set(); talk(); $(`[data-split="${id}"]`)?.focus(); } });
+  document.addEventListener('change', (e) => { const m = +e.target.dataset?.m; if (m) { e.target.checked ? on.add(m) : on.delete(m); e.target.closest('.msg').classList.toggle('is-on', e.target.checked); form(); } });
+  $('#sub').addEventListener('input', () => own = true);
+  $('#form').addEventListener('submit', (e) => { e.preventDefault(); if ($('#go').disabled) return; const s = $('#sub').value.trim(); $('#sub').setAttribute('aria-invalid', !s); if (!s) return $('#sub').focus(); gone = { ids: [...on].sort(), sub: s }; on = new Set(); mode = 'read'; talk(); scrollTo(0, 0); $('.is-gone a').focus({ preventScroll: true });
+    toast(`Ticket 5231 is with ${$('#team').value}`, { action: 'Undo', ms: 10000, onAction() { on = new Set(gone.ids); gone = null; mode = 'pick'; own = true; talk(); } }); });
+  document.addEventListener('ui:state', () => { const s = ui.state; gone = null; own = false; mode = 'pick'; on = new Set([3, 4]); if (s === 'conversation') { mode = 'read'; on = new Set(); } if (s === 'everything-ticked') on = new Set([1, 3, 4]); if (s === 'done') { mode = 'read'; on = new Set(); gone = { ids: [3, 4], sub: MSG[2].sub }; } talk(); });
+}
+</script>
+</body>
+</html>

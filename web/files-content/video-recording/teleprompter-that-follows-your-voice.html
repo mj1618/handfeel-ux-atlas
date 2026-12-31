@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teleprompter that follows your voice</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+:is(h1, h2, h3, p, ul, ol, dl, dd, figure) { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.sc { display: block; width: 100%; height: 100%; --ink: oklch(from var(--c1) .3 .03 260); }
+.is-mirror > .sc { transform: scaleX(-1); }
+.vid { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--r-lg); background: var(--dark); color: var(--lite); }
+:root { --dark: oklch(from var(--c1) .2 .01 260); --lite: oklch(from var(--c1) .99 0 0); --dim: oklch(from var(--c1) .74 .01 260); --shade: oklch(from var(--c1) .15 .01 260 / .82); --rec: oklch(from var(--c1) .55 .21 27); }
+.rec { display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px; border-radius: var(--r-sm); background: var(--shade); color: var(--lite); font-weight: 600; font-variant-numeric: tabular-nums; } .rec::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: oklch(from var(--c1) .66 .22 27); } .rec.is-still::before { border-radius: 1px; background: var(--lite); }
+.count { position: absolute; inset: 0; z-index: 3; display: grid; place-content: center; justify-items: center; gap: var(--sp-3); background: oklch(from var(--c1) .15 .01 260 / .66); color: var(--lite); } .count b { font-size: 96px; line-height: 100px; font-weight: 600; font-variant-numeric: tabular-nums; }
+html, body { height: 100%; } body { background: var(--dark); color: var(--lite); }
+.app { height: 100vh; height: 100dvh; min-height: 520px; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; } .stage { grid-row: 2; }
+.top { display: flex; gap: var(--sp-4); align-items: center; justify-content: center; min-height: 64px; padding: var(--sp-3) var(--sp-4) 0; }
+.st { display: inline-flex; gap: 10px; align-items: center; font-weight: 600; font-size: var(--fs-16); text-align: center; } .st .ui-icon { flex: none; } .st.is-wait { color: oklch(from var(--c1) .86 .13 85); }
+.wave { display: inline-flex; gap: 3px; align-items: center; height: 20px; flex: none; } .wave i { width: 3px; height: 4px; border-radius: 2px; background: currentColor; }
+.stage { position: relative; overflow: hidden; } .text { width: min(880px, 100% - 40px); margin: 0 auto; font-size: clamp(28px, 4.2vw, 46px); line-height: 1.32; font-weight: 600; letter-spacing: -.01em; transition: transform 420ms var(--ease-out); padding-top: 24px; }
+.text p { padding-bottom: .55em; } .w { border: 0; background: none; padding: 0 .02em; color: oklch(from var(--c1) .8 .01 260); font: inherit; letter-spacing: inherit; cursor: pointer; border-radius: 4px; }
+.now .w { color: var(--lite); } .w.is-said { color: oklch(from var(--c1) .6 .01 260); font-weight: 600; } .w.is-next { background: oklch(from var(--c1) .8 .14 85); color: var(--dark); padding: 0 .12em; margin: 0 -.1em; } .w.is-miss { text-decoration: underline wavy 2px oklch(from var(--c1) .75 .14 60); text-underline-offset: .18em; }
+.stage::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 30%; background: linear-gradient(transparent, var(--dark)); pointer-events: none; }
+.me { position: absolute; z-index: 2; right: 16px; bottom: 16px; width: 200px; border-radius: var(--r-md); }
+.bar { background: var(--surface); color: var(--text); padding: var(--sp-3) var(--sp-5); display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; } .bar .grow { flex: 1; } .bar[hidden], .top[hidden] { display: none; }
+.try { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; } .try > span { font-size: var(--fs-13); color: var(--text-muted); }
+.after { position: absolute; inset: 0; z-index: 3; overflow: auto; background: var(--dark); display: grid; justify-items: center; align-content: center; gap: var(--sp-4); text-align: center; padding: var(--sp-4); } .after ul { display: grid; gap: var(--sp-2); text-align: left; max-width: 560px; } .after li { display: flex; gap: var(--sp-3); align-items: center; justify-content: space-between; } .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); justify-content: center; }
+@media (max-width: 859px) { .me { width: 96px; right: 12px; bottom: 12px; } .bar { padding: var(--sp-3) var(--sp-4); } #go { flex: 1 1 100%; } .try > span { flex: 1 1 100%; } .bar .grow { display: none; } }
+@media (prefers-reduced-motion: reduce) { .text { transition: none; } }
+</style>
+</head>
+<body>
+<main class="app"><h1 class="ui-sr">Teleprompter that follows your voice</h1>
+  <div class="top"><p class="st" id="st"></p></div>
+  <div class="stage" id="stage"><div class="text" id="text"></div><div class="vid me is-mirror" id="me"></div></div>
+  <div class="bar"><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button><span class="grow"></span><div class="try" id="try" role="group" aria-label="Play the speaker"><span>This demo speaks for you:</span><button class="ui-btn" id="hush">Go quiet</button><button class="ui-btn" id="remark">Add a remark</button><button class="ui-btn" id="skip">Skip a sentence</button></div></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], ic = (n) => ui.icon(n, 'sm');
+const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s) % 60).padStart(2, '0')}`;
+/* One clock for the page. It stops when the page around it asks for quiet. */
+const clock = (fn) => { let last = performance.now(); const f = (n) => { const d = Math.min(.1, (n - last) / 1000); last = n; if (!window.hf?.paused) fn(d); requestAnimationFrame(f); }; requestAnimationFrame(f); };
+/* A drawn person in place of the real camera picture. The mouth moves while .is-talking is set on a parent. */
+const c = (v) => `oklch(from var(--c1) ${v})`;
+const ROOM = {
+  front: `<rect width="320" height="180" fill="${c('.86 .03 80')}"/><rect x="24" y="22" width="74" height="70" rx="2" fill="${c('.95 .015 230')}"/><path d="M61 22v70M24 57h74" stroke="${c('.75 .02 230')}" stroke-width="3"/><rect x="222" y="66" width="82" height="6" fill="${c('.6 .08 60')}"/><path d="M232 66V40h8v26zM242 66V36h9v30zM253 66V44h7v22z" fill="${c('.5 .09 240')}"/><path d="M276 66l3-14h14l3 14z" fill="${c('.62 .13 38')}"/><path d="M286 52c-2-10-12-10-14-20 10 2 12 8 13 14 0-12 6-18 14-20 0 12-8 18-13 26z" fill="${c('.52 .1 150')}"/>`,
+  side: `<rect width="320" height="180" fill="${c('.8 .035 90')}"/><path d="M0 0h110v180H0z" fill="${c('.88 .02 230')}"/><path d="M110 0v180" stroke="${c('.7 .03 80')}" stroke-width="4"/><rect x="210" y="24" width="70" height="52" rx="2" fill="${c('.95 .02 85')}"/><path d="M218 66l16-22 12 14 8-8 18 16z" fill="${c('.6 .07 200')}"/>`,
+};
+const SKIN = c('.78 .06 55'), HAIR = c('.36 .06 40'), TOP = c('.5 .09 240');
+const person = (x, s, turn = 0) => `<g transform="translate(${x} 180) scale(${s})"><path d="M-27-98c-2-32 56-32 54 0 0 20 6 34 2 46h-58c-4-12 2-26 2-46Z" fill="${HAIR}"/><path d="M-66 4c0-38 24-48 50-54h32c26 6 50 16 50 54Z" fill="${TOP}"/><path d="M-12-66h24v18c0 14-24 14-24 0Z" fill="${SKIN}"/><path d="M-21-92c0-34 42-34 42 0 0 20-10 33-21 33s-21-13-21-33Z" fill="${SKIN}"/><path d="M-22-90c-3-38 47-38 44 0-2-10-6-17-12-20-10 6-22 6-28 8-2 3-3 7-4 12Z" fill="${HAIR}"/><circle cx="${-8 + turn}" cy="-88" r="2" fill="var(--ink)"/><circle cx="${8 + turn}" cy="-88" r="2" fill="var(--ink)"/><ellipse class="mouth" cx="${turn}" cy="-73" rx="5" ry="1.4" fill="${c('.45 .1 20')}"/></g>`;
+const cam = (room = 'front', x = 160, s = 1, turn = 0) => `<svg class="sc" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ROOM[room]}${person(x, s, turn)}</svg>`;
+let mouthT = 0; clock((d) => { mouthT += d; $$('.mouth').forEach((m) => m.setAttribute('ry', m.closest('.is-talking') ? (1.4 + 2.6 * Math.abs(Math.sin(mouthT * 9) * Math.sin(mouthT * 3.1))).toFixed(1) : 1.4)); });
+/* 3, 2, 1 over a picture. Escape or Stop ends it. */
+let stopCount = null;
+function countIn(box, done, off, from = 3) { stopCount?.(); let left = from; const e = document.createElement('div'); e.className = 'count'; e.innerHTML = `<b aria-hidden="true">${from}</b><button class="ui-btn" type="button">Cancel</button>`; box.append(e); $('button', e).focus({ preventScroll: true }); ui.say(`Recording starts in ${from}`);
+  const t = setInterval(() => { if (window.hf?.paused) return; left--; if (left > 0) $('b', e).textContent = left; else { end(); done(); } }, 1000), end = () => { clearInterval(t); e.remove(); stopCount = null; }; stopCount = end; $('button', e).onclick = () => { end(); off?.(); }; e.onkeydown = (v) => { if (v.key === 'Escape') { v.stopPropagation(); end(); off?.(); } }; }
+const typing = (e) => e.target.closest?.('input, textarea, select, dialog[open]') || e.metaKey || e.ctrlKey || e.altKey;
+const SCRIPT = ["Hi, I'm Imogen from Harrow Street Books.", "Today I'll show you how to send your first invoice. It takes about two minutes.", "Open Invoices and press New invoice.", "Choose the customer, then add what you sold and the price.", "The tax is worked out for you.", "Check the total, then press Send.", "Your customer gets an email with a button to pay by card.", "You'll see here when they have opened it, and when the money has arrived.", "If something is unclear, write to us. A person answers within the hour."];
+const W = [], text = $('#text'); SCRIPT.forEach((s, i) => s.split(' ').forEach((w) => W.push({ w, i }))); const first = (i) => W.findIndex((x) => x.i === i);
+text.innerHTML = SCRIPT.map((s, i) => `<p data-i="${i}">${W.map((x, n) => x.i === i ? `<button class="w" type="button" tabindex="${n === first(i) ? 0 : -1}" data-n="${n}">${ui.escape(x.w)}</button>` : '').filter(Boolean).join(' ')}</p>`).join('');
+const B = $$('.w'); let at = 0, mode = 'ready', hush = false, silent = 0, off = 0, beat = 0, t = 0, missed = new Set(), noMic = false, only = null;
+const WAVE = `<span class="wave" aria-hidden="true">${'<i></i>'.repeat(5)}</span>`;
+function status() { const s = $('#st'); let h, wait = false;
+  if (noMic) { h = `${ui.icon('alert')}We cannot hear you. Allow the microphone, or roll the text by hand.`; wait = true; }
+  else if (mode === 'ready') h = `${ui.icon('mic')}Start to speak and the text goes with you`; else if (mode === 'pause') h = 'Paused'; else if (off > 0) { h = `${WAVE}Not in the script. It waits here for you`; wait = true; } else if (silent > .9) { h = `${ui.icon('pause')}Waiting for you`; wait = true; } else h = `${WAVE}${mmss(t)}`;
+  s.classList.toggle('is-wait', wait); if (s.dataset.h !== h.replace(/\d:\d\d/, '')) { s.innerHTML = h; s.dataset.h = h.replace(/\d:\d\d/, ''); if (wait) ui.say(s.textContent); } else if (/\d:\d\d$/.test(h) && s.lastChild.textContent !== mmss(t)) s.lastChild.textContent = mmss(t); }
+function show() { const cur = W[Math.min(at, W.length - 1)].i; B.forEach((b, n) => { b.className = `w${n < at ? ' is-said' : ''}${n === at && mode !== 'ready' && mode !== 'done' ? ' is-next' : ''}${missed.has(W[n].i) ? ' is-miss' : ''}`; }); $$('p', text).forEach((p) => p.classList.toggle('now', +p.dataset.i === cur));
+  const line = B[Math.min(at, B.length - 1)].offsetTop - 24, p = $(`p[data-i="${cur}"]`, text).offsetTop - 24; text.style.transform = `translateY(${-Math.max(0, line - p > 90 ? line - 60 : p)}px)`; }
+function draw() { $('#go').innerHTML = mode === 'listen' ? `${ic('pause')}Pause` : mode === 'pause' ? `${ic('video')}Go on` : noMic ? `${ic('mic')}Allow the microphone` : `${ic('video')}Record`; $('#me').innerHTML = cam(); $$('#try button').forEach((b) => { b.disabled = mode !== 'listen'; }); $('#hush').textContent = hush ? 'Speak again' : 'Go quiet'; $('#try').hidden = mode === 'done' || noMic; $('#go').hidden = mode === 'done'; $('.after')?.remove(); $('.bar').hidden = $('.top').hidden = mode === 'done'; $('#me').hidden = mode === 'done'; status(); show(); if (mode === 'done') after(); }
+function after() { const e = document.createElement('div'), m = [...missed]; e.className = 'after'; e.innerHTML = `<h2 class="ui-title">${m.length ? `${m.length === 1 ? 'One sentence was' : `${m.length} sentences were`} left out` : 'You said every sentence'}</h2>${m.length ? `<ul>${m.map((i) => `<li><span>${ui.escape(SCRIPT[i])}</span><button class="ui-btn" data-say="${i}">Record it</button></li>`).join('')}</ul>` : ''}<div class="acts"><button class="ui-btn" id="again">Start over</button><button class="ui-btn" id="use">Use this take, ${mmss(t)}</button></div>`; $('#stage').append(e); ($('[data-say]', e) || $('#use')).focus(); $('#again').onclick = () => { reset(); $('#go').focus(); }; $('#use').onclick = () => { ui.toast('Take saved to Welcome videos', { kind: 'good' }); reset(); $('#go').focus(); }; $$('[data-say]', e).forEach((b) => { b.onclick = () => { only = +b.dataset.say; at = first(only); begin(); }; }); }
+const reset = () => { at = 0; mode = 'ready'; hush = false; silent = 0; off = 0; t = 0; missed.clear(); only = null; draw(); };
+const begin = () => { mode = 'ready'; draw(); countIn($('#stage'), () => { mode = 'listen'; hush = false; silent = 0; draw(); $('#go').focus(); }, () => { mode = only !== null ? 'done' : t ? 'pause' : 'ready'; only = null; draw(); $('#go').focus(); }); };
+$('#go').onclick = () => { if (noMic) { noMic = false; draw(); return; } if (mode === 'listen') { mode = 'pause'; draw(); } else begin(); };
+$('#hush').onclick = () => { hush = !hush; $('#hush').textContent = hush ? 'Speak again' : 'Go quiet'; }; $('#remark').onclick = () => { off = 3.2; hush = false; draw(); };
+$('#skip').onclick = () => { const i = W[at].i; if (i >= SCRIPT.length - 1) return; hush = false; off = 0; missed.add(i); at = first(i + 1); show(); draw(); };
+text.onclick = (e) => { const b = e.target.closest('.w'); if (!b) return; at = +b.dataset.n; missed.delete(W[at].i); silent = 0; if (mode === 'done') mode = 'ready'; show(); }; text.onkeydown = (e) => { const b = e.target.closest('.w'); if (!b) return; const n = +b.dataset.n + ({ ArrowRight: 1, ArrowLeft: -1 }[e.key] || 0); if (n !== +b.dataset.n && B[n]) { e.preventDefault(); e.stopPropagation(); B[n].focus({ preventScroll: true }); } };
+$('#stage').onscroll = () => { $('#stage').scrollTop = 0; };
+clock((d) => { const talk = mode === 'listen' && !hush; $('#me').classList.toggle('is-talking', talk); if (mode === 'listen') { t += d; if (hush) silent += d; else { silent = 0; if (off > 0) { off -= d; } else { beat += d; const w = W[at].w, need = .22 + w.length * .025 + (/[.,]$/.test(w) ? .3 : 0); if (beat > need) { beat = 0; at++; const stop = only !== null ? W[at]?.i !== only : at >= W.length; if (stop) { if (only !== null) { missed.delete(only); only = null; } mode = 'done'; at = Math.min(at, W.length); draw(); return; } show(); } } } status(); $$('.wave i').forEach((e) => { e.style.height = `${talk ? 4 + Math.random() * 14 : 4}px`; }); } });
+addEventListener('keydown', (e) => { if (typing(e) || stopCount || mode === 'done') return; if (e.key === ' ' && !e.target.closest('button:not(.w)')) { e.preventDefault(); $('#go').click(); } const i = W[Math.min(at, W.length - 1)].i, to = e.key === 'ArrowUp' ? i - 1 : e.key === 'ArrowDown' ? i + 1 : null; if (to !== null) { e.preventDefault(); if (to >= 0 && to < SCRIPT.length) { at = first(to); show(); } } });
+addEventListener('resize', show);
+document.addEventListener('ui:state', () => { stopCount?.(); reset(); const s = ui.state; noMic = s === 'no-microphone'; if (['listening', 'waiting', 'off-script'].includes(s)) { mode = 'listen'; at = first(3) + 4; t = 14; if (s === 'waiting') { hush = true; silent = 2; } if (s === 'off-script') off = 9; } if (s === 'left-out') { mode = 'done'; at = W.length; t = 43; missed.add(4); } draw(); });
+</script>
+</body>
+</html>

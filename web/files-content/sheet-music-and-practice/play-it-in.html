@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play notes in on a piano keyboard</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 20px 24px 28px; background: var(--surface); } main { max-width: 1120px; margin: 0 auto; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+  .bar .end { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+  .song { margin: 0; font-size: var(--fs-16); font-weight: 600; }
+  .score { position: relative; border-radius: var(--r-md); outline: none; }
+  .score:focus-visible { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); }
+  .score > svg, #pic > svg { display: block; width: 100%; user-select: none; -webkit-user-select: none; overflow: visible; }
+  .ln { stroke: color-mix(in oklab, var(--text) 55%, var(--surface)); stroke-width: 1; fill: none; }
+  .ink { fill: var(--text); stroke: none; } .st { stroke: var(--text); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .is-on .ink { fill: var(--accent); } .is-on .st { stroke: var(--accent); }
+  .is-ghost { opacity: .45; }
+  .tx { fill: var(--text); font-family: var(--font-ui); } .tx--soft { fill: var(--text-muted); }
+  .g { width: 20px; height: 24px; overflow: visible; } .g .ink { fill: currentColor; } .g .st { stroke: currentColor; }
+  @media (max-width: 859px) { body { padding: 12px 16px 24px; } }
+  main { padding-bottom: 210px; }
+  .mine circle { fill: var(--accent); }
+  .count { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; font: 700 120px/1 var(--font-ui); color: var(--accent); }
+  .after { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; min-height: 44px; margin-top: 8px; } .after .ui-segment { flex: none; }
+  .piano { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; height: 190px; padding: 0 24px; background: var(--surface); border-top: 1px solid var(--line); }
+  .piano__in { --ivory: oklch(0.985 0.003 90); --ebony: oklch(0.22 0.01 265); position: relative; max-width: 1120px; height: 178px; margin: 0 auto; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .pk { position: absolute; top: 0; padding: 0 0 10px; border: 1px solid var(--line-field); border-top: 0; border-radius: 0 0 var(--r-md) var(--r-md); background: var(--ivory); color: oklch(0.42 0.01 265); font: 400 var(--fs-12)/1.4 var(--font-ui); display: flex; flex-direction: column; justify-content: flex-end; align-items: center; cursor: pointer; touch-action: none; }
+  .pk--w { height: 100%; } .pk--b { height: 62%; z-index: 2; background: var(--ebony); color: var(--ivory); border-color: var(--ebony); }
+  .pk.is-down { background: var(--accent); color: var(--on-accent); border-color: var(--accent); } .pk:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
+  .pk--b:focus-visible { outline-color: var(--ivory); }
+  @media (max-width: 859px) { .piano { padding: 0 4px; } .pk kbd { display: none; } .after { gap: 10px; } }
+  .pk kbd { font: inherit; }
+</style>
+</head>
+<body>
+<main>
+  <div class="bar"><h1 class="song">Silver morning</h1>
+    <span class="end"><label class="ui-label" for="bpm">Speed</label><span class="ui-stepper" style="flex:none;width:128px"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="Slower"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="bpm" type="number" min="40" max="160" step="4" value="72" aria-label="Beats a minute"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="Faster"><i data-ui-icon="plus sm"></i></button></span>
+    <button class="ui-btn ui-btn--primary" id="rec" style="min-width:112px"></button></span></div>
+  <div style="position:relative"><div class="score" id="score" role="img" aria-label="Score. What you play appears from bar 5."></div><div class="count" id="count" hidden></div></div>
+  <div class="after" id="after"></div>
+</main>
+<div class="piano"><div class="piano__in" id="piano" role="group" aria-label="Piano"></div></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+/* ---- music: times and lengths count sixteenths, 16 to a bar; s is the place on the staff, C4 = 28, a the sign in front ---- */
+const BAR = 16, ABC = 'CDEFGAB', SEMI = [0, 2, 4, 5, 7, 9, 11], STD = [16, 12, 8, 6, 4, 3, 2, 1];
+const LONG = { 16: 'whole note', 12: 'dotted half note', 8: 'half note', 6: 'dotted quarter note', 4: 'quarter note', 3: 'dotted eighth note', 2: 'eighth note', 1: 'sixteenth note' };
+const keyAlt = s => s % 7 === 3 ? 1 : 0, alt = n => n.a == null ? keyAlt(n.s) : n.a;
+const midi = n => 12 * (Math.floor(n.s / 7) + 1) + SEMI[n.s % 7] + alt(n);
+const call = n => ABC[n.s % 7] + ({ 1: '♯', '-1': '♭' }[alt(n)] || '') + Math.floor(n.s / 7);
+const tellNote = n => `${call(n)}, ${LONG[n.d] || 'held note'}, bar ${Math.floor(n.t / BAR) + 1}`;
+const WORDS = 'Sil- ver morn- ing, qui- et bay, boats are com- ing home to- day, leave a light on by the door, I’ll be home with you once more.'.split(' ');
+const SONG = () => { let t = 0, i = 0; return 'G4 4 B4 4 D5 4 B4 4 C5 4 A4 4 B4 8 A4 4 B4 4 C5 4 E5 4 D5 4 B4 4 A4 8 E5 4 D5 4 B4 4 G4 4 C5 4 B4 4 A4 8 B4 4 C5 4 D5 4 B4 4 A4 4 F4 4 G4 8'.match(/\S+ \d+/g).map(x => {
+  const [p, d] = x.split(' '), n = { t, d: +d, s: ABC.indexOf(p[0]) + 7 * +p[1], w: WORDS[i++] }; t += n.d; return n; }); };
+const CHORDS = [[0, 'G'], [16, 'C'], [24, 'G'], [32, 'Am'], [48, 'G'], [56, 'D'], [64, 'Em'], [80, 'Am'], [88, 'D'], [96, 'G'], [112, 'D'], [120, 'G']];
+function wipe(ns, t, d) { for (let i = ns.length; i--;) { const n = ns[i]; if (n.t >= t && n.t < t + d) ns.splice(i, 1); else if (n.t < t && n.t + n.d > t) n.d = t - n.t; } }
+/* a new note takes the place of what stood there; over a bar line it is written as two notes with a tie */
+function put(ns, t, d, s, more = {}) { wipe(ns, t, d); const made = []; while (d > 0) { const p = Math.min(d, BAR - t % BAR); made.push({ ...more, t, d: p, s }); t += p; d -= p; } made.slice(0, -1).forEach(m => m.tie = 1); ns.push(...made); ns.sort((a, b) => a.t - b.t); return made[0]; }
+function cut(t, d, rest) { const out = []; while (d > 0) { const p = t % BAR, left = BAR - p, g = p === 0 ? 16 : p % 8 === 0 ? 8 : p % 4 === 0 ? 4 : p % 2 === 0 ? 2 : 1;
+  const k = !rest && STD.includes(d) && d <= left ? d : STD.find(v => v <= d && v <= left && v <= g && v % 3); out.push([t, k]); t += k; d -= k; } return out; }
+/* ---- drawing, on a staff with 10 units between two lines ---- */
+const clef = `<path class="ink" d="M14.4 24C5 29-1 34 1.6 42 4 48.600 13 50 19.500 47 27.500 43 26.500 28.500 16 28.500 7.500 28.500 6 38.500 13 41 8.500 35.500 11 32 15.500 32.300 22 32.800 22.500 42 17 44.800 11 47.500 5.500 44 5 38.500 4.600 31.500 11 27 16 22.500 23.500 15.500 25.500 6 21.500-4 18-11.500 12-4 12 5 12.200 17 17 38 18.200 52 18.700 58.500 13.500 60.500 10.500 57.500 14.500 58 14.500 52 10 52 5.500 52.300 5.800 61.500 12.500 62 18.500 62 20.800 57.500 20.200 51.500 19 37 14.200 18 14.600 7 14.900 1 18.500-3 19.800 1.500 21.200 9.500 19 17 14.400 24Z"/>`;
+const HEAD = (f, open) => f ? (open ? '<path class="ink" fill-rule="evenodd" d="M-7.600 0C-7.600-3.400-4-5-0-5S7.600-3.400 7.600 0 4 5 0 5-7.600 3.400-7.600 0ZM-3.200-1C-3.700.600-1.700 3.500.400 3.500 2.800 3.500 3.800 1.500 3.200-.200 2.600-2.200.500-3.700-1-3.600-2.400-3.500-3-2.200-3.200-1Z"/>' : '<path class="ink" fill-rule="evenodd" transform="rotate(-22)" d="M-6.500 0C-6.500-3-3.500-4.300 0-4.300S6.500-3 6.500 0 3.500 4.300 0 4.300-6.500 3-6.500 0ZM-5.200 1.100C-4.300 3.400 6-.2 5.200-1.700 4.200-3.900-6-1.300-5.200 1.100Z"/>') : '<ellipse class="ink" rx="6.300" ry="4.400" transform="rotate(-22)"/>';
+const SIGN = { 1: '<path class="st" d="M-2-13V13M2-14V12"/><path class="st" style="stroke-width:3" d="M-4.500-3.200 4.500-5.800M-4.500 5.800 4.500 3.200"/>', '-1': '<path class="st" style="stroke-width:1.800" d="M-3-16V5C1 3 4-1 2.500-3.500 1-5.500-2-4-3-2"/>', 0: '<path class="st" d="M-3-13V5M3-5V13"/><path class="st" style="stroke-width:3" d="M-3-3.500 3-5.500M-3 5.500 3 3.500"/>' };
+const REST = { 4: '<path class="ink" d="M-3-15 4.500-5.500C1-2 1 1.500 5.500 7.500-.5 5-3.500 8.500 1.500 14.500-7 11-7.500 3.500-.5 4.500L-5-2C-1-5.500-.5-9-3-15Z"/>', 2: '<circle class="ink" cx="-3" cy="-5" r="2.700"/><path class="st" d="M-3-3.500C1-2 4-4 5-7L0 10"/>', 1: '<circle class="ink" cx="-2" cy="-5" r="2.500"/><circle class="ink" cx="-4" cy="4" r="2.500"/><path class="st" d="M-2-3.500C2-2 5-4 6-7L-1 19M-4 5.500C-1 7 1 6 2.500 4"/>', 8: '<rect class="ink" x="-7" y="-5" width="14" height="5"/>', 16: '<rect class="ink" x="-7" y="-10" width="14" height="5"/>' };
+const ART = { dot: '<circle class="ink" r="1.900"/>', accent: '<path class="st" d="M-6-3.500 6 0-6 3.500"/>', long: '<path class="st" style="stroke-width:2.200" d="M-5.500 0H5.500"/>' };
+const FLAG = '<path class="ink" d="M0 0C1 8 11 11 7.500 23 8 15 3 11.500 0 11Z"/>';
+/* a small note for buttons */
+const glyph = d => { const b = d % 3 ? d : d / 3 * 2; return `<svg class="g" viewBox="0 0 20 34" aria-hidden="true"><g transform="translate(${b < 4 ? 7 : 10} 27)">${HEAD(b >= 8, b === 16)}${b < 16 ? '<path class="st" d="M5.800-2V-25"/>' : ''}${b < 4 ? `<g transform="translate(5.800 -25)">${FLAG}</g>` : ''}${b < 2 ? `<g transform="translate(5.800 -18)">${FLAG}</g>` : ''}</g></svg>`; };
+/* o: w width, bars, per bars in a line, sp space between two lines, notes, chords, words, on(note) is it marked, extra(geo) more to draw underneath */
+function drawScore(o) {
+  const k = o.sp / 10, per = o.per, up = o.chords ? 58 : 40, down = o.words ? 62 : 34, high = (up + 40 + down), rows = Math.ceil(o.bars / per), H = rows * high * k;
+  /* short notes get a little more room than their time, long ones less */
+  const maps = Array.from({ length: o.bars }, (_, b) => { const on = [0]; o.notes.forEach(n => { [n.t, n.t + n.d].forEach(t => { const p = t - b * BAR; if (p > 0 && p < BAR && !on.includes(p)) on.push(p); }); }); on.sort((a, c) => a - c); on.push(BAR); const m = [0]; for (let i = 0; i < on.length - 1; i++) { const d = on[i + 1] - on[i], v = Math.max(.62, Math.sqrt(d) / 2) / d; for (let j = 0; j < d; j++) m.push(m.at(-1) + v); } return m.map(v => v / m.at(-1)); });
+  const frac = (b, p) => { const m = maps[b] || [0, 1], i = clamp(Math.floor(p), 0, BAR - 1); return maps[b] ? m[i] + (m[i + 1] - m[i]) * (p - i) : p / BAR; };
+  const lead = r => (r ? 62 : 82) * k, bw = r => (o.w - lead(r) - 2) / per;
+  const geo = { k, H, rows, high: high * k, per, top: r => (r * high + up) * k,
+    x: (t, end) => { const b = Math.floor((end ? t - .001 : t) / BAR), r = Math.floor(b / per), w = bw(r), pad = 17 * k; return lead(r) + (b % per) * w + pad + frac(b, t - b * BAR) * (w - pad); },
+    row: t => Math.floor(t / BAR / per), y: (t, s) => geo.top(geo.row(t)) + (38 - s) * 5 * k,
+    hit: (x, y, g) => { const r = clamp(Math.floor(y / (high * k)), 0, rows - 1), w = bw(r), b = clamp(Math.floor((x - lead(r)) / w), 0, per - 1), pad = 17 * k;
+      const v = (x - lead(r) - b * w - pad) / (w - pad), i = Math.min(r * per + b, o.bars - 1); let q = 0; for (let p = 0; p < BAR; p += g) if (Math.abs(frac(i, p) - v) < Math.abs(frac(i, q) - v)) q = p; return { t: Math.min((r * per + b) * BAR + q, o.bars * BAR - g), s: clamp(Math.round(38 - (y - geo.top(r)) / (5 * k)), 24, 45) }; } };
+  let out = '';
+  const at = (x, y, inner, c = '') => `<g class="${c}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k})">${inner}</g>`;
+  for (let r = 0; r < rows; r++) { const y = geo.top(r), n = Math.min(per, o.bars - r * per), end = lead(r) + n * bw(r);
+    out += [0, 1, 2, 3, 4].map(i => `<path class="ln" d="M0 ${(y + i * 10 * k).toFixed(1)}H${end.toFixed(1)}"/>`).join('');
+    for (let b = 1; b <= n; b++) { const x = lead(r) + b * bw(r), last = r * per + b === o.bars; out += last ? `<path class="ln" d="M${x - 6 * k} ${y}v${40 * k}"/><rect class="ink" x="${x - 3 * k}" y="${y}" width="${3 * k}" height="${40 * k}"/>` : `<path class="ln" d="M${x.toFixed(1)} ${y}v${40 * k}"/>`; }
+    out += at(4 * k, y, clef) + at(42 * k, y, SIGN[1]);
+    if (!r) out += at(64 * k, y, '<text class="tx" text-anchor="middle" y="18.500" font-size="26" font-weight="700">4</text><text class="tx" text-anchor="middle" y="38.500" font-size="26" font-weight="700">4</text>'); }
+  if (o.chords) o.chords.forEach(([t, c]) => { if (t < o.bars * BAR) out += `<text class="tx" font-weight="600" x="${geo.x(t) - 6 * k}" y="${geo.top(geo.row(t)) - 32 * k}" font-size="${Math.max(13, 14 * k)}">${c}</text>`; });
+  /* notes: cut to lengths that can be written, then joined with beams inside a beat */
+  const seen = {}, bits = [];
+  o.notes.forEach((n, i) => { const next = o.notes[i + 1], parts = cut(n.t, n.d); parts.forEach(([t, d], j) => bits.push({ n, t, d, first: !j, tie: j < parts.length - 1 || (n.tie && next && next.s === n.s && next.t === n.t + n.d) })); });
+  let pos = 0; const rest = [], gap = (a, b) => { while (a < b) { const e = Math.min(b, (Math.floor(a / BAR) + 1) * BAR); if (a % BAR === 0 && e - a === BAR) rest.push([a, 16, 1]); else cut(a, e - a, true).forEach(c => rest.push(c)); a = e; } };
+  o.notes.forEach(n => { gap(pos, n.t); pos = n.t + n.d; }); gap(pos, o.bars * BAR);
+  rest.forEach(([t, d, mid]) => { const y = geo.top(geo.row(t)) + 20 * k; out += at(mid ? (geo.x(t) + geo.x(t + BAR, true)) / 2 - 8 * k : geo.x(t), y, REST[d] || REST[4]); });
+  const groups = []; bits.forEach(b => { const g = groups.at(-1), p = g && g.at(-1); if (b.d < 4 && p && p.d < 4 && p.t + p.d === b.t && Math.floor(p.t / 4) === Math.floor(b.t / 4)) g.push(b); else groups.push([b]); });
+  groups.forEach(g => { const mean = g.reduce((a, b) => a + b.n.s, 0) / g.length, dir = mean < 34 ? -1 : 1, yy = g.map(b => geo.y(b.t, b.n.s)), tip = dir < 0 ? Math.min(...yy) - 33 * k : Math.max(...yy) + 33 * k;
+    let dark = g.every(b => o.on && o.on(b.n)); const sx = b => geo.x(b.t) - dir * 5.800 * k;
+    g.forEach((b, i) => { const x = geo.x(b.t), y = yy[i], base = b.d % 3 ? b.d : b.d / 3 * 2, on = o.on && o.on(b.n) ? 'is-on' : ''; let m = '';
+      for (let s = 28; s >= b.n.s; s -= 2) m += `<path class="st" d="M-11 ${(b.n.s - s) * 5}H11"/>`; for (let s = 40; s <= b.n.s; s += 2) m += `<path class="st" d="M-11 ${(b.n.s - s) * 5}H11"/>`;
+      const key = Math.floor(b.t / BAR) + ':' + b.n.s, was = seen[key] ?? keyAlt(b.n.s); if (b.first && alt(b.n) !== was) m += `<g transform="translate(-16 0)">${SIGN[alt(b.n)]}</g>`; seen[key] = alt(b.n);
+      if (b.d % 3 === 0) m += `<circle class="ink" cx="12" cy="${b.n.s % 2 ? 0 : -5}" r="2"/>`;
+      m += HEAD(base >= 8, base === 16);
+      if (b.first && b.n.art) m += `<g transform="translate(0 ${-dir * (b.n.s % 2 ? 15 : 14)})">${ART[b.n.art]}</g>`;
+      if (base < 16) { const e = g.length > 1 ? (tip - y) / k : dir * (Math.abs(b.n.s - 34) > 7 ? Math.abs(b.n.s - 34) * 5 : 35); m += `<path class="st" d="M${-dir * 5.800} ${dir * 1.500}V${e}"/>`;
+        if (g.length === 1 && base < 4) m += `<g transform="translate(${-dir * 5.800} ${e}) scale(1 ${-dir})">${FLAG}</g>` + (base < 2 ? `<g transform="translate(${-dir * 5.800} ${e - dir * 7}) scale(1 ${-dir})">${FLAG}</g>` : ''); }
+      out += at(x, y, m, on);
+      if (b.tie) { const x2 = geo.x(b.t + b.d, true) + 8 * k, yy2 = y - dir * 9 * k; out += `<path class="st" d="M${x + 7 * k} ${yy2}Q${(x + x2) / 2} ${yy2 - dir * 10 * k} ${x2} ${yy2}"/>`; } });
+    if (g.length > 1) { const beam = (a, b, y) => `<path class="ink" d="M${a} ${y}H${b}v${-dir * 5 * k}H${a}Z"/>`; let m = beam(sx(g[0]), sx(g.at(-1)), tip); g.forEach((b, i) => { if (b.d !== 1) return; const q = g[i + 1], p = g[i - 1]; if (q && q.d === 1) m += beam(sx(b), sx(q), tip - dir * 8 * k); else if (!p || p.d !== 1) m += beam(sx(b), sx(b) + (q ? 8 : -8) * k, tip - dir * 8 * k); }); out += `<g class="${dark ? 'is-on' : ''}">${m}</g>`; } });
+  if (o.words) o.notes.forEach((n, i) => { if (!n.w || (o.skip && o.skip(n))) return; const x = geo.x(n.t), y = geo.top(geo.row(n.t)) + 84 * k, f = Math.max(12, 14.500 * k); if (n.w === '_') { out += `<path class="ln" d="M${x - 12 * k} ${y}H${geo.x(n.t + n.d, true) - 10 * k}"/>`; return; }
+    const hy = n.w.endsWith('-'); out += `<text class="tx" text-anchor="middle" x="${x}" y="${y}" font-size="${f}">${ui.escape(hy ? n.w.slice(0, -1) : n.w)}</text>`; const q = o.notes[i + 1]; if (hy && q && geo.row(q.t) === geo.row(n.t)) out += `<text class="tx tx--soft" text-anchor="middle" x="${(x + geo.x(q.t)) / 2}" y="${y}" font-size="${f}">-</text>`; });
+  geo.svg = `<svg viewBox="0 0 ${o.w} ${H.toFixed(1)}" height="${H.toFixed(1)}" aria-hidden="true">${o.under ? o.under(geo) : ''}${out}${o.over ? o.over(geo) : ''}</svg>`; return geo;
+}
+/* the line that runs along while it plays */
+const runner = (geo, t) => { const x = geo.x(t), y = geo.top(geo.row(t)); return `<rect x="${x - 1}" y="${y - 14 * geo.k}" width="2" height="${68 * geo.k}" fill="var(--accent)"/>`; };
+const fit = el => { const w = Math.floor(el.clientWidth); return w >= 860 ? { w, sp: 14, per: 4 } : w >= 560 ? { w, sp: 11, per: 3 } : { w, sp: 9, per: 2 }; };
+/* ---- sound, made on the spot. Nothing sounds before a press ---- */
+let ac = null, out = null;
+const wake = () => { try { ac = ac || new AudioContext(); ac.resume(); } catch { ac = null; } return ac; };
+const line = () => { if (!wake()) return null; const g = ac.createGain(); g.connect(ac.destination); return g; };
+const hush = g => { if (g) { g.gain.setTargetAtTime(0, ac.currentTime, .02); setTimeout(() => g.disconnect(), 200); } };
+function tone(to, m, when, len, vol = .22, kind = 'triangle') { if (!to) return; const t = ac.currentTime + when, o = ac.createOscillator(), g = ac.createGain(); o.type = kind; o.frequency.value = 440 * 2 ** ((m - 69) / 12); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .012); g.gain.exponentialRampToValueAtTime(vol * .35, t + Math.max(.05, len * .8)); g.gain.linearRampToValueAtTime(0, t + len); o.connect(g); g.connect(to); o.start(t); o.stop(t + len + .02); }
+const tick = (to, when, loud) => tone(to, loud ? 96 : 89, when, .05, loud ? .4 : .22, 'square');
+/* plays notes from one moment to another; step(t) at every frame, done() at the end */
+function playNotes({ notes, bpm = 96, from = 0, to, step, done, low = 0 }) {
+  const g = line(), sec = 15 / bpm, t0 = performance.now() + 60; let on = true;
+  notes.filter(n => n.t >= from && n.t < to).forEach(n => tone(g, midi(n) - low, .06 + (n.t - from) * sec, Math.min(n.d, to - n.t) * sec * (n.art === 'dot' ? .45 : .95), n.art === 'accent' ? .34 : .22));
+  const run = now => { if (!on) return; const t = from + Math.max(0, now - t0) / 1000 / sec; if (t >= to) { on = false; done(); return; } step(t); requestAnimationFrame(run); };
+  requestAnimationFrame(run); return () => { on = false; hush(g); };
+}
+const blip = n => { const g = line(); tone(g, midi(n), 0, .3); setTimeout(() => hush(g), 400); };
+const FROM = 64, TO = 128, KEYS = 'awsedftgyhujkolp;\'';
+let kept = [], raw = [], snap = 2, mode = 'ready', now = null, geo, stop = null, clicks = null, t0 = 0, down = {}, lo = 60;
+const bpm = () => clamp(+$('#bpm').value || 72, 40, 160), sec = () => 15 / bpm(), place = () => FROM + (performance.now() - t0) / 1000 / sec();
+const SPELL = [[0, 0], [0, 1], [1, 0], [2, -1], [2, 0], [3, 0], [3, 1], [4, 0], [4, 1], [5, 0], [6, -1], [6, 0]];
+const spell = m => { const [l, a] = SPELL[m % 12], s = (Math.floor(m / 12) - 1) * 7 + l; return a === keyAlt(s) ? { s } : { s, a }; };
+/* what was played stays as it was; only the written notes are moved to the nearest place */
+function tidy() { const ns = kept.map(n => ({ ...n })); raw.slice().sort((a, b) => a.t - b.t).forEach((r, i, all) => { const t = clamp(Math.round(r.t / snap) * snap, FROM, TO - snap); let end = Math.round((r.t + r.d) / snap) * snap; const q = all[i + 1], nt = q ? Math.round(q.t / snap) * snap : null; if (nt != null && nt - end <= 2 && nt > t) end = nt; if (nt != null && nt > t) end = Math.min(end, nt); if (!q && Math.ceil(end / 4) * 4 - end <= 2) end = Math.ceil(end / 4) * 4; const { s, ...m } = spell(r.m); put(ns, t, clamp(end - t, snap, TO - t), s, { ...m, mine: 1 }); }); return ns; }
+function draw() {
+  const f = fit($('#score'));
+  geo = drawScore({ w: f.w, sp: f.per < 4 ? 8 : 12.500, per: f.per, bars: 8, notes: tidy(), chords: CHORDS, on: n => n.mine, under: g => (mode !== 'ready' && raw.length ? `<g class="mine">${raw.map(r => `<circle cx="${g.x(Math.max(FROM, r.t))}" cy="${g.top(g.row(Math.max(FROM, r.t))) + 62 * g.k}" r="2.500"/>`).join('')}</g>` : '') + (now != null ? runner(g, now) : '') });
+  $('#score').innerHTML = geo.svg;
+}
+function face() {
+  const b = $('#rec'); b.innerHTML = mode === 'ready' ? ui.icon('mic') + 'Record' : mode === 'done' ? 'Keep' : ui.icon('stop') + 'Stop'; if (mode === 'ready') b.firstElementChild.outerHTML = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="5.500" fill="currentColor" stroke="none"/></svg>';
+  $('#after').innerHTML = mode === 'done' ? `<span class="ui-strong">Tidy to</span><span class="ui-segment" role="group" aria-label="Tidy to">${[[4, 'Quarters'], [2, 'Eighths'], [1, 'Sixteenths']].map(([v, n]) => `<button aria-pressed="${v === snap}" data-value="${v}">${n}</button>`).join('')}</span><button class="ui-btn" id="hear">${ui.icon('play')}Listen</button><button class="ui-btn" id="again">Record again</button>` : `<span class="ui-muted">${mode === 'ready' ? 'Four clicks, then play from bar 5. It writes along.' : mode === 'count' ? 'Get ready' : 'Recording to the end of bar 8'}</span>`;
+  $('#bpm').disabled = mode === 'count' || mode === 'rec';
+}
+const set = m => { mode = m; face(); draw(); };
+function halt() { hush(clicks); clicks = null; $('#count').hidden = true; Object.keys(down).forEach(m => up(+m)); now = null; set(raw.length ? 'done' : 'ready'); if (!raw.length) $('#after').innerHTML = '<span>Nothing was played. Press Record to try again.</span>'; }
+function record() {
+  if (stop) { stop(); stop = null; } raw = []; set('count'); clicks = line(); const beat = sec() * 4; t0 = performance.now() + beat * 4000 + 60; for (let i = 0; i < 20; i++) tick(clicks, .06 + i * beat, i % 4 === 0);
+  const run = () => { if (mode !== 'count' && mode !== 'rec') return; const t = place(); if (t < FROM) { const n = clamp(5 - Math.ceil((FROM - t) / 4), 1, 4); $('#count').hidden = false; if ($('#count').textContent !== '' + n) $('#count').textContent = n; } else { if (mode === 'count') { $('#count').hidden = true; mode = 'rec'; face(); } if (t >= TO) return halt(); now = t; Object.values(down).forEach(r => { if (r.r) r.r.d = t - r.r.t; }); draw(); } requestAnimationFrame(run); }; run();
+}
+$('#rec').onclick = () => { if (mode === 'ready') record(); else if (mode === 'done') { if (stop) { stop(); stop = null; } kept = tidy().map(({ mine, ...n }) => n); raw = []; now = null; set('ready'); $('#after').innerHTML = '<span>Kept in bars 5 to 8.</span>'; } else halt(); };
+$('#after').addEventListener('click', e => { if (e.target.closest('#again')) record(); if (e.target.closest('#hear')) { if (stop) { stop(); stop = null; now = null; draw(); $('#hear').innerHTML = ui.icon('play') + 'Listen'; return; } $('#hear').innerHTML = ui.icon('stop') + 'Stop'; const end = () => { stop = null; now = null; draw(); if ($('#hear')) $('#hear').innerHTML = ui.icon('play') + 'Listen'; }; stop = playNotes({ notes: tidy(), bpm: bpm(), from: FROM, to: TO, step: t => { now = t; draw(); }, done: end }); } });
+$('#after').addEventListener('ui:change', e => { snap = +e.detail.value; draw(); });
+/* the piano: finger, mouse, computer keys or a keyboard plugged in all come here */
+function hit(m) { if (down[m]) return; const g = line(); tone(g, m, 0, 1.600); const r = mode === 'rec' || (mode === 'count' && place() > FROM - 1.500) ? { t: Math.max(FROM - 1, place()), d: .5, m } : null; if (r) raw.push(r); down[m] = { g, r }; $(`[data-m="${m}"]`)?.classList.add('is-down'); }
+function up(m) { const k = down[m]; if (!k) return; if (k.r) k.r.d = Math.max(.5, place() - k.r.t); hush(k.g); delete down[m]; $(`[data-m="${m}"]`)?.classList.remove('is-down'); }
+function piano() {
+  const w = $('#piano').clientWidth, wide = w > 700, last = wide ? 84 : 76, whites = []; lo = 60; for (let m = lo; m <= last; m++) if (![1, 3, 6, 8, 10].includes(m % 12)) whites.push(m); const kw = 100 / whites.length;
+  let html = '', x = 0; for (let m = lo; m <= last; m++) { const b = [1, 3, 6, 8, 10].includes(m % 12), n = spell(m), nm = call(n), key = KEYS[m - lo]; html += `<button class="pk ${b ? 'pk--b' : 'pk--w'}" data-m="${m}" tabindex="${m === lo ? 0 : -1}" aria-label="${nm}" style="left:${b ? x - kw * .3 : x}%;width:${b ? kw * .6 : kw}%">${b ? '' : `<span>${nm}</span>`}${key ? `<kbd aria-hidden="true">${key}</kbd>` : ''}</button>`; if (!b) x += kw; }
+  $('#piano').innerHTML = html;
+}
+const under = {}; const keyAt = e => document.elementFromPoint(e.clientX, e.clientY)?.closest('.pk')?.dataset.m;
+$('#piano').addEventListener('pointerdown', e => { const m = keyAt(e); if (!m || e.button) return; $('#piano').setPointerCapture(e.pointerId); under[e.pointerId] = m; hit(+m); });
+$('#piano').addEventListener('pointermove', e => { if (!(e.pointerId in under)) return; const m = keyAt(e); if (m && m !== under[e.pointerId]) { up(+under[e.pointerId]); under[e.pointerId] = m; hit(+m); } });
+['pointerup', 'pointercancel'].forEach(t => $('#piano').addEventListener(t, e => { if (e.pointerId in under) { up(+under[e.pointerId]); delete under[e.pointerId]; } }));
+$('#piano').addEventListener('keydown', e => { const m = +e.target.dataset.m, to = { ArrowRight: m + 1, ArrowLeft: m - 1 }[e.key]; if (to) { const b = $(`[data-m="${to}"]`); if (b) { $$('.pk').forEach(p => p.tabIndex = -1); b.tabIndex = 0; b.focus(); } e.preventDefault(); } if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); hit(m); } });
+$('#piano').addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') up(+e.target.dataset.m); });
+document.addEventListener('keydown', e => { if (e.metaKey || e.ctrlKey || e.repeat || e.target.matches('input')) return; const i = KEYS.indexOf(e.key.toLowerCase()); if (i >= 0) hit(lo + i); if (e.key === 'r') $('#rec').click(); });
+document.addEventListener('keyup', e => { const i = KEYS.indexOf(e.key.toLowerCase()); if (i >= 0) up(lo + i); });
+addEventListener('blur', () => Object.keys(down).forEach(m => up(+m))); hf.on('pause', () => { if (mode === 'count' || mode === 'rec') halt(); });
+document.addEventListener('ui:state', () => { kept = SONG().map(({ w, ...n }) => n).filter(n => n.t < FROM); raw = []; snap = 2; now = null; piano();
+  /* a take with a human hand: a little early, a little late */
+  if (ui.state === 'recorded') raw = [[64.300, 3.600, 76], [67.800, 3.700, 74], [72.200, 2, 71], [74.300, 1.600, 72], [75.800, 3.800, 74], [80.400, 3.400, 72], [83.700, 4.200, 71], [88.100, 7.300, 69], [96.300, 5.700, 71], [102.200, 1.600, 72], [103.800, 4, 74], [108.200, 3.500, 71], [111.900, 3.900, 69], [116.300, 3.400, 66], [119.900, 7.600, 67]].map(([t, d, m]) => ({ t, d, m }));
+  set(raw.length ? 'done' : 'ready'); });
+addEventListener('resize', () => { piano(); draw(); });
+</script>
+</body>
+</html>

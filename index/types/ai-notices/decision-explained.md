@@ -85,3 +85,4 @@ One column. Buttons take the full width. The result stands below the amount.
 - [AI refusal message](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices/ai-refusal-message.md): Says what it will not do and why in one sentence, then offers what works or a person.
 - [AI confidence label](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices/ai-confidence-label.md): A word such as Sure, Check or Guess on each value. Press it to see why and to fix it.
 - [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
+- Alternative to [What-if sliders](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-results/what-if-sliders.md) in What a model found and why: Move a slider for each fact and see the predicted chance change at once.

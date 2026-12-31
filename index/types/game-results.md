@@ -79,6 +79,6 @@ One reward per screen: stars, then the level bar, then the new thing, then all o
 
 ## Often used with it
 
-[Game screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens.md), [Band and video game websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-and-game-websites.md), [Game setup and controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens.md), [Badges, ranks and streaks](https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md)
+[Game screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens.md), [Band and video game websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-and-game-websites.md), [Game setup and controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens.md), [Badges, ranks and streaks](https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Puzzles and mini games](https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=game-results. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results.json

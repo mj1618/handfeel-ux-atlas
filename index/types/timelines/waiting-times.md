@@ -100,6 +100,7 @@ The total stands on its own line with the parts in columns under it, four parts 
 - [Timeline with upcoming events](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines/next-above-past.md): Planned events stand above a Now line and move below it when done.
 - [Approval chain tracker](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/who-has-it-now.md) in Progress and status trackers: The steps are people: who said yes, whose turn it is and how long they have had it.
 - [Delay notice with choices](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/it-is-late.md) in Progress and status trackers: The new date is on top, with the reason, and you choose to wait, move or cancel.
+- Alternative to [Incident timeline with causes](https://mj1618.github.io/handfeel-ux-atlas/index/types/incident-response/incident-timeline-with-causes.md) in Runbooks and incident reviews: The outage is cut into stretches of time. Beside each stand its causes and what will change.
 
 ## Tested by agents, not by people
 

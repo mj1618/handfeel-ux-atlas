@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suggested fixes with a preview</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+html, body { height: 100%; } body { margin: 0; }
+  .tool { background: var(--surface); height: 100%; min-height: 560px; display: grid; grid-template-rows: auto minmax(0, 1fr); }
+  .top { display: flex; align-items: center; gap: var(--sp-2) var(--sp-3); padding: var(--sp-3) var(--sp-6); border-bottom: 1px solid var(--line); flex-wrap: wrap; } .top h1 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); } .top .ui-two { flex: 1 1 200px; min-width: 0; }
+  .body { display: grid; grid-template-columns: minmax(0, 1fr) 348px; min-height: 0; } .body > * { min-width: 0; min-height: 0; } .side { border-left: 1px solid var(--line); overflow: auto; padding: var(--sp-5); position: relative; }
+  .work { display: grid; grid-template-rows: auto minmax(0, 1fr); } .say { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; padding: var(--sp-2) var(--sp-6); min-height: 48px; box-sizing: border-box; } .say p { margin: 0; flex: 1 1 200px; min-width: 0; }
+  .grid { overflow: auto; outline-offset: -2px; border-top: 1px solid var(--line); } .grid table { width: max-content; min-width: 100%; border-radius: 0; } .grid td { white-space: pre; } .grid :is(th, td):first-child { padding-left: var(--sp-6); }
+  .grid s { color: var(--text-muted); margin-right: 6px; text-decoration-color: var(--text-muted); } .grid td.is-new { background: var(--wash-accent); } .grid tr.is-gone td { color: var(--text-muted); text-decoration: line-through; background: var(--wash-1); } .grid td.is-bad { background: color-mix(in oklab, var(--warn) 12%, var(--surface)); }
+  .more { padding: var(--sp-3) var(--sp-6); }
+  @media (max-width: 859px) { .top, .say { padding-inline: var(--sp-4); } .body { grid-template-columns: minmax(0, 1fr); } .side { border: 0; padding: var(--sp-4); } .grid :is(th, td):first-child { padding-left: var(--sp-4); } }
+  .side h2 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); } .fixes { display: grid; gap: var(--sp-2); margin: var(--sp-3) 0 var(--sp-6); padding: 0; list-style: none; }
+  .fix { border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; } .fix.is-on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .fix__go { display: block; width: 100%; padding: var(--sp-3) var(--sp-4); border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .fix__go:hover { background: var(--wash-1); } .is-on > .fix__go { background: none; padding-bottom: var(--sp-2); }
+  .fix__go b { display: block; font-weight: var(--fw-medium); } .is-on > .fix__go b { font-weight: var(--fw-strong); } .fix__go small { display: block; font-size: var(--fs-13); color: var(--text-muted); overflow-wrap: anywhere; } .fix__go:focus-visible { outline-offset: -3px; border-radius: var(--r-lg); }
+  .fix__do { display: grid; gap: var(--sp-3); padding: 0 var(--sp-4) var(--sp-4); } .fix__do .ui-row { flex-wrap: wrap; } .fix__do .ui-segment { justify-self: start; }
+  .done { list-style: none; margin: var(--sp-2) 0 0; padding: 0; } .done li { display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-1) 0; } .done span { flex: 1; min-width: 0; overflow-wrap: anywhere; } .done .ui-icon { flex: none; color: var(--good); }
+  .grid td { padding: 0; } .grid td button { display: block; width: 100%; min-height: 36px; padding: 0 var(--sp-3); border: 0; background: none; color: inherit; font: inherit; text-align: inherit; text-decoration: inherit; white-space: pre; cursor: pointer; } .grid td button:hover { background: var(--wash-1); } .grid td button:focus-visible { outline-offset: -2px; } .grid td:first-child, .grid td:first-child button { padding-left: 0; } .grid td:first-child button { padding-left: var(--sp-6); } .grid td[aria-selected="true"] { box-shadow: inset 0 0 0 2px var(--accent); }
+  .ex { display: none; }
+  @media (max-width: 859px) { .ex { display: grid; gap: var(--sp-1); margin: 0; padding: 0; list-style: none; } .ex s { color: var(--text-muted); margin-right: var(--sp-2); } .tool { height: auto; min-height: 100%; } .body { display: flex; flex-direction: column; } .side { order: -1; overflow: visible; padding-bottom: 0; } .side .ui-heading { min-height: 0; } .fixes { margin-bottom: var(--sp-3); } .grid { max-height: 520px; } .grid td button { min-height: 44px; } .grid td:first-child button { padding-left: var(--sp-4); } }
+</style>
+</head>
+<body>
+<main class="tool">
+  <header class="top"><span class="ui-two"><h1>Supplier bills</h1><small id="sum"></small></span><button class="ui-btn" id="save">Save clean table</button></header>
+  <div class="body">
+    <section class="work" aria-label="Table"><div class="say"><p id="say" aria-live="polite"></p><button class="ui-btn ui-btn--sm" id="all" aria-pressed="false">Show all rows</button></div><div class="grid" id="grid" tabindex="0" role="region" aria-label="Rows, with what would change"></div></section>
+    <aside class="side" id="side" aria-label="Suggested fixes"></aside>
+  </div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, ic = ui.icon;
+const n1 = (n, one, many = one + 's') => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+/* ---------- The same 412 supplier bills in every option, as an old system exported them ---------- */
+const COLS = [['no', 'Bill'], ['supplier', 'Supplier'], ['date', 'Date'], ['amount', 'Amount'], ['status', 'Status'], ['contact', 'Contact']];
+const ROWS = (() => {
+  let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647, pick = (a) => a[Math.floor(rnd() * a.length)];
+  const people = [
+    [['Harbour Bakery', 'harbour bakery', 'Harbour  Bakery ', 'HARBOUR BAKERY', 'Harbor Bakery'], 'Priya Raghunathan', 'harbourbakery'],
+    [['Harbour Brewery'], 'Tom Aldous', 'harbourbrewery'],
+    [['Northside Paper Co', 'Northside Paper Co.', 'Northside Paper Company', 'northside paper co'], 'Imogen Kerr', 'northsidepaper'],
+    [['Okafor and Daughters', 'Okafor & Daughters', 'Okafor and Daugthers'], 'Chidi Okafor', 'okafor'],
+    [['Bellbird Coffee Roasters', ' Bellbird Coffee Roasters', 'Bellbird Coffe Roasters'], 'Ailsa McKinnon', 'bellbird'],
+    [['Lindqvist Refrigeration and Electrical Services', 'Lindqvist Refrigeration & Electrical Services'], 'Maja Lindqvist', 'lindqvist'],
+    [['Marchetti Produce', 'MARCHETTI PRODUCE', 'Marchetti produce'], 'Ondine Marchetti', 'marchetti'],
+    [['Fitzroy Linen'], 'Malik Osei', 'fitzroylinen'], [['Pellrowe Print', 'Pelrowe Print'], 'Margaux Oyelaran', 'pellrowe'], [['Tidewater Cleaning'], 'Rosa Vance', 'tidewater']];
+  const M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], two = (n) => String(n).padStart(2, '0'), rows = [];
+  for (let i = 0; rows.length < 412; i++) {
+    if (i > 8 && i % 67 === 9) { rows.push({ no: '', supplier: '', contact: '', date: '', amount: '', status: '' }); continue; }
+    if (i > 5 && i % 37 === 6) { rows.push({ ...rows.at(-2) }); continue; }
+    const p = pick(people), name = i < 2 || rnd() < .62 ? p[0][0] : pick(p[0]), d = 1 + Math.floor(rnd() * 28), m = Math.floor(rnd() * 12), v = 40 + Math.floor(rnd() * 480000) / 100, how = i === 0 ? 0 : i === 1 ? 1 : i === 2 ? 2 : Math.floor(rnd() * 3), as = Math.floor(rnd() * 3);
+    const money = v.toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    rows.push({ no: 'B-' + (2041 + i), supplier: name, contact: `${p[1]} <${p[1].split(' ')[0].toLowerCase()}@${p[2]}.example>`,
+      date: i % 140 === 30 ? '31/11/2026' : [`${d}/${m + 1}/2026`, `2026-${two(m + 1)}-${two(d)}`, `${d} ${M[m]} 2026`][how],
+      amount: i % 190 === 24 ? 'to follow' : [v.toFixed(2), '$' + money, money + ' AUD'][as], status: pick(['Paid', 'Paid', 'Paid', 'paid', 'PAID', 'Unpaid', 'Unpaid', 'unpaid ']) });
+  }
+  return rows.map((r, i) => ({ id: i, ...r }));
+})();
+/* ---------- What can be done to it. Every step is a small record, and the table is worked out again from the first row. ---------- */
+const tidy = (s) => s.trim().replace(/\s+/g, ' '), MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+function asDate(s, monthFirst) {
+  let m, y, mo, d; s = s.trim();
+  if ((m = s.match(/^(\d{4})-(\d\d)-(\d\d)$/))) [y, mo, d] = [+m[1], +m[2], +m[3]];
+  else if ((m = s.match(/^(\d+)\/(\d+)\/(\d{4})$/))) [d, mo, y] = monthFirst && +m[2] < 32 && +m[1] < 13 ? [+m[2], +m[1], +m[3]] : [+m[1], +m[2], +m[3]];
+  else if ((m = s.match(/^(\d+) (\w{3}) (\d{4})$/))) [d, mo, y] = [+m[1], MONTHS.indexOf(m[2]) + 1, +m[3]];
+  const t = new Date(y, mo - 1, d); return y && mo > 0 && t.getMonth() === mo - 1 ? `${d} ${MONTHS[mo - 1]} ${y}` : null;
+}
+const asMoney = (s) => { const t = s.replace(/[$,\s]|AUD/g, ''); return t && !isNaN(t) ? (+t).toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : null; };
+const small = new Set(['and', 'of', 'the']), asName = (s) => tidy(s).toLowerCase().replace(/[^\s]+/g, (w, i) => (i && small.has(w) ? w : w[0].toUpperCase() + w.slice(1)));
+const EACH = { tidy, name: asName, sentence: (s) => { const t = tidy(s).toLowerCase(); return t && t[0].toUpperCase() + t.slice(1); }, money: asMoney, date: (s, st) => asDate(s, st.monthFirst), replace: (s, st) => (st.whole ? (s === st.find ? st.to : s) : st.find ? s.split(st.find).join(st.to) : s) };
+function run(t, st) {   /* t: { cols, rows }. Gives the next table, and what this step did */
+  const out = { cols: t.cols, rows: t.rows, was: new Map(), gone: [], bad: [] }, col = t.cols.find((c) => c[0] === st.col);
+  if (st.col && !col) return { ...out, error: `There is no ${COLS.find((c) => c[0] === st.col)[1]} column here any more` };
+  if (EACH[st.op]) out.rows = t.rows.map((r) => {
+    const old = r[st.col]; if (!old) return r; const now = EACH[st.op](old, st);
+    if (now === null) { out.bad.push(r.id); return r; } if (now === old) return r; out.was.set(r.id + st.col, old); return { ...r, [st.col]: now }; });
+  const keep = (fn) => { out.rows = t.rows.filter((r, i) => fn(r, i) || (out.gone.push(r.id), false)); }, seen = new Set();
+  if (st.op === 'blank') keep((r) => t.cols.some((c) => r[c[0]].trim())); if (st.op === 'filled') keep((r) => r[st.col].trim());
+  if (st.op === 'twice') keep((r) => !r[st.col] || (!seen.has(r[st.col]) && seen.add(r[st.col])));
+  if (st.op === 'drop') keep((r) => r[st.col] !== st.find); if (st.op === 'keep') keep((r) => r[st.col] === st.find);
+  if (st.op === 'rename') out.cols = t.cols.map((c) => (c === col ? [c[0], st.to] : c)); if (st.op === 'remove') out.cols = t.cols.filter((c) => c !== col);
+  return out;
+}
+const START = { cols: COLS, rows: ROWS };
+/* ---------- What is wrong with the table now, most rows first. Each fix is one step, tried on the table to count and show it. ---------- */
+const NAME = Object.fromEntries(COLS); let done = [], skipped = new Set(), open = null, cell = null, all = false, monthFirst = false, shown = 60, T, fixes = [], uid = 1;
+const both = (a, b) => ({ cols: b.cols, rows: b.rows, was: new Map([...a.was, ...b.was]), gone: [...a.gone, ...b.gone], bad: [...a.bad, ...b.bad] });
+const runAll = (t, l) => l.reduce((r, s) => both(r, run(r, s)), { ...t, was: new Map(), gone: [], bad: [] });
+const styles = (c) => { const k = new Set(T.rows.map((r) => r[c].trim()).filter(Boolean).map((v) => (c === 'date' ? v.replace(/[A-Za-z]+/g, 'M').replace(/\d+/g, (n) => (n.length === 4 ? 'Y' : 'd')) : v.replace(/[\d,.]+/g, '0')))); return k.size; };
+function find() {
+  const l = [
+    { key: 'date', name: 'Write all dates the same way', why: () => `${styles('date')} ways now, such as 3/11/2026 and 2026-11-03`, steps: [{ op: 'date', col: 'date', monthFirst }], ask: true },
+    { key: 'money', name: 'Turn Amount into plain numbers', why: () => 'Some have $, commas or AUD, so they cannot be added up', steps: [{ op: 'money', col: 'amount' }] },
+    { key: 'status', name: 'Write Paid and Unpaid one way', why: () => 'Now also as paid and PAID', steps: [{ op: 'sentence', col: 'status' }] },
+    { key: 'space', name: 'Take out extra spaces in Supplier', why: () => 'Before, after or doubled inside the name', steps: [{ op: 'tidy', col: 'supplier' }] },
+    { key: 'twice', name: 'Remove bills that are in twice', why: () => 'Same bill number. The first one stays', steps: [{ op: 'twice', col: 'no' }] },
+    { key: 'blank', name: 'Remove empty rows', why: () => 'Nothing in any column', steps: [{ op: 'blank' }] }];
+  return l.map((f) => { const t = runAll(T, f.steps); return { ...f, t, n: t.was.size || t.gone.length }; }).filter((f) => f.n && !skipped.has(f.key)).sort((a, b) => b.n - a.n);
+}
+function forCell() { const { c, v } = cell, same = T.rows.filter((r) => r[c] === v).length, q = v ? `“${v.trim()}”` : 'empty', l = [];
+  if (v) l.push({ key: 'c-to', name: `Replace ${q}`, why: () => `In ${n1(same, 'row')}`, to: true, steps: [{ op: 'replace', whole: true, col: c, find: v, to: cell.to }] });
+  l.push({ key: 'c-keep', name: `Keep only rows with ${q}`, why: () => `${n1(T.rows.length - same, 'other row')} would go`, steps: [{ op: 'keep', col: c, find: v }] }, { key: 'c-drop', name: v ? `Remove rows with ${q}` : `Remove rows with no ${NAME[c]}`, why: () => `${n1(same, 'row')} would go`, steps: [{ op: 'drop', col: c, find: v }] });
+  return l.map((f) => { const t = runAll(T, f.steps); return { ...f, t, n: t.was.size || t.gone.length }; }); }
+const label = (f) => (f.to ? `Replace “${cell.v.trim()}” with “${cell.to}”` : f.name), count = (f) => (f.t.gone.length ? n1(f.t.gone.length, 'row') + ' would go' : n1(f.t.was.size, 'value') + ' would change');
+function work() { T = runAll(START, done.flatMap((d) => d.steps)); fixes = cell ? forCell() : find(); if (!fixes.some((f) => f.key === open)) open = fixes[0]?.key ?? null; }
+const sample = (x) => { const w = [...x.t.was].slice(0, 3); return w.length ? `<ul class="ex">${w.map(([k, old]) => { const c = COLS.find((y) => k.endsWith(y[0]))[0], r = x.t.rows.find((y) => y.id + c === k); return `<li><s>${esc(old)}</s> ${esc(r[c])}</li>`; }).join('')}</ul>` : ''; };
+const cur = () => fixes.find((f) => f.key === open);
+function drawGrid() {
+  const f = cur(), t = f?.t, gone = new Set(t?.gone); let rows = T.rows; if (t && !all) rows = rows.filter((r) => gone.has(r.id) || COLS.some((c) => t.was.has(r.id + c[0]))); const now = new Map(t?.rows.map((r) => [r.id, r]));
+  $('#say').innerHTML = f ? `<b class="ui-strong">Preview:</b> ${count(f)}` : `<b class="ui-strong">${n1(rows.length, 'row')}</b>, nothing left to suggest`; const a = $('#all'); a.hidden = !f; a.textContent = all ? 'Show only what changes' : `Show all ${T.rows.length} rows`;
+  $('#grid').innerHTML = `<table class="ui-table ui-table--compact ui-table--sticky"><thead><tr>${COLS.map(([c, n]) => `<th${c === 'amount' ? ' class="is-num"' : ''}>${n}</th>`).join('')}</tr></thead><tbody>${rows.slice(0, shown).map((r) => `<tr${gone.has(r.id) ? ' class="is-gone"' : ''}>${COLS.map(([c]) => { const ch = t?.was.has(r.id + c); return `<td class="${ch ? 'is-new' : ''}${c === 'amount' ? ' is-num' : ''}" ${cell && cell.id === r.id && cell.c === c ? 'aria-selected="true"' : ''}><button type="button" tabindex="-1" data-id="${r.id}" data-c="${c}">${ch ? `<s>${esc(r[c])}</s>${esc(now.get(r.id)[c])}` : esc(r[c]) || ' '}</button></td>`; }).join('')}</tr>`).join('')}</tbody></table>` + (rows.length > shown ? `<div class="more"><button class="ui-btn ui-btn--sm" id="more">Show more of ${n1(rows.length, 'row')}</button></div>` : '');
+  const first = $('#grid td button'); if (first) first.tabIndex = 0;
+}
+function draw(focus) {
+  work(); $('#sum').textContent = `${n1(T.rows.length, 'row')} from bills-export.csv`; const f = cur();
+  $('#side').innerHTML = `<div class="ui-heading"><h2>${cell ? `For ${cell.v ? `“${esc(cell.v.trim())}”` : 'empty cells'}` : fixes.length ? n1(fixes.length, 'suggested fix', 'suggested fixes') : 'Nothing left to suggest'}</h2>${cell ? '<button class="ui-btn ui-btn--sm" id="leave">All fixes</button>' : fixes.length > 1 ? '<button class="ui-btn ui-btn--sm" id="every">Apply all</button>' : ''}</div>`
+    + (fixes.length ? '' : `<p class="ui-muted">Press any value in the table to change it everywhere.</p>`)
+    + `<ul class="fixes">${fixes.map((x) => `<li class="fix${x === f ? ' is-on' : ''}"><button class="fix__go" type="button" data-f="${x.key}" aria-expanded="${x === f}"><b>${esc(x.name)}</b><small>${x === f ? esc(x.why()) : count(x)}</small></button>${x === f ? `<div class="fix__do">${x.ask ? `<div class="ui-stack ui-stack--sm"><span class="ui-small" id="q">3/11/2026 is</span><span class="ui-segment" id="order" role="group" aria-labelledby="q"><button type="button" aria-pressed="${!monthFirst}" data-value="d">3 November</button><button type="button" aria-pressed="${monthFirst}" data-value="m">11 March</button></span></div>` : ''}${x.t.bad.length ? `<p class="ui-small" style="margin:0">${n1(x.t.bad.length, 'value')} cannot be read, such as “${esc(T.rows.find((r) => r.id === x.t.bad[0])[x.steps[0].col])}”. ${x.t.bad.length === 1 ? 'It stays' : 'They stay'} as they are.</p>` : ''}${x.to ? `<div class="ui-field"><label class="ui-label" for="to">With</label><input class="ui-input" id="to" value="${esc(cell.to)}" autocomplete="off"></div>` : ''}${sample(x)}<div class="ui-row"><button class="ui-btn ui-btn--primary" id="apply" ${x.n ? "" : "disabled"}>Apply</button>${cell ? '' : '<button class="ui-btn ui-btn--ghost" id="skip">Skip</button>'}</div></div>` : ''}</li>`).join('')}</ul>`
+    + (done.length ? `<h2>Done</h2><ul class="done">${done.map((d) => `<li>${ic('check', 'sm')}<span>${esc(d.name)}</span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-undo="${d.k}" aria-label="Undo: ${esc(d.name)}">Undo</button></li>`).join('')}</ul>` : '') + (skipped.size && !cell ? `<button class="ui-btn ui-btn--link" id="unskip">Show ${skipped.size} skipped</button>` : '');
+  drawGrid(); $('#save').className = 'ui-btn' + (fixes.length ? '' : ' ui-btn--primary'); if (focus) $(focus)?.focus();
+}
+const apply = () => { const f = cur(); if (!f?.n) return; done.push({ k: uid++, name: label(f), steps: f.steps }); ui.say(`Done: ${label(f)}`); cell = null; open = null; all = false; shown = 60; draw(); $('.is-on .fix__go')?.focus(); if ($('.fixes')) ui.settle($('.fixes')); };
+$('#side').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.f) { open = b.dataset.f; shown = 60; draw(`[data-f="${open}"]`); $('#grid').scrollTop = 0; } else if (b.id === 'apply') apply(); else if (b.id === 'skip') { skipped.add(open); open = null; draw('.is-on .fix__go'); } else if (b.id === 'unskip') { skipped.clear(); draw('.fix__go'); }
+  else if (b.id === 'leave') { cell = null; open = null; all = false; draw('.fix__go'); } else if (b.id === 'every') { const before = done.slice(); for (let i = 0; i < 9 && fixes.length; i++) { const f = fixes[0]; done.push({ k: uid++, name: f.name, steps: f.steps }); work(); } open = null; draw('#save'); ui.toast(`Applied ${n1(done.length - before.length, 'fix', 'fixes')}`, { action: 'Undo', onAction: () => { done = before; draw(); } }); }
+  else if (b.dataset.undo) { done = done.filter((d) => d.k !== +b.dataset.undo); cell = null; open = null; draw('.is-on .fix__go'); } });
+$('#side').addEventListener('ui:change', (e) => { if (e.target.closest('#order')) { monthFirst = e.detail.value === 'm'; draw(`#order [data-value="${e.detail.value}"]`); } });
+$('#side').addEventListener('input', (e) => { if (e.target.id === 'to') { cell.to = e.target.value; work(); drawGrid(); $("#apply").disabled = !cur().n; } }); $('#side').addEventListener('keydown', (e) => { if (e.target.id === 'to' && e.key === 'Enter') { e.preventDefault(); apply(); } });
+$('#grid').addEventListener('click', (e) => { if (e.target.closest('#more')) { shown += 60; return drawGrid(); } const b = e.target.closest('[data-c]'); if (!b) return; const r = T.rows.find((x) => x.id === +b.dataset.id), y = $('#grid').scrollTop, x = $('#grid').scrollLeft; cell = { id: r.id, c: b.dataset.c, v: r[b.dataset.c], to: tidy(r[b.dataset.c]) }; open = null; all = true; draw(); $('#grid').scrollTo(x, y); if (matchMedia('(max-width: 859px)').matches) $('#side').scrollIntoView({ block: 'start' }); const i = $('#to'); if (i) { i.focus(); i.select(); } else $('.fix__go')?.focus(); });
+$('#grid').addEventListener('keydown', (e) => { const td = e.target.closest('td'), d = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key]; if (!td || !d) return; const to = td.parentElement.parentElement.rows[td.parentElement.sectionRowIndex + d[0]]?.cells[td.cellIndex + d[1]]?.firstChild; e.preventDefault(); if (to) { e.target.tabIndex = -1; to.tabIndex = 0; to.focus(); } });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && cell) { cell = null; open = null; all = false; draw('.fix__go'); } });
+$('#all').onclick = () => { all = !all; shown = 60; drawGrid(); }; $('#save').onclick = () => ui.toast(`Saved ${n1(T.rows.length, 'row')}`, { kind: 'good' });
+document.addEventListener('ui:state', () => { done = []; skipped.clear(); cell = null; open = null; all = false; monthFirst = false; work(); if (ui.state === 'all-done') { while (fixes.length) { done.push({ k: uid++, name: fixes[0].name, steps: fixes[0].steps }); work(); } open = null; } if (ui.state === 'value-chosen') { const r = T.rows.find((x) => x.supplier === 'HARBOUR BAKERY'); cell = { id: r.id, c: 'supplier', v: r.supplier, to: 'Harbour Bakery' }; } if (ui.state === 'rows-to-remove') open = 'twice'; draw(); });
+</script>
+</body>
+</html>

@@ -91,6 +91,7 @@ Kinds and years become two strips that scroll sideways, with the search between 
 - [Health summary by topic](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages/record-by-topic.md): Allergies on top, then a block each for medicines, conditions, results and more.
 - [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md): Show what has happened to something, and what comes next.
 - [Project timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages/project-timeline-portal.md) in Client portal pages: All steps from start to finish, with dates, photos, today, and what each step needs.
+- Alternative to [Pet health timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/pet-records/health-timeline.md) in Pet profiles and vet records: Visits, vaccines, medicines and weights in one line by date, year by year.
 
 ## Tested by agents, not by people
 

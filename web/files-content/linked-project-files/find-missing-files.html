@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find missing files in one folder</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--bg); }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 24px; }
+.win { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); }
+/* the catalogue: two pages, paper stays paper in the dark */
+.spread { --paper: #fdfcf9; --ink: #23211d; container-type: inline-size; display: grid; grid-template-columns: 1fr 1fr; box-shadow: 0 1px 2px color-mix(in srgb, black 18%, transparent), 0 10px 30px -12px color-mix(in srgb, black 30%, transparent); background: var(--paper); color: var(--ink); }
+.pg { box-sizing: border-box; min-width: 0; aspect-ratio: 210 / 262; padding: 3.4cqw; display: grid; grid-template-rows: auto 1fr; gap: 2.2cqw; } .pg + .pg { border-left: 1px solid color-mix(in srgb, var(--ink) 12%, transparent); }
+.pg h2 { margin: 0; font: 600 3cqw/1.15 Georgia, serif; color: var(--ink); } .pg-in { display: grid; gap: 2cqw; min-height: 0; grid-template: 1.35fr 1fr / 1fr 1fr; } .pg-r .pg-in { grid-template: 1fr 1fr auto / 1fr 1fr; }
+.pic { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; margin: 0; } .pic.is-wide { grid-column: 1 / -1; }
+.pic .art { position: relative; flex: 1; min-height: 0; display: block; width: 100%; padding: 0; border: 0; background: none; } button.art { cursor: pointer; } .art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pic figcaption { display: flex; justify-content: space-between; gap: 1cqw; padding-top: .7cqw; font: 1.5cqw/1.3 Georgia, serif; }
+.prices { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: .3cqw 2cqw; padding-top: 1cqw; border: 0; border-top: 1px solid var(--ink); background: none; color: var(--ink); font: 1.4cqw/1.5 Georgia, serif; text-align: left; } .prices span { display: flex; justify-content: space-between; }
+.thumb { position: relative; flex: none; width: 48px; height: 40px; border-radius: 6px; overflow: hidden; background: var(--surface-2); display: grid; place-items: center; color: var(--text-muted); } .thumb > svg:not(.ui-icon) { width: 100%; height: 100%; display: block; }
+.path { font: 13px/20px var(--font-mono); overflow-wrap: anywhere; }
+@media (max-width: 640px) { .wrap { padding: 12px; } }
+.wrap { max-width: 760px; } .box { padding: 24px; } .box h1 { margin: 0; font-size: 20px; line-height: 28px; } .lead { margin: 4px 0 20px; color: var(--text-muted); font-size: 14px; line-height: 20px; }
+.items { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .items > li { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 4px 14px; align-items: center; min-height: 64px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.items .thumb { width: 56px; height: 46px; } .items .ui-two span, .items .ui-two small { white-space: normal; overflow-wrap: anywhere; } .is-gone .thumb svg { filter: grayscale(1) opacity(.55); }
+.which { grid-column: 2 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 6px 0 8px; padding: 0; border: 0; min-width: 0; } .which legend { padding: 0 0 6px; font-size: 14px; } .which label { position: relative; display: grid; gap: 6px; padding: 8px; border: 1px solid var(--line-press); border-radius: var(--r-md); cursor: pointer; font-size: 14px; line-height: 20px; min-width: 0; } .which label:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); } .which label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; } .which input { position: absolute; opacity: 0; } .which .pre { display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 6px; } .which .pre svg { width: 100%; height: 100%; display: block; } .which small { color: var(--text-muted); font-size: 13px; }
+.foot { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 20px; } .foot .is-start { margin-right: auto; }
+.dirs { display: grid; gap: 2px; } .dirs button { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 8px 12px; border: 0; border-radius: 8px; background: none; color: var(--text); font: 14px/20px var(--font-ui); text-align: left; cursor: pointer; } .dirs button:hover { background: var(--wash-1); } .dirs button[aria-pressed=true] { background: var(--wash-accent); }
+.busy { padding: 6px 0 16px; } .busy p { margin: 0 0 8px; font-size: 14px; }
+@media (max-width: 640px) { .box { padding: 16px; } .which { grid-column: 1 / -1; } .foot .ui-btn { flex: 1 1 100%; } .foot .is-start { order: 3; } }
+</style>
+</head>
+<body>
+<main class="wrap"><section class="win box" id="box" aria-live="polite"></section></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="dir"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Look in which folder?</h2></div><div class="ui-dialog__body"><div class="dirs" id="dirs"></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="look">Look here</button></div></dialog>
+<script>
+/* ---- the project: a catalogue, and the files outside it that it uses ---- */
+const esc = ui.escape, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], wait = (ms) => new Promise((r) => setTimeout(r, ms));
+/* drawn stand-ins for the photos. The second version of a file is what somebody saved later */
+const ART = {
+  lamp: (v) => `<rect width="200" height="200" fill="${v ? '#e9d9c8' : '#dfe3da'}"/><rect y="164" width="200" height="36" fill="${v ? '#c9a98b' : '#b9bfae'}"/><rect x="97" y="78" width="6" height="84" fill="#3b3731"/><ellipse cx="100" cy="165" rx="30" ry="6" fill="#3b3731"/><path d="M74 26h52l22 58H52z" fill="${v ? '#b8533a' : '#5f7a63'}"/><path d="M74 26h52l22 58h-30z" fill="#000" opacity=".12"/>`,
+  chair: () => '<rect width="200" height="200" fill="#efe6d8"/><rect y="160" width="200" height="40" fill="#d9c8af"/><path d="M62 40h76v58H62z" fill="none" stroke="#8a5a34" stroke-width="8"/><path d="M80 42v54M100 42v54M120 42v54" stroke="#8a5a34" stroke-width="5"/><rect x="54" y="100" width="92" height="13" rx="4" fill="#a87143"/><path d="M62 113l-8 60M138 113l8 60M78 113v46M122 113v46" stroke="#8a5a34" stroke-width="7" stroke-linecap="round"/>',
+  vase: () => '<rect width="200" height="200" fill="#d6dfe6"/><rect y="158" width="200" height="42" fill="#b3c1cc"/><path d="M86 70h28c0 24 26 34 26 64 0 22-16 36-40 36s-40-14-40-36c0-30 26-40 26-64z" fill="#2f5873"/><path d="M100 72C98 44 84 34 70 24M101 72c2-30 14-38 32-46M100 72V22" stroke="#66734d" stroke-width="3.5" fill="none"/><circle cx="69" cy="23" r="8" fill="#e3b04b"/><circle cx="134" cy="25" r="8" fill="#e3b04b"/><circle cx="100" cy="19" r="8" fill="#e3b04b"/>',
+  rug: () => '<rect width="200" height="200" fill="#e8e1d6"/><path d="M24 60h152l18 90H6z" fill="#a5452f"/><path d="M21 74h158l3 14H18zM15 104h170l3 14H12zM10 134h181l2 10H7z" fill="#f0dfc5"/>',
+  mug: () => '<rect width="200" height="200" fill="#e6dcd9"/><rect y="150" width="200" height="50" fill="#cdbdb8"/><path d="M40 84h54v62c0 9-6 14-14 14H54c-8 0-14-5-14-14z" fill="#364b57"/><path d="M94 98c22-4 22 36 0 32" fill="none" stroke="#364b57" stroke-width="8"/><path d="M116 98h46v50c0 8-5 12-12 12h-22c-7 0-12-4-12-12z" fill="#c98a3d"/><path d="M162 110c18-3 18 28 0 26" fill="none" stroke="#c98a3d" stroke-width="7"/>',
+  clock: () => '<rect width="200" height="200" fill="#dcd8cb"/><circle cx="100" cy="100" r="60" fill="#fbf9f3" stroke="#37332c" stroke-width="7"/><path d="M100 100V62M100 100l26 16" stroke="#37332c" stroke-width="6" stroke-linecap="round"/><circle cx="100" cy="100" r="5" fill="#b8533a"/>'
+};
+const pic = (id, v = 0, fit = 'slice') => `<svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid ${fit}" aria-hidden="true">${ART[id](v)}</svg>`;
+const FILES = [
+  { id: 'lamp', name: 'lamp-linen.jpg', page: 2, mb: 6.4, at: '14 Nov 2026', dir: 'Pictures/Living', label: 'Linen lamp' },
+  { id: 'chair', name: 'chair-oak.jpg', page: 2, mb: 5.1, at: '14 Nov 2026', dir: 'Pictures/Living', label: 'Oak chair' },
+  { id: 'vase', name: 'vase-tall.jpg', page: 2, mb: 3.8, at: '20 Nov 2026', dir: 'Pictures/Living', label: 'Tall vase' },
+  { id: 'rug', name: 'rug-stripe.jpg', page: 3, mb: 0.6, at: '2 Dec 2026', dir: 'Pictures/Living', label: 'Striped rug' },
+  { id: 'mug', name: 'mug-set.jpg', page: 3, mb: 4.4, at: '20 Nov 2026', dir: 'Pictures/Kitchen', label: 'Mugs, set of two' },
+  { id: 'clock', name: 'clock-wall.jpg', page: 3, mb: 2.9, at: '20 Nov 2026', dir: 'Pictures/Kitchen', label: 'Wall clock' },
+  { id: 'prices', name: 'price-list.xlsx', page: 3, mb: 0.1, at: '1 Dec 2026', dir: 'Office', label: 'Prices', sheet: 1 }
+];
+const file = (id) => FILES.find((f) => f.id === id), mb = (n) => (n < 1 ? `${Math.round(n * 1000)} KB` : `${n.toFixed(1)} MB`);
+const thumb = (id, v) => `<span class="thumb">${ART[id] ? pic(id, v) : ui.icon('table')}</span>`;
+/* v: which version of a file stands in the pages; tag: element of a picture */
+function spread(v = {}, tag = 'button') {
+  const PRICE = { lamp: 189, chair: v.prices ? 445 : 420, vase: 96, rug: 310, mug: 48, clock: 125 };
+  const one = (id, wide) => `<figure class="pic${wide ? ' is-wide' : ''}" data-pic="${id}"><${tag} class="art"${tag === 'button' ? ` type="button" data-f="${id}" aria-label="${file(id).label}, ${file(id).name}"` : ''}>${pic(id, v[id])}</${tag}><figcaption><span>${file(id).label}</span></figcaption></figure>`;
+  return `<div class="pg"><h2>Light and wood</h2><div class="pg-in">${one('lamp', 1)}${one('chair')}${one('vase')}</div></div><div class="pg pg-r"><h2>Around the table</h2><div class="pg-in">${one('rug', 1)}${one('mug')}${one('clock')}<${tag} class="prices"${tag === 'button' ? ' type="button" data-f="prices" aria-label="Prices, price-list.xlsx"' : ''} data-pic="prices">${Object.entries(PRICE).map(([k, p]) => `<span><span>${file(k).label.split(',')[0]}</span><span>$${p}</span></span>`).join('')}</${tag}></div></div>`;
+}
+
+const MISS = ['lamp', 'chair', 'mug', 'clock'];
+ART.lamp0 = ART.lamp;
+/* what each folder holds: exact finds, several with the same name, or nothing */
+const DIRS = [['Studio disk/Spring 2027', 214, { lamp: 2, chair: 1, mug: 1 }], ['Studio disk/Spring 2027/Final', 38, { lamp: 1, chair: 1 }], ['Downloads', 91, {}]];
+let got = {}, dir = 0, step = 'missing', where = [];
+const left = () => MISS.filter((id) => !got[id]);
+function draw() {
+  const n = left().length, found = MISS.length - n, box = $('#box');
+  if (step === 'done') { box.innerHTML = `<h1>${n ? `${found} of ${MISS.length} files are back` : 'All files are back'}</h1><p class="lead">${n ? `${left().map((id) => file(id).name).join(', ')} still shows a small stand-in. You find it under Linked files.` : 'The catalogue uses them from where they are now.'}</p><div class="spread">${spread({ lamp: got.lamp && got.lamp.v }, 'span')}</div>`; $$('.pic', box).forEach((p) => { if (left().includes(p.dataset.pic)) $('svg', p).style.filter = 'grayscale(1) opacity(.45)'; }); return; }
+  const many = MISS.filter((id) => got[id] && got[id].many && got[id].v === undefined).length;
+  const title = step === 'looking' ? 'Looking for 4 files' : step === 'missing' ? `${MISS.length} files are missing` : found === 0 ? 'None of the files are in this folder' : many ? 'Which lamp is it?' : n ? `Found ${found} of ${MISS.length} files` : `Found all ${MISS.length} files`;
+  const lead = step === 'missing' ? 'They were moved or renamed since the catalogue was saved. Show one folder, and the others are looked for there too.' : step === 'looking' ? '' : `Looked in ${where.map((d) => DIRS[d][0]).join(' and ')} and every folder inside.`;
+  box.innerHTML = `<h1>${title}</h1>${lead ? `<p class="lead">${lead}</p>` : ''}${step === 'looking' ? `<div class="busy"><p id="ptext" class="ui-muted">0 of ${DIRS[dir][1]} files</p><progress class="ui-progress" max="10" value="0" aria-label="Looking"></progress></div>` : ''}
+    <ul class="items">${[...MISS].sort((a, b) => (step === 'found' ? !!got[a] - !!got[b] || !!(got[b] || {}).many - !!(got[a] || {}).many : 0)).map((id) => { const f = file(id), g = got[id]; return `<li class="${g ? '' : 'is-gone'}">${thumb(id, g && g.v)}<span class="ui-two"><span>${f.name}</span><small>${g ? (g.many ? 'Two files have this name' : g.by || 'Found in ' + DIRS[g.dir][0]) : step === 'found' ? 'Not in this folder' : 'Was in ' + f.dir}</small></span>${g ? (g.many && g.v === undefined ? '' : `<span class="ui-status ui-status--done">Found</span>`) : step === 'found' ? `<button class="ui-btn ui-btn--sm" data-one="${id}">Choose a file</button>` : `<span></span>`}${g && g.many ? `<fieldset class="which"><legend>Choose the picture you had in the catalogue</legend>${[0, 1].map((v) => `<label><input type="radio" name="w" value="${v}"${g.v === v ? ' checked' : ''}><span class="pre">${pic('lamp', v)}</span><span>${v ? 'Final' : 'First try'}<br><small>${v ? '6.4 MB, 27 Dec 2026' : '6.4 MB, 14 Nov 2026. Same date as before'}</small></span></label>`).join('')}</fieldset>` : ''}</li>`; }).join('')}</ul>
+    <div class="foot">${step === 'missing' ? '<button class="ui-btn is-start" data-skip>Open without them</button><button class="ui-btn ui-btn--primary" data-dir>Choose a folder</button>' : step === 'looking' ? '<button class="ui-btn" data-stop>Stop</button>' : `${n ? '<button class="ui-btn is-start" data-dir>Look in another folder</button>' : ''}${found ? `<button class="ui-btn ui-btn--primary" data-use${many ? ' aria-disabled="true"' : ''}>Use ${found === 1 ? 'this file' : `these ${found} files`}</button>` : '<button class="ui-btn" data-skip>Open without them</button>'}`}</div>`;
+}
+const dirs = () => { $('#dirs').innerHTML = DIRS.map((d, i) => `<button aria-pressed="${i === dir}" data-d="${i}">${ui.icon('folder')}<span class="ui-two ui-two--wrap"><span>${d[0]}</span><small>${d[1]} files</small></span></button>`).join(''); };
+let run = 0;
+async function look() {
+  const my = ++run; step = 'looking'; draw(); const total = DIRS[dir][1];
+  for (let i = 1; i <= 10; i++) { await wait(110); if (my !== run) return; const p = Math.round(i * total / 10); $('#ptext').textContent = `${p} of ${total} files`; $('.ui-progress').value = i; }
+  take();
+}
+function take() { where = [...new Set([...where, dir])]; for (const [id, k] of Object.entries(DIRS[dir][2])) if (!got[id]) got[id] = k === 2 ? { dir, many: true } : { dir, v: id === 'lamp' ? 1 : 0 }; step = 'found'; draw(); }
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if ('dir' in d) { dirs(); ui.open('dir', b); } else if (d.d) { dir = +d.d; dirs(); $(`[data-d="${dir}"]`).focus(); }
+  else if (b.id === 'look') { ui.close('dir'); look(); } else if ('stop' in d) { run++; step = where.length ? 'found' : 'missing'; draw(); }
+  else if (d.one) { got[d.one] = { dir: 0, v: 0, by: 'Chosen by you: wall-clock-NEW.jpg' }; draw(); ui.toast(`${file(d.one).name} now uses wall-clock-NEW.jpg`, { action: 'Undo', onAction() { delete got[d.one]; draw(); } }); }
+  else if ('use' in d) { if (b.getAttribute('aria-disabled')) { $('.which input').focus(); ui.toast('Choose one of the two lamps first'); return; } step = 'done'; draw(); }
+  else if ('skip' in d) { step = 'done'; got = {}; draw(); }
+});
+document.addEventListener('change', (e) => { if (e.target.name === 'w') { got.lamp.v = +e.target.value; draw(); $('.which input:checked').focus({ preventScroll: true }); } });
+const st = ui.state; if (st === 'two-with-one-name') { dir = 0; take(); } if (st === 'nothing-found') { dir = 2; take(); } if (st === 'all-found') { dir = 0; take(); got.lamp.v = 1; got.clock = { dir: 0, v: 0, by: 'Chosen by you: wall-clock-NEW.jpg' }; } if (st === 'back-in-the-pages') { dir = 0; take(); got.lamp.v = 0; step = 'done'; }
+draw(); if (st === 'choosing-a-folder') addEventListener('load', () => { dirs(); ui.open('dir'); });
+</script>
+</body>
+</html>

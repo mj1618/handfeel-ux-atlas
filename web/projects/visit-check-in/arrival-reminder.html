@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clock-in reminder on arrival</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1:focus, h2:focus { outline: 0; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+h2 { font-size: var(--fs-16); line-height: var(--lh-16); }
+.pg { max-width: 640px; margin: 0 auto; padding: 32px 24px 56px; display: grid; gap: 32px; }
+.pg > * { min-width: 0; }
+.ask { display: grid; gap: 20px; padding: 24px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); }
+.ask h1 { margin-bottom: 4px; }
+.btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.btns > :first-child { grid-column: 1 / -1; }
+.hd { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line-press); }
+.v { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 64px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.v .got { display: flex; align-items: center; gap: 6px; }
+.v.is-off .plan { color: var(--text-muted); }
+.sg { display: flex; align-items: center; gap: 8px; }
+.when { display: grid; gap: 12px; max-width: 280px; }
+@media (max-width: 640px) { .pg { padding: 20px 16px 40px; gap: 28px; } .ask { padding: 20px 16px; } .v { grid-template-columns: 64px minmax(0, 1fr) auto; } .when { max-width: none; } .sg { flex-direction: column; align-items: flex-end; gap: 4px; } }
+</style>
+</head>
+<body>
+<main class="pg"><section class="ask" id="ask" hidden aria-live="polite"></section>
+  <section><div class="hd"><h2 id="lh" tabindex="-1">Today’s visits</h2><span class="ui-muted" id="n"></span></div><ul id="list"></ul></section>
+  <p class="ui-small ui-muted" id="foot">The phone looks for you only at the addresses of today’s visits. Nobody sees where you are in between.</p></main>
+<div class="ui-popover ui-popover--sheet" id="when" popover aria-label="Another time"><div class="when"><div class="ui-field"><label class="ui-label" for="tm" id="tl">You arrived at</label><div class="ui-combo" data-ui-time="5" data-min="6am" data-max="8pm"><div class="ui-control"><i data-ui-icon="clock"></i><input class="ui-input" id="tm" data-value="9:00 am"></div><div class="ui-listbox" role="listbox" aria-label="Times"></div></div><p class="ui-help">The office sees that you changed it</p></div><button class="ui-btn ui-btn--primary" id="tmok">Use this time</button></div></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+let V, ask, off;
+const base = () => [
+  { t: '7:30 am', n: 'Harold Pym', p: '2 Station Road', a: '7:28 am', b: '8:21 am' }, { t: '9:00 am', n: 'Rose Whitcombe', p: '14 Alder Street' },
+  { t: '10:20 am', n: 'Walter Brandt', p: '8 Mill Lane' }, { t: '11:30 am', n: 'Edith Crane', p: '31 Church Hill' }, { t: '2:00 pm', n: 'Noor Haddad', p: '5 Quarry Close, top bell' }];
+const first = (n) => n.split(' ')[0];
+function drawAsk() {
+  const box = $('#ask');
+  if (!ask) { box.hidden = true; box.style.display = 'none'; return; }
+  const v = V[ask.i], f = first(v.n), inn = ask.k === 'in';
+  box.hidden = false; box.style.display = '';
+  box.innerHTML = ask.k === 'many'
+    ? `<div><h1 tabindex="-1">Confirm your times</h1><p>You did not clock at two visits. These are the times you came and left.</p></div><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" data-a="all">Confirm both visits</button>`
+    : `<div><h1 tabindex="-1">${inn ? `Are you at ${f}’s?` : `Did you leave ${f}’s?`}</h1><p>${inn ? `You got to ${v.p} at ${ask.t}.` : `You were gone from ${v.p} at ${ask.t}.`}</p></div><div class="btns"><button class="ui-btn ui-btn--primary ui-btn--xl" data-a="yes">Clock ${inn ? 'in' : 'out'} at ${ask.t}</button><button class="ui-btn ui-btn--lg" data-ui-popover="when" data-a="other">Another time</button><button class="ui-btn ui-btn--lg" data-a="no">${inn ? 'Not there' : 'Still there'}</button></div>`;
+}
+function drawList() {
+  $('#n').textContent = `${V.filter((v) => v.b && !v.sug).length} of ${V.length} done`;
+  $('#list').innerHTML = V.map((v, i) => { const next = V.findIndex((x) => !x.a) === i && !V.some((x) => x.a && !x.b);
+    const end = v.sug ? `<span class="sg"><span class="ui-num ui-muted">${v.a} to ${v.b}</span><button class="ui-btn ui-btn--sm" data-c="${i}" aria-label="Confirm the times for ${v.n}">Confirm</button></span>`
+      : v.b ? `<span class="got ui-num">${ui.icon('check', 'sm')} ${v.a} to ${v.b}</span>` : v.a ? `<span class="sg"><span class="ui-num">Since ${v.a}</span>${ask ? '' : `<button class="ui-btn" data-o="${i}" aria-label="Clock out at ${v.n}">Clock out</button>`}</span>`
+      : next && !ask ? `<button class="ui-btn${off ? ' ui-btn--primary' : ''}" data-i="${i}" aria-label="Clock in at ${v.n}">Clock in</button>` : '';
+    return `<li class="v"><span class="ui-num plan">${v.t}</span><span class="ui-two ui-two--wrap"><span>${v.n}</span><small>${v.p}</small></span><span>${end}</span></li>`; }).join('');
+  $('#foot').textContent = off ? 'Location is off on this phone, so there are no reminders. Clock in and out by hand.' : 'The phone looks for you only at the addresses of today’s visits. Nobody sees where you are in between.';
+}
+const draw = () => { drawAsk(); drawList(); };
+function set(time, changed) {
+  const old = JSON.stringify([V, ask]), v = V[ask.i], inn = ask.k === 'in'; if (inn) v.a = time; else v.b = time;
+  ask = null; draw(); $('#lh').focus({ preventScroll: true });
+  ui.toast(`Clocked ${inn ? 'in' : 'out'} at ${first(v.n)}’s, ${time}${changed ? '. The office sees the change' : ''}`, { action: 'Undo', onAction() { [V, ask] = JSON.parse(old); draw(); } });
+}
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const { a, i, o, c } = b.dataset;
+  if (a === 'yes') set(ask.t);
+  if (a === 'no') { const k = ask; ask = null; draw(); $('#lh').focus({ preventScroll: true }); ui.toast(k.k === 'in' ? 'Fine. You can clock in from the list' : 'Fine. We ask again when you leave', { action: 'Undo', onAction() { ask = k; draw(); } }); }
+  if (a === 'other') { $('#tl').textContent = ask.k === 'in' ? 'You arrived at' : 'You left at'; $('#tm').closest('.ui-combo').uiSet(ask.t); }
+  if (a === 'all' || c) { const old = JSON.stringify([V, ask]); V.forEach((v, k) => { if (a || k === +c) v.sug = false; }); if (!V.some((v) => v.sug)) ask = null; draw(); $('#lh').focus({ preventScroll: true }); ui.toast(a ? 'Both visits confirmed' : `${first(V[c].n)}’s visit confirmed`, { action: 'Undo', onAction() { [V, ask] = JSON.parse(old); draw(); } }); }
+  if (i || o) ui.toast.clear();
+  const T = [['7:28 am', '8:21 am'], ['9:02 am', '9:58 am'], ['10:19 am', '11:05 am'], ['11:31 am', '12:16 pm'], ['2:01 pm', '2:44 pm']];
+  if (i) { V[i].a = T[i][0]; draw(); ui.settle($('#list')); $(`[data-o="${i}"]`)?.focus(); ui.say('Clocked in'); } if (o) { V[o].b = T[o][1]; draw(); ui.settle($('#list')); $('#lh').focus({ preventScroll: true }); ui.say('Clocked out'); } });
+$('#tmok').addEventListener('click', () => { const box = $('#tm').closest('.ui-combo'), was = ask.t; if (!box.uiValue || $('#tm').getAttribute('aria-invalid') === 'true') { $('#tm').focus(); return; } const t = $('#tm').value; ui.hide($('#when')); set(t, t !== was); });
+document.addEventListener('ui:state', () => { const s = ui.state; V = base(); off = s === 'location-off'; ask = off ? null : { i: 1, k: 'in', t: '9:02 am' };
+  if (s === 'leaving') { V[1].a = '9:02 am'; ask = { i: 1, k: 'out', t: '9:58 am' }; }
+  if (s === 'forgotten') { Object.assign(V[1], { a: '9:02 am', b: '9:58 am' }); Object.assign(V[2], { a: '10:19 am', b: '11:05 am', sug: true }); Object.assign(V[3], { a: '11:31 am', b: '12:16 pm', sug: true }); Object.assign(V[4], { a: '2:01 pm', b: '2:44 pm' }); ask = { i: 2, k: 'many' }; }
+  draw(); });
+</script>
+</body>
+</html>

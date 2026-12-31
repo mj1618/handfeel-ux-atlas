@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scan a code to clock in</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1:focus, h2:focus { outline: 0; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+h2 { font-size: var(--fs-16); line-height: var(--lh-16); }
+.pg { max-width: 460px; margin: 0 auto; padding: 32px 24px 48px; display: grid; gap: 20px; }
+.pg > * { min-width: 0; }
+.cam { position: relative; width: 100%; aspect-ratio: 1; border-radius: var(--r-lg); overflow: hidden; background: var(--strong); }
+.cam svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.cam .wall { fill: color-mix(in oklab, var(--strong) 72%, var(--on-strong)); } .cam .door { fill: color-mix(in oklab, var(--strong) 86%, var(--on-strong)); }
+.cam .tag { fill: oklch(1 0 0); } .cam .ink { fill: oklch(.2 0 0); } .cam text { font: 600 13px var(--font-ui); fill: oklch(.2 0 0); text-anchor: middle; }
+.cam .edge { fill: none; stroke: var(--on-strong); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.is-read .edge { stroke: oklch(.8 .19 150); }
+.res { display: grid; gap: 20px; }
+.res .ui-icon.big { width: 48px; height: 48px; color: var(--good); }
+.code { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: start; }
+.quiet { display: flex; flex-wrap: wrap; gap: 4px 20px; justify-content: center; }
+@media (max-width: 640px) { .pg { padding: 20px 16px 32px; } }
+</style>
+</head>
+<body>
+<main class="pg" id="scan"><header><h1 tabindex="-1" id="h">Rose Whitcombe</h1><p id="sub"></p></header>
+  <div class="cam" id="cam" role="img" aria-label="Camera picture: the tag inside the front door"></div>
+  <div id="msg" role="alert"></div>
+  <button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="read">Scan to clock in</button>
+  <div class="quiet"><button class="ui-btn ui-btn--link" data-a="num" aria-expanded="false" aria-controls="num">Type the number</button><button class="ui-btn ui-btn--link" data-ui-dialog="phone">Use Rose’s phone</button></div>
+  <form id="num" hidden novalidate><div class="ui-field"><label class="ui-label" for="code">Number under the code</label><div class="code"><input class="ui-input ui-input--code" id="code" inputmode="numeric" autocomplete="off" maxlength="6" aria-describedby="ce"><button class="ui-btn ui-btn--lg" id="numgo">Clock in</button></div><p class="ui-error" id="ce" hidden></p></div></form>
+</main>
+<main class="pg" id="done" hidden></main>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="phone"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Clock in from Rose’s phone</h2></div><div class="ui-dialog__body"><ol class="ui-stack" style="list-style:decimal;padding-left:20px"><li>Call <b class="ui-num">1800 555 014</b> from the phone in her home</li><li>Type your staff number, <b class="ui-num">2207</b></li><li>Press 1 for coming, 2 for leaving</li></ol></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" data-ui-close>Close</button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+let inn, tag, offline, who;
+// A pattern that looks like a code; it holds nothing
+function qr(seed) { let s = seed, d = ''; const N = 21, on = (x, y) => { const f = (a, b) => { const u = x - a, v = y - b; if (u < -1 || v < -1 || u > 7 || v > 7) return null; if (u < 0 || v < 0 || u > 6 || v > 6) return false; return u === 0 || v === 0 || u === 6 || v === 6 || (u > 1 && u < 5 && v > 1 && v < 5); }; return f(0, 0) ?? f(14, 0) ?? f(0, 14); };
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { s = (s * 1103515245 + 12345) % 2147483648; if (on(x, y) ?? s / 2147483648 > .52) d += `M${118 + x * 7.8} ${92 + y * 7.8}h7.9v7.9h-7.9z`; } return d; }
+function cam(number) { $('#cam').classList.remove('is-read'); $('#cam').innerHTML = `<svg viewBox="0 0 400 400" aria-hidden="true"><path class="wall" d="M0 0h400v400H0z"/><path class="door" d="M0 0h46v400H0zM354 0h46v400h-46z"/><rect class="tag" x="96" y="70" width="208" height="234" rx="12"/><path class="ink" d="${qr(+number)}"/><text x="200" y="286" font-size="16">${number.slice(0, 3)} ${number.slice(3)}</text><path class="edge" d="M74 104V60a12 12 0 0112-12h44M270 48h44a12 12 0 0112 12v44M326 270v44a12 12 0 01-12 12h-44M130 326H86a12 12 0 01-12-12v-44"/></svg>`; }
+function draw() {
+  $('#scan').hidden = false; $('#scan').style.display = ''; $('#done').hidden = true; $('#done').style.display = 'none'; $('#msg').innerHTML = '';
+  $('#h').textContent = who; $('#sub').textContent = inn ? 'Scan the tag again before you leave' : 'Scan the tag inside the front door';
+  $('#read').textContent = inn ? 'Scan to clock out' : 'Scan to clock in'; $('#numgo').textContent = inn ? 'Clock out' : 'Clock in';
+  cam(tag);
+}
+function ok() {
+  $('#cam').classList.add('is-read'); const out = inn; inn = !inn;
+  $('#scan').hidden = true; $('#scan').style.display = 'none'; $('#done').hidden = false; $('#done').style.display = '';
+  const wb = who.startsWith('Walter');
+  $('#done').innerHTML = `<div class="res">${ui.icon('check-circle').replace('ui-icon', 'ui-icon big')}<div><h1 tabindex="-1">Clocked ${out ? 'out' : 'in'} ${out ? (wb ? '11:05' : '9:57') : (wb ? '10:19' : '9:02')} am</h1><p>${who}${out ? ', 55 minutes'.replace('55', wb ? '46' : '55') : ''}</p>${offline ? '<p class="ui-muted">Saved on this phone. It is sent when you have a connection.</p>' : ''}</div>${out ? '<button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" data-a="next">Next visit</button>' : '<button class="ui-btn ui-btn--xl ui-btn--block" data-a="leave">Scan to clock out</button>'}</div>`;
+  ui.settle($('#done')); $('#done h1').focus({ preventScroll: true }); scrollTo(0, 0);
+}
+const wrong = () => { $('#msg').innerHTML = `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">This is Walter Brandt’s tag</p><p>His visit is at 10:20 am. Rose is at 9:00 am.</p></div></div><button class="ui-btn ui-btn--lg ui-btn--block" style="margin-top:12px" data-a="walter">Clock in at Walter’s</button>`; };
+$('#read').addEventListener('click', () => { if (tag === '730418' && who.startsWith('Rose')) { wrong(); return; } ok(); });
+$('#num').addEventListener('submit', (e) => { e.preventDefault(); const v = $('#code').value.replace(/\D/g, ''), err = (t) => { $('#ce').textContent = t; $('#ce').hidden = false; $('#code').setAttribute('aria-invalid', 'true'); $('#code').focus(); }; if (v.length < 6) return err('The number has 6 digits'); if (v === '730418' && who.startsWith('Rose')) { $('#ce').hidden = true; return wrong(); } if (v !== (who.startsWith('Rose') ? '482915' : '730418')) return err('No tag has this number. Check the digits'); $('#ce').hidden = true; $('#code').removeAttribute('aria-invalid'); ok(); });
+const showNum = (on) => { $('#num').hidden = !on; $('[data-a=num]').setAttribute('aria-expanded', on); };
+document.addEventListener('click', (e) => { const a = e.target.closest('[data-a]')?.dataset.a;
+  if (a === 'num') { showNum($('#num').hidden); if (!$('#num').hidden) $('#code').focus(); }
+  if (a === 'walter') { who = 'Walter Brandt'; tag = '730418'; ok(); }
+  if (a === 'leave') { $('#code').value = ''; showNum(false); draw(); ui.settle($('#scan')); $('#h').focus({ preventScroll: true }); }
+  if (a === 'next') { const r = who.startsWith('Rose'); who = r ? 'Walter Brandt' : 'Rose Whitcombe'; tag = r ? '730418' : '482915'; inn = false; $('#code').value = ''; showNum(false); draw(); ui.settle($('#scan')); $('#h').focus({ preventScroll: true }); } });
+document.addEventListener('ui:state', () => { const s = ui.state; who = 'Rose Whitcombe'; tag = s === 'other-tag' ? '730418' : '482915'; offline = s === 'offline'; inn = s === 'leaving'; showNum(s === 'typed'); draw(); if (s === 'other-tag') wrong(); if (offline) ok(); });
+</script>
+</body>
+</html>

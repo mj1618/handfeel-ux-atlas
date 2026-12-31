@@ -71,6 +71,7 @@ The list fills the screen. A place opens the file full size, with Back and the a
 
 - terminal: A list that narrows as you type, with the file beside it. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/fuzzy-finder-preview/)
 - phone: Field on top, places by file, each opens full size. See [Search on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/search-boxes-on-phone/component.json): The search field sits at the bottom, above the keyboard, and one search covers customers, items and orders. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/search-boxes-on-phone/)
+- Equivalent to [Code search page with filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-navigation/code-search-page.md) in Find your way in code: Type a name: where it is made comes first, then each file with its lines and one line around.
 
 ## Also consider
 

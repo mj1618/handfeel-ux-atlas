@@ -92,3 +92,4 @@ Picture on top, the size under it, then the settings. The button stays at the bo
 - [Render queue](https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets/render-queue.md): Exports waiting, being made, ready or failed, in one list that you can reorder.
 - [Export for social platforms](https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets/export-for-platform.md): Tick where it will be shown. Size, format and crop follow, and you see each one.
 - [Export progress, then share](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors/export-and-share.md) in Video editors: Shows how far the film is. Copy the link or address the email while you wait.
+- Alternative to [One archive file with everything inside](https://mj1618.github.io/handfeel-ux-atlas/index/types/linked-project-files/one-archive-file.md) in Linked files of a project: Everything in one file. A bar shows what makes it large and whether it still fits in an email.

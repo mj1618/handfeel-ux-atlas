@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare similar shots side by side</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 24px; background: var(--bg); }
+  .ed { max-width: 1160px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .ed__top { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; padding: 10px 16px; border-bottom: 1px solid var(--line); min-height: 57px; } .ed__top h1 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); } .ed__top .is-end { margin-left: auto; display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .ph { display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: 4px; background: var(--surface-2); }
+  .stars { display: inline-flex; } .stars button { display: grid; place-items: center; width: 28px; height: 32px; padding: 0; border: 0; background: none; color: var(--line-field); cursor: pointer; border-radius: var(--r-sm); } .stars button.is-full { color: var(--text); } .stars button.is-full .ui-icon { fill: currentColor; } .stars button:focus-visible { outline: 2px solid var(--accent); } .stars button:hover { color: var(--text); }
+  .lab { display: inline-block; width: 12px; height: 12px; border-radius: 50%; flex: none; } .lab--red { background: var(--bad); } .lab--yellow { background: var(--warn); } .lab--green { background: var(--good); } .lab--blue { background: var(--info); }
+  @media (max-width: 859px) { body { padding: 0; background: var(--surface); } .ed { border: 0; border-radius: 0; } }
+  .rows { --n: 2; --h: max(180px, calc((100vh - 316px) / 2)); display: grid; gap: 12px; padding: 16px; margin: 0 auto; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); max-width: calc(var(--h) * 8 / 3 + 68px); }
+  .rows[data-n="3"] { --n: 3; max-width: none; } .rows[data-n="2"] { max-width: calc((100vh - 280px) * 8 / 3); } .rows[data-n="1"] { --n: 1; max-width: calc((100vh - 280px) * 4 / 3); }
+  .shot { position: relative; min-width: 0; border-radius: 10px; padding: 6px; } .shot.is-kept { box-shadow: inset 0 0 0 3px var(--primary); } .win { position: relative; overflow: hidden; border-radius: 6px; cursor: zoom-in; aspect-ratio: 4 / 3; touch-action: none; } .win.is-near { cursor: grab; } .win .ph { transform-origin: 0 0; border-radius: 0; height: 100%; } .win:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .shot__b { display: flex; align-items: center; gap: 6px; padding-top: 6px; } .shot__b .ui-btn--toggle { flex: 1; } .shot__b kbd { margin-left: 4px; }
+  #end-t { outline: 0; } .foot { position: sticky; bottom: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 16px; border-top: 1px solid var(--line); background: var(--surface); border-radius: 0 0 var(--r-lg) var(--r-lg); } .foot .is-end { margin-left: auto; display: flex; gap: 8px; } .end { padding: 48px 16px; }
+  @media (max-width: 859px) { .rows[data-n] { padding: 10px; gap: 6px; max-width: none; } .rows[data-n="3"] { --n: 2; } .shot { padding: 4px; } .shot__b kbd { display: none; } .shot__b { gap: 2px; } #near span { display: none; } #what { order: 3; flex: 1 1 100%; margin-top: -8px; } .rows[data-n="2"] { --n: 1; } .foot .is-end { width: 100%; } .foot .is-end .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ed">
+  <header class="ed__top"><h1 id="n"></h1><span class="ui-muted ui-small" id="what"></span><span class="is-end"><button class="ui-btn ui-btn--toggle" id="near" type="button" aria-label="Look close" aria-pressed="false" data-ui-tip="Look close" data-ui-tip-key="z" data-ui-tip-side="bottom"><i data-ui-icon="search sm"></i><span>Look close</span></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" type="button" data-ui-tip="Undo" data-ui-tip-key="mod+z" data-ui-key="mod+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="undo"></i></button></span></header>
+  <div id="work"><div class="rows" id="rows"></div>
+    <div class="foot" data-ui-foot><button class="ui-btn ui-btn--link" id="bring" type="button" hidden></button><span class="is-end"><button class="ui-btn" id="skip" type="button">Decide later</button><button class="ui-btn ui-btn--primary" id="next" type="button"></button></span></div></div>
+  <div class="ui-empty end" id="end" hidden><h2 id="end-t" tabindex="-1" style="margin:0"></h2><p id="end-p"></p><div class="ui-empty__actions"><button class="ui-btn" id="more" type="button"></button></div></div>
+</main>
+<script>
+/* The pictures are painted here, so nothing has to be loaded. Their colours belong to the picture and stay the same in every theme. */
+const tone = (v, a = 1) => `rgb(${v.map(Math.round).join(' ')} / ${a})`, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+const WHITE = [255, 255, 255], DARK = [24, 20, 18], rng = (r) => () => (r = r * 16807 % 2147483647) / 2147483647;
+const sheet = (w, h) => Object.assign(document.createElement('canvas'), { width: Math.round(w), height: Math.round(h) });
+function lin(c, x, y, a, b, stops) { const g = c.createLinearGradient(x, y, a, b); for (const [t, v, o = 1] of stops) g.addColorStop(t, tone(v, o)); return g; }
+/* A soft dark or light patch: the shape itself is drawn far outside, only its blurred shadow lands in the picture. */
+function soft(c, k, blur, col, a, draw) { c.save(); c.shadowColor = tone(col, a); c.shadowBlur = blur * k; c.shadowOffsetX = 6000 * k; c.fillStyle = tone(DARK); c.translate(-6000, 0); c.beginPath(); draw(c); c.fill(); c.restore(); }
+const oval = (c, x, y, rx, ry) => { c.moveTo(x + rx, y); c.ellipse(x, y, rx, ry, 0, 0, 7); };
+/* A turned body, light from the left: profile is [[half width, y], ...] from top to bottom. */
+function turned(c, prof, col, { ry = .16, gloss = .5, clear = false } = {}) {
+  const w = Math.max(...prof.map((p) => p[0])), [tw, ty] = prof[0], [bw, by] = prof.at(-1);
+  c.beginPath(); c.moveTo(-tw, ty); let px = tw, py = ty; for (const [x, y] of prof.slice(1)) { const m = (py + y) / 2; c.bezierCurveTo(-px, m, -x, m, -x, y); px = x; py = y; }
+  c.ellipse(0, by, bw, bw * ry, 0, Math.PI, 0, true); for (let i = prof.length - 2; i >= 0; i--) { const [x, y] = prof[i], m = (py + y) / 2; c.bezierCurveTo(px, m, x, m, x, y); px = x; py = y; } c.ellipse(0, ty, tw, tw * ry, 0, 0, Math.PI); c.closePath();
+  c.fillStyle = tone(col); c.fill();
+  c.fillStyle = lin(c, -w, 0, w, 0, clear ? [[0, DARK, .55], [.1, DARK, .1], [.3, WHITE, .12], [.55, DARK, .06], [.86, DARK, .42], [.95, WHITE, .1], [1, DARK, .5]] : [[0, DARK, .2], [.22, WHITE, .2], [.42, WHITE, .02], [.72, DARK, .24], [.94, DARK, .46], [1, DARK, .36]]); c.fill();
+  c.fillStyle = lin(c, 0, ty, 0, by, [[0, WHITE, .1], [.6, DARK, 0], [1, DARK, .22]]); c.fill();
+  if (gloss) { c.save(); c.clip(); c.filter = 'none'; c.fillStyle = lin(c, -w * .74, 0, -w * .44, 0, [[0, WHITE, 0], [.35, WHITE, gloss], [.6, WHITE, gloss * .8], [1, WHITE, 0]]); c.fillRect(-w * .74, ty + (by - ty) * .06, w * .3, (by - ty) * .82); c.restore(); }
+}
+function rim(c, y, w, ry, col, inside) { c.beginPath(); oval(c, 0, y, w, w * ry); c.fillStyle = tone(mix(col, WHITE, .25)); c.fill(); c.beginPath(); oval(c, 0, y + w * .012, w * .92, w * ry * .88); c.fillStyle = tone(inside); c.fill(); c.fillStyle = lin(c, -w, 0, w, 0, [[0, DARK, .45], [.6, DARK, .08], [1, WHITE, .14]]); c.fill(); }
+function leaf(c, x, y, ang, len, wid, col, vein = true) {
+  c.save(); c.translate(x, y); c.rotate(ang); const half = (s) => { c.beginPath(); c.moveTo(0, 0); c.bezierCurveTo(len * .25, s * wid, len * .75, s * wid * .9, len, 0); c.closePath(); };
+  half(-1); c.fillStyle = tone(mix(col, WHITE, .13)); c.fill(); half(1); c.fillStyle = tone(mix(col, DARK, .16)); c.fill();
+  if (vein) { c.strokeStyle = tone(mix(col, WHITE, .4), .7); c.lineWidth = 1.2; c.beginPath(); c.moveTo(0, 0); c.lineTo(len * .95, 0); c.stroke(); } c.restore();
+}
+const words = (c, t, x, y, px, col, { font = 'Georgia, "Times New Roman", serif', w = 400, max } = {}) => { c.font = `${w} ${px}px ${font}`; c.textAlign = 'center'; c.fillStyle = tone(col); c.fillText(t, x, y, max); };
+const SANS = 'system-ui, "Helvetica Neue", Arial, sans-serif';
+/* Each thing stands on 0,0 and is about 300 high. */
+const THINGS = {
+  spray(c, o = {}) {
+    const g = o.col ?? [150, 74, 26]; c.fillStyle = tone([34, 32, 32]);
+    turned(c, [[12, -330], [12, -300]], [44, 42, 42], { gloss: .3 }); c.beginPath(); c.roundRect(-58, -346, 84, 22, 8); c.fillStyle = lin(c, 0, -346, 0, -324, [[0, [92, 88, 88]], [.4, [46, 44, 44]], [1, [26, 24, 24]]]); c.fill(); c.beginPath(); c.roundRect(-66, -342, 12, 11, 3); c.fill();
+    turned(c, [[30, -304], [30, -262]], [40, 38, 38], { gloss: .35 }); for (let i = -4; i < 5; i++) { c.fillStyle = tone(DARK, .3); c.fillRect(i * 6.6, -300, 1.4, 38); }
+    turned(c, [[26, -262], [30, -250], [78, -206], [80, -190], [80, -12], [74, 0]], g, { clear: true, gloss: .5 });
+    c.save(); c.beginPath(); c.rect(-80, -168, 160, 122); c.clip(); c.fillStyle = tone([246, 240, 226]); c.beginPath(); c.moveTo(-80, -168); c.quadraticCurveTo(0, -158, 80, -168); c.lineTo(80, -56); c.quadraticCurveTo(0, -38, -80, -56); c.closePath(); c.fill();
+    c.fillStyle = lin(c, -80, 0, 80, 0, [[0, DARK, .34], [.24, WHITE, .3], [.5, DARK, .02], [.8, DARK, .2], [1, DARK, .5]]); c.fill(); c.restore();
+    words(c, 'Cedar', -2, -114, 34, [48, 42, 36]); words(c, 'and citrus', -2, -92, 17, [48, 42, 36]); words(c, 'Room spray 250 ml', -2, -66, 10.5, [90, 80, 70], { font: SANS });
+  },
+  mug(c, o = {}) {
+    const g = o.col ?? [206, 116, 84]; c.lineCap = 'round'; for (const [w, m] of [[26, .3], [20, 0], [8, -.25]]) { c.strokeStyle = tone(m > 0 ? mix(g, DARK, m) : mix(g, WHITE, -m)); c.lineWidth = w; c.beginPath(); c.moveTo(84, -140); c.bezierCurveTo(168, -150, 160, -30, 80, -42); c.stroke(); }
+    turned(c, [[92, -176], [94, -150], [90, -30], [70, 0]], g, { gloss: .4 }); rim(c, -176, 92, .2, g, [74, 42, 26]);
+    const r = rng(9); for (let i = 0; i < 70; i++) { c.fillStyle = tone(DARK, .3); c.beginPath(); oval(c, (r() - .5) * 168, -14 - r() * 138, .8 + r(), .8 + r()); c.fill(); }
+  },
+  vase(c, o = {}) {
+    const g = o.col ?? [232, 222, 206], r = rng(o.seed ?? 5), n = o.stems ?? 9;
+    for (let i = 0; i < n; i++) { const a = -Math.PI / 2 + (i - (n - 1) / 2) * .17 + (r() - .5) * .08, L = 150 + r() * 80, x = Math.cos(a) * L, y = -205 + Math.sin(a) * L; c.strokeStyle = tone([136, 112, 78]); c.lineWidth = 2.6; c.beginPath(); c.moveTo((i - n / 2) * 3, -200); c.quadraticCurveTo(x * .3, y * .6 - 90, x, y); c.stroke();
+      for (let j = 0; j < 11; j++) { const t = .42 + j * .055, px = x * t * (.6 + t * .4), py = -200 + (y + 200) * t; leaf(c, px, py, a + (j % 2 ? .75 : -.75), 36 - j, 9, o.leaf ?? [112, 138, 104], false); } }
+    turned(c, [[30, -214], [26, -186], [78, -96], [72, -30], [46, 0]], g, { gloss: .22 }); rim(c, -214, 30, .2, g, [70, 60, 50]);
+  },
+  candle(c, o = {}) {
+    const g = o.col ?? [238, 230, 214]; turned(c, [[78, -168], [78, -8], [70, 0]], g, { gloss: .5 }); rim(c, -168, 78, .2, [250, 246, 238], [250, 238, 208]);
+    c.strokeStyle = tone(DARK); c.lineWidth = 3; c.beginPath(); c.moveTo(0, -164); c.lineTo(1, -184); c.stroke();
+    if (o.lit !== false) { const fl = c.createRadialGradient(0, -200, 2, 0, -200, 120); fl.addColorStop(0, tone([255, 214, 120], .85)); fl.addColorStop(.25, tone([255, 190, 90], .28)); fl.addColorStop(1, tone([255, 180, 80], 0)); c.fillStyle = fl; c.fillRect(-120, -320, 240, 240); c.fillStyle = lin(c, 0, -228, 0, -178, [[0, [255, 226, 140]], [.6, [255, 246, 214]], [1, [240, 150, 60]]]); c.beginPath(); c.moveTo(0, -230); c.bezierCurveTo(14, -204, 12, -182, 0, -180); c.bezierCurveTo(-12, -182, -12, -204, 0, -230); c.fill(); }
+    c.fillStyle = tone([62, 74, 66]); c.beginPath(); c.roundRect(-44, -116, 84, 66, 3); c.fill(); words(c, 'Fig', -2, -82, 26, [240, 232, 214]); words(c, '40 hours', -2, -64, 10.5, [214, 208, 190], { font: SANS });
+  },
+  bowl(c, o = {}) {
+    const g = o.col ?? [74, 104, 128], f = o.fruit ?? [236, 142, 40]; for (const [x, y, r] of [[-62, -118, 42], [58, -120, 44], [-4, -140, 47], [-30, -112, 42], [30, -108, 42]]) { const a = c.createRadialGradient(x - r * .35, y - r * .4, r * .1, x, y, r); a.addColorStop(0, tone(mix(f, WHITE, .5))); a.addColorStop(.35, tone(f)); a.addColorStop(1, tone(mix(f, DARK, .42))); c.fillStyle = a; c.beginPath(); oval(c, x, y, r, r); c.fill(); }
+    leaf(c, 0, -184, -.5, 52, 13, [84, 128, 72]); turned(c, [[132, -104], [120, -56], [70, -10], [52, 0]], g, { ry: .12, gloss: .3 });
+  },
+  plant(c, o = {}) {
+    const g = o.col ?? [212, 128, 92], G = [66, 120, 82]; for (const [a, l, w, m] of [[-2.75, 150, 30, .1], [-.4, 156, 30, -.1], [-2.4, 180, 32, 0], [-.75, 178, 32, .1], [-2.05, 200, 34, -.08], [-1.1, 200, 34, 0], [-1.6, 212, 36, .06], [-1.85, 150, 30, -.12], [-1.3, 146, 30, .14]]) leaf(c, 0, -124, a, l, w, m > 0 ? mix(G, WHITE, m) : mix(G, DARK, -m));
+    turned(c, [[88, -132], [84, -104], [62, 0]], g, { gloss: .12 }); c.save(); c.translate(0, -6); turned(c, [[94, -140], [94, -108]], g, { ry: .13, gloss: .12 }); c.restore();
+  },
+};
+const FOOT = { spray: 82, mug: 88, vase: 62, candle: 80, bowl: 74, plant: 70 };
+function room(c, k, w, h, { wall = [126, 164, 154], table = [214, 188, 156], line = .74, light = .5 } = {}) {
+  const y = h * line; c.fillStyle = lin(c, 0, 0, w, h, [[0, mix(wall, WHITE, .2)], [.5, wall], [1, mix(wall, DARK, .26)]]); c.fillRect(0, 0, w, h);
+  if (light) soft(c, k, 26, [255, 244, 214], light, (q) => { for (const i of [0, 1]) { const x = w * (.1 + i * .24); q.moveTo(x, h * .02); q.lineTo(x + w * .19, h * .06); q.lineTo(x + w * .33, y * .93); q.lineTo(x + w * .14, y * .88); q.closePath(); } });
+  c.fillStyle = lin(c, 0, y, 0, h, [[0, mix(table, DARK, .16)], [.08, table], [1, mix(table, WHITE, .12)]]); c.fillRect(0, y, w, h - y); soft(c, k, 14, DARK, .28, (q) => q.rect(-40, y - 5, w + 80, 8));
+}
+function grain(c, w, h, amount = 8, seed = 7) { const r = rng(seed), im = c.getImageData(0, 0, w, h), d = im.data; for (let i = 0; i < d.length; i += 4) if (d[i + 3]) { const g = (r() - .5) * amount; d[i] += g; d[i + 1] += g; d[i + 2] += g; } c.putImageData(im, 0, 0); }
+</script>
+<script>
+/* A product shoot: 24 photos of eight set-ups, with the faults real shoots have. */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], small = matchMedia('(max-width: 859px)');
+const SETS = [
+  ['spray', 'Cedar room spray', [126, 164, 154], [{}, { blur: 7 }, { dark: .55 }, { tilt: 5 }], ['room spray', 'cedar', 'bottle']],
+  ['mug', 'Clay mug', [228, 208, 178], [{}, { x: 60, scale: .86 }, { blur: 5, x: -14 }], ['mug', 'kitchen', 'ceramic']],
+  ['vase', 'Eucalyptus in a vase', [208, 154, 126], [{}, { x: -40, seed: 11 }, { dark: .5, seed: 11 }, { cut: 1 }], ['vase', 'living room', 'ceramic']],
+  ['candle', 'Fig candle', [92, 108, 124], [{}, { lit: false }, { blur: 6 }, { tilt: -4, x: 20 }], ['candle', 'fig', 'living room']],
+  ['bowl', 'Fruit bowl with oranges', [234, 218, 194], [{}, { x: 40, scale: .84 }, { light: 1 }], ['bowl', 'kitchen', 'ceramic']],
+  ['plant', 'Plant in a clay pot', [192, 206, 212], [{}, { x: -50 }, { dark: .5 }], ['plant', 'living room', 'clay']],
+  ['mug', 'Blue mug', [214, 190, 176], [{ col: [92, 122, 150] }, { col: [92, 122, 150], x: 50, scale: .9 }], ['mug', 'kitchen', 'ceramic']],
+  ['candle', 'Rose candle', [176, 150, 156], [{ col: [214, 160, 156] }], ['candle', 'rose', 'bedroom']],
+];
+const PHOTOS = SETS.flatMap(([thing, name, wall, shots, words], g) => shots.map((o) => ({ thing, name, wall, o, g, words })));
+PHOTOS.forEach((p, i) => { Object.assign(p, { id: i, file: `HS-${1041 + i}.jpg`, stars: 0, flag: '', label: '', keywords: [], time: `${9 + (i / 9 | 0)}:${String(8 + (i * 7) % 50).padStart(2, '0')} am` }); });
+const FULL = 1000;
+function shoot(p, w) {
+  const h = Math.round(w * .75), k = w / 800, o = p.o, s = sheet(w, h), c = s.getContext('2d', { willReadFrequently: true }); c.save(); c.scale(k, k);
+  if (o.tilt) { c.translate(400, 300); c.rotate(o.tilt * Math.PI / 180); c.scale(1.12, 1.12); c.translate(-400, -300); }
+  room(c, k, 800, 600, { wall: p.wall, line: .72 }); const x = 400 + (o.x ?? 0) + (o.cut ? 330 : 0), z = ({ spray: 1.24, vase: 1.06, plant: 1.24 }[p.thing] ?? 1.42) * (o.scale ?? 1), y = 516; soft(c, k, 18, DARK, .5, (q) => oval(q, x + 58 * z, y - 2, FOOT[p.thing] * 1.45 * z, 17 * z)); c.translate(x, y); c.scale(z, z); THINGS[p.thing](c, o); c.restore();
+  if (o.dark) { c.fillStyle = tone([10, 10, 20], o.dark); c.fillRect(0, 0, w, h); } if (o.light) { c.globalCompositeOperation = 'screen'; c.fillStyle = tone([150, 146, 138]); c.fillRect(0, 0, w, h); c.globalCompositeOperation = 'source-over'; }
+  if (o.blur) { const t = sheet(w, h), q = t.getContext('2d'), n = 14; for (let i = 0; i < n; i++) { q.globalAlpha = 1 / (i + 1); q.drawImage(s, (i - n / 2) * o.blur * k * .42, (i - n / 2) * o.blur * k * .12); } c.drawImage(t, 0, 0); }
+  grain(c, w, h, 9, 7 + p.id); return s;
+}
+const roll = new Map(), print = (id, w) => { const key = id + '/' + w; if (!roll.has(key)) { if (w > 500) for (const k of [...roll.keys()].filter((x) => x.endsWith('/' + w)).slice(0, -7)) roll.delete(k); roll.set(key, shoot(PHOTOS[id], w)); } return roll.get(key); };
+/* <canvas data-ph="3"> becomes photo 3; the small ones are painted a few at a time, those in view first. */
+const FAULT = (o) => o.blur ? ', blurred' : o.dark ? ', too dark' : o.light ? ', too bright' : o.tilt ? ', crooked' : o.cut ? ', cut off' : '', say = (p) => `${p.name}${FAULT(p.o)}`;
+const pic = (id, w = 320, more = '') => `<canvas class="ph" data-ph="${id}" width="${w}" height="${w * .75}" role="img" aria-label="${say(PHOTOS[id])}" ${more}></canvas>`;
+const fillOne = (c) => { if (c.dataset.done === c.dataset.ph) return; c.getContext('2d').drawImage(print(+c.dataset.ph, c.width), 0, 0); c.dataset.done = c.dataset.ph; };
+let due = 0; function develop(root = document) { const todo = $$('canvas[data-ph]', root).filter((c) => c.dataset.done !== c.dataset.ph); todo.forEach((c) => { if (roll.has(c.dataset.ph + '/' + c.width)) fillOne(c); }); cancelAnimationFrame(due); (function next() { const t = performance.now(); while (todo.length && performance.now() - t < 14) { const c = todo.shift(); if (c.isConnected) fillOne(c); } if (todo.length) due = requestAnimationFrame(next); })(); }
+const FLAGS = { pick: 'Keep', reject: 'Reject' }, LABELS = [['red', 'Retouch', '6'], ['yellow', 'Crop', '7'], ['green', 'Ready', '8'], ['blue', 'Ask client', '9']], labelName = (k) => LABELS.find((l) => l[0] === k)?.[1];
+const starRow = (n, of) => `<span class="stars" role="group" aria-label="Stars${of ? ' for ' + of : ''}, ${n} of 5">${[1, 2, 3, 4, 5].map((i) => `<button type="button" data-star="${i}" aria-label="${i} star${i > 1 ? 's' : ''}" aria-pressed="${n === i}" class="${i <= n ? 'is-full' : ''}">${ui.icon('star', 'sm')}</button>`).join('')}</span>`;
+const plural = (n, w = 'photo') => `${n} ${w}${n === 1 ? '' : 's'}`, typing = () => document.activeElement?.matches('input:not([type=checkbox]):not([type=radio]):not([type=range]), textarea') || !!$('dialog[open], .ui-menu:popover-open, .ui-popover:popover-open');
+/* Undo for marks: each step holds what the photos were before. */
+const past = []; const remember = (ids, at) => past.push({ at, was: ids.map((i) => [i, (({ stars, flag, label, keywords, title, about, creator, rights }) => ({ stars, flag, label, keywords: [...keywords], title, about, creator, rights }))(PHOTOS[i])]) }), takeBack = () => { const s = past.pop(); if (!s) return null; s.was.forEach(([i, o]) => Object.assign(PHOTOS[i], o)); return s; };
+</script>
+<script>
+/* Shots of one set-up, taken within seconds, make a group. A photo without a sister needs no comparing. */
+const GROUPS = [...new Set(PHOTOS.map((x) => x.g))].map((g) => PHOTOS.filter((x) => x.g === g).map((x) => x.id)).filter((l) => l.length > 1);
+let queue = GROUPS.map((_, i) => i), g = 0, away = new Set(), kept = new Set(), zoom = null; const back = []; const ids = () => GROUPS[g], up = () => ids().filter((i) => !away.has(i));
+const save = () => { back.push(JSON.stringify([queue, g, [...away], [...kept], PHOTOS.map((x) => x.flag)])); };
+function draw(focus) {
+  $('#undo').disabled = !back.length; $('#work').hidden = g < 0; $('#end').hidden = g >= 0; $('#near').hidden = g < 0;
+  if (g < 0) { const k = PHOTOS.filter((x) => x.flag === 'pick').length, r = PHOTOS.filter((x) => x.flag === 'reject').length, later = GROUPS.filter((l) => l.every((i) => !PHOTOS[i].flag)).length; $('#n').textContent = 'Autumn shoot'; $('#what').textContent = ''; $('#end-t').textContent = later ? `${plural(later, 'group')} left to decide` : 'All groups are decided'; $('#end-p').textContent = `${k} photos kept, ${r} rejected. Rejected photos are not deleted.`; $('#more').hidden = !later; $('#more').textContent = 'Go through what is left'; return; }
+  const n = up().length; $('#n').textContent = `Group ${g + 1} of ${GROUPS.length}`; $('#what').textContent = `${PHOTOS[ids()[0]].name}, ${ids().length} shots`; const r = $('#rows'); r.dataset.n = n;
+  r.innerHTML = up().map((i) => { const no = ids().indexOf(i) + 1, x = PHOTOS[i]; return `<div class="shot${kept.has(i) ? ' is-kept' : ''}" data-i="${i}"><div class="win${zoom ? ' is-near' : ''}" tabindex="0" role="group" aria-label="Shot ${no}, ${say(x)}">${pic(i, FULL)}</div><div class="shot__b"><button class="ui-btn ui-btn--toggle" type="button" data-keep aria-pressed="${kept.has(i)}">${ui.icon('check', 'sm')}${kept.has(i) ? 'Kept' : 'Keep'} <kbd class="ui-kbd">${no}</kbd></button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-away aria-label="Put shot ${no} away"${n < 2 ? ' disabled' : ''} data-ui-tip="Put away">${ui.icon('x')}</button></div></div>`; }).join('');
+  develop(r); move(); const out = ids().length - n; $('#bring').hidden = !out; $('#bring').textContent = `Bring back ${plural(out, 'shot')}`; $('#near').setAttribute('aria-pressed', !!zoom); const rest = ids().length - kept.size; $('#next').textContent = kept.size ? (rest ? `Keep ${kept.size}, reject ${rest}` : `Keep all ${kept.size}`) : `Reject all ${ids().length}`; $('#next').classList.toggle('ui-btn--primary', kept.size > 0);
+  if (focus) $(`[data-i="${focus.i}"] ${focus.s}`)?.focus();
+}
+/* One point and one size for all shots: what is under the finger here is what you see in the others. */
+const NEAR = 3.2, move = () => $$('.win').forEach((w) => { const c = $('.ph', w); c.style.transform = zoom ? `translate(${(.5 - zoom.x * NEAR) * 100}%, ${(.5 - zoom.y * NEAR) * 100}%) scale(${NEAR})` : ''; });
+const hold = (z) => ({ x: clamp(z.x, .5 / NEAR, 1 - .5 / NEAR), y: clamp(z.y, .5 / NEAR, 1 - .5 / NEAR) }), near = (z) => { zoom = z && hold(z); $$('.win').forEach((w) => w.classList.toggle('is-near', !!z)); $('#near').setAttribute('aria-pressed', !!z); move(); ui.say(z ? 'Close' : 'Whole photos'); };
+const middle = () => ({ x: .5, y: .62 });
+$('#near').onclick = () => near(zoom ? null : middle());
+let drag = null; $('#rows').addEventListener('pointerdown', (e) => { const w = e.target.closest('.win'); if (!w || e.button) return; drag = { w, x: e.clientX, y: e.clientY, z: zoom, far: false }; w.setPointerCapture(e.pointerId); });
+$('#rows').addEventListener('pointermove', (e) => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.hypot(dx, dy) > 5) drag.far = true; if (drag.far && drag.z) { const c = $('.ph', drag.w); zoom = hold({ x: drag.z.x - dx / c.offsetWidth / NEAR, y: drag.z.y - dy / c.offsetHeight / NEAR }); move(); } });
+$('#rows').addEventListener('pointerup', (e) => { const d = drag; drag = null; if (!d || d.far) return; if (zoom) return near(null); const r = $('.ph', d.w).getBoundingClientRect(); near({ x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height }); }); $('#rows').addEventListener('pointercancel', () => { drag = null; });
+const keepIt = (i) => { save(); kept.has(i) ? kept.delete(i) : kept.add(i); away.delete(i); draw({ i, s: '[data-keep]' }); ui.say(kept.has(i) ? 'Kept' : 'Not kept'); }, putAway = (i) => { if (up().length < 2) return; save(); const l = up(), n = l[l.indexOf(i) + 1] ?? l[l.indexOf(i) - 1]; away.add(i); kept.delete(i); draw({ i: n, s: '[data-away]' }); if (document.activeElement === document.body) $(`[data-i="${n}"] .win`).focus(); };
+$('#rows').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const i = +b.closest('.shot').dataset.i; b.matches('[data-keep]') ? keepIt(i) : putAway(i); });
+$('#bring').onclick = () => { save(); away.clear(); draw(); $('.win').focus(); };
+const forward = () => { queue.shift(); g = queue.length ? queue[0] : -1; away = new Set(); kept = new Set(); zoom = null; draw(); if (g < 0) $('#end-t').focus(); else { $('.win').focus(); ui.settle($('#work')); } };
+$('#next').onclick = () => { save(); const k = kept.size, r = ids().length - k; ids().forEach((i) => { PHOTOS[i].flag = kept.has(i) ? 'pick' : 'reject'; }); forward(); ui.toast(k ? `${k} kept, ${r} rejected` : `${r} rejected`, { action: 'Undo', onAction: undo }); };
+$('#skip').onclick = () => { save(); forward(); }; $('#more').onclick = () => { queue = GROUPS.map((_, i) => i).filter((i) => GROUPS[i].every((x) => !PHOTOS[x].flag)); g = queue[0]; draw(); $('.win').focus(); };
+const undo = () => { if (!back.length) return; const [q, a, b, k, f] = JSON.parse(back.pop()); queue = q; g = a; away = new Set(b); kept = new Set(k); PHOTOS.forEach((x, i) => { x.flag = f[i]; }); draw(); $('.win')?.focus({ preventScroll: true }); ui.say('Undone'); }; $('#undo').onclick = undo;
+document.addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey || g < 0) return; const k = e.key.toLowerCase(), w = document.activeElement.closest?.('.shot'), n = ids()[+k - 1]; if (/^[1-9]$/.test(k)) { if (n !== undefined) keepIt(n); } else if (k === 'z') $('#near').click(); else if (k === 'x' && w) putAway(+w.dataset.i); else if (k === 'escape' && zoom) near(null); else if (k === 'enter' && document.activeElement.matches('.win')) $('#next').click(); else if (/^arrow/.test(k) && w && document.activeElement.matches('.win')) { const d = { arrowleft: [-1, 0], arrowright: [1, 0], arrowup: [0, -1], arrowdown: [0, 1] }[k]; if (zoom) { zoom = hold({ x: zoom.x + d[0] * .05, y: zoom.y + d[1] * .05 }); move(); } else { const all = $$('.win'); all[clamp(all.indexOf(document.activeElement) + d[0] + d[1] * 2, 0, all.length - 1)].focus(); } } else return; e.preventDefault(); });
+const S = ui.state; if (S === 'two-left') { away = new Set([1, 2]); } else if (S !== 'fresh') kept.add(0); if (S === 'close') zoom = hold({ x: .5, y: .6 }); if (S === 'done') { GROUPS.forEach((l) => l.forEach((i, n) => { PHOTOS[i].flag = n ? 'reject' : 'pick'; })); g = -1; } draw();
+</script>
+</body>
+</html>

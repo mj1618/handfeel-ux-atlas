@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live camera detection</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .wrap { box-sizing: border-box; max-width: 1200px; min-height: 100vh; margin: 0 auto; padding: var(--sp-6) var(--sp-8); display: grid; }
+  .stage { position: relative; overflow: hidden; border-radius: var(--r-lg); min-height: 520px; height: calc(100vh - 48px); max-height: 760px; background: var(--p-dark); color: var(--p-light); touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; } .stage.is-held { cursor: default; } .stage:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .stage svg.scene { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .sh { fill: var(--p-dark); opacity: .38; } .hd { fill: none; stroke-width: 10; stroke-linecap: round; } .rim { fill: var(--p-dark); opacity: .42; }
+  .hint { position: absolute; left: 50%; top: 16px; translate: -50% 0; margin: 0; padding: 8px 14px; border-radius: 20px; max-width: calc(100% - 32px); box-sizing: border-box; background: color-mix(in srgb, var(--p-dark) 78%, transparent); font-size: var(--fs-14); text-align: center; pointer-events: none; z-index: 2; }
+  .mark { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px 0 10px; border: 0; border-radius: 22px; background: color-mix(in srgb, var(--p-dark) 82%, transparent); color: var(--p-light); font: inherit; font-weight: var(--fw-medium); white-space: nowrap; cursor: pointer; }
+  .mark i { flex: none; width: 14px; height: 14px; box-sizing: border-box; border: 3px solid var(--p-light); border-radius: 50%; } .mark.is-new { padding: 0; min-width: 44px; justify-content: center; background: none; } .mark.is-new span { display: none; } .mark.is-new i { background: color-mix(in srgb, var(--p-dark) 50%, transparent); }
+  .mark:hover { background: var(--p-dark); } .mark:focus-visible { outline: 3px solid var(--p-light); outline-offset: 2px; } .is-held .mark { display: none; }
+  .frame { position: absolute; border-radius: 8px; box-shadow: 0 0 0 3px var(--p-light), 0 0 0 3000px color-mix(in srgb, var(--p-dark) 48%, transparent); pointer-events: none; }
+  .card { position: absolute; right: 20px; bottom: 20px; width: 340px; box-sizing: border-box; padding: var(--sp-5); display: grid; gap: var(--sp-4); border-radius: var(--r-lg); background: var(--surface); color: var(--text); box-shadow: var(--shadow); cursor: default; z-index: 3; } .card h2 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); outline: 0; } .card p { margin: 0; }
+  .other { display: grid; gap: 6px; } .other .ui-btn { justify-content: space-between; }
+  .veil { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; padding: 24px; text-align: center; background: var(--p-dark); z-index: 4; } .veil p { margin: 0; max-width: 34ch; }
+  .is-dark svg.scene { filter: brightness(.16); }
+  @media (max-width: 640px) { .wrap { padding: 0; } .stage { height: 100vh; height: 100svh; max-height: none; min-height: 480px; border-radius: 0; } .card { left: 0; right: 0; bottom: 0; width: auto; border-radius: var(--r-lg) var(--r-lg) 0 0; } }
+</style>
+</head>
+<body>
+<main class="wrap"><h1 class="ui-sr">Point the camera at something</h1>
+  <div class="stage" id="stage" tabindex="0" role="group" aria-label="Camera. Left and right arrow keys move it."><svg class="scene" aria-hidden="true" preserveAspectRatio="xMidYMid slice" id="scene"></svg><div id="marks"></div><div class="frame" id="frame" hidden></div><p class="hint" id="hint" aria-live="polite"></p>
+    <section class="card" id="card" hidden aria-labelledby="c-n"><div><h2 id="c-n" tabindex="-1"></h2><p class="ui-muted" id="c-s"></p></div><dl class="ui-dl" id="c-d"></dl><div class="other" id="c-o"></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="on">Keep looking</button></section>
+    <div class="veil" id="veil" hidden></div></div>
+</main>
+<script>
+/* The picture is drawn here so that the demo needs no file. Paints stay the same in every theme, as in a photo. */
+  const PAINT = { wall: 'dcd6cb', wall2: 'c9c1b3', wood: 'b98a5b', wood2: '8f653d', sand: 'd8c2a0', clay: 'b5603f', ink: '34495a', moss: '6f8263', cream: 'efe8da', rose: 'c98f86', leaf: '4c6e4d', leaf2: '2f4f3a', dark: '14181b', light: 'ffffff' };
+  for (const k in PAINT) document.documentElement.style.setProperty('--p-' + k, '#' + PAINT[k]);
+  const SHAPE = {
+    mug: { w: [-46, 76], h: 92, body: 'M-45,-84L45,-84L41,-10Q40,0 30,0L-30,0Q-40,0 -41,-10Z', rim: [45, 7, -84], handle: 'M43,-68q32,-2 29,26q-4,24 -32,22' },
+    bowl: { w: [-76, 76], h: 80, body: 'M-75,-70C-72,-20 -42,-6 -28,-5L-26,0L26,0L28,-5C42,-6 72,-20 75,-70Z', rim: [75, 9, -70] },
+    vase: { w: [-45, 45], h: 155, body: 'M-18,-150L18,-150C16,-118 44,-100 43,-60C42,-24 28,0 22,0L-22,0C-28,0 -42,-24 -43,-60C-44,-100 -16,-118 -18,-150Z', rim: [18, 4, -150] },
+    jug: { w: [-56, 78], h: 138, body: 'M-55,-134Q-36,-126 -35,-108C-46,-80 -50,-60 -48,-34Q-46,0 -34,0L34,0Q46,0 48,-34C50,-60 40,-90 35,-134Z', rim: [44, 6, -132], handle: 'M38,-112q40,2 36,44q-4,28 -28,30' },
+  };
+  const DEFS = `<defs><linearGradient id="shade"><stop offset="0" style="stop-color:var(--p-light);stop-opacity:.28"/><stop offset=".45" style="stop-color:var(--p-light);stop-opacity:.05"/><stop offset="1" style="stop-color:var(--p-dark);stop-opacity:.34"/></linearGradient>
+    <linearGradient id="wallg" x2=".7" y2="1"><stop offset="0" style="stop-color:var(--p-light);stop-opacity:.42"/><stop offset="1" style="stop-color:var(--p-dark);stop-opacity:.14"/></linearGradient><filter id="blur" x="-30%" y="-150%" width="160%" height="400%"><feGaussianBlur stdDeviation="6"/></filter></defs>`;
+  function draw([kind, x, y, s, c]) {
+    const o = SHAPE[kind], t = `translate(${x} ${y}) scale(${s})`;
+    if (kind === 'plant') return '';
+    return `<g transform="${t}"><ellipse class="sh" cx="8" cy="0" rx="${(o.w[1] - o.w[0]) / 2}" ry="7" filter="url(#blur)"/>${o.handle ? `<path class="hd" d="${o.handle}" style="stroke:var(--p-${c})"/>` : ''}<path d="${o.body}" style="fill:var(--p-${c})"/><path d="${o.body}" fill="url(#shade)"/><ellipse class="rim" cy="${o.rim[2]}" rx="${o.rim[0]}" ry="${o.rim[1]}"/></g>`;
+  }
+  const plant = (x, y) => `<g transform="translate(${x} ${y})"><ellipse class="sh" cx="8" rx="54" ry="7" filter="url(#blur)"/>${[[-58, -150, 0], [54, -160, 1], [-24, -200, 1], [22, -196, 0]].map(([a, b, k]) => `<path d="M0,-70Q${a * 1.4},${b * .55} ${a},${b}Q${a * .2},${b * .7} 0,-70Z" style="fill:var(--p-leaf${k ? '2' : ''})"/>`).join('')}<path d="M-42,-78L42,-78L32,0L-32,0Z" style="fill:var(--p-cream)"/><path d="M-42,-78L42,-78L32,0L-32,0Z" fill="url(#shade)"/></g>`;
+  // The bench is longer than the picture: drag, or use the arrow keys, to look along it.
+  const H = 750, LONG = 2900, THINGS = [
+    ['bowl', 250, 560, 1.5, 'clay', 'Serving bowl, clay', 95, 14, 48, ['Salad bowl, clay', 'Fruit bowl, rust']], ['mug', 560, 580, 1.5, 'sand', 'Stoneware mug, sand', 94, 38, 24, ['Tall mug, sand', 'Stoneware mug, oat']], ['jug', 860, 560, 1.45, 'ink', 'Water jug, ink blue', 91, 6, 62, ['Milk jug, ink blue', 'Vase with handle, blue']],
+    ['vase', 1180, 575, 1.5, 'moss', 'Bud vase, moss', 88, 21, 36, ['Bottle vase, green', 'Bud vase, olive']], ['mug', 1980, 575, 1.5, 'rose', 'Stoneware mug, rose', 57, 0, 24, ['Tall mug, clay', 'Espresso cup, rose']], ['bowl', 2330, 565, 1.6, 'cream', 'Pasta bowl, cream', 96, 52, 29, ['Serving bowl, cream', 'Soup plate, white']], ['vase', 2680, 575, 1.4, 'ink', 'Bottle vase, ink blue', 90, 9, 54, ['Bud vase, navy', 'Water jug, ink blue']]];
+  const $ = (id) => document.getElementById(id), stage = $('stage'), calm = matchMedia('(prefers-reduced-motion: reduce)'), since = THINGS.map(() => 0), named = THINGS.map(() => '');
+  let x = 60, goal = 60, held = -1, still = false, back = null, view = 1200, k = 1, up = 0, upTo = 0;
+  $('scene').innerHTML = `${DEFS}<rect x="-400" width="${LONG + 800}" height="${H}" style="fill:var(--p-wall)"/><rect x="-400" width="${LONG + 800}" height="${H}" fill="url(#wallg)"/>${[180, 520, 1500, 1840, 2480].map((a, i) => `<g><rect x="${a}" y="${70 + i % 2 * 24}" width="190" height="230" style="fill:var(--p-wood2)"/><rect x="${a + 12}" y="${82 + i % 2 * 24}" width="166" height="206" style="fill:var(--p-cream)"/><circle cx="${a + 95}" cy="${170 + i % 2 * 24}" r="42" style="fill:var(--p-${['clay', 'moss', 'ink', 'rose', 'sand'][i]})"/></g>`).join('')}<rect x="-400" y="470" width="${LONG + 800}" height="1000" style="fill:var(--p-wood)"/><rect x="-400" y="470" width="${LONG + 800}" height="10" style="fill:var(--p-wood2)"/>${THINGS.map(draw).join('')}`;
+  $('marks').innerHTML = THINGS.map((t, i) => `<button class="mark is-new" data-i="${i}" hidden aria-label="${t[5]}"><i></i><span>${t[5]}</span></button>`).join('');
+  const marks = [...document.querySelectorAll('.mark')], most = () => Math.max(0, LONG - view);
+  function place(now) {
+    const r = stage.getBoundingClientRect(), w = stage.clientWidth, h = stage.clientHeight; if (!w || !r.height) return; k = h / H; view = w / k; goal = Math.min(most(), Math.max(0, goal));
+    x += (goal - x) * (calm.matches || still ? 1 : .16);
+    const sway = held >= 0 || calm.matches || still ? 0 : Math.sin(now / 1100) * 7, lift = sway / 2.4 + up, left = x + sway; up += (upTo - up) * (calm.matches || still ? 1 : .16);
+    $('scene').setAttribute('viewBox', `${left} ${lift} ${view} ${H - 8}`); let seen = 0;
+    THINGS.forEach((t, i) => {
+      const o = SHAPE[t[0]], a = (t[1] + o.w[0] * t[3] - left) * k, b = (t[1] + o.w[1] * t[3] - left) * k, inside = a > 4 && b < w - 4 && !stage.classList.contains('is-dark');
+      if (!inside) { since[i] = 0; marks[i].hidden = true; return; } if (!since[i]) since[i] = now || 1; seen++;
+      const know = still || now - since[i] > 650, m = marks[i]; m.hidden = false; m.classList.toggle('is-new', !know); m.tabIndex = know ? 0 : -1;
+      const mw = m.offsetWidth, cx = Math.min(w - mw - 6, Math.max(6, (a + b) / 2 - mw / 2)); m.style.transform = `translate(${cx}px, ${(t[2] - o.h * t[3] - lift) * k - 50}px)`;
+      if (held === i) Object.assign($('frame').style, { left: `${a - 8}px`, top: `${(t[2] - o.h * t[3] - lift) * k - 8}px`, width: `${b - a + 16}px`, height: `${o.h * t[3] * k + 22}px` });
+    });
+    const text = stage.classList.contains('is-dark') ? 'Too dark to see. Turn on a light.' : seen ? 'Press what you want to know about' : 'Looking. Move along the bench.'; if ($('hint').textContent !== text) $('hint').textContent = text;
+  }
+  let last = 0; (function tick(now) { if (!hf.paused || !last) { place(now); last = 1; } requestAnimationFrame(tick); })(0);
+  function fill(i) {
+    const t = THINGS[i], name = named[i] || t[5], sure = named[i] ? 'You chose this' : `${t[6]}% sure`; $('c-n').textContent = t[6] < 60 && !named[i] ? `Maybe ${name[0].toLowerCase() + name.slice(1)}` : name; $('c-s').textContent = sure;
+    $('c-d').innerHTML = named[i] && named[i] !== t[5] ? '' : `<dt>Price</dt><dd class="ui-num">${ui.money(t[8])}</dd><dt>In stock</dt><dd class="ui-num">${t[7] || 'None left'}</dd>`;
+    $('c-o').innerHTML = `<span class="ui-small ui-muted">Or is it</span>${[t[5], ...t[9]].filter((n) => n !== name).slice(0, 2).map((n) => `<button class="ui-btn" data-n="${n}">${n}</button>`).join('')}`;
+  }
+  function open(i, by) { held = i; back = by || null; goal = x; stage.classList.add('is-held'); $('hint').hidden = true; const t = THINGS[i], phone = stage.clientWidth < 640; const mid = t[1] + (SHAPE[t[0]].w[0] + SHAPE[t[0]].w[1]) / 2 * t[3]; goal = mid - view * (phone ? .5 : .36); upTo = phone ? 250 : 0; fill(i); $('frame').hidden = false; $('card').hidden = false; ui.settle($('card')); if (by) $('c-n').focus({ preventScroll: true }); }
+  function close() { if (held < 0) return; const i = held; held = -1; upTo = 0; stage.classList.remove('is-held'); $('hint').hidden = false; $('frame').hidden = true; $('card').hidden = true; if (back) (marks[i].hidden ? stage : marks[i]).focus({ preventScroll: true }); }
+  $('marks').addEventListener('click', (e) => { const m = e.target.closest('.mark'); if (m && !m.classList.contains('is-new') && !moved) open(+m.dataset.i, m); });
+  $('c-o').addEventListener('click', (e) => { const b = e.target.closest('[data-n]'); if (b) { named[held] = b.dataset.n; fill(held); $('c-n').focus({ preventScroll: true }); ui.say(`${b.dataset.n}. Thanks, noted.`); } });
+  $('on').addEventListener('click', close); document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  let from = null, moved = false; stage.addEventListener('pointerdown', (e) => { moved = false; if (held < 0 && $('veil').hidden) from = [e.clientX, goal]; });
+  window.addEventListener('pointermove', (e) => { if (!from) return; const d = e.clientX - from[0]; if (Math.abs(d) > 6) moved = true; if (moved) goal = Math.min(most(), Math.max(0, from[1] - d / k)); }); ['pointerup', 'pointercancel'].forEach((n) => window.addEventListener(n, () => { from = null; }));
+  stage.addEventListener('wheel', (e) => { if (held < 0 && Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); goal = Math.min(most(), Math.max(0, goal + e.deltaX)); } }, { passive: false });
+  stage.addEventListener('keydown', (e) => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d && held < 0) { e.preventDefault(); goal = Math.min(most(), Math.max(0, goal + d * 160)); } });
+  const veil = (html) => { $('veil').hidden = !html; $('veil').innerHTML = html || ''; };
+  $('veil').addEventListener('click', (e) => { if (e.target.closest('#allow')) { veil('<span class="ui-spinner" role="img" aria-label="Loading"></span><p>Starting the camera</p>'); setTimeout(() => { veil(); stage.focus({ preventScroll: true }); }, 800); } });
+  document.addEventListener('ui:state', () => {
+    const s = ui.state; back = null; close(); veil(); stage.classList.toggle('is-dark', s === 'too-dark'); goal = x = s === 'nothing-in-view' ? 1330 : s === 'not-sure' ? 1700 : 60; still = s === 'nothing-in-view';
+    if (s === 'camera-blocked') veil('<h2 class="ui-title">The camera is off</h2><p>Allow it to see names on the things in front of you. No picture is kept.</p><button class="ui-btn ui-btn--primary ui-btn--lg" id="allow">Turn on camera</button>');
+    if (s === 'one-chosen' || s === 'not-sure') requestAnimationFrame(() => { place(1); open(s === 'not-sure' ? 4 : 1); });
+  });
+</script>
+</body>
+</html>

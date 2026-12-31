@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fill in from translation memory</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+[hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+h1, h2, h3, p, ul, ol { margin: 0; } main ul, main ol { padding: 0; list-style: none; } p { text-wrap: pretty; }
+h1 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.wrap { width: min(var(--w, 1080px), 100% - 64px); margin-inline: auto; } main { padding-block: 32px 56px; }
+.bar { border-bottom: 1px solid var(--line); } .bar .wrap { display: flex; align-items: center; gap: 4px 12px; min-height: 56px; } .bar p { color: var(--text-muted); } .bar .pos { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+.lg { color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-medium); display: block; margin-bottom: 6px; }
+.src { font-size: 22px; line-height: 32px; letter-spacing: -.005em; margin-bottom: 24px; overflow-wrap: anywhere; } textarea.de { font-size: 18px; line-height: 28px; padding: 12px 14px; min-height: 112px; resize: vertical; }
+.act { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
+@media (max-width: 860px) { .wrap { width: calc(100% - 32px); } main { padding-block: 20px 40px; } .src { font-size: 20px; line-height: 28px; margin-bottom: 16px; } .bar .wrap { min-height: 52px; } .bar .lang { display: none; } }
+/* this option */
+.set { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 40px; align-items: end; padding-bottom: 24px; } .set .ui-label { font-size: var(--fs-16); font-weight: var(--fw-strong); } .set .ui-label output { font-variant-numeric: tabular-nums; } .set .ui-range { width: 100%; } .ends { display: flex; justify-content: space-between; color: var(--text-muted); font-size: var(--fs-13); } .set .say { grid-column: 1 / -1; }
+.did { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-bottom: 4px; } .did .ui-tabs { flex: 1 1 320px; min-width: 0; }
+.rows > li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) 132px; gap: 6px 24px; padding: 12px 0; border-top: 1px solid var(--line); align-items: start; } .rows .en { padding-top: 7px; } .rows textarea { resize: none; overflow: hidden; min-height: 36px; padding-block: 6px; field-sizing: content; } .rows .pre { padding: 7px 0; color: var(--text-muted); } .rows li.will .pre { color: var(--text); } .r { display: flex; justify-content: flex-end; align-items: center; gap: 8px; min-height: 36px; text-align: right; } .r .p { font-variant-numeric: tabular-nums; font-weight: var(--fw-strong); } .rows li:not(.will) .r .p { font-weight: 400; color: var(--text-muted); } .ck { font-size: var(--fs-13); margin-top: 4px; } .ok { display: inline-flex; align-items: center; gap: 6px; color: var(--text-muted); } .ok .ui-icon { color: var(--good); }
+@media (max-width: 860px) { .set { grid-template-columns: minmax(0, 1fr); } .set .ui-btn { min-height: 48px; } .rows > li { grid-template-columns: minmax(0, 1fr) auto; } .rows .en, .rows .tx { grid-column: 1 / -1; } .rows .en { padding: 0; } .rows .r { grid-column: 1 / -1; justify-content: flex-start; min-height: 0; } .rows .r:empty { display: none; } .rows .pre { padding: 0; } .rows .pre:empty { display: none; } .rows:not(.is-in) .r { grid-column: 2; grid-row: 1; } .rows:not(.is-in) .en { grid-column: 1; } }
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap"><h1>Invoices help page</h1><p class="lang">English to German</p></div></header>
+<main class="wrap"><div class="set" id="set"><div><label class="ui-label" for="lim">Fill in earlier translations from <output id="lo"></output></label><input class="ui-range" type="range" id="lim" min="50" max="100" step="5" aria-describedby="say"><div class="ends"><span>50%, similar</span><span>100%, same sentence</span></div></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="fill"></button><p class="say" id="say" aria-live="polite"></p></div>
+<div class="did" id="did" hidden><div class="ui-tabs" role="tablist" aria-label="Show"><button class="ui-tab" role="tab" aria-controls="rows" data-value="all">All <span class="ui-tab__n" id="n-all"></span></button><button class="ui-tab" role="tab" aria-controls="rows" data-value="check">To check <span class="ui-tab__n" id="n-check"></span></button><button class="ui-tab" role="tab" aria-controls="rows" data-value="empty">Empty <span class="ui-tab__n" id="n-empty"></span></button></div><button class="ui-btn" id="undo"><i data-ui-icon="undo"></i>Take out what was filled in</button></div>
+<ol class="rows" id="rows"></ol><p id="zero" class="ui-muted" hidden style="padding:20px 0"></p></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+/* the page to translate */
+const DOC = [
+  ['Send the invoice to your customer by email.', 'Senden Sie die Rechnung per E-Mail an Ihren Kunden.'],
+  ['You can change the due date until the invoice is paid.', 'Sie können das Fälligkeitsdatum ändern, bis die Rechnung bezahlt ist.'],
+  ['Harrow Pay sends a reminder three days after the due date.', 'Harrow Pay sendet drei Tage nach dem Fälligkeitsdatum eine Zahlungserinnerung.'],
+  ['Create a credit note if the customer returns an item.', 'Erstellen Sie eine Gutschrift, wenn der Kunde einen Artikel zurückgibt.'],
+  ['Drafts are deleted after 90 days.', 'Entwürfe werden nach 90 Tagen gelöscht.'],
+  ['Only the owner can cancel an invoice.', 'Nur der Inhaber kann eine Rechnung stornieren.'],
+  ['The customer pays by card or bank transfer.', 'Der Kunde zahlt per Karte oder Überweisung.'],
+  ['Choose a date and press Save.', 'Wählen Sie ein Datum und drücken Sie auf Speichern.']];
+/* earlier translations: English, German, where from, who, when */
+const TM = [
+  ['Harrow Pay sends a reminder seven days after the due date.', 'Harrow Pay sendet sieben Tage nach dem Fälligkeitsdatum eine Zahlungserinnerung.', 'Payments help page', 'Jana Vogt', '12 November 2026'],
+  ['Harrow Pay sends a receipt after the payment.', 'Harrow Pay sendet nach der Zahlung eine Quittung.', 'Payments help page', 'Jana Vogt', '12 November 2026'],
+  ['Send the invoice to your customer by email.', 'Senden Sie die Rechnung per E-Mail an Ihren Kunden.', 'First steps', 'Jana Vogt', '3 October 2026'],
+  ['Send the invoice to your customer by email.', 'Schicken Sie Ihrem Kunden die Rechnung per Mail.', 'Newsletter May', 'Oliver Brandt', '6 May 2025'],
+  ['Send the invoice to your customer by post.', 'Senden Sie die Rechnung per Post an Ihren Kunden.', 'First steps', 'Jana Vogt', '3 October 2026'],
+  ['You can change the due date until the invoice is sent.', 'Sie können das Fälligkeitsdatum ändern, bis die Rechnung gesendet ist.', 'First steps', 'Jana Vogt', '3 October 2026'],
+  ['Create a credit note if the customer returns the goods.', 'Erstellen Sie eine Gutschrift, wenn der Kunde die Ware zurückgibt.', 'Returns help page', 'Oliver Brandt', '18 August 2026'],
+  ['Drafts are deleted after 30 days.', 'Entwürfe werden nach 30 Tagen gelöscht.', 'Settings', 'Jana Vogt', '9 September 2026'],
+  ['Only the owner can delete an invoice.', 'Nur der Inhaber kann eine Rechnung löschen.', 'Roles and rights', 'Jana Vogt', '21 July 2026'],
+  ['The customer pays by card.', 'Der Kunde zahlt per Karte.', 'Payments help page', 'Jana Vogt', '12 November 2026']].map(([en, de, from, who, when]) => ({ en, de, from, who, when }));
+const toks = (s) => s.toLowerCase().replace(/[.,;:!?]/g, '').split(/\s+/);
+/* 100 = the same words. Otherwise: words to change, add or take out, as a share of the longer sentence */
+const score = (a, b) => { if (a === b) return 100; const x = toks(a), y = toks(b); let row = y.map((_, j) => j + 1); row.unshift(0); x.forEach((w, i) => { const n = [i + 1]; y.forEach((v, j) => n.push(Math.min(row[j + 1] + 1, n[j] + 1, row[j] + (w === v ? 0 : 1)))); row = n; }); return Math.min(99, Math.round(100 * (1 - row[y.length] / Math.max(x.length, y.length)))); };
+/* one number is the only difference: put the new number in */
+const numbers = (en, m) => { const n = (s) => s.match(/\d+/g) || [], a = n(en), b = n(m.en); if (a.length !== 1 || b.length !== 1 || a[0] === b[0] || en.replace(/\d+/, '#') !== m.en.replace(/\d+/, '#') || !m.de.includes(b[0])) return null; return { de: m.de.replace(b[0], a[0]), was: b[0], now: a[0] }; };
+const matches = (en, least = 50) => TM.map((m) => { const n = numbers(en, m); return { ...m, p: n ? 99 : score(en, m.en), num: n, de: n ? n.de : m.de }; }).filter((m) => m.p >= least).sort((a, b) => b.p - a.p);
+/* the words that differ: [only before, only now] in turn */
+const diff = (a, b) => { const x = a.split(' '), y = b.split(' '), L = x.map(() => []).concat([[]]); for (let i = x.length; i >= 0; i--) for (let j = y.length; j >= 0; j--) L[i][j] = i === x.length || j === y.length ? 0 : x[i] === y[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]); const o = []; let i = 0, j = 0; const at = (k) => { if (o.at(-1)?.k !== k) o.push({ k, w: [] }); return o.at(-1).w; }; while (i < x.length || j < y.length) { if (i < x.length && j < y.length && x[i] === y[j]) { at('=').push(x[i]); i++; j++; } else if (i < x.length && (j === y.length || L[i + 1][j] >= L[i][j + 1])) at('-').push(x[i++]); else at('+').push(y[j++]); } return o; };
+/* this option */
+DOC.push(['Choose a template for your invoices.'], ['Add your logo to the invoice.'], ['You can print the invoice at any time.'], ['The tax is added at the end.'], ['All amounts are in Australian dollars.'], ['Download the invoice as a PDF.']);
+[['Choose a template for your invoices.', 'Wählen Sie eine Vorlage für Ihre Rechnungen.', 'First steps'], ['Add your logo to the credit note.', 'Fügen Sie der Gutschrift Ihr Logo hinzu.', 'Returns help page'], ['You can print the invoice at any time.', 'Sie können die Rechnung jederzeit drucken.', 'First steps'], ['All amounts are in Australian dollars.', 'Alle Beträge sind in australischen Dollar.', 'Settings'], ['Download the report as a PDF.', 'Laden Sie den Bericht als PDF herunter.', 'Reports']].forEach(([en, de, from]) => TM.push({ en, de, from, who: 'Jana Vogt', when: '3 October 2026' }));
+/* how: '' empty, own, exact (filled from the same sentence), check, done */
+const R = DOC.map(([en], i) => ({ en, m: matches(en)[0], de: '', how: '', i })); R[11].de = 'Die Steuer kommt am Ende dazu.'; R[11].how = 'own'; let limit = 85, filled = false, tab = 'all'; if (ui.state === 'nothing-to-fill') R.forEach((r) => { r.m = undefined; });
+const will = (r) => !r.how && r.m && r.m.p >= limit, rows = $('#rows'), plural = (n, a) => `${n} ${a}${n === 1 ? '' : 's'}`;
+const hint = (m) => m.p === 100 ? '' : m.num ? `Number changed from ${m.num.was} to ${m.num.now}` : (() => { const d = diff(m.en, R.find((r) => r.m === m).en), c = (k) => d.filter((x) => x.k === k).map((x) => x.w.join(' ').replace(/[.,]$/, '')).join(' … '); const a = c('-'), b = c('+'); return a && b ? `“${esc(a)}” is now <b>“${esc(b)}”</b>` : b ? `New: <b>“${esc(b)}”</b>` : `Gone: <b>“${esc(a)}”</b>`; })();
+const side = (r) => !filled && !r.how ? (r.m ? `<span class="p">${r.m.p}%</span>` : '') : r.how === 'exact' ? `<span class="ok">${ui.icon('check', 'sm')}100%</span>` : r.how === 'check' ? `<button class="ui-btn ui-btn--sm" data-ok="${r.i}" aria-label="Confirm sentence ${r.i + 1}">Confirm</button><span class="p">${r.m.p}%</span>` : r.how === 'done' ? `<span class="ok">${ui.icon('check', 'sm')}Checked</span>` : r.how === 'own' ? '<span class="ui-muted">Yours</span>' : '';
+const row = (r) => `<li data-r="${r.i}" class="${!filled && will(r) ? 'will' : ''}"><p class="en">${esc(r.en)}</p><div class="tx">${filled || r.how ? `<textarea class="ui-textarea" rows="1" lang="de" spellcheck="false" aria-label="German, sentence ${r.i + 1}">${esc(r.de)}</textarea><p class="ck" ${r.how === 'check' ? '' : 'hidden'}>${r.how === 'check' ? hint(r.m) : ''}</p>` : `<p class="pre" lang="de">${will(r) ? esc(r.m.de) : ''}</p>`}</div><div class="r">${side(r)}</div></li>`;
+const isIn = (r) => tab === 'all' || (tab === 'check' ? r.how === 'check' : !r.how);
+const draw = () => { const L = R.filter(isIn); rows.classList.toggle('is-in', filled); rows.innerHTML = L.map(row).join(''); $('#zero').hidden = L.length > 0; $('#zero').textContent = tab === 'check' ? 'Everything that was filled in is checked.' : 'Every sentence has a translation.'; nums(); };
+const nums = () => { $('#n-all').textContent = R.length; $('#n-check').textContent = R.filter((r) => r.how === 'check').length; $('#n-empty').textContent = R.filter((r) => !r.how).length; };
+const setup = () => { const W = R.filter(will), ex = W.filter((r) => r.m.p === 100).length, open = R.filter((r) => !r.how).length; $('#lo').textContent = limit + '%'; $('#fill').textContent = W.length ? `Fill in ${plural(W.length, 'sentence')}` : 'Nothing to fill in'; $('#fill').disabled = !W.length; $('#say').innerHTML = !R.some((r) => r.m) ? 'No sentence like these was translated before.' : `<b>${ex} the same as before, ${W.length - ex} to check.</b> ${open - W.length} stay empty. What you have written stays as it is.`; $$('li', rows).forEach((li) => { const r = R[li.dataset.r]; if (r.how) return; li.classList.toggle('will', !!will(r)); $('.pre', li).textContent = will(r) ? r.m.de : ''; }); };
+$('#lim').value = limit; $('#lim').addEventListener('input', (e) => { limit = +e.target.value; e.target.setAttribute('aria-valuetext', limit + '%'); setup(); });
+const fill = () => { R.forEach((r) => { if (will(r)) { r.de = r.m.de; r.how = r.m.p === 100 ? 'exact' : 'check'; r.auto = true; } }); filled = true; $('#set').hidden = true; $('#did').hidden = false; draw(); };
+$('#fill').addEventListener('click', () => { const n = R.filter(will).length; fill(); ui.settle(rows); $('[role=tab]').focus(); ui.toast(`${plural(n, 'sentence')} filled in`, { kind: 'good' }); });
+$('#undo').addEventListener('click', () => { const was = R.map((r) => ({ ...r })); const kept = R.filter((r) => r.auto && r.how === 'done').length; R.forEach((r) => { if (r.auto && r.how !== 'done') { r.de = ''; r.how = ''; r.auto = false; } }); filled = false; tab = 'all'; $('[data-value=all]').click(); $('#set').hidden = false; $('#did').hidden = true; draw(); setup(); $('#lim').focus(); ui.toast(kept ? `Taken out. ${plural(kept, 'sentence')} you checked ${kept === 1 ? 'stays' : 'stay'}.` : 'Taken out', { action: 'Undo', onAction() { was.forEach((w, i) => Object.assign(R[i], w)); filled = true; $('#set').hidden = true; $('#did').hidden = false; draw(); } }); });
+$('.ui-tabs').addEventListener('ui:change', (e) => { if (e.detail.value !== tab) { tab = e.detail.value; draw(); } });
+const next = (li) => { const n = [...rows.children].slice([...rows.children].indexOf(li) + 1).find((x) => $('[data-ok]', x)) || $$('li', rows).find((x) => $('[data-ok]', x)); return n && $('[data-ok]', n); };
+rows.addEventListener('click', (e) => { const b = e.target.closest('[data-ok]'); if (!b) return; const r = R[b.dataset.ok], li = b.closest('li'), n = next(li); r.how = 'done'; $('.r', li).innerHTML = side(r); $('.ck', li).hidden = true; nums(); (n || $('textarea', li)).focus(); if (!R.some((x) => x.how === 'check')) ui.say('Everything is checked'); });
+rows.addEventListener('input', (e) => { const li = e.target.closest('li'), r = R[li.dataset.r]; r.de = e.target.value; const how = !r.de.trim() ? '' : r.how === 'check' ? 'check' : r.auto && r.how ? 'done' : 'own'; if (how !== r.how) { r.how = how; $('.r', li).innerHTML = side(r); if (how !== 'check') $('.ck', li).hidden = true; nums(); } });
+rows.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && e.target.matches('textarea')) { e.preventDefault(); const b = $('[data-ok]', e.target.closest('li')); if (b) b.click(); else $('textarea', e.target.closest('li').nextElementSibling || rows)?.focus(); } });
+draw(); setup(); if (ui.state === 'filled-in') fill();
+</script>
+</body>
+</html>

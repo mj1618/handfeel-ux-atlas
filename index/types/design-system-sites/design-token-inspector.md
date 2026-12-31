@@ -74,6 +74,7 @@ The panel stands in the lower 44 % of the screen, the page scrolls above it. A t
 - phone: Page above, tokens below; a tap chooses.
 - tablet: Panel at the side as on a desktop.
 - desktop: An extension of the browser, or a toolbar in your own test version.
+- Equivalent to [Element inspector](https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-dev-tools/element-inspector.md) in Browser developer tools: Point at a part of the page, see which style rules it gets, and change them live.
 
 ## Also consider
 

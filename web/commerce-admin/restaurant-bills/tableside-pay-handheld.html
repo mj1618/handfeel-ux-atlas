@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tableside pay handheld</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* the same in every option of this type */
+  body { margin: 0; background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  p { text-wrap: pretty; } .mute { color: var(--text-muted); } [tabindex="-1"]:focus { outline: 0; }
+  .bar { display: flex; align-items: center; gap: var(--sp-3); min-height: 52px; padding: 0 var(--sp-5); border-bottom: 1px solid var(--line); box-sizing: border-box; }
+  .bar > :last-child { margin-left: auto; } .bar b { font-weight: var(--fw-strong); }
+  @media (max-width: 640px) { .bar { padding: 0 var(--sp-4); } }
+  body { background: var(--bg); } .stage { min-height: 100dvh; display: grid; place-items: center; padding: var(--sp-4); box-sizing: border-box; }
+  .dev { width: 100%; max-width: 420px; height: min(760px, calc(100dvh - 32px)); border: 10px solid var(--strong); border-radius: 36px; background: var(--surface); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; overflow: hidden; box-sizing: border-box; box-shadow: var(--shadow); }
+  .hd { display: flex; align-items: center; gap: var(--sp-2); min-height: 56px; padding: 0 var(--sp-3) 0 var(--sp-5); } .hd h1 { flex: 1; min-width: 0; font-size: var(--fs-16); } .hd > .ui-btn:first-child { margin-left: -12px; }
+  .bd { overflow: auto; padding: 0 var(--sp-5) var(--sp-4); display: grid; align-content: start; gap: var(--sp-4); } .bd.mid { align-content: center; justify-items: center; text-align: center; } .ft { padding: var(--sp-3) var(--sp-5) var(--sp-5); display: grid; gap: var(--sp-2); } .ft:empty { display: none; }
+  .big { font-size: 48px; line-height: 56px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
+  .ls li { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: var(--sp-2); padding: 9px 0; border-top: 1px solid var(--line); } .ls li:first-child { border: 0; }
+  .pick { display: grid; gap: var(--sp-2); } .pick .ui-btn { justify-content: space-between; min-height: 60px; font-size: var(--fs-16); padding: 0 var(--sp-4); width: 100%; } .pick .ui-btn span:last-child { font-variant-numeric: tabular-nums; } .pick .ui-btn small { color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); }
+  .seat { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; min-height: 52px; border-top: 1px solid var(--line); cursor: pointer; } .seat.off { cursor: default; color: var(--text-muted); }
+  .tap { width: 120px; height: 120px; border-radius: 50%; border: 0; background: var(--wash-accent); color: var(--accent); display: grid; place-items: center; cursor: pointer; } .tap .ui-icon { width: 44px; height: 44px; } .tap.ok { background: color-mix(in oklab, var(--good) 14%, var(--surface)); color: var(--good); cursor: default; }
+  .step { display: flex; align-items: center; justify-content: space-between; } .step .ui-stepper { flex: none; width: 160px; }
+  @media (max-width: 640px) { .stage { padding: 0; } .dev { border: 0; border-radius: 0; height: 100dvh; max-width: none; box-shadow: none; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="stage"><section class="dev" aria-label="Handheld"><header class="hd" id="hd"></header><div class="bd" id="bd" tabindex="-1"></div><footer class="ft" id="ft"></footer></section></main>
+<!-- handfeel:component:end -->
+<script>
+{
+/* ---- the same evening in every option of this type: Linden Street, 8:46 pm ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast, money } = ui, h = ui.escape;
+  const MENU = { bread: ['Garlic bread', 12], oyster: ['Oysters, six', 30], barra: ['Barramundi, lemon butter', 38], rib: ['Rib eye 300 g', 52], riso: ['Mushroom risotto', 29], lamb: ['Lamb shoulder to share', 74], schnitz: ['Chicken schnitzel', 27], kids: ['Kids pasta', 14], fries: ['Fries', 11], salad: ['Green salad', 13], pav: ['Pavlova', 16], affo: ['Affogato', 14], red: ['Shiraz, glass', 13], ries: ['Riesling, bottle', 58], ale: ['Pale ale', 11], water: ['Sparkling water', 9], mart: ['Espresso martini', 22], coffee: ['Flat white', 5.5] };
+  const line = (q, k) => ({ q, k, name: MENU[k][0], price: MENU[k][1] });
+  const bill = (id, name, who, guests, min, lines, more) => ({ id, name, who, guests, min, lines: lines.map(([q, k]) => line(q, k)), ...more });
+  const BILLS = () => [
+    bill('t12', 'Table 12', 'Noor', 4, 104, [[2, 'bread'], [1, 'barra'], [1, 'rib'], [2, 'riso'], [1, 'ries'], [2, 'pav']], { asked: 14 }),
+    bill('t3', 'Table 3', 'Theo', 2, 81, [[1, 'oyster'], [2, 'barra'], [2, 'red']], { asked: 6 }),
+    bill('t9', 'Table 9', 'Noor', 6, 72, [[1, 'lamb'], [2, 'schnitz'], [2, 'kids'], [2, 'fries'], [1, 'salad'], [3, 'ale'], [2, 'water']]),
+    bill('t7', 'Table 7', 'Theo', 3, 66, [[1, 'bread'], [2, 'rib'], [1, 'riso'], [3, 'red']]),
+    bill('t5', 'Table 5', 'Noor', 4, 48, [[1, 'oyster'], [2, 'schnitz'], [1, 'barra'], [1, 'riso'], [1, 'water']]),
+    bill('t4', 'Table 4', 'Noor', 2, 35, [[1, 'bread'], [2, 'ale'], [1, 'schnitz'], [1, 'salad']]),
+    bill('t11', 'Table 11', 'Theo', 5, 27, [[2, 'bread'], [2, 'ries'], [1, 'water']]),
+    bill('t1', 'Table 1', 'Noor', 2, 9, [[2, 'mart']]),
+    bill('b1', 'Marguerite Oyelaran-Whitcombe', 'Bar', 0, 118, [[2, 'mart'], [3, 'red'], [1, 'fries']], { card: '4471' }),
+    bill('b2', 'Hugo', 'Bar', 0, 52, [[3, 'ale'], [1, 'bread']], { card: '0938' }),
+    bill('b3', 'Two at the window', 'Bar', 0, 12, [[2, 'red']])];
+  const sum = (b) => b.lines.reduce((s, l) => s + l.q * l.price, 0);
+  const span = (m) => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}`;
+  const guests = (n) => n === 1 ? '1 guest' : `${n} guests`;
+  /* draws a part again and keeps the focus on the same thing (data-k) */
+  const draw = (el, html) => { const k = el.contains(document.activeElement) && document.activeElement.closest('[data-k]')?.dataset.k; el.innerHTML = html; if (k) (el.querySelector(`[data-k="${k}"]`) || el.querySelector('[data-next]'))?.focus({ preventScroll: true }); };
+  /* ---- this option ---- */
+  const b = BILLS()[0], TOTAL = sum(b);
+  /* what each guest ordered; shared things are divided by four */
+  const shared = (2 * 12 + 58) / 4, SEATS = [['Guest 1', 'Barramundi', 38], ['Guest 2', 'Rib eye, pavlova', 68], ['Guest 3', 'Risotto', 29], ['Guest 4', 'Risotto, pavlova', 45]].map(([n, w, v]) => ({ n, w, v: v + shared }));
+  let step, trail, due, tip, how, left, parts, done, timer, seats, bad;
+  const r2 = (n) => Math.round(n * 100 + 1e-6) / 100;
+  const hd = (t, back = true, end = '') => `${back ? '<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--lg" data-back aria-label="Back"><i data-ui-icon="arrow-left"></i></button>' : ''}<h1>${t}</h1>${end}`;
+  const paidNote = () => done.length ? `<p class="mute">${money(TOTAL - left)} of ${money(TOTAL)} paid</p>` : '';
+  const S = {
+    bill: () => [hd(`Table 12, ${done.length ? 'left to pay' : 'bill'}`, false), `<div><p class="big">${money(left)}</p>${paidNote()}</div><ul class="ls">${b.lines.map((l) => `<li><span class="mute">${l.q}</span><span>${l.name}</span><span class="ui-num">${money(l.q * l.price)}</span></li>`).join('')}</ul>`, `<button class="ui-btn ui-btn--primary ui-btn--xl" data-all>Pay ${money(left)}</button><button class="ui-btn ui-btn--xl" data-to="split">Split the bill</button>`],
+    split: () => [hd('Split the bill'), `<div class="pick"><button class="ui-btn" data-to="equal"><span>Equal parts</span>${icon('chevron-right')}</button><button class="ui-btn" data-to="seats"><span>By guest</span>${icon('chevron-right')}</button><button class="ui-btn" data-to="own"><span>Another amount</span>${icon('chevron-right')}</button></div>`, ''],
+    equal: () => [hd('Equal parts'), `<div class="step"><b>How many?</b><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-p="-1" aria-label="One fewer" data-k="m">${icon('minus')}</button><input class="ui-input" id="parts" aria-label="Parts" readonly value="${parts}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-p="1" aria-label="One more" data-k="p">${icon('plus')}</button></div></div><div><p class="big">${money(r2(left / parts))}</p><p class="mute">${parts === 1 ? 'the rest of the bill' : `each, ${money(left)} in all`}</p></div>`, `<button class="ui-btn ui-btn--primary ui-btn--xl" data-equal data-k="go">Take the ${parts === 1 ? 'last' : done.length ? 'next' : 'first'} ${money(r2(left / parts))}</button>`],
+    seats: () => { const v = seats.reduce((s, i) => s + SEATS[i].v, 0); return [hd('Who is paying?'), `<ul>${SEATS.map((s, i) => `<li><label class="seat${s.paid ? ' off' : ''}">${s.paid ? icon('check') : `<input class="ui-check ui-check--lg" type="checkbox" data-s="${i}" data-k="s${i}" ${seats.includes(i) ? 'checked' : ''}>`}<span class="ui-two ui-two--wrap"><span>${s.n}</span><small>${s.w}</small></span><span class="ui-num">${s.paid ? 'Paid' : money(s.v)}</span></label></li>`).join('')}</ul><p class="mute">Bread and wine are shared by all four.</p>`, `<button class="ui-btn ui-btn--primary ui-btn--xl" data-seats data-k="go" ${v ? '' : 'disabled'}>${v ? `Pay ${money(v)}` : 'Tick who pays'}</button>`]; },
+    own: () => [hd('Another amount'), `<div class="ui-field"><label class="ui-label" for="own">Pay now</label><div class="ui-control ui-control--xl"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="own" inputmode="decimal" autocomplete="off" aria-describedby="owne"></div><p class="ui-help" id="owne">Up to ${money(left)}</p></div>`, '<button class="ui-btn ui-btn--primary ui-btn--xl" data-own>Next</button>'],
+    tip: () => [hd('Add a tip?'), `<div><p class="big">${money(due)}</p><p class="mute">${how === 'all' ? 'the whole bill' : 'this part'}, without a tip</p></div><div class="pick"><button class="ui-btn" data-tip="0"><span>No tip</span><span>${money(due)}</span></button>${[5, 10, 15].map((p) => `<button class="ui-btn" data-tip="${r2(due * p / 100)}"><span>${p}% <small>${money(r2(due * p / 100))}</small></span><span>${money(due + r2(due * p / 100))}</span></button>`).join('')}</div>`, ''],
+    card: () => [hd('Table 12'), `<p class="big">${money(due + tip)}</p>${tip ? `<p class="mute">with ${money(tip)} tip</p>` : ''}<button class="tap" data-card aria-label="Tap the card here"><i data-ui-icon="card"></i></button><p id="msg" role="status">${bad ? '<b>Card declined.</b> Nothing was taken. Try another card.' : 'Tap, insert or swipe'}</p>`, '<button class="ui-btn ui-btn--xl" data-cash>Paid in cash</button>', 'mid'],
+    busy: () => [hd('Table 12', false), `<p class="big">${money(due + tip)}</p><span class="ui-spinner" role="img" aria-label="Checking the card"></span><p role="status">Leave the card there</p>`, '', 'mid'],
+    receipt: () => [hd('Paid', false), `<span class="tap ok"><i data-ui-icon="check"></i></span><p class="big">${money(due + tip)}</p><p role="status">Thank you. Receipt?</p>`, `<button class="ui-btn ui-btn--primary ui-btn--xl" data-rec="none">No receipt</button><button class="ui-btn ui-btn--xl" data-rec="print">Print</button><button class="ui-btn ui-btn--xl" data-to="text">Text or email</button>`, 'mid'],
+    text: () => [hd('Send the receipt'), '<div class="ui-field"><label class="ui-label" for="adr">Mobile or email</label><input class="ui-input ui-input--xl" id="adr" autocomplete="off"><p class="ui-help">Used for this receipt only.</p></div>', '<button class="ui-btn ui-btn--primary ui-btn--xl" data-send>Send receipt</button>'],
+    end: () => [hd('Table 12', false), `<span class="tap ok"><i data-ui-icon="check"></i></span><h2>All paid</h2><p class="mute">${money(TOTAL)}${tips() ? ` and ${money(tips())} in tips` : ''}. The bill is closed.</p>`, '<button class="ui-btn ui-btn--xl" data-again>Back to my tables</button>', 'mid']
+  };
+  const tips = () => done.reduce((s, d) => s + d.tip, 0);
+  function show(s, from) { if (from === undefined && step && s !== step) trail.push(step); step = s; const [a, c, f, m] = S[s](); draw($('#hd'), a); draw($('#bd'), c); draw($('#ft'), f); $('#bd').className = `bd ${m || ''}`; }
+  function go(s) { show(s); $('#bd').scrollTop = 0; ui.settle($('.dev')); (s === 'own' || s === 'text' ? $('#bd input') : $('#bd')).focus({ preventScroll: true }); }
+  const ask = (v, note) => { due = r2(Math.min(v, left)); how = note; tip = 0; bad = false; go('tip'); };
+  function took() { done.push({ due, tip }); left = r2(left - due); if (how?.seats) { how.seats.forEach((i) => SEATS[i].paid = true); seats = []; } if (how === 'equal') parts = Math.max(1, parts - 1); trail = []; go('receipt'); }
+  function next(msg) { if (msg) toast(msg, { at: 'top', ms: 3000 }); trail = []; step = null; if (left < .01) return go('end'); if (how === 'equal') { step = 'bill'; return go('equal'); } if (how?.seats) { step = 'bill'; return go('seats'); } go('bill'); }
+  document.addEventListener('click', (e) => { const t = e.target.closest('button'); if (!t) return; const s = t.dataset;
+    if (s.to) go(s.to); else if ('back' in s) { const p = trail.pop() || 'bill'; show(p, 1); $('#bd').focus({ preventScroll: true }); }
+    else if ('all' in s) ask(left, 'all'); else if (s.p) { parts = Math.min(12, Math.max(done.length ? 1 : 2, parts + +s.p)); show('equal', 1); ui.say(`${parts} parts, ${money(r2(left / parts))} each`); }
+    else if ('equal' in s) ask(parts === 1 ? left : r2(left / parts), 'equal'); else if ('seats' in s) { const v = seats.reduce((x, i) => x + SEATS[i].v, 0); ask(v, { seats: [...seats] }); }
+    else if ('own' in s) { const v = parseFloat($('#own').value.replace(/[^\d.]/g, '')), ok = v > 0 && v <= left; $('#own').setAttribute('aria-invalid', !ok); if (ok) return ask(v, 'own'); const p = $('#owne'); p.className = 'ui-error'; p.textContent = v > left ? `Only ${money(left)} is left to pay.` : 'Type an amount, such as 60.'; $('#own').focus(); }
+    else if (s.tip) { tip = +s.tip; go('card'); } else if ('card' in s) { const decline = ui.state === 'declined' && bad !== 'again'; go('busy'); timer = setTimeout(() => { if (decline) { bad = 'again'; trail = ['tip']; show('card', 1); $('#bd').focus(); } else took(); }, 1100); } else if ('cash' in s) took();
+    else if (s.rec) next(s.rec === 'print' ? 'Receipt printing' : ''); else if ('send' in s) { const v = $('#adr').value.trim(); if (!/^(\S+@\S+\.\S+|[\d +()]{8,})$/.test(v)) { $('#adr').setAttribute('aria-invalid', 'true'); const p = $('#bd .ui-help, #bd .ui-error'); p.className = 'ui-error'; p.textContent = 'Type a whole mobile number or email address.'; return $('#adr').focus(); } next(`Receipt sent to ${v}`); }
+    else if ('again' in s) { reset(); go('bill'); } });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('#own, #adr')) $('#ft .ui-btn--primary').click(); });
+  document.addEventListener('change', (e) => { if (e.target.dataset.s) { const i = +e.target.dataset.s; seats = e.target.checked ? [...seats, i] : seats.filter((x) => x !== i); show('seats', 1); } });
+  function reset() { clearTimeout(timer); left = TOTAL; parts = 4; done = []; seats = []; trail = []; step = null; tip = 0; due = TOTAL; bad = false; how = null; SEATS.forEach((s) => delete s.paid); }
+  document.addEventListener('ui:state', () => { reset(); const s = ui.state; if (s === 'split') { trail = ['bill']; show('split', 1); } else if (s === 'by-guest') { SEATS[0].paid = true; left = r2(TOTAL - SEATS[0].v); done = [{ due: SEATS[0].v, tip: 0 }]; seats = [1]; trail = ['bill']; show('seats', 1); } else if (s === 'tip') { due = r2(TOTAL / 4); how = 'equal'; trail = ['bill', 'equal']; show('tip', 1); } else if (s === 'declined') { due = r2(TOTAL / 4); how = 'equal'; bad = true; trail = ['bill', 'equal', 'tip']; show('card', 1); bad = 'again'; } else if (s === 'receipt') { due = r2(TOTAL / 4); how = 'equal'; parts = 3; done = [{ due, tip: 0 }]; left = TOTAL - due; show('receipt', 1); } else if (s === 'all-paid') { left = 0; done = [{ due: TOTAL, tip: 26 }]; show('end', 1); } else show('bill', 1); });
+}
+</script>
+</body>
+</html>

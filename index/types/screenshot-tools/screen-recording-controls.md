@@ -74,6 +74,8 @@ The bar takes the full width at the bottom without the grip. The camera picture 
 
 - phone: System recording with the time in the status bar, a press on it stops.
 - tablet: The same bar, or the system recording.
+- Equivalent to [Webcam recorder](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-recording/webcam-recorder.md) in Video recording: Press Record, talk, and step back a few seconds when you slip.
+- Equivalent to [Multi-camera recorder](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-recording/multi-camera-recorder.md) in Video recording: Phones join by QR code and film together with your screen and webcam, all in step.
 
 ## Also consider
 

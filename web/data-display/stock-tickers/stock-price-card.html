@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-22">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stock price card</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every option of this type */
+body { background: var(--surface); }
+  .px { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .px small { font-size: var(--fs-12); font-weight: var(--fw-regular); color: var(--text-muted); margin-left: 4px; }
+  .chg { display: inline-flex; align-items: center; gap: 2px; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--text-muted); }
+  .chg.is-up { color: var(--good); } .chg.is-down { color: var(--bad); } .chg .ui-icon { width: 14px; height: 14px; }
+  .code { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .spark { display: block; width: 100%; height: 100%; overflow: visible; } .spark path { fill: none; stroke: var(--text-muted); stroke-width: 1.5; vector-effect: non-scaling-stroke; stroke-linejoin: round; } .spark line { stroke: var(--line-press); stroke-dasharray: 2 3; vector-effect: non-scaling-stroke; }
+  .spark.is-up path { stroke: var(--good); } .spark.is-down path { stroke: var(--bad); }
+  .tick { border-radius: 4px; box-shadow: 0 0 0 3px transparent; transition: background-color .9s var(--ease-out), box-shadow .9s var(--ease-out); }
+  .tick.is-new { background: var(--wash-3); box-shadow: 0 0 0 3px var(--wash-3); transition-duration: 0s; }
+
+/* This option */
+.cards { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 28px 20px; max-width: 1040px; margin: 0 auto; padding: 28px 24px 40px; }
+  .cards > header { grid-column: 1 / -1; }
+  .cell { grid-column: span 4; min-width: 0; display: flex; flex-direction: column; gap: 8px; } .cell.is-big { grid-column: span 8; grid-row: span 2; }
+  .cell > p { font-size: var(--fs-13); color: var(--text-muted); }
+  .card { flex: 1; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--r-lg); padding: 16px; min-width: 0; }
+  .card .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; } .card h2 { font-size: var(--fs-14); font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .cell p, .card p { margin: 0; }
+  .card .now { font-size: 24px; line-height: 1.25; font-weight: var(--fw-strong); margin-top: 12px; }
+  .card .pic { width: 72px; height: 28px; flex: none; }
+  .card .say { font-size: var(--fs-13); color: var(--text-muted); }
+  .swap { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; border-radius: var(--r-sm); padding: 4px 8px; margin: 2px -8px; align-self: flex-start; } .swap:hover { background: var(--wash-1); } .swap:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .is-big .card { padding: 24px; } .is-big .card h2 { font-size: var(--fs-20); } .is-big .now { font-size: 40px; } .is-big .pic { width: auto; height: 170px; margin: 16px 0 20px; } .is-big .swap { font-size: var(--fs-16); }
+  @media (max-width: 860px) { .cell, .cell.is-big { grid-column: span 6; } .cell.is-big { grid-column: 1 / -1; } }
+  @media (max-width: 560px) { .cards { padding: 16px 16px 32px; gap: 20px 12px; } .cell { grid-column: 1 / -1; } .is-big .card { padding: 16px; } .is-big .now { font-size: 32px; } .is-big .pic { height: 120px; } .swap { min-height: 40px; margin-block: 0; } .is-big .ui-segment { width: 100%; } .is-big .ui-segment button { flex: 1; padding-inline: 4px; } }
+</style>
+</head>
+<body>
+<main class="cards">
+  <header class="ui-spread"><h1 class="ui-title">Stock price cards</h1><button class="ui-btn ui-btn--sm" id="stop" aria-pressed="false"><i data-ui-icon="pause sm"></i><span>Pause updates</span></button></header>
+  <div class="cell is-big"><p>With a chart</p><article class="card" data-card="big"></article></div>
+  <div class="cell"><p>Small</p><article class="card" data-card="small"></article></div>
+  <div class="cell"><p>Falling</p><article class="card" data-card="fall"></article></div>
+  <div class="cell"><p>Coin</p><article class="card" data-card="coin"></article></div>
+  <div class="cell"><p>Exchange rate</p><article class="card" data-card="rate"></article></div>
+  <div class="cell"><p>Market closed</p><article class="card" data-card="closed"></article></div>
+</main>
+
+<script>
+/* ---- The same data in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+const KIND = { share: 'Share', fund: 'Fund', coin: 'Coin', currency: 'Currency' };
+/* It is 2:41 pm in Sydney: Sydney is open, London, Frankfurt and New York are not. Coins and currencies never close. */
+const ALL = [
+  ['CLM', 'Calder Mining', 'share', 'Sydney', 'AUD', 14.62, 0.23, 'AU0000CLM011', ''],
+  ['CLM', 'Calder Mining', 'share', 'London', 'GBP', 7.48, 0.09, 'AU0000CLM011', ''],
+  ['CLMY', 'Calder Mining', 'share', 'New York', 'USD', 9.71, -0.04, 'US0000CLMY27', 'adr'],
+  ['CLD', 'Calder Rail Holdings', 'share', 'London', 'GBP', 3.31, -0.06, 'GB0000CLD034', 'trains'],
+  ['CALD', 'Calderwood Foods', 'share', 'New York', 'USD', 58.12, 1.07, 'US0000CALD48', ''],
+  ['HFG', 'Harbour Foods Group', 'share', 'Sydney', 'AUD', 24.86, 0.31, 'AU0000HFG055', 'harbour bakery hbk'],
+  ['TDV', 'Tidevale Energy', 'share', 'Sydney', 'AUD', 8.14, -0.22, 'AU0000TDV062', 'power wind'],
+  ['NPX', 'Northpoint Freight and Logistics International', 'share', 'New York', 'USD', 212.40, -3.18, 'US0000NPX079', ''],
+  ['ORL', 'Orla Health', 'share', 'Frankfurt', 'EUR', 41.55, 0, 'DE0000ORL086', 'medical'],
+  ['MWS', 'Marlow World Shares', 'fund', 'Sydney', 'AUD', 134.20, 0.74, 'IE0000MWS093', 'etf index global'],
+  ['MWS', 'Marlow World Shares', 'fund', 'London', 'USD', 89.12, 0.41, 'IE0000MWS093', 'etf index global'],
+  ['MWSE', 'Marlow World Shares', 'fund', 'Frankfurt', 'EUR', 79.36, 0.38, 'IE0000MWS093', 'etf index global'],
+  ['MGB', 'Marlow Government Bonds', 'fund', 'Sydney', 'AUD', 48.92, -0.03, 'AU0000MGB104', 'etf'],
+  ['BTC', 'Bitcoin', 'coin', 'Never closes', 'USD', 91240, 1385, '', 'crypto'],
+  ['ETH', 'Ether', 'coin', 'Never closes', 'USD', 3126.5, -41.2, '', 'crypto ethereum'],
+  ['AUD/USD', 'Australian dollar in US dollars', 'currency', 'Never closes', 'USD', 0.6641, -0.0012, '', 'fx exchange rate audusd'],
+  ['EUR/AUD', 'Euro in Australian dollars', 'currency', 'Never closes', 'AUD', 1.691, 0.0043, '', 'fx exchange rate euraud'],
+].map(([code, name, kind, market, cur, price, change, isin, words], n) => ({ id: `s${n}`, code, name, kind, market, cur, price, prev: price - change, isin, words, open: market === 'Sydney' || market === 'Never closes', seed: n * 97 + 13 }));
+const by = (code, market) => ALL.find((s) => s.code === code && (!market || s.market === market));
+const digits = (s) => s.kind === 'currency' ? 4 : 2;
+const num = (v, d = 2) => v.toLocaleString('en-AU', { minimumFractionDigits: d, maximumFractionDigits: d });
+const signed = (v, d = 2) => `${v > 0 ? '+' : v < 0 ? '\u2212' : ''}${num(Math.abs(v), d)}`;
+const pct = (s) => (s.price - s.prev) / s.prev * 100;
+const way = (v) => v > 0 ? 'is-up' : v < 0 ? 'is-down' : '';
+const arrow = (v) => v > 0 ? icon('arrow-up') : v < 0 ? icon('arrow-down') : '';
+const spoken = (v) => v > 0 ? 'up' : v < 0 ? 'down' : 'unchanged';
+const priceOf = (s) => `${num(s.price, digits(s))}<small>${s.cur}</small>`;
+/* how: percent or money */
+const change = (s, how = 'percent') => { const c = Number((s.price - s.prev).toFixed(digits(s))); return `<span class="chg ${way(c)}">${arrow(c)}<span class="ui-sr">${spoken(c)} </span>${how === 'money' ? signed(c, digits(s)) : `${signed(pct(s))}%`}</span>`; };
+/* A small line that starts at yesterday's close and ends at the price now */
+const line = (s, n = 28, spread = .012) => { let r = s.seed; const rnd = () => ((r = (r * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff) - .5; const out = []; let off = 0; for (let i = 0; i < n; i++) { const t = i / (n - 1); off = off * .7 + rnd() * spread; out.push(s.prev * (1 + off * Math.sin(Math.PI * t) * 1.6) + (s.price - s.prev) * t); } return out; };
+const spark = (s, pts = line(s)) => { const lo = Math.min(...pts, s.prev), hi = Math.max(...pts, s.prev), y = (v) => (30 - (v - lo) / (hi - lo || 1) * 28).toFixed(1); return `<svg class="spark ${way(s.price - pts[0])}" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><line x1="0" x2="100" y1="${y(pts[0])}" y2="${y(pts[0])}"/><path d="M${pts.map((v, i) => `${(i / (pts.length - 1) * 100).toFixed(1)} ${y(v)}`).join('L')}"/></svg>`; };
+/* Prices that move: every 2 seconds one or two open ones change a little */
+const live = { on: true, list: [], done() {}, r: 7 };
+const rnd = () => (live.r = (live.r * 16807) % 2147483647) / 2147483647;
+setInterval(() => {
+  if (!live.on || hf.paused) return;
+  const open = live.list.filter((s) => s.open); if (!open.length) return;
+  const moved = new Set([open[Math.floor(rnd() * open.length)], open[Math.floor(rnd() * open.length)]]);
+  for (const s of moved) { const step = 10 ** -digits(s); let by = Math.round(s.price * (rnd() - .48) * .003 / step) * step; if (!by) by = step; s.price = Number((s.price + by).toFixed(digits(s))); }
+  live.done([...moved]);
+}, 2000);
+const flash = (el) => { if (!el) return; el.classList.add('is-new'); requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove('is-new'))); };
+/* Finding: the whole code first, then its start, then the start of a word in the name, then anywhere */
+const score = (s, q) => { q = q.trim().toLowerCase(); if (!q) return 0; const c = s.code.toLowerCase(), n = s.name.toLowerCase(), all = `${c} ${n} ${s.market} ${s.cur} ${KIND[s.kind]} ${s.words} ${s.isin}`.toLowerCase(); if (c === q || c.replace('/', '') === q) return 100; if (s.isin.toLowerCase() === q) return 95; if (c.startsWith(q)) return 80; if (n.startsWith(q)) return 70; if (n.split(' ').some((w) => w.startsWith(q))) return 60; if (q.split(/\s+/).every((w) => all.split(/[\s/]+/).some((x) => x.startsWith(w)))) return 50; return q.length > 2 && n.includes(q) ? 30 : 0; };
+const find = (q, list = ALL) => list.map((s, i) => [score(s, q), s.open ? 0 : 1, i, s]).filter((x) => x[0]).sort((a, b) => b[0] - a[0] || a[1] - b[1] || a[2] - b[2]).map((x) => x[3]);
+/* One or two wrong letters in a name */
+const far = (a, b) => { let p = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { const r = [i]; for (let j = 1; j <= b.length; j++) r[j] = Math.min(p[j] + 1, r[j - 1] + 1, p[j - 1] + (a[i - 1] !== b[j - 1])); p = r; } return p[b.length]; };
+const near = (q, list = ALL) => { q = q.trim().toLowerCase(); return q.length < 3 ? [] : list.filter((s) => s.name.toLowerCase().split(' ').some((w) => w.length > 3 && far(q, w.slice(0, Math.max(q.length, w.length > q.length + 1 ? q.length : w.length))) <= (q.length > 5 ? 2 : 1))); };
+const mark = (t, q) => ui.mark(t, q);
+
+/* ---- This option ---- */
+const CARDS = { big: by('CLM', 'Sydney'), small: by('HFG'), fall: by('TDV'), coin: by('BTC'), rate: by('AUD/USD'), closed: by('NPX') };
+let how = 'percent', span = '1 day', failed = false, shut = false;
+const SPANS = { '1 day': ['today', 28, .012, 0], '1 month': ['in 1 month', 22, .05, .064], '1 year': ['in 1 year', 52, .16, -.118], '5 years': ['in 5 years', 60, .3, .87] };
+const from = (s) => { const [, n, wob, gain] = SPANS[span]; if (!gain) return { prev: s.prev, pts: line(s) }; const t = { ...s, prev: s.price / (1 + gain), seed: s.seed + n }; return { prev: t.prev, pts: line(t, n, wob) }; };
+const isOpen = (s) => s.open && !(shut && s.market === 'Sydney');
+const note = (s) => failed ? 'Old price, from 1:58 pm' : isOpen(s) ? '' : s.market === 'Sydney' ? 'Closed. Opens tomorrow, 10 am' : `${s.market} is closed`;
+function draw(key) {
+  const s = CARDS[key], el = $(`[data-card=${key}]`), big = key === 'big', f = big ? from(s) : { prev: s.prev, pts: line(s) }, t = { ...s, prev: f.prev };
+  const when = big ? SPANS[span][0] : isOpen(s) ? 'today' : 'last day', n = note(s);
+  el.innerHTML = `<div class="top"><div class="ui-two ui-two--wrap"><h2>${s.kind === 'currency' ? `1 ${s.code.slice(0, 3)} in ${s.code.slice(4)}` : esc(s.name)}</h2><small>${s.kind === 'currency' ? 'Exchange rate' : `${s.code}${s.market === 'Never closes' ? '' : `, ${s.market}`}`}</small></div>${big ? '' : `<div class="pic">${spark(t, f.pts)}</div>`}</div>
+    <p class="now px"><span class="tick" data-price>${priceOf(s)}</span></p>
+    <button class="swap" data-swap title="Show ${how === 'money' ? 'percent' : 'money'}"><span data-chg>${change(t, how)}</span> <span class="ui-muted">${when}</span></button>
+    ${n ? `<p class="say">${n}</p>` : ''}
+    ${big ? `<div class="pic" data-pic>${spark(t, f.pts)}</div><span class="ui-segment" role="group" aria-label="Period" style="align-self:flex-start">${Object.keys(SPANS).map((k) => `<button aria-pressed="${k === span}" data-value="${k}">${k}</button>`).join('')}</span>` : ''}`;
+}
+const all = () => Object.keys(CARDS).forEach(draw);
+live.list = Object.values(CARDS);
+live.done = (moved) => { if (failed) return; for (const k in CARDS) if (moved.includes(CARDS[k]) && isOpen(CARDS[k])) { const s = CARDS[k], el = $(`[data-card=${k}]`), t = { ...s, prev: k === 'big' ? from(s).prev : s.prev }; $('[data-price]', el).innerHTML = priceOf(s); $('[data-chg]', el).innerHTML = change(t, how); flash($('[data-price]', el)); if (k === 'big') $('[data-pic]', el).innerHTML = spark(t, from(s).pts); } };
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-swap]'); if (!b) return; const k = b.closest('[data-card]').dataset.card; how = how === 'money' ? 'percent' : 'money'; all(); $(`[data-card=${k}] [data-swap]`).focus(); ui.say(`Changes shown in ${how}`); });
+document.addEventListener('ui:change', (e) => { if (!e.target.closest('.ui-segment')) return; span = e.detail.value; queueMicrotask(() => { draw('big'); $(`[data-value="${span}"]`).focus(); }); });
+const pause = (on) => { live.on = !on; const b = $('#stop'); b.setAttribute('aria-pressed', on); b.innerHTML = `${icon(on ? 'play' : 'pause', 'sm')}<span>${on ? 'Resume updates' : 'Pause updates'}</span>`; };
+$('#stop').onclick = () => pause(live.on);
+document.addEventListener('ui:state', () => { failed = ui.state === 'old-prices'; shut = ui.state === 'closed'; how = ui.state === 'money' ? 'money' : 'percent'; pause(ui.state === 'paused'); all(); });
+</script>
+</body>
+</html>

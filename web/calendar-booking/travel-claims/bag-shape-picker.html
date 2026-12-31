@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bag shapes to pick from</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every option of this type */
+body { background: var(--surface); }
+  .trip { max-width: 680px; margin: 0 auto; padding: 32px 20px 64px; }
+  .trip h1 { font-size: 24px; line-height: 1.25; font-weight: var(--fw-strong); text-wrap: balance; }
+  .trip h2 { font-size: var(--fs-16); font-weight: var(--fw-strong); }
+  .trip p { margin: 0; }
+  .trip .fine { margin-top: 40px; font-size: var(--fs-13); color: var(--text-muted); }
+  .sum { font-variant-numeric: tabular-nums; font-weight: var(--fw-strong); }
+  .ok { color: var(--good); } .no { color: var(--bad); }
+  @media (max-width: 560px) { .trip { padding: 20px 16px 48px; } .trip h1 { font-size: 22px; } }
+  .bag { display: block; width: 100%; height: 100%; } .bag .l, .bag .b { stroke: var(--text); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; fill: none; } .bag .b { fill: var(--bag, var(--surface-2)); } .bag .w { fill: var(--text); }
+  .bag.is-dark .b ~ .l { stroke: oklch(1 0 0 / .55); }
+
+/* This option */
+.trip { max-width: 960px; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 40px; align-items: start; margin-top: 24px; }
+  .two fieldset { border: 0; margin: 0 0 32px; padding: 0; min-width: 0; } .two legend { font-size: var(--fs-16); font-weight: var(--fw-strong); padding: 0; margin-bottom: 12px; }
+  .shapes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+  .shapes label { position: relative; display: grid; justify-items: center; gap: 4px; padding: 10px 4px; border: 1px solid var(--line-press); border-radius: var(--r-lg); text-align: center; font-size: var(--fs-13); cursor: pointer; } .shapes .bag { width: 72px; height: 72px; }
+  .shapes label:hover { background: var(--wash-1); } .shapes label:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); } .two label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .two input[type=radio].h { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .dyes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; } .dyes label { position: relative; display: grid; justify-items: center; gap: 6px; padding: 8px 4px; border-radius: var(--r-md); font-size: var(--fs-13); text-align: center; } .dyes i { width: 36px; height: 36px; border-radius: 50%; background: var(--dye); border: 1px solid var(--line-press); } .dyes label:hover i { box-shadow: 0 0 0 3px var(--wash-2); } .dyes :checked + i { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); } .dyes label:has(:checked) { font-weight: var(--fw-strong); }
+  .marks { display: flex; flex-wrap: wrap; gap: 8px; }
+  .mine { position: sticky; top: 24px; border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px; } .mine .pic { height: 190px; } .mine .say { font-weight: var(--fw-strong); margin: 12px 0 16px; text-wrap: balance; }
+  .mine .ui-btn { width: 100%; }
+  .done { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 32px; align-items: center; } .done .pic { height: 200px; }
+  @media (max-width: 860px) { :root { --bar-bottom: 84px; } .mine .say { grid-column: 2; } .mine .ui-btn { grid-column: 3; } .two { grid-template-columns: 1fr; gap: 0; } .mine { position: sticky; bottom: 0; top: auto; margin-inline: -20px; border-width: 1px 0 0; border-radius: 0; background: var(--surface); padding: 12px 20px; display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 12px; align-items: center; } .mine .pic { height: 56px; } .mine .say { margin: 0; font-size: var(--fs-13); } .mine .ui-btn { width: auto; } }
+  @media (max-width: 560px) { .shapes { grid-template-columns: repeat(3, minmax(0, 1fr)); } .shapes .bag { width: 64px; height: 64px; } .done { grid-template-columns: 1fr; gap: 16px; } .done .pic { height: 140px; width: 140px; } .mine { margin-inline: -16px; padding-inline: 16px; } }
+</style>
+</head>
+<body>
+<main class="trip"><div id="view"></div></main>
+
+<script>
+/* ---- The same data in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc, date: D } = ui;
+/* One trip: two people, one late flight, one bag that did not come */
+const TRIP = { ref: 'NW4K7T', people: ['Grace Okonkwo-Brennan', 'Theo Brennan'], mail: 'grace@brennan.example', bank: 'Account ending 4471', hotel: 'Casa do Largo, Rua das Flores 18, Lisbon', until: '3 January' };
+const FLIGHTS = {
+  HB418: { no: 'HB 418', from: 'Dublin', to: 'Lisbon', day: '2026-12-26', due: '5:05 pm', came: '9:01 pm', late: 236, km: 1640, why: 'a fault on the plane', ours: true },
+  HB612: { no: 'HB 612', from: 'Dublin', to: 'Paris', day: '2026-12-26', due: '10:40 am', came: '12:50 pm', late: 130, km: 780, why: 'a late crew', ours: true },
+  HB930: { no: 'HB 930', from: 'Dublin', to: 'Madrid', day: '2026-12-26', due: '1:15 pm', came: '5:35 pm', late: 260, km: 1450, why: 'a storm over Madrid', ours: false },
+};
+const BAG = { tag: 'HB 734215', owner: TRIP.people[0], kind: 'Large blue hard case', kg: 21 };
+const eur = (n, d = 0) => `€${n.toLocaleString('en-AU', { minimumFractionDigits: d, maximumFractionDigits: d })}`;
+const hours = (m) => `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`;
+const dayOf = (iso) => D.text(typeof iso === 'string' ? D.fromIso(iso) : iso, false);
+const inDays = (n) => dayOf(D.addDays(D.today(), n));
+/* EU air passenger rights: at least 3 hours late on arrival, by distance, for flights inside the EU */
+const PAYS = (km) => km <= 1500 ? 250 : 400;
+/* Bags as drawings: the colour of the body comes from --bag */
+const SHAPES = {
+  hard: ['Hard case', '<path class="l" d="M46 24V10h28v14"/><rect class="b" x="28" y="24" width="64" height="80" rx="8"/><path class="l" d="M42 34v60M53 34v60M67 34v60M78 34v60"/>', 104],
+  soft: ['Soft case', '<path class="l" d="M46 24V10h28v14"/><rect class="b" x="28" y="24" width="64" height="80" rx="4"/><rect class="l" x="36" y="56" width="48" height="40" rx="4"/><path class="l" d="M36 44h48"/>', 104],
+  trunk: ['Case, no wheels', '<path class="l" d="M48 38v-8h24v8"/><rect class="b" x="14" y="38" width="92" height="62" rx="5"/><path class="l" d="M34 38v62M86 38v62M54 38v8h12v-8"/>', 0],
+  duffel: ['Sports bag', '<path class="b" d="M16 62q0-14 14-14h60q14 0 14 14v26q0 10-10 10H26q-10 0-10-10z"/><path class="l" d="M38 98V48q0-22 22-22t22 22v50M28 58h64"/>', 98],
+  backpack: ['Backpack', '<path class="l" d="M50 20q0-10 10-10t10 10"/><path class="b" d="M32 46q0-28 28-28t28 28v52q0 8-8 8H40q-8 0-8-8z"/><rect class="l" x="40" y="66" width="40" height="30" rx="5"/><path class="l" d="M40 48h40M32 60q-8 4-8 14v18h8M88 60q8 4 8 14v18h-8"/>', 0],
+  box: ['Box', '<rect class="b" x="20" y="32" width="80" height="70" rx="2"/><path class="l" d="M20 52h80M52 32v32h16V32"/>', 0],
+  suit: ['Suit bag', '<path class="l" d="M60 20v-4q0-6 6-6"/><path class="b" d="M60 20 34 32v72q0 4 4 4h44q4 0 4-4V32z"/><path class="l" d="M60 20v88"/>', 0],
+  pram: ['Pushchair', '<path class="b" d="M34 58a28 28 0 0 1 28-28v28h26q0 26-26 26T34 58z"/><path class="l" d="M88 58l10-22h8M50 82l-8 14M74 80l8 16"/><circle class="l" cx="40" cy="100" r="7"/><circle class="l" cx="84" cy="100" r="7"/>', 0],
+  long: ['Skis or golf', '<path class="l" d="M52 18v-8M60 18V8M68 18v-8"/><rect class="b" x="44" y="18" width="32" height="90" rx="10"/><path class="l" d="M76 40q14 14 0 32M44 34h32M44 84h32"/>', 0],
+};
+const COLOURS = { black: ['Black', '.28 0 0'], grey: ['Grey', '.68 .01 250'], blue: ['Blue', '.48 .13 255'], green: ['Green', '.5 .1 150'], red: ['Red', '.52 .18 25'], pink: ['Pink', '.75 .12 0'], purple: ['Purple', '.48 .14 305'], brown: ['Brown', '.46 .07 55'], yellow: ['Yellow or orange', '.79 .15 75'], white: ['White or cream', '.95 .02 90'] };
+const bag = (shape, colour, { wheels = 0, extra = '' } = {}) => { const [, art, floor] = SHAPES[shape], w = wheels && floor ? (wheels > 2 ? [36, 50, 70, 84] : [38, 82]).map((x) => `<circle class="w" cx="${x}" cy="${floor + 5}" r="5"/>`).join('') : ''; return `<svg class="bag${colour ? ' is-dyed' : ''}${/black|blue|green|red|purple|brown/.test(colour) ? ' is-dark' : ''}" viewBox="0 0 120 120" aria-hidden="true"${colour ? ` style="--bag:oklch(${COLOURS[colour][1]})"` : ''}>${w}${art}${extra}</svg>`; };
+
+/* ---- This option ---- */
+const view = $('#view');
+const MARKS = { four: 'Four wheels', two: 'Two wheels', ribbon: 'Ribbon or strap', name: 'Name label', stickers: 'Stickers', lock: 'Lock' };
+let pick, step;
+const EXTRA = { ribbon: '<path d="M28 66h64" style="stroke:oklch(.6 .2 25);stroke-width:7"/>', name: '<path class="l" d="M74 16l14 4"/><rect x="86" y="14" width="18" height="12" rx="2" style="fill:oklch(.9 .1 90);stroke:var(--text);stroke-width:1.5"/>', stickers: '<circle cx="46" cy="84" r="7" style="fill:oklch(.8 .14 90)"/><rect x="62" y="38" width="16" height="10" rx="2" style="fill:oklch(.85 .08 200)"/>', lock: '<rect x="54" y="26" width="12" height="9" rx="2" style="fill:oklch(.82 .1 85);stroke:var(--text);stroke-width:1.5"/>' };
+const picture = () => pick.shape ? bag(pick.shape, pick.dye, { wheels: pick.marks.has('four') ? 4 : pick.marks.has('two') ? 2 : 0, extra: ['ribbon', 'name', 'stickers', 'lock'].filter((m) => pick.marks.has(m)).map((m) => EXTRA[m]).join('') }) : '';
+const words = () => { if (!pick.shape) return 'Pick the shape that looks most like yours'; const m = [...pick.marks].map((k) => ({ four: 'four wheels', two: 'two wheels', ribbon: 'a ribbon', name: 'a name label', stickers: 'stickers', lock: 'a lock' })[k]); const last = m.pop(); const s = SHAPES[pick.shape][0].toLowerCase(); return `${pick.dye ? `${COLOURS[pick.dye][0]} ` : ''}${s}${last ? ` with ${m.length ? `${m.join(', ')} and ` : ''}${last}` : ''}`.replace(/^./, (c) => c.toUpperCase()); };
+function draw() {
+  if (step === 'sent') { view.innerHTML = `<h1 tabindex="-1">We are looking for this bag</h1><div class="done" style="margin-top:20px"><div class="pic">${picture()}</div><div><p class="ui-strong">${words()}</p>${pick.inside ? `<p class="ui-muted">Inside: ${esc(pick.inside)}</p>` : ''}<p style="margin-top:12px">Every bag without a tag in Dublin and Lisbon is compared with it. You hear from us today, even if we have not found it.</p><p class="ui-muted" style="margin-top:12px">Report LISHB 20418</p><button class="ui-btn" id="edit" style="margin-top:16px">Change the description</button></div></div>`; return; }
+  view.innerHTML = `<h1>What does your missing bag look like?</h1><form class="two" id="form" novalidate><div>
+    <fieldset><legend>Shape</legend><div class="shapes">${Object.entries(SHAPES).map(([k, [n]]) => `<label><input class="h" type="radio" name="shape" value="${k}" ${pick.shape === k ? 'checked' : ''}>${bag(k, '', { wheels: k === 'soft' ? 2 : k === 'hard' ? 4 : 0 })}<span>${n}</span></label>`).join('')}</div></fieldset>
+    <fieldset><legend>Main colour</legend><div class="dyes">${Object.entries(COLOURS).map(([k, [n, c]]) => `<label><input class="h" type="radio" name="dye" value="${k}" ${pick.dye === k ? 'checked' : ''}><i style="--dye:oklch(${c})"></i><span>${n}</span></label>`).join('')}</div></fieldset>
+    <fieldset><legend>What makes it yours?</legend><div class="marks">${Object.entries(MARKS).map(([k, n]) => `<button type="button" class="ui-btn ui-btn--toggle" data-mark="${k}" aria-pressed="${pick.marks.has(k)}">${n}</button>`).join('')}</div></fieldset>
+    <div class="ui-field"><label class="ui-label" for="inside">Something inside that only you know <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="inside" placeholder="Green rain jacket on top" value="${esc(pick.inside)}"></div></div>
+    <aside class="mine" aria-label="Your bag" data-ui-foot><div class="pic" id="pic"></div><p class="say" id="say" aria-live="polite"></p><button class="ui-btn ui-btn--primary ui-btn--lg">Send</button></aside></form>`;
+  mine();
+}
+function mine() { $('#pic').innerHTML = picture(); $('#pic').hidden = !pick.shape; $('#say').textContent = words(); const wheels = !pick.shape || SHAPES[pick.shape][2]; for (const k of ['four', 'two']) $(`[data-mark=${k}]`).hidden = !wheels; }
+view.addEventListener('change', (e) => { if (e.target.name === 'shape') { pick.shape = e.target.value; if (!SHAPES[pick.shape][2]) { pick.marks.delete('four'); pick.marks.delete('two'); $$('[data-mark=four],[data-mark=two]').forEach((b) => b.setAttribute('aria-pressed', 'false')); } } if (e.target.name === 'dye') pick.dye = e.target.value; if (e.target.id === 'inside') pick.inside = e.target.value.trim(); if (e.target.name) mine(); });
+view.addEventListener('click', (e) => {
+  const m = e.target.closest('[data-mark]'); if (m) { const k = m.dataset.mark, on = !pick.marks.has(k); if (on) pick.marks.add(k); else pick.marks.delete(k); const other = { four: 'two', two: 'four' }[k]; if (on && other) { pick.marks.delete(other); $(`[data-mark=${other}]`).setAttribute('aria-pressed', 'false'); } m.setAttribute('aria-pressed', on); mine(); }
+  if (e.target.closest('#edit')) { step = 'form'; draw(); $('[name=shape]:checked').focus(); }
+});
+view.addEventListener('submit', (e) => { e.preventDefault(); pick.inside = $('#inside').value.trim(); if (!pick.shape || !pick.dye) { ui.toast(pick.shape ? 'Pick the main colour first' : 'Pick a shape first', { kind: 'bad' }); $(`[name=${pick.shape ? 'dye' : 'shape'}]`).focus(); return; } step = 'sent'; draw(); ui.settle(view); $('h1').focus(); });
+document.addEventListener('ui:state', () => { const st = ui.state; step = st === 'sent' ? 'sent' : 'form'; pick = st === 'empty' ? { shape: '', dye: '', marks: new Set(), inside: '' } : st === 'backpack' ? { shape: 'backpack', dye: 'black', marks: new Set(['name']), inside: '' } : { shape: 'hard', dye: 'blue', marks: new Set(['four', 'ribbon']), inside: st === 'sent' ? 'Green rain jacket on top' : '' }; draw(); });
+</script>
+</body>
+</html>

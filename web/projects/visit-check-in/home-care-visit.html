@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home care visit</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1:focus, h2:focus { outline: 0; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+h2 { font-size: var(--fs-16); line-height: var(--lh-16); }
+.pg { max-width: 1040px; margin: 0 auto; padding: 32px 24px 48px; }
+.top { display: grid; gap: 4px; margin-bottom: 28px; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px 56px; align-items: start; }
+.two > * { min-width: 0; }
+.hd { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line-press); }
+.t { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.t > :first-child { flex: 1; min-width: 0; }
+.t .ui-choice__text { display: grid; }
+.note { margin-top: 28px; }
+.side { display: grid; gap: 20px; }
+.map { display: block; width: 100%; border-radius: var(--r-md); background: var(--surface-2); }
+.map .road { stroke: var(--surface); stroke-width: 14; fill: none; }
+.map .range { fill: color-mix(in oklab, var(--accent) 14%, transparent); stroke: var(--accent); stroke-width: 1.5; }
+.map .home { fill: var(--text); }
+.map .me { fill: var(--accent); stroke: var(--surface); stroke-width: 3; }
+.act { display: grid; gap: 12px; }
+.act p { display: flex; gap: 8px; align-items: center; }
+.act .ui-icon { flex: none; }
+.ok .ui-icon { color: var(--good); } .far .ui-icon { color: var(--warn); }
+.sig { position: relative; height: 130px; border: 1px solid var(--line-field); border-radius: var(--r-md); }
+.sig::after { content: ""; position: absolute; left: 20px; right: 20px; bottom: 32px; border-bottom: 1px solid var(--line-press); pointer-events: none; }
+.sig svg { width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+.sig path { fill: none; stroke: var(--text); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.end { max-width: 560px; display: grid; gap: 24px; }
+@media (max-width: 860px) {
+  .pg { padding: 20px 16px 130px; }
+  .top { margin-bottom: 20px; }
+  .two { grid-template-columns: minmax(0, 1fr); }
+  .side { order: -1; }
+  .act { position: fixed; inset: auto 0 0; z-index: 5; padding: 12px 16px 16px; background: var(--surface); border-top: 1px solid var(--line-press); }
+  .is-in .before { display: none; }
+}
+</style>
+</head>
+<body>
+<main class="pg" id="pg">
+  <header class="top"><h1 tabindex="-1" id="h">Rose Whitcombe</h1><p class="ui-muted">Today, 9:00 to 10:00 am, 14 Alder Street, flat 3</p></header>
+  <div class="two" id="visit">
+    <section aria-labelledby="th">
+      <div class="hd"><h2 id="th">Tasks</h2><span class="ui-muted" id="n"></span></div>
+      <ul id="tasks"></ul>
+      <div class="ui-field note" id="notebox" hidden><label class="ui-label" for="note">Note for the next carer <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="note" rows="3" placeholder="Rose ate well and wants her blue cardigan washed"></textarea></div>
+    </section>
+    <aside class="side" aria-label="Clock in and out">
+      <svg class="map" id="map" viewBox="0 0 320 170" role="img" aria-label="Map"><path class="road" d="M-10 120H330M70-10V180M240-10V180M-10 34H330"/><circle class="range" cx="155" cy="92" r="52"/><path class="home" d="M155 76l15 13v15h-30V89z"/><circle class="me" id="me" r="9"/></svg>
+      <div class="act" id="act" data-ui-foot></div>
+      <div class="before"><h2>Before you go in</h2><p>The key safe is left of the door, code 2958. Rose hears badly, so knock loudly.</p></div>
+    </aside>
+  </div>
+  <section class="end" id="end" hidden></section>
+</main>
+
+<div class="ui-menu ui-menu--sheet" id="why" popover><div class="ui-menu__label">Why not?</div>
+  <button class="ui-menu__item" data-w="Rose said no"><span>Rose said no</span></button><button class="ui-menu__item" data-w="Not needed today"><span>Not needed today</span></button><button class="ui-menu__item" data-w="No time left"><span>No time left</span></button><button class="ui-menu__item" data-w="Somebody else did it"><span>Somebody else did it</span></button></div>
+
+<dialog class="ui-dialog ui-dialog--sheet" id="where"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Where is the visit today?</h2></div>
+  <div class="ui-dialog__body"><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Place">
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="pl" value="At her daughter’s home"><span>At her daughter’s home</span></label>
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="pl" value="Out together"><span>Out together, at the shops or the doctor</span></label>
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="pl" value="At Rose’s home, map is wrong"><span class="ui-choice__text"><span>I am at Rose’s home</span><span class="ui-small ui-muted">The office checks the place on the map</span></span></label></div>
+    <p class="ui-error" id="plerr" hidden>Choose where you are</p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="inaway">Clock in</button></div></dialog>
+
+<dialog class="ui-dialog ui-dialog--sheet" id="out" data-ui-strict><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Clock out</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack ui-stack--lg"><div class="ui-stack" id="open"></div>
+    <div id="signs"><div class="hd" style="border:0;padding:0 0 8px"><b>Rose signs here</b><button class="ui-btn ui-btn--link" type="button" id="clr">Clear</button></div><div class="sig" id="sig"><svg role="img" aria-label="Signature of Rose Whitcombe"></svg></div></div>
+    <label class="ui-choice"><input class="ui-check" type="checkbox" id="cant"><span>Rose cannot sign</span></label>
+    <div class="ui-field" id="cantbox" hidden><label class="ui-label" for="cantwhy">Why?</label><span class="ui-select"><select id="cantwhy"><option>She is asleep</option><option>Her hand hurts</option><option>She does not want to</option></select></span></div>
+    <p class="ui-error" id="outerr" hidden></p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary ui-btn--lg" id="outgo">Clock out</button></div></dialog>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const NAMES = ['Help with the shower', 'Breakfast and a hot drink', 'Morning tablets from the pack', 'Change the bed', 'Walk to the letterbox'];
+const REASONS = ['Rose said no', 'Not needed today', 'No time left', 'Somebody else did it'];
+let tasks, inn, place, away, menuFor, ink = 0, now = null;
+const say = (i) => tasks[i].why ? `Not done: ${tasks[i].why}` : '';
+
+function count() {
+  const open = tasks.filter((t) => !t.done && !t.why).length;
+  $('#n').textContent = !inn ? '' : open ? `${open} open` : 'All answered';
+}
+function drawTasks() {
+  $('#tasks').innerHTML = tasks.map((t, i) => !inn ? `<li class="t"><span>${t.name}</span></li>` :
+    `<li class="t"><label class="ui-choice"><input class="ui-check ui-check--lg" type="checkbox" data-t="${i}"${t.done ? ' checked' : ''}><span class="ui-choice__text"><span>${t.name}</span><small class="ui-muted" data-s="${i}"${t.why ? '' : ' hidden'}>${say(i)}</small></span></label><button class="ui-btn ui-btn--ghost ui-btn--sm" data-no="${i}" data-ui-menu="why" data-ui-align="end" aria-label="Not done: ${t.name}"${t.done ? ' hidden' : ''}>Not done</button></li>`).join('');
+  count();
+}
+function drawAct() {
+  $('#pg').classList.toggle('is-in', inn);
+  $('#map').toggleAttribute('hidden', inn);
+  $('#map').style.display = inn ? 'none' : '';
+  $('#me').setAttribute('cx', away ? 285 : 178); $('#me').setAttribute('cy', away ? 34 : 112);
+  $('#map').setAttribute('aria-label', away ? 'You are outside the circle around Rose’s address' : 'You are inside the circle around Rose’s address');
+  $('#notebox').hidden = !inn;
+  $('#act').innerHTML = inn
+    ? `<p class="ok">${ui.icon('check-circle')}<span><b>Clocked in 9:02 am</b><br><span class="ui-small ui-muted">${place}</span></span></p><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" data-a="out">Clock out</button>`
+    : away
+      ? `<p class="far">${ui.icon('map-pin')}<span>You are 450 m from Rose’s address</span></p><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" data-a="where">Clock in somewhere else</button>`
+      : `<p class="ok">${ui.icon('map-pin')}<span>You are at Rose’s address</span></p><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" data-a="in">Clock in</button>`;
+  document.documentElement.style.setProperty('--bar-bottom', innerWidth <= 860 ? '120px' : '0px');
+}
+function clockIn(where) { inn = true; place = where; drawTasks(); drawAct(); ui.settle($('#act')); ui.say('Clocked in at 9:02 am'); $('#h').focus({ preventScroll: true }); }
+
+function openOut() {
+  const left = tasks.map((t, i) => [t, i]).filter(([t]) => !t.done && !t.why);
+  $('#open').hidden = !left.length;
+  $('#open').innerHTML = left.length ? `<b>${left.length === 1 ? 'One task is' : `${left.length} tasks are`} still open</b>` + left.map(([t, i]) => `<div class="ui-field"><label class="ui-label" for="r${i}">${t.name}</label><span class="ui-select"><select id="r${i}" data-r="${i}"><option value="">Choose</option><option value="done">Done</option>${REASONS.map((r) => `<option>${r}</option>`).join('')}</select></span></div>`).join('') : '';
+  $('#outerr').hidden = true;
+  ui.open('out');
+}
+function finish() {
+  const bad = [...document.querySelectorAll('[data-r]')].filter((s) => !s.value);
+  const err = (t, el) => { $('#outerr').textContent = t; $('#outerr').hidden = false; el.focus(); };
+  document.querySelectorAll('[data-r]').forEach((s) => s.setAttribute('aria-invalid', !s.value));
+  if (bad.length) return err('Say for each open task what happened', bad[0]);
+  if (!$('#cant').checked && !ink) return err('Let Rose sign, or tick that she cannot', $('#cant'));
+  document.querySelectorAll('[data-r]').forEach((s) => { const t = tasks[s.dataset.r]; if (s.value === 'done') t.done = true; else t.why = s.value; });
+  ui.close('out'); showEnd();
+}
+function showEnd() {
+  $('#visit').hidden = true; $('#visit').style.display = 'none'; $('.top').hidden = true; $('.top').style.display = 'none';
+  document.documentElement.style.setProperty('--bar-bottom', '0px');
+  const note = $('#note').value.trim(), done = tasks.filter((t) => t.done).length;
+  $('#end').hidden = false;
+  $('#end').innerHTML = `<div><h1 tabindex="-1">Clocked out 9:57 am</h1><p class="ui-muted">Rose Whitcombe, 55 minutes, ${$('#cant').checked ? `not signed: ${$('#cantwhy').value.toLowerCase()}` : 'signed by Rose'}</p></div>
+    <div><div class="hd"><h2>${done} of ${tasks.length} tasks done</h2></div><ul>${tasks.map((t) => `<li class="t"><span class="ui-two ui-two--wrap"><span>${t.name}</span>${t.why ? `<small>Not done: ${t.why}</small>` : ''}</span>${t.done ? ui.icon('check') + '<span class="ui-sr">Done</span>' : ''}</li>`).join('')}</ul>${note ? `<p style="margin-top:12px">${ui.escape(note)}</p>` : ''}</div>
+    <div><h2>Next: Walter Brandt, 10:20 am</h2><p class="ui-muted">8 Mill Lane, 9 minutes by car</p></div>
+    <div class="ui-row ui-row--wrap"><a class="ui-btn ui-btn--primary ui-btn--lg" href="#way">${ui.icon('map-pin')}Directions</a><button class="ui-btn ui-btn--lg" data-a="back">Correct this visit</button></div>`;
+  ui.settle($('#end')); $('#end h1').focus({ preventScroll: true }); scrollTo(0, 0);
+}
+function hideEnd() { $('#end').hidden = true; $('#visit').hidden = false; $('#visit').style.display = ''; $('.top').hidden = false; $('.top').style.display = ''; }
+
+document.addEventListener('click', (e) => {
+  const no = e.target.closest('[data-no]'); if (no) menuFor = +no.dataset.no;
+  const w = e.target.closest('[data-w]');
+  if (w) { const i = menuFor; tasks[i].why = w.dataset.w; const s = $(`[data-s="${i}"]`); s.hidden = false; s.textContent = say(i); count(); ui.hide($('#why')); return; }
+  const a = e.target.closest('[data-a]')?.dataset.a;
+  if (a === 'in') clockIn('At 14 Alder Street');
+  if (a === 'where') { $('#plerr').hidden = true; ui.open('where'); }
+  if (a === 'out') openOut();
+  if (a === 'back') { hideEnd(); drawTasks(); drawAct(); $('#h').focus(); }
+});
+$('#tasks').addEventListener('change', (e) => { const i = e.target.dataset.t; if (i == null) return; const t = tasks[i]; t.done = e.target.checked; t.why = ''; $(`[data-s="${i}"]`).hidden = true; $(`[data-no="${i}"]`).hidden = t.done; count(); });
+$('#inaway').addEventListener('click', () => { const r = $('[name=pl]:checked'); if (!r) { $('#plerr').hidden = false; return; } ui.close('where'); clockIn(r.value); });
+$('#outgo').addEventListener('click', finish);
+$('#cant').addEventListener('change', (e) => { $('#cantbox').hidden = !e.target.checked; $('#signs').hidden = e.target.checked; });
+const svg = $('#sig svg'), pt = (e) => { const r = svg.getBoundingClientRect(); return `${(e.clientX - r.left).toFixed(1)} ${(e.clientY - r.top).toFixed(1)}`; };
+svg.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); svg.setPointerCapture(e.pointerId); now = document.createElementNS('http://www.w3.org/2000/svg', 'path'); now.setAttribute('d', `M${pt(e)}l.1 .1`); svg.append(now); ink++; $('#outerr').hidden = true; });
+svg.addEventListener('pointermove', (e) => { if (now) now.setAttribute('d', `${now.getAttribute('d')}L${pt(e)}`); });
+['pointerup', 'pointercancel'].forEach((t) => svg.addEventListener(t, () => { now = null; }));
+$('#clr').addEventListener('click', () => { svg.replaceChildren(); ink = 0; });
+addEventListener('resize', () => { if ($('#end').hidden) drawAct(); });
+document.addEventListener('ui:state', () => {
+  const s = ui.state;
+  tasks = NAMES.map((name) => ({ name, done: false, why: '' })); inn = false; away = s === 'away'; hideEnd();
+  if (s === 'visiting' || s === 'leaving' || s === 'finished') { inn = true; place = 'At 14 Alder Street'; [0, 1, 2].forEach((i) => { tasks[i].done = true; }); }
+  if (s === 'finished') { tasks[3].done = true; tasks[4].why = 'Rose said no'; }
+  drawTasks(); drawAct();
+  if (s === 'leaving') queueMicrotask(openOut);
+  if (s === 'finished') showEnd();
+});
+</script>
+</body>
+</html>

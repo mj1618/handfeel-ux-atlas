@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visits to fix</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1:focus, h2:focus { outline: 0; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+h2 { font-size: var(--fs-16); line-height: var(--lh-16); }
+.pg { max-width: 1160px; margin: 0 auto; padding: 32px 24px 48px; }
+.top { display: grid; gap: 4px; margin-bottom: 24px; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 40px; align-items: start; }
+.two > * { min-width: 0; }
+.r { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 84px; gap: 16px; align-items: center; min-height: 64px; padding: 10px 12px; text-align: left; font: inherit; color: inherit; background: none; border: 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+.r:hover { background: var(--wash-1); } @media (min-width: 861px) { .r[aria-current=true] { background: var(--wash-accent); } }
+.r > :last-child { text-align: right; color: var(--text-muted); }
+.list { border-top: 1px solid var(--line-press); }
+.fix { display: grid; gap: 20px; padding: 24px; border: 1px solid var(--line); border-radius: var(--r-lg); }
+.fix > * { min-width: 0; }
+.bars { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 8px 12px; align-items: center; font-size: var(--fs-13); }
+.track { position: relative; height: 24px; background: var(--surface-2); border-radius: var(--r-sm); }
+.track span { position: absolute; top: 0; bottom: 0; border-radius: var(--r-sm); background: color-mix(in oklab, var(--text-muted) 45%, var(--surface)); }
+.track .got { background: var(--accent); } .track .open { background: linear-gradient(90deg, var(--accent) 30%, transparent); }
+.axis { grid-column: 2; display: flex; justify-content: space-between; color: var(--text-muted); font-size: var(--fs-12); }
+.foot { display: flex; flex-wrap: wrap; gap: 8px; }
+#back { display: none; }
+@media (max-width: 860px) {
+  .pg { padding: 20px 16px 40px; }
+  .two { display: block; }
+  .fix { padding: 0; border: 0; } .is-open .list, .is-open .top { display: none; } .pg:not(.is-open) #fix { display: none; }
+  #back { display: inline-flex; justify-self: start; margin-left: -8px; }
+  .r { grid-template-columns: minmax(0, 1fr) auto; padding: 12px 0; } .r > :nth-child(2) { grid-column: 1; grid-row: 2; } .r > :last-child { grid-row: 1; grid-column: 2; }
+}
+</style>
+</head>
+<body>
+<main class="pg" id="pg"><header class="top"><h1 id="h" tabindex="-1"></h1><p class="ui-muted" id="lead"></p></header>
+  <div class="two" id="two"><div class="list" id="list"></div><section class="fix" id="fix" aria-labelledby="fh"></section></div>
+  <div class="ui-empty" id="none" hidden><i data-ui-art="done"></i><h3>All visits are ready to bill</h3><p>124 visits from 21 to 27 December. Billing runs today at 5:00 pm.</p></div></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+// plan and got in minutes after 8:00 am, on a scale of 4 hours
+const ALL = [
+  { id: 1, n: 'Rose Whitcombe', c: 'Priya Nair', d: 'Sun 27 Dec', w: 'No clock-out', plan: [60, 120], got: [62, null], why: 'Priya’s phone left the address at 9:58 am. The next clock-in was at 10:19 am.', fix: ['Clocked out at 9:58 am', 'Use the planned end, 10:00 am'], r: 'Forgot to clock out' },
+  { id: 2, n: 'Walter Brandt', c: 'Priya Nair', d: 'Sun 27 Dec', w: 'Clocked in 450 m away', plan: [140, 185], got: [139, 185], why: 'Three carers clocked in at this same spot in December. The place on the map looks wrong.', fix: ['Accept, and move the place on the map', 'Accept this visit only'], r: 'Address is wrong on the map' },
+  { id: 3, n: 'Edith Crane', c: 'Tom Okafor', d: 'Sat 26 Dec', w: 'No times at all', plan: [30, 75], got: null, why: 'Tom’s phone was off all morning. Edith’s daughter wrote in the notes that he was there.', fix: ['Visit took place as planned, 8:30 to 9:15 am', 'Visit did not take place'], r: 'Phone did not work' },
+  { id: 4, n: 'Harold Pym', c: 'Tom Okafor', d: 'Sat 26 Dec', w: '22 minutes short', plan: [120, 180], got: [121, 159], why: 'Tom’s note: “Harold wanted to rest, so I left early.”', fix: ['Bill 38 minutes, as recorded', 'Bill the planned hour'], r: 'Client ended the visit' },
+  { id: 5, n: 'Noor Haddad', c: 'Lena Fischer', d: 'Thu 24 Dec', w: 'Overlaps another visit', plan: [150, 195], got: [140, 196], why: 'Lena was still clocked in at Harold Pym’s until 10:26 am, 6 minutes longer.', fix: ['Start at 10:26 am', 'End Harold’s visit at 10:20 am'], r: 'Clocked out late' }];
+let V, cur, asked;
+const at = (m) => { const h = 8 + Math.floor(m / 60); return `${h > 12 ? h - 12 : h}:${String(m % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+const pc = (m) => `${(m / 240) * 100}%`, first = (n) => n.split(' ')[0];
+function draw() {
+  $('#h').textContent = V.length ? `${V.length} ${V.length === 1 ? 'visit' : 'visits'} to fix` : 'Visits'; $('#lead').textContent = V.length ? 'Billing runs today at 5:00 pm. The other visits of last week are fine.' : 'Last week';
+  $('#two').hidden = !V.length; $('#two').style.display = V.length ? '' : 'none'; $('#none').hidden = !!V.length; $('#none').style.display = V.length ? 'none' : '';
+  $('#list').innerHTML = V.map((v) => `<button class="r" data-v="${v.id}" aria-current="${v.id === cur}"><span class="ui-two"><span>${v.n}</span><small>${v.c}</small></span><span>${asked.has(v.id) ? `<span class="ui-muted">Waiting for ${first(v.c)}</span>` : `<b>${v.w}</b>`}</span><span class="ui-num">${v.d}</span></button>`).join('');
+}
+function open(id, focus) {
+  cur = id; const v = V.find((x) => x.id === id); draw(); if (!v) return;
+  const g = v.got, rec = !g ? 'Nothing' : g[1] == null ? `From ${at(g[0])}` : `${at(g[0])} to ${at(g[1])}`;
+  $('#fix').innerHTML = `<button class="ui-btn ui-btn--ghost" id="back">${ui.icon('chevron-left')}All visits</button><div><h2 id="fh" tabindex="-1" style="font-size:var(--fs-20);line-height:var(--lh-20)">${v.w}</h2><p class="ui-muted">${v.n}, ${v.d}, ${v.c}</p></div>
+    <div class="bars" role="img" aria-label="Planned ${at(v.plan[0])} to ${at(v.plan[1])}. Recorded: ${rec}"><span>Planned</span><div class="track"><span style="left:${pc(v.plan[0])};width:${pc(v.plan[1] - v.plan[0])}"></span></div><span>Recorded</span><div class="track">${g ? `<span class="${g[1] == null ? 'open' : 'got'}" style="left:${pc(g[0])};width:${g[1] == null ? '22%' : pc(g[1] - g[0])}"></span>` : ''}</div><div class="axis"><span>8 am</span><span>10 am</span><span>12 pm</span></div></div>
+    <p>${v.why}</p>
+    <div class="ui-choices" role="radiogroup" aria-label="How to fix it">${v.fix.map((f, i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="fx"${i ? '' : ' checked'}><span>${f}</span></label>`).join('')}</div>
+    <div class="ui-field"><label class="ui-label" for="rs">Reason</label><span class="ui-select"><select id="rs">${[...new Set([v.r, 'Forgot to clock out', 'Phone did not work', 'Client ended the visit', 'Address is wrong on the map', 'Clocked out late'])].map((r) => `<option>${r}</option>`).join('')}</select></span></div>
+    <div class="foot"><button class="ui-btn ui-btn--primary" id="ok">Fix and approve</button>${asked.has(id) ? `<span class="ui-muted" style="align-self:center">You asked ${first(v.c)} at 2:14 pm</span>` : `<button class="ui-btn" id="ask">Ask ${first(v.c)}</button>`}</div>`;
+  if (focus) { $('#pg').classList.add('is-open'); $('#fh').focus({ preventScroll: true }); if (innerWidth <= 860) scrollTo(0, 0); }
+}
+document.addEventListener('click', (e) => { const r = e.target.closest('[data-v]'), id = e.target.closest('button')?.id;
+  if (r) open(+r.dataset.v, true);
+  if (id === 'back') { const c = cur; $('#pg').classList.remove('is-open'); $(`[data-v="${c}"]`)?.focus(); }
+  if (id === 'ask') { asked.add(cur); const v = V.find((x) => x.id === cur); open(cur); $('#fh').focus({ preventScroll: true }); ui.toast(`Question sent to ${v.c}`, { kind: 'good' }); }
+  if (id === 'ok') { const i = V.findIndex((x) => x.id === cur), v = V[i], was = [...V]; V.splice(i, 1); const nx = V.slice(i).concat(V.slice(0, i)).find((x) => !asked.has(x.id)) || V[0]; const phone = innerWidth <= 860;
+    if (nx) { open(nx.id); if (phone) { $('#pg').classList.remove('is-open'); $('#h').focus({ preventScroll: true }); scrollTo(0, 0); } else { ui.settle($('#fix')); $('#fh').focus({ preventScroll: true }); } } else { $('#pg').classList.remove('is-open'); draw(); $('#h').focus(); }
+    ui.toast(`${v.n}, ${v.d}: approved`, { action: 'Undo', ms: 10000, onAction() { V = was; open(v.id); } }); } });
+document.addEventListener('ui:state', () => { const s = ui.state; V = s === 'empty' ? [] : [...ALL]; asked = new Set(s === 'asked' ? [3] : []); $('#pg').classList.remove('is-open'); if (V.length) open(s === 'missing' || s === 'asked' ? 3 : 1, s === 'missing' || s === 'asked'); else draw(); });
+</script>
+</body>
+</html>

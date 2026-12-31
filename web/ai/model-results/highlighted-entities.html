@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Highlighted entities in text</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-page { max-width: 860px; margin-inline: auto; gap: var(--sp-5); } .ui-page :is(h1, h2, h3, p) { margin: 0; }
+  .key { display: flex; flex-wrap: wrap; gap: 8px; } .key button { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: 18px; border: 1px solid transparent; background: var(--k); color: var(--text); font: inherit; font-weight: var(--fw-medium); cursor: pointer; } .key button:hover { border-color: var(--line-press); } .key [aria-pressed="true"] { border-color: var(--text); box-shadow: inset 0 0 0 1px var(--text); } .key button:disabled { background: none; color: var(--text-muted); border-color: var(--line); cursor: default; } .key .ui-num { font-weight: var(--fw-regular); }
+  .k-person { --k: color-mix(in oklab, var(--c1) 24%, var(--surface)); --l: var(--c1); } .k-place { --k: color-mix(in oklab, var(--c2) 26%, var(--surface)); --l: var(--c2); } .k-date { --k: color-mix(in oklab, var(--c3) 26%, var(--surface)); --l: var(--c3); } .k-product { --k: color-mix(in oklab, var(--c4) 24%, var(--surface)); --l: var(--c4); } .k-order { --k: color-mix(in oklab, var(--c5) 26%, var(--surface)); --l: var(--c5); } .k-amount { --k: color-mix(in oklab, var(--c6) 20%, var(--surface)); --l: var(--c6); }
+  .text { font-size: 18px; line-height: 38px; white-space: pre-line; overflow-wrap: anywhere; } .w { padding: 4px 7px; border-radius: 5px; background: var(--k); box-shadow: inset 0 -2px 0 var(--l); cursor: pointer; -webkit-box-decoration-break: clone; box-decoration-break: clone; } .w svg { display: inline-block; width: 14px; height: 14px; margin-inline-end: 4px; vertical-align: -2px; } .nb { white-space: nowrap; } .w:hover { box-shadow: inset 0 0 0 2px var(--l); } .w:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .w.is-off { background: none; box-shadow: none; padding: 4px 0; } .w.is-off svg { display: none; } .w.is-weak { box-shadow: none; outline: 1px dashed var(--l); outline-offset: -1px; }
+  .found { display: grid; gap: var(--sp-5); } .found h3 { display: flex; align-items: center; gap: 8px; font-size: var(--fs-14); } .found h3 span { width: 14px; height: 14px; border-radius: 4px; background: var(--k); box-shadow: inset 0 -2px 0 var(--l); } .found ul { list-style: none; margin: 4px 0 0; padding: 0; } .found li { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px; border-bottom: 1px solid var(--line); }
+  .edit { display: grid; gap: var(--sp-3); } .edit textarea { min-height: 260px; font-size: 16px; } .edit div { display: flex; gap: 8px; } .pop { width: 260px; } .pop p { margin: 0; }
+  @media (max-width: 640px) { .text { font-size: 16px; line-height: 36px; } .key button { min-height: 40px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <div class="ui-spread"><h1 class="ui-title">Names and facts in this message</h1><div class="ui-row"><span class="ui-segment" role="group" aria-label="Show as" id="as"><button aria-pressed="true" data-value="text">Text</button><button aria-pressed="false" data-value="list">List</button></span><button class="ui-btn" id="change">Change text</button></div></div>
+  <div class="key" id="key" role="group" aria-label="Show only one kind"></div>
+  <p class="ui-muted" id="none" hidden>No names, places, dates, products, orders or amounts were found.</p>
+  <article class="text" id="text"></article><div class="found" id="found" hidden></div>
+  <form class="edit" id="edit" hidden><div class="ui-field" style="display:grid"><label class="ui-label" for="raw">Text</label><textarea class="ui-textarea" id="raw"></textarea></div><div><button class="ui-btn ui-btn--primary">Find names and facts</button><button class="ui-btn" type="button" id="cancel">Cancel</button></div></form>
+</main>
+<div class="ui-popover ui-popover--sheet pop" id="pop" popover aria-label="This word"><div class="ui-stack"><div><b id="p-w"></b><p class="ui-small ui-muted" id="p-s"></p></div><div class="ui-field"><label class="ui-label" for="p-k">Kind</label><span class="ui-select"><select id="p-k"></select></span></div><button class="ui-btn" id="p-x">Take the mark off</button></div></div>
+<script>
+  const $ = (id) => document.getElementById(id), KINDS = { person: ['Person', 'People', 'user'], place: ['Place', 'Places', 'map-pin'], date: ['Date', 'Dates', 'calendar'], product: ['Product', 'Products', 'tag'], order: ['Order', 'Orders', 'box'], amount: ['Amount', 'Amounts', 'cash'] };
+  const MESSAGE = 'Hi Imogen,\n\nI ordered the Linen Quilt and two Stoneware Mugs on 14 December (order 4182) and paid $318.40. The parcel went to Brunswick, but I moved to Geelong last Friday.\n\nCould Malik Osei from your shop ask the courier to send it on? If that costs more than $15.00, please ask my husband Tomas Lindqvist first.\n\nThank you,\nRosa Lindqvist';
+  // A small recogniser: word lists and patterns, so that any pasted text gets an answer.
+  const FIND = [['amount', /[$€£]\s?\d[\d,]*(?:\.\d\d)?/g, 99], ['order', /\border (?:no\.? |number )?#?\d{3,}\b/gi, 97], ['date', /\b(?:\d{1,2} (?:January|February|March|April|May|June|July|August|September|October|November|December)(?: \d{4})?|(?:last |next )?(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)|yesterday|tomorrow)\b/g, 95],
+    ['product', /\b(?:Linen|Stoneware|Serving|Pasta|Bud|Water|Wool|Oak) (?:Quilt|Mugs?|Bowls?|Vases?|Jugs?|Throws?|Tables?)\b/gi, 92], ['place', /\b(?:Brunswick|Geelong|Melbourne|Sydney|Fitzroy|Perth|Hobart|London|Paris|Berlin)\b/g, 90], ['person', /\b(?:Imogen|Malik|Tomas|Rosa|Priya|Anna|James|Marguerite|Ailsa)(?: [A-Z][a-z]+)?\b/g, 96]];
+  let text = MESSAGE, spans = [], only = '', as = 'text', at = -1;
+  function read() { const all = []; for (const [kind, re, sure] of FIND) for (const m of text.matchAll(re)) all.push({ kind, a: m.index, b: m.index + m[0].length, sure: m[0] === 'Brunswick' ? 61 : sure - m[0].length % 4 }); all.sort((x, y) => x.a - y.a || y.b - x.b); spans = all.filter((s, i) => !all.some((o, j) => j < i && o.b > s.a)); }
+  const word = (s) => text.slice(s.a, s.b), icon = (k) => ui.icon(KINDS[k][2], 'sm');
+  function key() {
+    const n = (k) => spans.filter((s) => s.kind === k).length, host = $('key'); if (!host.children.length) host.innerHTML = Object.keys(KINDS).map((k) => `<button class="k-${k}" data-k="${k}">${icon(k)}<span>${KINDS[k][1]}</span><span class="ui-num"></span></button>`).join('');
+    if (only && !n(only)) only = ''; host.querySelectorAll('button').forEach((b) => { const k = b.dataset.k; b.lastElementChild.textContent = n(k); b.disabled = !n(k); b.setAttribute('aria-pressed', String(only === k)); });
+  }
+  function draw() {
+    key(); let at0 = 0, html = ''; spans.forEach((s, i) => { html += ui.escape(text.slice(at0, s.a)) + `<span class="w k-${s.kind}${only && only !== s.kind ? ' is-off' : ''}${s.sure < 70 ? ' is-weak' : ''}" role="button" tabindex="${only && only !== s.kind ? -1 : 0}" data-i="${i}" aria-label="${ui.escape(word(s))}, ${KINDS[s.kind][0].toLowerCase()}"><span class="nb">${icon(s.kind)}${ui.escape(word(s).split(' ')[0])}</span>${ui.escape(word(s).slice(word(s).split(' ')[0].length))}</span>`; at0 = s.b; });
+    $('text').innerHTML = html + ui.escape(text.slice(at0)); $('none').hidden = spans.length > 0; $('key').hidden = !spans.length;
+    $('found').innerHTML = Object.keys(KINDS).filter((k) => (!only || only === k) && spans.some((s) => s.kind === k)).map((k) => { const m = new Map(); spans.filter((s) => s.kind === k).forEach((s) => m.set(word(s), (m.get(word(s)) || 0) + 1)); return `<section class="k-${k}"><h3><span></span>${KINDS[k][1]}</h3><ul>${[...m].map(([w, c]) => `<li><span>${ui.escape(w)}${c > 1 ? ` <span class="ui-muted">${c} times</span>` : ''}</span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-copy="${ui.escape(w)}" aria-label="Copy ${ui.escape(w)}">Copy</button></li>`).join('')}</ul></section>`; }).join('');
+    $('text').hidden = as !== 'text'; $('found').hidden = as !== 'list';
+  }
+  function editing(on) { $('edit').hidden = !on; $('as').hidden = $('change').hidden = on; if (on) { $('raw').value = text; $('key').hidden = $('text').hidden = $('found').hidden = $('none').hidden = true; } else draw(); }
+  $('key').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { only = only === b.dataset.k ? '' : b.dataset.k; draw(); } });
+  $('as').addEventListener('ui:change', (e) => { as = e.detail.value; draw(); });
+  function open(el) { const s = spans[at = +el.dataset.i]; $('p-w').textContent = word(s); $('p-s').textContent = s.sure === 100 ? 'You set this' : `${s.sure}% sure${s.sure < 70 ? ', please check' : ''}`; $('p-k').innerHTML = Object.keys(KINDS).map((k) => `<option value="${k}">${KINDS[k][0]}</option>`).join(''); $('p-k').value = s.kind; ui.show($('pop'), el); }
+  $('text').addEventListener('click', (e) => { const w = e.target.closest('.w'); if (w && !w.classList.contains('is-off')) open(w); });
+  $('text').addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.w')) { e.preventDefault(); open(e.target); } });
+  const back = (i) => (document.querySelector(`.w[data-i="${i}"]`) || $('change')).focus({ preventScroll: true });
+  $('p-k').addEventListener('change', (e) => { const i = at, w = word(spans[i]); spans.filter((s) => word(s) === w).forEach((s) => { s.kind = e.target.value; s.sure = 100; }); only = ''; ui.hide($('pop')); draw(); back(i); ui.say(`${w} is now marked as ${KINDS[e.target.value][0].toLowerCase()}`); });
+  $('p-x').addEventListener('click', () => { const i = at, before = spans.slice(), w = word(spans[i]); spans.splice(i, 1); ui.hide($('pop')); draw(); back(Math.min(i, spans.length - 1)); ui.toast(`Mark taken off ${w}`, { action: 'Undo', onAction() { spans = before; draw(); back(i); } }); });
+  $('change').addEventListener('click', () => { editing(true); $('raw').focus(); $('raw').select(); }); $('cancel').addEventListener('click', () => { editing(false); $('change').focus(); });
+  $('edit').addEventListener('submit', (e) => { e.preventDefault(); text = $('raw').value.trim(); only = ''; read(); editing(false); $('change').focus(); ui.say(`${spans.length} names and facts found`); });
+  document.addEventListener('ui:state', () => {
+    const s = ui.state; text = s === 'nothing-found' ? 'Hello, thanks for the quick answer. That helps a lot, and I am very happy with everything.' : MESSAGE; as = s === 'as-a-list' ? 'list' : 'text'; only = s === 'one-kind' ? 'person' : ''; read();
+    document.querySelectorAll('#as button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === as))); editing(s === 'own-text'); if (s === 'one-word') setTimeout(() => open(document.querySelector('.w.is-weak')), 60);
+  });
+</script>
+</body>
+</html>

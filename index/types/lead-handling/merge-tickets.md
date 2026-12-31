@@ -84,3 +84,4 @@ One column: tickets, message, Merge, then the thread. The number of tickets is i
 
 - [Linked incident tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes/linked-incident-tickets.md) in Support inboxes and tickets: Tickets about the same fault are linked, and one answer goes to all of them.
 - [Merge duplicate contacts](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/merge-duplicate-contacts.md) in Customer profiles and duplicates: Two contacts side by side: choose between what differs and see the result.
+- Alternative to [Split a ticket from one message](https://mj1618.github.io/handfeel-ux-atlas/index/types/duplicate-records/split-ticket-from-message.md) in Duplicate and mixed-up records: Press Split on the message that is about something else; it becomes its own ticket.

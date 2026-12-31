@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-22">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Share or fund picker in a form</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every option of this type */
+body { background: var(--surface); }
+  .px { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .px small { font-size: var(--fs-12); font-weight: var(--fw-regular); color: var(--text-muted); margin-left: 4px; }
+  .chg { display: inline-flex; align-items: center; gap: 2px; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--text-muted); }
+  .chg.is-up { color: var(--good); } .chg.is-down { color: var(--bad); } .chg .ui-icon { width: 14px; height: 14px; }
+  .code { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .spark { display: block; width: 100%; height: 100%; overflow: visible; } .spark path { fill: none; stroke: var(--text-muted); stroke-width: 1.5; vector-effect: non-scaling-stroke; stroke-linejoin: round; } .spark line { stroke: var(--line-press); stroke-dasharray: 2 3; vector-effect: non-scaling-stroke; }
+  .spark.is-up path { stroke: var(--good); } .spark.is-down path { stroke: var(--bad); }
+  .tick { border-radius: 4px; box-shadow: 0 0 0 3px transparent; transition: background-color .9s var(--ease-out), box-shadow .9s var(--ease-out); }
+  .tick.is-new { background: var(--wash-3); box-shadow: 0 0 0 3px var(--wash-3); transition-duration: 0s; }
+
+/* This option */
+.pick { width: min(600px, 100%); margin: 0 auto; padding: 32px 20px 48px; }
+  .pick h1 { margin-bottom: 20px; }
+  .lists { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; margin-top: 8px; }
+  .lists label { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 60px; padding: 8px 16px; cursor: pointer; border-top: 1px solid var(--line); } .lists label:first-child { border-top: 0; }
+  .lists label:hover { background: var(--wash-1); } .lists label:has(:checked) { background: var(--wash-accent); }
+  .lists b { font-weight: var(--fw-strong); } .lists .px { font-size: var(--fs-16); font-weight: var(--fw-strong); }
+  .legend { font-weight: var(--fw-medium); font-size: var(--fs-14); }
+  .fit { margin-top: 8px; }
+  .own { margin-top: 8px; }
+  @media (max-width: 480px) { .pick { padding: 20px 16px 40px; } .lists label { padding-inline: 12px; } }
+</style>
+</head>
+<body>
+<main class="pick">
+  <h1 class="ui-title">Add a trade</h1>
+  <form class="ui-form" id="form" novalidate>
+    <div class="ui-fields">
+      <div class="ui-field"><label class="ui-label" for="sec">Share or fund</label>
+        <div class="ui-combo" data-ui-combo data-ui-remote id="combo"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="sec" placeholder="Name, code or ISIN" autocomplete="off" spellcheck="false"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div><div class="ui-listbox" role="listbox" aria-label="Shares and funds"></div></div>
+        <p class="ui-error" id="secbad" hidden><i data-ui-icon="alert sm"></i><span>Choose a share or fund from the list</span></p></div>
+      <div id="which" role="radiogroup" aria-labelledby="whichl" hidden style="grid-column:1/-1"></div>
+      <div class="ui-field is-half is-keep" data-rest><label class="ui-label" for="qty">How many</label><input class="ui-input ui-input--num" id="qty" inputmode="decimal"></div>
+      <div class="ui-field is-half is-keep" data-rest><label class="ui-label" for="paid">Price for one</label><div class="ui-control"><input class="ui-input ui-input--num" id="paid" inputmode="decimal"><span class="ui-control__affix" id="cur">AUD</span></div></div>
+      <div id="fit" role="status" style="grid-column:1/-1" hidden></div>
+    </div>
+    <div class="ui-form__actions" data-rest><button class="ui-btn ui-btn--primary" id="save">Add trade</button><span class="ui-num ui-muted" id="sum"></span></div>
+  </form>
+</main>
+
+<script>
+/* ---- The same data in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+const KIND = { share: 'Share', fund: 'Fund', coin: 'Coin', currency: 'Currency' };
+/* It is 2:41 pm in Sydney: Sydney is open, London, Frankfurt and New York are not. Coins and currencies never close. */
+const ALL = [
+  ['CLM', 'Calder Mining', 'share', 'Sydney', 'AUD', 14.62, 0.23, 'AU0000CLM011', ''],
+  ['CLM', 'Calder Mining', 'share', 'London', 'GBP', 7.48, 0.09, 'AU0000CLM011', ''],
+  ['CLMY', 'Calder Mining', 'share', 'New York', 'USD', 9.71, -0.04, 'US0000CLMY27', 'adr'],
+  ['CLD', 'Calder Rail Holdings', 'share', 'London', 'GBP', 3.31, -0.06, 'GB0000CLD034', 'trains'],
+  ['CALD', 'Calderwood Foods', 'share', 'New York', 'USD', 58.12, 1.07, 'US0000CALD48', ''],
+  ['HFG', 'Harbour Foods Group', 'share', 'Sydney', 'AUD', 24.86, 0.31, 'AU0000HFG055', 'harbour bakery hbk'],
+  ['TDV', 'Tidevale Energy', 'share', 'Sydney', 'AUD', 8.14, -0.22, 'AU0000TDV062', 'power wind'],
+  ['NPX', 'Northpoint Freight and Logistics International', 'share', 'New York', 'USD', 212.40, -3.18, 'US0000NPX079', ''],
+  ['ORL', 'Orla Health', 'share', 'Frankfurt', 'EUR', 41.55, 0, 'DE0000ORL086', 'medical'],
+  ['MWS', 'Marlow World Shares', 'fund', 'Sydney', 'AUD', 134.20, 0.74, 'IE0000MWS093', 'etf index global'],
+  ['MWS', 'Marlow World Shares', 'fund', 'London', 'USD', 89.12, 0.41, 'IE0000MWS093', 'etf index global'],
+  ['MWSE', 'Marlow World Shares', 'fund', 'Frankfurt', 'EUR', 79.36, 0.38, 'IE0000MWS093', 'etf index global'],
+  ['MGB', 'Marlow Government Bonds', 'fund', 'Sydney', 'AUD', 48.92, -0.03, 'AU0000MGB104', 'etf'],
+  ['BTC', 'Bitcoin', 'coin', 'Never closes', 'USD', 91240, 1385, '', 'crypto'],
+  ['ETH', 'Ether', 'coin', 'Never closes', 'USD', 3126.5, -41.2, '', 'crypto ethereum'],
+  ['AUD/USD', 'Australian dollar in US dollars', 'currency', 'Never closes', 'USD', 0.6641, -0.0012, '', 'fx exchange rate audusd'],
+  ['EUR/AUD', 'Euro in Australian dollars', 'currency', 'Never closes', 'AUD', 1.691, 0.0043, '', 'fx exchange rate euraud'],
+].map(([code, name, kind, market, cur, price, change, isin, words], n) => ({ id: `s${n}`, code, name, kind, market, cur, price, prev: price - change, isin, words, open: market === 'Sydney' || market === 'Never closes', seed: n * 97 + 13 }));
+const by = (code, market) => ALL.find((s) => s.code === code && (!market || s.market === market));
+const digits = (s) => s.kind === 'currency' ? 4 : 2;
+const num = (v, d = 2) => v.toLocaleString('en-AU', { minimumFractionDigits: d, maximumFractionDigits: d });
+const signed = (v, d = 2) => `${v > 0 ? '+' : v < 0 ? '\u2212' : ''}${num(Math.abs(v), d)}`;
+const pct = (s) => (s.price - s.prev) / s.prev * 100;
+const way = (v) => v > 0 ? 'is-up' : v < 0 ? 'is-down' : '';
+const arrow = (v) => v > 0 ? icon('arrow-up') : v < 0 ? icon('arrow-down') : '';
+const spoken = (v) => v > 0 ? 'up' : v < 0 ? 'down' : 'unchanged';
+const priceOf = (s) => `${num(s.price, digits(s))}<small>${s.cur}</small>`;
+/* how: percent or money */
+const change = (s, how = 'percent') => { const c = Number((s.price - s.prev).toFixed(digits(s))); return `<span class="chg ${way(c)}">${arrow(c)}<span class="ui-sr">${spoken(c)} </span>${how === 'money' ? signed(c, digits(s)) : `${signed(pct(s))}%`}</span>`; };
+/* A small line that starts at yesterday's close and ends at the price now */
+const line = (s, n = 28, spread = .012) => { let r = s.seed; const rnd = () => ((r = (r * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff) - .5; const out = []; let off = 0; for (let i = 0; i < n; i++) { const t = i / (n - 1); off = off * .7 + rnd() * spread; out.push(s.prev * (1 + off * Math.sin(Math.PI * t) * 1.6) + (s.price - s.prev) * t); } return out; };
+const spark = (s, pts = line(s)) => { const lo = Math.min(...pts, s.prev), hi = Math.max(...pts, s.prev), y = (v) => (30 - (v - lo) / (hi - lo || 1) * 28).toFixed(1); return `<svg class="spark ${way(s.price - pts[0])}" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><line x1="0" x2="100" y1="${y(pts[0])}" y2="${y(pts[0])}"/><path d="M${pts.map((v, i) => `${(i / (pts.length - 1) * 100).toFixed(1)} ${y(v)}`).join('L')}"/></svg>`; };
+/* Prices that move: every 2 seconds one or two open ones change a little */
+const live = { on: true, list: [], done() {}, r: 7 };
+const rnd = () => (live.r = (live.r * 16807) % 2147483647) / 2147483647;
+setInterval(() => {
+  if (!live.on || hf.paused) return;
+  const open = live.list.filter((s) => s.open); if (!open.length) return;
+  const moved = new Set([open[Math.floor(rnd() * open.length)], open[Math.floor(rnd() * open.length)]]);
+  for (const s of moved) { const step = 10 ** -digits(s); let by = Math.round(s.price * (rnd() - .48) * .003 / step) * step; if (!by) by = step; s.price = Number((s.price + by).toFixed(digits(s))); }
+  live.done([...moved]);
+}, 2000);
+const flash = (el) => { if (!el) return; el.classList.add('is-new'); requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove('is-new'))); };
+/* Finding: the whole code first, then its start, then the start of a word in the name, then anywhere */
+const score = (s, q) => { q = q.trim().toLowerCase(); if (!q) return 0; const c = s.code.toLowerCase(), n = s.name.toLowerCase(), all = `${c} ${n} ${s.market} ${s.cur} ${KIND[s.kind]} ${s.words} ${s.isin}`.toLowerCase(); if (c === q || c.replace('/', '') === q) return 100; if (s.isin.toLowerCase() === q) return 95; if (c.startsWith(q)) return 80; if (n.startsWith(q)) return 70; if (n.split(' ').some((w) => w.startsWith(q))) return 60; if (q.split(/\s+/).every((w) => all.split(/[\s/]+/).some((x) => x.startsWith(w)))) return 50; return q.length > 2 && n.includes(q) ? 30 : 0; };
+const find = (q, list = ALL) => list.map((s, i) => [score(s, q), s.open ? 0 : 1, i, s]).filter((x) => x[0]).sort((a, b) => b[0] - a[0] || a[1] - b[1] || a[2] - b[2]).map((x) => x[3]);
+/* One or two wrong letters in a name */
+const far = (a, b) => { let p = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { const r = [i]; for (let j = 1; j <= b.length; j++) r[j] = Math.min(p[j] + 1, r[j - 1] + 1, p[j - 1] + (a[i - 1] !== b[j - 1])); p = r; } return p[b.length]; };
+const near = (q, list = ALL) => { q = q.trim().toLowerCase(); return q.length < 3 ? [] : list.filter((s) => s.name.toLowerCase().split(' ').some((w) => w.length > 3 && far(q, w.slice(0, Math.max(q.length, w.length > q.length + 1 ? q.length : w.length))) <= (q.length > 5 ? 2 : 1))); };
+const mark = (t, q) => ui.mark(t, q);
+
+/* ---- This option ---- */
+/* One company or fund, with every market it is traded on */
+const LISTED = ALL.filter((s) => s.kind === 'share' || s.kind === 'fund'), FIRMS = [];
+for (const s of LISTED) { const f = FIRMS.find((x) => x.name === s.name); f ? f.on.push(s) : FIRMS.push({ name: s.name, kind: s.kind, isin: s.isin, on: [s] }); }
+const combo = $('#combo'), box = $('.ui-listbox', combo), paid = $('#paid'), qty = $('#qty');
+let firm = null, one = null;
+const where = (f) => f.on.length === 1 ? `${f.on[0].market}, ${f.on[0].cur}` : `${f.on.length} markets: ${f.on.map((s) => s.market).join(', ')}`;
+function fill(text) {
+  const hits = text ? find(text, LISTED) : [by('HFG'), by('MWS', 'Sydney')], from = hits.length ? hits : near(text, LISTED), list = [...new Set(from.map((s) => FIRMS.find((f) => f.name === s.name)))].slice(0, 6);
+  box.innerHTML = list.length ? `${!text ? '<div class="ui-listbox__label">Used before</div>' : hits.length ? '' : '<div class="ui-listbox__label">Did you mean</div>'}${list.map((f) => { const code = [...new Set(f.on.map((s) => s.code))].join(', '); return `<div class="ui-option" role="option" data-value="${esc(f.name)}" data-label="${esc(f.name)}"><span class="ui-two ui-two--wrap"><span>${mark(f.name, text)}</span><small>${KIND[f.kind]}, ${where(f)}</small></span><span class="ui-option__end"><span>${mark(code, text)}</span></span></div>`; }).join('')}` : `<p class="ui-small ui-muted" style="padding:12px">Nothing called “${esc(text)}”. The ISIN on your contract note always works.</p>`;
+  combo.uiRefresh?.();
+}
+combo.addEventListener('ui:query', (e) => fill(e.detail.text));
+combo.addEventListener('ui:change', (e) => { const typed = lastText; choose(FIRMS.find((f) => f.name === e.detail.value) || null, typed); });
+let lastText = ''; $('#sec').addEventListener('input', (e) => { if (e.target.value) lastText = e.target.value; if (firm && e.target.value !== firm.name) choose(null); });
+function choose(f, typed = '') {
+  firm = f; one = null; const w = $('#which'); $('#secbad').hidden = true; $('#sec').removeAttribute('aria-invalid');
+  $$('[data-rest]').forEach((el) => { el.hidden = !f; }); w.hidden = !f; $('#fit').hidden = true; if (!f) return;
+  /* A code that only one market uses has already answered the question. Otherwise: your home market */
+  const t = typed.trim().toLowerCase(), exact = f.on.filter((s) => s.code.toLowerCase() === t); one = exact.length === 1 ? exact[0] : f.on.find((s) => s.market === 'Sydney') || f.on[0];
+  w.innerHTML = f.on.length === 1 ? `<div class="ui-spread"><span class="ui-two ui-two--wrap"><span>${one.code}, ${one.market}</span><small>${KIND[f.kind]} in ${one.cur}. ISIN ${f.isin}</small></span><span class="px">${priceOf(one)}</span></div>`
+    : `<span class="legend" id="whichl">Where did you buy it?</span><div class="lists">${f.on.map((s) => `<label><input class="ui-radio" type="radio" name="on" value="${s.id}" ${s === one ? 'checked' : ''}><span class="ui-two"><b>${s.market}</b><small>${s.code}${s.words === 'adr' ? ', US certificate (ADR)' : ''}</small></span><span class="px">${priceOf(s)}</span></label>`).join('')}</div>`;
+  use(one);
+}
+function use(s) { one = s; $('#cur').textContent = s.cur; paid.value = num(s.price); check(); }
+const val = (el) => Number(el.value.replace(/[^\d.]/g, ''));
+function check() {
+  if (!one) return; const p = val(paid), n = val(qty), off = (s) => Math.abs(p - s.price) / s.price, fit = $('#fit');
+  $('#sum').textContent = n && p ? `${num(n * p)} ${one.cur}` : '';
+  const better = p && off(one) > .12 && firm.on.filter((s) => s !== one).sort((a, b) => off(a) - off(b))[0];
+  if (better && off(better) < .08) { fit.hidden = false; fit.innerHTML = `<div class="ui-alert ui-alert--warn"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">${num(p)} looks like the ${better.market} price</p><p>It costs ${num(better.price)} ${better.cur} there, and ${num(one.price)} ${one.cur} in ${one.market}.</p></div><button type="button" class="ui-btn ui-btn--sm" id="swap">Use ${better.market}</button></div>`; $('#swap').onclick = () => { $(`[name=on][value=${better.id}]`).checked = true; one = better; $('#cur').textContent = better.cur; check(); paid.focus(); }; }
+  else fit.hidden = true;
+}
+$('#which').addEventListener('change', (e) => { const s = ALL.find((x) => x.id === e.target.value); use(s); });
+paid.addEventListener('change', check); qty.addEventListener('input', check); paid.addEventListener('input', () => { $('#sum').textContent = val(qty) && val(paid) ? `${num(val(qty) * val(paid))} ${one.cur}` : ''; });
+$('#form').addEventListener('submit', (e) => {
+  e.preventDefault(); if (!firm) { $('#secbad').hidden = false; $('#sec').setAttribute('aria-invalid', 'true'); $('#sec').focus(); return; }
+  if (!val(qty)) { qty.setAttribute('aria-invalid', 'true'); qty.focus(); ui.toast('Fill in how many you bought', { kind: 'bad' }); return; }
+  ui.toast(`Added ${qty.value} ${one.code}, ${one.market}, at ${paid.value} ${one.cur}`, { kind: 'good' }); set(null);
+  $('#sec').focus();
+});
+qty.addEventListener('input', () => qty.removeAttribute('aria-invalid'));
+function set(f, typed) { qty.value = ''; combo.uiSet?.(f ? f.name : ''); if (f) $('#sec').value = f.name; choose(f, typed); fill(''); }
+document.addEventListener('ui:state', () => queueMicrotask(() => {
+  const st = ui.state; set(st === 'empty' || st === 'typing' ? null : st === 'one-market' ? FIRMS.find((f) => f.name === 'Harbour Foods Group') : st === 'fund' ? FIRMS.find((f) => f.name === 'Marlow World Shares') : FIRMS[0]);
+  if (st === 'wrong-market') { qty.value = '250'; paid.value = '7.48'; check(); }
+  if (st === 'typing') setTimeout(() => { const i = $('#sec'); i.focus(); i.value = 'cal'; i.dispatchEvent(new Event('input', { bubbles: true })); }, 60);
+}));
+</script>
+</body>
+</html>

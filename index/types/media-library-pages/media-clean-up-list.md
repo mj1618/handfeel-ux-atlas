@@ -96,6 +96,7 @@ The four numbers scroll sideways. Licences: picture and name, then what is wrong
 - [Editable tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
 - Alternative to [Picture description (alt text)](https://mj1618.github.io/handfeel-ux-atlas/index/types/picture-fields/describe-the-picture.md) in Profile picture and photo fields: A text field beside the picture for people who cannot see it. Suggest one, or listen to it.
 - Alternative to [Storage cleanup](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers/storage-cleanup.md) in File managers: What fills your storage, largest first. Tick files and see how much space you win.
+- Alternative to [Linked files panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/linked-project-files/linked-files-panel.md) in Linked files of a project: All outside files in a list beside the page: missing first, then changed, with Update beside each.
 
 ## Tested by agents, not by people
 

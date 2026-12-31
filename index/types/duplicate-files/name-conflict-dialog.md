@@ -84,3 +84,4 @@ The same dialog, 16 px from the edges. The pictures stay side by side and get lo
 - [Compare both files, choose for each](https://mj1618.github.io/handfeel-ux-atlas/index/types/duplicate-files/compare-and-choose-each.md): All clashes in one list, your file beside the one there. Tick what to keep, or both.
 - [Upload as a new version, no question](https://mj1618.github.io/handfeel-ux-atlas/index/types/duplicate-files/new-version-with-undo.md): A file with a taken name becomes the new version. “Keep both instead” stands beside it.
 - [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md): Delete, cancel or close something without losing the wrong thing.
+- Alternative to [Find missing files in one folder](https://mj1618.github.io/handfeel-ux-atlas/index/types/linked-project-files/find-missing-files.md) in Linked files of a project: When you open a project, show one folder and all missing files are looked for there.

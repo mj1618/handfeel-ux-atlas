@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Store visit with order</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1:focus, h2:focus { outline: 0; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+h2 { font-size: var(--fs-16); line-height: var(--lh-16); }
+.pg { max-width: 880px; margin: 0 auto; padding: 32px 24px 120px; display: grid; gap: 32px; }
+.pg > *, .p > * { min-width: 0; }
+.top { display: grid; gap: 4px; }
+.hd { display: flex; justify-content: space-between; align-items: end; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line-press); }
+.p { display: grid; grid-template-columns: minmax(0, 1fr) 132px 132px 92px; gap: 8px 24px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.p > :last-child { text-align: right; } .p .ui-stepper { width: 100%; max-width: 160px; }
+.ph { padding: 8px 0; color: var(--text-muted); font-size: var(--fs-13); }
+.t { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.t > :first-child { flex: 1; min-width: 0; }
+.shot { width: 96px; flex: none; border-radius: var(--r-sm); display: block; background: var(--surface-2); }
+.bar { position: fixed; inset: auto 0 0; z-index: 5; background: var(--surface); border-top: 1px solid var(--line-press); }
+.bar > div { max-width: 880px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.bar b { font-size: var(--fs-16); }
+.last { display: grid; gap: 16px; max-width: 520px; }
+@media (max-width: 640px) {
+  .pg { padding: 20px 16px 120px; gap: 28px; }
+  .ph { display: none; }
+  .p { grid-template-columns: 1fr 1fr; gap: 10px 16px; padding: 16px 0; }
+  .p > :first-child { grid-column: 1; } .p > :last-child { grid-column: 2; grid-row: 1; align-self: start; }
+  .p label { display: block; font-size: var(--fs-13); color: var(--text-muted); margin-bottom: 4px; }
+  #photo { flex-wrap: wrap; padding: 14px 0; } #photo > :first-child { flex: 1 0 100%; }
+  .bar > div { padding: 12px 16px 16px; }
+}
+@media (min-width: 641px) { .p label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+</style>
+</head>
+<body>
+<main class="pg" id="visit">
+  <header class="top"><h1 id="h" tabindex="-1">Greenleaf Grocers, Carlton</h1><p class="ui-muted" id="sub"></p></header>
+  <section id="arrive" class="last" hidden>
+    <div><h2>Last visit, 14 December</h2><p>7 cases, $221.00. Sam asked for a price for the chilled range.</p></div>
+    <div><h2>Today</h2><p>Shelf photo, January offer sign, order</p></div>
+  </section>
+  <section id="order" aria-labelledby="oh"><div class="hd"><h2 id="oh">Order</h2><span class="ui-muted">Count the shelf, the order follows</span></div>
+    <div class="p ph" aria-hidden="true"><span>Product</span><span>On the shelf</span><span>Order, cases</span><span>Amount</span></div><div id="rows"></div></section>
+  <section id="todo" aria-labelledby="th"><div class="hd"><h2 id="th">Tasks</h2></div>
+    <ul><li class="t" id="photo"></li>
+      <li class="t"><label class="ui-choice"><input class="ui-check ui-check--lg" type="checkbox" id="k1"><span>Put up the January offer sign</span></label></li>
+      <li class="t"><label class="ui-choice"><input class="ui-check ui-check--lg" type="checkbox" id="k2"><span>Give Sam the price for the chilled range</span></label></li></ul></section>
+</main>
+<div class="bar" id="bar" data-ui-foot><div><span class="ui-two"><b class="ui-num" id="sum"></b><small id="cases"></small></span><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button></div></div>
+<main class="pg" id="end" hidden></main>
+
+<div class="ui-menu ui-menu--sheet" id="nophoto" popover><div class="ui-menu__label">Why no photo?</div><button class="ui-menu__item" data-n="The store does not allow it"><span>The store does not allow it</span></button><button class="ui-menu__item" data-n="The shelf is being moved"><span>The shelf is being moved</span></button><button class="ui-menu__item" data-n="Camera does not work"><span>Camera does not work</span></button></div>
+
+<dialog class="ui-dialog ui-dialog--sheet" id="out"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ot"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack ui-stack--lg"><p id="osum"></p>
+    <div class="ui-field" id="nob"><label class="ui-label" for="now">Why is there no order?</label><span class="ui-select"><select id="now"><option value="">Choose</option><option>Enough stock</option><option>Buyer was not there</option><option>Price</option><option>Buys somewhere else</option></select></span><p class="ui-error" id="noe" hidden>Choose a reason</p></div>
+    <div class="ui-field"><label class="ui-label" for="nx">Next visit</label><div class="ui-control" data-ui-date><input class="ui-input" id="nx" data-value="2027-01-11" data-min="2026-12-29"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary ui-btn--lg" id="send"></button></div></dialog>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+// name, packets that belong on the shelf, packets in a case, price of a case
+const P = [['Oat crackers', 24, 12, 38.4], ['Tomato relish', 18, 6, 27], ['Olive oil, 500 ml', 12, 6, 54], ['Rolled oats, 1 kg', 16, 8, 31.2], ['Chilli jam', 12, 6, 29.4]];
+const CAM = '<svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5h3l1.2-2h5.6l1.2 2h3v9.5H3z"/><circle cx="10" cy="11" r="2.8"/></svg>';
+let inn, photo, noPhoto, shelf, cases, mine;
+const need = (i) => Math.max(0, Math.ceil((P[i][1] - shelf[i]) / P[i][2]));
+const total = () => cases.reduce((a, c, i) => a + c * P[i][3], 0), n = () => cases.reduce((a, c) => a + c, 0);
+const step = (id, v, label, max) => `<div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer, ${label}">${ui.icon('minus', 'sm')}</button><input class="ui-input" id="${id}" type="number" min="0" max="${max}" value="${v}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more, ${label}">${ui.icon('plus', 'sm')}</button></div>`;
+function rows() {
+  $('#rows').innerHTML = P.map(([name, full, per], i) => `<div class="p"><span class="ui-two ui-two--wrap"><span>${name}</span><small>Usually ${full}, ${per} in a case</small></span><div><label for="s${i}"><span class="ui-sr">${name}, </span>On the shelf</label>${step(`s${i}`, shelf[i], `${name} on the shelf`, 99)}</div><div><label for="c${i}"><span class="ui-sr">${name}, </span>Order, cases</label>${step(`c${i}`, cases[i], `cases of ${name}`, 40)}</div><span class="ui-num" id="a${i}"></span></div>`).join('');
+}
+const SHOT = `<svg class="shot" viewBox="0 0 96 64" role="img" aria-label="Photo of the shelf"><g fill="var(--c1)"><path d="M6 8h9v18H6zM17 8h9v18h-9zM28 8h9v18h-9z"/></g><g fill="var(--c2)"><path d="M46 12h8v14h-8zM56 12h8v14h-8zM76 12h8v14h-8z"/></g><g fill="var(--c4)"><path d="M6 38h7v16H6zM15 38h7v16h-7zM34 38h7v16h-7z"/></g><g fill="var(--c3)"><path d="M52 40h10v14H52zM64 40h10v14H64zM76 40h10v14H76z"/></g><path d="M0 26h96v3H0zM0 54h96v3H0z" fill="var(--text-muted)"/></svg>`;
+function drawPhoto(err) {
+  $('#photo').innerHTML = `<span class="ui-two ui-two--wrap"><span>Photo of the shelf</span>${photo ? '<small>Taken 10:31 am</small>' : noPhoto ? `<small>No photo: ${noPhoto.toLowerCase()}</small>` : err ? `<span class="ui-error">${ui.icon('alert', 'sm')}<span>Take it before you leave</span></span>` : '<small>Needed before you leave</small>'}</span>` +
+    (photo ? `${SHOT}<button class="ui-btn ui-btn--ghost" data-a="again">Retake</button>` : `${noPhoto ? '' : '<button class="ui-btn ui-btn--ghost" data-ui-menu="nophoto" data-ui-align="end">Not possible</button>'}<button class="ui-btn" data-a="photo">${CAM}Take photo</button>`);
+}
+function sums() {
+  P.forEach((p, i) => { const el = $(`#a${i}`); if (el) el.textContent = cases[i] ? ui.money(cases[i] * p[3]) : '–'; });
+  $('#sum').textContent = !inn ? 'You are at the store' : n() ? ui.money(total()) : 'No order';
+  $('#cases').textContent = !inn ? '118 Lygon Street' : n() ? `${n()} ${n() === 1 ? 'case' : 'cases'}` : 'Nothing to send';
+}
+function draw() {
+  $('#visit').hidden = false; $('#visit').style.display = ''; $('#end').hidden = true; $('#end').style.display = 'none'; $('#bar').hidden = false;
+  $('#sub').textContent = inn ? 'Checked in 10:14 am. Sam Ortiz buys here.' : 'Today, 10:15 am. Sam Ortiz buys here.';
+  $('#arrive').hidden = inn; $('#arrive').style.display = inn ? 'none' : ''; $('#order').hidden = $('#todo').hidden = !inn;
+  $('#go').textContent = inn ? 'Check out' : 'Check in';
+  rows(); drawPhoto(); sums();
+  document.documentElement.style.setProperty('--bar-bottom', '80px');
+}
+function openOut() {
+  const c = n();
+  $('#ot').textContent = c ? `Send the order for ${ui.money(total())}?` : 'Leave without an order?';
+  $('#osum').textContent = c ? `${c} ${c === 1 ? 'case' : 'cases'} for Greenleaf Grocers, delivered Wednesday 30 December.` : 'The office sees the reason in the visit report.';
+  $('#nob').hidden = c > 0; $('#noe').hidden = true; $('#send').textContent = c ? 'Send order and check out' : 'Check out';
+  ui.open('out');
+}
+function end() {
+  const c = n(), d = $('#nx').closest('[data-ui-date]').uiValue || '2027-01-11';
+  $('#visit').hidden = true; $('#visit').style.display = 'none'; $('#bar').hidden = true; document.documentElement.style.setProperty('--bar-bottom', '0px');
+  $('#end').hidden = false; $('#end').style.display = '';
+  $('#end').innerHTML = `<div class="top"><h1 tabindex="-1">Checked out 10:46 am</h1><p class="ui-muted">Greenleaf Grocers, 32 minutes</p></div>
+    <dl class="ui-dl ui-dl--rows"><div><dt>Order</dt><dd>${c ? `SO-3318, ${c} cases, ${ui.money(total())}` : `None: ${ui.escape(($('#now').value || 'Enough stock').toLowerCase())}`}</dd></div><div><dt>Shelf photo</dt><dd>${photo ? 'Taken' : `None: ${(noPhoto || '').toLowerCase()}`}</dd></div><div><dt>Tasks</dt><dd>${[$('#k1'), $('#k2')].filter((x) => x.checked).length} of 2 done</dd></div><div><dt>Next visit</dt><dd>${ui.date.text(ui.date.fromIso(d))}</dd></div></dl>
+    <div><h2>Next: Corner Pantry, 11:15 am</h2><p class="ui-muted">6 minutes by car</p></div><div class="ui-row ui-row--wrap"><a class="ui-btn ui-btn--primary ui-btn--lg" href="#way">${ui.icon('map-pin')}Directions</a></div>`;
+  ui.settle($('#end')); $('#end h1').focus({ preventScroll: true }); scrollTo(0, 0);
+}
+$('#rows').addEventListener('input', (e) => { const i = +e.target.id.slice(1), v = Math.max(0, parseInt(e.target.value, 10) || 0);
+  if (e.target.id[0] === 's') { shelf[i] = v; if (!mine[i]) { cases[i] = need(i); $(`#c${i}`).value = cases[i]; } } else { cases[i] = v; mine[i] = true; } sums(); });
+document.addEventListener('click', (e) => { const a = e.target.closest('[data-a]')?.dataset.a, r = e.target.closest('[data-n]');
+  if (a === 'photo' || a === 'again') { photo = true; noPhoto = ''; drawPhoto(); ui.settle($('#photo')); $('#photo [data-a]').focus({ preventScroll: true }); ui.say('Photo taken'); }
+  if (r) { noPhoto = r.dataset.n; ui.hide($('#nophoto')); drawPhoto(); $('#photo [data-a]').focus({ preventScroll: true }); } });
+$('#go').addEventListener('click', () => {
+  if (!inn) { inn = true; draw(); ui.settle($('#go')); $('#h').focus({ preventScroll: true }); ui.say('Checked in 10:14 am'); return; }
+  if (!photo && !noPhoto) { drawPhoto(true); $('#photo').scrollIntoView({ block: 'center' }); $('#photo [data-a]').focus({ preventScroll: true }); ui.say('Take the shelf photo before you leave'); return; }
+  openOut();
+});
+$('#send').addEventListener('click', () => { if (!n() && !$('#now').value) { $('#noe').hidden = false; $('#now').focus(); return; } if ($('#nx').getAttribute('aria-invalid') === 'true') { $('#nx').focus(); return; } ui.close('out'); end(); });
+document.addEventListener('ui:state', () => { const s = ui.state;
+  inn = s !== 'arrive'; photo = s === 'no-order' || s === 'finished'; noPhoto = ''; mine = P.map(() => false); shelf = s === 'no-order' ? P.map((p) => p[1]) : [7, 11, 12, 3, 5]; cases = P.map((p, i) => need(i)); $('#k1').checked = s === 'finished'; $('#k2').checked = false;
+  draw(); if (s === 'photo-missing') queueMicrotask(() => $('#go').click()); if (s === 'no-order') queueMicrotask(openOut); if (s === 'finished') setTimeout(end); });
+</script>
+</body>
+</html>

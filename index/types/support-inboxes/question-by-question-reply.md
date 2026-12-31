@@ -87,6 +87,7 @@ Everything in one column: message with the numbers on top, "Customer and order" 
 - [Conversations and threads](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md): Let people follow what was said, see what is new, and answer.
 - Alternative to [Side conversation in a ticket](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes/side-conversation.md): Ask a supplier or colleague from inside the ticket. The customer does not see it.
 - Alternative to [Hand over a conversation](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes/hand-over-a-conversation.md): Pass an open chat to a colleague or team, with a note on what is known and what to do.
+- Alternative to [Split a ticket from one message](https://mj1618.github.io/handfeel-ux-atlas/index/types/duplicate-records/split-ticket-from-message.md) in Duplicate and mixed-up records: Press Split on the message that is about something else; it becomes its own ticket.
 
 ## Tested by agents, not by people
 

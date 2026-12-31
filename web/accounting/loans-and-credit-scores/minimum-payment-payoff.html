@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minimum payment: years to clear</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, dl, dd, ul, fieldset { margin: 0; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.page { max-width: 1040px; margin-inline: auto; }
+.big { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+@media (max-width: 640px) { .big { font-size: 28px; line-height: 36px; } }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-8); }
+.two > div { display: grid; gap: 2px; align-content: start; border-top: 3px solid var(--line-field); padding-top: var(--sp-3); }
+.two > .mine { border-color: var(--primary); }
+.ch { position: relative; height: 240px; margin-bottom: 28px; }
+.ch svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.ch path { fill: none; vector-effect: non-scaling-stroke; stroke-width: 2.5; }
+.ch span { position: absolute; font-size: var(--fs-13); color: var(--text-muted); white-space: nowrap; }
+.a { stroke: var(--line-field); } .b { stroke: var(--primary); } .ch path.z { stroke: var(--line-press); stroke-width: 1; }
+.set { display: grid; grid-template-columns: 180px minmax(0, 1fr) auto; gap: var(--sp-5); align-items: end; }
+.set .ui-error { grid-column: 1 / -1; }
+.set .ui-range { width: 100%; margin-bottom: 8px; }
+@media (max-width: 640px) { .two { gap: var(--sp-4); } .two .big { font-size: 20px; line-height: 28px; } .ch { height: 170px; } .set { grid-template-columns: minmax(0, 1fr); } .set .ui-error { order: 1; margin-top: -12px; } .set .ui-range { order: 2; } .set .ui-btn { order: 3; } }
+</style>
+</head>
+<body>
+<main class="ui-page page" style="max-width:860px">
+  <header><h1 class="ui-title">How long will your card take to clear?</h1><p class="ui-muted">You owe $3,240.18 at 19.99% a year.</p></header>
+  <div class="two">
+    <div><p>Only the minimum</p><p class="big" id="an"></p><p class="ui-muted" id="ai"></p></div>
+    <div class="mine" aria-live="polite"><p id="bl"></p><p class="big" id="bn"></p><p class="ui-muted" id="bi"></p></div>
+  </div>
+  <div class="ch" id="ch" role="img"></div>
+  <form class="set" novalidate>
+    <div class="ui-field"><label class="ui-label" for="a">Pay each month</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="a" inputmode="decimal" autocomplete="off" aria-describedby="e"></div></div>
+    <input class="ui-range" type="range" id="r" min="90" max="600" step="10" aria-label="Pay each month">
+    <button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button>
+    <p class="ui-error" id="e" hidden></p>
+  </form>
+  <p class="ui-small ui-muted">If you buy nothing more on this card. Example data, not financial advice.</p>
+</main>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date, today = D.today();
+const m = n => ui.money(n), m0 = n => ui.money(Math.round(n)).replace(/\.00$/, '');
+const day = d => `${d.getDate()} ${D.MONTHS[d.getMonth()]}` + (d.getFullYear() === today.getFullYear() || d - today < 9e9 && d > today ? '' : ' ' + d.getFullYear()), wday = d => `${D.DAYS[d.getDay()]} ${day(d)}`;
+const BAL = 3240.18, RATE = .1999;
+function run(pay) { let b = BAL, i = 0; const pts = [b]; while (b > 0 && pts.length < 900) { const x = Math.round(b * RATE / 12 * 100) / 100, p = Math.min(b + x, pay || Math.max(35, b * .01 + x)); b = Math.round((b + x - p) * 100) / 100; i += x; pts.push(b); } return { n: pts.length - 1, i, pts }; }
+const span = n => { const y = Math.floor(n / 12), k = n % 12; return [y && `${y} year${y > 1 ? 's' : ''}`, k && `${k} month${k > 1 ? 's' : ''}`].filter(Boolean).join(' '); };
+const A = run(), MIN = 86.38; let amt = 120, saved = 0;
+const err = t => { $('#e').hidden = !t; $('#e').textContent = t; if (t) $('#a').setAttribute('aria-invalid', 'true'); else $('#a').removeAttribute('aria-invalid'); };
+function draw(from) {
+  const ok = amt >= MIN, B = ok ? run(amt) : null, x = i => i / A.n * 100, y = v => 100 - v / BAL * 100, line = p => p.map((v, i) => (i ? 'L' : 'M') + x(i).toFixed(2) + ' ' + y(v).toFixed(2)).join('');
+  $('#an').textContent = span(A.n); $('#ai').textContent = `${m0(A.i)} in interest`;
+  $('#bl').textContent = ok ? `${m(amt).replace('.00', '')} a month` : 'Your amount'; $('#bn').textContent = ok ? span(B.n) : 'Too little'; $('#bi').textContent = ok ? `${m0(B.i)} in interest, ${m0(A.i - B.i)} less` : `The minimum is ${m(MIN)}`;
+  $('#ch').innerHTML = `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="z" d="M0 100H100"/><path class="a" d="${line(A.pts)}"/>${ok ? `<path class="b" d="${line(B.pts)}"/>` : ''}</svg><span style="left:0;top:calc(100% + 6px)">Now</span><span style="right:0;top:calc(100% + 6px)">${today.getFullYear() + Math.round(A.n / 12)}</span><span style="right:0;top:52%">Only the minimum</span>`;
+  $('#ch').setAttribute('aria-label', `What you owe over time. Only the minimum: gone in ${span(A.n)}.` + (ok ? ` ${m(amt)} a month: gone in ${span(B.n)}.` : ''));
+  if (from !== 'a') $('#a').value = amt > 0 ? m(amt).slice(1).replace('.00', '') : ''; if (from !== 'r') $('#r').value = Math.min(600, amt || 90); $('#r').setAttribute('aria-valuetext', `${m(amt || 0)} a month`);
+  const same = saved && saved === amt, b = $('#go'); b.classList.toggle('ui-btn--primary', !same); b.classList.toggle('ui-btn--done', !!same); b.toggleAttribute('aria-disabled', false); if (same) b.setAttribute('aria-disabled', 'true');
+  b.innerHTML = same ? `${ui.icon('check')}Paid every month` : ok ? `Pay ${m(amt).replace('.00', '')} every month` : 'Pay every month';
+}
+$('#r').oninput = e => { amt = +e.target.value; err(''); draw('r'); };
+$('#a').oninput = e => { amt = Math.round(parseFloat(e.target.value.replace(/[$,\s]/g, '')) * 100) / 100 || 0; err(''); draw('a'); };
+$('#a').onchange = () => { if (amt < MIN) err(`Type ${m(MIN)} or more: that is this month's minimum`); };
+$('form').onsubmit = e => { e.preventDefault(); if (saved === amt) return; if (!(amt >= MIN)) { err(`Type ${m(MIN)} or more: that is this month's minimum`); return $('#a').focus(); } const was = saved; saved = amt; draw(); ui.toast(`${m(amt)} goes out on the 21st of each month`, { action: 'Undo', onAction() { saved = was; draw(); } }); };
+document.addEventListener('ui:state', () => { const s = ui.state; amt = 120; saved = 0; err(''); if (s === 'too-little') amt = 60; if (s === 'one-year') amt = 310; if (s === 'saved') amt = saved = 200; draw(); if (s === 'too-little') err(`Type ${m(MIN)} or more: that is this month's minimum`); });
+</script>
+</body>
+</html>

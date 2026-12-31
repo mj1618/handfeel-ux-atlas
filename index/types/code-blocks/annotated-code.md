@@ -79,3 +79,4 @@ Each note stands above its lines, over the full width, and long lines wrap. "Cod
 - [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md): Say something about one thing, get an answer, and close the matter.
 - Alternative to [Preview beside the code](https://mj1618.github.io/handfeel-ux-atlas/index/types/component-previews/preview-beside-code.md) in Component previews: Component on the left, code on the right; press a part to find its line.
 - Alternative to [Terminal session that plays](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks/terminal-replay.md): Commands type themselves and answer, as real text. Pause, go step by step, copy any command.
+- Alternative to [Code screenshot](https://mj1618.github.io/handfeel-ux-atlas/index/types/picture-frame-makers/code-screenshot.md) in Picture frames and screenshot mockups: Paste code. It gets colours, a window and a background, and you can point out lines.
