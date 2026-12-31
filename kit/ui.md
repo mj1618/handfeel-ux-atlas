@@ -647,6 +647,19 @@ The same file has to be right at 360 to 1600px. With a finger or under 640px the
 - Nothing may need hover. Nothing may scroll sideways except a strip that shows it does (tabs, a pinned table).
 - The main action near the thumb: a sticky bar at the bottom, or a sheet foot. With `ui-savebar` a focused field scrolls clear of it; for your own bar, or a higher one, set `--bar-bottom: 96px` on `html`. Your own `scroll-padding` on `html` wins over the kit's.
 
+## Traps that builders met again and again
+
+- **Phone tables (`ui-table--reflow`):** use each `data-m` value once per row; two cells with the same value lie on top of each other. The tick-all box goes with the table head, so give phones a button.
+- **Grids:** `ui-segment`, `ui-stepper` and `span`s inside `ui-menu__item` stretch. Set `justify-self: start`, or `flex: none` with a width.
+- **`ui-segment`:** every button needs `aria-pressed`. An empty `data-value` sends the words: use `data-value="all"`.
+- **`ui-tabs`:** `margin-inline`, never `padding-inline`, or the page scrolls sideways on a phone.
+- **Buttons that lose their click:** if a `change` or `blur` handler rewrites or moves a button while it is being pressed, the browser drops the click. Write its text only when it differs, and show errors after blur about 250 ms later.
+- **Popovers** never send `ui:open` (dialogs do): listen to `beforetoggle`.
+- **Values set by script:** `uiSet()` works from the window's `load` event on. After setting the `value` of a stepper's box, send a bubbling `input` event.
+- **`<output for="slider">`** is overwritten with the bare number: leave out `for` if you format it yourself.
+- **`data-ui-date`** needs its calendar button. `ui.date.DAYS` starts on Sunday.
+- **`data-today`** may be another date when the page is about school or working days: 28 December is a holiday.
+
 ## Before you finish
 
 1. `node scripts/check.mjs <type>`, `shots.mjs`, `measure.mjs`, `drive.mjs`: see `scripts/README.md`.
